@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { play } from '@/lib/audio';
 import { signOutAction } from '@/lib/auth/actions';
 import { getUnopenedPacksCountAction } from '@/lib/actions/cards';
+import { AchievementsBadge } from '@/components/achievements/AchievementsBadge';
 import { CardBonusReportsBadge } from '@/components/cards/CardBonusReportsBadge';
 import type { MeView } from '@/lib/types';
 
@@ -16,6 +17,7 @@ type HeaderProps = {
   closesAt: string | null;
   demo: boolean;
   cardsEnabled?: boolean;
+  achievementsEnabled?: boolean;
   /** Deprecated: badge count is fetched client-side to avoid layout DB load. */
   unopenedPacks?: number;
 };
@@ -27,6 +29,7 @@ const LEFT_TABS: Tab[] = [
   { href: '/rules', label: 'Правила', icon: '☰' },
   { href: '/collection', label: 'Коллекция', icon: '🃏' },
   { href: '/lineups', label: 'Составы', icon: '▦' },
+  { href: '/achievements', label: 'Достижения', icon: '🏅' },
 ];
 
 const RIGHT_TABS: Tab[] = [
@@ -55,7 +58,7 @@ function remainingLabel(closesAt: string | null): string {
   return `до конца игрового дня: ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
 }
 
-export function Header({ me, meAvatarUrl, closesAt, demo, cardsEnabled }: HeaderProps) {
+export function Header({ me, meAvatarUrl, closesAt, demo, cardsEnabled, achievementsEnabled }: HeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [now, setNow] = useState<string | null>(null);
@@ -120,9 +123,10 @@ export function Header({ me, meAvatarUrl, closesAt, demo, cardsEnabled }: Header
     () =>
       LEFT_TABS.filter((tab) => {
         if (!cardsEnabled && (tab.href === '/collection' || tab.href === '/lineups')) return false;
+        if (!achievementsEnabled && tab.href === '/achievements') return false;
         return true;
       }),
-    [cardsEnabled],
+    [achievementsEnabled, cardsEnabled],
   );
 
   const tabs = useMemo(
@@ -220,6 +224,7 @@ export function Header({ me, meAvatarUrl, closesAt, demo, cardsEnabled }: Header
       </nav>
 
       <div className="topbar__actions">
+        <AchievementsBadge enabled={!!achievementsEnabled} isLoggedIn={!!me} />
         <CardBonusReportsBadge enabled={!!cardsEnabled} isLoggedIn={!!me} />
         {me ? (
           <Link href="/profile/me" className="icon-btn icon-btn--profile" title={`${me.nickname} · ${me.role}`} aria-label={`Мой профиль: ${me.nickname}`}>

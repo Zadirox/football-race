@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { groupAchievementsByCategory, visibleAchievementsForPrivacy } from '@/lib/achievements/ui';
+import type { AchievementItemView } from '@/lib/types';
+
+function makeItem(overrides: Partial<AchievementItemView>): AchievementItemView {
+  return {
+    id: 'a1',
+    category: 'predictions',
+    kind: 'progressive',
+    scope: 'lifetime',
+    secret: false,
+    title: 'A',
+    description: 'D',
+    metric: 'm',
+    retroactive: 'yes',
+    progress: 0,
+    highestTier: null,
+    tiers: [],
+    unlockedAt: null,
+    isNew: false,
+    ...overrides,
+  };
+}
+
+describe('achievements ui helpers', () => {
+  it('groups achievements by category', () => {
+    const items = [
+      makeItem({ id: 'p1', category: 'predictions' }),
+      makeItem({ id: 'b1', category: 'board' }),
+      makeItem({ id: 'p2', category: 'predictions' }),
+    ];
+    const groups = groupAchievementsByCategory(items);
+    expect(groups[0]?.category).toBeTruthy();
+    expect(groups.find((g) => g.category === 'predictions')?.items).toHaveLength(2);
+    expect(groups.find((g) => g.category === 'board')?.items).toHaveLength(1);
+  });
+
+  it('hides achievements when privacy is hidden', () => {
+    const items = [makeItem({ id: 'p1' })];
+    expect(visibleAchievementsForPrivacy(items, 'hidden')).toEqual([]);
+  });
+
+  it('shows achievements for public and showcase_only in owner/view model', () => {
+    const items = [makeItem({ id: 'p1' }), makeItem({ id: 'p2', secret: true, highestTier: null })];
+    expect(visibleAchievementsForPrivacy(items, 'public')).toHaveLength(2);
+    expect(visibleAchievementsForPrivacy(items, 'showcase_only')).toHaveLength(2);
+  });
+});

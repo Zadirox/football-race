@@ -16,7 +16,7 @@ export const dynamic = 'force-dynamic';
  */
 export default async function GameLayout({ children }: { children: React.ReactNode }) {
   const snapshot = await loadSeasonSnapshot();
-  const { cardsEnabled } = serverEnv();
+  const { cardsEnabled, achievementsEnabled } = serverEnv();
 
   // Badge count disabled in layout to avoid extra per-request DB load on prod.
   // TODO(cards): fetch unopened packs count via a lightweight cached/client endpoint.
@@ -34,6 +34,7 @@ export default async function GameLayout({ children }: { children: React.ReactNo
         closesAt={snapshot.matchday?.closesAt ?? null}
         demo={snapshot.demo}
         cardsEnabled={cardsEnabled}
+        achievementsEnabled={achievementsEnabled}
         unopenedPacks={unopenedPacks}
       />
       {children}

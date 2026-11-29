@@ -28,3 +28,14 @@ export function highestTierForProgress(thresholds: number[], progress: number): 
   }
   return highest;
 }
+
+const LIFETIME_SEASON_GRANT_KEY = '00000000-0000-0000-0000-000000000000';
+
+export function achievementGrantKey(input: {
+  profileId: string;
+  achievementId: string;
+  tier: AchievementTier;
+  seasonId?: string | null;
+}): string {
+  return `${input.profileId}:${input.achievementId}:${input.tier}:${input.seasonId ?? LIFETIME_SEASON_GRANT_KEY}`;
+}

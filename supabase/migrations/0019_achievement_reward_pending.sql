@@ -1,4 +1,4 @@
-﻿-- 0019: Achievement reward pending/issue tracking (B1b rollout fix).
+-- 0019: Achievement reward pending/issue tracking (B1b rollout fix).
 -- Supports deferred pack reward issuance when no active pack is available.
 
 alter table achievement_grants

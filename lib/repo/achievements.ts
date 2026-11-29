@@ -1,0 +1,550 @@
+import { db } from '@/lib/db';
+import { hasDatabase } from '@/lib/env';
+import { ACHIEVEMENTS_CATALOG } from '@/lib/achievements/catalog';
+import {
+  highestTierForProgress,
+  rewardForTier,
+  shouldReplaceTier,
+  tierRank,
+} from '@/lib/achievements/evaluate';
+import type {
+  AchievementDef,
+  AchievementReward,
+  AchievementTier,
+} from '@/lib/achievements/types';
+import type {
+  AchievementGrantView,
+  AchievementItemView,
+  AchievementPrivacyMode,
+  AchievementRewardView,
+  AchievementsStateView,
+  AchievementTierStateView,
+} from '@/lib/types';
+
+type DbClient = ReturnType<typeof db>;
+
+type AchievementUserStateRow = {
+  id: string;
+  profile_id: string;
+  season_id: string | null;
+  achievement_id: string;
+  progress: number | string;
+  highest_tier: AchievementTier | null;
+  unlocked_at: string | Date | null;
+  updated_at: string | Date;
+};
+
+type AchievementGrantRow = {
+  id: string;
+  profile_id: string;
+  season_id: string | null;
+  achievement_id: string;
+  tier: AchievementTier;
+  reward_kind: AchievementReward['kind'];
+  reward_amount: number | string | null;
+  reward_note: string | null;
+  granted_at: string | Date;
+  seen_at: string | Date | null;
+};
+
+type AchievementPrivacyRow = {
+  profile_id: string;
+  mode: AchievementPrivacyMode;
+  showcase_achievement_ids: string[] | null;
+  updated_at: string | Date;
+};
+
+const LIFETIME_SEASON_KEY = '00000000-0000-0000-0000-000000000000';
+
+function toIso(value: string | Date | null | undefined): string | null {
+  if (!value) return null;
+  const d = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+
+function toNum(value: number | string | null | undefined): number {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+  if (typeof value === 'string') {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : 0;
+  }
+  return 0;
+}
+
+function normalizePrivacyMode(value: unknown): AchievementPrivacyMode {
+  return value === 'hidden' || value === 'showcase_only' || value === 'public' ? value : 'public';
+}
+
+function rewardView(reward: AchievementReward): AchievementRewardView {
+  return {
+    kind: reward.kind,
+    ...(reward.amount !== undefined ? { amount: reward.amount } : {}),
+    ...(reward.note ? { note: reward.note } : {}),
+  };
+}
+
+function grantRowToView(row: AchievementGrantRow): AchievementGrantView {
+  const grantedAt = toIso(row.granted_at) ?? new Date(0).toISOString();
+  const seenAt = toIso(row.seen_at);
+  const reward: AchievementRewardView = {
+    kind: row.reward_kind,
+    ...(row.reward_amount !== null && row.reward_amount !== undefined ? { amount: toNum(row.reward_amount) } : {}),
+    ...(row.reward_note ? { note: row.reward_note } : {}),
+  };
+  return {
+    id: row.id,
+    achievementId: row.achievement_id,
+    tier: row.tier,
+    seasonId: row.season_id,
+    reward,
+    grantedAt,
+    seenAt,
+    isNew: !seenAt,
+  };
+}
+
+function scopeSeasonId(def: AchievementDef, seasonId: string | null): string | null {
+  return def.scope === 'seasonal' ? seasonId : null;
+}
+
+function scopeMatchesRow(def: AchievementDef, seasonId: string | null, rowSeasonId: string | null): boolean {
+  if (def.scope === 'lifetime') return rowSeasonId == null;
+  return seasonId != null && rowSeasonId === seasonId;
+}
+
+function maskSecret(def: AchievementDef, earned: boolean): Pick<AchievementItemView, 'title' | 'description'> {
+  if (def.secret && !earned) {
+    return {
+      title: 'Секретное достижение',
+      description: 'Открывается после получения.',
+    };
+  }
+  return { title: def.title, description: def.description };
+}
+
+function buildAchievementItemView(args: {
+  def: AchievementDef;
+  progress: number;
+  highestTier: AchievementTier | null;
+  unlockedAt: string | null;
+  grantRows: AchievementGrantRow[];
+}): AchievementItemView {
+  const { def, progress, highestTier, unlockedAt, grantRows } = args;
+  const earnedTiers = new Set(grantRows.map((g) => g.tier));
+  const earnedAtByTier = new Map<AchievementTier, string | null>();
+  for (const g of grantRows) {
+    if (!earnedAtByTier.has(g.tier)) earnedAtByTier.set(g.tier, toIso(g.granted_at));
+  }
+  const tiers: AchievementTierStateView[] = def.tiers.map((t) => ({
+    tier: t.tier,
+    threshold: t.threshold,
+    reward: rewardView(t.reward),
+    earned: earnedTiers.has(t.tier),
+    earnedAt: earnedAtByTier.get(t.tier) ?? null,
+  }));
+  const isNew = grantRows.some((g) => !g.seen_at);
+  const masked = maskSecret(def, highestTier != null);
+  return {
+    id: def.id,
+    category: def.category,
+    kind: def.kind,
+    scope: def.scope,
+    secret: def.secret,
+    title: masked.title,
+    description: masked.description,
+    metric: def.metric,
+    retroactive: def.retroactive,
+    progress,
+    highestTier,
+    tiers,
+    unlockedAt,
+    isNew,
+  };
+}
+
+async function getPrivacyRow(profileId: string, sql: DbClient): Promise<AchievementPrivacyRow | null> {
+  const rows = await sql<AchievementPrivacyRow[]>`
+    select profile_id, mode, showcase_achievement_ids, updated_at
+    from achievement_privacy
+    where profile_id = ${profileId}
+    limit 1
+  `;
+  return rows[0] ?? null;
+}
+
+async function listStateRows(profileId: string, seasonId: string, sql: DbClient): Promise<AchievementUserStateRow[]> {
+  return await sql<AchievementUserStateRow[]>`
+    select id, profile_id, season_id, achievement_id, progress, highest_tier, unlocked_at, updated_at
+    from achievement_user_state
+    where profile_id = ${profileId}
+      and (season_id is null or season_id = ${seasonId})
+  `;
+}
+
+async function listGrantRows(profileId: string, seasonId: string, sql: DbClient): Promise<AchievementGrantRow[]> {
+  return await sql<AchievementGrantRow[]>`
+    select g.id, g.profile_id, g.season_id, g.achievement_id, g.tier, g.reward_kind, g.reward_amount, g.reward_note, g.granted_at,
+           s.seen_at
+    from achievement_grants g
+    left join achievement_unlock_seen s on s.grant_id = g.id and s.profile_id = ${profileId}
+    where g.profile_id = ${profileId}
+      and (g.season_id is null or g.season_id = ${seasonId})
+    order by g.granted_at desc, g.id desc
+  `;
+}
+
+function visibleAchievementIdsForPrivacy(
+  defs: readonly AchievementDef[],
+  privacyMode: AchievementPrivacyMode,
+  showcaseIds: readonly string[] | null | undefined,
+): Set<string> | null {
+  if (privacyMode === 'public') return null;
+  if (privacyMode === 'hidden') return new Set();
+  const allowed = new Set((showcaseIds ?? []).filter((id): id is string => typeof id === 'string' && id.length > 0));
+  // Showcase mode: only explicitly selected ids. If selection is empty, show nothing.
+  for (const def of defs) {
+    if (!allowed.has(def.id)) continue;
+  }
+  return allowed;
+}
+
+export async function getAchievementsStateForProfile(
+  profileId: string,
+  seasonId: string,
+  viewerId?: string | null,
+  sql: DbClient = db(),
+): Promise<AchievementsStateView> {
+  const isOwner = !!viewerId && viewerId === profileId;
+  if (!hasDatabase()) {
+    return {
+      profileId,
+      viewerId: viewerId ?? null,
+      canView: isOwner,
+      privacyMode: 'public',
+      isOwner,
+      unseenCount: 0,
+      achievements: [],
+      recentGrants: [],
+    };
+  }
+
+  const privacyRow = await getPrivacyRow(profileId, sql);
+  const privacyMode = normalizePrivacyMode(privacyRow?.mode);
+  const canView = isOwner || privacyMode !== 'hidden';
+  const visibleIdSet = isOwner ? null : visibleAchievementIdsForPrivacy(ACHIEVEMENTS_CATALOG, privacyMode, privacyRow?.showcase_achievement_ids);
+
+  if (!canView) {
+    return {
+      profileId,
+      viewerId: viewerId ?? null,
+      canView: false,
+      privacyMode,
+      isOwner,
+      unseenCount: 0,
+      achievements: [],
+      recentGrants: [],
+    };
+  }
+
+  const [stateRows, grantRows] = await Promise.all([
+    listStateRows(profileId, seasonId, sql),
+    listGrantRows(profileId, seasonId, sql),
+  ]);
+
+  const stateByAchievement = new Map<string, AchievementUserStateRow>();
+  for (const row of stateRows) {
+    const def = ACHIEVEMENTS_CATALOG.find((d) => d.id === row.achievement_id);
+    if (!def) continue;
+    if (!scopeMatchesRow(def, seasonId, row.season_id)) continue;
+    stateByAchievement.set(def.id, row);
+  }
+
+  const grantsByAchievement = new Map<string, AchievementGrantRow[]>();
+  for (const row of grantRows) {
+    const def = ACHIEVEMENTS_CATALOG.find((d) => d.id === row.achievement_id);
+    if (!def) continue;
+    if (!scopeMatchesRow(def, seasonId, row.season_id)) continue;
+    const list = grantsByAchievement.get(def.id) ?? [];
+    list.push(row);
+    grantsByAchievement.set(def.id, list);
+  }
+
+  const achievements = ACHIEVEMENTS_CATALOG
+    .filter((def) => (visibleIdSet ? visibleIdSet.has(def.id) : true))
+    .map((def) => {
+      const state = stateByAchievement.get(def.id);
+      const grants = grantsByAchievement.get(def.id) ?? [];
+      const highestTier = (state?.highest_tier as AchievementTier | null) ?? null;
+      return buildAchievementItemView({
+        def,
+        progress: toNum(state?.progress ?? 0),
+        highestTier,
+        unlockedAt: toIso(state?.unlocked_at),
+        grantRows: grants,
+      });
+    });
+
+  const visibleGrantRows = grantRows.filter((row) => {
+    const def = ACHIEVEMENTS_CATALOG.find((d) => d.id === row.achievement_id);
+    if (!def) return false;
+    if (!scopeMatchesRow(def, seasonId, row.season_id)) return false;
+    if (visibleIdSet && !visibleIdSet.has(def.id)) return false;
+    return true;
+  });
+  const recentGrants = visibleGrantRows.slice(0, 20).map(grantRowToView);
+  const unseenCount = visibleGrantRows.filter((row) => !toIso(row.seen_at)).length;
+
+  return {
+    profileId,
+    viewerId: viewerId ?? null,
+    canView: true,
+    privacyMode,
+    isOwner,
+    unseenCount,
+    achievements,
+    recentGrants,
+  };
+}
+
+export async function markAchievementUnlocksSeen(
+  profileId: string,
+  ids?: string[],
+  sql: DbClient = db(),
+): Promise<void> {
+  if (!hasDatabase()) return;
+  const cleanIds = (ids ?? []).filter((id): id is string => typeof id === 'string' && id.length > 0);
+
+  if (ids && cleanIds.length === 0) return;
+
+  if (!ids) {
+    await sql`
+      insert into achievement_unlock_seen (grant_id, profile_id, seen_at)
+      select g.id, ${profileId}, now()
+      from achievement_grants g
+      where g.profile_id = ${profileId}
+        and not exists (
+          select 1 from achievement_unlock_seen s where s.grant_id = g.id and s.profile_id = ${profileId}
+        )
+      on conflict (grant_id, profile_id) do update set seen_at = now()
+    `;
+    return;
+  }
+
+  await sql`
+    insert into achievement_unlock_seen (grant_id, profile_id, seen_at)
+    select g.id, ${profileId}, now()
+    from achievement_grants g
+    where g.id in ${sql(cleanIds)}
+      and g.profile_id = ${profileId}
+    on conflict (grant_id, profile_id) do update set seen_at = now()
+  `;
+}
+
+export async function setAchievementPrivacy(
+  profileId: string,
+  mode: 'public' | 'hidden' | 'showcase_only',
+  sql: DbClient = db(),
+): Promise<void> {
+  if (!hasDatabase()) return;
+  const normalized = normalizePrivacyMode(mode);
+  await sql`
+    insert into achievement_privacy (profile_id, mode, updated_at)
+    values (${profileId}, ${normalized}, now())
+    on conflict (profile_id)
+    do update set mode = excluded.mode, updated_at = now()
+  `;
+}
+
+type RecordProgressInput = {
+  profileId: string;
+  seasonId: string | null;
+  metric: string;
+  value: number;
+  absolute?: boolean;
+};
+
+type ProgressStateRow = {
+  id: string;
+  progress: number | string;
+  highest_tier: AchievementTier | null;
+};
+
+async function issueAchievementReward(
+  tx: DbClient,
+  input: {
+    grantId: string;
+    profileId: string;
+    seasonId: string | null;
+    reward: AchievementReward;
+  },
+): Promise<void> {
+  const { grantId, profileId, seasonId, reward } = input;
+
+  if (reward.kind === 'points') {
+    if (!seasonId) return;
+    const amount = Math.max(0, toNum(reward.amount ?? 0));
+    if (amount <= 0) return;
+    await tx`
+      insert into score_events (season_id, profile_id, kind, points, ref_table, ref_id)
+      values (${seasonId}, ${profileId}, 'achievement_reward', ${amount}, 'achievement_grant', ${grantId})
+      on conflict (season_id, profile_id, kind, ref_table, ref_id)
+      do update set points = excluded.points
+    `;
+    return;
+  }
+
+  if (reward.kind === 'pack' || reward.kind === 'valuable_pack') {
+    if (!seasonId) return;
+    const amount = Math.max(1, Math.floor(toNum(reward.amount ?? 1)));
+    const packRows = await tx<{ id: string }[]>`
+      select p.id
+      from packs p
+      join card_sets cs on cs.id = p.set_id
+      where p.is_active = true
+        and cs.is_active = true
+      order by case
+        when ${reward.kind} = 'valuable_pack' and cs.kind = 'club' then 0
+        when ${reward.kind} = 'pack' and cs.kind = 'national' then 0
+        else 1
+      end, p.id
+      limit 1
+    `;
+    const packId = packRows[0]?.id;
+    if (!packId) return;
+    for (let i = 0; i < amount; i += 1) {
+      // Guarded by achievement_grants unique insert in same tx; grant_index kept deterministic for this call.
+      const grantIndex = 100000 + i;
+      await tx`
+        insert into pack_grants (season_id, profile_id, pack_id, source, grant_index)
+        values (${seasonId}, ${profileId}, ${packId}, 'admin', ${grantIndex})
+      `;
+    }
+  }
+}
+
+export async function recordAchievementProgress(
+  input: RecordProgressInput,
+  sql: DbClient = db(),
+): Promise<AchievementGrantView[]> {
+  if (!hasDatabase()) return [];
+  const metric = input.metric;
+  if (typeof metric !== 'string' || metric.length === 0) return [];
+
+  const defs = ACHIEVEMENTS_CATALOG.filter((d) => d.metric === metric);
+  if (defs.length === 0) return [];
+
+  const delta = toNum(input.value);
+  const absolute = input.absolute === true;
+  const grantedViews: AchievementGrantView[] = [];
+
+  await sql.begin(async (tx) => {
+    for (const def of defs) {
+      const scopedSeasonId = scopeSeasonId(def, input.seasonId);
+      if (def.scope === 'seasonal' && !scopedSeasonId) continue;
+
+      const stateRows = await tx<ProgressStateRow[]>`
+        select id, progress, highest_tier
+        from achievement_user_state
+        where profile_id = ${input.profileId}
+          and achievement_id = ${def.id}
+          and coalesce(season_id, ${LIFETIME_SEASON_KEY}::uuid) = coalesce(${scopedSeasonId}::uuid, ${LIFETIME_SEASON_KEY}::uuid)
+        limit 1
+        for update
+      `;
+
+      const current = stateRows[0];
+      const currentProgress = toNum(current?.progress ?? 0);
+      const nextProgress = absolute ? Math.max(0, Math.floor(delta)) : Math.max(0, currentProgress + Math.floor(delta));
+
+      const thresholds = def.tiers.map((t) => t.threshold);
+      const nextHighest = highestTierForProgress(thresholds, nextProgress);
+      const currentHighest = (current?.highest_tier as AchievementTier | null) ?? null;
+      const finalHighest =
+        nextHighest && (!currentHighest || shouldReplaceTier(currentHighest, nextHighest))
+          ? nextHighest
+          : currentHighest ?? nextHighest;
+
+      if (current) {
+        await tx`
+          update achievement_user_state
+          set progress = ${nextProgress},
+              highest_tier = ${finalHighest},
+              unlocked_at = case when ${finalHighest}::text is null then unlocked_at else coalesce(unlocked_at, now()) end,
+              updated_at = now()
+          where id = ${current.id}
+        `;
+      } else {
+        await tx`
+          insert into achievement_user_state (profile_id, season_id, achievement_id, progress, highest_tier, unlocked_at, updated_at)
+          values (
+            ${input.profileId},
+            ${scopedSeasonId},
+            ${def.id},
+            ${nextProgress},
+            ${finalHighest},
+            ${finalHighest ? tx`now()` : null},
+            now()
+          )
+          on conflict (profile_id, achievement_id, coalesce(season_id, '00000000-0000-0000-0000-000000000000'::uuid))
+          do update set
+            progress = excluded.progress,
+            highest_tier = case
+              when achievement_user_state.highest_tier is null then excluded.highest_tier
+              when excluded.highest_tier is null then achievement_user_state.highest_tier
+              when case excluded.highest_tier when 'bronze' then 0 when 'silver' then 1 when 'gold' then 2 when 'diamond' then 3 else -1 end
+                 > case achievement_user_state.highest_tier when 'bronze' then 0 when 'silver' then 1 when 'gold' then 2 when 'diamond' then 3 else -1 end
+              then excluded.highest_tier
+              else achievement_user_state.highest_tier
+            end,
+            unlocked_at = coalesce(achievement_user_state.unlocked_at, excluded.unlocked_at),
+            updated_at = now()
+        `;
+      }
+
+      if (!finalHighest) continue;
+      const highestRank = tierRank(finalHighest);
+
+      for (const tierDef of def.tiers) {
+        if (tierRank(tierDef.tier) > highestRank) continue;
+        const reward = rewardForTier({ kind: def.kind, tier: tierDef.tier, catalogReward: tierDef.reward });
+        const inserted = await tx<AchievementGrantRow[]>`
+          insert into achievement_grants (
+            profile_id, season_id, achievement_id, tier, reward_kind, reward_amount, reward_note, granted_at
+          )
+          values (
+            ${input.profileId},
+            ${scopedSeasonId},
+            ${def.id},
+            ${tierDef.tier},
+            ${reward.kind},
+            ${reward.amount ?? null},
+            ${reward.note ?? null},
+            now()
+          )
+          on conflict (profile_id, achievement_id, tier, coalesce(season_id, '00000000-0000-0000-0000-000000000000'::uuid))
+          do nothing
+          returning id, profile_id, season_id, achievement_id, tier, reward_kind, reward_amount, reward_note, granted_at, null::timestamptz as seen_at
+        `;
+        const grant = inserted[0];
+        if (!grant) continue;
+
+        await issueAchievementReward(tx as unknown as DbClient, {
+          grantId: grant.id,
+          profileId: input.profileId,
+          seasonId: scopedSeasonId ?? input.seasonId,
+          reward,
+        });
+
+        grantedViews.push(grantRowToView(grant));
+      }
+    }
+  });
+
+  grantedViews.sort((a, b) => {
+    const ta = Date.parse(a.grantedAt);
+    const tb = Date.parse(b.grantedAt);
+    if (tb !== ta) return tb - ta;
+    return a.id.localeCompare(b.id);
+  });
+  return grantedViews;
+}

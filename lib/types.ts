@@ -6,6 +6,13 @@
 import type { CellKind } from '@/lib/game/board';
 import type { DiceTier } from '@/lib/game/dice';
 import type { ActiveEffect } from '@/lib/game/engine';
+import type {
+  AchievementCategory,
+  AchievementKind,
+  AchievementRewardKind,
+  AchievementScope,
+  AchievementTier,
+} from '@/lib/achievements/types';
 
 export type Role = 'admin' | 'player' | 'spectator';
 export type CardRarity = 'common' | 'rare' | 'epic' | 'legend';
@@ -334,3 +341,58 @@ export type {
   AchievementTier,
   AchievementTierDef,
 } from '@/lib/achievements/types';
+
+export type AchievementPrivacyMode = 'public' | 'hidden' | 'showcase_only';
+
+export type AchievementRewardView = {
+  kind: AchievementRewardKind;
+  amount?: number;
+  note?: string;
+};
+
+export type AchievementTierStateView = {
+  tier: AchievementTier;
+  threshold: number;
+  reward: AchievementRewardView;
+  earned: boolean;
+  earnedAt: string | null;
+};
+
+export type AchievementItemView = {
+  id: string;
+  category: AchievementCategory;
+  kind: AchievementKind;
+  scope: AchievementScope;
+  secret: boolean;
+  title: string;
+  description: string;
+  metric: string;
+  retroactive: 'yes' | 'no' | 'partial';
+  progress: number;
+  highestTier: AchievementTier | null;
+  tiers: AchievementTierStateView[];
+  unlockedAt: string | null;
+  isNew: boolean;
+};
+
+export type AchievementGrantView = {
+  id: string;
+  achievementId: string;
+  tier: AchievementTier;
+  seasonId: string | null;
+  reward: AchievementRewardView;
+  grantedAt: string;
+  seenAt: string | null;
+  isNew: boolean;
+};
+
+export type AchievementsStateView = {
+  profileId: string;
+  viewerId: string | null;
+  canView: boolean;
+  privacyMode: AchievementPrivacyMode;
+  isOwner: boolean;
+  unseenCount: number;
+  achievements: AchievementItemView[];
+  recentGrants: AchievementGrantView[];
+};

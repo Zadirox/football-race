@@ -1,4 +1,4 @@
-import type { AchievementTier } from './types';
+import type { AchievementKind, AchievementReward, AchievementTier } from './types';
 
 const TIER_ORDER: AchievementTier[] = ['bronze', 'silver', 'gold', 'diamond'];
 const TIER_RANK: Record<AchievementTier, number> = {
@@ -38,4 +38,15 @@ export function achievementGrantKey(input: {
   seasonId?: string | null;
 }): string {
   return `${input.profileId}:${input.achievementId}:${input.tier}:${input.seasonId ?? LIFETIME_SEASON_GRANT_KEY}`;
+}
+
+export function rewardForTier(input: {
+  kind: AchievementKind;
+  tier: AchievementTier;
+  catalogReward?: AchievementReward;
+}): AchievementReward {
+  if (input.kind === 'progressive' && (input.tier === 'bronze' || input.tier === 'silver')) {
+    return { kind: 'badge' };
+  }
+  return input.catalogReward ?? { kind: 'badge' };
 }

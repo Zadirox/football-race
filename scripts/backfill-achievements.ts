@@ -146,9 +146,9 @@ async function issueBackfillReward(
       join card_sets cs on cs.id = p.set_id
       where p.is_active = true and cs.is_active = true
       order by case
-        when ${reward.kind} = 'valuable_pack' and cs.kind = 'club' then 0
-        when ${reward.kind} = 'pack' and cs.kind = 'national' then 0
-        else 1
+        when cs.kind = 'club' and p.id <> '00000000-0000-0000-0000-00000000a999'::uuid then 0
+        when cs.kind = 'national' then 1
+        else 2
       end, p.id
       limit 1
     `;

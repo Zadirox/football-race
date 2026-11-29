@@ -225,6 +225,7 @@ const CLUB_ENTRIES: Entry[] = [
   { ru: 'Жирона', short: 'ЖИР', aliases: ['Girona', 'Girona FC'] },
   { ru: 'Мальорка', short: 'МЛР', aliases: ['Mallorca', 'RCD Mallorca'] },
   { ru: 'Алавес', short: 'АЛА', aliases: ['Alaves', 'Deportivo Alavés', 'Deportivo Alaves'] },
+  { ru: 'Депортиво', short: 'ДЕП', aliases: ['Deportivo', 'RC Deportivo', 'RCD La Coruna', 'RCD La Coruña', 'Deportivo La Coruna', 'Deportivo La Coruña', 'RC Deportivo La Coruna', 'RC Deportivo La Coruña', 'Deportivo de La Coruña', 'Real Club Deportivo'] },
   { ru: 'Лас-Пальмас', short: 'ЛПА', aliases: ['Las Palmas', 'UD Las Palmas'] },
   { ru: 'Реал Вальядолид', short: 'ВЛД', aliases: ['Real Valladolid', 'Valladolid'] },
   { ru: 'Кадис', short: 'КАД', aliases: ['Cadiz', 'Cádiz', 'Cádiz CF', 'Cadiz CF'] },

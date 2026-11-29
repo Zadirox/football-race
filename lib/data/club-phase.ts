@@ -286,8 +286,8 @@ export function isAllowedDomesticRosterOpponent(leagueCode: string, teamName: st
 /**
  * G1 scope check for a match in a competition.
  * - scope=all: true
- * - euro cup whitelist_only (EL/ECL): OR (either team in whitelist)
- * - domestic whitelist_only: both whitelisted OR exactly one whitelisted and other in domestic roster
+ * - whitelist_only (euro cups and domestic leagues): OR — at least one side in whitelist.
+ *   User-confirmed 2026-11-29 (option A): whitelist team matches must always be in scope.
  */
 export function isClubMatchAllowedForCompetition(
   homeName: string | null | undefined,
@@ -299,10 +299,5 @@ export function isClubMatchAllowedForCompetition(
   if (comp.scope === 'all') return true;
   const homeW = matchWhitelistClub(homeName) !== null;
   const awayW = matchWhitelistClub(awayName) !== null;
-  if (homeW && awayW) return true;
-  if (comp.kind === 'europe_cup') return homeW || awayW;
-  // domestic whitelist_only G1
-  if (homeW && !awayW) return isAllowedDomesticRosterOpponent(leagueCode, awayName);
-  if (!homeW && awayW) return isAllowedDomesticRosterOpponent(leagueCode, homeName);
-  return false;
+  return homeW || awayW;
 }

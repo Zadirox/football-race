@@ -151,11 +151,12 @@ describe('G1 club scope (domestic whitelist_only + roster)', () => {
     expect(isClubMatchAllowedForCompetition('Manchester City', 'Fulham', 'PL')).toBe(true);
   });
 
-  it('domestic: one whitelisted + unknown/garbage opponent rejected (fail-closed)', () => {
-    expect(isClubMatchAllowedForCompetition('Juventus', 'Venezia', 'SA')).toBe(false);
-    expect(isClubMatchAllowedForCompetition('Milan', 'Frosinone', 'SA')).toBe(false);
-    expect(isClubMatchAllowedForCompetition('Brighton', 'Hull City', 'PL')).toBe(false);
-    expect(isClubMatchAllowedForCompetition('Real Sociedad', 'Racing Santander', 'PD')).toBe(false);
+  it('domestic: one whitelisted + any opponent allowed (option A, 2026-11-29)', () => {
+    expect(isClubMatchAllowedForCompetition('Juventus', 'Venezia', 'SA')).toBe(true);
+    expect(isClubMatchAllowedForCompetition('Milan', 'Frosinone', 'SA')).toBe(true);
+    expect(isClubMatchAllowedForCompetition('Brighton', 'Hull City', 'PL')).toBe(true);
+    expect(isClubMatchAllowedForCompetition('Real Sociedad', 'Racing Santander', 'PD')).toBe(true);
+    expect(isClubMatchAllowedForCompetition('Deportivo', 'Barcelona', 'PD')).toBe(true);
   });
 
   it('domestic: Barça alias matches whitelist', () => {

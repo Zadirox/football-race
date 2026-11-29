@@ -323,3 +323,14 @@ export type AdminCardBonusBatchResultView = {
   playersAffected: number;
   items: CardBonusReportItemView[];
 };
+
+export type {
+  AchievementCategory,
+  AchievementDef,
+  AchievementKind,
+  AchievementReward,
+  AchievementRewardKind,
+  AchievementScope,
+  AchievementTier,
+  AchievementTierDef,
+} from '@/lib/achievements/types';

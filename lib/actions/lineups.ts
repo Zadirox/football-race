@@ -7,7 +7,7 @@ import { getViewer } from '@/lib/auth/session';
 import { hasDatabase, serverEnv } from '@/lib/env';
 import { AppError, isAppError } from '@/lib/errors';
 import { removeLineupSlot, upsertLineupSlot } from '@/lib/repo/lineups';
-import { recordAchievementProgress } from '@/lib/repo/achievements';
+import { recordAchievementProgressSafe } from '@/lib/repo/achievements';
 
 async function getActiveSeasonId(): Promise<string | null> {
   const rows = await db()<{ id: string }[]>`
@@ -56,11 +56,18 @@ export async function saveLineupSlotAction(input: unknown): Promise<LineupAction
 
     await upsertLineupSlot({ ...parsed.data, profileId: viewer.profileId, seasonId });
     if (serverEnv().achievementsEnabled) {
-      await recordAchievementProgress({
+      const [countRow] = await db()<{ n: number | string }[]>`
+        select count(*)::int as n
+        from lineup_slots
+        where profile_id = ${viewer.profileId}
+      `;
+      const totalLineupSlots = Number(countRow?.n ?? 0);
+      await recordAchievementProgressSafe({
         profileId: viewer.profileId,
         seasonId,
         metric: 'lineups_saved',
-        value: 1,
+        value: Number.isFinite(totalLineupSlots) ? totalLineupSlots : 0,
+        absolute: true,
       });
     }
     revalidatePath('/lineups');

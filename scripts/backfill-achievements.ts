@@ -7,7 +7,8 @@
  * - No auto-run. Do not run against real DB without explicit user approval.
  * - Only achievements with retroactive yes/partial are eligible in write mode.
  * - Only reliable metrics from existing data are synced; unreliable/draft metrics are skipped.
- * - Write mode inserts idempotent grant/state rows only; it does NOT auto-issue pack/point rewards to avoid accidental reward side effects. Review grants after backfill if reward issuance is needed.
+ * - B3b: Write mode may issue retroactive rewards (points/packs) idempotently when deserved by reliable data.
+ *   Reward issuance uses deterministic grant keys and conflict guards to avoid duplicates.
  *
  * Usage:
  *   npx tsx scripts/backfill-achievements.ts
@@ -111,6 +112,67 @@ async function loadReliableMetrics(sql: ReturnType<typeof postgres>, profileId: 
   return result;
 }
 
+
+async function issueBackfillReward(
+  tx: ReturnType<typeof postgres>,
+  input: { grantId: string; profileId: string; seasonId: string | null; reward: { kind: string; amount?: number; note?: string } },
+): Promise<'issued' | 'pending'> {
+  const { grantId, profileId, seasonId, reward } = input;
+  if (reward.kind === 'points') {
+    const amount = Math.max(0, Math.floor(toNum(reward.amount ?? 0)));
+    if (!seasonId || amount <= 0) {
+      await tx`update achievement_grants set reward_status='pending', reward_error=${!seasonId ? 'season_required_for_points' : 'invalid_amount'} where id=${grantId}`;
+      return 'pending';
+    }
+    await tx`
+      insert into score_events (season_id, profile_id, kind, points, ref_table, ref_id)
+      values (${seasonId}, ${profileId}, 'achievement_reward', ${amount}, 'achievement_grant', ${grantId})
+      on conflict (season_id, profile_id, kind, ref_table, ref_id)
+      do update set points = excluded.points
+    `;
+    await tx`update achievement_grants set reward_status='issued', reward_issued_at=now(), reward_error=null where id=${grantId}`;
+    return 'issued';
+  }
+
+  if (reward.kind === 'pack' || reward.kind === 'valuable_pack') {
+    if (!seasonId) {
+      await tx`update achievement_grants set reward_status='pending', reward_error='season_required_for_pack_reward' where id=${grantId}`;
+      return 'pending';
+    }
+    const amount = Math.max(1, Math.floor(toNum(reward.amount ?? 1)));
+    const packRows = await tx<{ id: string }[]>`
+      select p.id
+      from packs p
+      join card_sets cs on cs.id = p.set_id
+      where p.is_active = true and cs.is_active = true
+      order by case
+        when ${reward.kind} = 'valuable_pack' and cs.kind = 'club' then 0
+        when ${reward.kind} = 'pack' and cs.kind = 'national' then 0
+        else 1
+      end, p.id
+      limit 1
+    `;
+    const packId = packRows[0]?.id;
+    if (!packId) {
+      await tx`update achievement_grants set reward_status='pending', reward_error='no_active_pack_available' where id=${grantId}`;
+      return 'pending';
+    }
+    for (let i = 0; i < amount; i += 1) {
+      await tx`
+        insert into pack_grants (season_id, profile_id, pack_id, source, grant_index, reward_ref_id)
+        values (${seasonId}, ${profileId}, ${packId}, 'admin', ${i}, ${grantId}::uuid)
+        on conflict (reward_ref_id, grant_index) where reward_ref_id is not null
+        do nothing
+      `;
+    }
+    await tx`update achievement_grants set reward_status='issued', reward_issued_at=now(), reward_error=null where id=${grantId}`;
+    return 'issued';
+  }
+
+  await tx`update achievement_grants set reward_status='issued', reward_issued_at=now(), reward_error=null where id=${grantId}`;
+  return 'issued';
+}
+
 async function backfillProfile(sql: ReturnType<typeof postgres>, profileId: string, seasonId: string, write: boolean): Promise<number> {
   const metrics = await loadReliableMetrics(sql, profileId, seasonId);
   let newGrants = 0;
@@ -162,7 +224,18 @@ async function backfillProfile(sql: ReturnType<typeof postgres>, profileId: stri
           insert into achievement_user_state (profile_id, season_id, achievement_id, progress, highest_tier, unlocked_at, updated_at)
           values (${profileId}, ${scopedSeasonId}, ${def.id}, ${Math.max(0, Math.floor(value))}, ${highest}, ${highest ? sql`now()` : null}, now())
           on conflict (profile_id, achievement_id, coalesce(season_id, '00000000-0000-0000-0000-000000000000'::uuid))
-          do update set progress = excluded.progress, updated_at = now()
+          do update set
+            progress = excluded.progress,
+            highest_tier = case
+              when achievement_user_state.highest_tier is null then excluded.highest_tier
+              when excluded.highest_tier is null then achievement_user_state.highest_tier
+              when case excluded.highest_tier when 'bronze' then 0 when 'silver' then 1 when 'gold' then 2 when 'diamond' then 3 else -1 end
+                 > case achievement_user_state.highest_tier when 'bronze' then 0 when 'silver' then 1 when 'gold' then 2 when 'diamond' then 3 else -1 end
+              then excluded.highest_tier
+              else achievement_user_state.highest_tier
+            end,
+            unlocked_at = coalesce(achievement_user_state.unlocked_at, excluded.unlocked_at),
+            updated_at = now()
         `;
       }
 
@@ -171,14 +244,48 @@ async function backfillProfile(sql: ReturnType<typeof postgres>, profileId: stri
       for (const tierDef of def.tiers) {
         if (tierRank(tierDef.tier) > highestRank) continue;
         const reward = tierDef.reward;
+        const initialRewardStatus: 'issued' | 'pending' =
+          reward.kind === 'points' || reward.kind === 'pack' || reward.kind === 'valuable_pack' ? 'pending' : 'issued';
         const inserted = await tx<{ id: string }[]>`
-          insert into achievement_grants (profile_id, season_id, achievement_id, tier, reward_kind, reward_amount, reward_note, granted_at)
-          values (${profileId}, ${scopedSeasonId}, ${def.id}, ${tierDef.tier}, ${reward.kind}, ${reward.amount ?? null}, ${reward.note ?? null}, now())
+          insert into achievement_grants (profile_id, season_id, achievement_id, tier, reward_kind, reward_amount, reward_note, granted_at, reward_status)
+          values (${profileId}, ${scopedSeasonId}, ${def.id}, ${tierDef.tier}, ${reward.kind}, ${reward.amount ?? null}, ${reward.note ?? null}, now(), ${initialRewardStatus})
           on conflict (profile_id, achievement_id, tier, coalesce(season_id, '00000000-0000-0000-0000-000000000000'::uuid))
           do nothing
           returning id
         `;
-        if (inserted[0]) newGrants += 1;
+        if (inserted[0]) {
+          newGrants += 1;
+          await issueBackfillReward(tx as any, {
+            grantId: inserted[0].id,
+            profileId,
+            seasonId: scopedSeasonId ?? seasonId,
+            reward,
+          });
+        }
+      }
+    });
+  }
+
+  // B1b/B3b: reconcile pending reward grants for this profile (idempotent).
+  if (write) {
+    await sql.begin(async (tx) => {
+      const pending = await tx<{ id: string; profile_id: string; season_id: string | null; reward_kind: string; reward_amount: number | string | null }[]>`
+        select id, profile_id, season_id, reward_kind, reward_amount
+        from achievement_grants
+        where profile_id = ${profileId}
+          and (season_id is null or season_id = ${seasonId})
+          and reward_status = 'pending'
+          and reward_kind in ('pack', 'valuable_pack', 'points')
+        order by granted_at asc
+        limit 50
+      `;
+      for (const row of pending) {
+        await issueBackfillReward(tx as any, {
+          grantId: row.id,
+          profileId: row.profile_id,
+          seasonId: row.season_id ?? seasonId,
+          reward: { kind: row.reward_kind, amount: row.reward_amount == null ? undefined : toNum(row.reward_amount) },
+        });
       }
     });
   }
@@ -200,7 +307,7 @@ async function main(): Promise<void> {
   console.log(`[achievements-backfill] reliable metrics: ${RELIABLE_METRICS.join(', ')}`);
   console.log('[achievements-backfill] retroactive: yes/partial only');
   console.warn(
-    '[achievements-backfill] WARNING: this script inserts idempotent achievement grant/state rows only. It does NOT issue pack/point reward side effects. If retroactive rewards are required, run a separate deliberate, idempotent reward issuance step after review.',
+    '[achievements-backfill] B3b: write mode will issue retroactive rewards idempotently (points/pack grants) for newly inserted achievement grants.',
   );
 
   try {
@@ -223,9 +330,7 @@ async function main(): Promise<void> {
     }
     console.log(`[achievements-backfill] done total=${total} ${isWrite ? 'newGrants' : 'potentialTierReaches'}`);
     if (isWrite) {
-      console.warn(
-        '[achievements-backfill] WRITE COMPLETE: grant/state rows may exist without pack/point reward side effects. Review grants before any reward issuance.',
-      );
+      console.warn('[achievements-backfill] WRITE COMPLETE: idempotent retroactive reward issuance attempted for inserted grants. Review logs/DB for pending rewards.');
     }
   } finally {
     await sql.end({ timeout: 5 });

@@ -40,10 +40,12 @@ describe('achievements ui helpers', () => {
     expect(visibleAchievementsForPrivacy(items, 'hidden')).toEqual([]);
   });
 
-  it('shows achievements for public and showcase_only in owner/view model', () => {
+  it('filters achievements safely by privacy mode', () => {
     const items = [makeItem({ id: 'p1' }), makeItem({ id: 'p2', secret: true, highestTier: null })];
     expect(visibleAchievementsForPrivacy(items, 'public')).toHaveLength(2);
-    expect(visibleAchievementsForPrivacy(items, 'showcase_only')).toHaveLength(2);
+    expect(visibleAchievementsForPrivacy(items, 'hidden')).toEqual([]);
+    expect(visibleAchievementsForPrivacy(items, 'showcase_only')).toEqual([]);
+    expect(visibleAchievementsForPrivacy(items, 'showcase_only', ['p2'])).toEqual([items[1]]);
   });
 
   it('treats gold/diamond and rare secret unlocks as big celebration', () => {

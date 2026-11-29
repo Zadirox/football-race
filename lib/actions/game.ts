@@ -62,7 +62,7 @@ import {
 import { getActiveClubPack, getActiveNationalPack, grantNationalPack } from '@/lib/repo/cards';
 import { parseOptions } from '@/lib/repo/mappers';
 import { loadMatchdayPredictions } from '@/lib/repo/season';
-import { recordAchievementProgress } from '@/lib/repo/achievements';
+import { recordAchievementProgressSafe } from '@/lib/repo/achievements';
 
 export type RollResult = {
   base: number;
@@ -1361,14 +1361,14 @@ export async function submitAnswerAction(input: {
 
       const wasInserted = upsertRows[0]?.inserted === true;
       if (wasInserted && serverEnv().achievementsEnabled) {
-        await recordAchievementProgress(
+        await recordAchievementProgressSafe(
           {
             profileId: viewer.profileId,
             seasonId: question.season_id,
             metric: 'predictions_made',
             value: 1,
           },
-          tx as unknown as Parameters<typeof recordAchievementProgress>[1],
+          tx as unknown as Parameters<typeof recordAchievementProgressSafe>[1],
         );
       }
     });

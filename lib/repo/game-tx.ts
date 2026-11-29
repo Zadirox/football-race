@@ -28,7 +28,7 @@ import {
 import { keptEffects } from '@/lib/game/roll';
 import { serverEnv } from '@/lib/env';
 import { getActiveNationalPack, grantNationalPack } from '@/lib/repo/cards';
-import { recordAchievementProgress } from '@/lib/repo/achievements';
+import { recordAchievementProgressSafe } from '@/lib/repo/achievements';
 import type { ActivityView } from '@/lib/types';
 
 export { LAST_CELL };
@@ -396,20 +396,20 @@ export async function moveAndResolve(
   }
 
   if (serverEnv().achievementsEnabled) {
-    await recordAchievementProgress(
+    await recordAchievementProgressSafe(
       { profileId: ctx.profileId, seasonId: ctx.seasonId, metric: 'board_moves', value: 1 },
-      tx as unknown as Parameters<typeof recordAchievementProgress>[1],
+      tx as unknown as Parameters<typeof recordAchievementProgressSafe>[1],
     );
     if (finalState.position >= LAST_CELL) {
-      await recordAchievementProgress(
+      await recordAchievementProgressSafe(
         { profileId: ctx.profileId, seasonId: ctx.seasonId, metric: 'season_finished', value: 1, absolute: true },
-        tx as unknown as Parameters<typeof recordAchievementProgress>[1],
+        tx as unknown as Parameters<typeof recordAchievementProgressSafe>[1],
       );
     }
     if (mechanic(code)?.polarity === 'trap') {
-      await recordAchievementProgress(
+      await recordAchievementProgressSafe(
         { profileId: ctx.profileId, seasonId: ctx.seasonId, metric: 'risk_cells_landed', value: 1 },
-        tx as unknown as Parameters<typeof recordAchievementProgress>[1],
+        tx as unknown as Parameters<typeof recordAchievementProgressSafe>[1],
       );
     }
   }

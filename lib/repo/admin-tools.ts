@@ -33,7 +33,7 @@ import { expiryDecision, isExpirableKind } from '@/lib/game/pending-expiry';
 import { CLUB_PACK_ID, getActiveClubPack, getActiveNationalPack, grantNationalPack, NATIONAL_PACK_ID } from '@/lib/repo/cards';
 import { closePending, lockAnyPending, lockPlayer, logActivity, persistState } from '@/lib/repo/game-tx';
 import { applyExpiryDecision } from '@/lib/repo/pending';
-import { recordAchievementProgress } from '@/lib/repo/achievements';
+import { recordAchievementProgressSafe } from '@/lib/repo/achievements';
 
 export type AdminPendingView = {
   id: string;
@@ -422,14 +422,14 @@ export async function awardManualLineupBonus(
         do update set points = excluded.points
       `;
       if (serverEnv().achievementsEnabled && !before?.awarded) {
-        await recordAchievementProgress(
+        await recordAchievementProgressSafe(
           {
             profileId: slot.profile_id,
             seasonId: slot.season_id,
             metric: 'lineup_bonuses_received',
             value: 1,
           },
-          tx as unknown as Parameters<typeof recordAchievementProgress>[1],
+          tx as unknown as Parameters<typeof recordAchievementProgressSafe>[1],
         );
       }
     } else {
@@ -681,14 +681,14 @@ export async function submitManualLineupBonusBatch(
           do update set points = excluded.points
         `;
         if (serverEnv().achievementsEnabled && !before?.awarded) {
-          await recordAchievementProgress(
+          await recordAchievementProgressSafe(
             {
               profileId: slot.profile_id,
               seasonId: slot.season_id,
               metric: 'lineup_bonuses_received',
               value: 1,
             },
-            tx as unknown as Parameters<typeof recordAchievementProgress>[1],
+            tx as unknown as Parameters<typeof recordAchievementProgressSafe>[1],
           );
         }
       } else {

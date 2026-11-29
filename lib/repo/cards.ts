@@ -10,7 +10,7 @@ import {
   type CardRarity,
   type RarityOdds,
 } from '@/lib/game/cards';
-import { recordAchievementProgress } from '@/lib/repo/achievements';
+import { recordAchievementProgressSafe } from '@/lib/repo/achievements';
 import type {
   CardSetKind,
   OwnedCardView,
@@ -542,7 +542,7 @@ async function openPackGrantOnce(opts: {
       `;
 
       if (serverEnv().achievementsEnabled) {
-        await recordAchievementProgress(
+        await recordAchievementProgressSafe(
           { profileId: opts.profileId, seasonId: opts.seasonId, metric: 'packs_opened', value: 1 },
           client,
         );
@@ -595,17 +595,17 @@ async function openPackGrantOnce(opts: {
     `;
 
     if (serverEnv().achievementsEnabled) {
-      await recordAchievementProgress(
+      await recordAchievementProgressSafe(
         { profileId: opts.profileId, seasonId: opts.seasonId, metric: 'packs_opened', value: 1 },
         client,
       );
-      await recordAchievementProgress(
+      await recordAchievementProgressSafe(
         { profileId: opts.profileId, seasonId: opts.seasonId, metric: 'cards_collected', value: picks.length },
         client,
       );
       const epicLegendCount = picks.filter((p) => p.template.rarity === 'epic' || p.template.rarity === 'legend').length;
       if (epicLegendCount > 0) {
-        await recordAchievementProgress(
+        await recordAchievementProgressSafe(
           {
             profileId: opts.profileId,
             seasonId: opts.seasonId,

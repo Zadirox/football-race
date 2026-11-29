@@ -46,7 +46,7 @@ function AchievementCard({ item }: { item: AchievementItemView }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'flex-start' }}>
         <div style={{ minWidth: 0 }}>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 4 }}>
-            <h3 className="card__title" style={{ margin: 0 }}>{lockedSecret ? 'Секретное достижение' : item.title}</h3>
+            <h3 className="card__title" style={{ margin: 0 }}>{item.title}</h3>
             {earned ? <span className={`chip ${item.highestTier ? TIER_CHIP_CLASS[item.highestTier] : 'chip--muted'}`}>{item.highestTier ? TIER_LABELS[item.highestTier] : 'Получено'}</span> : <span className="chip chip--muted">Не получено</span>}
             {item.isNew ? <span className="chip chip--positive">Новое</span> : null}
           </div>
@@ -56,43 +56,53 @@ function AchievementCard({ item }: { item: AchievementItemView }) {
           </div>
         </div>
         <div style={{ fontSize: 24, lineHeight: 1 }} aria-hidden="true">
-          {lockedSecret ? '🔒' : earned ? '🏅' : '🎯'}
+          {lockedSecret ? '🔒' : earned ? '🏆' : '○'}
         </div>
       </div>
 
       <p className="card__text" style={{ margin: 0 }}>
-        {lockedSecret ? 'Условие откроется после получения.' : item.description}
+        {item.description}
       </p>
 
-      <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12, opacity: 0.8, marginBottom: 6 }}>
-          <span>Прогресс</span>
-          <span>{progressLabel}</span>
-        </div>
-        <div style={{ height: 10, borderRadius: 999, background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
-          <div
-            style={{
-              width: `${progressPct}%`,
-              height: '100%',
-              background: earned ? 'var(--lime, #c8f25a)' : 'rgba(255,255,255,0.55)',
-              transition: 'width 180ms ease',
-            }}
-          />
-        </div>
-      </div>
+      {!lockedSecret ? (
+        <>
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12, opacity: 0.8, marginBottom: 6 }}>
+              <span>Прогресс</span>
+              <span>{progressLabel}</span>
+            </div>
+            <div style={{ height: 10, borderRadius: 999, background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
+              <div
+                style={{
+                  width: `${progressPct}%`,
+                  height: '100%',
+                  background: earned ? 'var(--lime, #c8f25a)' : 'rgba(255,255,255,0.55)',
+                  transition: 'width 180ms ease',
+                }}
+              />
+            </div>
+          </div>
 
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-        {item.tiers.map((tier) => (
-          <span
-            key={tier.tier}
-            className={`chip ${tier.earned ? TIER_CHIP_CLASS[tier.tier] : 'chip--muted'}`}
-            title={tier.earned && tier.earnedAt ? `Получено: ${new Date(tier.earnedAt).toLocaleString('ru-RU')}` : `Порог: ${tier.threshold}`}
-            style={!tier.earned ? { opacity: 0.55 } : undefined}
-          >
-            {TIER_LABELS[tier.tier]} {tier.threshold}
-          </span>
-        ))}
-      </div>
+          {item.tiers.length > 0 ? (
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {item.tiers.map((tier) => (
+                <span
+                  key={tier.tier}
+                  className={`chip ${tier.earned ? TIER_CHIP_CLASS[tier.tier] : 'chip--muted'}`}
+                  title={tier.earned && tier.earnedAt ? `Получено: ${new Date(tier.earnedAt).toLocaleString('ru-RU')}` : `Порог: ${tier.threshold}`}
+                  style={!tier.earned ? { opacity: 0.55 } : undefined}
+                >
+                  {TIER_LABELS[tier.tier]} {tier.threshold}
+                </span>
+              ))}
+            </div>
+          ) : null}
+        </>
+      ) : (
+        <div className="card__meta" style={{ opacity: 0.75 }}>
+          Условие и прогресс скрыты до получения.
+        </div>
+      )}
     </article>
   );
 }
@@ -117,7 +127,7 @@ export function AchievementsScreen({ initialState }: Props) {
   }
 
   if (totalCount === 0) {
-    return <EmptyState title="Пока нет достижений" text="Достижения появятся здесь, когда система будет активна." />;
+    return <EmptyState title="Нет достижений" text="Достижения появятся позже, когда начнётся активность." />;
   }
 
   return (
@@ -131,7 +141,7 @@ export function AchievementsScreen({ initialState }: Props) {
         <div className="stat">
           <div className="stat__label">Новые</div>
           <div className="stat__value">{initialState.unseenCount}</div>
-          <div className="card__meta">непросмотренных</div>
+          <div className="card__meta">не просмотрены</div>
         </div>
         <div className="stat">
           <div className="stat__label">Приватность</div>

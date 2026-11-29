@@ -47,8 +47,13 @@ export function groupAchievementsByCategory(items: AchievementItemView[]): Achie
 export function visibleAchievementsForPrivacy(
   items: AchievementItemView[],
   privacyMode: AchievementPrivacyMode,
+  showcaseAchievementIds?: readonly string[] | null,
 ): AchievementItemView[] {
   if (privacyMode === 'hidden') return [];
+  if (privacyMode === 'showcase_only') {
+    const allowed = new Set((showcaseAchievementIds ?? []).filter((id): id is string => typeof id === 'string' && id.length > 0));
+    return items.filter((item) => allowed.has(item.id));
+  }
   return items;
 }
 

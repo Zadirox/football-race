@@ -70,7 +70,17 @@ const CLUB_CRESTS: Record<string, string> = {
   'тоттенхэм': '/crests/tottenham.png',
 };
 
-const BG_TRACKS = ['/sounds/packs/bg/bg-1.mp3', '/sounds/packs/bg/bg-2.mp3'];
+const BG_TRACKS = [
+  '/sounds/packs/bg/bg-1.mp3',
+  '/sounds/packs/bg/bg-2.mp3',
+  '/sounds/packs/bg/bg-3.mp3',
+  '/sounds/packs/bg/bg-4.mp3',
+  '/sounds/packs/bg/bg-5.mp3',
+  '/sounds/packs/bg/bg-6.mp3',
+  '/sounds/packs/bg/bg-7.mp3',
+  '/sounds/packs/bg/bg-8.mp3',
+  '/sounds/packs/bg/bg-9.mp3',
+];
 const REVEAL_SOUNDS: Record<CardRarity, string[]> = {
   common: [
     '/sounds/packs/reveal/common/baby-laughing-meme.mp3',

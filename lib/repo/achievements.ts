@@ -504,7 +504,7 @@ async function issueAchievementReward(
     }
     for (let i = 0; i < amount; i += 1) {
       // I2: deterministic idempotent guard keyed by achievement grant.
-      const grantIndex = i;
+      const grantIndex = i + 1;
       await tx`
         insert into pack_grants (season_id, profile_id, pack_id, source, grant_index, reward_ref_id)
         values (${seasonId}, ${profileId}, ${packId}, 'admin', ${grantIndex}, ${grantId}::uuid)

@@ -1,4 +1,5 @@
 import { db } from '@/lib/db';
+import { serverEnv } from '@/lib/env';
 import { AppError, isAppError } from '@/lib/errors';
 import {
   CLUB_BONUS_SECOND_CHANCE,
@@ -9,6 +10,7 @@ import {
   type CardRarity,
   type RarityOdds,
 } from '@/lib/game/cards';
+import { recordAchievementProgress } from '@/lib/repo/achievements';
 import type {
   CardSetKind,
   OwnedCardView,
@@ -535,6 +537,12 @@ async function openPackGrantOnce(opts: {
            where id = ${grant.id}
         `;
       }
+      if (serverEnv().achievementsEnabled) {
+        await recordAchievementProgress(
+          { profileId: opts.profileId, seasonId: opts.seasonId, metric: 'packs_opened', value: 1 },
+          client,
+        );
+      }
       return await resolveOpenedGrantResult(client, grant.id);
     }
 
@@ -581,6 +589,29 @@ async function openPackGrantOnce(opts: {
          set opened_at = coalesce(opened_at, now()), opened_opening_id = coalesce(opened_opening_id, ${opening.id}::uuid)
        where id = ${grant.id}
     `;
+
+    if (serverEnv().achievementsEnabled) {
+      await recordAchievementProgress(
+        { profileId: opts.profileId, seasonId: opts.seasonId, metric: 'packs_opened', value: 1 },
+        client,
+      );
+      await recordAchievementProgress(
+        { profileId: opts.profileId, seasonId: opts.seasonId, metric: 'cards_collected', value: picks.length },
+        client,
+      );
+      const epicLegendCount = picks.filter((p) => p.template.rarity === 'epic' || p.template.rarity === 'legend').length;
+      if (epicLegendCount > 0) {
+        await recordAchievementProgress(
+          {
+            profileId: opts.profileId,
+            seasonId: opts.seasonId,
+            metric: 'epic_legend_cards_obtained',
+            value: epicLegendCount,
+          },
+          client,
+        );
+      }
+    }
 
     return await resolveOpenedGrantResult(client, grant.id);
   });

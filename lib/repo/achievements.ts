@@ -362,6 +362,8 @@ type RecordProgressInput = {
   metric: string;
   value: number;
   absolute?: boolean;
+  /** When set, only achievements whose retroactive flag is in this list are considered. */
+  retroactiveAllow?: ReadonlyArray<AchievementDef['retroactive']>;
 };
 
 type ProgressStateRow = {
@@ -431,7 +433,11 @@ export async function recordAchievementProgress(
   const metric = input.metric;
   if (typeof metric !== 'string' || metric.length === 0) return [];
 
-  const defs = ACHIEVEMENTS_CATALOG.filter((d) => d.metric === metric);
+  let defs = ACHIEVEMENTS_CATALOG.filter((d) => d.metric === metric);
+  if (input.retroactiveAllow) {
+    const allowed = new Set(input.retroactiveAllow);
+    defs = defs.filter((d) => allowed.has(d.retroactive));
+  }
   if (defs.length === 0) return [];
 
   const delta = toNum(input.value);
@@ -548,4 +554,165 @@ export async function recordAchievementProgress(
     return a.id.localeCompare(b.id);
   });
   return grantedViews;
+}
+
+type AbsoluteMetric = { metric: string; value: number; seasonId: string | null };
+
+async function loadReliableAbsoluteMetrics(
+  profileId: string,
+  seasonId: string | null,
+  sql: DbClient,
+): Promise<AbsoluteMetric[]> {
+  const [counts] = await sql<
+    Array<{
+      predictions_made: number | string;
+      correct_answers: number | string;
+      exact_score_hits: number | string;
+      matchdays_participated: number | string;
+      active_matchdays: number | string;
+      board_moves: number | string;
+      packs_opened: number | string;
+      cards_collected: number | string;
+      epic_legend_cards_obtained: number | string;
+      lineups_saved: number | string;
+      lineup_bonuses_received: number | string;
+      season_finished: number | string;
+    }>
+  >`
+    select
+      (select count(*) from answers a where a.profile_id = ${profileId}) as predictions_made,
+      (select count(*) from answers a where a.profile_id = ${profileId} and a.is_correct = true) as correct_answers,
+      (
+        select count(*)
+        from answers a
+        join questions q on q.id = a.question_id
+        where a.profile_id = ${profileId}
+          and a.is_correct = true
+          and q.kind = 'exact_score'
+      ) as exact_score_hits,
+      (
+        select count(distinct q.matchday_id)
+        from answers a
+        join questions q on q.id = a.question_id
+        where a.profile_id = ${profileId}
+      ) as matchdays_participated,
+      (
+        select count(distinct q.matchday_id)
+        from answers a
+        join questions q on q.id = a.question_id
+        where a.profile_id = ${profileId}
+      ) as active_matchdays,
+      (
+        select count(*)
+        from cell_events ce
+        where ce.profile_id = ${profileId}
+          and ce.roll_id is not null
+      ) as board_moves,
+      (
+        select count(*)
+        from pack_grants pg
+        where pg.profile_id = ${profileId}
+          and pg.opened_at is not null
+      ) as packs_opened,
+      (
+        select count(*)
+        from card_instances ci
+        where ci.owner_id = ${profileId}
+      ) as cards_collected,
+      (
+        select count(*)
+        from card_instances ci
+        join cards c on c.id = ci.card_id
+        where ci.owner_id = ${profileId}
+          and c.rarity in ('epic', 'legend')
+      ) as epic_legend_cards_obtained,
+      (select count(*) from lineup_slots ls where ls.profile_id = ${profileId}) as lineups_saved,
+      (
+        select count(*)
+        from lineup_card_results lcr
+        where lcr.profile_id = ${profileId}
+          and lcr.awarded = true
+      ) as lineup_bonuses_received,
+      (
+        select count(*)
+        from season_players sp
+        where sp.profile_id = ${profileId}
+          and sp.season_id = ${seasonId}
+          and sp.finished_at is not null
+      ) as season_finished
+  `;
+
+  const c = counts ?? {
+    predictions_made: 0,
+    correct_answers: 0,
+    exact_score_hits: 0,
+    matchdays_participated: 0,
+    active_matchdays: 0,
+    board_moves: 0,
+    packs_opened: 0,
+    cards_collected: 0,
+    epic_legend_cards_obtained: 0,
+    lineups_saved: 0,
+    lineup_bonuses_received: 0,
+    season_finished: 0,
+  };
+
+  return [
+    { metric: 'predictions_made', value: toNum(c.predictions_made), seasonId },
+    { metric: 'correct_answers', value: toNum(c.correct_answers), seasonId },
+    { metric: 'exact_score_hits', value: toNum(c.exact_score_hits), seasonId },
+    { metric: 'matchdays_participated', value: toNum(c.matchdays_participated), seasonId },
+    { metric: 'active_matchdays', value: toNum(c.active_matchdays), seasonId },
+    { metric: 'board_moves', value: toNum(c.board_moves), seasonId },
+    { metric: 'packs_opened', value: toNum(c.packs_opened), seasonId },
+    { metric: 'cards_collected', value: toNum(c.cards_collected), seasonId },
+    { metric: 'epic_legend_cards_obtained', value: toNum(c.epic_legend_cards_obtained), seasonId },
+    { metric: 'lineups_saved', value: toNum(c.lineups_saved), seasonId },
+    { metric: 'lineup_bonuses_received', value: toNum(c.lineup_bonuses_received), seasonId },
+    { metric: 'season_finished', value: toNum(c.season_finished), seasonId },
+  ];
+}
+
+export async function syncReliableAchievementMetricsForProfile(
+  profileId: string,
+  seasonId: string | null,
+  sql: DbClient = db(),
+  options?: { retroactiveAllow?: ReadonlyArray<AchievementDef['retroactive']> },
+): Promise<AchievementGrantView[]> {
+  if (!hasDatabase()) return [];
+  const metrics = await loadReliableAbsoluteMetrics(profileId, seasonId, sql);
+  const grants: AchievementGrantView[] = [];
+  for (const m of metrics) {
+    const next = await recordAchievementProgress(
+      {
+        profileId,
+        seasonId: m.seasonId,
+        metric: m.metric,
+        value: m.value,
+        absolute: true,
+        ...(options?.retroactiveAllow ? { retroactiveAllow: options.retroactiveAllow } : {}),
+      },
+      sql,
+    );
+    grants.push(...next);
+  }
+  return grants;
+}
+
+export async function syncResolvedMatchdayAchievementMetrics(
+  matchdayId: string,
+  seasonId: string | null,
+  sql: DbClient = db(),
+  options?: { retroactiveAllow?: ReadonlyArray<AchievementDef['retroactive']> },
+): Promise<void> {
+  if (!hasDatabase()) return;
+  const profileRows = await sql<{ profile_id: string }[]>`
+    select distinct a.profile_id
+    from answers a
+    join questions q on q.id = a.question_id
+    where q.matchday_id = ${matchdayId}
+  `;
+  for (const row of profileRows) {
+    await syncReliableAchievementMetricsForProfile(row.profile_id, seasonId, sql, options);
+  }
 }

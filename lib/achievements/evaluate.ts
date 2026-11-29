@@ -50,3 +50,22 @@ export function rewardForTier(input: {
   }
   return input.catalogReward ?? { kind: 'badge' };
 }
+
+const EVENT_METRIC_MAP: Record<string, string> = {
+  prediction_submitted: 'predictions_made',
+  pack_opened: 'packs_opened',
+  board_move: 'board_moves',
+  lineup_saved: 'lineups_saved',
+  lineup_bonus_received: 'lineup_bonuses_received',
+  matchday_participated: 'matchdays_participated',
+  correct_answer: 'correct_answers',
+  exact_score_hit: 'exact_score_hits',
+  season_finished: 'season_finished',
+  active_matchday: 'active_matchdays',
+  cards_collected: 'cards_collected',
+  epic_legend_cards_obtained: 'epic_legend_cards_obtained',
+};
+
+export function metricForEvent(event: string): string | undefined {
+  return EVENT_METRIC_MAP[event];
+}

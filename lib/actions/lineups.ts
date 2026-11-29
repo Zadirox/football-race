@@ -7,6 +7,7 @@ import { getViewer } from '@/lib/auth/session';
 import { hasDatabase, serverEnv } from '@/lib/env';
 import { AppError, isAppError } from '@/lib/errors';
 import { removeLineupSlot, upsertLineupSlot } from '@/lib/repo/lineups';
+import { recordAchievementProgress } from '@/lib/repo/achievements';
 
 async function getActiveSeasonId(): Promise<string | null> {
   const rows = await db()<{ id: string }[]>`
@@ -54,6 +55,14 @@ export async function saveLineupSlotAction(input: unknown): Promise<LineupAction
     if (!seasonId) throw new AppError('CONFIG_MISSING', 'Нет активного сезона');
 
     await upsertLineupSlot({ ...parsed.data, profileId: viewer.profileId, seasonId });
+    if (serverEnv().achievementsEnabled) {
+      await recordAchievementProgress({
+        profileId: viewer.profileId,
+        seasonId,
+        metric: 'lineups_saved',
+        value: 1,
+      });
+    }
     revalidatePath('/lineups');
     revalidatePath('/collection');
     return { ok: true, message: 'Состав сохранён' };

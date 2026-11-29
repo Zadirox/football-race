@@ -18,6 +18,7 @@ import { syncWindow } from '@/lib/data/sync-window';
 import { isAppError } from '@/lib/errors';
 import { grantPacksForResolvedMatchday } from '@/lib/repo/cards-grants';
 import { evaluateCoachContractsForMatchday } from '@/lib/repo/coach-contracts';
+import { syncResolvedMatchdayAchievementMetrics } from '@/lib/repo/achievements';
 import { CLUB_COMPETITIONS, CLUB_COMPETITION_BY_LEAGUE_CODE, isClubMatchAllowedForCompetition } from '@/lib/data/club-phase';
 import {
   allMatchesFinal,
@@ -1840,6 +1841,14 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
         await sql`update matchdays set resolved_at = null where id = ${mdId} and resolved_at is not null`;
         await sql`select public.rpc_resolve_matchday(${mdId}::uuid)`;
         try { await evaluateCoachContractsForMatchday(mdId, sql); } catch (e) { errors.push(`coach-contracts:${mdId}:${e instanceof Error ? e.message : String(e)}`); }
+        try {
+          if (serverEnv().achievementsEnabled) {
+            const [md] = await sql<{ season_id: string }[]>`select season_id from matchdays where id = ${mdId} limit 1`;
+            await syncResolvedMatchdayAchievementMetrics(mdId, md?.season_id ?? null, sql);
+          }
+        } catch (e) {
+          errors.push(`achievements:${mdId}:${e instanceof Error ? e.message : String(e)}`);
+        }
       }
     } catch (error) {
       errors.push(`regrade: ${error instanceof Error ? error.message : String(error)}`);
@@ -2004,6 +2013,15 @@ export async function advanceMatchdays(now = new Date()): Promise<AdvanceReport>
         } catch (error) {
           report.errors.push(
             `${day.id}: coach contracts failed: ${error instanceof Error ? error.message : String(error)}`,
+          );
+        }
+        try {
+          if (serverEnv().achievementsEnabled) {
+            await syncResolvedMatchdayAchievementMetrics(day.id, day.season_id, sql);
+          }
+        } catch (error) {
+          report.errors.push(
+            `${day.id}: achievement sync failed: ${error instanceof Error ? error.message : String(error)}`,
           );
         }
       } else {

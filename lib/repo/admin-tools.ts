@@ -22,7 +22,7 @@ import type {
   RoleChangeInput,
 } from '@/lib/actions/admin-schemas';
 import { db } from '@/lib/db';
-import { hasDatabase } from '@/lib/env';
+import { hasDatabase, serverEnv } from '@/lib/env';
 import { AppError } from '@/lib/errors';
 import { LINEUP_POINTS, type CardRarity } from '@/lib/game/cards';
 import { computeBonusPoints, normalizeBatchDecision, shouldCreateCorrectionEntry } from '@/lib/game/card-bonus-batch';
@@ -33,6 +33,7 @@ import { expiryDecision, isExpirableKind } from '@/lib/game/pending-expiry';
 import { CLUB_PACK_ID, getActiveClubPack, getActiveNationalPack, grantNationalPack, NATIONAL_PACK_ID } from '@/lib/repo/cards';
 import { closePending, lockAnyPending, lockPlayer, logActivity, persistState } from '@/lib/repo/game-tx';
 import { applyExpiryDecision } from '@/lib/repo/pending';
+import { recordAchievementProgress } from '@/lib/repo/achievements';
 
 export type AdminPendingView = {
   id: string;
@@ -420,6 +421,17 @@ export async function awardManualLineupBonus(
         on conflict (season_id, profile_id, kind, ref_table, ref_id)
         do update set points = excluded.points
       `;
+      if (serverEnv().achievementsEnabled && !before?.awarded) {
+        await recordAchievementProgress(
+          {
+            profileId: slot.profile_id,
+            seasonId: slot.season_id,
+            metric: 'lineup_bonuses_received',
+            value: 1,
+          },
+          tx as unknown as Parameters<typeof recordAchievementProgress>[1],
+        );
+      }
     } else {
       await tx`
         insert into lineup_card_results (
@@ -668,6 +680,17 @@ export async function submitManualLineupBonusBatch(
           on conflict (season_id, profile_id, kind, ref_table, ref_id)
           do update set points = excluded.points
         `;
+        if (serverEnv().achievementsEnabled && !before?.awarded) {
+          await recordAchievementProgress(
+            {
+              profileId: slot.profile_id,
+              seasonId: slot.season_id,
+              metric: 'lineup_bonuses_received',
+              value: 1,
+            },
+            tx as unknown as Parameters<typeof recordAchievementProgress>[1],
+          );
+        }
       } else {
         await tx`
           delete from score_events

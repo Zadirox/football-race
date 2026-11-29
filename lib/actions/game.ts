@@ -62,6 +62,7 @@ import {
 import { getActiveClubPack, getActiveNationalPack, grantNationalPack } from '@/lib/repo/cards';
 import { parseOptions } from '@/lib/repo/mappers';
 import { loadMatchdayPredictions } from '@/lib/repo/season';
+import { recordAchievementProgress } from '@/lib/repo/achievements';
 
 export type RollResult = {
   base: number;
@@ -1350,12 +1351,26 @@ export async function submitAnswerAction(input: {
         throw new AppError('QUESTION_LOCKED', 'Такого варианта нет в вопросе');
       }
 
-      await tx`
+      const upsertRows = await tx<{ inserted: boolean }[]>`
         insert into answers (question_id, profile_id, choice, submitted_at)
         values (${question.id}, ${viewer.profileId}, ${input.choice}, now())
         on conflict (question_id, profile_id)
         do update set choice = excluded.choice, submitted_at = now()
+        returning (xmax = 0) as inserted
       `;
+
+      const wasInserted = upsertRows[0]?.inserted === true;
+      if (wasInserted && serverEnv().achievementsEnabled) {
+        await recordAchievementProgress(
+          {
+            profileId: viewer.profileId,
+            seasonId: question.season_id,
+            metric: 'predictions_made',
+            value: 1,
+          },
+          tx as unknown as Parameters<typeof recordAchievementProgress>[1],
+        );
+      }
     });
 
     revalidateGame();

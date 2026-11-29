@@ -1847,7 +1847,10 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
             await syncResolvedMatchdayAchievementMetrics(mdId, md?.season_id ?? null, sql);
           }
         } catch (e) {
-          errors.push(`achievements:${mdId}:${e instanceof Error ? e.message : String(e)}`);
+          // Resolve is already committed; keep visible so operators can retry/backfill award sync.
+          errors.push(
+            `achievements:${mdId}: sync failed after committed resolve (award state may lag; retry sync/backfill needed): ${e instanceof Error ? e.message : String(e)}`,
+          );
         }
       }
     } catch (error) {
@@ -2020,8 +2023,9 @@ export async function advanceMatchdays(now = new Date()): Promise<AdvanceReport>
             await syncResolvedMatchdayAchievementMetrics(day.id, day.season_id, sql);
           }
         } catch (error) {
+          // Resolve is already committed; keep visible so operators can retry/backfill award sync.
           report.errors.push(
-            `${day.id}: achievement sync failed: ${error instanceof Error ? error.message : String(error)}`,
+            `${day.id}: achievement sync failed after committed resolve (award state may lag; retry sync/backfill needed): ${error instanceof Error ? error.message : String(error)}`,
           );
         }
       } else {

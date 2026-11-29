@@ -198,7 +198,10 @@ async function main(): Promise<void> {
 
   console.log(`[achievements-backfill] mode=${isWrite ? 'WRITE' : 'DRY_RUN'}`);
   console.log(`[achievements-backfill] reliable metrics: ${RELIABLE_METRICS.join(', ')}`);
-  console.log('[achievements-backfill] retroactive: yes/partial only; rewards are NOT auto-issued in write mode');
+  console.log('[achievements-backfill] retroactive: yes/partial only');
+  console.warn(
+    '[achievements-backfill] WARNING: this script inserts idempotent achievement grant/state rows only. It does NOT issue pack/point reward side effects. If retroactive rewards are required, run a separate deliberate, idempotent reward issuance step after review.',
+  );
 
   try {
     const seasonRows = args.seasonId
@@ -219,6 +222,11 @@ async function main(): Promise<void> {
       console.log(`[${isWrite ? 'write' : 'dry-run'}] profile=${p.id} ${isWrite ? 'newGrants' : 'potentialTierReaches'}=${n}`);
     }
     console.log(`[achievements-backfill] done total=${total} ${isWrite ? 'newGrants' : 'potentialTierReaches'}`);
+    if (isWrite) {
+      console.warn(
+        '[achievements-backfill] WRITE COMPLETE: grant/state rows may exist without pack/point reward side effects. Review grants before any reward issuance.',
+      );
+    }
   } finally {
     await sql.end({ timeout: 5 });
   }

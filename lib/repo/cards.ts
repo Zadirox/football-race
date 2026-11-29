@@ -527,16 +527,20 @@ async function openPackGrantOnce(opts: {
         insert into pack_openings (pack_id, profile_id, season_id, card_instance_id, rolled_rarity, idempotency_key, pack_grant_id)
         values (${grant.pack_id}, ${opts.profileId}, ${opts.seasonId}, null, ${rolledRarities[0] ?? 'common'}, ${grant.id}::uuid, ${grant.id})
         on conflict (pack_grant_id) where pack_grant_id is not null
-        do update set opened_at = pack_openings.opened_at
+        do nothing
         returning id
       `;
-      if (opening) {
-        await client`
-          update pack_grants
-             set opened_at = coalesce(opened_at, now()), opened_opening_id = coalesce(opened_opening_id, ${opening.id}::uuid)
-           where id = ${grant.id}
-        `;
+      if (!opening) {
+        // Another concurrent opener/replay won for this grant; abort so no side effects are recorded.
+        throw new AppError('CONFLICT_RETRY', 'Concurrent pack opening lost grant reservation');
       }
+
+      await client`
+        update pack_grants
+           set opened_at = coalesce(opened_at, now()), opened_opening_id = coalesce(opened_opening_id, ${opening.id}::uuid)
+         where id = ${grant.id}
+      `;
+
       if (serverEnv().achievementsEnabled) {
         await recordAchievementProgress(
           { profileId: opts.profileId, seasonId: opts.seasonId, metric: 'packs_opened', value: 1 },

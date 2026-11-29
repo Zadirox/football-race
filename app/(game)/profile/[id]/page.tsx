@@ -8,6 +8,8 @@ import { hasDatabase, serverEnv } from '@/lib/env';
 import { formatRuDayMonth } from '@/lib/format';
 import { describeEffects } from '@/lib/game/engine';
 import { formatAccuracy, MIN_ANSWERS_FOR_ACCURACY } from '@/lib/game/scoring';
+import { getProfileAchievementsShowcaseAction } from '@/lib/actions/achievements';
+import { AchievementPrivacyControl } from '@/components/achievements/AchievementPrivacyControl';
 import { getCollectionProgress, listCollection } from '@/lib/repo/cards';
 import { loadSeasonSnapshot } from '@/lib/repo/season';
 
@@ -21,12 +23,16 @@ async function getActiveSeasonId(): Promise<string | null> {
 
 export default async function ProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [snapshot, viewer] = await Promise.all([loadSeasonSnapshot(), getViewer()]);
+  const [snapshot, viewer, achievementsState] = await Promise.all([
+    loadSeasonSnapshot(),
+    getViewer(),
+    getProfileAchievementsShowcaseAction(id),
+  ]);
   const player = snapshot.players.find((p) => p.profileId === id) ?? null;
   if (!player) notFound();
 
   const isMe = viewer?.profileId === player.profileId;
-  const { cardsEnabled } = serverEnv();
+  const { cardsEnabled, achievementsEnabled } = serverEnv();
   let collection: Awaited<ReturnType<typeof listCollection>> = [];
   let progress: Awaited<ReturnType<typeof getCollectionProgress>> | null = null;
   if (cardsEnabled && hasDatabase()) {
@@ -49,6 +55,20 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
   const rank = [...snapshot.players].sort((a, b) => b.points - a.points || b.position - a.position).findIndex((p) => p.profileId === player.profileId) + 1;
   const recentCards = collection.slice(0, 12);
   const lastClosed = isMe ? snapshot.myLastClosedDayResult : null;
+  const achievementTierLabels: Record<string, string> = {
+    bronze: 'Бронза',
+    silver: 'Серебро',
+    gold: 'Золото',
+    diamond: 'Алмаз',
+  };
+  const achievementTierChipClass: Record<string, string> = {
+    bronze: 'chip--muted',
+    silver: 'chip--info',
+    gold: 'chip--warning',
+    diamond: 'chip--positive',
+  };
+  const earnedAchievements = achievementsState.achievements.filter((a) => a.highestTier != null);
+  const canShowAchievementsSection = achievementsEnabled && (isMe || achievementsState.canView);
 
   return (
     <Panel
@@ -150,6 +170,47 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
             <div className="card__meta" style={{ marginTop: 10 }}>Показаны последние {recentCards.length} из {collection.length}.</div>
           )}
         </div>
+      )}
+
+      {canShowAchievementsSection && (
+        <>
+          <SectionTitle>Достижения</SectionTitle>
+          {isMe && <AchievementPrivacyControl initialMode={achievementsState.privacyMode} />}
+          {!achievementsState.canView ? (
+            <Notice>Достижения этого игрока скрыты настройками приватности.</Notice>
+          ) : earnedAchievements.length === 0 ? (
+            <Notice tone="info">
+              {achievementsState.privacyMode === 'showcase_only' && !isMe
+                ? 'Игрок пока не выбрал достижения для витрины.'
+                : 'Пока нет полученных достижений.'}
+            </Notice>
+          ) : (
+            <div className="card">
+              <div className="card__meta" style={{ marginBottom: 10 }}>
+                Получено достижений: {earnedAchievements.length}
+                {achievementsState.privacyMode === 'showcase_only' ? ' · показана витрина' : ''}
+              </div>
+              <div className="grid grid--two">
+                {earnedAchievements.map((item) => (
+                  <div key={item.id} className="card" style={{ display: 'grid', gap: 6 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
+                      <div style={{ minWidth: 0 }}>
+                        <div className="card__title" style={{ marginBottom: 2 }}>{item.title}</div>
+                        <div className="card__meta">{item.scope === 'seasonal' ? 'Сезонное' : 'За всё время'}</div>
+                      </div>
+                      {item.highestTier && (
+                        <span className={`chip ${achievementTierChipClass[item.highestTier] ?? 'chip--muted'}`}>
+                          {achievementTierLabels[item.highestTier] ?? item.highestTier}
+                        </span>
+                      )}
+                    </div>
+                    <div className="card__meta">{item.description}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
       )}
     </Panel>
   );

@@ -7,6 +7,7 @@ import {
   shouldReplaceTier,
   tierRank,
 } from '@/lib/achievements/evaluate';
+import { canViewerSeeAchievements } from '@/lib/achievements/privacy';
 import type {
   AchievementDef,
   AchievementReward,
@@ -230,7 +231,7 @@ export async function getAchievementsStateForProfile(
 
   const privacyRow = await getPrivacyRow(profileId, sql);
   const privacyMode = normalizePrivacyMode(privacyRow?.mode);
-  const canView = isOwner || privacyMode !== 'hidden';
+  const canView = canViewerSeeAchievements({ ownerId: profileId, viewerId: viewerId ?? null, mode: privacyMode });
   const visibleIdSet = isOwner ? null : visibleAchievementIdsForPrivacy(ACHIEVEMENTS_CATALOG, privacyMode, privacyRow?.showcase_achievement_ids);
 
   if (!canView) {

@@ -8,3 +8,12 @@ export function parseAchievementPrivacyMode(value: unknown): AchievementPrivacyM
   }
   throw new Error('Invalid achievement privacy mode');
 }
+
+export function canViewerSeeAchievements(input: {
+  ownerId: string;
+  viewerId: string | null | undefined;
+  mode: AchievementPrivacyMode;
+}): boolean {
+  if (input.viewerId === input.ownerId) return true;
+  return input.mode !== 'hidden';
+}

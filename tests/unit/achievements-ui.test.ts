@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupAchievementsByCategory, visibleAchievementsForPrivacy } from '@/lib/achievements/ui';
+import { groupAchievementsByCategory, isBigAchievementUnlock, visibleAchievementsForPrivacy } from '@/lib/achievements/ui';
 import type { AchievementItemView } from '@/lib/types';
 
 function makeItem(overrides: Partial<AchievementItemView>): AchievementItemView {
@@ -44,5 +44,17 @@ describe('achievements ui helpers', () => {
     const items = [makeItem({ id: 'p1' }), makeItem({ id: 'p2', secret: true, highestTier: null })];
     expect(visibleAchievementsForPrivacy(items, 'public')).toHaveLength(2);
     expect(visibleAchievementsForPrivacy(items, 'showcase_only')).toHaveLength(2);
+  });
+
+  it('treats gold/diamond and rare secret unlocks as big celebration', () => {
+    const secretAchievement = makeItem({ id: 's1', secret: true });
+    const normalAchievement = makeItem({ id: 'n1', secret: false });
+
+    expect(isBigAchievementUnlock({ tier: 'gold' }, normalAchievement)).toBe(true);
+    expect(isBigAchievementUnlock({ tier: 'diamond' }, normalAchievement)).toBe(true);
+    expect(isBigAchievementUnlock({ tier: 'bronze' }, normalAchievement)).toBe(false);
+    expect(isBigAchievementUnlock({ tier: 'silver' }, normalAchievement)).toBe(false);
+    expect(isBigAchievementUnlock({ tier: 'silver' }, secretAchievement)).toBe(true);
+    expect(isBigAchievementUnlock({ tier: 'bronze' }, null)).toBe(false);
   });
 });

@@ -1,5 +1,5 @@
 import type { AchievementCategory } from './types';
-import type { AchievementItemView, AchievementPrivacyMode } from '@/lib/types';
+import type { AchievementGrantView, AchievementItemView, AchievementPrivacyMode } from '@/lib/types';
 
 export const ACHIEVEMENT_CATEGORY_ORDER: AchievementCategory[] = [
   'predictions',
@@ -52,6 +52,9 @@ export function visibleAchievementsForPrivacy(
   return items;
 }
 
-export function isBigAchievementUnlock(tier: string | null | undefined): boolean {
-  return tier === 'gold' || tier === 'diamond';
+export function isBigAchievementUnlock(
+  grant: Pick<AchievementGrantView, 'tier'>,
+  achievement?: Pick<AchievementItemView, 'secret'> | null,
+): boolean {
+  return grant.tier === 'gold' || grant.tier === 'diamond' || achievement?.secret === true;
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { isBigAchievementUnlock } from '@/lib/achievements/ui';
 import type { AchievementGrantView, AchievementItemView, AchievementTier } from '@/lib/types';
 
 type Props = {
@@ -16,12 +17,8 @@ const TIER_LABELS: Record<AchievementTier, string> = {
   diamond: 'Алмаз',
 };
 
-function isBig(tier: AchievementTier): boolean {
-  return tier === 'gold' || tier === 'diamond';
-}
-
 export function AchievementUnlockToast({ grant, achievement, onClose }: Props) {
-  const big = grant ? isBig(grant.tier) : false;
+  const big = grant ? isBigAchievementUnlock(grant, achievement) : false;
 
   useEffect(() => {
     if (!grant) return;

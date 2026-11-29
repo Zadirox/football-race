@@ -160,7 +160,7 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Путешественник',
-    description: 'Совершай ходы по игровому полю.',
+    description: 'Совершай ходы по игровому полю (draft-метрика: ходы).',
     tiers: progressiveTiers(
       DRAFT_THRESHOLDS.board.traveler,
       { kind: 'points', amount: 20, note: 'Draft: small points for gold' },
@@ -343,7 +343,7 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'На связи',
-    description: 'Будь активен в разные игровые дни.',
+    description: 'Будь активен в разные игровые дни (draft-область: за всё время).',
     tiers: progressiveTiers(
       DRAFT_THRESHOLDS.activity.present,
       { kind: 'points', amount: 20, note: 'Draft: small points for gold' },

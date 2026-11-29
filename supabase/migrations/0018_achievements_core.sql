@@ -94,14 +94,14 @@ drop policy if exists achievement_user_state_admin_write on achievement_user_sta
 create policy achievement_user_state_admin_write on achievement_user_state for all
   using (public.is_admin()) with check (public.is_admin());
 
--- Grants: append-only ledger, owner/admin read only. Writes are performed by trusted server/service role.
+-- Grants: append-only ledger, owner/admin read only. Inserts are performed by trusted server/service role; admin insert allowed for support.
 drop policy if exists achievement_grants_read on achievement_grants;
 create policy achievement_grants_read on achievement_grants for select
   using (profile_id = auth.uid() or public.is_admin());
 
-drop policy if exists achievement_grants_admin_write on achievement_grants;
-create policy achievement_grants_admin_write on achievement_grants for all
-  using (public.is_admin()) with check (public.is_admin());
+drop policy if exists achievement_grants_admin_insert on achievement_grants;
+create policy achievement_grants_admin_insert on achievement_grants for insert
+  with check (public.is_admin());
 
 -- Unlock seen: owner manages own seen rows; admin can read/support.
 drop policy if exists achievement_unlock_seen_read on achievement_unlock_seen;

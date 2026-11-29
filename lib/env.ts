@@ -38,7 +38,7 @@ export function serverEnv(): ServerEnv {
     sstatsEnabled: read('SSTATS_ENABLED') !== 'false',
     // Re-enabled after perf fixes (0013 indexes, client-side badge). Default on; set CARDS_ENABLED=false to disable.
     cardsEnabled: cardsFlag === null ? true : cardsFlag === 'true',
-    achievementsEnabled: (read('ACHIEVEMENTS_ENABLED') ?? read('NEXT_PUBLIC_ACHIEVEMENTS_ENABLED')) !== 'false',
+    achievementsEnabled: (read('ACHIEVEMENTS_ENABLED') ?? read('NEXT_PUBLIC_ACHIEVEMENTS_ENABLED')) === 'true',
   };
 }
 

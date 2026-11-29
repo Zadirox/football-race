@@ -58,6 +58,7 @@ export async function markMyAchievementUnlocksSeenAction(ids?: string[]): Promis
     if (!viewer) return { ok: false };
     await markAchievementUnlocksSeen(viewer.profileId, ids);
     revalidatePath('/achievements');
+    revalidatePath(`/profile/${viewer.profileId}`);
     revalidatePath('/profile');
     return { ok: true };
   } catch {

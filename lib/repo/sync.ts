@@ -182,13 +182,45 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
   const syncLockKey = isLiveMode ? SYNC_LOCK_KEY_LIVE : SYNC_LOCK_KEY_FULL;
   let lockAcquired = false;
   const errors: string[] = [];
-  try {
+  const tryLock = async () => {
     const [lockRow] = await sql<{ locked: boolean }[]>`
       select pg_try_advisory_lock(${syncLockKey}) as locked
     `;
-    lockAcquired = lockRow?.locked === true;
+    return lockRow?.locked === true;
+  };
+  try {
+    lockAcquired = await tryLock();
   } catch (error) {
     errors.push(`sync-lock: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  if (!lockAcquired && errors.length === 0) {
+    // Self-heal stale advisory locks left by killed/timed-out serverless runs.
+    try {
+      const stale = await sql<{ pid: number; state: string | null; age_sec: number | null }[]>`
+        select a.pid, a.state, extract(epoch from (now() - a.state_change))::int as age_sec
+        from pg_locks l
+        join pg_stat_activity a on a.pid = l.pid
+        where l.locktype = 'advisory'
+          and l.classid = 0
+          and l.objid = ${syncLockKey}
+          and l.granted
+          and l.pid <> pg_backend_pid()
+      `;
+      for (const row of stale) {
+        const age = row.age_sec ?? 9999;
+        const idle = row.state === 'idle' || row.state === 'idle in transaction' || row.state === 'idle in transaction (aborted)';
+        if (idle || age > 120) {
+          console.warn(`[sync] terminating stale lock holder pid=${row.pid} state=${row.state} age=${age}s key=${syncLockKey}`);
+          await sql`select pg_terminate_backend(${row.pid})`.catch(() => {});
+        }
+      }
+      if (stale.length > 0) {
+        await new Promise((r) => setTimeout(r, 300));
+        lockAcquired = await tryLock().catch(() => false);
+      }
+    } catch (cleanupError) {
+      console.warn('[sync] stale lock cleanup failed', cleanupError);
+    }
   }
   if (!lockAcquired) {
     await logSyncRun({

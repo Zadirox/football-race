@@ -39,6 +39,8 @@ export function db(): Db {
       max_lifetime: 15,
       connect_timeout: 5,
       keep_alive: 30,
+      // Supabase pooler требует SSL; явный ssl избегает зависаний на negotiation.
+      ssl: 'require',
       // Не даём запросам зависать бесконечно; keepalive помогает быстрее обнаружить мёртвого клиента.
       connection: {
         statement_timeout: 30000,

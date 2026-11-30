@@ -11,7 +11,7 @@
  */
 
 import { cache } from 'react';
-import { db } from '@/lib/db';
+import { closeDb, db } from '@/lib/db';
 import { getViewer } from '@/lib/auth/session';
 import { buildDemoSnapshot } from '@/lib/demo/snapshot';
 import { hasDatabase } from '@/lib/env';
@@ -88,20 +88,21 @@ async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promis
   if (!hasDatabase()) return buildDemoSnapshot();
   const attempt = async () => {
     const state = { last: 'start' };
-    return withHardTimeout(loadFromDatabase(viewer, state), 25000, () => state.last);
+    return withHardTimeout(loadFromDatabase(viewer, state), 15000, () => state.last);
   };
-  try {
-    return await attempt();
-  } catch (error) {
-    console.warn('[snapshot] attempt 1 failed, retrying:', error);
+  let lastErr: unknown;
+  for (let i = 0; i < 3; i++) {
     try {
       return await attempt();
-    } catch (retryError) {
-      console.warn('[snapshot] attempt 2 failed:', retryError);
-      if (hasDatabase()) throw retryError;
-      return buildDemoSnapshot();
+    } catch (error) {
+      lastErr = error;
+      console.warn(`[snapshot] attempt ${i + 1} failed:`, error);
+      await closeDb().catch(() => {});
+      if (i < 2) await new Promise((r) => setTimeout(r, 300 * (i + 1)));
     }
   }
+  if (hasDatabase()) throw lastErr;
+  return buildDemoSnapshot();
 }
 
 /** Дедупликация в рамках одного запроса + короткий TTL между запросами.

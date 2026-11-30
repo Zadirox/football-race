@@ -43,8 +43,8 @@ export function db(): Db {
       ssl: 'require',
       // Не даём запросам зависать бесконечно; keepalive помогает быстрее обнаружить мёртвого клиента.
       connection: {
-        statement_timeout: 30000,
-        idle_in_transaction_session_timeout: 30000,
+        statement_timeout: 20000,
+        idle_in_transaction_session_timeout: 20000,
       },
       onnotice: () => {},
     });

@@ -11,7 +11,7 @@
  */
 
 import { cache } from 'react';
-import { closeDb, db } from '@/lib/db';
+import { db } from '@/lib/db';
 import { getViewer } from '@/lib/auth/session';
 import { buildDemoSnapshot } from '@/lib/demo/snapshot';
 import { hasDatabase } from '@/lib/env';

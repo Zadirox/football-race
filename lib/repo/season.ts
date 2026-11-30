@@ -97,7 +97,7 @@ async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promis
     try {
       return await attempt();
     } catch (retryError) {
-      console.error('[snapshot] attempt 2 failed:', retryError);
+      console.warn('[snapshot] attempt 2 failed:', retryError);
       if (hasDatabase()) throw retryError;
       return buildDemoSnapshot();
     }
@@ -124,7 +124,7 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
     .catch((err) => {
       const stale = hit?.value ?? (lastGoodSnapshot.has(key) ? Promise.resolve(lastGoodSnapshot.get(key)!) : null);
       if (stale) {
-        console.error('Не удалось обновить снапшот, отдаём устаревший кэш:', err);
+        console.warn('[snapshot] serving stale cache after refresh failure:', err);
         const fallback = { at: Date.now(), value: stale };
         snapshotCache.set(key, fallback);
         return stale;
@@ -144,6 +144,8 @@ async function loadFromDatabase(viewer: SeasonViewer, state?: { last: string }):
     console.log(`[snapshot] ${label} +${Date.now() - t0}ms`);
   };
   const sql = db();
+  // Quick connection check: fail fast if pooler connection is stuck before heavy queries.
+  await withHardTimeout(sql`select 1 as ok`.then(() => {}), 5000, () => 'warmup');
 
   const [seasonRows, effectRows, cellRows] = await Promise.all([
     sql<SeasonRow[]>`

@@ -11,7 +11,7 @@
  */
 
 import { cache } from 'react';
-import { db } from '@/lib/db';
+import { closeDb, db } from '@/lib/db';
 import { getViewer } from '@/lib/auth/session';
 import { buildDemoSnapshot } from '@/lib/demo/snapshot';
 import { hasDatabase } from '@/lib/env';
@@ -109,6 +109,8 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
       return value;
     })
     .catch((err) => {
+      // Timeout/hang: закрываем клиент, иначе зависший сокет держит serverless-функцию до 300s.
+      void closeDb().catch(() => {});
       if (hit) {
         console.error('Не удалось обновить снапшот, отдаём устаревший кэш:', err);
         // Держим stale на один TTL, чтобы не долбить БД на каждом запросе, но и не залипать навсегда.
@@ -125,6 +127,8 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
 });
 
 async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
+  const t0 = Date.now();
+  const mark = (label: string) => console.log(`[snapshot] ${label} +${Date.now() - t0}ms`);
   const sql = db();
 
   const [seasonRows, effectRows, cellRows] = await Promise.all([
@@ -151,6 +155,7 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
       order by c.idx
     `,
   ]);
+  mark('season/effects/cells');
 
   const season = seasonRows[0];
   if (!season) {
@@ -240,6 +245,7 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
       limit 1
     `,
   ]);
+  mark('players/matchday');
 
   const matchday = matchdayRows[0] ?? null;
   const viewerId = viewer?.profileId ?? null;
@@ -329,6 +335,7 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
         `,
       ])
     : [[], [], []];
+  mark('matches/questions/activity');
 
   const pendingRows = viewerId
     ? await sql<PendingRow[]>`
@@ -342,6 +349,7 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
         limit 1
       `
     : [];
+  mark('pending');
 
   const players = toPlayerViews(playerRows, effectRows, viewerId);
   const cells = maskSecretCells(toCellViews(cellRows), players);
@@ -366,6 +374,7 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
       : Promise.resolve(null),
     withSoftTimeout(loadClosedMatchdays(season.id, 12).catch(() => []), 4000, []),
   ]);
+  mark('closed');
 
   let myLastClosedDayResult: MyLastClosedDayResult | null = null;
   let lastClosedDayTop: SeasonSnapshot['lastClosedDayTop'] = [];

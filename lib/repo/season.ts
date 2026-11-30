@@ -145,11 +145,12 @@ async function loadFromDatabase(viewer: SeasonViewer, state?: { last: string }):
     console.log(`[snapshot] ${label} +${Date.now() - t0}ms`);
   };
   const sql = db();
-  // Quick connection check: detect stuck pooler connection early, but don't fail the attempt.
+  // Quick connection check: if it hangs, abort attempt so retry can reset the client.
   try {
     await withHardTimeout(sql`select 1 as ok`.then(() => {}), 5000, () => 'warmup');
   } catch (warmupErr) {
-    console.warn('[snapshot] warmup slow/failed, continuing:', warmupErr);
+    console.warn('[snapshot] warmup failed:', warmupErr);
+    throw warmupErr;
   }
 
   const [seasonRows, effectRows, cellRows] = await Promise.all([

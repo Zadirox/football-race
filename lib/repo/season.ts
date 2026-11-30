@@ -67,6 +67,7 @@ export function invalidateSeasonSnapshotCache(profileId?: string | null): void {
   snapshotCache.clear();
 }
 const snapshotCache = new Map<string, { at: number; value: Promise<SeasonSnapshot> }>();
+const lastGoodSnapshot = new Map<string, SeasonSnapshot>();
 
 function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -82,13 +83,18 @@ function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 
 async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promise<SeasonSnapshot> {
   if (!hasDatabase()) return buildDemoSnapshot();
+  const attempt = async () => withHardTimeout(loadFromDatabase(viewer), 25000);
   try {
-    return await withHardTimeout(loadFromDatabase(viewer), 25000);
+    return await attempt();
   } catch (error) {
-    console.error('Не удалось собрать снимок сезона из БД:', error);
-    // В проде с БД не подменяем реальный сезон демо-данными (иначе на поле "чужие" игроки).
-    if (hasDatabase()) throw error;
-    return buildDemoSnapshot();
+    console.error('Не удалось собрать снимок сезона из БД (attempt 1):', error);
+    try {
+      return await attempt();
+    } catch (retryError) {
+      console.error('Не удалось собрать снимок сезона из БД (attempt 2):', retryError);
+      if (hasDatabase()) throw retryError;
+      return buildDemoSnapshot();
+    }
   }
 }
 
@@ -105,16 +111,17 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
 
   const loadPromise = loadSeasonSnapshotUncachedForViewer(viewer)
     .then((value) => {
+      lastGoodSnapshot.set(key, value);
       snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(value) });
       return value;
     })
     .catch((err) => {
-      if (hit) {
+      const stale = hit?.value ?? (lastGoodSnapshot.has(key) ? Promise.resolve(lastGoodSnapshot.get(key)!) : null);
+      if (stale) {
         console.error('Не удалось обновить снапшот, отдаём устаревший кэш:', err);
-        // Держим stale на один TTL, чтобы не долбить БД на каждом запросе, но и не залипать навсегда.
-        hit.at = Date.now();
-        snapshotCache.set(key, hit);
-        return hit.value;
+        const fallback = { at: Date.now(), value: stale };
+        snapshotCache.set(key, fallback);
+        return stale;
       }
       snapshotCache.delete(key);
       throw err;

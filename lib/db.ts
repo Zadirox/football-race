@@ -15,8 +15,12 @@ let client: Db | null = null;
 
 /** Клиент БД. Бросает, если `DATABASE_URL` не задан — вызывать только под `hasDatabase()`. */
 export function db(): Db {
-  const url = serverEnv().databaseUrl;
-  if (!url) throw new Error('DATABASE_URL не задан: база не подключена');
+  const rawUrl = serverEnv().databaseUrl;
+  if (!rawUrl) throw new Error('DATABASE_URL не задан: база не подключена');
+  // Supabase pooler: 5432=session, 6543=transaction. Serverless лучше работает с transaction mode.
+  const url = rawUrl.includes('pooler.supabase.com:5432')
+    ? rawUrl.replace('pooler.supabase.com:5432', 'pooler.supabase.com:6543')
+    : rawUrl;
 
   if (!client) {
     client = postgres(url, {

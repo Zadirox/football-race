@@ -720,6 +720,245 @@ export async function recordAchievementProgress(
 
 type AbsoluteMetric = { metric: string; value: number; seasonId: string | null };
 
+async function loadAdditionalAchievementMetrics(
+  profileId: string,
+  seasonId: string | null,
+  sql: DbClient,
+): Promise<AbsoluteMetric[]> {
+  const out: AbsoluteMetric[] = [];
+
+  // Perfect day: matchday with >=5 answered questions and all correct.
+  const perfectRows = await sql<{ cnt: number | string }[]>`
+    select count(*)::int as cnt
+    from (
+      select q.matchday_id
+      from answers a
+      join questions q on q.id = a.question_id
+      where a.profile_id = ${profileId}
+      group by q.matchday_id
+      having count(*) >= 5 and count(*) filter (where a.is_correct = true) = count(*)
+    ) t
+  `;
+  out.push({ metric: 'perfect_matchdays', value: toNum(perfectRows[0]?.cnt ?? 0), seasonId: null });
+
+  // Full team: same team, 11 cards covering GK/DEF/MID/FWD; if team has <11 total cards, all team cards + all available roles.
+  const fullTeamRows = await sql<{ cnt: number | string }[]>`
+    with owned as (
+      select distinct c.team_name, c.role_group, c.player_name
+      from card_instances ci
+      join cards c on c.id = ci.card_id
+      where ci.owner_id = ${profileId}
+        and c.team_name is not null and btrim(c.team_name) <> ''
+    ),
+    owned_agg as (
+      select team_name,
+             count(*)::int as owned_cards,
+             count(distinct role_group) filter (where role_group in ('GK','DEF','MID','FWD'))::int as owned_roles
+      from owned
+      group by team_name
+    ),
+    total_agg as (
+      select c.team_name,
+             count(distinct c.player_name)::int as total_cards,
+             count(distinct c.role_group) filter (where c.role_group in ('GK','DEF','MID','FWD'))::int as total_roles
+      from cards c
+      where c.team_name is not null and btrim(c.team_name) <> ''
+      group by c.team_name
+    )
+    select count(*)::int as cnt
+    from owned_agg o
+    join total_agg t on t.team_name = o.team_name
+    where
+      (t.total_cards >= 11 and o.owned_cards >= 11 and o.owned_roles >= 4)
+      or
+      (t.total_cards < 11 and o.owned_cards >= t.total_cards and o.owned_roles >= t.total_roles and t.total_roles > 0)
+  `;
+  out.push({ metric: 'full_teams_completed', value: toNum(fullTeamRows[0]?.cnt ?? 0), seasonId: null });
+
+  // Perfect bet: any match where all selected lineup slots for profile were awarded.
+  const perfectBetRows = await sql<{ cnt: number | string }[]>`
+    select count(*)::int as cnt
+    from (
+      select ls.match_id
+      from lineup_slots ls
+      join lineup_card_results lcr on lcr.lineup_slot_id = ls.id
+      where ls.profile_id = ${profileId}
+      group by ls.match_id
+      having count(*) > 0 and count(*) filter (where lcr.awarded = true) = count(*)
+    ) t
+  `;
+  out.push({ metric: 'max_lineup_bonus_received', value: toNum(perfectBetRows[0]?.cnt ?? 0), seasonId: null });
+
+  // Secret: "День наоборот" - matchday with >=5 answers and 0 correct.
+  const secretOwnGoalRows = await sql<{ cnt: number | string }[]>`
+    select count(*)::int as cnt
+    from (
+      select q.matchday_id
+      from answers a
+      join questions q on q.id = a.question_id
+      where a.profile_id = ${profileId}
+      group by q.matchday_id
+      having count(*) >= 5 and count(*) filter (where a.is_correct = true) = 0
+    ) t
+  `;
+  out.push({ metric: 'secret_own_goal', value: toNum(secretOwnGoalRows[0]?.cnt ?? 0) > 0 ? 1 : 0, seasonId: null });
+
+  // Secret: "Два точных" - 2 exact-score correct answers in same matchday.
+  const secretHatTrickRows = await sql<{ cnt: number | string }[]>`
+    select count(*)::int as cnt
+    from (
+      select q.matchday_id
+      from answers a
+      join questions q on q.id = a.question_id
+      where a.profile_id = ${profileId}
+        and a.is_correct = true
+        and q.kind = 'exact_score'
+      group by q.matchday_id
+      having count(*) >= 2
+    ) t
+  `;
+  out.push({ metric: 'secret_hat_trick_week', value: toNum(secretHatTrickRows[0]?.cnt ?? 0) > 0 ? 1 : 0, seasonId: null });
+
+  if (!seasonId) {
+    // Seasonal metrics cannot be computed reliably without season scope.
+    out.push(
+      { metric: 'consecutive_active_matchdays', value: 0, seasonId: null },
+      { metric: 'season_participation_majority', value: 0, seasonId: null },
+      { metric: 'top3_finishes', value: 0, seasonId: null },
+      { metric: 'season_first_place', value: 0, seasonId: null },
+      { metric: 'negative_recoveries', value: 0, seasonId: null },
+      { metric: 'rating_climb', value: 0, seasonId: null },
+      { metric: 'secret_comeback_kid', value: 0, seasonId: null },
+    );
+    return out;
+  }
+
+  // Season-scoped metrics
+  const seasonRows = await sql<
+    Array<{
+      season_matchdays: number | string;
+      participated_matchdays: number | string;
+      max_streak: number | string;
+      finished: number | string;
+      top3: number | string;
+      first_place: number | string;
+      negative_recovery: number | string;
+      rating_climb: number | string;
+      secret_comeback: number | string;
+    }>
+  >`
+    with season_md as (
+      select id, game_date, row_number() over (order by game_date asc, id asc) as rn
+      from matchdays
+      where season_id = ${seasonId}
+    ),
+    active_md as (
+      select distinct q.matchday_id
+      from answers a
+      join questions q on q.id = a.question_id
+      join matchdays md on md.id = q.matchday_id
+      where a.profile_id = ${profileId}
+        and md.season_id = ${seasonId}
+    ),
+    active_ordered as (
+      select sm.rn
+      from season_md sm
+      join active_md am on am.matchday_id = sm.id
+    ),
+    streaks as (
+      select (rn - row_number() over (order by rn)) as grp
+      from active_ordered
+    ),
+    streak_len as (
+      select count(*)::int as len from streaks group by grp
+    ),
+    totals as (
+      select count(*)::int as season_matchdays from season_md
+    ),
+    part as (
+      select count(*)::int as participated_matchdays from active_md
+    ),
+    finish as (
+      select case when exists (
+        select 1 from season_players sp
+        where sp.season_id = ${seasonId} and sp.profile_id = ${profileId} and sp.finished_at is not null
+      ) then 1 else 0 end as finished
+    ),
+    points as (
+      select sp.profile_id, coalesce(sum(se.points), 0)::int as pts
+      from season_players sp
+      left join score_events se on se.profile_id = sp.profile_id and se.season_id = sp.season_id
+      where sp.season_id = ${seasonId}
+      group by sp.profile_id
+    ),
+    ranked as (
+      select profile_id, pts, dense_rank() over (order by pts desc) as rnk
+      from points
+    ),
+    my_rank as (
+      select rnk from ranked where profile_id = ${profileId}
+    ),
+    negative as (
+      select case when exists (
+        select 1
+        from cell_events ce
+        join cells c on c.id = ce.cell_id
+        where ce.season_id = ${seasonId}
+          and ce.profile_id = ${profileId}
+          and (c.kind in ('trap', 'penalty') or coalesce(c.mechanic_code, '') in ('trap', 'penalty', 'risk', 'lose_dice', 'lose_points'))
+      ) then 1 else 0 end as has_negative
+    ),
+    md_answers as (
+      select sm.rn, q.matchday_id,
+             count(*)::int as total_answers,
+             count(*) filter (where a.is_correct = true)::int as correct_answers
+      from answers a
+      join questions q on q.id = a.question_id
+      join season_md sm on sm.id = q.matchday_id
+      where a.profile_id = ${profileId}
+      group by sm.rn, q.matchday_id
+    ),
+    comeback as (
+      select case when exists (
+        select 1
+        from md_answers cur
+        join md_answers prev on prev.rn = (
+          select max(p2.rn) from md_answers p2 where p2.rn < cur.rn
+        )
+        where prev.correct_answers = 0 and prev.total_answers >= 3
+          and cur.correct_answers >= 3
+      ) then 1 else 0 end as secret_comeback
+    )
+    select
+      (select season_matchdays from totals) as season_matchdays,
+      (select participated_matchdays from part) as participated_matchdays,
+      coalesce((select max(len) from streak_len), 0) as max_streak,
+      (select finished from finish) as finished,
+      case when exists (select 1 from my_rank where rnk <= 3) then 1 else 0 end as top3,
+      case when exists (select 1 from my_rank where rnk = 1) then 1 else 0 end as first_place,
+      case when (select has_negative from negative) = 1 and (select finished from finish) = 1 then 1 else 0 end as negative_recovery,
+      0 as rating_climb,
+      (select secret_comeback from comeback) as secret_comeback
+  `;
+
+  const s = seasonRows[0];
+  const seasonMatchdays = toNum(s?.season_matchdays ?? 0);
+  const participated = toNum(s?.participated_matchdays ?? 0);
+  const majority = seasonMatchdays > 0 && participated > seasonMatchdays / 2 ? 1 : 0;
+
+  out.push(
+    { metric: 'consecutive_active_matchdays', value: toNum(s?.max_streak ?? 0), seasonId },
+    { metric: 'season_participation_majority', value: majority, seasonId },
+    { metric: 'top3_finishes', value: toNum(s?.top3 ?? 0), seasonId },
+    { metric: 'season_first_place', value: toNum(s?.first_place ?? 0), seasonId },
+    { metric: 'negative_recoveries', value: toNum(s?.negative_recovery ?? 0), seasonId },
+    { metric: 'rating_climb', value: toNum(s?.rating_climb ?? 0), seasonId },
+    { metric: 'secret_comeback_kid', value: toNum(s?.secret_comeback ?? 0), seasonId },
+  );
+
+  return out;
+}
+
 async function loadReliableAbsoluteMetrics(
   profileId: string,
   seasonId: string | null,
@@ -819,6 +1058,8 @@ async function loadReliableAbsoluteMetrics(
     season_finished: 0,
   };
 
+  const extra = await loadAdditionalAchievementMetrics(profileId, seasonId, sql);
+
   return [
     { metric: 'predictions_made', value: toNum(c.predictions_made), seasonId },
     { metric: 'correct_answers', value: toNum(c.correct_answers), seasonId },
@@ -832,6 +1073,7 @@ async function loadReliableAbsoluteMetrics(
     { metric: 'lineups_saved', value: toNum(c.lineups_saved), seasonId },
     { metric: 'lineup_bonuses_received', value: toNum(c.lineup_bonuses_received), seasonId },
     { metric: 'season_finished', value: toNum(c.season_finished), seasonId },
+    ...extra,
   ];
 }
 

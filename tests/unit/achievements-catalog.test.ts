@@ -16,4 +16,13 @@ describe('achievements catalog', () => {
       expect(a.tiers.map((t) => t.tier)).toEqual(['bronze','silver','gold','diamond']);
     }
   });
+
+  it('has user-friendly copy without draft markers', () => {
+    for (const a of ACHIEVEMENTS_CATALOG) {
+      expect(a.title.trim().length).toBeGreaterThan(0);
+      expect(a.description.trim().length).toBeGreaterThan(0);
+      expect(a.description).not.toMatch(/draft|чернов/i);
+      expect(a.title).not.toMatch(/draft|чернов/i);
+    }
+  });
 });

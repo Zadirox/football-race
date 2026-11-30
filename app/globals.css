@@ -3668,3 +3668,73 @@ html:not([data-pack-opening='true']) .game-hud {
   font-weight: 800;
   color: var(--lime);
 }
+
+
+/* Achievements */
+.achievements-screen { display: grid; gap: 20px; }
+.achievements-stats { margin-bottom: 0; }
+.achievements-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.achievements-group { display: grid; gap: 12px; }
+.achievements-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .achievements-grid { grid-template-columns: 1fr; } }
+
+.achievement-card {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--kg-radius);
+  border: 1px solid rgba(255,255,255,0.12);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+.achievement-card--earned { border-color: rgba(200,242,90,0.35); }
+.achievement-card--secret-locked { opacity: 0.92; }
+.achievement-card__top { display: flex; gap: 14px; align-items: flex-start; }
+.achievement-card__main { min-width: 0; flex: 1; }
+.achievement-card__chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.achievement-card__title { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.2; font-family: var(--font-display); }
+.achievement-card__desc { margin: 0; color: var(--kg-muted, rgba(255,255,255,0.78)); line-height: 1.45; font-size: 0.95rem; }
+.achievement-card__secret-note { font-size: 0.9rem; color: rgba(255,255,255,0.72); padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.16); }
+
+.achievement-badge {
+  width: 88px; height: 88px; flex: 0 0 88px;
+  border-radius: 18px;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  overflow: hidden;
+}
+.achievement-badge__img { width: 88px; height: 88px; object-fit: contain; display: block; }
+.achievement-badge__fallback { font-size: 34px; line-height: 1; font-weight: 800; color: rgba(255,255,255,0.8); }
+.achievement-badge--bronze { box-shadow: inset 0 0 0 1px rgba(205,127,50,0.35); }
+.achievement-badge--silver { box-shadow: inset 0 0 0 1px rgba(192,192,192,0.35); }
+.achievement-badge--gold { box-shadow: inset 0 0 0 1px rgba(255,196,107,0.45); }
+.achievement-badge--diamond { box-shadow: inset 0 0 0 1px rgba(140,220,255,0.45); }
+.achievement-badge--locked { filter: grayscale(0.25); opacity: 0.85; }
+
+.achievement-progress { display: grid; gap: 6px; }
+.achievement-progress__meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.8); }
+.achievement-progress__bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.achievement-progress__fill { height: 100%; background: linear-gradient(90deg, rgba(200,242,90,0.85), rgba(200,242,90,1)); transition: width 180ms ease; }
+.achievement-progress__next { font-size: 12px; color: rgba(255,255,255,0.72); }
+
+.achievement-tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 640px) { .achievement-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.achievement-tier {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03);
+  opacity: 0.72;
+}
+.achievement-tier--earned { opacity: 1; background: rgba(200,242,90,0.06); border-color: rgba(200,242,90,0.22); }
+.achievement-tier__head { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.achievement-tier__name { color: rgba(255,255,255,0.9); }
+.achievement-tier__threshold { color: rgba(255,255,255,0.65); }
+.achievement-tier__reward { margin-top: 4px; font-size: 12px; color: rgba(255,255,255,0.86); line-height: 1.3; }
+
+.chip--tier { font-weight: 700; }
+.chip--tier-bronze { background: rgba(205,127,50,0.18); color: #ffd1a6; border-color: rgba(205,127,50,0.35); }
+.chip--tier-silver { background: rgba(192,192,192,0.16); color: #e8eef4; border-color: rgba(192,192,192,0.35); }
+.chip--tier-gold { background: rgba(255,196,107,0.18); color: #ffe3ad; border-color: rgba(255,196,107,0.4); }
+.chip--tier-diamond { background: rgba(140,220,255,0.16); color: #d5f3ff; border-color: rgba(140,220,255,0.4); }

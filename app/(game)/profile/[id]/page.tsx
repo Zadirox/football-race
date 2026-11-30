@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Panel, Notice, SectionTitle } from '@/components/ui/Panel';
@@ -10,6 +11,7 @@ import { describeEffects } from '@/lib/game/engine';
 import { formatAccuracy, MIN_ANSWERS_FOR_ACCURACY } from '@/lib/game/scoring';
 import { getProfileAchievementsShowcaseAction } from '@/lib/actions/achievements';
 import { AchievementPrivacyControl } from '@/components/achievements/AchievementPrivacyControl';
+import { ACHIEVEMENT_TIER_LABELS, achievementBadgeSrc } from '@/lib/achievements/ui';
 import { getCollectionProgress, listCollection } from '@/lib/repo/cards';
 import { loadSeasonSnapshot } from '@/lib/repo/season';
 
@@ -55,18 +57,6 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
   const rank = [...snapshot.players].sort((a, b) => b.points - a.points || b.position - a.position).findIndex((p) => p.profileId === player.profileId) + 1;
   const recentCards = collection.slice(0, 12);
   const lastClosed = isMe ? snapshot.myLastClosedDayResult : null;
-  const achievementTierLabels: Record<string, string> = {
-    bronze: 'Бронза',
-    silver: 'Серебро',
-    gold: 'Золото',
-    diamond: 'Алмаз',
-  };
-  const achievementTierChipClass: Record<string, string> = {
-    bronze: 'chip--muted',
-    silver: 'chip--info',
-    gold: 'chip--warning',
-    diamond: 'chip--positive',
-  };
   const earnedAchievements = achievementsState.achievements.filter((a) => a.highestTier != null);
   const canShowAchievementsSection = achievementsEnabled && (isMe || achievementsState.canView);
 
@@ -181,28 +171,33 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
           ) : earnedAchievements.length === 0 ? (
             <Notice tone="info">
               {achievementsState.privacyMode === 'showcase_only' && !isMe
-                ? 'Игрок пока не выбрал достижения для витрины.'
+                ? 'Игрок пока не выбрал достижения для витрины. Пока показываются доступные достижения по обычным правилам.'
                 : 'Пока нет полученных достижений.'}
             </Notice>
           ) : (
             <div className="card">
               <div className="card__meta" style={{ marginBottom: 10 }}>
                 Получено достижений: {earnedAchievements.length}
-                {achievementsState.privacyMode === 'showcase_only' ? ' · показана витрина' : ''}
+                {achievementsState.privacyMode === 'showcase_only' ? ' · режим витрины (выбор отдельных достижений появится позже)' : ''}
               </div>
               <div className="grid grid--two">
                 {earnedAchievements.map((item) => (
-                  <div key={item.id} className="card" style={{ display: 'grid', gap: 6 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
-                      <div style={{ minWidth: 0 }}>
-                        <div className="card__title" style={{ marginBottom: 2 }}>{item.title}</div>
+                  <div key={item.id} className="card" style={{ display: 'grid', gap: 10 }}>
+                    <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+                      <div style={{ width: 56, height: 56, flex: '0 0 56px', borderRadius: 12, overflow: 'hidden', background: 'rgba(255,255,255,0.06)', display: 'grid', placeItems: 'center' }}>
+                        <Image src={achievementBadgeSrc(item.id)} alt="" width={56} height={56} style={{ width: 56, height: 56, objectFit: 'contain' }} />
+                      </div>
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
+                          <div className="card__title" style={{ marginBottom: 2 }}>{item.title}</div>
+                          {item.highestTier && (
+                            <span className={`chip chip--tier chip--tier-${item.highestTier}`}>
+                              {ACHIEVEMENT_TIER_LABELS[item.highestTier] ?? item.highestTier}
+                            </span>
+                          )}
+                        </div>
                         <div className="card__meta">{item.scope === 'seasonal' ? 'Сезонное' : 'За всё время'}</div>
                       </div>
-                      {item.highestTier && (
-                        <span className={`chip ${achievementTierChipClass[item.highestTier] ?? 'chip--muted'}`}>
-                          {achievementTierLabels[item.highestTier] ?? item.highestTier}
-                        </span>
-                      )}
                     </div>
                     <div className="card__meta">{item.description}</div>
                   </div>

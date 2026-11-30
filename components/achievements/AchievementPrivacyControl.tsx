@@ -9,8 +9,8 @@ type Props = {
 };
 
 const OPTIONS: Array<{ mode: AchievementPrivacyMode; label: string; hint: string }> = [
-  { mode: 'public', label: 'Публично', hint: 'Все видят ваши достижения' },
-  { mode: 'showcase_only', label: 'Витрина', hint: 'Видны только выбранные для витрины достижения' },
+  { mode: 'public', label: 'Публично', hint: 'Все игроки видят ваши достижения' },
+  { mode: 'showcase_only', label: 'Витрина', hint: 'Сейчас работает как публичный показ достижений. Выбор отдельных достижений для витрины появится позже.' },
   { mode: 'hidden', label: 'Скрыто', hint: 'Достижения видны только вам' },
 ];
 

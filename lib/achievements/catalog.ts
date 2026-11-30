@@ -1,10 +1,9 @@
 import type { AchievementDef, AchievementReward, AchievementTierDef } from './types';
 
 /**
- * Phase 1 draft thresholds. Tune in implementation planning before rollout.
- * Kept in one place so balancing changes are explicit and reviewable.
+ * Phase 1 thresholds. Kept in one place so balancing changes are explicit and reviewable.
  */
-export const DRAFT_THRESHOLDS = {
+export const THRESHOLDS = {
   predictions: {
     predictor: [1, 50, 150, 300],
     matchday_participant: [1, 5, 15, 30],
@@ -35,7 +34,7 @@ export const DRAFT_THRESHOLDS = {
     season_veteran: [1],
   },
   competition: {
-    podium: [1, 3, 10, 20],
+    podium: [1],
     champion: [1],
     climber: [1],
   },
@@ -45,6 +44,9 @@ export const DRAFT_THRESHOLDS = {
     hat_trick_week: [1],
   },
 } as const;
+
+// Backward-compatible export name used by tests/scripts.
+export const DRAFT_THRESHOLDS = THRESHOLDS;
 
 const BADGE: AchievementReward = { kind: 'badge' };
 
@@ -70,7 +72,7 @@ function oneOffTier(
 }
 
 export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
-  // Predictions & Matches
+  // Прогнозы и матчи
   {
     id: 'predictor',
     category: 'predictions',
@@ -78,11 +80,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Прогнозист',
-    description: 'Сделай прогнозы на матчи.',
+    description: 'Сделайте прогнозы на матчи. Каждый отправленный ответ приближает к следующему уровню.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.predictions.predictor,
-      { kind: 'points', amount: 25, note: 'Draft: small points for gold' },
-      { kind: 'pack', amount: 1, note: 'Draft: regular pack for diamond' },
+      THRESHOLDS.predictions.predictor,
+      { kind: 'points', amount: 25 },
+      { kind: 'pack', amount: 1 },
     ),
     retroactive: 'yes',
     metric: 'predictions_made',
@@ -94,11 +96,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Участник тура',
-    description: 'Участвуй в игровых днях.',
+    description: 'Участвуйте в игровых днях: сделайте хотя бы один прогноз в туре, чтобы он засчитался.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.predictions.matchday_participant,
-      { kind: 'points', amount: 20, note: 'Draft: small points for gold' },
-      { kind: 'pack', amount: 1, note: 'Draft: regular pack for diamond' },
+      THRESHOLDS.predictions.matchday_participant,
+      { kind: 'points', amount: 20 },
+      { kind: 'pack', amount: 1 },
     ),
     retroactive: 'yes',
     metric: 'matchdays_participated',
@@ -110,11 +112,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Снайпер',
-    description: 'Дай правильные ответы на вопросы.',
+    description: 'Давайте правильные ответы на вопросы игровых дней.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.predictions.sniper,
-      { kind: 'points', amount: 30, note: 'Draft: small points for gold' },
-      { kind: 'pack', amount: 1, note: 'Draft: regular pack for diamond' },
+      THRESHOLDS.predictions.sniper,
+      { kind: 'points', amount: 30 },
+      { kind: 'pack', amount: 1 },
     ),
     retroactive: 'yes',
     metric: 'correct_answers',
@@ -126,11 +128,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Точный счёт',
-    description: 'Угадай точный счёт матча.',
+    description: 'Угадайте точный счёт матча в вопросе на точный результат.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.predictions.exact_score,
-      { kind: 'points', amount: 40, note: 'Draft: small points for gold' },
-      { kind: 'valuable_pack', amount: 1, note: 'Draft: valuable pack for diamond' },
+      THRESHOLDS.predictions.exact_score,
+      { kind: 'points', amount: 40 },
+      { kind: 'valuable_pack', amount: 1 },
     ),
     retroactive: 'partial',
     metric: 'exact_score_hits',
@@ -142,17 +144,16 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Идеальный день',
-    description: 'Закрой игровой день без ошибок при достаточном числе вопросов (draft-правило).',
-    tiers: oneOffTier('gold', DRAFT_THRESHOLDS.predictions.perfect_day[0], {
+    description: 'Ответьте правильно на все вопросы в одном игровом дне. Засчитывается, если в дне было не меньше 5 вопросов.',
+    tiers: oneOffTier('gold', THRESHOLDS.predictions.perfect_day[0], {
       kind: 'points',
       amount: 50,
-      note: 'Draft: one-off high tier reward',
     }),
     retroactive: 'no',
     metric: 'perfect_matchdays',
   },
 
-  // Board & Events
+  // Поле и события
   {
     id: 'traveler',
     category: 'board',
@@ -160,11 +161,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Путешественник',
-    description: 'Совершай ходы по игровому полю (draft-метрика: ходы).',
+    description: 'Делайте ходы по игровому полю после бросков кубика.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.board.traveler,
-      { kind: 'points', amount: 20, note: 'Draft: small points for gold' },
-      { kind: 'pack', amount: 1, note: 'Draft: regular pack for diamond' },
+      THRESHOLDS.board.traveler,
+      { kind: 'points', amount: 20 },
+      { kind: 'pack', amount: 1 },
     ),
     retroactive: 'yes',
     metric: 'board_moves',
@@ -176,11 +177,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Рисковый',
-    description: 'Попадай на рискованные или ловушечные клетки.',
+    description: 'Попадайте на рискованные клетки и клетки-ловушки на поле.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.board.risk_taker,
-      { kind: 'points', amount: 20, note: 'Draft: small points for gold' },
-      { kind: 'pack', amount: 1, note: 'Draft: regular pack for diamond' },
+      THRESHOLDS.board.risk_taker,
+      { kind: 'points', amount: 20 },
+      { kind: 'pack', amount: 1 },
     ),
     retroactive: 'partial',
     metric: 'risk_cells_landed',
@@ -189,14 +190,13 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     id: 'survivor',
     category: 'board',
     kind: 'one_off',
-    scope: 'lifetime',
+    scope: 'seasonal',
     secret: false,
     title: 'Выживший',
-    description: 'Выберись из тяжёлой игровой ситуации и добейся сильного результата (draft-правило).',
-    tiers: oneOffTier('gold', DRAFT_THRESHOLDS.board.survivor[0], {
+    description: 'Попадите на рискованную или штрафную клетку в сезоне и всё равно дойдите до финиша этого сезона.',
+    tiers: oneOffTier('gold', THRESHOLDS.board.survivor[0], {
       kind: 'points',
       amount: 40,
-      note: 'Draft: one-off high tier reward',
     }),
     retroactive: 'no',
     metric: 'negative_recoveries',
@@ -208,17 +208,16 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'seasonal',
     secret: false,
     title: 'Финишёр',
-    description: 'Дойди до финиша сезона.',
-    tiers: oneOffTier('diamond', DRAFT_THRESHOLDS.board.finisher[0], {
+    description: 'Дойдите до финиша сезона.',
+    tiers: oneOffTier('diamond', THRESHOLDS.board.finisher[0], {
       kind: 'valuable_pack',
       amount: 1,
-      note: 'Draft: seasonal diamond reward',
     }),
     retroactive: 'yes',
     metric: 'season_finished',
   },
 
-  // Cards & Packs
+  // Карточки и паки
   {
     id: 'pack_opener',
     category: 'cards',
@@ -226,11 +225,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Открыватель паков',
-    description: 'Открывай паки с карточками.',
+    description: 'Открывайте паки с карточками.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.cards.pack_opener,
-      { kind: 'points', amount: 20, note: 'Draft: small points for gold' },
-      { kind: 'pack', amount: 1, note: 'Draft: regular pack for diamond' },
+      THRESHOLDS.cards.pack_opener,
+      { kind: 'points', amount: 20 },
+      { kind: 'pack', amount: 1 },
     ),
     retroactive: 'yes',
     metric: 'packs_opened',
@@ -242,11 +241,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Коллекционер',
-    description: 'Собирай карточки в коллекцию.',
+    description: 'Собирайте карточки в свою коллекцию.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.cards.collector,
-      { kind: 'points', amount: 30, note: 'Draft: small points for gold' },
-      { kind: 'valuable_pack', amount: 1, note: 'Draft: valuable pack for diamond' },
+      THRESHOLDS.cards.collector,
+      { kind: 'points', amount: 30 },
+      { kind: 'valuable_pack', amount: 1 },
     ),
     retroactive: 'yes',
     metric: 'cards_collected',
@@ -258,11 +257,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Редкая находка',
-    description: 'Получи эпические или легендарные карточки.',
+    description: 'Получайте эпические и легендарные карточки.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.cards.rare_find,
-      { kind: 'points', amount: 35, note: 'Draft: small points for gold' },
-      { kind: 'valuable_pack', amount: 1, note: 'Draft: valuable pack for diamond' },
+      THRESHOLDS.cards.rare_find,
+      { kind: 'points', amount: 35 },
+      { kind: 'valuable_pack', amount: 1 },
     ),
     retroactive: 'yes',
     metric: 'epic_legend_cards_obtained',
@@ -275,17 +274,17 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     secret: false,
     title: 'Полная команда',
     description:
-      'Собери полную команду: 11 карточек одной команды со всеми широкими ролями; если карточек команды меньше 11, все карточки команды и все доступные роли.',
+      'Соберите 11 карточек одной команды с разными основными ролями: вратарь, защита, полузащита и атака. Если в игре у команды меньше 11 карточек, соберите всех доступных игроков этой команды и все доступные роли.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.cards.full_team,
-      { kind: 'points', amount: 50, note: 'Draft: small points for gold' },
-      { kind: 'valuable_pack', amount: 1, note: 'Draft: valuable pack for diamond' },
+      THRESHOLDS.cards.full_team,
+      { kind: 'points', amount: 50 },
+      { kind: 'valuable_pack', amount: 1 },
     ),
     retroactive: 'partial',
     metric: 'full_teams_completed',
   },
 
-  // Lineups & Bonuses
+  // Составы и бонусы
   {
     id: 'coach',
     category: 'lineups',
@@ -293,11 +292,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Тренер',
-    description: 'Сохраняй составы на матчи.',
+    description: 'Сохраняйте составы на матчи.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.lineups.coach,
-      { kind: 'points', amount: 20, note: 'Draft: small points for gold' },
-      { kind: 'pack', amount: 1, note: 'Draft: regular pack for diamond' },
+      THRESHOLDS.lineups.coach,
+      { kind: 'points', amount: 20 },
+      { kind: 'pack', amount: 1 },
     ),
     retroactive: 'yes',
     metric: 'lineups_saved',
@@ -309,11 +308,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Тактик',
-    description: 'Получай бонусы за составы.',
+    description: 'Получайте бонусы за карточки в составах, которые сработали в матче.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.lineups.tactician,
-      { kind: 'points', amount: 30, note: 'Draft: small points for gold' },
-      { kind: 'pack', amount: 1, note: 'Draft: regular pack for diamond' },
+      THRESHOLDS.lineups.tactician,
+      { kind: 'points', amount: 30 },
+      { kind: 'pack', amount: 1 },
     ),
     retroactive: 'partial',
     metric: 'lineup_bonuses_received',
@@ -325,17 +324,16 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'Идеальная ставка',
-    description: 'Получи максимальный бонус за состав (draft-правило).',
-    tiers: oneOffTier('gold', DRAFT_THRESHOLDS.lineups.perfect_bet[0], {
+    description: 'Соберите состав на матч, где бонус получили все выбранные карточки.',
+    tiers: oneOffTier('gold', THRESHOLDS.lineups.perfect_bet[0], {
       kind: 'points',
       amount: 50,
-      note: 'Draft: one-off high tier reward',
     }),
     retroactive: 'partial',
     metric: 'max_lineup_bonus_received',
   },
 
-  // Activity & Season
+  // Активность и сезон
   {
     id: 'present',
     category: 'activity',
@@ -343,11 +341,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'lifetime',
     secret: false,
     title: 'На связи',
-    description: 'Будь активен в разные игровые дни (draft-область: за всё время).',
+    description: 'Проявляйте активность в разных игровых днях.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.activity.present,
-      { kind: 'points', amount: 20, note: 'Draft: small points for gold' },
-      { kind: 'pack', amount: 1, note: 'Draft: regular pack for diamond' },
+      THRESHOLDS.activity.present,
+      { kind: 'points', amount: 20 },
+      { kind: 'pack', amount: 1 },
     ),
     retroactive: 'yes',
     metric: 'active_matchdays',
@@ -359,11 +357,11 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'seasonal',
     secret: false,
     title: 'Серия',
-    description: 'Будь активен несколько игровых дней подряд в сезоне (draft-правило).',
+    description: 'Будьте активны несколько игровых дней подряд в одном сезоне.',
     tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.activity.streak,
-      { kind: 'points', amount: 25, note: 'Draft: small points for gold' },
-      { kind: 'pack', amount: 1, note: 'Draft: regular pack for diamond' },
+      THRESHOLDS.activity.streak,
+      { kind: 'points', amount: 25 },
+      { kind: 'pack', amount: 1 },
     ),
     retroactive: 'no',
     metric: 'consecutive_active_matchdays',
@@ -375,30 +373,28 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'seasonal',
     secret: false,
     title: 'Ветеран сезона',
-    description: 'Участвуй в большинстве игровых дней сезона (draft-порог).',
-    tiers: oneOffTier('diamond', DRAFT_THRESHOLDS.activity.season_veteran[0], {
+    description: 'Примите участие в большинстве игровых дней сезона.',
+    tiers: oneOffTier('diamond', THRESHOLDS.activity.season_veteran[0], {
       kind: 'valuable_pack',
       amount: 1,
-      note: 'Draft: seasonal diamond reward',
     }),
     retroactive: 'partial',
     metric: 'season_participation_majority',
   },
 
-  // Competition & Rating
+  // Соревнование и рейтинг
   {
     id: 'podium',
     category: 'competition',
-    kind: 'progressive',
+    kind: 'one_off',
     scope: 'seasonal',
     secret: false,
     title: 'Подиум',
-    description: 'Попадай в топ-3 по итогам дня или сезона (draft-период).',
-    tiers: progressiveTiers(
-      DRAFT_THRESHOLDS.competition.podium,
-      { kind: 'points', amount: 40, note: 'Draft: small points for gold' },
-      { kind: 'valuable_pack', amount: 1, note: 'Draft: valuable pack for diamond' },
-    ),
+    description: 'Завершите сезон в тройке лучших игроков.',
+    tiers: oneOffTier('gold', THRESHOLDS.competition.podium[0], {
+      kind: 'points',
+      amount: 40,
+    }),
     retroactive: 'partial',
     metric: 'top3_finishes',
   },
@@ -409,10 +405,9 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'seasonal',
     secret: false,
     title: 'Чемпион',
-    description: 'Заверши сезон на первом месте.',
-    tiers: oneOffTier('diamond', DRAFT_THRESHOLDS.competition.champion[0], {
+    description: 'Завершите сезон на первом месте.',
+    tiers: oneOffTier('diamond', THRESHOLDS.competition.champion[0], {
       kind: 'cosmetic',
-      note: 'Draft: prestige cosmetic/showcase marker',
     }),
     retroactive: 'yes',
     metric: 'season_first_place',
@@ -424,28 +419,26 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     scope: 'seasonal',
     secret: false,
     title: 'Скалолаз',
-    description: 'Набери значительный подъём по рейтингу за период (draft-порог).',
-    tiers: oneOffTier('gold', DRAFT_THRESHOLDS.competition.climber[0], {
+    description: 'Поднимитесь заметно выше в рейтинге сезона. Автоматический подсчёт этого достижения появится чуть позже.',
+    tiers: oneOffTier('gold', THRESHOLDS.competition.climber[0], {
       kind: 'points',
       amount: 40,
-      note: 'Draft: one-off high tier reward',
     }),
     retroactive: 'no',
     metric: 'rating_climb',
   },
 
-  // Secret
+  // Секретные
   {
     id: 'secret_own_goal',
     category: 'secret',
     kind: 'one_off',
     scope: 'lifetime',
     secret: true,
-    title: 'Секретное достижение',
-    description: 'Открывается после получения.',
-    tiers: oneOffTier('silver', DRAFT_THRESHOLDS.secret.own_goal[0], {
+    title: 'День наоборот',
+    description: 'Ответьте минимум на 5 вопросов в одном игровом дне и не угадайте ни одного.',
+    tiers: oneOffTier('silver', THRESHOLDS.secret.own_goal[0], {
       kind: 'badge',
-      note: 'Draft: secret badge-only reward',
     }),
     retroactive: 'no',
     metric: 'secret_own_goal',
@@ -454,14 +447,13 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     id: 'secret_comeback_kid',
     category: 'secret',
     kind: 'one_off',
-    scope: 'lifetime',
+    scope: 'seasonal',
     secret: true,
-    title: 'Секретное достижение',
-    description: 'Открывается после получения.',
-    tiers: oneOffTier('gold', DRAFT_THRESHOLDS.secret.comeback_kid[0], {
+    title: 'Камбэк',
+    description: 'После игрового дня без правильных ответов (минимум 3 ответа) наберите 3 или больше правильных ответов в следующем игровом дне.',
+    tiers: oneOffTier('gold', THRESHOLDS.secret.comeback_kid[0], {
       kind: 'points',
       amount: 30,
-      note: 'Draft: secret small reward',
     }),
     retroactive: 'no',
     metric: 'secret_comeback_kid',
@@ -470,13 +462,12 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
     id: 'secret_hat_trick_week',
     category: 'secret',
     kind: 'one_off',
-    scope: 'seasonal',
+    scope: 'lifetime',
     secret: true,
-    title: 'Секретное достижение',
-    description: 'Открывается после получения.',
-    tiers: oneOffTier('diamond', DRAFT_THRESHOLDS.secret.hat_trick_week[0], {
+    title: 'Два точных',
+    description: 'Угадайте два точных счёта в одном игровом дне.',
+    tiers: oneOffTier('diamond', THRESHOLDS.secret.hat_trick_week[0], {
       kind: 'cosmetic',
-      note: 'Draft: rare secret prestige reward',
     }),
     retroactive: 'no',
     metric: 'secret_hat_trick_week',

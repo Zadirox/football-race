@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupAchievementsByCategory, isBigAchievementUnlock, visibleAchievementsForPrivacy } from '@/lib/achievements/ui';
+import { formatAchievementReward, groupAchievementsByCategory, isBigAchievementUnlock, visibleAchievementsForPrivacy } from '@/lib/achievements/ui';
 import type { AchievementItemView } from '@/lib/types';
 
 function makeItem(overrides: Partial<AchievementItemView>): AchievementItemView {
@@ -58,5 +58,19 @@ describe('achievements ui helpers', () => {
     expect(isBigAchievementUnlock({ tier: 'silver' }, normalAchievement)).toBe(false);
     expect(isBigAchievementUnlock({ tier: 'silver' }, secretAchievement)).toBe(true);
     expect(isBigAchievementUnlock({ tier: 'bronze' }, null)).toBe(false);
+  });
+
+  it('formats rewards in plain Russian', () => {
+    expect(formatAchievementReward({ kind: 'badge' })).toBe('Значок');
+    expect(formatAchievementReward({ kind: 'points', amount: 25 })).toBe('+25 очков');
+    expect(formatAchievementReward({ kind: 'pack', amount: 1 })).toBe('Обычный пак');
+    expect(formatAchievementReward({ kind: 'valuable_pack', amount: 1 })).toBe('Ценный пак');
+    expect(formatAchievementReward({ kind: 'cosmetic' })).toBe('Косметика');
+    expect(formatAchievementReward({ kind: 'showcase' })).toBe('Витрина');
+  });
+
+  it('builds achievement badge src by id', async () => {
+    const { achievementBadgeSrc } = await import('@/lib/achievements/ui');
+    expect(achievementBadgeSrc('predictor')).toBe('/badges/achievements/predictor.png');
   });
 });

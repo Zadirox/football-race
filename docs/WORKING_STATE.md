@@ -1,7 +1,25 @@
 # Working State
 
 ## Current goal
-2026-11-29: Post-final-review risk fixes for Achievements Phase 1 (user-confirmed A/B1b/B2b/B3b). Implementation and verification are done locally on `frontend-finish`; rollout actions (migration apply, DB-backed smoke, push, backfill write) remain blocked pending explicit user confirmation.
+2026-11-30: Achievements UI/copy/badge/tracking polish (user-approved B + A badges/22+secrets). Code changes implemented locally; user-generated badge PNGs placed in `public/badges/achievements/`. Awaiting user review/smoke and explicit decision on commit/push/deploy.
+
+## Latest (2026-11-30)
+- Rewrote achievement catalog copy (plain Russian, no draft markers), added clear reward labels, and gave secret achievements real post-unlock names/descriptions (locked masking remains).
+- Redesigned achievements screen: badge per achievement, filters (all/earned/in progress/locked), progress, tier ladder with reward per tier, clearer locked-secret state.
+- Updated unlock toast, profile achievements showcase, and privacy copy (showcase-only mode explained honestly; no fake per-item selection UI).
+- Added achievement CSS styles; added badge helper `achievementBadgeSrc` and `formatAchievementReward`.
+- Added extra metric computation in `lib/repo/achievements.ts` for previously untracked achievements: `perfect_matchdays`, `full_teams_completed`, `max_lineup_bonus_received`, `consecutive_active_matchdays`, `season_participation_majority`, `top3_finishes`, `season_first_place`, `negative_recoveries`, `secret_own_goal`, `secret_comeback_kid`, `secret_hat_trick_week`. `rating_climb` kept visible but deferred to safe automatic counting later (returns 0; no false awards).
+- 25 user-provided badge PNGs present in `public/badges/achievements/`; double extension `secret_hat_trick_week.png.png` renamed. Files are RGBA.
+
+## Checks run (2026-11-30)
+- `npx vitest run tests/unit/achievements-catalog.test.ts tests/unit/achievements-evaluate.test.ts tests/unit/achievements-repo-helpers.test.ts tests/unit/achievements-rewards.test.ts tests/unit/achievements-ui.test.ts` — PASS (5 files, 20 tests).
+- `npx tsc --noEmit` — PASS.
+- `npm run test:run` — PASS (42 files, 431 tests).
+
+## Rulings / notes
+- Podium changed to one-off seasonal "top 3 in season final standings" for clarity; DB had no prior podium/climber grants. Ruling recorded; if product wants progressive podium tiers back, adjust before rollout.
+- `rating_climb` auto-award deferred (returns 0) to avoid false positives because reliable first-rank snapshot is not available. Copy is explicit.
+- Secret conditions implemented as: "День наоборот" (>=5 answers, 0 correct in a matchday), "Камбэк" (after 0-correct day with >=3 answers, next day >=3 correct), "Два точных" (>=2 exact-score correct in same matchday). These are trackable with existing data.
 
 ## Completed
 - **Achievements Phase 1 implemented (local commits, not pushed):** catalog/types, pure evaluation, core schema migration `supabase/migrations/0018_achievements_core.sql`, repo idempotent awards/grants/progress/privacy, server actions, achievements screen/badge/unlock toast, profile showcase/privacy control, progress hooks, retroactive backfill script `scripts/backfill-achievements.ts`. Commits: `e88dfe8`, `8cb8754`, `06e45ae`, `9fa27b7`, `1220b37`, `12768b8`, `548a689`, `dc5ab2c`, `fda8daa`, `ca8a42e`, `aab36f3`, `3693d6e`, `d769901`, `d7a6e33`.

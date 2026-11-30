@@ -1,5 +1,5 @@
-import type { AchievementCategory } from './types';
-import type { AchievementGrantView, AchievementItemView, AchievementPrivacyMode } from '@/lib/types';
+import type { AchievementCategory, AchievementRewardKind, AchievementTier } from './types';
+import type { AchievementGrantView, AchievementItemView, AchievementPrivacyMode, AchievementRewardView } from '@/lib/types';
 
 export const ACHIEVEMENT_CATEGORY_ORDER: AchievementCategory[] = [
   'predictions',
@@ -62,4 +62,34 @@ export function isBigAchievementUnlock(
   achievement?: Pick<AchievementItemView, 'secret'> | null,
 ): boolean {
   return grant.tier === 'gold' || grant.tier === 'diamond' || achievement?.secret === true;
+}
+
+export const ACHIEVEMENT_TIER_LABELS: Record<AchievementTier, string> = {
+  bronze: 'Бронза',
+  silver: 'Серебро',
+  gold: 'Золото',
+  diamond: 'Алмаз',
+};
+
+export function formatAchievementReward(reward: Pick<AchievementRewardView, 'kind' | 'amount'> | { kind: AchievementRewardKind; amount?: number }): string {
+  switch (reward.kind) {
+    case 'badge':
+      return 'Значок';
+    case 'points':
+      return `+${reward.amount ?? 0} очков`;
+    case 'pack':
+      return 'Обычный пак';
+    case 'valuable_pack':
+      return 'Ценный пак';
+    case 'cosmetic':
+      return 'Косметика';
+    case 'showcase':
+      return 'Витрина';
+    default:
+      return 'Награда';
+  }
+}
+
+export function achievementBadgeSrc(achievementId: string): string {
+  return `/badges/achievements/${achievementId}.png`;
 }

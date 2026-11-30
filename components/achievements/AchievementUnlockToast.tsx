@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect } from 'react';
-import { isBigAchievementUnlock } from '@/lib/achievements/ui';
-import type { AchievementGrantView, AchievementItemView, AchievementTier } from '@/lib/types';
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import { ACHIEVEMENT_TIER_LABELS, achievementBadgeSrc, formatAchievementReward, isBigAchievementUnlock } from '@/lib/achievements/ui';
+import type { AchievementGrantView, AchievementItemView } from '@/lib/types';
 
 type Props = {
   grant: AchievementGrantView | null;
@@ -10,12 +11,20 @@ type Props = {
   onClose: () => void;
 };
 
-const TIER_LABELS: Record<AchievementTier, string> = {
-  bronze: 'Бронза',
-  silver: 'Серебро',
-  gold: 'Золото',
-  diamond: 'Алмаз',
-};
+function ToastBadge({ achievementId, title }: { achievementId: string; title: string }) {
+  const [broken, setBroken] = useState(false);
+  if (broken) return <div style={{ fontSize: 44, lineHeight: 1 }} aria-hidden="true">🏆</div>;
+  return (
+    <Image
+      src={achievementBadgeSrc(achievementId)}
+      alt={title}
+      width={88}
+      height={88}
+      style={{ width: 88, height: 88, objectFit: 'contain' }}
+      onError={() => setBroken(true)}
+    />
+  );
+}
 
 export function AchievementUnlockToast({ grant, achievement, onClose }: Props) {
   const big = grant ? isBigAchievementUnlock(grant, achievement) : false;
@@ -38,30 +47,23 @@ export function AchievementUnlockToast({ grant, achievement, onClose }: Props) {
   if (!grant) return null;
 
   const title = achievement?.title ?? 'Достижение';
-  const tierLabel = TIER_LABELS[grant.tier];
-  const rewardText =
-    grant.reward.kind === 'points' && grant.reward.amount
-      ? `+${grant.reward.amount} очков`
-      : grant.reward.kind === 'pack'
-        ? 'Награда: пак'
-        : grant.reward.kind === 'valuable_pack'
-          ? 'Награда: ценный пак'
-          : grant.reward.kind === 'cosmetic'
-            ? 'Награда: косметика'
-            : 'Награда: значок';
+  const tierLabel = ACHIEVEMENT_TIER_LABELS[grant.tier];
+  const rewardText = formatAchievementReward(grant.reward);
 
   if (big) {
     return (
       <div className="modal" role="dialog" aria-modal="true" aria-label="Новое достижение" onClick={onClose}>
         <div className="modal__card" onClick={(e) => e.stopPropagation()} style={{ width: 'min(560px, 100%)', textAlign: 'center' }}>
           <div className="modal__eyebrow">Новое достижение</div>
-          <div style={{ fontSize: 52, lineHeight: 1, margin: '8px 0 12px' }} aria-hidden="true">🏆</div>
+          <div style={{ display: 'flex', justifyContent: 'center', margin: '8px 0 12px' }}>
+            <ToastBadge achievementId={grant.achievementId} title={title} />
+          </div>
           <h2 className="modal__title" style={{ marginBottom: 8 }}>{title}</h2>
           <p className="modal__text" style={{ marginBottom: 14 }}>
-            Получен уровень <strong>{tierLabel}</strong>. {rewardText}.
+            Уровень: <strong>{tierLabel}</strong>. Награда: <strong>{rewardText}</strong>.
           </p>
           <div className="modal__actions" style={{ justifyContent: 'center' }}>
-            <button type="button" className="btn btn--primary" onClick={onClose}>Круто!</button>
+            <button type="button" className="btn btn--primary" onClick={onClose}>Отлично!</button>
           </div>
         </div>
       </div>
@@ -87,13 +89,22 @@ export function AchievementUnlockToast({ grant, achievement, onClose }: Props) {
       }}
     >
       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-        <div style={{ fontSize: 24, lineHeight: 1 }} aria-hidden="true">🎖️</div>
+        <div style={{ width: 48, height: 48, flex: '0 0 48px' }}>
+          <Image
+            src={achievementBadgeSrc(grant.achievementId)}
+            alt=""
+            width={48}
+            height={48}
+            style={{ width: 48, height: 48, objectFit: 'contain' }}
+            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+          />
+        </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.8 }}>
             Достижение · {tierLabel}
           </div>
           <div style={{ fontWeight: 800, marginTop: 2 }}>{title}</div>
-          <div style={{ fontSize: 13, opacity: 0.85, marginTop: 2 }}>{rewardText}</div>
+          <div style={{ fontSize: 13, opacity: 0.85, marginTop: 2 }}>Награда: {rewardText}</div>
         </div>
         <button
           type="button"

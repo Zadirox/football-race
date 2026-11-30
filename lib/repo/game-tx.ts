@@ -28,7 +28,7 @@ import {
 import { keptEffects } from '@/lib/game/roll';
 import { serverEnv } from '@/lib/env';
 import { getActiveNationalPack, grantNationalPack } from '@/lib/repo/cards';
-import { recordAchievementProgressSafe } from '@/lib/repo/achievements';
+import { recordAchievementProgressSafe, syncReliableAchievementMetricsForProfile } from '@/lib/repo/achievements';
 import type { ActivityView } from '@/lib/types';
 
 export { LAST_CELL };
@@ -405,6 +405,15 @@ export async function moveAndResolve(
         { profileId: ctx.profileId, seasonId: ctx.seasonId, metric: 'season_finished', value: 1, absolute: true },
         tx as unknown as Parameters<typeof recordAchievementProgressSafe>[1],
       );
+      try {
+        await syncReliableAchievementMetricsForProfile(
+          ctx.profileId,
+          ctx.seasonId,
+          tx as unknown as Parameters<typeof syncReliableAchievementMetricsForProfile>[2],
+        );
+      } catch (error) {
+        console.warn('[achievements] season-finish sync failed', error);
+      }
     }
     if (mechanic(code)?.polarity === 'trap') {
       await recordAchievementProgressSafe(

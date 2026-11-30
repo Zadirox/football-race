@@ -109,8 +109,6 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
       return value;
     })
     .catch((err) => {
-      // Timeout/hang: закрываем клиент, иначе зависший сокет держит serverless-функцию до 300s.
-      void closeDb().catch(() => {});
       if (hit) {
         console.error('Не удалось обновить снапшот, отдаём устаревший кэш:', err);
         // Держим stale на один TTL, чтобы не долбить БД на каждом запросе, но и не залипать навсегда.

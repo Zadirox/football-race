@@ -69,29 +69,35 @@ export function invalidateSeasonSnapshotCache(profileId?: string | null): void {
 const snapshotCache = new Map<string, { at: number; value: Promise<SeasonSnapshot> }>();
 const lastGoodSnapshot = new Map<string, SeasonSnapshot>();
 
-function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+function withHardTimeout<T>(promise: Promise<T>, ms: number, getContext?: () => string): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | null = null;
   return Promise.race([
     promise.finally(() => {
       if (timer) clearTimeout(timer);
     }),
     new Promise<T>((_, reject) => {
-      timer = setTimeout(() => reject(new Error('season_snapshot_timeout')), ms);
+      timer = setTimeout(() => {
+        const ctx = getContext?.();
+        reject(new Error(ctx ? `season_snapshot_timeout:${ctx}` : 'season_snapshot_timeout'));
+      }, ms);
     }),
   ]);
 }
 
 async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promise<SeasonSnapshot> {
   if (!hasDatabase()) return buildDemoSnapshot();
-  const attempt = async () => withHardTimeout(loadFromDatabase(viewer), 25000);
+  const attempt = async () => {
+    const state = { last: 'start' };
+    return withHardTimeout(loadFromDatabase(viewer, state), 25000, () => state.last);
+  };
   try {
     return await attempt();
   } catch (error) {
-    console.error('Не удалось собрать снимок сезона из БД (attempt 1):', error);
+    console.warn('[snapshot] attempt 1 failed, retrying:', error);
     try {
       return await attempt();
     } catch (retryError) {
-      console.error('Не удалось собрать снимок сезона из БД (attempt 2):', retryError);
+      console.error('[snapshot] attempt 2 failed:', retryError);
       if (hasDatabase()) throw retryError;
       return buildDemoSnapshot();
     }
@@ -131,9 +137,12 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   return loadPromise;
 });
 
-async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
+async function loadFromDatabase(viewer: SeasonViewer, state?: { last: string }): Promise<SeasonSnapshot> {
   const t0 = Date.now();
-  const mark = (label: string) => console.log(`[snapshot] ${label} +${Date.now() - t0}ms`);
+  const mark = (label: string) => {
+    if (state) state.last = label;
+    console.log(`[snapshot] ${label} +${Date.now() - t0}ms`);
+  };
   const sql = db();
 
   const [seasonRows, effectRows, cellRows] = await Promise.all([

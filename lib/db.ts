@@ -17,10 +17,18 @@ let client: Db | null = null;
 export function db(): Db {
   const rawUrl = serverEnv().databaseUrl;
   if (!rawUrl) throw new Error('DATABASE_URL не задан: база не подключена');
-  // Supabase pooler: 5432=session, 6543=transaction. Serverless лучше работает с transaction mode.
-  const url = rawUrl.includes('pooler.supabase.com:5432')
-    ? rawUrl.replace('pooler.supabase.com:5432', 'pooler.supabase.com:6543')
-    : rawUrl;
+  // Нормализация для Supabase pooler: transaction mode (6543), без лишних параметров,
+  // как было до миграции на новый Vercel-проект.
+  let url = rawUrl;
+  if (url.includes('pooler.supabase.com')) {
+    url = url.replace('pooler.supabase.com:5432', 'pooler.supabase.com:6543');
+    try {
+      const u = new URL(url);
+      u.searchParams.delete('sslmode');
+      u.searchParams.delete('pgbouncer');
+      url = u.toString();
+    } catch { /* keep original */ }
+  }
 
   if (!client) {
     client = postgres(url, {
@@ -31,8 +39,6 @@ export function db(): Db {
       max_lifetime: 15,
       connect_timeout: 5,
       keep_alive: 30,
-      // Supabase pooler requires SSL; explicit ssl avoids negotiation hangs.
-      ssl: 'require',
       // Не даём запросам зависать бесконечно; keepalive помогает быстрее обнаружить мёртвого клиента.
       connection: {
         statement_timeout: 30000,

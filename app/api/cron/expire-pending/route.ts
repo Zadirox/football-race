@@ -26,12 +26,15 @@ async function run(request: Request): Promise<Response> {
       return NextResponse.json(report, { status: 503 });
     }
     if (!report.ok) {
+      await closeDb().catch(() => {});
       return NextResponse.json(report, { status: 500 });
     }
 
     return NextResponse.json(report);
-  } finally {
+  } catch (error) {
+    console.error('[expire-pending] exception', error);
     await closeDb().catch(() => {});
+    return NextResponse.json({ ok: false, reason: 'ERROR', error: error instanceof Error ? error.message : String(error) }, { status: 500 });
   }
 }
 

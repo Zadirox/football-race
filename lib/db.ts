@@ -17,11 +17,11 @@ let client: Db | null = null;
 export function db(): Db {
   const rawUrl = serverEnv().databaseUrl;
   if (!rawUrl) throw new Error('DATABASE_URL не задан: база не подключена');
-  // Supabase pooler session mode (5432): стабильнее для statement_timeout и долгих серверных запросов.
-  // Transaction mode (6543) даёт проблемы с session-level настройками и advisory-локами.
+  // Supabase pooler transaction mode (6543): avoids session-mode pool_size exhaustion (EMAXCONNSESSION).
+  // Session-level settings/advisory locks are unreliable in tx mode; sync uses best-effort locking.
   let url = rawUrl;
   if (url.includes('pooler.supabase.com')) {
-    url = url.replace('pooler.supabase.com:6543', 'pooler.supabase.com:5432');
+    url = url.replace('pooler.supabase.com:5432', 'pooler.supabase.com:6543');
     try {
       const u = new URL(url);
       u.searchParams.delete('sslmode');

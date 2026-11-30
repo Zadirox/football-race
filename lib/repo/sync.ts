@@ -223,16 +223,10 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
     }
   }
   if (!lockAcquired) {
-    await logSyncRun({
-      endpoint,
-      status: 'skipped',
-      httpStatus: null,
-      durationMs: Date.now() - startedAt,
-      requestsUsed: 0,
-      error: errors.join('; ') || 'Sync already running',
-      provider: 'multi',
-    });
-    return finish('SYNC_ALREADY_RUNNING', { error: errors.join('; ') || 'Sync already running' });
+    // In tx-pooler mode advisory lock may be unavailable; sync is idempotent so proceed with warning.
+    const msg = errors.join('; ') || 'Sync already running';
+    console.warn(`[sync] proceeding without lock: ${msg}`);
+    errors.push(`lock-unavailable:${msg}`);
   }
 
   try {

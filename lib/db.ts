@@ -17,11 +17,11 @@ let client: Db | null = null;
 export function db(): Db {
   const rawUrl = serverEnv().databaseUrl;
   if (!rawUrl) throw new Error('DATABASE_URL не задан: база не подключена');
-  // Нормализация для Supabase pooler: transaction mode (6543), без лишних параметров,
-  // как было до миграции на новый Vercel-проект.
+  // Supabase pooler session mode (5432): стабильнее для statement_timeout и долгих серверных запросов.
+  // Transaction mode (6543) даёт проблемы с session-level настройками и advisory-локами.
   let url = rawUrl;
   if (url.includes('pooler.supabase.com')) {
-    url = url.replace('pooler.supabase.com:5432', 'pooler.supabase.com:6543');
+    url = url.replace('pooler.supabase.com:6543', 'pooler.supabase.com:5432');
     try {
       const u = new URL(url);
       u.searchParams.delete('sslmode');

@@ -115,14 +115,14 @@ function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promise<SeasonSnapshot> {
   if (!hasDatabase()) return buildDemoSnapshot();
   let lastErr: unknown;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     try {
-      return await withHardTimeout(loadFromDatabase(viewer), 10000);
+      return await withHardTimeout(loadFromDatabase(viewer), 8000);
     } catch (error) {
       lastErr = error;
       console.warn(`[snapshot] attempt ${i + 1} failed:`, error);
       await closeDb().catch(() => {});
-      await new Promise((r) => setTimeout(r, 200 * (i + 1)));
+      await new Promise((r) => setTimeout(r, 300 * (i + 1)));
     }
   }
   console.error('[snapshot] failed after retries:', lastErr);
@@ -202,10 +202,27 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
     return emergency;
   }
   // Absolute last resort: cap wait instead of hanging 30s.
-  return await Promise.race([
-    loadPromise,
-    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('season_snapshot_cold_timeout')), 18000)),
-  ]);
+  try {
+    return await Promise.race([
+      loadPromise,
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('season_snapshot_cold_timeout')), 15000)),
+    ]);
+  } catch (err) {
+    const lastResort = lastGoodSnapshot.get(key) ?? await readSnapshotFile(key, 24 * 60 * 60_000);
+    if (lastResort) return lastResort;
+    // One more attempt from scratch
+    try {
+      const retry = await withHardTimeout(loadSeasonSnapshotUncachedForViewer(viewer), 12000);
+      lastGoodSnapshot.set(key, retry);
+      lastGoodAny = retry;
+      snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(retry) });
+      void writeSnapshotFile(key, retry);
+      return retry;
+    } catch {
+      console.error('[snapshot] all attempts exhausted:', err);
+      throw err;
+    }
+  }
 });
 
 async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {

@@ -11,6 +11,7 @@
  */
 
 import { cache } from 'react';
+import { revalidateTag, unstable_cache } from 'next/cache';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -65,9 +66,10 @@ const SNAPSHOT_TTL_MS = 30_000;
 export function invalidateSeasonSnapshotCache(profileId?: string | null): void {
   if (profileId) {
     snapshotCache.delete(profileId);
-    return;
+  } else {
+    snapshotCache.clear();
   }
-  snapshotCache.clear();
+  try { revalidateTag('season-snapshot-v1'); } catch { /* ignore outside server action */ }
 }
 const snapshotCache = new Map<string, { at: number; value: Promise<SeasonSnapshot> }>();
 const lastGoodSnapshot = new Map<string, SeasonSnapshot>();
@@ -141,7 +143,11 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
     if (fileSnap) stale = Promise.resolve(fileSnap);
   }
 
-  const loadPromise = loadSeasonSnapshotUncachedForViewer(viewer)
+  const loadPromise = unstable_cache(
+    async () => loadSeasonSnapshotUncachedForViewer(viewer),
+    ['season-snapshot-v1', key],
+    { revalidate: 30 },
+  )()
     .then((value) => {
       lastGoodSnapshot.set(key, value);
       snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(value) });

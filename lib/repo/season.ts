@@ -94,6 +94,7 @@ async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promis
     }
   }
   console.error('[snapshot] failed after retries:', lastErr);
+  await closeDb().catch(() => {});
   if (hasDatabase()) throw lastErr;
   return buildDemoSnapshot();
 }
@@ -116,6 +117,7 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
       const stale = hit?.value ?? (lastGoodSnapshot.has(key) ? Promise.resolve(lastGoodSnapshot.get(key)!) : null);
       if (stale) {
         console.warn('[snapshot] serving stale cache after refresh failure:', err);
+        void closeDb().catch(() => {});
         const fallback = { at: Date.now(), value: stale };
         snapshotCache.set(key, fallback);
         return stale;

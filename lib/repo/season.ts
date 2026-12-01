@@ -57,7 +57,7 @@ const getCachedViewer = cache(getViewer);
 // ╨Ъ╨╛╤А╨╛╤В╨║╨╕╨╣ ╤Б╨╡╤А╨▓╨╡╤А╨╜╤Л╨╣ ╨║╤Н╤И: ╨▓╨║╨╗╨░╨┤╨║╨╕ ╨╖╨░╨┐╤А╨░╤И╨╕╨▓╨░╤О╤В ╤Б╨╜╨╕╨╝╨╛╨║ ╨┐╨╛╨┤╤А╤П╨┤ ╨┐╤А╨╕ ╨╜╨░╨▓╨╕╨│╨░╤Ж╨╕╨╕,
 // ╨░ ╨┐╨╛╨╗╨╜╤Л╨╣ ╤Б╨▒╨╛╤А ╨╕╨╖ ╨С╨Ф + auth ╨╖╨░╨╝╨╡╤В╨╜╨╛ ╨╖╨░╨┤╨╡╤А╨╢╨╕╨▓╨░╨╡╤В ╨╛╤В╨║╤А╤Л╤В╨╕╨╡ (1-2╤Б).
 // TTL ╨╛╤З╨╡╨╜╤М ╨╝╨░╨╗╨╡╨╜╤М╨║╨╕╨╣, ╤З╤В╨╛╨▒╤Л ╨╜╨╡ ╨╝╨╡╤И╨░╤В╤М ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П╨╝ ╨┐╨╛╤Б╨╗╨╡ ╨╝╤Г╤В╨░╤Ж╨╕╨╣/revalidatePath.
-const SNAPSHOT_TTL_MS = 5_000;
+const SNAPSHOT_TTL_MS = 30_000;
 
 export function invalidateSeasonSnapshotCache(profileId?: string | null): void {
   if (profileId) {
@@ -86,7 +86,7 @@ async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promis
   let lastErr: unknown;
   for (let i = 0; i < 2; i++) {
     try {
-      return await withHardTimeout(loadFromDatabase(viewer), 15000);
+      return await withHardTimeout(loadFromDatabase(viewer), 12000);
     } catch (error) {
       lastErr = error;
       console.warn(`[snapshot] attempt ${i + 1} failed:`, error);

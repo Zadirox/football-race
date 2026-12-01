@@ -193,14 +193,18 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   if (raced) return raced;
 
   // Still loading after 2.5s: recheck file/memory/anon fallback.
-  const emergency = lastGoodSnapshot.get(key)
+  let emergency = lastGoodSnapshot.get(key)
     ?? await readSnapshotFile(key, 24 * 60 * 60_000)
     ?? (key !== '__anon__' ? (lastGoodSnapshot.get('__anon__') ?? await readSnapshotFile('__anon__', 24 * 60 * 60_000)) : null);
   if (emergency) {
     snapshotCache.set(key, { at: now, value: loadPromise.catch(() => Promise.resolve(emergency)) });
     return emergency;
   }
-  return loadPromise;
+  // Absolute last resort: cap wait instead of hanging 30s.
+  return await Promise.race([
+    loadPromise,
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('season_snapshot_cold_timeout')), 12000)),
+  ]);
 });
 
 async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {

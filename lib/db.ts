@@ -17,8 +17,8 @@ let client: Db | null = null;
 export function db(): Db {
   const rawUrl = serverEnv().databaseUrl;
   if (!rawUrl) throw new Error('DATABASE_URL не задан: база не подключена');
-  // Supabase pooler transaction mode (6543): avoids session-mode pool_size exhaustion (EMAXCONNSESSION).
-  // Session-level settings/advisory locks are unreliable in tx mode; sync uses best-effort locking.
+
+  // Stable production config: tx pooler (6543) + explicit SSL.
   let url = rawUrl;
   if (url.includes('pooler.supabase.com')) {
     url = url.replace('pooler.supabase.com:5432', 'pooler.supabase.com:6543');
@@ -32,19 +32,16 @@ export function db(): Db {
 
   if (!client) {
     client = postgres(url, {
-      // Supavisor session mode has tight pool_size; release slots fast in serverless.
       max: 1,
       prepare: false,
       idle_timeout: 2,
       max_lifetime: 15,
       connect_timeout: 5,
       keep_alive: 30,
-      // Supabase pooler требует SSL; явный ssl избегает зависаний на negotiation.
       ssl: 'require',
-      // Не даём запросам зависать бесконечно; keepalive помогает быстрее обнаружить мёртвого клиента.
       connection: {
-        statement_timeout: 20000,
-        idle_in_transaction_session_timeout: 20000,
+        statement_timeout: 30000,
+        idle_in_transaction_session_timeout: 30000,
       },
       onnotice: () => {},
     });
@@ -58,5 +55,5 @@ export async function closeDb(): Promise<void> {
   const c = client;
   client = null;
   if (!c) return;
-  await c.end({ timeout: 2 }).catch(() => {});
+  await c.end({ timeout: 5 }).catch(() => {});
 }

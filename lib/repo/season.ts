@@ -1,17 +1,17 @@
-/**
- * Единственная точка, откуда экраны берут состояние сезона.
+﻿/**
+ * ╨Х╨┤╨╕╨╜╤Б╤В╨▓╨╡╨╜╨╜╨░╤П ╤В╨╛╤З╨║╨░, ╨╛╤В╨║╤Г╨┤╨░ ╤Н╨║╤А╨░╨╜╤Л ╨▒╨╡╤А╤Г╤В ╤Б╨╛╤Б╤В╨╛╤П╨╜╨╕╨╡ ╤Б╨╡╨╖╨╛╨╜╨░.
  *
- * Без `DATABASE_URL` источник — детерминированный демо-снимок: на нём работает
- * весь игровой цикл, карта, предикты и рейтинги.
+ * ╨С╨╡╨╖ `DATABASE_URL` ╨╕╤Б╤В╨╛╤З╨╜╨╕╨║ тАФ ╨┤╨╡╤В╨╡╤А╨╝╨╕╨╜╨╕╤А╨╛╨▓╨░╨╜╨╜╤Л╨╣ ╨┤╨╡╨╝╨╛-╤Б╨╜╨╕╨╝╨╛╨║: ╨╜╨░ ╨╜╤С╨╝ ╤А╨░╨▒╨╛╤В╨░╨╡╤В
+ * ╨▓╨╡╤Б╤М ╨╕╨│╤А╨╛╨▓╨╛╨╣ ╤Ж╨╕╨║╨╗, ╨║╨░╤А╤В╨░, ╨┐╤А╨╡╨┤╨╕╨║╤В╤Л ╨╕ ╤А╨╡╨╣╤В╨╕╨╜╨│╨╕.
  *
- * С базой снимок собирается из `seasons` / `season_players` / `matchdays` /
+ * ╨б ╨▒╨░╨╖╨╛╨╣ ╤Б╨╜╨╕╨╝╨╛╨║ ╤Б╨╛╨▒╨╕╤А╨░╨╡╤В╤Б╤П ╨╕╨╖ `seasons` / `season_players` / `matchdays` /
  * `matches` / `questions` / `dice` / `active_effects` / `activity_log`.
- * SQL и сборка живут здесь, маппинг строк — в `lib/repo/mappers.ts` (он покрыт
- * юнит-тестами, потому что живой базы до подключения ключей нет).
+ * SQL ╨╕ ╤Б╨▒╨╛╤А╨║╨░ ╨╢╨╕╨▓╤Г╤В ╨╖╨┤╨╡╤Б╤М, ╨╝╨░╨┐╨┐╨╕╨╜╨│ ╤Б╤В╤А╨╛╨║ тАФ ╨▓ `lib/repo/mappers.ts` (╨╛╨╜ ╨┐╨╛╨║╤А╤Л╤В
+ * ╤О╨╜╨╕╤В-╤В╨╡╤Б╤В╨░╨╝╨╕, ╨┐╨╛╤В╨╛╨╝╤Г ╤З╤В╨╛ ╨╢╨╕╨▓╨╛╨╣ ╨▒╨░╨╖╤Л ╨┤╨╛ ╨┐╨╛╨┤╨║╨╗╤О╤З╨╡╨╜╨╕╤П ╨║╨╗╤О╤З╨╡╨╣ ╨╜╨╡╤В).
  */
 
 import { cache } from 'react';
-import { closeDb, db } from '@/lib/db';
+import { db } from '@/lib/db';
 import { getViewer } from '@/lib/auth/session';
 import { buildDemoSnapshot } from '@/lib/demo/snapshot';
 import { hasDatabase } from '@/lib/env';
@@ -54,9 +54,9 @@ export type SeasonViewer = Awaited<ReturnType<typeof getViewer>>;
 
 const getCachedViewer = cache(getViewer);
 
-// Короткий серверный кэш: вкладки запрашивают снимок подряд при навигации,
-// а полный сбор из БД + auth заметно задерживает открытие (1-2с).
-// TTL очень маленький, чтобы не мешать обновлениям после мутаций/revalidatePath.
+// ╨Ъ╨╛╤А╨╛╤В╨║╨╕╨╣ ╤Б╨╡╤А╨▓╨╡╤А╨╜╤Л╨╣ ╨║╤Н╤И: ╨▓╨║╨╗╨░╨┤╨║╨╕ ╨╖╨░╨┐╤А╨░╤И╨╕╨▓╨░╤О╤В ╤Б╨╜╨╕╨╝╨╛╨║ ╨┐╨╛╨┤╤А╤П╨┤ ╨┐╤А╨╕ ╨╜╨░╨▓╨╕╨│╨░╤Ж╨╕╨╕,
+// ╨░ ╨┐╨╛╨╗╨╜╤Л╨╣ ╤Б╨▒╨╛╤А ╨╕╨╖ ╨С╨Ф + auth ╨╖╨░╨╝╨╡╤В╨╜╨╛ ╨╖╨░╨┤╨╡╤А╨╢╨╕╨▓╨░╨╡╤В ╨╛╤В╨║╤А╤Л╤В╨╕╨╡ (1-2╤Б).
+// TTL ╨╛╤З╨╡╨╜╤М ╨╝╨░╨╗╨╡╨╜╤М╨║╨╕╨╣, ╤З╤В╨╛╨▒╤Л ╨╜╨╡ ╨╝╨╡╤И╨░╤В╤М ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╨╕╤П╨╝ ╨┐╨╛╤Б╨╗╨╡ ╨╝╤Г╤В╨░╤Ж╨╕╨╣/revalidatePath.
 const SNAPSHOT_TTL_MS = 5_000;
 
 export function invalidateSeasonSnapshotCache(profileId?: string | null): void {
@@ -67,47 +67,34 @@ export function invalidateSeasonSnapshotCache(profileId?: string | null): void {
   snapshotCache.clear();
 }
 const snapshotCache = new Map<string, { at: number; value: Promise<SeasonSnapshot> }>();
-const lastGoodSnapshot = new Map<string, SeasonSnapshot>();
 
-function withHardTimeout<T>(promise: Promise<T>, ms: number, getContext?: () => string): Promise<T> {
+function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | null = null;
   return Promise.race([
     promise.finally(() => {
       if (timer) clearTimeout(timer);
     }),
     new Promise<T>((_, reject) => {
-      timer = setTimeout(() => {
-        const ctx = getContext?.();
-        reject(new Error(ctx ? `season_snapshot_timeout:${ctx}` : 'season_snapshot_timeout'));
-      }, ms);
+      timer = setTimeout(() => reject(new Error('season_snapshot_timeout')), ms);
     }),
   ]);
 }
 
 async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promise<SeasonSnapshot> {
   if (!hasDatabase()) return buildDemoSnapshot();
-  const attempt = async () => {
-    const state = { last: 'start' };
-    return withHardTimeout(loadFromDatabase(viewer, state), 8000, () => state.last);
-  };
-  let lastErr: unknown;
-  for (let i = 0; i < 4; i++) {
-    try {
-      return await attempt();
-    } catch (error) {
-      lastErr = error;
-      console.warn(`[snapshot] attempt ${i + 1} failed:`, error);
-      await closeDb().catch(() => {});
-      if (i < 3) await new Promise((r) => setTimeout(r, 500 * (i + 1)));
-    }
+  try {
+    return await withHardTimeout(loadFromDatabase(viewer), 25000);
+  } catch (error) {
+    console.error('╨Э╨╡ ╤Г╨┤╨░╨╗╨╛╤Б╤М ╤Б╨╛╨▒╤А╨░╤В╤М ╤Б╨╜╨╕╨╝╨╛╨║ ╤Б╨╡╨╖╨╛╨╜╨░ ╨╕╨╖ ╨С╨Ф:', error);
+    // ╨Т ╨┐╤А╨╛╨┤╨╡ ╤Б ╨С╨Ф ╨╜╨╡ ╨┐╨╛╨┤╨╝╨╡╨╜╤П╨╡╨╝ ╤А╨╡╨░╨╗╤М╨╜╤Л╨╣ ╤Б╨╡╨╖╨╛╨╜ ╨┤╨╡╨╝╨╛-╨┤╨░╨╜╨╜╤Л╨╝╨╕ (╨╕╨╜╨░╤З╨╡ ╨╜╨░ ╨┐╨╛╨╗╨╡ "╤З╤Г╨╢╨╕╨╡" ╨╕╨│╤А╨╛╨║╨╕).
+    if (hasDatabase()) throw error;
+    return buildDemoSnapshot();
   }
-  if (hasDatabase()) throw lastErr;
-  return buildDemoSnapshot();
 }
 
-/** Дедупликация в рамках одного запроса + короткий TTL между запросами.
- * При ошибке загрузки (БД недоступна/таймаут) возвращаем устаревший кэш, если есть,
- * чтобы не ронять все игровые страницы и дать людям ставить прогнозы.
+/** ╨Ф╨╡╨┤╤Г╨┐╨╗╨╕╨║╨░╤Ж╨╕╤П ╨▓ ╤А╨░╨╝╨║╨░╤Е ╨╛╨┤╨╜╨╛╨│╨╛ ╨╖╨░╨┐╤А╨╛╤Б╨░ + ╨║╨╛╤А╨╛╤В╨║╨╕╨╣ TTL ╨╝╨╡╨╢╨┤╤Г ╨╖╨░╨┐╤А╨╛╤Б╨░╨╝╨╕.
+ * ╨Я╤А╨╕ ╨╛╤И╨╕╨▒╨║╨╡ ╨╖╨░╨│╤А╤Г╨╖╨║╨╕ (╨С╨Ф ╨╜╨╡╨┤╨╛╤Б╤В╤Г╨┐╨╜╨░/╤В╨░╨╣╨╝╨░╤Г╤В) ╨▓╨╛╨╖╨▓╤А╨░╤Й╨░╨╡╨╝ ╤Г╤Б╤В╨░╤А╨╡╨▓╤И╨╕╨╣ ╨║╤Н╤И, ╨╡╤Б╨╗╨╕ ╨╡╤Б╤В╤М,
+ * ╤З╤В╨╛╨▒╤Л ╨╜╨╡ ╤А╨╛╨╜╤П╤В╤М ╨▓╤Б╨╡ ╨╕╨│╤А╨╛╨▓╤Л╨╡ ╤Б╤В╤А╨░╨╜╨╕╤Ж╤Л ╨╕ ╨┤╨░╤В╤М ╨╗╤О╨┤╤П╨╝ ╤Б╤В╨░╨▓╨╕╤В╤М ╨┐╤А╨╛╨│╨╜╨╛╨╖╤Л.
  */
 export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   const viewer = await getCachedViewer();
@@ -118,68 +105,56 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
 
   const loadPromise = loadSeasonSnapshotUncachedForViewer(viewer)
     .then((value) => {
-      lastGoodSnapshot.set(key, value);
       snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(value) });
       return value;
     })
     .catch((err) => {
-      const stale = hit?.value ?? (lastGoodSnapshot.has(key) ? Promise.resolve(lastGoodSnapshot.get(key)!) : null);
-      if (stale) {
-        console.warn('[snapshot] serving stale cache after refresh failure:', err);
-        const fallback = { at: Date.now(), value: stale };
-        snapshotCache.set(key, fallback);
-        return stale;
+      if (hit) {
+        console.error('╨Э╨╡ ╤Г╨┤╨░╨╗╨╛╤Б╤М ╨╛╨▒╨╜╨╛╨▓╨╕╤В╤М ╤Б╨╜╨░╨┐╤И╨╛╤В, ╨╛╤В╨┤╨░╤С╨╝ ╤Г╤Б╤В╨░╤А╨╡╨▓╤И╨╕╨╣ ╨║╤Н╤И:', err);
+        // ╨Ф╨╡╤А╨╢╨╕╨╝ stale ╨╜╨░ ╨╛╨┤╨╕╨╜ TTL, ╤З╤В╨╛╨▒╤Л ╨╜╨╡ ╨┤╨╛╨╗╨▒╨╕╤В╤М ╨С╨Ф ╨╜╨░ ╨║╨░╨╢╨┤╨╛╨╝ ╨╖╨░╨┐╤А╨╛╤Б╨╡, ╨╜╨╛ ╨╕ ╨╜╨╡ ╨╖╨░╨╗╨╕╨┐╨░╤В╤М ╨╜╨░╨▓╤Б╨╡╨│╨┤╨░.
+        hit.at = Date.now();
+        snapshotCache.set(key, hit);
+        return hit.value;
       }
       snapshotCache.delete(key);
       throw err;
     });
-  // храним in-flight, чтобы дедуплицировать параллельные запросы
+  // ╤Е╤А╨░╨╜╨╕╨╝ in-flight, ╤З╤В╨╛╨▒╤Л ╨┤╨╡╨┤╤Г╨┐╨╗╨╕╤Ж╨╕╤А╨╛╨▓╨░╤В╤М ╨┐╨░╤А╨░╨╗╨╗╨╡╨╗╤М╨╜╤Л╨╡ ╨╖╨░╨┐╤А╨╛╤Б╤Л
   snapshotCache.set(key, { at: now, value: loadPromise });
   return loadPromise;
 });
 
-async function loadFromDatabase(viewer: SeasonViewer, state?: { last: string }): Promise<SeasonSnapshot> {
-  const t0 = Date.now();
-  const mark = (label: string) => {
-    if (state) state.last = label;
-    console.log(`[snapshot] ${label} +${Date.now() - t0}ms`);
-  };
+async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
   const sql = db();
-  // Quick connection check: if it hangs, abort attempt so retry can reset the client.
-  try {
-    await withHardTimeout(sql`select 1 as ok`.then(() => {}), 3000, () => 'warmup');
-  } catch (warmupErr) {
-    console.warn('[snapshot] warmup failed:', warmupErr);
-    throw warmupErr;
-  }
 
-  const seasonRows = await sql<SeasonRow[]>`
+  const [seasonRows, effectRows, cellRows] = await Promise.all([
+    sql<SeasonRow[]>`
       select id, slug, title, status, starts_on::text as starts_on, ends_on::text as ends_on
       from seasons
       where status = 'active'
       order by starts_on desc
       limit 1
-    `;
-  const effectRows = await sql<EffectRow[]>`
+    `,
+    sql<EffectRow[]>`
       select ae.profile_id, ae.code, ae.charges
       from active_effects ae
       join seasons s on s.id = ae.season_id
       where s.status = 'active'
         and (ae.expires_at is null or ae.expires_at > now())
         and ae.charges > 0
-    `;
-  const cellRows = await sql<CellRow[]>`
+    `,
+    sql<CellRow[]>`
       select c.idx, c.kind, c.mechanic_code
       from cells c
       join seasons s on s.id = c.season_id
       where s.status = 'active'
       order by c.idx
-    `;
-  mark('season/effects/cells');
+    `,
+  ]);
 
   const season = seasonRows[0];
   if (!season) {
-    // База подключена, но сезон ещё не засижен — честно остаёмся на демо.
+    // ╨С╨░╨╖╨░ ╨┐╨╛╨┤╨║╨╗╤О╤З╨╡╨╜╨░, ╨╜╨╛ ╤Б╨╡╨╖╨╛╨╜ ╨╡╤Й╤С ╨╜╨╡ ╨╖╨░╤Б╨╕╨╢╨╡╨╜ тАФ ╤З╨╡╤Б╤В╨╜╨╛ ╨╛╤Б╤В╨░╤С╨╝╤Б╤П ╨╜╨░ ╨┤╨╡╨╝╨╛.
     return buildDemoSnapshot();
   }
 
@@ -265,7 +240,6 @@ async function loadFromDatabase(viewer: SeasonViewer, state?: { last: string }):
       limit 1
     `,
   ]);
-  mark('players/matchday');
 
   const matchday = matchdayRows[0] ?? null;
   const viewerId = viewer?.profileId ?? null;
@@ -355,7 +329,6 @@ async function loadFromDatabase(viewer: SeasonViewer, state?: { last: string }):
         `,
       ])
     : [[], [], []];
-  mark('matches/questions/activity');
 
   const pendingRows = viewerId
     ? await sql<PendingRow[]>`
@@ -369,7 +342,6 @@ async function loadFromDatabase(viewer: SeasonViewer, state?: { last: string }):
         limit 1
       `
     : [];
-  mark('pending');
 
   const players = toPlayerViews(playerRows, effectRows, viewerId);
   const cells = maskSecretCells(toCellViews(cellRows), players);
@@ -394,7 +366,6 @@ async function loadFromDatabase(viewer: SeasonViewer, state?: { last: string }):
       : Promise.resolve(null),
     withSoftTimeout(loadClosedMatchdays(season.id, 12).catch(() => []), 4000, []),
   ]);
-  mark('closed');
 
   let myLastClosedDayResult: MyLastClosedDayResult | null = null;
   let lastClosedDayTop: SeasonSnapshot['lastClosedDayTop'] = [];

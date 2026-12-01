@@ -91,14 +91,14 @@ async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promis
     return withHardTimeout(loadFromDatabase(viewer, state), 8000, () => state.last);
   };
   let lastErr: unknown;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     try {
       return await attempt();
     } catch (error) {
       lastErr = error;
       console.warn(`[snapshot] attempt ${i + 1} failed:`, error);
       await closeDb().catch(() => {});
-      if (i < 2) await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+      if (i < 3) await new Promise((r) => setTimeout(r, 500 * (i + 1)));
     }
   }
   if (hasDatabase()) throw lastErr;
@@ -153,30 +153,28 @@ async function loadFromDatabase(viewer: SeasonViewer, state?: { last: string }):
     throw warmupErr;
   }
 
-  const [seasonRows, effectRows, cellRows] = await Promise.all([
-    sql<SeasonRow[]>`
+  const seasonRows = await sql<SeasonRow[]>`
       select id, slug, title, status, starts_on::text as starts_on, ends_on::text as ends_on
       from seasons
       where status = 'active'
       order by starts_on desc
       limit 1
-    `,
-    sql<EffectRow[]>`
+    `;
+  const effectRows = await sql<EffectRow[]>`
       select ae.profile_id, ae.code, ae.charges
       from active_effects ae
       join seasons s on s.id = ae.season_id
       where s.status = 'active'
         and (ae.expires_at is null or ae.expires_at > now())
         and ae.charges > 0
-    `,
-    sql<CellRow[]>`
+    `;
+  const cellRows = await sql<CellRow[]>`
       select c.idx, c.kind, c.mechanic_code
       from cells c
       join seasons s on s.id = c.season_id
       where s.status = 'active'
       order by c.idx
-    `,
-  ]);
+    `;
   mark('season/effects/cells');
 
   const season = seasonRows[0];

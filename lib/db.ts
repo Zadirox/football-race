@@ -34,14 +34,14 @@ export function db(): Db {
     client = postgres(url, {
       max: 1,
       prepare: false,
-      idle_timeout: 20,
-      max_lifetime: 60 * 5,
+      idle_timeout: 5,
+      max_lifetime: 30,
       connect_timeout: 10,
-      keep_alive: 30,
+      keep_alive: 15,
       ssl: 'require',
       connection: {
-        statement_timeout: 25000,
-        idle_in_transaction_session_timeout: 25000,
+        statement_timeout: 20000,
+        idle_in_transaction_session_timeout: 20000,
       },
       onnotice: () => {},
     });

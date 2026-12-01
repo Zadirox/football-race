@@ -217,6 +217,7 @@ export type SeasonSnapshot = {
   serverNow: string;
   /** Демо-режим: БД не подключена, играем локально. */
   demo: boolean;
+  degraded?: boolean;
 };
 
 export type CardTemplateView = {

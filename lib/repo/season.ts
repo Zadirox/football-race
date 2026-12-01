@@ -157,13 +157,13 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   )()
     .then((value) => {
       lastGoodSnapshot.set(key, value);
-      lastGoodAny = value;
+      const safeAny = key === '__anon__' ? value : { ...value, me: null };
+      lastGoodAny = safeAny;
       snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(value) });
       void writeSnapshotFile(key, value);
       if (key !== '__anon__') {
-        const anonValue = { ...value, me: null };
-        lastGoodSnapshot.set('__anon__', anonValue);
-        void writeSnapshotFile('__anon__', anonValue);
+        lastGoodSnapshot.set('__anon__', safeAny);
+        void writeSnapshotFile('__anon__', safeAny);
       }
       return value;
     })
@@ -176,8 +176,14 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
         snapshotCache.set(key, fallback);
         return fallbackValue;
       }
+      const anyFallback = lastGoodAny ?? lastGoodSnapshot.get('__anon__') ?? null;
+      if (anyFallback) {
+        console.warn('[snapshot] serving anon fallback after refresh failure:', err);
+        return { ...anyFallback, me: key === '__anon__' ? anyFallback.me : null, degraded: true };
+      }
       snapshotCache.delete(key);
-      throw err;
+      console.error('[snapshot] no fallback available, serving demo:', err);
+      return { ...buildDemoSnapshot(), demo: false, degraded: true };
     });
 
   // If we have stale data, serve it immediately and refresh in background.
@@ -218,9 +224,11 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
       snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(retry) });
       void writeSnapshotFile(key, retry);
       return retry;
-    } catch {
-      console.error('[snapshot] all attempts exhausted:', err);
-      throw err;
+    } catch (retryErr) {
+      console.error('[snapshot] all attempts exhausted:', err, retryErr);
+      const fallback = lastGoodAny ?? lastGoodSnapshot.get('__anon__') ?? await readSnapshotFile('__anon__', 24 * 60 * 60_000);
+      if (fallback) return { ...fallback, me: key === '__anon__' ? fallback.me : null, degraded: true };
+      return { ...buildDemoSnapshot(), demo: false, degraded: true };
     }
   }
 });

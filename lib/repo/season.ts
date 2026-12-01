@@ -107,6 +107,8 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   const hit = snapshotCache.get(key);
   if (hit && now - hit.at < SNAPSHOT_TTL_MS) return hit.value;
 
+  const stale = hit?.value ?? (lastGoodSnapshot.has(key) ? Promise.resolve(lastGoodSnapshot.get(key)!) : null);
+
   const loadPromise = loadSeasonSnapshotUncachedForViewer(viewer)
     .then((value) => {
       lastGoodSnapshot.set(key, value);
@@ -114,17 +116,24 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
       return value;
     })
     .catch((err) => {
-      const stale = hit?.value ?? (lastGoodSnapshot.has(key) ? Promise.resolve(lastGoodSnapshot.get(key)!) : null);
-      if (stale) {
+      const fallbackValue = stale;
+      if (fallbackValue) {
         console.warn('[snapshot] serving stale cache after refresh failure:', err);
         void closeDb().catch(() => {});
-        const fallback = { at: Date.now(), value: stale };
+        const fallback = { at: Date.now(), value: fallbackValue };
         snapshotCache.set(key, fallback);
-        return stale;
+        return fallbackValue;
       }
       snapshotCache.delete(key);
       throw err;
     });
+
+  // If we have stale data, serve it immediately and refresh in background.
+  if (stale) {
+    snapshotCache.set(key, { at: now, value: loadPromise.catch(() => stale) });
+    return stale;
+  }
+
   snapshotCache.set(key, { at: now, value: loadPromise });
   return loadPromise;
 });

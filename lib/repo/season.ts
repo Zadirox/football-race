@@ -11,7 +11,7 @@
  */
 
 import { cache } from 'react';
-import { db } from '@/lib/db';
+import { closeDb, db } from '@/lib/db';
 import { getViewer } from '@/lib/auth/session';
 import { buildDemoSnapshot } from '@/lib/demo/snapshot';
 import { hasDatabase } from '@/lib/env';
@@ -67,6 +67,7 @@ export function invalidateSeasonSnapshotCache(profileId?: string | null): void {
   snapshotCache.clear();
 }
 const snapshotCache = new Map<string, { at: number; value: Promise<SeasonSnapshot> }>();
+const lastGoodSnapshot = new Map<string, SeasonSnapshot>();
 
 function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -82,20 +83,22 @@ function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 
 async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promise<SeasonSnapshot> {
   if (!hasDatabase()) return buildDemoSnapshot();
-  try {
-    return await withHardTimeout(loadFromDatabase(viewer), 25000);
-  } catch (error) {
-    console.error('╨Э╨╡ ╤Г╨┤╨░╨╗╨╛╤Б╤М ╤Б╨╛╨▒╤А╨░╤В╤М ╤Б╨╜╨╕╨╝╨╛╨║ ╤Б╨╡╨╖╨╛╨╜╨░ ╨╕╨╖ ╨С╨Ф:', error);
-    // ╨Т ╨┐╤А╨╛╨┤╨╡ ╤Б ╨С╨Ф ╨╜╨╡ ╨┐╨╛╨┤╨╝╨╡╨╜╤П╨╡╨╝ ╤А╨╡╨░╨╗╤М╨╜╤Л╨╣ ╤Б╨╡╨╖╨╛╨╜ ╨┤╨╡╨╝╨╛-╨┤╨░╨╜╨╜╤Л╨╝╨╕ (╨╕╨╜╨░╤З╨╡ ╨╜╨░ ╨┐╨╛╨╗╨╡ "╤З╤Г╨╢╨╕╨╡" ╨╕╨│╤А╨╛╨║╨╕).
-    if (hasDatabase()) throw error;
-    return buildDemoSnapshot();
+  let lastErr: unknown;
+  for (let i = 0; i < 2; i++) {
+    try {
+      return await withHardTimeout(loadFromDatabase(viewer), 15000);
+    } catch (error) {
+      lastErr = error;
+      console.warn(`[snapshot] attempt ${i + 1} failed:`, error);
+      await closeDb().catch(() => {});
+    }
   }
+  console.error('[snapshot] failed after retries:', lastErr);
+  if (hasDatabase()) throw lastErr;
+  return buildDemoSnapshot();
 }
 
-/** ╨Ф╨╡╨┤╤Г╨┐╨╗╨╕╨║╨░╤Ж╨╕╤П ╨▓ ╤А╨░╨╝╨║╨░╤Е ╨╛╨┤╨╜╨╛╨│╨╛ ╨╖╨░╨┐╤А╨╛╤Б╨░ + ╨║╨╛╤А╨╛╤В╨║╨╕╨╣ TTL ╨╝╨╡╨╢╨┤╤Г ╨╖╨░╨┐╤А╨╛╤Б╨░╨╝╨╕.
- * ╨Я╤А╨╕ ╨╛╤И╨╕╨▒╨║╨╡ ╨╖╨░╨│╤А╤Г╨╖╨║╨╕ (╨С╨Ф ╨╜╨╡╨┤╨╛╤Б╤В╤Г╨┐╨╜╨░/╤В╨░╨╣╨╝╨░╤Г╤В) ╨▓╨╛╨╖╨▓╤А╨░╤Й╨░╨╡╨╝ ╤Г╤Б╤В╨░╤А╨╡╨▓╤И╨╕╨╣ ╨║╤Н╤И, ╨╡╤Б╨╗╨╕ ╨╡╤Б╤В╤М,
- * ╤З╤В╨╛╨▒╤Л ╨╜╨╡ ╤А╨╛╨╜╤П╤В╤М ╨▓╤Б╨╡ ╨╕╨│╤А╨╛╨▓╤Л╨╡ ╤Б╤В╤А╨░╨╜╨╕╤Ж╤Л ╨╕ ╨┤╨░╤В╤М ╨╗╤О╨┤╤П╨╝ ╤Б╤В╨░╨▓╨╕╤В╤М ╨┐╤А╨╛╨│╨╜╨╛╨╖╤Л.
- */
+/** Dedup within request + short TTL between requests. On failure serve stale cache if available. */
 export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   const viewer = await getCachedViewer();
   const key = viewer?.profileId ?? '__anon__';
@@ -105,21 +108,21 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
 
   const loadPromise = loadSeasonSnapshotUncachedForViewer(viewer)
     .then((value) => {
+      lastGoodSnapshot.set(key, value);
       snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(value) });
       return value;
     })
     .catch((err) => {
-      if (hit) {
-        console.error('╨Э╨╡ ╤Г╨┤╨░╨╗╨╛╤Б╤М ╨╛╨▒╨╜╨╛╨▓╨╕╤В╤М ╤Б╨╜╨░╨┐╤И╨╛╤В, ╨╛╤В╨┤╨░╤С╨╝ ╤Г╤Б╤В╨░╤А╨╡╨▓╤И╨╕╨╣ ╨║╤Н╤И:', err);
-        // ╨Ф╨╡╤А╨╢╨╕╨╝ stale ╨╜╨░ ╨╛╨┤╨╕╨╜ TTL, ╤З╤В╨╛╨▒╤Л ╨╜╨╡ ╨┤╨╛╨╗╨▒╨╕╤В╤М ╨С╨Ф ╨╜╨░ ╨║╨░╨╢╨┤╨╛╨╝ ╨╖╨░╨┐╤А╨╛╤Б╨╡, ╨╜╨╛ ╨╕ ╨╜╨╡ ╨╖╨░╨╗╨╕╨┐╨░╤В╤М ╨╜╨░╨▓╤Б╨╡╨│╨┤╨░.
-        hit.at = Date.now();
-        snapshotCache.set(key, hit);
-        return hit.value;
+      const stale = hit?.value ?? (lastGoodSnapshot.has(key) ? Promise.resolve(lastGoodSnapshot.get(key)!) : null);
+      if (stale) {
+        console.warn('[snapshot] serving stale cache after refresh failure:', err);
+        const fallback = { at: Date.now(), value: stale };
+        snapshotCache.set(key, fallback);
+        return stale;
       }
       snapshotCache.delete(key);
       throw err;
     });
-  // ╤Е╤А╨░╨╜╨╕╨╝ in-flight, ╤З╤В╨╛╨▒╤Л ╨┤╨╡╨┤╤Г╨┐╨╗╨╕╤Ж╨╕╤А╨╛╨▓╨░╤В╤М ╨┐╨░╤А╨░╨╗╨╗╨╡╨╗╤М╨╜╤Л╨╡ ╨╖╨░╨┐╤А╨╛╤Б╤Л
   snapshotCache.set(key, { at: now, value: loadPromise });
   return loadPromise;
 });

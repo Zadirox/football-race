@@ -152,13 +152,18 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   const loadPromise = unstable_cache(
     async () => loadSeasonSnapshotUncachedForViewer(viewer),
     ['season-snapshot-v1', key],
-    { revalidate: 30 },
+    { revalidate: 30, tags: ['season-snapshot-v1', `season-snapshot:${key}`] },
   )()
     .then((value) => {
       lastGoodSnapshot.set(key, value);
       lastGoodAny = value;
       snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(value) });
       void writeSnapshotFile(key, value);
+      if (key !== '__anon__') {
+        const anonValue = { ...value, me: null };
+        lastGoodSnapshot.set('__anon__', anonValue);
+        void writeSnapshotFile('__anon__', anonValue);
+      }
       return value;
     })
     .catch((err) => {
@@ -187,8 +192,10 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   ]);
   if (raced) return raced;
 
-  // Still loading after 2.5s: recheck file/memory.
-  const emergency = lastGoodSnapshot.get(key) ?? await readSnapshotFile(key, 24 * 60 * 60_000);
+  // Still loading after 2.5s: recheck file/memory/anon fallback.
+  const emergency = lastGoodSnapshot.get(key)
+    ?? await readSnapshotFile(key, 24 * 60 * 60_000)
+    ?? (key !== '__anon__' ? (lastGoodSnapshot.get('__anon__') ?? await readSnapshotFile('__anon__', 24 * 60 * 60_000)) : null);
   if (emergency) {
     snapshotCache.set(key, { at: now, value: loadPromise.catch(() => Promise.resolve(emergency)) });
     return emergency;

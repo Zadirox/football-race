@@ -88,16 +88,17 @@ async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promis
   if (!hasDatabase()) return buildDemoSnapshot();
   const attempt = async () => {
     const state = { last: 'start' };
-    return withHardTimeout(loadFromDatabase(viewer, state), 10000, () => state.last);
+    return withHardTimeout(loadFromDatabase(viewer, state), 8000, () => state.last);
   };
   let lastErr: unknown;
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 3; i++) {
     try {
       return await attempt();
     } catch (error) {
       lastErr = error;
       console.warn(`[snapshot] attempt ${i + 1} failed:`, error);
       await closeDb().catch(() => {});
+      if (i < 2) await new Promise((r) => setTimeout(r, 400 * (i + 1)));
     }
   }
   if (hasDatabase()) throw lastErr;

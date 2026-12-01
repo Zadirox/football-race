@@ -11,6 +11,9 @@
  */
 
 import { cache } from 'react';
+import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { closeDb, db } from '@/lib/db';
 import { getViewer } from '@/lib/auth/session';
 import { buildDemoSnapshot } from '@/lib/demo/snapshot';
@@ -69,6 +72,31 @@ export function invalidateSeasonSnapshotCache(profileId?: string | null): void {
 const snapshotCache = new Map<string, { at: number; value: Promise<SeasonSnapshot> }>();
 const lastGoodSnapshot = new Map<string, SeasonSnapshot>();
 
+function snapshotTmpPath(key: string): string {
+  const safe = key.replace(/[^a-zA-Z0-9_-]/g, '_');
+  return join(tmpdir(), `football-snapshot-${safe}.json`);
+}
+
+async function readSnapshotFile(key: string): Promise<SeasonSnapshot | null> {
+  try {
+    const raw = await readFile(snapshotTmpPath(key), 'utf8');
+    const parsed = JSON.parse(raw) as { at: number; value: SeasonSnapshot };
+    if (!parsed?.value || !parsed?.at) return null;
+    if (Date.now() - parsed.at > 5 * 60_000) return null;
+    return parsed.value;
+  } catch {
+    return null;
+  }
+}
+
+async function writeSnapshotFile(key: string, value: SeasonSnapshot): Promise<void> {
+  try {
+    await writeFile(snapshotTmpPath(key), JSON.stringify({ at: Date.now(), value }), 'utf8');
+  } catch {
+    // ignore
+  }
+}
+
 function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | null = null;
   return Promise.race([
@@ -107,12 +135,17 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   const hit = snapshotCache.get(key);
   if (hit && now - hit.at < SNAPSHOT_TTL_MS) return hit.value;
 
-  const stale = hit?.value ?? (lastGoodSnapshot.has(key) ? Promise.resolve(lastGoodSnapshot.get(key)!) : null);
+  let stale = hit?.value ?? (lastGoodSnapshot.has(key) ? Promise.resolve(lastGoodSnapshot.get(key)!) : null);
+  if (!stale) {
+    const fileSnap = await readSnapshotFile(key);
+    if (fileSnap) stale = Promise.resolve(fileSnap);
+  }
 
   const loadPromise = loadSeasonSnapshotUncachedForViewer(viewer)
     .then((value) => {
       lastGoodSnapshot.set(key, value);
       snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(value) });
+      void writeSnapshotFile(key, value);
       return value;
     })
     .catch((err) => {

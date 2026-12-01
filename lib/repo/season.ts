@@ -73,18 +73,19 @@ export function invalidateSeasonSnapshotCache(profileId?: string | null): void {
 }
 const snapshotCache = new Map<string, { at: number; value: Promise<SeasonSnapshot> }>();
 const lastGoodSnapshot = new Map<string, SeasonSnapshot>();
+let lastGoodAny: SeasonSnapshot | null = null;
 
 function snapshotTmpPath(key: string): string {
   const safe = key.replace(/[^a-zA-Z0-9_-]/g, '_');
   return join(tmpdir(), `football-snapshot-${safe}.json`);
 }
 
-async function readSnapshotFile(key: string): Promise<SeasonSnapshot | null> {
+async function readSnapshotFile(key: string, maxAgeMs = 30 * 60_000): Promise<SeasonSnapshot | null> {
   try {
     const raw = await readFile(snapshotTmpPath(key), 'utf8');
     const parsed = JSON.parse(raw) as { at: number; value: SeasonSnapshot };
     if (!parsed?.value || !parsed?.at) return null;
-    if (Date.now() - parsed.at > 5 * 60_000) return null;
+    if (Date.now() - parsed.at > maxAgeMs) return null;
     return parsed.value;
   } catch {
     return null;
@@ -142,6 +143,11 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
     const fileSnap = await readSnapshotFile(key);
     if (fileSnap) stale = Promise.resolve(fileSnap);
   }
+  if (!stale) {
+    // Emergency: accept any age tmp snapshot rather than blocking 30s on cold instance.
+    const oldFileSnap = await readSnapshotFile(key, 24 * 60 * 60_000);
+    if (oldFileSnap) stale = Promise.resolve(oldFileSnap);
+  }
 
   const loadPromise = unstable_cache(
     async () => loadSeasonSnapshotUncachedForViewer(viewer),
@@ -150,12 +156,13 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   )()
     .then((value) => {
       lastGoodSnapshot.set(key, value);
+      lastGoodAny = value;
       snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(value) });
       void writeSnapshotFile(key, value);
       return value;
     })
     .catch((err) => {
-      const fallbackValue = stale;
+      const fallbackValue = stale ?? (lastGoodSnapshot.has(key) ? Promise.resolve(lastGoodSnapshot.get(key)!) : null);
       if (fallbackValue) {
         console.warn('[snapshot] serving stale cache after refresh failure:', err);
         void closeDb().catch(() => {});
@@ -173,7 +180,19 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
     return stale;
   }
 
-  snapshotCache.set(key, { at: now, value: loadPromise });
+  // No stale at all: never block navigation for long. Race with a hard cap.
+  const raced = await Promise.race([
+    loadPromise,
+    new Promise<SeasonSnapshot | null>((resolve) => setTimeout(() => resolve(null), 2500)),
+  ]);
+  if (raced) return raced;
+
+  // Still loading after 2.5s: recheck file/memory.
+  const emergency = lastGoodSnapshot.get(key) ?? await readSnapshotFile(key, 24 * 60 * 60_000);
+  if (emergency) {
+    snapshotCache.set(key, { at: now, value: loadPromise.catch(() => Promise.resolve(emergency)) });
+    return emergency;
+  }
   return loadPromise;
 });
 

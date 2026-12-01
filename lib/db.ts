@@ -58,5 +58,5 @@ export async function closeDb(): Promise<void> {
   const c = client;
   client = null;
   if (!c) return;
-  await c.end({ timeout: 5 }).catch(() => {});
+  await c.end({ timeout: 2 }).catch(() => {});
 }

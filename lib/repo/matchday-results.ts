@@ -95,8 +95,9 @@ function toMatchdayView(row: MatchdayRow): MatchdayView {
 
 export async function loadMatchdayResults(seasonId: string, matchdayId: string): Promise<MatchdayResultView[]> {
   if (!hasDatabase()) return [];
-  const sql = db();
-  const rows = await sql<MatchdayResultRow[]>`
+  try {
+    const sql = db();
+    const rows = await sql<MatchdayResultRow[]>`
     select
       md.id as matchday_id,
       md.game_date::text as game_date,
@@ -147,7 +148,11 @@ export async function loadMatchdayResults(seasonId: string, matchdayId: string):
     ) day_die on true
     where md.season_id = ${seasonId} and md.id = ${matchdayId}
   `;
-  return rankMatchdayResults(mapMatchdayResultRows(rows));
+    return rankMatchdayResults(mapMatchdayResultRows(rows));
+  } catch (err) {
+    console.warn('[matchday-results] loadMatchdayResults failed:', err);
+    return [];
+  }
 }
 
 export type LatestClosedDayResult = {
@@ -161,47 +166,57 @@ export async function loadLatestClosedMatchdayResultForViewer(
   profileId: string,
 ): Promise<LatestClosedDayResult | null> {
   if (!hasDatabase()) return null;
-  const sql = db();
+  try {
+    const sql = db();
 
-  const mdRows = await sql<MatchdayRow[]>`
-    select id, game_date::text as game_date, opens_at, closes_at, status, q_total
-    from matchdays
-    where season_id = ${seasonId} and status = 'closed'
-    order by game_date desc, closes_at desc
-    limit 1
-  `;
-  const md = mdRows[0];
-  if (!md) return null;
+    const mdRows = await sql<MatchdayRow[]>`
+      select id, game_date::text as game_date, opens_at, closes_at, status, q_total
+      from matchdays
+      where season_id = ${seasonId} and status = 'closed'
+      order by game_date desc, closes_at desc
+      limit 1
+    `;
+    const md = mdRows[0];
+    if (!md) return null;
 
-  const matchday = toMatchdayView(md);
-  const ranked = await loadMatchdayResults(seasonId, md.id);
-  const mine = ranked.find((r) => r.profileId === profileId);
-  if (!mine) return null;
+    const matchday = toMatchdayView(md);
+    const ranked = await loadMatchdayResults(seasonId, md.id);
+    const mine = ranked.find((r) => r.profileId === profileId);
+    if (!mine) return null;
 
-  return {
-    matchday,
-    mine,
-    top: ranked.slice(0, 3),
-  };
+    return {
+      matchday,
+      mine,
+      top: ranked.slice(0, 3),
+    };
+  } catch (err) {
+    console.warn('[matchday-results] loadLatestClosedMatchdayResultForViewer failed:', err);
+    return null;
+  }
 }
 
 export async function loadClosedMatchdays(seasonId: string, limit = 12): Promise<ClosedMatchdayOption[]> {
   if (!hasDatabase()) return [];
-  const sql = db();
-  const rows = await sql<MatchdayRow[]>`
-    select id, game_date::text as game_date, opens_at, closes_at, status, q_total
-    from matchdays
-    where season_id = ${seasonId} and status = 'closed'
-    order by game_date desc, closes_at desc
-    limit ${limit}
-  `;
-  return rows.map((row) => ({
-    id: String(row.id),
-    gameDate: toIsoDate(row.game_date),
-    status: row.status as MatchdayView['status'],
-    qTotal: row.q_total == null ? null : toInt(row.q_total),
-    closesAt: row.closes_at instanceof Date ? row.closes_at.toISOString() : String(row.closes_at),
-  }));
+  try {
+    const sql = db();
+    const rows = await sql<MatchdayRow[]>`
+      select id, game_date::text as game_date, opens_at, closes_at, status, q_total
+      from matchdays
+      where season_id = ${seasonId} and status = 'closed'
+      order by game_date desc, closes_at desc
+      limit ${limit}
+    `;
+    return rows.map((row) => ({
+      id: String(row.id),
+      gameDate: toIsoDate(row.game_date),
+      status: row.status as MatchdayView['status'],
+      qTotal: row.q_total == null ? null : toInt(row.q_total),
+      closesAt: row.closes_at instanceof Date ? row.closes_at.toISOString() : String(row.closes_at),
+    }));
+  } catch (err) {
+    console.warn('[matchday-results] loadClosedMatchdays failed:', err);
+    return [];
+  }
 }
 
 export function demoClosedMatchdays(snapshot: SeasonSnapshot): ClosedMatchdayOption[] {

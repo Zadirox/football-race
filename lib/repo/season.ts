@@ -115,13 +115,14 @@ function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promise<SeasonSnapshot> {
   if (!hasDatabase()) return buildDemoSnapshot();
   let lastErr: unknown;
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 3; i++) {
     try {
-      return await withHardTimeout(loadFromDatabase(viewer), 12000);
+      return await withHardTimeout(loadFromDatabase(viewer), 10000);
     } catch (error) {
       lastErr = error;
       console.warn(`[snapshot] attempt ${i + 1} failed:`, error);
       await closeDb().catch(() => {});
+      await new Promise((r) => setTimeout(r, 200 * (i + 1)));
     }
   }
   console.error('[snapshot] failed after retries:', lastErr);
@@ -203,7 +204,7 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   // Absolute last resort: cap wait instead of hanging 30s.
   return await Promise.race([
     loadPromise,
-    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('season_snapshot_cold_timeout')), 12000)),
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('season_snapshot_cold_timeout')), 18000)),
   ]);
 });
 

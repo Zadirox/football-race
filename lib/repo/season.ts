@@ -106,9 +106,29 @@ async function readPrecomputedSnapshotCache(): Promise<SeasonSnapshot | null> {
   }
 }
 
-function degradedFallback(): SeasonSnapshot {
+function overlayViewer(base: SeasonSnapshot, viewer: SeasonViewer): SeasonSnapshot {
+  if (!viewer) {
+    return { ...base, me: null, pending: null, myLastClosedDayResult: null };
+  }
+  const inSeason = base.players.some((p) => p.profileId === viewer.profileId);
+  return {
+    ...base,
+    me: {
+      profileId: viewer.profileId,
+      nickname: viewer.nickname,
+      role: viewer.role,
+      isPlayer: viewer.role !== 'spectator' && inSeason,
+    },
+    // Personal fields from a public/precomputed snapshot are not viewer-safe.
+    pending: null,
+    myLastClosedDayResult: null,
+  };
+}
+
+function degradedFallback(viewer: SeasonViewer): SeasonSnapshot {
   const base = lastGoodSnapshot ?? buildDemoSnapshot();
-  return { ...base, demo: false, degraded: true };
+  const withViewer = overlayViewer(base, viewer);
+  return { ...withViewer, demo: false, degraded: true };
 }
 
 async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promise<SeasonSnapshot> {
@@ -117,9 +137,8 @@ async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promis
   // Fast path: precomputed DB cache row (if present).
   const precomputed = await withHardTimeout(readPrecomputedSnapshotCache(), 3000).catch(() => null);
   if (precomputed) {
-    const value = { ...precomputed, degraded: false, demo: false };
-    lastGoodSnapshot = value;
-    return value;
+    lastGoodSnapshot = { ...precomputed, degraded: false, demo: false };
+    return overlayViewer(lastGoodSnapshot, viewer);
   }
 
   try {
@@ -130,11 +149,10 @@ async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promis
     console.error('Failed to load season snapshot from DB:', error);
     const cached = await readPrecomputedSnapshotCache().catch(() => null);
     if (cached) {
-      const value = { ...cached, degraded: true, demo: false };
-      lastGoodSnapshot = value;
-      return value;
+      lastGoodSnapshot = { ...cached, degraded: true, demo: false };
+      return overlayViewer(lastGoodSnapshot, viewer);
     }
-    return degradedFallback();
+    return degradedFallback(viewer);
   }
 }
 
@@ -158,7 +176,7 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
         return hit.value;
       }
       snapshotCache.delete(key);
-      return degradedFallback();
+      return degradedFallback(viewer);
     });
 
   snapshotCache.set(key, { at: now, value: loadPromise });

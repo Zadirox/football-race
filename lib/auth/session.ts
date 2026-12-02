@@ -126,8 +126,10 @@ export async function getViewer(): Promise<Viewer | null> {
       return viewer;
     }
 
-    console.warn('[getViewer] profile unavailable, returning null');
-    return null;
+    // Authenticated session exists but profile temporarily unavailable.
+    // Return a minimal safe fallback rather than getting stuck in guest/login loop.
+    console.warn('[getViewer] profile unavailable, using fallback for authenticated user');
+    return { profileId: userId, nickname: 'Игрок', role: 'player' };
   } catch {
     return null;
   }

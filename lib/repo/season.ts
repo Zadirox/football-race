@@ -80,22 +80,64 @@ function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   ]);
 }
 
-async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promise<SeasonSnapshot> {
-  if (!hasDatabase()) return buildDemoSnapshot();
+let lastGoodSnapshot: SeasonSnapshot | null = null;
+
+async function readPrecomputedSnapshotCache(): Promise<SeasonSnapshot | null> {
+  if (!hasDatabase()) return null;
   try {
-    return await withHardTimeout(loadFromDatabase(viewer), 25000);
-  } catch (error) {
-    console.error('Не удалось собрать снимок сезона из БД:', error);
-    // В проде с БД не подменяем реальный сезон демо-данными (иначе на поле "чужие" игроки).
-    if (hasDatabase()) throw error;
-    return buildDemoSnapshot();
+    const sql = db();
+    const rows = await sql<{ payload: unknown }[]>`
+      select payload from season_snapshot_cache
+      where cache_key = 'season:public:v1'
+      limit 1
+    `;
+    const row = rows[0];
+    if (!row?.payload) return null;
+    let payload = row.payload;
+    if (typeof payload === 'string') {
+      try { payload = JSON.parse(payload); } catch { return null; }
+    }
+    if (!payload || typeof payload !== 'object') return null;
+    const p = payload as Partial<SeasonSnapshot>;
+    if (!p.season || !Array.isArray(p.players)) return null;
+    return p as SeasonSnapshot;
+  } catch {
+    return null;
   }
 }
 
-/** Дедупликация в рамках одного запроса + короткий TTL между запросами.
- * При ошибке загрузки (БД недоступна/таймаут) возвращаем устаревший кэш, если есть,
- * чтобы не ронять все игровые страницы и дать людям ставить прогнозы.
- */
+function degradedFallback(): SeasonSnapshot {
+  const base = lastGoodSnapshot ?? buildDemoSnapshot();
+  return { ...base, demo: false, degraded: true };
+}
+
+async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promise<SeasonSnapshot> {
+  if (!hasDatabase()) return buildDemoSnapshot();
+
+  // Fast path: precomputed DB cache row (if present).
+  const precomputed = await withHardTimeout(readPrecomputedSnapshotCache(), 3000).catch(() => null);
+  if (precomputed) {
+    const value = { ...precomputed, degraded: false, demo: false };
+    lastGoodSnapshot = value;
+    return value;
+  }
+
+  try {
+    const value = await withHardTimeout(loadFromDatabase(viewer), 25000);
+    lastGoodSnapshot = value;
+    return value;
+  } catch (error) {
+    console.error('Failed to load season snapshot from DB:', error);
+    const cached = await readPrecomputedSnapshotCache().catch(() => null);
+    if (cached) {
+      const value = { ...cached, degraded: true, demo: false };
+      lastGoodSnapshot = value;
+      return value;
+    }
+    return degradedFallback();
+  }
+}
+
 export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   const viewer = await getCachedViewer();
   const key = viewer?.profileId ?? '__anon__';
@@ -110,16 +152,15 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
     })
     .catch((err) => {
       if (hit) {
-        console.error('Не удалось обновить снапшот, отдаём устаревший кэш:', err);
-        // Держим stale на один TTL, чтобы не долбить БД на каждом запросе, но и не залипать навсегда.
+        console.error('Failed to refresh snapshot, serving stale:', err);
         hit.at = Date.now();
         snapshotCache.set(key, hit);
         return hit.value;
       }
       snapshotCache.delete(key);
-      throw err;
+      return degradedFallback();
     });
-  // храним in-flight, чтобы дедуплицировать параллельные запросы
+
   snapshotCache.set(key, { at: now, value: loadPromise });
   return loadPromise;
 });

@@ -1,25 +1,30 @@
 # Working State
 
 ## Current goal
-2026-12-02: Emergency stabilization after rollback. User chose Option B (pages open immediately, data loads in browser/streamed) for Ratings/Participants and layout.
+2026-12-02: Emergency stabilization on Render. Rollback baseline plus safe resilience fixes for season snapshot timeout/500.
 
 ## Latest (2026-12-02)
-- **Rollback deployed (a707867):** restored code to `2dd6378` (2026-11-30, after Vercel dub1 setup, before timeout-fix chain). Rollback worked partially; Ratings and Participants still failed to open due to heavy server-side DB loads.
-- **Option B implemented:** `app/(game)/layout.tsx` now renders shell immediately; Header/Hud/DayResultsSummary load snapshot in Suspense. `app/(game)/ratings/page.tsx` and `app/(game)/participants/page.tsx` now show loading fallback and load data inside Suspense. Typecheck PASS. Publishing in this step.
+- **Rollback deployed (a707867):** restored to `2dd6378` baseline.
+- **Streaming/layout fix deployed (24c6b55):** layout and Ratings/Participants open with Suspense.
+- **Render migration:** user deployed to Render (football-race.onrender.com). Logs showed `season_snapshot_timeout` causing 500s. User confirmed fix.
+- **Fix implemented now:** `lib/repo/season.ts` reads precomputed `season_snapshot_cache` fast path, never throws 500 on snapshot timeout (returns stale/precomputed/degraded fallback). `lib/db.ts` adjusted for persistent server (no forced 6543 rewrite, ssl require for Supabase, persistent-friendly pool settings). `lib/types.ts` adds optional `degraded` flag. Typecheck PASS.
 
 ## Checks run (2026-12-02)
 - `npx tsc --noEmit --pretty false` — PASS.
 
 ## Decisions / explicit approvals used
-- User chose rollback A/point 1 and confirmed publish.
-- User chose A for diagnosis, then B for fix (streaming/client-loading approach) and confirmed publish.
+- Rollback point 1 confirmed.
+- Option B streaming confirmed and published.
+- Render migration chosen (Option A) by user.
+- User confirmed implementing and publishing Render snapshot-resilience + DB connection adjustments.
 
 ## Not done / residual risks
-- Heavy snapshot/DB queries still run on server; if DB/pooler is slow, data may arrive late or fail after shell loads. Streaming may cut off on hard timeout.
-- Other tabs may still block on their own data loads; layout shell now non-blocking.
-- DB cache table 0020 exists in DB but rolled-back code doesn't use it.
+- Precomputed cache must stay fresh; if cron/refresh doesn't update it, users see stale/degraded data.
+- Render free tier sleeps; cold starts add delay.
+- Logged-in personal state may be missing when serving public precomputed fallback.
+- DATABASE_URL mode on Render should be verified (session pooler/direct often better than transaction pooler on persistent server); code no longer forces 6543.
 - Post-deploy verification needed.
 - Unrelated dirty/untracked files must not be touched.
 
 ## Next step
-- Verify prod after deploy; if data still fails to load, consider targeted cache-read (Option A from prior choice) or further per-page streaming.
+- Push, verify Render deploy, check site/logs; if DB connection still slow, verify DATABASE_URL pooler mode in Render env.

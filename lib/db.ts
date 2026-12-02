@@ -1,9 +1,8 @@
 /**
- * Пул к базе Supabase (Postgres).
+ * Postgres connection (Supabase).
  *
- * Подключение создаётся лениво: в демо-режиме `DATABASE_URL` нет, и модуль
- * никто не трогает. `prepare: false` обязателен для transaction pooler
- * Supabase (pgbouncer не поддерживает prepared statements).
+ * Uses DATABASE_URL when configured. Works for serverless and persistent servers.
+ * prepare: false is safe for Supabase poolers.
  */
 
 import postgres from 'postgres';
@@ -13,33 +12,34 @@ export type Db = ReturnType<typeof postgres>;
 
 let client: Db | null = null;
 
-/** Клиент БД. Бросает, если `DATABASE_URL` не задан — вызывать только под `hasDatabase()`. */
 export function db(): Db {
   const rawUrl = serverEnv().databaseUrl;
-  if (!rawUrl) throw new Error('DATABASE_URL не задан: база не подключена');
-  // Нормализация для Supabase pooler: transaction mode (6543), без лишних параметров,
-  // как было до миграции на новый Vercel-проект.
+  if (!rawUrl) throw new Error('DATABASE_URL not configured');
   let url = rawUrl;
-  if (url.includes('pooler.supabase.com')) {
-    url = url.replace('pooler.supabase.com:5432', 'pooler.supabase.com:6543');
+
+  // Ensure SSL for Supabase connections unless URL already specifies.
+  if (url.includes('supabase.com') || url.includes('supabase.co')) {
     try {
       const u = new URL(url);
-      u.searchParams.delete('sslmode');
-      u.searchParams.delete('pgbouncer');
+      if (!u.searchParams.has('sslmode')) {
+        // postgres-js uses ssl option; keep URL clean.
+      }
       url = u.toString();
-    } catch { /* keep original */ }
+    } catch {
+      // keep original
+    }
   }
 
   if (!client) {
+    const isSupabase = url.includes('supabase.com') || url.includes('supabase.co');
     client = postgres(url, {
-      // Supavisor session mode has tight pool_size; release slots fast in serverless.
-      max: 1,
+      max: 5,
       prepare: false,
-      idle_timeout: 2,
-      max_lifetime: 15,
-      connect_timeout: 5,
+      idle_timeout: 20,
+      max_lifetime: 60 * 30,
+      connect_timeout: 10,
       keep_alive: 30,
-      // Не даём запросам зависать бесконечно; keepalive помогает быстрее обнаружить мёртвого клиента.
+      ssl: isSupabase ? 'require' : undefined,
       connection: {
         statement_timeout: 30000,
         idle_in_transaction_session_timeout: 30000,
@@ -51,7 +51,6 @@ export function db(): Db {
   return client;
 }
 
-/** Закрыть пул (скрипты, тесты, cron). Всегда сбрасываем client, чтобы мёртвое соединение не переиспользовалось. */
 export async function closeDb(): Promise<void> {
   const c = client;
   client = null;

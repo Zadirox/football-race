@@ -215,7 +215,9 @@ export type SeasonSnapshot = {
   /** Недавние закрытые дни (для просмотра результатов предиктов). */
   closedMatchdays: ClosedMatchdayOption[];
   serverNow: string;
-  /** Демо-режим: БД не подключена, играем локально. */
+  /** DB unavailable / stale fallback. */
+  degraded?: boolean;
+  /** Demo mode: DB not configured. */
   demo: boolean;
 };
 

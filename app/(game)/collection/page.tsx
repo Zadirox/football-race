@@ -31,16 +31,16 @@ export default async function CollectionPage() {
   const { cardsEnabled } = serverEnv();
   if (!cardsEnabled) {
     return (
-      <Panel title="РљРѕР»Р»РµРєС†РёСЏ" subtitle="РљР°СЂС‚РѕС‡РєРё РёРіСЂРѕРєРѕРІ СЃР±РѕСЂРЅС‹С… Рё РїР°РєРё." size="wide">
-        <Notice>Р Р°Р·РґРµР» РєР°СЂС‚РѕС‡РµРє Рё РїР°РєРѕРІ РІСЂРµРјРµРЅРЅРѕ СЃРєСЂС‹С‚. РЎРєРѕСЂРѕ РІРµСЂРЅС‘С‚СЃСЏ.</Notice>
+      <Panel title="Коллекция" subtitle="Карточки игроков сборных и клубов и паки." size="wide">
+        <Notice>Раздел карточек и паков временно скрыт. Скоро вернётся.</Notice>
       </Panel>
     );
   }
 
   if (!hasDatabase()) {
     return (
-      <Panel title="РљРѕР»Р»РµРєС†РёСЏ" subtitle="РљР°СЂС‚РѕС‡РєРё РёРіСЂРѕРєРѕРІ СЃР±РѕСЂРЅС‹С… Рё РїР°РєРё." size="wide">
-        <Notice>Р”РµРјРѕ-СЂРµР¶РёРј: Р±Р°Р·Р° РЅРµ РїРѕРґРєР»СЋС‡РµРЅР°, РєРѕР»Р»РµРєС†РёСЏ Рё РїР°РєРё РЅРµРґРѕСЃС‚СѓРїРЅС‹.</Notice>
+      <Panel title="Коллекция" subtitle="Карточки игроков сборных и клубов и паки." size="wide">
+        <Notice>Демо-режим: база не подключена, коллекция и паки недоступны.</Notice>
       </Panel>
     );
   }
@@ -49,13 +49,21 @@ export default async function CollectionPage() {
   const profileId = viewer?.profileId ?? null;
   const seasonId = await getActiveSeasonId();
 
-  if (!profileId || !seasonId) {
+  if (!profileId) {
     return (
-      <Panel title="РљРѕР»Р»РµРєС†РёСЏ" subtitle="РљР°СЂС‚РѕС‡РєРё РёРіСЂРѕРєРѕРІ СЃР±РѕСЂРЅС‹С… Рё РїР°РєРё." size="wide">
-        <Notice tone="info">Р’РѕР№РґРёС‚Рµ РІ Р°РєРєР°СѓРЅС‚ Рё СѓР±РµРґРёС‚РµСЃСЊ, С‡С‚Рѕ СЃРµР·РѕРЅ Р°РєС‚РёРІРµРЅ, С‡С‚РѕР±С‹ РІРёРґРµС‚СЊ СЃРІРѕРё РїР°РєРё Рё РєРѕР»Р»РµРєС†РёСЋ.</Notice>
+      <Panel title="Коллекция" subtitle="Карточки игроков сборных и клубов и паки." size="wide">
+        <Notice tone="info">Войдите в аккаунт, чтобы видеть свои паки и коллекцию.</Notice>
         <div style={{ marginTop: 12 }}>
-          <Link href="/login" className="btn btn--primary">Р’РѕР№С‚Рё</Link>
+          <Link href="/login" className="btn btn--primary">Войти</Link>
         </div>
+      </Panel>
+    );
+  }
+
+  if (!seasonId) {
+    return (
+      <Panel title="Коллекция" subtitle="Карточки игроков сборных и клубов и паки." size="wide">
+        <Notice tone="danger">Не удалось загрузить данные сезона. Попробуйте обновить страницу.</Notice>
       </Panel>
     );
   }
@@ -69,8 +77,8 @@ export default async function CollectionPage() {
 
     return (
       <Panel
-        title="РљРѕР»Р»РµРєС†РёСЏ"
-        subtitle="РћС‚РєСЂС‹РІР°Р№С‚Рµ РїР°РєРµС‚С‹ Рё РїРѕРїРѕР»РЅСЏР№С‚Рµ РєР°СЂС‚РѕС‡РєРё Р»СЋР±РёРјС‹С… РёРіСЂРѕРєРѕРІ."
+        title="Коллекция"
+        subtitle="Открывайте пакеты и пополняйте карточки любимых игроков."
         size="wide"
       >
         <CollectionClient packs={packs} cards={cards} progresses={progresses} />
@@ -78,8 +86,8 @@ export default async function CollectionPage() {
     );
   } catch {
     return (
-      <Panel title="РљРѕР»Р»РµРєС†РёСЏ" subtitle="РћС‚РєСЂС‹РІР°Р№С‚Рµ РїР°РєРµС‚С‹ Рё РїРѕРїРѕР»РЅСЏР№С‚Рµ РєР°СЂС‚РѕС‡РєРё Р»СЋР±РёРјС‹С… РёРіСЂРѕРєРѕРІ." size="wide">
-        <Notice tone="danger">РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РєРѕР»Р»РµРєС†РёСЋ. РџРѕРїСЂРѕР±СѓР№С‚Рµ РѕР±РЅРѕРІРёС‚СЊ СЃС‚СЂР°РЅРёС†Сѓ.</Notice>
+      <Panel title="Коллекция" subtitle="Открывайте пакеты и пополняйте карточки любимых игроков." size="wide">
+        <Notice tone="danger">Не удалось загрузить коллекцию. Попробуйте обновить страницу.</Notice>
       </Panel>
     );
   }

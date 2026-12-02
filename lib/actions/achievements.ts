@@ -13,14 +13,18 @@ import {
 import type { AchievementsStateView } from '@/lib/types';
 
 async function getActiveSeasonId(): Promise<string | null> {
-  const rows = await db()<{ id: string }[]>`
-    select id
-      from seasons
-     where status = 'active'
-     order by starts_on desc
-     limit 1
-  `;
-  return rows[0]?.id ?? null;
+  try {
+    const rows = await db()<{ id: string }[]>`
+      select id
+        from seasons
+       where status = 'active'
+       order by starts_on desc
+       limit 1
+    `;
+    return rows[0]?.id ?? null;
+  } catch {
+    return null;
+  }
 }
 
 function emptyAchievementsState(profileId: string, viewerId: string | null, isOwner: boolean): AchievementsStateView {
@@ -46,6 +50,11 @@ export async function getMyAchievementsStateAction(): Promise<AchievementsStateV
     if (!seasonId) return emptyAchievementsState(viewer.profileId, viewer.profileId, true);
     return await getAchievementsStateForProfile(viewer.profileId, seasonId, viewer.profileId);
   } catch {
+    // On DB error, avoid showing "login" to logged-in users.
+    try {
+      const viewer = await getViewer();
+      if (viewer) return emptyAchievementsState(viewer.profileId, viewer.profileId, true);
+    } catch { /* ignore */ }
     return emptyAchievementsState('', null, false);
   }
 }

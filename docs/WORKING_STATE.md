@@ -1,58 +1,33 @@
 # Working State
 
 ## Current goal
-2026-11-30: Achievements UI/copy/badge/tracking polish (user-approved B + A badges/22+secrets). Code changes implemented locally; user-generated badge PNGs placed in `public/badges/achievements/`. Awaiting user review/smoke and explicit decision on commit/push/deploy.
+2026-12-01: Stabilize production after Vercel migration. User chose **Option C**: first audit env/settings and confirm Supabase connection method/keys are correct; if cold CONNECTION_DESTROYED/pooler instability remains after that, make a separate explicit decision between reading-path optimization on Vercel vs moving to a long-lived host.
 
-## Latest (2026-11-30)
-- Rewrote achievement catalog copy (plain Russian, no draft markers), added clear reward labels, and gave secret achievements real post-unlock names/descriptions (locked masking remains).
-- Redesigned achievements screen: badge per achievement, filters (all/earned/in progress/locked), progress, tier ladder with reward per tier, clearer locked-secret state.
-- Updated unlock toast, profile achievements showcase, and privacy copy (showcase-only mode explained honestly; no fake per-item selection UI).
-- Added achievement CSS styles; added badge helper `achievementBadgeSrc` and `formatAchievementReward`.
-- Added extra metric computation in `lib/repo/achievements.ts` for previously untracked achievements: `perfect_matchdays`, `full_teams_completed`, `max_lineup_bonus_received`, `consecutive_active_matchdays`, `season_participation_majority`, `top3_finishes`, `season_first_place`, `negative_recoveries`, `secret_own_goal`, `secret_comeback_kid`, `secret_hat_trick_week`. `rating_climb` kept visible but deferred to safe automatic counting later (returns 0; no false awards).
-- 25 user-provided badge PNGs present in `public/badges/achievements/`; double extension `secret_hat_trick_week.png.png` renamed. Files are RGBA.
+## Latest (2026-12-01)
+- **Vercel migration complete:** Hobby project `zadira/football-race` (`prj_75JXMOdzIFRri0sXNwbandZMo3G2`), repo/branch `frontend-finish`, env imported, domain `football-race-delta.vercel.app` kept/assigned Production, function region `dub1`.
+- **Site currently in maintenance mode (intentional).** `684f7fc` (`chore: temporary maintenance mode`) deployed; root URL returns 503 maintenance page. `api/cron` excluded by middleware matcher.
+- **Known symptom before maintenance:** intermittent `Application error` / `Данные сезона не загрузились`, code `2927156894`, Vercel `[onRequestError] Error: write CONNECTION_DESTROYED aws-1-eu-west-1.pooler.supabase.com:6543`. Cold loads sometimes 10-12s after resilience patches.
+- **DB connection in code:** `lib/db.ts` forces Supabase tx pooler 6543 for `pooler.supabase.com`, `prepare:false`, `max:1`, `ssl:'require'`, short idle/connect/lifetime timeouts. This matches D2 / tx-pooler intent.
+- **Resilience patches already deployed before maintenance:** snapshot retries/timeouts/stale-file/unstable_cache/safe fallback; non-blocking layout; cron snapshot warmup; query fallbacks in matchday/reference/collection paths. These reduce user-visible crashes but do not remove pooler instability root cause.
 
-## Checks run (2026-11-30)
-- `npx vitest run tests/unit/achievements-catalog.test.ts tests/unit/achievements-evaluate.test.ts tests/unit/achievements-repo-helpers.test.ts tests/unit/achievements-rewards.test.ts tests/unit/achievements-ui.test.ts` — PASS (5 files, 20 tests).
-- `npx tsc --noEmit` — PASS.
-- `npm run test:run` — PASS (42 files, 431 tests).
+## Checks run (2026-12-01, actual results)
+- `npx tsc --noEmit --pretty false` — PASS after maintenance middleware change.
+- `git status --short` — shows modified `docs/WORKING_STATE.md` and unrelated pre-existing dirty/untracked files (must not touch): `docs/superpowers/specs/2026-11-22-board-phase1-pack-choice-and-new-mechanics-design.md`, `lib/data/team-names.ts`, `lib/game/board.ts`, `tests/unit/board.test.ts`, `.playwright-mcp/`, `tmp/`, `клубы/`, `сборные/`, `public/packs/club-pack.orig.png`, `public/packs/national-pack.orig.png`.
+- Repo/env audit (read-only, no secret values exposed): verified env names used by code (`lib/env.ts`), `.env.example`, and names present in `tmp/vercel-env-import.env`; verified DB host/port shape is pooler 6543; verified `.env.local` is gitignored, `tmp/vercel-env-import.env` is currently untracked inside untracked `tmp/`.
+- Not verified this turn: Vercel dashboard/logs (browser session expired), Supabase dashboard settings, live cron-job.org status after maintenance.
 
-## Rulings / notes
-- Podium changed to one-off seasonal "top 3 in season final standings" for clarity; DB had no prior podium/climber grants. Ruling recorded; if product wants progressive podium tiers back, adjust before rollout.
-- `rating_climb` auto-award deferred (returns 0) to avoid false positives because reliable first-rank snapshot is not available. Copy is explicit.
-- Secret conditions implemented as: "День наоборот" (>=5 answers, 0 correct in a matchday), "Камбэк" (after 0-correct day with >=3 answers, next day >=3 correct), "Два точных" (>=2 exact-score correct in same matchday). These are trackable with existing data.
+## Decisions / explicit approvals used
+- User explicitly approved earlier: Vercel access/migration, env import, keep `football-race-delta.vercel.app`, fix/deploy end-to-end, commit+push+auto-deploy.
+- User chose **Option A** earlier for temporary shutdown: maintenance page deployed (`684f7fc`).
+- User chose **Option C** (2026-12-01, this conversation): audit env/settings and confirm connection/keys first; only after that make a separate explicit decision between Vercel read-path optimization vs moving to long-lived host. **No code migration/host move implemented.**
 
-## Completed
-- **Achievements Phase 1 implemented (local commits, not pushed):** catalog/types, pure evaluation, core schema migration `supabase/migrations/0018_achievements_core.sql`, repo idempotent awards/grants/progress/privacy, server actions, achievements screen/badge/unlock toast, profile showcase/privacy control, progress hooks, retroactive backfill script `scripts/backfill-achievements.ts`. Commits: `e88dfe8`, `8cb8754`, `06e45ae`, `9fa27b7`, `1220b37`, `12768b8`, `548a689`, `dc5ab2c`, `fda8daa`, `ca8a42e`, `aab36f3`, `3693d6e`, `d769901`, `d7a6e33`.
-- **Post-review fixes applied (uncommitted, local):** confirmed decisions `B1b, B2b, B3b` and related risks C1/I2/I3/I4/I6.
-  - **C1 fail-open/tx safety:** `recordAchievementProgressSafe` isolates achievement writes in savepoint when available, catches/logs storage errors, and avoids opportunistic reconciliation inside tx savepoints. `getAchievementsStateForProfile`, `markAchievementUnlocksSeen`, and `setAchievementPrivacy` catch/log storage failures (privacy setter rethrows after log for explicit action feedback).
-  - **B1b pending rewards:** added `supabase/migrations/0019_achievement_reward_pending.sql` with `achievement_grants.reward_status/reward_issued_at/reward_error`, pending index, and `pack_grants.reward_ref_id` unique guard. Pack/points rewards are marked pending when no active pack/season context is available and can be reconciled idempotently via `reconcilePendingAchievementRewards`.
-  - **B3b retroactive reward issuance:** `scripts/backfill-achievements.ts` now issues retroactive rewards idempotently on inserted grants and reconciles pending reward grants; write mode still requires `--write --confirm BACKFILL_ACHIEVEMENTS`. Backfill insert conflict now upgrades `highest_tier/unlocked_at` (I3).
-  - **B2b/I5 locked secrets:** locked secret achievements hide title/description/progress/tiers/thresholds/unlocked state/metric in repo view; UI shows locked secret placeholder without progress/tier leakage.
-  - **I2 pack reward idempotency:** achievement-issued pack grants use `reward_ref_id + grant_index` unique guard (`pack_grants_reward_ref_uidx`).
-  - **I4 non-farmable lineups_saved:** lineup save records `lineups_saved` as absolute `count(*)` of `lineup_slots` for profile (idempotent, not +1 per save).
-  - **I6 privacy helper:** `visibleAchievementsForPrivacy` now filters `showcase_only` by selected ids (safe default empty).
+## Not done / residual risks
+- Cannot confirm from repo alone that Vercel Production env values are current/correct (values are secret; dashboard access unavailable).
+- `tmp/vercel-env-import.env` contains secrets and is untracked; `.env.local` contains local secret DB URL. Cleanup/handling needs care and must not leak secrets.
+- ADMIN_EMAILS appears in env example/import but is not read by app code; may be stale.
+- Snapshot architecture remains heavy and serverless-unfriendly; even with correct tx pooler settings, cold/contended loads may remain slow or flaky.
+- Maintenance mode is active; user-facing site is intentionally down until reverted.
 
-## Decisions confirmed
-- 2026-11-29: Achievements Phase 1 plan approved; subagent-driven execution selected; commits inside approved plan pre-approved (B). No push / no real DB migration/application without separate explicit confirmation.
-- 2026-11-29: Achievements remain behind `ACHIEVEMENTS_ENABLED` / `NEXT_PUBLIC_ACHIEVEMENTS_ENABLED` (opt-in, default off).
-- 2026-11-29: User confirmed post-review fix direction A with `B1b, B2b, B3b`.
-
-## Not done / risks / approvals pending
-- **No real DB migration applied.** `0018_achievements_core.sql` and new `0019_achievement_reward_pending.sql` exist locally but are not applied to dev/prod DB.
-- **No push/deploy.** Achievement commits and post-review fixes are local only.
-- **No DB-backed/manual smoke.** Required before rollout: achievements screen load, privacy (owner/non-owner), unlock notification once, tier upgrade display replacement, seasonal/lifetime labels, reward issuance/pending reconciliation, B2b secret hiding, and flag-off/flag-on behavior in schema-ready env.
-- **Backfill not executed.** `scripts/backfill-achievements.ts` write mode not run. Any real write requires explicit approval, dry-run review, and safe DB target.
-- **0019 dependency:** code paths for pack/points reward status/reconciliation assume `0019` columns/indexes. Do not enable achievements in an environment missing `0018+0019`.
-- **Remaining residual risks:** showcase selection UI is still absent (privacy-safe but UX-poor); backfill issues rewards idempotently but should be validated in DB-backed rehearsal; core actions are fail-open for achievement storage errors (logged), so achievement progress can lag if storage unavailable/misconfigured.
-- **Pre-existing dirty/unrelated worktree items (do not touch/commit):** `docs/superpowers/specs/2026-11-22-board-phase1-pack-choice-and-new-mechanics-design.md`, `lib/game/board.ts`, `tests/unit/board.test.ts`, `.playwright-mcp/`, `tmp/`, `клубы/`, `сборные/`, `public/packs/*.orig.png`.
-
-## Checks run (actual results)
-- `npx tsc --noEmit` — **PASS** (exit 0, after fixing PS-mangled template literals introduced during patching).
-- `npx vitest run tests/unit/achievements-catalog.test.ts tests/unit/achievements-evaluate.test.ts tests/unit/achievements-repo-helpers.test.ts tests/unit/achievements-rewards.test.ts tests/unit/achievements-ui.test.ts` — **PASS** (5 files, 17 tests).
-- `npm run test:run` — **PASS** (42 files, 428 tests).
-
-## Next step (requires explicit confirmation before rollout actions)
-- Review and apply `supabase/migrations/0018_achievements_core.sql` and `0019_achievement_reward_pending.sql` in approved target DB (in order).
-- Run DB-backed smoke in safe dev/stage with achievements flag enabled only after schema is ready.
-- Run `scripts/backfill-achievements.ts` dry-run, review output, then write only with explicit approval; verify idempotency and reward reconciliation.
-- Decide commit/push/deploy scope for post-review fixes; commits inside the approved achievements plan were pre-approved earlier, but this is post-review remediation - get explicit confirmation if user wants a separate commit/checkpoint.
+## Next step
+- Provide user with exact env/settings audit checklist for Vercel + Supabase + cron-job.org (no secrets). User confirms/corrects dashboard values.
+- After confirmation, if instability remains, present explicit decision: optimize read path/caching on Vercel vs move to long-lived host. Do not implement either without user choice.

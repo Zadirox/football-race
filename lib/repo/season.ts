@@ -380,7 +380,7 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
 
   const raced = await Promise.race([
     loadPromise,
-    new Promise<PublicSnapshot | null>((resolve) => setTimeout(() => resolve(null), 2500)),
+    new Promise<PublicSnapshot | null>((resolve) => setTimeout(() => resolve(null), 6000)),
   ]);
   if (raced) return raced;
 
@@ -410,30 +410,34 @@ async function loadPersonalOverlay(viewer: SeasonViewer, pub: PublicSnapshot): P
     const matchdayId = pub.matchday?.id ?? null;
     const questionIds = pub.questions.map((q) => q.id);
 
-    const [pendingRows, choiceRows, closedForViewer, inSeasonRows] = await Promise.all([
-      sql<PendingRow[]>`
-        select id, event_id, kind, payload, expires_at
-        from pending_actions
-        where season_id = ${pub.season.id} and profile_id = ${viewer.profileId}::uuid
-          and resolved_at is null and expires_at > now()
-        order by (case when payload->>'waiting' = 'true' then 1 else 0 end) asc, created_at desc
-        limit 1
-      `.catch(() => [] as PendingRow[]),
-      matchdayId && questionIds.length > 0
-        ? sql<{ question_id: string; choice: string; match_id: string; is_bonus: boolean }[]>`
-            select a.question_id, a.choice, q.match_id, q.is_bonus
-            from answers a
-            join questions q on q.id = a.question_id
-            where a.profile_id = ${viewer.profileId}::uuid and q.matchday_id = ${matchdayId}
-          `.catch(() => [])
-        : Promise.resolve([]),
-      loadLatestClosedMatchdayResultForViewer(pub.season.id, viewer.profileId).catch(() => null),
-      sql<{ ok: boolean }[]>`
-        select true as ok from season_players
-        where season_id = ${pub.season.id} and profile_id = ${viewer.profileId}::uuid and is_active
-        limit 1
-      `.catch(() => [] as { ok: boolean }[]),
-    ]);
+    const [pendingRows, choiceRows, closedForViewer, inSeasonRows] = await withTimeoutFallback(
+      Promise.all([
+        sql<PendingRow[]>`
+          select id, event_id, kind, payload, expires_at
+          from pending_actions
+          where season_id = ${pub.season.id} and profile_id = ${viewer.profileId}::uuid
+            and resolved_at is null and expires_at > now()
+          order by (case when payload->>'waiting' = 'true' then 1 else 0 end) asc, created_at desc
+          limit 1
+        `.catch(() => [] as PendingRow[]),
+        matchdayId && questionIds.length > 0
+          ? sql<{ question_id: string; choice: string; match_id: string; is_bonus: boolean }[]>`
+              select a.question_id, a.choice, q.match_id, q.is_bonus
+              from answers a
+              join questions q on q.id = a.question_id
+              where a.profile_id = ${viewer.profileId}::uuid and q.matchday_id = ${matchdayId}
+            `.catch(() => [])
+          : Promise.resolve([]),
+        loadLatestClosedMatchdayResultForViewer(pub.season.id, viewer.profileId).catch(() => null),
+        sql<{ ok: boolean }[]>`
+          select true as ok from season_players
+          where season_id = ${pub.season.id} and profile_id = ${viewer.profileId}::uuid and is_active
+          limit 1
+        `.catch(() => [] as { ok: boolean }[]),
+      ]),
+      2500,
+      [[], [], null, []] as any,
+    );
 
     const myChoices: Record<string, string> = {};
     const myAnsweredByMatch: Record<string, number> = {};

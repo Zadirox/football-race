@@ -336,7 +336,7 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
 
   const loadPromise = unstable_cache(
     async () => {
-      const value = await withHardTimeout(loadPublicFromDb(), 12000);
+      const value = await withHardTimeout(loadPublicFromDb(), 8000);
       return value;
     },
     ['season-public-v1'],
@@ -378,7 +378,9 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
     publicMem = { at: now, value: loadPromise.catch(() => Promise.resolve(fallback)) };
     return fallback;
   }
-  return loadPromise;
+  // Never block the page for long on cold start with no cache.
+  publicMem = { at: now, value: loadPromise.catch(async () => lastGoodPublic ?? { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot) };
+  return { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot;
 }
 
 async function loadPersonalOverlay(viewer: SeasonViewer, pub: PublicSnapshot): Promise<PersonalOverlay> {

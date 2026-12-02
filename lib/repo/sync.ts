@@ -11,7 +11,7 @@ import { hasDatabase, serverEnv } from '@/lib/env';
 import { fetchFixtures, fetchFootballDataMatch } from '@/lib/data/footballData';
 import { enrichSstatsMatchesWithStats, fetchSstatsFixtures, fetchSstatsGameDetail, fetchSstatsUnlFixtures } from '@/lib/data/sstats';
 import { normalizeMatch, normalizeMatches, type NormalizedMatch } from '@/lib/data/normalize';
-import { generateMatchQuestions } from '@/lib/data/questions';
+import { generateMatchQuestions, questionFor } from '@/lib/data/questions';
 import { teamNameRu } from '@/lib/data/team-names';
 import { canonicalMatchKey } from '@/lib/data/match-identity';
 import { syncWindow } from '@/lib/data/sync-window';
@@ -1759,6 +1759,41 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
           createdQuestions += 1;
         }
         hasQuestionsCache.set(`${matchdayId}:${targetMatchId}`, true);
+      } else {
+        // Guard: if match team names changed, refresh stale prompt/options without touching rule/keys/answers.
+        try {
+          const existing = await tx<{ id: string; rule: unknown; prompt: string; options: unknown }[]>`
+            select id, rule, prompt, options
+            from questions
+            where matchday_id = ${matchdayId} and match_id = ${targetMatchId}
+          `;
+          for (const q of existing) {
+            const rule = q.rule as { type?: string } | null;
+            if (!rule || typeof rule.type !== 'string') continue;
+            let expected;
+            try {
+              expected = questionFor(rule as any, { homeName: match.homeName, awayName: match.awayName });
+            } catch {
+              continue;
+            }
+            const oldOpts = Array.isArray(q.options) ? (q.options as Array<{ key?: string; label?: string }>) : [];
+            const newOpts = expected.options;
+            const sameKeys =
+              oldOpts.length === newOpts.length &&
+              oldOpts.every((o, i) => String(o?.key ?? '') === String(newOpts[i]?.key ?? ''));
+            if (!sameKeys) continue;
+            const samePrompt = q.prompt === expected.prompt;
+            const sameLabels = oldOpts.every((o, i) => String(o?.label ?? '') === String(newOpts[i]?.label ?? ''));
+            if (samePrompt && sameLabels) continue;
+            await tx`
+              update questions
+                 set prompt = ${expected.prompt}, options = ${tx.json(newOpts as any)}
+               where id = ${q.id}
+            `;
+          }
+        } catch (err) {
+          console.warn('[sync] question refresh failed', { matchdayId, matchId: targetMatchId, err });
+        }
       }
     }
 

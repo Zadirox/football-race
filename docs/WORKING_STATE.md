@@ -1,27 +1,29 @@
-# Working State
+﻿# Working State
 
 ## Current goal
-2026-12-02: Stabilize Render deploy - site loads, login works, no false guest state.
+2026-12-02: Stabilize Render deploy + fix cron/sync setup + urgent prediction data bugs (variant C chosen).
 
 ## Latest (2026-12-02)
-- **Rollback deployed (a707867)** to 2dd6378 baseline.
-- **Streaming/layout fix deployed (24c6b55)**.
-- **Render snapshot resilience deployed (f066fd9)**: precomputed cache fast path, degraded fallback, persistent DB settings.
-- **Viewer resilience deployed (090eda8, 81cb1a0)**.
-- **Current fix (not yet published):** overlay logged-in viewer onto precomputed/public snapshot so login/guest state is correct on Render; clear viewer-specific personal fields when serving public fallback. Typecheck PASS.
+- Render live; login/guest loop fixed (`4644f07`).
+- Cron-job.org: all 4 jobs were pointing to old Vercel URL (404). Updated all 4 to Render URLs with same auth. Observed: close-matchday OK, sync-live OK, sync-fixtures hit 30s timeout once (cold start, will retry), expire-pending pending next run.
+- Prediction bug root cause: baked question prompt/options had stale team names after match identity/name drift; sync inserts questions only when missing (no prompt refresh). 15 scheduled questions across 3 matches affected; 10 already had player answers (keys unchanged).
+- **DB fix applied (user-approved):** updated prompt/options text+labels for those 15 questions only; rules/kinds/option keys/answers untouched. Invalidated `season_snapshot_cache` key `season:public:v1`. Live verification: Real Sociedad-Real Madrid now shows correct question text.
 
 ## Checks run
-- `npx tsc --noEmit --pretty false` — PASS (after overlay fix).
+- Supabase SQL: pre-fix scope query, post-fix verification select (15 rows correct), cache delete returning 1 row.
+- Live browser check on Render /predictions: Real Sociedad-Real Madrid questions show correct team names.
 
 ## Decisions / explicit approvals
-- User chose Option A: overlay viewer info on fast cached snapshot (accepted tradeoff: personal pending/day-result may be delayed on fallback).
+- User chose C: fix 15 scheduled now + add recurrence guard + clean closed old matches later after confirmation.
+- User explicitly approved DB mutation for the 15 scheduled questions.
 
 ## Not done / residual risks
-- Precomputed/public fast path now returns pending/myLastClosedDayResult as null for viewers; acceptable short-term, but personal data should be restored when full DB load is healthy.
-- Render free tier cold starts.
-- DATABASE_URL should be session pooler/direct on Render.
-- Need publish + live verification of login.
+- 25+ other affected question groups in closed/past matchdays (last 30 days heuristic) not cleaned yet; awaiting confirmation.
+- No code guard yet to refresh prompt/options on team-name drift during sync; recurrence possible.
+- Render env missing SSTATS_API_KEY (extended stats may not sync). User must add.
+- sync-fixtures cron hit 30s timeout once; monitor.
+- Precomputed cache was invalidated; in-memory lastGoodSnapshot on Render can be stale until fresh DB load - live page showed fresh data after reload, but monitor.
 - Unrelated dirty/untracked files must not be touched.
 
 ## Next step
-- Get publish approval, push, verify login and guest state on Render.
+- Get approval to implement recurrence guard in sync (refresh prompt/options labels when keys stay same), test, then publish; after that propose closed-matches cleanup as separate confirmed DB step.

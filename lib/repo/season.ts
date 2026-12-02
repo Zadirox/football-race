@@ -117,7 +117,7 @@ async function readPublicSnapshotCache(): Promise<PublicSnapshot | null> {
   if (!hasDatabase()) return null;
   try {
     const sql = db();
-    const rows = await sql<{ payload: PublicSnapshot; updated_at: string }[]>`
+    const rows = await sql<{ payload: unknown; updated_at: string }[]>`
       select payload, updated_at
       from season_snapshot_cache
       where cache_key = ${PUBLIC_CACHE_KEY}
@@ -125,7 +125,14 @@ async function readPublicSnapshotCache(): Promise<PublicSnapshot | null> {
     `;
     const row = rows[0];
     if (!row?.payload) return null;
-    return row.payload as PublicSnapshot;
+    let payload = row.payload;
+    if (typeof payload === 'string') {
+      try { payload = JSON.parse(payload); } catch { return null; }
+    }
+    if (!payload || typeof payload !== 'object') return null;
+    const p = payload as Partial<PublicSnapshot>;
+    if (!Array.isArray(p.players) || !Array.isArray(p.matches) || !Array.isArray(p.questions) || !p.season) return null;
+    return p as PublicSnapshot;
   } catch {
     return null;
   }
@@ -135,10 +142,9 @@ async function writePublicSnapshotCache(snapshot: PublicSnapshot): Promise<void>
   if (!hasDatabase()) return;
   try {
     const sql = db();
-    const payload = JSON.stringify(snapshot);
     await sql`
       insert into season_snapshot_cache (cache_key, payload, updated_at)
-      values (${PUBLIC_CACHE_KEY}, ${payload}::jsonb, now())
+      values (${PUBLIC_CACHE_KEY}, ${sql.json(snapshot as any)}, now())
       on conflict (cache_key) do update
       set payload = excluded.payload, updated_at = now()
     `;

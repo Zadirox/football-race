@@ -8,7 +8,7 @@
  */
 
 import { cache } from 'react';
-import { revalidateTag, unstable_cache } from 'next/cache';
+import { revalidateTag } from 'next/cache';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -56,7 +56,6 @@ export type SeasonViewer = Awaited<ReturnType<typeof getViewer>>;
 const getCachedViewer = cache(getViewer);
 
 const SNAPSHOT_TTL_MS = 30_000;
-const PUBLIC_CACHE_TTL_S = 30;
 
 export function invalidateSeasonSnapshotCache(profileId?: string | null): void {
   if (profileId) {
@@ -339,22 +338,18 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
   if (!hasDatabase()) return { ...buildDemoSnapshot(), demo: true, me: null, pending: null, myLastClosedDayResult: null };
 
   const now = Date.now();
+  const emergency = { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot;
+
   if (publicMem && now - publicMem.at < SNAPSHOT_TTL_MS) {
-    const emergency = lastGoodPublic ?? { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot;
-    return withTimeoutFallback(publicMem.value, 4000, emergency);
+    return withTimeoutFallback(publicMem.value, 4000, lastGoodPublic ?? emergency);
   }
 
-  const staleFile = !publicMem ? await readSnapshotFile<PublicSnapshot>('__public__', 24 * 60 * 60_000) : null;
-  if (staleFile && !lastGoodPublic) lastGoodPublic = staleFile;
+  if (!lastGoodPublic) {
+    const staleFile = await readSnapshotFile<PublicSnapshot>('__public__', 24 * 60 * 60_000);
+    if (staleFile) lastGoodPublic = staleFile;
+  }
 
-  const loadPromise = unstable_cache(
-    async () => {
-      const value = await withHardTimeout(loadPublicFromDb(), 8000);
-      return value;
-    },
-    ['season-public-v1'],
-    { revalidate: PUBLIC_CACHE_TTL_S, tags: ['season-snapshot-v1', 'season-public-v1'] },
-  )()
+  const loadPromise = withHardTimeout(loadPublicFromDb(), 8000)
     .then((value) => {
       lastGoodPublic = value;
       publicMem = { at: Date.now(), value: Promise.resolve(value) };
@@ -367,18 +362,19 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
       if (lastGoodPublic) return lastGoodPublic;
       const file = await readSnapshotFile<PublicSnapshot>('__public__', 24 * 60 * 60_000);
       if (file) { lastGoodPublic = file; return file; }
-      return { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot;
+      return emergency;
     });
 
+  const safePromise = withTimeoutFallback(loadPromise, 10000, lastGoodPublic ?? emergency);
+
   if (publicMem?.value) {
-    // stale-while-revalidate in memory
     const stale = publicMem.value;
-    const staleSafe = withTimeoutFallback(Promise.resolve(stale), 0, lastGoodPublic ?? { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot);
-    publicMem = { at: now, value: withTimeoutFallback(loadPromise.catch(() => stale), 10000, lastGoodPublic ?? { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot) };
-    return withTimeoutFallback(stale, 4000, lastGoodPublic ?? { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot);
+    publicMem = { at: now, value: safePromise };
+    return withTimeoutFallback(stale, 4000, lastGoodPublic ?? emergency);
   }
+
   if (lastGoodPublic) {
-    publicMem = { at: now, value: withTimeoutFallback(loadPromise.catch(() => Promise.resolve(lastGoodPublic!)), 10000, lastGoodPublic) };
+    publicMem = { at: now, value: safePromise };
     return lastGoodPublic;
   }
 
@@ -387,14 +383,14 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
     new Promise<PublicSnapshot | null>((resolve) => setTimeout(() => resolve(null), 2500)),
   ]);
   if (raced) return raced;
+
   const fallback = lastGoodPublic ?? await readSnapshotFile<PublicSnapshot>('__public__', 24 * 60 * 60_000);
   if (fallback) {
-    publicMem = { at: now, value: withTimeoutFallback(loadPromise.catch(() => Promise.resolve(fallback)), 10000, fallback) };
+    publicMem = { at: now, value: safePromise };
     return fallback;
   }
-  // Never block the page for long on cold start with no cache.
-  const emergency = { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot;
-  publicMem = { at: now, value: withTimeoutFallback(loadPromise.catch(async () => lastGoodPublic ?? emergency), 10000, emergency) };
+
+  publicMem = { at: now, value: safePromise };
   return emergency;
 }
 

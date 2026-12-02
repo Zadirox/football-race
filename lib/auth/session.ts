@@ -55,7 +55,7 @@ export async function getViewer(): Promise<Viewer | null> {
       },
     });
 
-    const authResult = await withTimeout(supabase.auth.getUser(), 5000);
+    const authResult = await withTimeout(supabase.auth.getUser(), 2500);
     if (!authResult || authResult.error || !authResult.data.user) return null;
 
     const profileResult = await withTimeout(
@@ -66,7 +66,7 @@ export async function getViewer(): Promise<Viewer | null> {
           .eq('id', authResult.data.user.id)
           .maybeSingle(),
       ),
-      5000,
+      2500,
     );
     const profile = profileResult?.data as { nickname: string; role: Role } | null | undefined;
     if (!profileResult || profileResult.error || !profile) return null;

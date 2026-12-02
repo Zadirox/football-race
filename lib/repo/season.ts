@@ -461,11 +461,9 @@ async function loadPersonalOverlay(viewer: SeasonViewer, pub: PublicSnapshot): P
 }
 
 export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
-  const viewer = await getCachedViewer();
-  const pub = await loadPublicSnapshot();
+  const [viewer, pub] = await Promise.all([getCachedViewer(), loadPublicSnapshot()]);
   const personal = await loadPersonalOverlay(viewer, pub);
   const merged = applyPersonalOverlay(pub, personal);
-  // keep isMe on players
   merged.players = merged.players.map((p) => ({ ...p, isMe: p.profileId === personal.me?.profileId }));
   return merged;
 });

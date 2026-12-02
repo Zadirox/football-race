@@ -9,37 +9,49 @@ import { loadSeasonSnapshot } from '@/lib/repo/season';
 
 export const dynamic = 'force-dynamic';
 
-/**
- * Оболочка игры: интерактивная карта всегда смонтирована (чтобы не дёргалась
- * при открытии/закрытии вкладок), шапка поверх неё, а контент экранов —
- * панель-оверлей поверх карты.
- */
-export default async function GameLayout({ children }: { children: React.ReactNode }) {
+async function AsyncHeader() {
   const snapshot = await loadSeasonSnapshot();
   const { cardsEnabled, achievementsEnabled } = serverEnv();
+  return (
+    <Header
+      me={snapshot.me}
+      meAvatarUrl={snapshot.players.find((p) => p.isMe)?.avatarUrl ?? null}
+      closesAt={snapshot.matchday?.closesAt ?? null}
+      demo={snapshot.demo}
+      cardsEnabled={cardsEnabled}
+      achievementsEnabled={achievementsEnabled}
+      unopenedPacks={0}
+    />
+  );
+}
 
-  // Badge count disabled in layout to avoid extra per-request DB load on prod.
-  // TODO(cards): fetch unopened packs count via a lightweight cached/client endpoint.
-  const unopenedPacks = 0;
+async function AsyncHud() {
+  const snapshot = await loadSeasonSnapshot();
+  return <GameHud snapshot={snapshot} />;
+}
 
+async function AsyncDayResults() {
+  const snapshot = await loadSeasonSnapshot();
+  return <DayResultsSummary snapshot={snapshot} />;
+}
+
+function HeaderFallback() {
+  return <div style={{ height: 72 }} aria-hidden="true" />;
+}
+
+export default function GameLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="app-shell">
       <Suspense fallback={null}>
-        <GameHud snapshot={snapshot} />
+        <AsyncHud />
       </Suspense>
       <Snowfall />
-      <Header
-        me={snapshot.me}
-        meAvatarUrl={snapshot.players.find((p) => p.isMe)?.avatarUrl ?? null}
-        closesAt={snapshot.matchday?.closesAt ?? null}
-        demo={snapshot.demo}
-        cardsEnabled={cardsEnabled}
-        achievementsEnabled={achievementsEnabled}
-        unopenedPacks={unopenedPacks}
-      />
+      <Suspense fallback={<HeaderFallback />}>
+        <AsyncHeader />
+      </Suspense>
       {children}
       <Suspense fallback={null}>
-        <DayResultsSummary snapshot={snapshot} />
+        <AsyncDayResults />
       </Suspense>
       <Suspense fallback={null}>
         <Onboarding />

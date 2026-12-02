@@ -1,24 +1,25 @@
 # Working State
 
 ## Current goal
-2026-12-02: Emergency rollback to get production working today. User chose rollback to point 1 (2026-11-30, after Vercel dub1 region setup, before the long snapshot/timeout fix chain).
+2026-12-02: Emergency stabilization after rollback. User chose Option B (pages open immediately, data loads in browser/streamed) for Ratings/Participants and layout.
 
 ## Latest (2026-12-02)
-- **Rollback performed:** code restored to commit `2dd6378` ("chore: redeploy with dub1 function region", 2026-11-30) as a new commit on `frontend-finish`. All snapshot/cache/auth timeout-fix chain commits after 2dd6378 are removed from the working tree state (history preserved).
-- **DB note:** additive migration `0020_snapshot_cache.sql` remains in the database but is not used by rolled-back code. Harmless.
-- **Unrelated dirty files preserved in worktree (not committed):** `docs/superpowers/specs/2026-11-22-board-phase1-pack-choice-and-new-mechanics-design.md`, `lib/data/team-names.ts`, `lib/game/board.ts`, `tests/unit/board.test.ts`.
+- **Rollback deployed (a707867):** restored code to `2dd6378` (2026-11-30, after Vercel dub1 setup, before timeout-fix chain). Rollback worked partially; Ratings and Participants still failed to open due to heavy server-side DB loads.
+- **Option B implemented:** `app/(game)/layout.tsx` now renders shell immediately; Header/Hud/DayResultsSummary load snapshot in Suspense. `app/(game)/ratings/page.tsx` and `app/(game)/participants/page.tsx` now show loading fallback and load data inside Suspense. Typecheck PASS. Publishing in this step.
 
 ## Checks run (2026-12-02)
-- No typecheck/build run after rollback in this step (rollback is a tree restore to a previously committed state).
+- `npx tsc --noEmit --pretty false` — PASS.
 
 ## Decisions / explicit approvals used
-- User chose Option A rollback, point 1 (2026-12-02).
-- User explicitly confirmed rollback: "Да, откатываем" (2026-12-02).
+- User chose rollback A/point 1 and confirmed publish.
+- User chose A for diagnosis, then B for fix (streaming/client-loading approach) and confirmed publish.
 
 ## Not done / residual risks
-- Rolled-back version may still have issues under current Supabase pooler/Vercel Hobby conditions; it predates many stability attempts.
-- Post-deploy verification needed on prod.
+- Heavy snapshot/DB queries still run on server; if DB/pooler is slow, data may arrive late or fail after shell loads. Streaming may cut off on hard timeout.
+- Other tabs may still block on their own data loads; layout shell now non-blocking.
+- DB cache table 0020 exists in DB but rolled-back code doesn't use it.
+- Post-deploy verification needed.
 - Unrelated dirty/untracked files must not be touched.
 
 ## Next step
-- Push/deploy this rollback (with user confirmation already given), verify prod tabs, then decide if further fixes needed from this baseline.
+- Verify prod after deploy; if data still fails to load, consider targeted cache-read (Option A from prior choice) or further per-page streaming.

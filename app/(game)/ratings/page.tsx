@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { RatingsClient } from './RatingsClient';
 import { buildRatings } from '@/lib/game/scoring';
 import { loadSeasonSnapshot } from '@/lib/repo/season';
@@ -8,11 +9,7 @@ import {
   loadMatchdayResults,
 } from '@/lib/repo/matchday-results';
 
-export default async function RatingsPage({
-  searchParams,
-}: {
-  searchParams?: Promise<{ day?: string }>;
-}) {
+async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?: string }> }) {
   const snapshot = await loadSeasonSnapshot();
   const rows = buildRatings(snapshot.ratingsSeed);
   const params = (await searchParams) ?? {};
@@ -37,5 +34,30 @@ export default async function RatingsPage({
       selectedDayId={selectedDayId}
       dayResults={dayResults}
     />
+  );
+}
+
+function RatingsLoading() {
+  return (
+    <div className="panel panel--wide">
+      <div className="panel__head">
+        <div>
+          <h1 className="panel__title">Рейтинги</h1>
+          <p className="panel__subtitle">Загружаем данные…</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function RatingsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ day?: string }>;
+}) {
+  return (
+    <Suspense fallback={<RatingsLoading />}>
+      <RatingsContent searchParams={searchParams} />
+    </Suspense>
   );
 }

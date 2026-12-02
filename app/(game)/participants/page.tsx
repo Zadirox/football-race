@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { Panel } from '@/components/ui/Panel';
 import { Avatar } from '@/components/ui/Avatar';
@@ -33,7 +34,7 @@ function hueFor(name: string): number {
   return hash;
 }
 
-export default async function ParticipantsPage() {
+async function ParticipantsContent() {
   const snapshot = await loadSeasonSnapshot();
   const players = [...snapshot.players].sort((a, b) => b.position - a.position);
   const favoritesOptions = await loadFavoritesOptions();
@@ -147,5 +148,21 @@ export default async function ParticipantsPage() {
         })}
       </div>
     </Panel>
+  );
+}
+
+function ParticipantsLoading() {
+  return (
+    <Panel title="Участники" subtitle="Загружаем данные…" size="wide">
+      <div className="panel__subtitle">Загрузка…</div>
+    </Panel>
+  );
+}
+
+export default function ParticipantsPage() {
+  return (
+    <Suspense fallback={<ParticipantsLoading />}>
+      <ParticipantsContent />
+    </Suspense>
   );
 }

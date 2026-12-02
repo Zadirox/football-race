@@ -1,7 +1,7 @@
 ﻿import { NextResponse } from "next/server";
 import { cronAuthorized } from "@/lib/cron/auth";
 import { closeDb } from "@/lib/db";
-import { loadSeasonSnapshot } from "@/lib/repo/season";
+import { refreshPublicSnapshotCache } from "@/lib/repo/season";
 import { syncFixtures } from "@/lib/repo/sync";
 
 export const dynamic = "force-dynamic";
@@ -38,8 +38,8 @@ async function run(request: Request): Promise<Response> {
       }
 
       await Promise.race([
-        loadSeasonSnapshot().catch(() => null),
-        new Promise((r) => setTimeout(r, 3000)),
+        refreshPublicSnapshotCache().catch(() => false),
+        new Promise((r) => setTimeout(r, 15000)),
       ]);
       return NextResponse.json(report);
     } catch (error) {

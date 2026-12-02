@@ -111,6 +111,42 @@ async function writeSnapshotFile<T>(key: string, value: T): Promise<void> {
   }
 }
 
+const PUBLIC_CACHE_KEY = 'season:public:v1';
+
+async function readPublicSnapshotCache(): Promise<PublicSnapshot | null> {
+  if (!hasDatabase()) return null;
+  try {
+    const sql = db();
+    const rows = await sql<{ payload: PublicSnapshot; updated_at: string }[]>`
+      select payload, updated_at
+      from season_snapshot_cache
+      where cache_key = ${PUBLIC_CACHE_KEY}
+      limit 1
+    `;
+    const row = rows[0];
+    if (!row?.payload) return null;
+    return row.payload as PublicSnapshot;
+  } catch {
+    return null;
+  }
+}
+
+async function writePublicSnapshotCache(snapshot: PublicSnapshot): Promise<void> {
+  if (!hasDatabase()) return;
+  try {
+    const sql = db();
+    const payload = JSON.stringify(snapshot);
+    await sql`
+      insert into season_snapshot_cache (cache_key, payload, updated_at)
+      values (${PUBLIC_CACHE_KEY}, ${payload}::jsonb, now())
+      on conflict (cache_key) do update
+      set payload = excluded.payload, updated_at = now()
+    `;
+  } catch (err) {
+    console.warn('[snapshot-cache] write failed:', err);
+  }
+}
+
 function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | null = null;
   return Promise.race([
@@ -349,11 +385,22 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
     if (staleFile) lastGoodPublic = staleFile;
   }
 
+  // Fast path: read precomputed snapshot from DB cache table (single row).
+  const cached = await withTimeoutFallback(readPublicSnapshotCache(), 2500, null);
+  if (cached) {
+    lastGoodPublic = cached;
+    publicMem = { at: now, value: Promise.resolve(cached) };
+    void writeSnapshotFile('__public__', cached);
+    return cached;
+  }
+
+  // Fallback: build from DB (heavy). Still guarded with timeout.
   const loadPromise = withHardTimeout(loadPublicFromDb(), 8000)
     .then((value) => {
       lastGoodPublic = value;
       publicMem = { at: Date.now(), value: Promise.resolve(value) };
       void writeSnapshotFile('__public__', value);
+      void writePublicSnapshotCache(value);
       return value;
     })
     .catch(async (err) => {
@@ -367,12 +414,6 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
 
   const safePromise = withTimeoutFallback(loadPromise, 10000, lastGoodPublic ?? emergency);
 
-  if (publicMem?.value) {
-    const stale = publicMem.value;
-    publicMem = { at: now, value: safePromise };
-    return withTimeoutFallback(stale, 4000, lastGoodPublic ?? emergency);
-  }
-
   if (lastGoodPublic) {
     publicMem = { at: now, value: safePromise };
     return lastGoodPublic;
@@ -383,12 +424,6 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
     new Promise<PublicSnapshot | null>((resolve) => setTimeout(() => resolve(null), 6000)),
   ]);
   if (raced) return raced;
-
-  const fallback = lastGoodPublic ?? await readSnapshotFile<PublicSnapshot>('__public__', 24 * 60 * 60_000);
-  if (fallback) {
-    publicMem = { at: now, value: safePromise };
-    return fallback;
-  }
 
   publicMem = { at: now, value: safePromise };
   return emergency;
@@ -558,4 +593,21 @@ export async function loadMatchdayPredictions(matchdayId: string): Promise<Match
     matches: matchRows.filter((r) => r.in_scope).map(toMatchView),
     questions: questionRows.filter((q) => inScopeMatchIds.has(q.match_id)).map(toQuestionView),
   };
+}
+
+/** Build and store the public snapshot in DB cache. Called from cron/sync. */
+export async function refreshPublicSnapshotCache(): Promise<boolean> {
+  if (!hasDatabase()) return false;
+  try {
+    const snapshot = await withHardTimeout(loadPublicFromDb(), 20000);
+    lastGoodPublic = snapshot;
+    publicMem = { at: Date.now(), value: Promise.resolve(snapshot) };
+    await writePublicSnapshotCache(snapshot);
+    void writeSnapshotFile('__public__', snapshot);
+    return true;
+  } catch (err) {
+    console.warn('[snapshot-cache] refresh failed:', err);
+    await closeDb().catch(() => {});
+    return false;
+  }
 }

@@ -12,7 +12,8 @@ const CRON_BUDGET_MS = 24_000;
 function isConnectionEnded(error: unknown): boolean {
   const msg = error instanceof Error ? error.message : String(error);
   const code = (error as { code?: string } | null)?.code;
-  return code === "CONNECTION_ENDED" || msg.includes("CONNECTION_ENDED");
+  if (code === "CONNECTION_ENDED" || code === "CONNECTION_CLOSED" || code === "CONNECTION_DESTROYED") return true;
+  return msg.includes("CONNECTION_ENDED") || msg.includes("CONNECTION_CLOSED") || msg.includes("CONNECTION_DESTROYED");
 }
 
 async function run(request: Request): Promise<Response> {

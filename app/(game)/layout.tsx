@@ -9,46 +9,37 @@ import { loadSeasonSnapshot } from '@/lib/repo/season';
 
 export const dynamic = 'force-dynamic';
 
-async function LayoutHeader() {
+/**
+ * Оболочка игры: интерактивная карта всегда смонтирована (чтобы не дёргалась
+ * при открытии/закрытии вкладок), шапка поверх неё, а контент экранов —
+ * панель-оверлей поверх карты.
+ */
+export default async function GameLayout({ children }: { children: React.ReactNode }) {
   const snapshot = await loadSeasonSnapshot();
   const { cardsEnabled, achievementsEnabled } = serverEnv();
 
-  return (
-    <Header
-      me={snapshot.me}
-      meAvatarUrl={snapshot.players.find((p) => p.isMe)?.avatarUrl ?? null}
-      closesAt={snapshot.matchday?.closesAt ?? null}
-      demo={snapshot.demo}
-      cardsEnabled={cardsEnabled}
-      achievementsEnabled={achievementsEnabled}
-      unopenedPacks={0}
-    />
-  );
-}
+  // Badge count disabled in layout to avoid extra per-request DB load on prod.
+  // TODO(cards): fetch unopened packs count via a lightweight cached/client endpoint.
+  const unopenedPacks = 0;
 
-async function LayoutHud() {
-  const snapshot = await loadSeasonSnapshot();
-  return <GameHud snapshot={snapshot} />;
-}
-
-async function LayoutDayResults() {
-  const snapshot = await loadSeasonSnapshot();
-  return <DayResultsSummary snapshot={snapshot} />;
-}
-
-export default function GameLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="app-shell">
       <Suspense fallback={null}>
-        <LayoutHud />
+        <GameHud snapshot={snapshot} />
       </Suspense>
       <Snowfall />
-      <Suspense fallback={null}>
-        <LayoutHeader />
-      </Suspense>
+      <Header
+        me={snapshot.me}
+        meAvatarUrl={snapshot.players.find((p) => p.isMe)?.avatarUrl ?? null}
+        closesAt={snapshot.matchday?.closesAt ?? null}
+        demo={snapshot.demo}
+        cardsEnabled={cardsEnabled}
+        achievementsEnabled={achievementsEnabled}
+        unopenedPacks={unopenedPacks}
+      />
       {children}
       <Suspense fallback={null}>
-        <LayoutDayResults />
+        <DayResultsSummary snapshot={snapshot} />
       </Suspense>
       <Suspense fallback={null}>
         <Onboarding />

@@ -1,7 +1,7 @@
 export default function GameLoading() {
-  return (
-    <div style={{ display: 'flex', justifyContent: 'center', padding: '48px 16px', opacity: 0.7 }}>
-      <div style={{ fontSize: 14, letterSpacing: 0.5 }}>Загрузка...</div>
-    </div>
-  );
+  // Route-level loading suppressed: showing a full panel here causes a
+  // "reopen flash" when closing a tab (navigate to / shows loading panel
+  // briefly before resolving to the empty map). Layout-level data loading
+  // is handled separately.
+  return null;
 }

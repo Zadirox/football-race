@@ -17,30 +17,25 @@ export type FavoritesPayload = {
 
 async function listNationalTeamsUncached(): Promise<ReferenceOption[]> {
   if (!hasDatabase()) return [];
-  try {
-    const sql = db();
-    const rows = await sql<{ id: string; name: string }[]>`
-      select id, name from national_teams order by name
-    `;
-    return rows.map((r) => ({ id: r.id, name: r.name }));
-  } catch { return []; }
+  const sql = db();
+  const rows = await sql<{ id: string; name: string }[]>`
+    select id, name from national_teams order by name
+  `;
+  return rows.map((r) => ({ id: r.id, name: r.name }));
 }
 
 async function listClubsUncached(): Promise<ReferenceOption[]> {
   if (!hasDatabase()) return [];
-  try {
-    const sql = db();
-    const rows = await sql<{ id: string; name: string }[]>`
-      select id, name from clubs order by name
-    `;
-    return rows.map((r) => ({ id: r.id, name: r.name }));
-  } catch { return []; }
+  const sql = db();
+  const rows = await sql<{ id: string; name: string }[]>`
+    select id, name from clubs order by name
+  `;
+  return rows.map((r) => ({ id: r.id, name: r.name }));
 }
 
 async function listPlayersUncached(): Promise<ReferenceOption[]> {
   if (!hasDatabase()) return [];
-  try {
-    const sql = db();
+  const sql = db();
   const rows = await sql<{ id: string; name: string; context: string | null }[]>`
     select
       p.id,
@@ -69,7 +64,6 @@ async function listPlayersUncached(): Promise<ReferenceOption[]> {
     order by p.name
   `;
   return rows.map((r) => ({ id: r.id, name: r.name, context: r.context ?? undefined }));
-  } catch { return []; }
 }
 
 export const listNationalTeams = cache(listNationalTeamsUncached);

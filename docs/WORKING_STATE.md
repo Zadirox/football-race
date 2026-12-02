@@ -1,27 +1,24 @@
 # Working State
 
 ## Current goal
-2026-12-02: Stabilize production on Vercel (Option A: precomputed public snapshot in DB cache, pages read fast cache + small personal overlay).
+2026-12-02: Emergency rollback to get production working today. User chose rollback to point 1 (2026-11-30, after Vercel dub1 region setup, before the long snapshot/timeout fix chain).
 
 ## Latest (2026-12-02)
-- **Crash fix deployed (bdddcbc):** Fixed `season_snapshot_cache` payload shape bug causing `TypeError: Cannot read properties of undefined (reading 'map')` on `/`. Added defensive cache read + shape guard + `sql.json` write. DB row was corrected manually.
-- **Auth/viewer flip issue:** User reported intermittent false logout to "Ты зритель" and actions stopping. User chose Option C (fast local session check + no flip to viewer on transient failure). Implemented in `lib/auth/session.ts`: getSession() fast path, getUser() fallback, profile cache, stale-cache fallback, minimal authenticated fallback when profile temporarily unavailable. Typecheck PASS. Publishing in this step.
+- **Rollback performed:** code restored to commit `2dd6378` ("chore: redeploy with dub1 function region", 2026-11-30) as a new commit on `frontend-finish`. All snapshot/cache/auth timeout-fix chain commits after 2dd6378 are removed from the working tree state (history preserved).
+- **DB note:** additive migration `0020_snapshot_cache.sql` remains in the database but is not used by rolled-back code. Harmless.
+- **Unrelated dirty files preserved in worktree (not committed):** `docs/superpowers/specs/2026-11-22-board-phase1-pack-choice-and-new-mechanics-design.md`, `lib/data/team-names.ts`, `lib/game/board.ts`, `tests/unit/board.test.ts`.
 
 ## Checks run (2026-12-02)
-- DB cache row check: `jsonb_typeof=object`, has players/cells/season true.
-- `npx tsc --noEmit --pretty false` — PASS (after both fixes).
+- No typecheck/build run after rollback in this step (rollback is a tree restore to a previously committed state).
 
 ## Decisions / explicit approvals used
-- User approved Option A precompute plan including DB migration (2026-12-02).
-- User explicitly approved publishing crash fix (2026-12-02).
-- User chose Option C for auth/viewer flip resilience (2026-12-02) and approved publishing.
+- User chose Option A rollback, point 1 (2026-12-02).
+- User explicitly confirmed rollback: "Да, откатываем" (2026-12-02).
 
 ## Not done / residual risks
-- Cron refresh still times out sometimes (`season_snapshot_timeout` / 60s) on Vercel Hobby; cache may become stale if refresh keeps failing.
-- Personal overlay does per-user DB queries; if pooler is very slow, personal data may degrade.
-- Auth fallback returns minimal viewer (nickname "Игрок", role "player") only when authenticated session exists but profile unavailable and no cache - rare, temporary degradation.
-- Need post-deploy verification on prod: false viewer flip, actions, all main tabs, Vercel logs.
+- Rolled-back version may still have issues under current Supabase pooler/Vercel Hobby conditions; it predates many stability attempts.
+- Post-deploy verification needed on prod.
 - Unrelated dirty/untracked files must not be touched.
 
 ## Next step
-- Verify prod after deploy for false logout/viewer flip and general tab stability; monitor Vercel logs.
+- Push/deploy this rollback (with user confirmation already given), verify prod tabs, then decide if further fixes needed from this baseline.

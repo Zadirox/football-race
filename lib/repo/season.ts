@@ -1,22 +1,21 @@
-﻿/**
- * Единая точка, откуда экраны берут состояние сезона.
+/**
+ * Единственная точка, откуда экраны берут состояние сезона.
  *
- * Без `DATABASE_URL` источник — детерминированный демо-снимок.
- * С базой: общий (публичный) снимок кэшируется между пользователями,
- * личные данные (я, мои ответы, ожидание, мой итог дня) догружаются отдельно
- * маленькими запросами. Это снижает нагрузку на БД и ускоряет холодные заходы.
+ * Без `DATABASE_URL` источник — детерминированный демо-снимок: на нём работает
+ * весь игровой цикл, карта, предикты и рейтинги.
+ *
+ * С базой снимок собирается из `seasons` / `season_players` / `matchdays` /
+ * `matches` / `questions` / `dice` / `active_effects` / `activity_log`.
+ * SQL и сборка живут здесь, маппинг строк — в `lib/repo/mappers.ts` (он покрыт
+ * юнит-тестами, потому что живой базы до подключения ключей нет).
  */
 
 import { cache } from 'react';
-import { revalidateTag } from 'next/cache';
-import { readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { tmpdir } from 'node:os';
-import { closeDb, db } from '@/lib/db';
+import { db } from '@/lib/db';
 import { getViewer } from '@/lib/auth/session';
 import { buildDemoSnapshot } from '@/lib/demo/snapshot';
 import { hasDatabase } from '@/lib/env';
-import { loadClosedMatchdays, loadLatestClosedMatchdayResultForViewer, loadMatchdayResults } from '@/lib/repo/matchday-results';
+import { loadClosedMatchdays, loadLatestClosedMatchdayResultForViewer } from '@/lib/repo/matchday-results';
 import {
   toActivityViews,
   toCellViews,
@@ -39,7 +38,7 @@ import {
   type SeasonRow,
 } from '@/lib/repo/mappers';
 import { gameDateOf } from '@/lib/time';
-import type { CellView, MyLastClosedDayResult, PendingChoiceView, PlayerView, QuestionView, SeasonSnapshot } from '@/lib/types';
+import type { CellView, MyLastClosedDayResult, SeasonSnapshot } from '@/lib/types';
 
 function maskSecretCells(cells: CellView[], players: { position: number }[]): CellView[] {
   const revealed = players.some((p) => p.position >= 30);
@@ -55,146 +54,77 @@ export type SeasonViewer = Awaited<ReturnType<typeof getViewer>>;
 
 const getCachedViewer = cache(getViewer);
 
-const SNAPSHOT_TTL_MS = 30_000;
+// Короткий серверный кэш: вкладки запрашивают снимок подряд при навигации,
+// а полный сбор из БД + auth заметно задерживает открытие (1-2с).
+// TTL очень маленький, чтобы не мешать обновлениям после мутаций/revalidatePath.
+const SNAPSHOT_TTL_MS = 5_000;
 
 export function invalidateSeasonSnapshotCache(profileId?: string | null): void {
   if (profileId) {
-    personalCache.delete(profileId);
-  } else {
-    personalCache.clear();
+    snapshotCache.delete(profileId);
+    return;
   }
-  publicMem = null;
-  try { revalidateTag('season-snapshot-v1'); } catch { /* ignore */ }
-  try { revalidateTag('season-public-v1'); } catch { /* ignore */ }
+  snapshotCache.clear();
 }
-
-type PublicSnapshot = Omit<SeasonSnapshot, 'me' | 'pending' | 'myLastClosedDayResult'> & {
-  me: null;
-  pending: null;
-  myLastClosedDayResult: null;
-};
-
-type PersonalOverlay = {
-  me: SeasonSnapshot['me'];
-  pending: PendingChoiceView | null;
-  myLastClosedDayResult: MyLastClosedDayResult | null;
-  myChoices: Record<string, string>;
-  myAnsweredByMatch: Record<string, number>;
-};
-
-const personalCache = new Map<string, { at: number; value: PersonalOverlay }>();
-let publicMem: { at: number; value: Promise<PublicSnapshot> } | null = null;
-let lastGoodPublic: PublicSnapshot | null = null;
-
-function snapshotTmpPath(key: string): string {
-  const safe = key.replace(/[^a-zA-Z0-9_-]/g, '_');
-  return join(tmpdir(), `football-snapshot-${safe}.json`);
-}
-
-async function readSnapshotFile<T>(key: string, maxAgeMs = 30 * 60_000): Promise<T | null> {
-  try {
-    const raw = await readFile(snapshotTmpPath(key), 'utf8');
-    const parsed = JSON.parse(raw) as { at: number; value: T };
-    if (!parsed?.value || !parsed?.at) return null;
-    if (Date.now() - parsed.at > maxAgeMs) return null;
-    return parsed.value;
-  } catch {
-    return null;
-  }
-}
-
-async function writeSnapshotFile<T>(key: string, value: T): Promise<void> {
-  try {
-    await writeFile(snapshotTmpPath(key), JSON.stringify({ at: Date.now(), value }), 'utf8');
-  } catch {
-    // ignore
-  }
-}
-
-const PUBLIC_CACHE_KEY = 'season:public:v1';
-
-async function readPublicSnapshotCache(): Promise<PublicSnapshot | null> {
-  if (!hasDatabase()) return null;
-  try {
-    const sql = db();
-    const rows = await sql<{ payload: unknown; updated_at: string }[]>`
-      select payload, updated_at
-      from season_snapshot_cache
-      where cache_key = ${PUBLIC_CACHE_KEY}
-      limit 1
-    `;
-    const row = rows[0];
-    if (!row?.payload) return null;
-    let payload = row.payload;
-    if (typeof payload === 'string') {
-      try { payload = JSON.parse(payload); } catch { return null; }
-    }
-    if (!payload || typeof payload !== 'object') return null;
-    const p = payload as Partial<PublicSnapshot>;
-    if (!Array.isArray(p.players) || !Array.isArray(p.matches) || !Array.isArray(p.questions) || !p.season) return null;
-    return p as PublicSnapshot;
-  } catch {
-    return null;
-  }
-}
-
-async function writePublicSnapshotCache(snapshot: PublicSnapshot): Promise<void> {
-  if (!hasDatabase()) return;
-  try {
-    const sql = db();
-    await sql`
-      insert into season_snapshot_cache (cache_key, payload, updated_at)
-      values (${PUBLIC_CACHE_KEY}, ${sql.json(snapshot as any)}, now())
-      on conflict (cache_key) do update
-      set payload = excluded.payload, updated_at = now()
-    `;
-  } catch (err) {
-    console.warn('[snapshot-cache] write failed:', err);
-  }
-}
+const snapshotCache = new Map<string, { at: number; value: Promise<SeasonSnapshot> }>();
 
 function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | null = null;
   return Promise.race([
-    promise.finally(() => { if (timer) clearTimeout(timer); }),
+    promise.finally(() => {
+      if (timer) clearTimeout(timer);
+    }),
     new Promise<T>((_, reject) => {
       timer = setTimeout(() => reject(new Error('season_snapshot_timeout')), ms);
     }),
   ]);
 }
 
-function withTimeoutFallback<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
-  let timer: ReturnType<typeof setTimeout> | null = null;
-  return Promise.race([
-    promise.finally(() => { if (timer) clearTimeout(timer); }),
-    new Promise<T>((resolve) => {
-      timer = setTimeout(() => resolve(fallback), ms);
-    }),
-  ]);
+async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promise<SeasonSnapshot> {
+  if (!hasDatabase()) return buildDemoSnapshot();
+  try {
+    return await withHardTimeout(loadFromDatabase(viewer), 25000);
+  } catch (error) {
+    console.error('Не удалось собрать снимок сезона из БД:', error);
+    // В проде с БД не подменяем реальный сезон демо-данными (иначе на поле "чужие" игроки).
+    if (hasDatabase()) throw error;
+    return buildDemoSnapshot();
+  }
 }
 
-function applyPersonalOverlay(pub: PublicSnapshot, personal: PersonalOverlay): SeasonSnapshot {
-  const players = pub.players.map((p) => ({ ...p, isMe: p.profileId === personal.me?.profileId }));
-  const questions = pub.questions.map((q) => ({
-    ...q,
-    myChoice: personal.myChoices[q.id] ?? null,
-  }));
-  const matches = pub.matches.map((m) => ({
-    ...m,
-    myAnswered: personal.myAnsweredByMatch[m.id] ?? m.myAnswered ?? 0,
-  }));
-  return {
-    ...pub,
-    players,
-    questions,
-    matches,
-    me: personal.me,
-    pending: personal.pending,
-    myLastClosedDayResult: personal.myLastClosedDayResult,
-  };
-}
+/** Дедупликация в рамках одного запроса + короткий TTL между запросами.
+ * При ошибке загрузки (БД недоступна/таймаут) возвращаем устаревший кэш, если есть,
+ * чтобы не ронять все игровые страницы и дать людям ставить прогнозы.
+ */
+export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
+  const viewer = await getCachedViewer();
+  const key = viewer?.profileId ?? '__anon__';
+  const now = Date.now();
+  const hit = snapshotCache.get(key);
+  if (hit && now - hit.at < SNAPSHOT_TTL_MS) return hit.value;
 
-async function loadPublicFromDb(): Promise<PublicSnapshot> {
+  const loadPromise = loadSeasonSnapshotUncachedForViewer(viewer)
+    .then((value) => {
+      snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(value) });
+      return value;
+    })
+    .catch((err) => {
+      if (hit) {
+        console.error('Не удалось обновить снапшот, отдаём устаревший кэш:', err);
+        // Держим stale на один TTL, чтобы не долбить БД на каждом запросе, но и не залипать навсегда.
+        hit.at = Date.now();
+        snapshotCache.set(key, hit);
+        return hit.value;
+      }
+      snapshotCache.delete(key);
+      throw err;
+    });
+  // храним in-flight, чтобы дедуплицировать параллельные запросы
+  snapshotCache.set(key, { at: now, value: loadPromise });
+  return loadPromise;
+});
+
+async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
   const sql = db();
 
   const [seasonRows, effectRows, cellRows] = await Promise.all([
@@ -223,14 +153,22 @@ async function loadPublicFromDb(): Promise<PublicSnapshot> {
   ]);
 
   const season = seasonRows[0];
-  if (!season) return { ...buildDemoSnapshot(), demo: true, me: null, pending: null, myLastClosedDayResult: null };
+  if (!season) {
+    // База подключена, но сезон ещё не засижен — честно остаёмся на демо.
+    return buildDemoSnapshot();
+  }
 
   const todayGameDate = gameDateOf(new Date());
+
   const [playerRows, matchdayRows] = await Promise.all([
     sql<PlayerRow[]>`
       select
-        sp.profile_id, p.nickname, p.avatar_url, p.role,
-        sp.position, sp.finished_at,
+        sp.profile_id,
+        p.nickname,
+        p.avatar_url,
+        p.role,
+        sp.position,
+        sp.finished_at,
         coalesce(points.total, 0) as points,
         coalesce(ans.answered, 0) as answered,
         coalesce(ans.correct, 0) as correct,
@@ -239,9 +177,12 @@ async function loadPublicFromDb(): Promise<PublicSnapshot> {
         coalesce(dc.bronze, 0) as dice_bronze,
         coalesce(dc.silver, 0) as dice_silver,
         coalesce(dc.gold, 0) as dice_gold,
-        p.favorite_club_id, fc.name as favorite_club_name,
-        p.favorite_national_team_id, fnt.name as favorite_national_team_name,
-        p.favorite_player_id, fp.name as favorite_player_name
+        p.favorite_club_id,
+        fc.name as favorite_club_name,
+        p.favorite_national_team_id,
+        fnt.name as favorite_national_team_name,
+        p.favorite_player_id,
+        fp.name as favorite_player_name
       from season_players sp
       join profiles p on p.id = sp.profile_id
       left join clubs fc on fc.id = p.favorite_club_id
@@ -259,12 +200,16 @@ async function loadPublicFromDb(): Promise<PublicSnapshot> {
         from answers a
         join questions q on q.id = a.question_id
         join matchdays md on md.id = q.matchday_id
-        where md.season_id = sp.season_id and a.profile_id = sp.profile_id and q.status = 'resolved'
+        where md.season_id = sp.season_id
+          and a.profile_id = sp.profile_id
+          and q.status = 'resolved'
       ) ans on true
       left join lateral (
-        select al.message from activity_log al
+        select al.message
+        from activity_log al
         where al.season_id = sp.season_id and al.profile_id = sp.profile_id
-        order by al.created_at desc limit 1
+        order by al.created_at desc
+        limit 1
       ) last_msg on true
       left join lateral (
         select
@@ -273,7 +218,9 @@ async function loadPublicFromDb(): Promise<PublicSnapshot> {
           count(*) filter (where d.tier = 'silver')::int as silver,
           count(*) filter (where d.tier = 'gold')::int as gold
         from dice d
-        where d.season_id = sp.season_id and d.profile_id = sp.profile_id and d.consumed_at is null
+        where d.season_id = sp.season_id
+          and d.profile_id = sp.profile_id
+          and d.consumed_at is null
       ) dc on true
       where sp.season_id = ${season.id} and sp.is_active
       order by sp.position desc, p.nickname
@@ -295,22 +242,51 @@ async function loadPublicFromDb(): Promise<PublicSnapshot> {
   ]);
 
   const matchday = matchdayRows[0] ?? null;
+  const viewerId = viewer?.profileId ?? null;
 
   const [matchRows, questionRows, activityRows] = matchday
     ? await Promise.all([
         sql<MatchRow[]>`
           select
-            m.id, m.league_code, m.league_title, m.home_name, m.home_logo, m.away_name, m.away_logo,
-            m.kickoff_utc, m.status, m.minute, m.home_score, m.away_score,
-            m.ht_home_score, m.ht_away_score, m.corners_home, m.corners_away,
-            m.yellow_cards_home, m.yellow_cards_away, m.red_cards_home, m.red_cards_away,
-            m.possession_home, m.possession_away, m.shots_on_target_home, m.shots_on_target_away,
+            m.id,
+            m.league_code,
+            m.league_title,
+            m.home_name,
+            m.home_logo,
+            m.away_name,
+            m.away_logo,
+            m.kickoff_utc,
+            m.status,
+            m.minute,
+            m.home_score,
+            m.away_score,
+            m.ht_home_score,
+            m.ht_away_score,
+            m.corners_home,
+            m.corners_away,
+            m.yellow_cards_home,
+            m.yellow_cards_away,
+            m.red_cards_home,
+            m.red_cards_away,
+            m.possession_home,
+            m.possession_away,
+            m.shots_on_target_home,
+            m.shots_on_target_away,
             mm.in_scope,
             (
-              select count(*)::int from questions q
+              select count(*)::int
+              from questions q
               where q.match_id = m.id and q.matchday_id = ${matchday.id} and q.is_bonus = false
             ) as question_count,
-            0 as my_answered
+            (
+              select count(*)::int
+              from answers a
+              join questions q on q.id = a.question_id
+              where q.match_id = m.id
+                and q.matchday_id = ${matchday.id}
+                and q.is_bonus = false
+                and a.profile_id = ${viewerId}::uuid
+            ) as my_answered
           from matchday_matches mm
           join matches m on m.id = mm.match_id
           where mm.matchday_id = ${matchday.id}
@@ -318,11 +294,20 @@ async function loadPublicFromDb(): Promise<PublicSnapshot> {
         `,
         sql<QuestionRow[]>`
           select
-            q.id, q.match_id, q.kind, q.prompt, q.options, q.is_bonus, q.locks_at, q.status,
-            q.correct_option, q.rule,
-            null as my_choice,
+            q.id,
+            q.match_id,
+            q.kind,
+            q.prompt,
+            q.options,
+            q.is_bonus,
+            q.locks_at,
+            q.status,
+            q.correct_option,
+            q.rule,
+            my.choice as my_choice,
             case when q.status <> 'open' then dist.distribution else null end as distribution
           from questions q
+          left join answers my on my.question_id = q.id and my.profile_id = ${viewerId}::uuid
           left join lateral (
             select jsonb_object_agg(t.choice, t.n) as distribution
             from (
@@ -345,18 +330,51 @@ async function loadPublicFromDb(): Promise<PublicSnapshot> {
       ])
     : [[], [], []];
 
-  const players = toPlayerViews(playerRows, effectRows, null);
-  const cells = maskSecretCells(toCellViews(cellRows), players);
-  const inScopeMatchIds = new Set(matchRows.filter((r) => r.in_scope).map((r) => r.id));
+  const pendingRows = viewerId
+    ? await sql<PendingRow[]>`
+        select id, event_id, kind, payload, expires_at
+        from pending_actions
+        where season_id = ${season.id}
+          and profile_id = ${viewerId}::uuid
+          and resolved_at is null
+          and expires_at > now()
+        order by (case when payload->>'waiting' = 'true' then 1 else 0 end) asc, created_at desc
+        limit 1
+      `
+    : [];
 
-  // Public top for latest closed day (no personal mine)
+  const players = toPlayerViews(playerRows, effectRows, viewerId);
+  const cells = maskSecretCells(toCellViews(cellRows), players);
+
+  const withSoftTimeout = async <T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    try {
+      return await Promise.race([
+        promise,
+        new Promise<T>((resolve) => {
+          timer = setTimeout(() => resolve(fallback), ms);
+        }),
+      ]);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  };
+
+  const [closedForViewer, closedMatchdays] = await Promise.all([
+    viewerId
+      ? withSoftTimeout(loadLatestClosedMatchdayResultForViewer(season.id, viewerId).catch(() => null), 4000, null)
+      : Promise.resolve(null),
+    withSoftTimeout(loadClosedMatchdays(season.id, 12).catch(() => []), 4000, []),
+  ]);
+
+  let myLastClosedDayResult: MyLastClosedDayResult | null = null;
   let lastClosedDayTop: SeasonSnapshot['lastClosedDayTop'] = [];
-  const closedMatchdays = await loadClosedMatchdays(season.id, 12).catch(() => []);
-  if (closedMatchdays[0]) {
-    const ranked = await loadMatchdayResults(season.id, closedMatchdays[0].id).catch(() => []);
-    lastClosedDayTop = ranked.slice(0, 3);
+  if (closedForViewer) {
+    myLastClosedDayResult = { ...closedForViewer.mine, matchday: closedForViewer.matchday };
+    lastClosedDayTop = closedForViewer.top;
   }
 
+  const inScopeMatchIds = new Set(matchRows.filter((r) => r.in_scope).map((r) => r.id));
   return {
     season: toSeasonView(season),
     players,
@@ -366,163 +384,15 @@ async function loadPublicFromDb(): Promise<PublicSnapshot> {
     questions: questionRows.filter((q) => inScopeMatchIds.has(q.match_id)).map(toQuestionView),
     activity: toActivityViews(activityRows),
     ratingsSeed: toRatingsSeed(players),
-    me: null,
-    pending: null,
-    myLastClosedDayResult: null,
+    me: toMeView(playerRows, viewer),
+    pending: toPendingChoice(pendingRows[0] ?? null),
+    myLastClosedDayResult,
     lastClosedDayTop,
     closedMatchdays,
     serverNow: new Date().toISOString(),
     demo: false,
   };
 }
-
-async function loadPublicSnapshot(): Promise<PublicSnapshot> {
-  if (!hasDatabase()) return { ...buildDemoSnapshot(), demo: true, me: null, pending: null, myLastClosedDayResult: null };
-
-  const now = Date.now();
-  const emergency = { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot;
-
-  if (publicMem && now - publicMem.at < SNAPSHOT_TTL_MS) {
-    return withTimeoutFallback(publicMem.value, 4000, lastGoodPublic ?? emergency);
-  }
-
-  if (!lastGoodPublic) {
-    const staleFile = await readSnapshotFile<PublicSnapshot>('__public__', 24 * 60 * 60_000);
-    if (staleFile) lastGoodPublic = staleFile;
-  }
-
-  // Fast path: read precomputed snapshot from DB cache table (single row).
-  const cached = await withTimeoutFallback(readPublicSnapshotCache(), 2500, null);
-  if (cached) {
-    lastGoodPublic = cached;
-    publicMem = { at: now, value: Promise.resolve(cached) };
-    void writeSnapshotFile('__public__', cached);
-    return cached;
-  }
-
-  // Fallback: build from DB (heavy). Still guarded with timeout.
-  const loadPromise = withHardTimeout(loadPublicFromDb(), 8000)
-    .then((value) => {
-      lastGoodPublic = value;
-      publicMem = { at: Date.now(), value: Promise.resolve(value) };
-      void writeSnapshotFile('__public__', value);
-      void writePublicSnapshotCache(value);
-      return value;
-    })
-    .catch(async (err) => {
-      console.warn('[snapshot-public] refresh failed:', err);
-      await closeDb().catch(() => {});
-      if (lastGoodPublic) return lastGoodPublic;
-      const file = await readSnapshotFile<PublicSnapshot>('__public__', 24 * 60 * 60_000);
-      if (file) { lastGoodPublic = file; return file; }
-      return emergency;
-    });
-
-  const safePromise = withTimeoutFallback(loadPromise, 10000, lastGoodPublic ?? emergency);
-
-  if (lastGoodPublic) {
-    publicMem = { at: now, value: safePromise };
-    return lastGoodPublic;
-  }
-
-  const raced = await Promise.race([
-    loadPromise,
-    new Promise<PublicSnapshot | null>((resolve) => setTimeout(() => resolve(null), 6000)),
-  ]);
-  if (raced) return raced;
-
-  publicMem = { at: now, value: safePromise };
-  return emergency;
-}
-
-async function loadPersonalOverlay(viewer: SeasonViewer, pub: PublicSnapshot): Promise<PersonalOverlay> {
-  const empty: PersonalOverlay = { me: null, pending: null, myLastClosedDayResult: null, myChoices: {}, myAnsweredByMatch: {} };
-  if (!viewer || !hasDatabase() || pub.demo || pub.degraded) {
-    return { ...empty, me: viewer ? toMeView([], viewer) : null };
-  }
-
-  const cacheKey = viewer.profileId;
-  const now = Date.now();
-  const hit = personalCache.get(cacheKey);
-  if (hit && now - hit.at < SNAPSHOT_TTL_MS) return hit.value;
-
-  try {
-    const sql = db();
-    const matchdayId = pub.matchday?.id ?? null;
-    const questionIds = pub.questions.map((q) => q.id);
-
-    const [pendingRows, choiceRows, closedForViewer, inSeasonRows] = await withTimeoutFallback(
-      Promise.all([
-        sql<PendingRow[]>`
-          select id, event_id, kind, payload, expires_at
-          from pending_actions
-          where season_id = ${pub.season.id} and profile_id = ${viewer.profileId}::uuid
-            and resolved_at is null and expires_at > now()
-          order by (case when payload->>'waiting' = 'true' then 1 else 0 end) asc, created_at desc
-          limit 1
-        `.catch(() => [] as PendingRow[]),
-        matchdayId && questionIds.length > 0
-          ? sql<{ question_id: string; choice: string; match_id: string; is_bonus: boolean }[]>`
-              select a.question_id, a.choice, q.match_id, q.is_bonus
-              from answers a
-              join questions q on q.id = a.question_id
-              where a.profile_id = ${viewer.profileId}::uuid and q.matchday_id = ${matchdayId}
-            `.catch(() => [])
-          : Promise.resolve([]),
-        loadLatestClosedMatchdayResultForViewer(pub.season.id, viewer.profileId).catch(() => null),
-        sql<{ ok: boolean }[]>`
-          select true as ok from season_players
-          where season_id = ${pub.season.id} and profile_id = ${viewer.profileId}::uuid and is_active
-          limit 1
-        `.catch(() => [] as { ok: boolean }[]),
-      ]),
-      2500,
-      [[], [], null, []] as any,
-    );
-
-    const myChoices: Record<string, string> = {};
-    const myAnsweredByMatch: Record<string, number> = {};
-    for (const r of choiceRows as any[]) {
-      myChoices[String(r.question_id)] = String(r.choice);
-      if (!r.is_bonus) {
-        const mid = String(r.match_id);
-        myAnsweredByMatch[mid] = (myAnsweredByMatch[mid] ?? 0) + 1;
-      }
-    }
-
-    let myLastClosedDayResult: MyLastClosedDayResult | null = null;
-    if (closedForViewer) {
-      myLastClosedDayResult = { ...closedForViewer.mine, matchday: closedForViewer.matchday };
-    }
-
-    const overlay: PersonalOverlay = {
-      me: {
-        profileId: viewer.profileId,
-        nickname: viewer.nickname,
-        role: viewer.role,
-        isPlayer: viewer.role !== 'spectator' && inSeasonRows.length > 0,
-      },
-      pending: toPendingChoice((pendingRows as PendingRow[])[0] ?? null),
-      myLastClosedDayResult,
-      myChoices,
-      myAnsweredByMatch,
-    };
-    personalCache.set(cacheKey, { at: Date.now(), value: overlay });
-    return overlay;
-  } catch (err) {
-    console.warn('[snapshot-personal] failed:', err);
-    await closeDb().catch(() => {});
-    return { ...empty, me: toMeView([], viewer) };
-  }
-}
-
-export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
-  const [viewer, pub] = await Promise.all([getCachedViewer(), loadPublicSnapshot()]);
-  const personal = await loadPersonalOverlay(viewer, pub);
-  const merged = applyPersonalOverlay(pub, personal);
-  merged.players = merged.players.map((p) => ({ ...p, isMe: p.profileId === personal.me?.profileId }));
-  return merged;
-});
 
 export function seasonClosesAt(snapshot: SeasonSnapshot): string | null {
   return snapshot.matchday?.closesAt ?? null;
@@ -555,20 +425,43 @@ export async function loadMatchdayPredictions(matchdayId: string): Promise<Match
   const [matchRows, questionRows] = await Promise.all([
     sql<MatchRow[]>`
       select
-        m.id, m.league_code, m.league_title, m.home_name, m.home_logo, m.away_name, m.away_logo,
-        m.kickoff_utc, m.status, m.minute, m.home_score, m.away_score,
-        m.ht_home_score, m.ht_away_score, m.corners_home, m.corners_away,
-        m.yellow_cards_home, m.yellow_cards_away, m.red_cards_home, m.red_cards_away,
-        m.possession_home, m.possession_away, m.shots_on_target_home, m.shots_on_target_away,
+        m.id,
+        m.league_code,
+        m.league_title,
+        m.home_name,
+        m.home_logo,
+        m.away_name,
+        m.away_logo,
+        m.kickoff_utc,
+        m.status,
+        m.minute,
+        m.home_score,
+        m.away_score,
+        m.ht_home_score,
+        m.ht_away_score,
+        m.corners_home,
+        m.corners_away,
+        m.yellow_cards_home,
+        m.yellow_cards_away,
+        m.red_cards_home,
+        m.red_cards_away,
+        m.possession_home,
+        m.possession_away,
+        m.shots_on_target_home,
+        m.shots_on_target_away,
         mm.in_scope,
         (
-          select count(*)::int from questions q
+          select count(*)::int
+          from questions q
           where q.match_id = m.id and q.matchday_id = ${matchday.id} and q.is_bonus = false
         ) as question_count,
         (
-          select count(*)::int from answers a
+          select count(*)::int
+          from answers a
           join questions q on q.id = a.question_id
-          where q.match_id = m.id and q.matchday_id = ${matchday.id} and q.is_bonus = false
+          where q.match_id = m.id
+            and q.matchday_id = ${matchday.id}
+            and q.is_bonus = false
             and a.profile_id = ${viewerId}::uuid
         ) as my_answered
       from matchday_matches mm
@@ -578,15 +471,28 @@ export async function loadMatchdayPredictions(matchdayId: string): Promise<Match
     `,
     sql<QuestionRow[]>`
       select
-        q.id, q.match_id, q.kind, q.prompt, q.options, q.is_bonus, q.locks_at, q.status,
-        q.correct_option, q.rule,
+        q.id,
+        q.match_id,
+        q.kind,
+        q.prompt,
+        q.options,
+        q.is_bonus,
+        q.locks_at,
+        q.status,
+        q.correct_option,
+        q.rule,
         my.choice as my_choice,
         case when q.status <> 'open' then dist.distribution else null end as distribution
       from questions q
       left join answers my on my.question_id = q.id and my.profile_id = ${viewerId}::uuid
       left join lateral (
         select jsonb_object_agg(t.choice, t.n) as distribution
-        from (select a2.choice, count(*)::int as n from answers a2 where a2.question_id = q.id group by a2.choice) t
+        from (
+          select a2.choice, count(*)::int as n
+          from answers a2
+          where a2.question_id = q.id
+          group by a2.choice
+        ) t
       ) dist on true
       where q.matchday_id = ${matchday.id}
       order by q.locks_at, q.is_bonus, q.id
@@ -599,21 +505,4 @@ export async function loadMatchdayPredictions(matchdayId: string): Promise<Match
     matches: matchRows.filter((r) => r.in_scope).map(toMatchView),
     questions: questionRows.filter((q) => inScopeMatchIds.has(q.match_id)).map(toQuestionView),
   };
-}
-
-/** Build and store the public snapshot in DB cache. Called from cron/sync. */
-export async function refreshPublicSnapshotCache(): Promise<boolean> {
-  if (!hasDatabase()) return false;
-  try {
-    const snapshot = await withHardTimeout(loadPublicFromDb(), 20000);
-    lastGoodPublic = snapshot;
-    publicMem = { at: Date.now(), value: Promise.resolve(snapshot) };
-    await writePublicSnapshotCache(snapshot);
-    void writeSnapshotFile('__public__', snapshot);
-    return true;
-  } catch (err) {
-    console.warn('[snapshot-cache] refresh failed:', err);
-    await closeDb().catch(() => {});
-    return false;
-  }
 }

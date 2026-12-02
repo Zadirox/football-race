@@ -44,8 +44,9 @@ async function run(request: Request): Promise<Response> {
         continue;
       }
       console.error('[close-matchday] exception', message);
-      await closeDb().catch(() => {});
       return NextResponse.json({ ok: false, reason: 'ERROR', error: message }, { status: 500 });
+    } finally {
+      await closeDb().catch(() => {});
     }
   }
 

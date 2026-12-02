@@ -385,7 +385,7 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
 
 async function loadPersonalOverlay(viewer: SeasonViewer, pub: PublicSnapshot): Promise<PersonalOverlay> {
   const empty: PersonalOverlay = { me: null, pending: null, myLastClosedDayResult: null, myChoices: {}, myAnsweredByMatch: {} };
-  if (!viewer || !hasDatabase() || pub.demo) {
+  if (!viewer || !hasDatabase() || pub.demo || pub.degraded) {
     return { ...empty, me: viewer ? toMeView([], viewer) : null };
   }
 

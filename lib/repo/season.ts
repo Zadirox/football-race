@@ -122,6 +122,16 @@ function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   ]);
 }
 
+function withTimeoutFallback<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  return Promise.race([
+    promise.finally(() => { if (timer) clearTimeout(timer); }),
+    new Promise<T>((resolve) => {
+      timer = setTimeout(() => resolve(fallback), ms);
+    }),
+  ]);
+}
+
 function applyPersonalOverlay(pub: PublicSnapshot, personal: PersonalOverlay): SeasonSnapshot {
   const players = pub.players.map((p) => ({ ...p, isMe: p.profileId === personal.me?.profileId }));
   const questions = pub.questions.map((q) => ({
@@ -329,7 +339,10 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
   if (!hasDatabase()) return { ...buildDemoSnapshot(), demo: true, me: null, pending: null, myLastClosedDayResult: null };
 
   const now = Date.now();
-  if (publicMem && now - publicMem.at < SNAPSHOT_TTL_MS) return publicMem.value;
+  if (publicMem && now - publicMem.at < SNAPSHOT_TTL_MS) {
+    const emergency = lastGoodPublic ?? { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot;
+    return withTimeoutFallback(publicMem.value, 4000, emergency);
+  }
 
   const staleFile = !publicMem ? await readSnapshotFile<PublicSnapshot>('__public__', 24 * 60 * 60_000) : null;
   if (staleFile && !lastGoodPublic) lastGoodPublic = staleFile;
@@ -360,11 +373,12 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
   if (publicMem?.value) {
     // stale-while-revalidate in memory
     const stale = publicMem.value;
-    publicMem = { at: now, value: loadPromise.catch(() => stale) };
-    return stale;
+    const staleSafe = withTimeoutFallback(Promise.resolve(stale), 0, lastGoodPublic ?? { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot);
+    publicMem = { at: now, value: withTimeoutFallback(loadPromise.catch(() => stale), 10000, lastGoodPublic ?? { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot) };
+    return withTimeoutFallback(stale, 4000, lastGoodPublic ?? { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot);
   }
   if (lastGoodPublic) {
-    publicMem = { at: now, value: loadPromise.catch(() => Promise.resolve(lastGoodPublic!)) };
+    publicMem = { at: now, value: withTimeoutFallback(loadPromise.catch(() => Promise.resolve(lastGoodPublic!)), 10000, lastGoodPublic) };
     return lastGoodPublic;
   }
 
@@ -375,12 +389,13 @@ async function loadPublicSnapshot(): Promise<PublicSnapshot> {
   if (raced) return raced;
   const fallback = lastGoodPublic ?? await readSnapshotFile<PublicSnapshot>('__public__', 24 * 60 * 60_000);
   if (fallback) {
-    publicMem = { at: now, value: loadPromise.catch(() => Promise.resolve(fallback)) };
+    publicMem = { at: now, value: withTimeoutFallback(loadPromise.catch(() => Promise.resolve(fallback)), 10000, fallback) };
     return fallback;
   }
   // Never block the page for long on cold start with no cache.
-  publicMem = { at: now, value: loadPromise.catch(async () => lastGoodPublic ?? { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot) };
-  return { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot;
+  const emergency = { ...buildDemoSnapshot(), demo: false, degraded: true, me: null, pending: null, myLastClosedDayResult: null } as PublicSnapshot;
+  publicMem = { at: now, value: withTimeoutFallback(loadPromise.catch(async () => lastGoodPublic ?? emergency), 10000, emergency) };
+  return emergency;
 }
 
 async function loadPersonalOverlay(viewer: SeasonViewer, pub: PublicSnapshot): Promise<PersonalOverlay> {

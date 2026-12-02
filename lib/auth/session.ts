@@ -1,9 +1,10 @@
 /**
- * Зритель текущей сессии (Supabase Auth, cookie-based).
+ * Server-side viewer resolver (Supabase Auth, cookie-based).
  *
- * В демо-режиме (нет `SUPABASE_URL` / anon-ключа) возвращает `null`:
- * экраны играют демо-снимком, где «я» уже задан.
- * В боевом режиме профиль читается из `profiles` (RLS разрешает select всем).
+ * Fast local session read first, then fallback to server auth check.
+ * Caches profile briefly and reuses stale cache on transient profile failures.
+ * Does NOT invent a fake viewer when profile is unavailable - returns null instead
+ * to avoid broken/stuck login state.
  */
 
 import { cookies } from 'next/headers';
@@ -19,6 +20,8 @@ export type Viewer = {
   role: Role;
 };
 
+const profileCache = new Map<string, { at: number; viewer: Viewer }>();
+
 async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
   let timer: ReturnType<typeof setTimeout> | null = null;
   try {
@@ -31,6 +34,16 @@ async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null
   } finally {
     if (timer) clearTimeout(timer);
   }
+}
+
+function getCachedViewerProfile(profileId: string): Viewer | null {
+  const hit = profileCache.get(profileId);
+  if (!hit) return null;
+  return hit.viewer;
+}
+
+function setCachedViewerProfile(viewer: Viewer): void {
+  profileCache.set(viewer.profileId, { at: Date.now(), viewer });
 }
 
 export async function getViewer(): Promise<Viewer | null> {
@@ -48,34 +61,73 @@ export async function getViewer(): Promise<Viewer | null> {
               store.set(item.name, item.value, item.options);
             }
           } catch {
-            // Server Component не может писать cookie — обновление сессии
-            // делает middleware. Чтение от этого не страдает.
+            // Server Component cannot set cookies; middleware handles refresh.
           }
         },
       },
     });
 
-    const authResult = await withTimeout(supabase.auth.getUser(), 5000);
-    if (!authResult || authResult.error || !authResult.data.user) return null;
+    // Fast local path: read session from cookie (no network roundtrip).
+    const sessionResult = await withTimeout(supabase.auth.getSession(), 1500);
+    let userId = sessionResult?.data?.session?.user?.id ?? null;
+
+    // Fallback: verify with auth server if local session read failed/timed out.
+    if (!userId) {
+      const authResult = await withTimeout(supabase.auth.getUser(), 2500);
+      if (authResult?.data?.user?.id) {
+        userId = authResult.data.user.id;
+      } else {
+        const definitiveNoUser = !!sessionResult && !sessionResult.data?.session && !!authResult && !authResult.data?.user;
+        if (definitiveNoUser) return null;
+        return null;
+      }
+    }
+
+    const cached = getCachedViewerProfile(userId);
 
     const profileResult = await withTimeout(
       Promise.resolve(
         supabase
           .from('profiles')
           .select('nickname, role')
-          .eq('id', authResult.data.user.id)
+          .eq('id', userId)
           .maybeSingle(),
       ),
-      5000,
+      3000,
     );
-    const profile = profileResult?.data as { nickname: string; role: Role } | null | undefined;
-    if (!profileResult || profileResult.error || !profile) return null;
 
-    return {
-      profileId: authResult.data.user.id,
-      nickname: profile.nickname,
-      role: profile.role,
-    };
+    const profile = profileResult?.data as { nickname: string; role: Role } | null | undefined;
+    if (profile && !profileResult?.error) {
+      const viewer: Viewer = { profileId: userId, nickname: profile.nickname, role: profile.role };
+      setCachedViewerProfile(viewer);
+      return viewer;
+    }
+
+    // Transient profile failure: keep last known viewer to avoid false logout.
+    if (cached) {
+      return cached;
+    }
+
+    // No cache and profile unavailable - try one more quick read before giving up.
+    const retry = await withTimeout(
+      Promise.resolve(
+        supabase
+          .from('profiles')
+          .select('nickname, role')
+          .eq('id', userId)
+          .maybeSingle(),
+      ),
+      2000,
+    );
+    const retryProfile = retry?.data as { nickname: string; role: Role } | null | undefined;
+    if (retryProfile && !retry?.error) {
+      const viewer: Viewer = { profileId: userId, nickname: retryProfile.nickname, role: retryProfile.role };
+      setCachedViewerProfile(viewer);
+      return viewer;
+    }
+
+    console.warn('[getViewer] profile unavailable, returning null');
+    return null;
   } catch {
     return null;
   }

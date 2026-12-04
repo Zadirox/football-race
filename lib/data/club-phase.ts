@@ -248,6 +248,7 @@ export const DOMESTIC_LEAGUE_ROSTER: Readonly<Record<string, readonly string[]>>
     'Kasimpasa', 'Kasimpasa SK', 'Касымпаша', 'Antalyaspor', 'Антальяспор',
     'Sivasspor', 'Сивасспор', 'Alanyaspor', 'Аланьяспор',
     'Samsunspor', 'Самсунспор', 'Kocaelispor', 'Коджаэлиспор',
+    'Rizespor', 'Çaykur Rizespor', 'Caykur Rizespor', 'Ризеспор',
   ],
 };
 

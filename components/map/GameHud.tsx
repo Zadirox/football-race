@@ -800,8 +800,10 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
   const total = totalDice(dice);
 
   const isWaiting = Boolean(pending && (pending.payload as Record<string, unknown>).waiting === true);
+  // Temporary pause: players at/after cell 50 cannot roll until post-finish flow is decided.
+  const rollsPausedAt50 = (me?.position ?? 0) >= 50 && (me?.position ?? 0) < 80;
   const rollDisabled =
-    !canPlay || !me || busy || isWalking || (Boolean(pending) && !isWaiting) || total === 0 || me.position >= 80;
+    !canPlay || !me || busy || isWalking || (Boolean(pending) && !isWaiting) || total === 0 || me.position >= 80 || rollsPausedAt50;
   const rollHelper = !canPlay
     ? 'Сейчас бросают кубики только участники'
     : !me
@@ -814,6 +816,8 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
             ? 'Ждём ответа партнёра'
             : me.position >= 80
             ? 'Ты уже на финише'
+            : rollsPausedAt50
+              ? 'Пауза перед финишем: броски временно отключены с 50-й клетки'
             : total === 0
               ? 'Кубиков нет — ответь на вопросы, чтобы получить'
               : `${total} ${pluralDice(total)} в запасе`;

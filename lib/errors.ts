@@ -10,6 +10,7 @@ export type AppErrorCode =
   | 'DICE_ALREADY_USED'
   | 'PENDING_ACTION_BLOCKS_ROLL'
   | 'PLAYER_FINISHED'
+  | 'ROLLS_PAUSED_AFTER_CELL_50'
   | 'ROLL_ALREADY_MOVED'
   | 'EVENT_NOT_CHOOSABLE'
   | 'PLAYER_NOT_IN_SEASON'
@@ -31,6 +32,7 @@ const MESSAGES: Record<AppErrorCode, string> = {
   DICE_ALREADY_USED: 'Этот кубик уже сыгран',
   PENDING_ACTION_BLOCKS_ROLL: 'Сначала разберись с событием, потом бросай',
   PLAYER_FINISHED: 'Ты уже на финише. Осталось дождаться остальных',
+  ROLLS_PAUSED_AFTER_CELL_50: 'Пауза перед финишем: броски временно отключены с 50-й клетки',
   ROLL_ALREADY_MOVED: 'Этот бросок уже сделан',
   EVENT_NOT_CHOOSABLE: 'Событие уже закрыто',
   PLAYER_NOT_IN_SEASON: 'Тебя нет в списке участников сезона',

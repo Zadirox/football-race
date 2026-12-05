@@ -156,6 +156,8 @@ export async function submitRollAction(input: {
       const ctx = await lockPlayer(tx, matchday.season_id, viewer.profileId);
 
       if (ctx.position >= LAST_CELL) throw new AppError('PLAYER_FINISHED');
+      // Temporary pause: players at/after cell 50 cannot roll until post-finish flow is decided.
+      if (ctx.position >= 50) throw new AppError('ROLLS_PAUSED_AFTER_CELL_50');
 
       const [pending] = await tx<{ id: string }[]>`
         select id

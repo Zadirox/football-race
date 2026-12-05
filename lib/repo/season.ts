@@ -80,7 +80,11 @@ function withHardTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   ]);
 }
 
-let lastGoodSnapshot: SeasonSnapshot | null = null;
+const lastGoodSnapshotByViewer = new Map<string, SeasonSnapshot>();
+
+function viewerCacheKey(viewer: SeasonViewer): string {
+  return viewer?.profileId ?? '__anon__';
+}
 
 async function readPrecomputedSnapshotCache(): Promise<SeasonSnapshot | null> {
   if (!hasDatabase()) return null;
@@ -106,28 +110,47 @@ async function readPrecomputedSnapshotCache(): Promise<SeasonSnapshot | null> {
   }
 }
 
-function overlayViewer(base: SeasonSnapshot, viewer: SeasonViewer): SeasonSnapshot {
+export function overlayViewer(base: SeasonSnapshot, viewer: SeasonViewer): SeasonSnapshot {
+  const viewerId = viewer?.profileId ?? null;
+  const players = (base.players ?? []).map((p) => ({ ...p, isMe: viewerId ? p.profileId === viewerId : false }));
+  const matches = (base.matches ?? []).map((m) => ({ ...m, myAnswered: 0 }));
+  const questions = (base.questions ?? []).map((q) => ({ ...q, myChoice: null }));
+
   if (!viewer) {
-    return { ...base, me: null, pending: null, myLastClosedDayResult: null };
+    return {
+      ...base,
+      players,
+      matches,
+      questions,
+      me: null,
+      pending: null,
+      myLastClosedDayResult: null,
+    };
   }
-  const inSeason = base.players.some((p) => p.profileId === viewer.profileId);
+
+  const inSeason = players.some((p) => p.profileId === viewer.profileId);
   return {
     ...base,
+    players,
+    matches,
+    questions,
     me: {
       profileId: viewer.profileId,
       nickname: viewer.nickname,
       role: viewer.role,
       isPlayer: viewer.role !== 'spectator' && inSeason,
     },
-    // Personal fields from a public/precomputed snapshot are not viewer-safe.
+    // Personal fields from a public/precomputed/other-user snapshot are not viewer-safe.
     pending: null,
     myLastClosedDayResult: null,
   };
 }
 
 function degradedFallback(viewer: SeasonViewer): SeasonSnapshot {
-  const base = lastGoodSnapshot ?? buildDemoSnapshot();
-  const withViewer = overlayViewer(base, viewer);
+  const key = viewerCacheKey(viewer);
+  const own = lastGoodSnapshotByViewer.get(key);
+  if (own) return { ...own, demo: false, degraded: true };
+  const withViewer = overlayViewer(buildDemoSnapshot(), viewer);
   return { ...withViewer, demo: false, degraded: true };
 }
 
@@ -137,20 +160,24 @@ async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promis
   // Fast path: precomputed DB cache row (if present).
   const precomputed = await withHardTimeout(readPrecomputedSnapshotCache(), 3000).catch(() => null);
   if (precomputed) {
-    lastGoodSnapshot = { ...precomputed, degraded: false, demo: false };
-    return overlayViewer(lastGoodSnapshot, viewer);
+    const safe = { ...precomputed, degraded: false, demo: false };
+    const overlaid = overlayViewer(safe, viewer);
+    lastGoodSnapshotByViewer.set(viewerCacheKey(viewer), overlaid);
+    return overlaid;
   }
 
   try {
     const value = await withHardTimeout(loadFromDatabase(viewer), 25000);
-    lastGoodSnapshot = value;
+    lastGoodSnapshotByViewer.set(viewerCacheKey(viewer), value);
     return value;
   } catch (error) {
     console.error('Failed to load season snapshot from DB:', error);
     const cached = await readPrecomputedSnapshotCache().catch(() => null);
     if (cached) {
-      lastGoodSnapshot = { ...cached, degraded: true, demo: false };
-      return overlayViewer(lastGoodSnapshot, viewer);
+      const safe = { ...cached, degraded: true, demo: false };
+      const overlaid = overlayViewer(safe, viewer);
+      lastGoodSnapshotByViewer.set(viewerCacheKey(viewer), overlaid);
+      return overlaid;
     }
     return degradedFallback(viewer);
   }

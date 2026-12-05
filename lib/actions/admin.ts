@@ -21,6 +21,7 @@ import {
   roleChangeSchema,
   syncFixturesSchema,
   syncMatchReviewResolveSchema,
+  syncMatchReviewAttachSchema,
 } from '@/lib/actions/admin-schemas';
 import { getViewer, type Viewer } from '@/lib/auth/session';
 import { hasDatabase, serverEnv } from '@/lib/env';
@@ -36,7 +37,7 @@ import {
   submitManualLineupBonusBatch,
   updateMatch,
 } from '@/lib/repo/admin-tools';
-import { resolveSyncMatchReview } from '@/lib/repo/sync-reviews';
+import { resolveSyncMatchReview, attachSyncMatchReview } from '@/lib/repo/sync-reviews';
 import { expirePending } from '@/lib/repo/pending';
 import { advanceMatchdays, syncFixtures } from '@/lib/repo/sync';
 
@@ -346,3 +347,22 @@ export async function resolveSyncMatchReviewAction(input: unknown): Promise<Admi
   }
 }
 
+
+export async function attachSyncMatchReviewAction(input: unknown): Promise<AdminRunResult> {
+  if (!hasDatabase()) return demoOnly();
+  try {
+    const viewer = await requireAdmin();
+    const parsed = syncMatchReviewAttachSchema.safeParse(input);
+    if (!parsed.success) return invalidInput(parsed.error) ?? { ok: false, message: 'Проверь поля' };
+    const result = await attachSyncMatchReview({
+      id: parsed.data.reviewId,
+      actorId: viewer.profileId,
+    });
+    if (!result.ok) return { ok: false, message: `Не удалось привязать матч (${result.reason ?? 'ошибка'})` };
+    revalidateAdminGlobal();
+    const q = result.createdQuestions ?? 0;
+    return { ok: true, message: q > 0 ? `Матч привязан к дню, вопросов создано: ${q}.` : 'Матч привязан к дню (вопросы уже были).' };
+  } catch (error) {
+    return toResult(error);
+  }
+}

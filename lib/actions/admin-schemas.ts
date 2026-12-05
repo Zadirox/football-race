@@ -98,6 +98,12 @@ export const syncMatchReviewResolveSchema = z.object({
 
 export type SyncMatchReviewResolveInput = z.infer<typeof syncMatchReviewResolveSchema>;
 
+export const syncMatchReviewAttachSchema = z.object({
+  reviewId: z.uuid(),
+});
+
+export type SyncMatchReviewAttachInput = z.infer<typeof syncMatchReviewAttachSchema>;
+
 const gameDateString = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Формат даты: ГГГГ-ММ-ДД');
 
 export const syncFixturesSchema = z

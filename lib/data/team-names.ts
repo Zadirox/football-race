@@ -152,6 +152,7 @@ const CLUB_ENTRIES: Entry[] = [
   { ru: 'Бенфика', short: 'БЕН', aliases: ['Benfica', 'SL Benfica', 'Sport Lisboa e Benfica'] },
   { ru: 'Галатасарай', short: 'ГАЛ', aliases: ['Galatasaray'] },
   { ru: 'Ризеспор', short: 'РИЗ', aliases: ['Rizespor', 'Çaykur Rizespor', 'Caykur Rizespor'] },
+  { ru: 'Ковентри Сити', short: 'КОВ', aliases: ['Coventry', 'Coventry City', 'Coventry City FC'] },
   { ru: 'Бешикташ', short: 'БЕШ', aliases: ['Beşiktaş', 'Besiktas', 'Besiktas JK'] },
   { ru: 'Фенербахче', short: 'ФЕН', aliases: ['Fenerbahçe', 'Fenerbahce'] },
   { ru: 'Будё-Глимт', short: 'БУД', aliases: ['Bodo/Glimt', 'Bodø/Glimt', 'FK Bodø/Glimt', 'Bodo Glimt'] },

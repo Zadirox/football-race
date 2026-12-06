@@ -232,6 +232,8 @@ export type CardTemplateView = {
   setId: string;
   setKind: CardSetKind;
   roleGroup: CardRoleGroup;
+  /** Specific position code/name (e.g. ЛВ, ЦЗ). */
+  position: string | null;
   rating: number;
   photoUrl: string | null;
   rarity: CardRarity;

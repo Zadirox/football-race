@@ -14,6 +14,37 @@ export const ROLE_TITLE_RU: Record<CardRoleGroup, string> = {
   FWD: 'Нападающий',
 };
 
+export const POSITION_TITLE_RU: Record<string, string> = {
+  'ВРТ': 'Вратарь',
+  'ЛЗ': 'Левый защитник',
+  'ПЗ': 'Правый защитник',
+  'ЦЗ': 'Центральный защитник',
+  'ЦОП': 'Опорный полузащитник',
+  'ЦП': 'Центральный полузащитник',
+  'ЛП': 'Левый полузащитник',
+  'ПП': 'Правый полузащитник',
+  'ЦАП': 'Атакующий полузащитник',
+  'ЛВ': 'Левый вингер',
+  'ПВ': 'Правый вингер',
+  'ФРВ': 'Центральный нападающий',
+  'GK': 'Вратарь',
+  'DEF': 'Защитник',
+  'MID': 'Полузащитник',
+  'FWD': 'Нападающий',
+};
+
+export function positionTitleRu(position: string | null | undefined, roleGroup?: CardRoleGroup | null): string {
+  const raw = (position ?? '').trim();
+  if (raw) {
+    const mapped = POSITION_TITLE_RU[raw] ?? POSITION_TITLE_RU[raw.toUpperCase()];
+    if (mapped) return mapped;
+    if (raw.length > 4) return raw;
+    return raw;
+  }
+  if (roleGroup) return ROLE_TITLE_RU[roleGroup] ?? roleGroup;
+  return '';
+}
+
 export const RARITY_LABEL_RU: Record<'common' | 'rare' | 'epic' | 'legend', string> = {
   common: 'Обычная',
   rare: 'Редкая',

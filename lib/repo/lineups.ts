@@ -41,6 +41,7 @@ type SlotRow = {
   national_team_name: string | null;
   national_team_slug: string | null;
   role_group: string | null;
+  position: string | null;
   rating: number | string | null;
   photo_url: string | null;
   rarity: string;
@@ -62,6 +63,7 @@ type CardInstanceRow = {
   club_name: string | null;
   club_id: string | null;
   role_group: string | null;
+  position: string | null;
   rating: number | string | null;
   photo_url: string | null;
   rarity: string;
@@ -236,6 +238,7 @@ function mapOwnedCardFromSlot(row: SlotRow): OwnedCardView {
     setId: row.set_id,
     setKind: row.set_kind === 'club' ? 'club' : 'national',
     roleGroup: asRoleGroup(row.role_group),
+    position: row.position ?? null,
     rating: toNumber(row.rating),
     photoUrl: row.photo_url,
     rarity: asRarity(row.rarity),
@@ -314,6 +317,7 @@ export async function getMyLineup(
            nt.name as national_team_name,
            nt.slug as national_team_slug,
            c.role_group,
+           c.position,
            c.rating,
            c.photo_url,
            c.rarity,
@@ -406,6 +410,7 @@ export async function upsertLineupSlot(
              c.club_name,
              c.club_id,
              c.role_group,
+             c.position,
              c.rating,
              c.photo_url,
              c.rarity,

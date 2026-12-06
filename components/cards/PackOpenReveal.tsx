@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CardRarity, OwnedCardView } from '@/lib/types';
-import { RARITY_LABEL_RU, ROLE_LABEL_RU, ROLE_TITLE_RU, teamFlag } from '@/lib/game/cards-ui';
+import { RARITY_LABEL_RU, ROLE_LABEL_RU, ROLE_TITLE_RU, positionTitleRu, teamFlag } from '@/lib/game/cards-ui';
 import { preloadRevealSfx } from '@/lib/game/reveal-sfx';
 import { FutCard, type FutCardPalette, type FutCardVariant } from './FutCard';
 
@@ -344,8 +344,9 @@ export function PackOpenReveal({ card, collectionComplete, variant = 'fut', pale
     const teamFlagEmoji = !isClub ? teamFlag(card.nationalTeam, card.nationalTeamSlug) : null;
     const finalNation: SpinItem = { label: teamLabel, img: teamImg, isFlag: !isClub, flag: teamFlagEmoji };
     const finalName: SpinItem = { label: card.playerName, img: card.photoUrl ?? null };
-    const posFull = ROLE_TITLE_RU[card.roleGroup] ?? ROLE_FULL[card.roleGroup] ?? card.roleGroup;
-    const posShort = ROLE_LABEL_RU[card.roleGroup] ?? card.roleGroup;
+    const posFull = positionTitleRu(card.position, card.roleGroup) || (ROLE_TITLE_RU[card.roleGroup] ?? ROLE_FULL[card.roleGroup] ?? card.roleGroup);
+    const rawPos = (card.position ?? '').trim();
+    const posShort = rawPos && rawPos.length <= 4 ? rawPos.toUpperCase() : (ROLE_LABEL_RU[card.roleGroup] ?? card.roleGroup);
 
     const nationPool: SpinItem[] = [];
     const seenNation = new Set<string>();

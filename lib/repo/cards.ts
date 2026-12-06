@@ -69,6 +69,7 @@ type CardTemplateRow = {
   club_name: string | null;
   club_id: string | null;
   role_group: string | null;
+  position: string | null;
   rating: number | string | null;
   photo_url: string | null;
   rarity: CardRarity;
@@ -88,6 +89,7 @@ type OpeningCardJoinedRow = {
   club_name: string | null;
   club_id: string | null;
   role_group: string | null;
+  position: string | null;
   rating: number | string | null;
   photo_url: string | null;
   rarity: CardRarity | null;
@@ -161,6 +163,7 @@ function mapOwnedCard(row: {
   club_id?: string | null;
   national_team_name?: string | null;
   role_group: string | null;
+  position?: string | null;
   rating: number | string | null;
   photo_url: string | null;
   rarity: CardRarity;
@@ -180,6 +183,7 @@ function mapOwnedCard(row: {
     setId: row.set_id ?? '',
     setKind: asSetKind(row.set_kind),
     roleGroup: asRoleGroup(row.role_group),
+    position: row.position ?? null,
     rating: toNumber(row.rating),
     photoUrl: row.photo_url,
     rarity: row.rarity,
@@ -346,6 +350,7 @@ function mapOpeningCards(rows: OpeningCardJoinedRow[]): OwnedCardView[] {
       club_name: row.club_name,
       club_id: row.club_id,
       role_group: row.role_group,
+      position: row.position,
       rating: row.rating,
       photo_url: row.photo_url,
       rarity: row.rarity,
@@ -382,6 +387,7 @@ async function loadOpenResult(tx: DbClient, grantId: string): Promise<PackOpenRe
            c.club_name,
            c.club_id,
            c.role_group,
+           c.position,
            c.rating,
            c.photo_url,
            c.rarity,
@@ -412,6 +418,7 @@ async function loadOpenResult(tx: DbClient, grantId: string): Promise<PackOpenRe
              c.club_name,
              c.club_id,
              c.role_group,
+             c.position,
              c.rating,
              c.photo_url,
              c.rarity,
@@ -501,7 +508,7 @@ async function openPackGrantOnce(opts: {
 
     const templates = await client<CardTemplateRow[]>`
       select c.id, c.set_id, c.player_name, c.nationality, c.club_name, c.club_id, c.role_group,
-             c.rating, c.photo_url, c.rarity, nt.slug as national_team_slug, ${pack.set_kind}::text as set_kind
+             c.position, c.rating, c.photo_url, c.rarity, nt.slug as national_team_slug, ${pack.set_kind}::text as set_kind
         from cards c
         left join national_teams nt on nt.id = c.national_team_id
        where c.set_id = ${pack.set_id}
@@ -663,6 +670,7 @@ export async function listCollection(
     club_name: string | null;
     club_id: string | null;
     role_group: string | null;
+    position: string | null;
     rating: number | string | null;
     photo_url: string | null;
     rarity: CardRarity;
@@ -679,6 +687,7 @@ export async function listCollection(
            c.club_name,
            c.club_id,
            c.role_group,
+           c.position,
            c.rating,
            c.photo_url,
            c.rarity,

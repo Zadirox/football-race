@@ -526,22 +526,8 @@ async function openPackGrantOnce(opts: {
     const odds = parsed.odds ?? defaultOdds;
     const bonusSecondChancePercent = parsed.bonusSecondChancePercent || defaultBonus;
 
-    // TEMP (one-time, remove after confirmed): force a specific card for a specific profile.
-    const FORCE_NEXT_CARD_BY_PROFILE: Record<string, string> = {
-      'aa4391c4-dcd1-4f99-821b-e9ee1341bd17': '1d533028-3e38-410a-b4b9-3d85939d9732', // Скуби -> Ousmane Dembele
-    };
-    const forcedCardId = FORCE_NEXT_CARD_BY_PROFILE[opts.profileId];
-    const forcedTemplate = forcedCardId ? templates.find((t) => t.id === forcedCardId) : undefined;
-
     const rolledRarities = rollPackRarities(opts.random, odds, bonusSecondChancePercent);
-    let picks = pickTemplatesForRarities(templates, rolledRarities, opts.random);
-
-    if (forcedTemplate) {
-      const remaining = templates.filter((t) => t.id !== forcedTemplate.id);
-      const extraRolled = rolledRarities.slice(1);
-      const extraPicks = pickTemplatesForRarities(remaining, extraRolled, opts.random);
-      picks = [{ template: forcedTemplate, rolledRarity: forcedTemplate.rarity }, ...extraPicks];
-    }
+    const picks = pickTemplatesForRarities(templates, rolledRarities, opts.random);
 
     if (picks.length === 0) {
       const [opening] = await client<{ id: string }[]>`

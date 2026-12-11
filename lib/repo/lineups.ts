@@ -255,7 +255,7 @@ export async function listLineupMatches(
   sql: DbClient = db(),
 ): Promise<MatchLineupView[]> {
   const targetDate = opts?.date ?? gameDateOf(new Date());
-  const rows = await sql<MatchRow[]>`
+  let rows = await sql<MatchRow[]>`
     select distinct
            m.id,
            md.id as matchday_id,
@@ -279,6 +279,47 @@ export async function listLineupMatches(
        and mm.in_scope
      order by m.kickoff_utc asc, m.id asc
   `;
+
+  // Fallback (option A): if no matches for today, show the nearest next open matchday with matches.
+  if (rows.length === 0 && !opts?.date) {
+    const [next] = await sql<{ game_date: string }[]>`
+      select md.game_date::text as game_date
+        from matchday_matches mm
+        join matchdays md on md.id = mm.matchday_id
+       where md.season_id = ${seasonId}
+         and md.game_date >= ${targetDate}::date
+         and md.opens_at <= now()
+         and mm.in_scope
+       order by md.game_date asc
+       limit 1
+    `;
+    if (next?.game_date && next.game_date !== targetDate) {
+      rows = await sql<MatchRow[]>`
+        select distinct
+               m.id,
+               md.id as matchday_id,
+               md.season_id,
+               m.kickoff_utc,
+               m.status,
+               m.home_name,
+               m.home_logo,
+               m.away_name,
+               m.away_logo,
+               m.home_score,
+               m.away_score,
+               m.league_code,
+               m.league_title,
+               m.provider
+          from matchday_matches mm
+          join matchdays md on md.id = mm.matchday_id
+          join matches m on m.id = mm.match_id
+         where md.season_id = ${seasonId}
+           and md.game_date = ${next.game_date}::date
+           and mm.in_scope
+         order by m.kickoff_utc asc, m.id asc
+      `;
+    }
+  }
 
   return rows.map((row) => ({
     matchId: row.id,

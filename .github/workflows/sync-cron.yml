@@ -1,4 +1,4 @@
-﻿name: Sync cron
+name: Sync cron
 
 on:
   schedule:

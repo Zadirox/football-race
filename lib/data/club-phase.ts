@@ -1,5 +1,5 @@
 export type ClubCompetitionScope = 'all' | 'whitelist_only';
-export type ClubCompetitionKind = 'europe_cup' | 'domestic_league' | 'domestic_cup';
+export type ClubCompetitionKind = 'europe_cup' | 'domestic_league' | 'domestic_cup' | 'international_cup';
 
 export type ClubCompetition = {
   key: string;
@@ -50,6 +50,8 @@ export const CLUB_COMPETITIONS: readonly ClubCompetition[] = [
   { key: 'dfb-pokal', title: 'Кубок Германии', short: 'Кубок Германии', kind: 'domestic_cup', sstatsLeagueId: 81, year: 2026, scope: 'whitelist_only', leagueCode: 'DFB' },
   { key: 'coupe-de-france', title: 'Кубок Франции', short: 'Кубок Франции', kind: 'domestic_cup', sstatsLeagueId: 66, year: 2026, scope: 'whitelist_only', leagueCode: 'CDF' },
   { key: 'turkiye-kupasi', title: 'Кубок Турции', short: 'Кубок Турции', kind: 'domestic_cup', sstatsLeagueId: 206, year: 2026, scope: 'whitelist_only', leagueCode: 'TRC' },
+
+  { key: 'intercontinental-cup', title: 'Межконтинентальный кубок ФИФА', short: 'МКК', kind: 'international_cup', sstatsLeagueId: 1168, year: 2026, scope: 'whitelist_only', leagueCode: 'FIC' },
 ] as const;
 
 export const CLUB_WHITELIST: readonly ClubWhitelistEntry[] = [

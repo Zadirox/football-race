@@ -1,0 +1,39 @@
+﻿name: Sync cron
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Sync fixtures
+        run: npx tsx scripts/cron-sync.ts fixtures
+
+      - name: Sync live
+        if: always()
+        run: npx tsx scripts/cron-sync.ts live
+
+      - name: Close/advance matchdays
+        if: always()
+        run: npx tsx scripts/cron-sync.ts close
+
+      - name: Expire pending
+        if: always()
+        run: npx tsx scripts/cron-sync.ts expire

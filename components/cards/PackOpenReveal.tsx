@@ -80,6 +80,7 @@ const BG_TRACKS = [
   '/sounds/packs/bg/bg-7.mp3',
   '/sounds/packs/bg/bg-8.mp3',
   '/sounds/packs/bg/bg-9.mp3',
+  '/sounds/packs/bg/bg-10.mp3',
 ];
 const REVEAL_SOUNDS: Record<CardRarity, string[]> = {
   common: [

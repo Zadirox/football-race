@@ -75,7 +75,7 @@ export function createTrialAudio(opts={}){
   if(!loop||!ctx)return
   const t=ctx.currentTime, p=loop.env.gain, v=desired()
   if(t<duckUntil||voiceSource){
-   setEnv(p,v*(voiceSource?.46:.56),t)
+   setEnv(p,v*(voiceSource?.32:.56),t)
    if(t<duckUntil&&!voiceSource)p.setTargetAtTime(v,duckUntil,.125)
   }else setEnv(p,v,t,.12)
  }
@@ -83,7 +83,7 @@ export function createTrialAudio(opts={}){
   if(!loop||!ctx)return
   const t=ctx.currentTime, p=loop.env.gain,v=desired()
   duckUntil=t+span;setEnv(p,v*Math.min(depth,voiceSource?.46:1),t,.022)
-  p.setTargetAtTime(v*(voiceSource?.46:1),duckUntil,.125)
+  p.setTargetAtTime(v*(voiceSource?.32:1),duckUntil,.125)
  }
  const introVoiceUrl=new URL('../audio/city-v4/voice-v68/warehouse-serge-start.mp3',import.meta.url).href
  let introBytes=null,introFetch=null
@@ -127,7 +127,7 @@ export function createTrialAudio(opts={}){
    // Decoding consumes the ArrayBuffer in WebAudio.
    const samples=await ctx.decodeAudioData(opening?bytes.slice(0):bytes)
    if(own!==nonce||controller.signal.aborted||!lit()||samples.duration>6||(opening&&phase!=='playing'))return false
-   const src=ctx.createBufferSource(), gain=ctx.createGain();gain.gain.value=.60
+   const src=ctx.createBufferSource(), gain=ctx.createGain();gain.gain.value=.82
    src.buffer=samples;src.connect(gain);gain.connect(group.voice??group.sfx);voiceSource=src;lastVoice=ctx.currentTime;steadyMusic();report('voice-on',{duration:samples.duration,opening})
    src.onended=()=>{if(voiceSource===src){voiceSource=null;steadyMusic();report('voice-ended')}src.disconnect();gain.disconnect()}
    src.start();return true
@@ -165,7 +165,7 @@ export function createTrialAudio(opts={}){
    if(!lit()||key!==id||token!==nonce||loop||!desired()||!buffers[0])return
    const env=ctx.createGain(),t=ctx.currentTime+.012,d=buffers[0].duration
    const pos=((offset%d)+d)%d
-   env.gain.value=0;env.gain.setTargetAtTime(desired()*(voiceSource?.46:1),t,.15)
+   env.gain.value=0;env.gain.setTargetAtTime(desired()*(voiceSource?.32:1),t,.15)
    env.connect(group.music)
    let active=0
    const sources=buffers.map((buffer,i)=>{

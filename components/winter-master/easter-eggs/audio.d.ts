@@ -9,6 +9,10 @@ export interface SharedEggAudio {
     voiceIsAudible?: () => boolean;
     /** Muting accompaniment must not duck the rest of the map on its behalf. */
     eggIsAudible?: () => boolean;
+    /** Optional host ducking for music/ambience during speech. */
+    duck?: (gain: number, fade: number) => void;
+    /** Preferred lease-based ducking (avoids conflicts between concurrent speakers). */
+    acquireDuck?: (gain?: number) => () => void;
 }
 export type ScheduledCue = {
     url: string;

@@ -302,7 +302,7 @@ export class CityAudioMixer {
     getEggAudioOutput() {
         if (!this.init() || !this.ctx || !this.graph)
             return null;
-        return { context: this.ctx, destination: this.graph.eggPort, voiceDestination: this.graph.eggVoice, voiceIsAudible: () => this.active && this.levels.master > 0 && this.levels.voice > 0 && this.ctx?.state === 'running', eggIsAudible: () => this.active && this.levels.master > 0 && this.sceneLevels.eggs > 0 };
+        return { context: this.ctx, destination: this.graph.eggPort, voiceDestination: this.graph.eggVoice, voiceIsAudible: () => this.active && this.levels.master > 0 && this.levels.voice > 0 && this.ctx?.state === 'running', eggIsAudible: () => this.active && this.levels.master > 0 && this.sceneLevels.eggs > 0, duck: (gain = 1, fadeSeconds = .25) => this.duck(gain, fadeSeconds), acquireDuck: (gain = 0.32) => this.acquireTrialDuck(gain) };
     }
     getCinematicAudioOutput() {
         if (!this.ctx || !this.graph || this.ctx.state !== 'running')
@@ -325,10 +325,10 @@ export class CityAudioMixer {
             return () => { };
         const token = Symbol();
         this.trialDuckLeases.set(token, Number.isFinite(level) ? clamp(level, .15, 1) : 1);
-        this.applyDuck(.26);
+        this.applyDuck(.20);
         // Restores other overlays and resident ducks, not an unconditional 100%.
         return () => { if (this.trialDuckLeases.delete(token) && !this.disposed)
-            this.applyDuck(.56); };
+            this.applyDuck(.55); };
     }
     duck(gain = 1, fadeSeconds = .62) { this.externalDuck = clamp(gain, .15, 1); this.applyDuck(fadeSeconds); }
     applyDuck(fadeSeconds) {
@@ -976,6 +976,7 @@ export class CityAudioMixer {
             if (this.speaking === owner) {
                 this.speaking = undefined;
                 this.portraitSpeech = undefined;
+                try { this._residentDuckRelease?.(); this._residentDuckRelease = undefined; } catch {}
             }
             if (lease.voice === owner)
                 lease.voice = undefined;
@@ -990,6 +991,8 @@ export class CityAudioMixer {
             const voiceStart = ctx.currentTime;
             s.src.start();
             this.portraitSpeech = { id: cue.id, key: cue.scene, clip, started: voiceStart, automatic: cue.automatic === true, file: track.file };
+            // Smooth duck for speech intelligibility (-10 dB target, fast attack).
+            try { this._residentDuckRelease?.(); this._residentDuckRelease = this.acquireTrialDuck(0.32); } catch {}
             timer = setTimeout(() => finish('timeout'), durationMs + 2600);
             this.voiceEvent({ kind: 'start', scene: cue.scene, beat: cue.beat, file: track.file, durationMs });
         }
@@ -1033,7 +1036,11 @@ export class CityAudioMixer {
     }
     spatialShot(s, track, cue) {
         const time = this.ctx.currentTime;
-        const gain = (track.gain ?? .39) * (.45 + .55 / (1 + Math.hypot(cue.u - this.u, cue.v - this.v) * Math.max(1, this.zoom) * 1.6));
+        const distance = Math.hypot(cue.u - this.u, cue.v - this.v) * Math.max(1, this.zoom) * 1.6;
+        const spatial = .45 + .55 / (1 + distance);
+        // Keep active dialogue intelligible: do not let spatial distance bury speech.
+        const factor = track.bus === 'voice' ? Math.max(.72, spatial) : spatial;
+        const gain = (track.gain ?? .39) * factor;
         if (track.bus === 'voice')
             s.g.gain.setValueAtTime(gain, time);
         else {

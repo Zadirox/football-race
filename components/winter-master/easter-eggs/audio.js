@@ -2,7 +2,11 @@ import { eggComfort } from '../map-audio/CityComfort';
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 // Match the old SFX→master level at canonical defaults, after separating dialogue.
 const REFERENCE_GAIN = .8 * .62 * .55;
+// Speech trim for the standalone (no shared host) fallback only.
+// Shared host: voice routes through the mixer voice bus (master+voice sliders),
+// so we must not bake an extra SFX/master reduction into it.
 const SPEECH_TRIM = .45 / .65;
+const SHARED_VOICE_GAIN = 0.82;
 // Emergency peak guard: unity below −3.1 dBFS, soft knee, bounded at 0.9 per sample.
 // The cue trims do daily gain staging; this does not globally turn down speech or music.
 export function eggPeakCurve() {
@@ -35,14 +39,29 @@ export class EggAudio {
     appliedDuck = 1;
     speech = new Set();
     applyDuck(fade) {
-        const next = Math.min(this.baseDuck, this.speech.size ? .40 : 1);
+        // ~-10 dB duck during speech (0.32 linear) for clarity over music.
+        const next = Math.min(this.baseDuck, this.speech.size ? 0.32 : 1);
         if (next === this.appliedDuck)
             return;
         this.appliedDuck = next;
         try {
-            this.onDuck?.(next, fade);
-        }
-        catch { /* Optional host bus. */ }
+            if (this.shared?.acquireDuck) {
+                if (next < 1) {
+                    const release = this.shared.acquireDuck(next);
+                    const prev = this._duckRelease;
+                    this._duckRelease = release;
+                    if (prev) prev();
+                } else if (this._duckRelease) {
+                    const release = this._duckRelease;
+                    this._duckRelease = undefined;
+                    release();
+                }
+            } else if (this.onDuck) {
+                this.onDuck(next, fade);
+            } else if (this.shared?.duck) {
+                this.shared.duck(next, fade);
+            }
+        } catch { /* Optional host bus. */ }
     }
     closed = false;
     abort = new AbortController();
@@ -112,7 +131,7 @@ export class EggAudio {
         if (this.graphs && this.ctx) {
             // A shared host applies category and master once; no local multiplier from sliders.
             for (const [kind, graph] of Object.entries(this.graphs)) {
-                const gain = this.shared ? REFERENCE_GAIN * (kind === 'voice' ? SPEECH_TRIM : 1) : this.master * this.volume * .55;
+                const gain = this.shared ? (kind === 'voice' ? SHARED_VOICE_GAIN : REFERENCE_GAIN) : this.master * this.volume * .55;
                 graph.gain.gain.setTargetAtTime(gain, this.ctx.currentTime, .062);
             }
         }
@@ -128,7 +147,7 @@ export class EggAudio {
         this.shared = shared;
         const ctx = this.ctx = shared?.context ?? new AudioContext();
         this.ownsContext = !shared;
-        const chain = (dest, trim = 1) => {
+        const chain = (dest, kind = 'egg') => {
             const compressor = ctx.createDynamicsCompressor();
             compressor.threshold.value = -16;
             compressor.knee.value = 12;
@@ -136,7 +155,7 @@ export class EggAudio {
             compressor.attack.value = .004;
             compressor.release.value = .15;
             const input = ctx.createGain(), gain = ctx.createGain(), peak = ctx.createWaveShaper();
-            gain.gain.value = shared ? REFERENCE_GAIN * trim : this.master * this.volume * .55;
+            gain.gain.value = shared ? (kind === 'voice' ? SHARED_VOICE_GAIN : REFERENCE_GAIN) : this.master * this.volume * .55;
             gain.channelCountMode = 'max';
             peak.curve = eggPeakCurve();
             input.connect(compressor);
@@ -146,8 +165,8 @@ export class EggAudio {
             return { input, compressor, peak, gain };
         };
         this.graphs = {
-            egg: chain(shared?.destination ?? ctx.destination),
-            voice: chain(shared?.voiceDestination ?? ctx.destination, SPEECH_TRIM),
+            egg: chain(shared?.destination ?? ctx.destination, 'egg'),
+            voice: chain(shared?.voiceDestination ?? ctx.destination, 'voice'),
         };
         return ctx;
     }

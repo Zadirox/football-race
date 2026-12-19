@@ -184,6 +184,8 @@ export declare class CityAudioMixer {
         voiceDestination: GainNode;
         voiceIsAudible: () => boolean;
         eggIsAudible: () => boolean;
+        duck: (gain?: number, fadeSeconds?: number) => void;
+        acquireDuck: (gain?: number) => () => void;
     } | null;
     getCinematicAudioOutput(): {
         context: AudioContext;

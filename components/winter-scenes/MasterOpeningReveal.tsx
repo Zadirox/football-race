@@ -98,7 +98,7 @@ export function MasterOpeningReveal({ id, onClose, onPlay, origin, muted = false
       const volume = scene.definition.volume * (media.matches ? .62 : 1);
       const track = timeline?.map(cue => ({ ...cue, url: ROOT + cue.file, gain: cue.gain * volume }));
       if (track?.length) {
-        audio.current = new EggAudio(() => {}, () => callbacks.current.audioOutput?.() ?? null);
+        audio.current = new EggAudio(undefined, () => callbacks.current.audioOutput?.() ?? null);
         audio.current.play(track, scene.started, scene.endedAt - scene.started, !!scene.klyk || id === 'magic');
       }
     }

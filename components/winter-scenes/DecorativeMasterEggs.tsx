@@ -130,7 +130,7 @@ export function DecorativeMasterEggs({ discoveries, muted, moving, busy, onScene
       if (!muted && audioOutput()) {
         const track = (winterSceneCues(def, media, undefined) ?? media.cues ?? []).map((cue) => ({ ...cue, url: ROOT + cue.file, gain: cue.gain * def.volume * (reduced ? .62 : 1) }));
         if (track.length) {
-          const player = audio.current ?? (audio.current = new EggAudio(() => {}, audioOutput));
+          const player = audio.current ?? (audio.current = new EggAudio(undefined, audioOutput));
           player.play(track, started, def.duration, def.id === 'fan');
         }
       }

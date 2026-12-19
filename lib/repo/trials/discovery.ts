@@ -1,6 +1,6 @@
 import type { Sql, TransactionSql } from 'postgres';
 import { AppError } from '@/lib/errors';
-import { LARGE_SEASON_ROUTE, WINTER_CHAPTER } from '@/lib/game/season-route';
+import { LARGE_SEASON_ROUTE } from '@/lib/game/season-route';
 import type { WinterTrialId } from '@/lib/game/winter-trials';
 
 type DiscoveryRow = { trial_id: WinterTrialId; discovered_at: Date };
@@ -8,8 +8,9 @@ type DiscoveryRow = { trial_id: WinterTrialId; discovered_at: Date };
 /**
  * The map activation is the only way to discover a trial. It is idempotent:
  * replaying an unlocked easter egg never creates a second discovery and never
- * fails. The server still checks that the caller is a player who has entered
- * the winter chapter, so a forged action without map progress is rejected.
+ * fails. Discovery is allowed for active season players regardless of chapter
+ * (winter excursion mode for chapter 1), but does not move position or bypass
+ * route/challenge rules.
  */
 export async function discoverWinterTrial(
   tx: TransactionSql,
@@ -37,9 +38,6 @@ export async function discoverWinterTrial(
   `;
   if (!season || season.route_version !== LARGE_SEASON_ROUTE.version) {
     throw new AppError('FORBIDDEN', 'Эта находка доступна только активному участнику сезона.');
-  }
-  if (season.position < WINTER_CHAPTER.firstCell) {
-    throw new AppError('CHAPTER_NOT_OPEN', 'Эта находка пока недоступна на твоём маршруте.');
   }
 
   const [inserted] = await tx<DiscoveryRow[]>`

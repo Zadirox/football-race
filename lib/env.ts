@@ -16,6 +16,15 @@ export type ServerEnv = {
   sstatsEnabled: boolean;
   cardsEnabled: boolean;
   achievementsEnabled: boolean;
+  winterTrialsEnabled: boolean;
+  winterPassEnabled: boolean;
+  winterPassStartDate: string | null;
+  winterPromotionsEnabled: boolean;
+  winterTacticalInventoryEnabled: boolean;
+  winterTacticalsEnabled: boolean;
+  winterCosmeticsEnabled: boolean;
+  winterTriumphChestsEnabled: boolean;
+  winterNewYear2027Enabled: boolean;
 };
 
 function read(name: string): string | null {
@@ -39,6 +48,15 @@ export function serverEnv(): ServerEnv {
     // Re-enabled after perf fixes (0013 indexes, client-side badge). Default on; set CARDS_ENABLED=false to disable.
     cardsEnabled: cardsFlag === null ? true : cardsFlag === 'true',
     achievementsEnabled: (read('ACHIEVEMENTS_ENABLED') ?? read('NEXT_PUBLIC_ACHIEVEMENTS_ENABLED')) === 'true',
+    winterTrialsEnabled: read('WINTER_TRIALS_ENABLED') === 'true',
+    winterPassEnabled: read('WINTER_PASS_ENABLED') === 'true',
+    winterPassStartDate: read('WINTER_PASS_START_DATE'),
+    winterPromotionsEnabled: read('WINTER_PROMOTIONS_ENABLED') === 'true',
+    winterTacticalInventoryEnabled: read('WINTER_TACTICAL_INVENTORY_ENABLED') === 'true',
+    winterTacticalsEnabled: read('WINTER_TACTICALS_ENABLED') === 'true',
+    winterCosmeticsEnabled: read('WINTER_COSMETICS_ENABLED') === 'true',
+    winterTriumphChestsEnabled: read('WINTER_TRIUMPH_CHESTS_ENABLED') === 'true',
+    winterNewYear2027Enabled: read('WINTER_NEW_YEAR_2027_ENABLED') === 'true',
   };
 }
 

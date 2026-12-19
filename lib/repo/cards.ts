@@ -7,6 +7,7 @@ import {
   NATIONAL_RARITY_ODDS,
   pickCardTemplate,
   rollPackRarities,
+  rollRarity,
   type CardRarity,
   type RarityOdds,
 } from '@/lib/game/cards';
@@ -38,6 +39,9 @@ type GrantRow = {
   granted_at: string | Date;
   opened_at: string | Date | null;
   opened_opening_id: string | null;
+  triumph_chest_id?: string | null;
+  odds_override?: unknown;
+  cards_count_override?: number | string | null;
 };
 
 type GrantWithPackRow = GrantRow & {
@@ -75,6 +79,8 @@ type CardTemplateRow = {
   rarity: CardRarity;
   national_team_slug: string | null;
   set_kind: CardSetKind;
+  national_team_id?: string | null;
+  team_name?: string | null;
 };
 
 type OpeningCardJoinedRow = {
@@ -150,6 +156,21 @@ function parseOdds(raw: unknown): { odds: RarityOdds; bonusSecondChancePercent: 
     odds: { common, rare, epic, legend },
     bonusSecondChancePercent: Number.isFinite(bonus) && bonus > 0 ? bonus : 0,
   };
+}
+
+function renormalizeOdds(odds: RarityOdds, available: Set<CardRarity>): RarityOdds {
+  const entries = (['common', 'rare', 'epic', 'legend'] as const).map((r) => [r, available.has(r) ? Math.max(0, odds[r]) : 0] as const);
+  const sum = entries.reduce((n, [, v]) => n + v, 0);
+  if (sum <= 0) {
+    // No available rarity by weights; keep only available ones equal.
+    const avail = entries.filter(([r]) => available.has(r));
+    if (avail.length === 0) return odds;
+    const even = 100 / avail.length;
+    return { common: 0, rare: 0, epic: 0, legend: 0, ...Object.fromEntries(avail.map(([r]) => [r, even])) } as RarityOdds;
+  }
+  const out: Record<string, number> = { common: 0, rare: 0, epic: 0, legend: 0 };
+  for (const [r, v] of entries) out[r] = (v / sum) * 100;
+  return out as RarityOdds;
 }
 
 function mapOwnedCard(row: {
@@ -238,6 +259,37 @@ export async function getActiveClubPack(
   if (!row) return null;
   void seasonId;
   return row;
+}
+
+export async function grantTriumphChestPack(opts: {
+  seasonId: string;
+  profileId: string;
+  packId: string;
+  triumphChestId: string;
+  grantIndex?: number;
+  oddsOverride?: RarityOdds | Record<string, number> | null;
+  cardsCountOverride?: number | null;
+}, sql: DbClient = db()): Promise<GrantRow | null> {
+  const grantIndex = Math.max(1, opts.grantIndex ?? 1);
+  const [row] = await sql<GrantRow[]>`
+    insert into pack_grants (
+      season_id, profile_id, pack_id, source, grant_index, triumph_chest_id, odds_override, cards_count_override
+    ) values (
+      ${opts.seasonId}, ${opts.profileId}, ${opts.packId}, 'triumph_chest', ${grantIndex},
+      ${opts.triumphChestId}, ${opts.oddsOverride ? sql.json(opts.oddsOverride as never) : null}, ${opts.cardsCountOverride ?? null}
+    )
+    on conflict (triumph_chest_id, grant_index) where triumph_chest_id is not null
+    do nothing
+    returning id, season_id, profile_id, pack_id, source, matchday_id, cell_event_id, grant_index, granted_at, opened_at, opened_opening_id, triumph_chest_id, odds_override, cards_count_override
+  `;
+  if (row) return row;
+  const [existing] = await sql<GrantRow[]>`
+    select id, season_id, profile_id, pack_id, source, matchday_id, cell_event_id, grant_index, granted_at, opened_at, opened_opening_id, triumph_chest_id, odds_override, cards_count_override
+      from pack_grants
+     where triumph_chest_id = ${opts.triumphChestId} and grant_index = ${grantIndex}
+     limit 1
+  `;
+  return existing ?? null;
 }
 
 export async function grantNationalPack(opts: {
@@ -473,16 +525,15 @@ function pickTemplatesForRarities(
   return picks;
 }
 
-async function openPackGrantOnce(opts: {
+async function openPackGrantOnClient(opts: {
   grantId: string;
   profileId: string;
   seasonId: string;
   random: () => number;
-}, sql: DbClient): Promise<PackOpenResultView> {
-  return await sql.begin(async (tx) => {
-    const client = tx as unknown as DbClient;
+}, client: DbClient): Promise<PackOpenResultView> {
     const [grant] = await client<GrantRow[]>`
-      select id, season_id, profile_id, pack_id, source, matchday_id, cell_event_id, grant_index, granted_at, opened_at, opened_opening_id
+      select id, season_id, profile_id, pack_id, source, matchday_id, cell_event_id, grant_index, granted_at, opened_at, opened_opening_id,
+             triumph_chest_id, odds_override, cards_count_override
         from pack_grants
        where id = ${opts.grantId}
        for update
@@ -508,7 +559,8 @@ async function openPackGrantOnce(opts: {
 
     const templates = await client<CardTemplateRow[]>`
       select c.id, c.set_id, c.player_name, c.nationality, c.club_name, c.club_id, c.role_group,
-             c.position, c.rating, c.photo_url, c.rarity, nt.slug as national_team_slug, ${pack.set_kind}::text as set_kind
+             c.position, c.rating, c.photo_url, c.rarity, nt.slug as national_team_slug, ${pack.set_kind}::text as set_kind,
+             c.national_team_id
         from cards c
         left join national_teams nt on nt.id = c.national_team_id
        where c.set_id = ${pack.set_id}
@@ -520,13 +572,20 @@ async function openPackGrantOnce(opts: {
          )
     `;
 
-    const parsed = parseOdds(pack.odds);
+    const parsed = parseOdds(grant.odds_override ?? pack.odds);
     const defaultBonus = pack.set_kind === 'club' ? CLUB_BONUS_SECOND_CHANCE : 0;
     const defaultOdds = pack.set_kind === 'club' ? CLUB_RARITY_ODDS : NATIONAL_RARITY_ODDS;
     const odds = parsed.odds ?? defaultOdds;
-    const bonusSecondChancePercent = parsed.bonusSecondChancePercent || defaultBonus;
+    const bonusSecondChancePercent = grant.odds_override ? (parsed.bonusSecondChancePercent || 0) : (parsed.bonusSecondChancePercent || defaultBonus);
 
-    const rolledRarities = rollPackRarities(opts.random, odds, bonusSecondChancePercent);
+    const cardsCountOverride = grant.cards_count_override == null ? null : toNumber(grant.cards_count_override);
+    const availableRarities = new Set(templates.map((t) => t.rarity));
+    const effectiveOdds = grant.odds_override
+      ? renormalizeOdds(odds, availableRarities)
+      : odds;
+    const rolledRarities = cardsCountOverride && cardsCountOverride > 0
+      ? Array.from({ length: cardsCountOverride }, () => rollRarity(opts.random, effectiveOdds))
+      : rollPackRarities(opts.random, effectiveOdds, bonusSecondChancePercent);
     const picks = pickTemplatesForRarities(templates, rolledRarities, opts.random);
 
     if (picks.length === 0) {
@@ -581,6 +640,34 @@ async function openPackGrantOnce(opts: {
       if (!instance) throw new AppError('CONFLICT_RETRY', 'Failed to create card instance');
       if (i === 0) firstInstanceId = instance.id;
 
+      if (serverEnv().winterTriumphChestsEnabled) {
+        try {
+          const { ingestCollectionCardReceipt } = await import('@/lib/repo/triumph-achievements');
+          await ingestCollectionCardReceipt(client as any, {
+            profileId: opts.profileId,
+            seasonId: opts.seasonId,
+            occurredAt: new Date(),
+            sourceEventKey: `pack_opening:${opening.id}:card:${pick.template.id}`,
+            cardId: pick.template.id,
+            rarity: pick.template.rarity,
+            setId: pick.template.set_id,
+            nationalTeamId: pick.template.national_team_id ?? null,
+            clubId: pick.template.club_id ?? null,
+            clubName: pick.template.club_name ?? null,
+            playerName: pick.template.player_name ?? null,
+          });
+        } catch (e) {
+          if (serverEnv().winterTriumphChestsEnabled) {
+            const msg = e instanceof Error ? e.message : String(e);
+            if (/relation .*triumph_achievement|triumph_achievement_launch/i.test(msg)) {
+              console.warn('[triumph-achievements] collection hook skipped:', msg);
+            } else {
+              throw e;
+            }
+          }
+        }
+      }
+
       await client`
         insert into pack_opening_cards (opening_id, card_instance_id, rolled_rarity, card_index)
         values (${opening.id}::uuid, ${instance.id}::uuid, ${pick.rolledRarity}, ${i + 1})
@@ -605,7 +692,18 @@ async function openPackGrantOnce(opts: {
       await recordAchievementProgressSafe(
         { profileId: opts.profileId, seasonId: opts.seasonId, metric: 'packs_opened', value: 1 },
         client,
-      );
+      )
+
+      // Stage 04.5 / A3: holiday week task packs_3 counts completed opening operations.
+      // Atomic in same tx: no silent loss after successful action (env/config guard is inside recordTaskEvent).
+      const { recordTaskEvent } = await import('@/lib/repo/new-year-2027');
+      await recordTaskEvent(client as any, {
+        profileId: opts.profileId,
+        taskKey: 'packs_3',
+        eventKey: `pack_opening:${opening.id}`,
+        occurredAt: new Date(),
+        payload: { openingId: opening.id, grantId: grant.id, seasonId: opts.seasonId },
+      });
       await recordAchievementProgressSafe(
         { profileId: opts.profileId, seasonId: opts.seasonId, metric: 'cards_collected', value: picks.length },
         client,
@@ -625,7 +723,6 @@ async function openPackGrantOnce(opts: {
     }
 
     return await resolveOpenedGrantResult(client, grant.id);
-  });
 }
 
 function isRetryableOpenConflict(error: unknown): boolean {
@@ -639,12 +736,16 @@ export async function openPackGrant(opts: {
   random?: () => number;
 }, sql: DbClient = db()): Promise<PackOpenResultView> {
   const random = opts.random ?? Math.random;
+  const canBegin = typeof (sql as any).begin === 'function';
+  if (!canBegin) {
+    // Already inside a transaction (e.g. Triumph Chest issuance). Run directly.
+    return await openPackGrantOnClient({ grantId: opts.grantId, profileId: opts.profileId, seasonId: opts.seasonId, random }, sql);
+  }
 
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      return await openPackGrantOnce(
-        { grantId: opts.grantId, profileId: opts.profileId, seasonId: opts.seasonId, random },
-        sql,
+      return await (sql as any).begin(async (tx: unknown) =>
+        openPackGrantOnClient({ grantId: opts.grantId, profileId: opts.profileId, seasonId: opts.seasonId, random }, tx as unknown as DbClient),
       );
     } catch (error) {
       if (!isRetryableOpenConflict(error)) throw error;

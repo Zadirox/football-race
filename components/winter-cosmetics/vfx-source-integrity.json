@@ -1,0 +1,30 @@
+{
+  "source": "FootballRace_FINAL_SOURCE_ASSETS.zip / source/components (only resolver path substituted)",
+  "sources": {
+    "visual-v61/Aura61.tsx": "3064234151579a6663074eff2596832850e2e472785a4a31a2d59cef49101ee2",
+    "visual-v61/types.ts": "5c450918f87e8e0958254d18a5041272349737a042f1246cf09b33f86fc811b8",
+    "visual-v61/weather.ts": "ff958798599a3aab98eb618b483b6f69adb0872a707d3cb549066c10c0513e9c",
+    "visual-v61/ice.ts": "b299e57861d7685e9bd32d0c108ea313b8d799be0954760a30c3b561d3ab0244",
+    "visual-v61/champion.ts": "44c170af3ba54550b254da01e23e2fb1565bb4a6dc6f5c0718f67cdea3613a30",
+    "visual-v61/mythic.ts": "00214c68aec71bf6300a8fa1a9e82a760beadfa3e5f215fb0a4dd4e585e6beb3",
+    "visual-v6/trails/art.ts": "fab31e4235f71b5d4f312bea37aa5493a533468931b9df697a650465614261f8",
+    "visual-v6/trails/index.tsx": "dd8619ebc0655c1acee1ba2676ab596394668c4bc4d7276d89917b6c6ef21721",
+    "visual-v6/trails/wake.ts": "f79e89112546f1cbe275cb021b21d309350bc08d81dcc409d9942db0bf3bfeb4",
+    "visual-v6/trails/wakeShader.ts": "18248aaf7eba24df7bb35a60ecb821669dad40037b9093bd69b17804408b9834",
+    "visual-v62/trails/craft.ts": "f8774b7d4f100fd8dcf7a64d07aac25cf76784c28b3baf13bd60b21573561366",
+    "visual-v62/trails/engine.ts": "7f6cad9b02d1b6ea6787532ef3e750710ab2f6ff1307e20e042a0210cda209c8",
+    "visual-v62/trails/index.tsx": "bc0fa54529f4971ac4091ed66cfeba0619653b525d1b10f2547d50af0830a048",
+    "visual-v62/trails/types.ts": "4f176eba96846ffeed08d7106551592b8f3e816f6f764740ef731548d893571e",
+    "visual-v62/trails/void.ts": "3cab0b17c809df36395bd97fd1bce18df9ae39157338ee4fb87fbc244ad9080b",
+    "visual-v62/trails/weather.ts": "2ac4477f957617dc4cdca1cdf2084c7c58cf145ccd355799e9ea4530ad1e958d",
+    "visual-v63/trails/art.ts": "b094d70395b5da52d7ff72918c0f013d257ab932d74f0606877912197da5dc71",
+    "visual-v63/trails/fragments.ts": "f9d98db9994a794362fc5e107ce6c50b38aebb9ecb36b1bcbcea362854c61c55",
+    "visual-v63/trails/index.ts": "ded544583fc6713b3f60a751300f8499dcd7bf464af587bccb0b9d85ef3f5324",
+    "visual-v63/trails/textures.ts": "e1865954f51191b790855698a1e09d740f7bce32011b2fddce245d3320d5a214",
+    "token-trails/types.ts": "c633fef912d8d7c86baecb0f5c54c52ba6e84906ecf352485c4aaad1dda421a3"
+  },
+  "textures": {
+    "optical-flipbook.png": "2f5bb36de4f7fa1a732d4d711aad1bbfaec33feb28fd80522355c2358b761bbe",
+    "forged-optics.webp": "fff6d73a0a065ff58e62907e08bb299b363add82acf593ed4a1ae162704b8d3a"
+  }
+}

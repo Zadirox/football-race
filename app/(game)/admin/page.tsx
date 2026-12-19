@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getViewer } from '@/lib/auth/session';
 import { Panel, Notice, SectionTitle } from '@/components/ui/Panel';
 import { formatRuDateRange, formatRuDateTimeMsk, formatRuDayMonth } from '@/lib/format';
 import { serverEnv } from '@/lib/env';
@@ -17,6 +19,9 @@ function timeMsk(iso: string | undefined): string {
 }
 
 export default async function AdminPage() {
+  // Direct requests must be authorized before any privileged queries.
+  const viewer = await getViewer();
+  if (viewer?.role !== 'admin') notFound();
   const snapshot = await loadSeasonSnapshot();
   const env = serverEnv();
   const [pending, invites, manualBonusSlots, syncReviews] = await Promise.all([
@@ -90,7 +95,7 @@ export default async function AdminPage() {
       <SectionTitle>Действия</SectionTitle>
       <AdminActions enabled={!snapshot.demo} />
 
-      <InvitesAdmin enabled={!snapshot.demo} invites={invites} />
+      <InvitesAdmin enabled={!snapshot.demo} invites={invites} initialNow={Date.now()} />
 
       <SyncReviewsAdmin enabled={!snapshot.demo} reviews={syncReviews} />
 

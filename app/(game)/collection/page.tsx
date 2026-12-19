@@ -11,6 +11,9 @@ import {
   listUnopenedPacks,
 } from '@/lib/repo/cards';
 import { CollectionClient } from './CollectionClient';
+import { asCollectionShelf } from '@/lib/game/collection-shelves';
+import { SantaGiftCollection } from '@/components/new-year/SantaGiftCollection';
+import { listOwnTriumphChests } from '@/lib/repo/triumph-chests';
 
 async function getActiveSeasonId(): Promise<string | null> {
   const rows = await db()<{ id: string }[]>`
@@ -23,7 +26,7 @@ async function getActiveSeasonId(): Promise<string | null> {
   return rows[0]?.id ?? null;
 }
 
-export default async function CollectionPage() {
+export default async function CollectionPage({ searchParams }: { searchParams?: Promise<{ shelf?: string | string[] }> }) {
   const { cardsEnabled } = serverEnv();
   if (!cardsEnabled) {
     return (
@@ -56,10 +59,11 @@ export default async function CollectionPage() {
     );
   }
 
-  const [packs, cards, progresses] = await Promise.all([
+  const [packs, cards, progresses, triumphChests] = await Promise.all([
     listUnopenedPacks(profileId, seasonId),
     listCollection(profileId, seasonId),
     getCollectionProgresses(profileId, seasonId, [NATIONAL_CARD_SET_ID, CLUB_CARD_SET_ID]),
+    serverEnv().winterTriumphChestsEnabled ? listOwnTriumphChests(db(), profileId).catch(() => []) : Promise.resolve([]),
   ]);
 
   return (
@@ -68,7 +72,15 @@ export default async function CollectionPage() {
       subtitle="Открывайте паки и собирайте карточки сборных и клубов."
       size="wide"
     >
-      <CollectionClient packs={packs} cards={cards} progresses={progresses} />
+      <CollectionClient
+        packs={packs}
+        cards={cards}
+        progresses={progresses}
+        initialShelf={asCollectionShelf((await searchParams)?.shelf)}
+        initialReadyCount={triumphChests.filter(chest=>chest.status==='available'||chest.status==='pending_choice').length}
+        sessionKey={`${profileId}:${seasonId}`}
+        rewardGallery={<SantaGiftCollection chests={triumphChests} triumphEnabled={serverEnv().winterTriumphChestsEnabled} />}
+      />
     </Panel>
   );
 }

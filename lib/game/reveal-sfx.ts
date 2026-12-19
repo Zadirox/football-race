@@ -135,6 +135,7 @@ function oscTone(opts: {
   connectOut(node, opts.wet ?? 0);
   o.start(opts.start);
   o.stop(opts.start + opts.dur + (opts.release ?? 0.18) + 0.08);
+  return o;
 }
 
 function filteredNoise(opts: {
@@ -164,6 +165,7 @@ function filteredNoise(opts: {
   connectOut(node, opts.wet ?? 0);
   src.start(opts.start);
   src.stop(opts.start + opts.dur + 0.12);
+  return src;
 }
 
 function whoosh(start: number, dur: number, gain = 0.06, up = true, wet = 0.1) {
@@ -186,6 +188,7 @@ function whoosh(start: number, dur: number, gain = 0.06, up = true, wet = 0.1) {
   bp.frequency.exponentialRampToValueAtTime(up ? 3200 : 220, start + dur);
   src.connect(bp); bp.connect(g); connectOut(g, wet);
   src.start(start); src.stop(start + dur + 0.12);
+  return src;
 }
 
 function subImpact(t: number, freq: number, dur: number, gain: number, wet = 0.08) {
@@ -245,15 +248,18 @@ export function playRatingHit() {
 export function playRevealStart() {
   if (muted) return;
   const t = tnow();
-  // cinematic riser swell
-  whoosh(t, 1.1, 0.055, true, 0.2);
-  whoosh(t + 0.15, 0.9, 0.03, true, 0.18);
-  oscTone({ type: 'sine', freq: 110, freqTo: 220, start: t, dur: 0.9, gain: 0.055, release: 0.5, wet: 0.18 });
-  oscTone({ type: 'triangle', freq: 220, freqTo: 440, start: t + 0.05, dur: 0.85, gain: 0.03, release: 0.5, wet: 0.22 });
-  oscTone({ type: 'sine', freq: 440, freqTo: 660, start: t + 0.12, dur: 0.7, gain: 0.02, release: 0.45, wet: 0.25 });
-  filteredNoise({ start: t, dur: 0.5, gain: 0.018, hp: 300, bp: 1200, q: 0.8, wet: 0.12 });
-  // subtle pulse bed
-  oscTone({ type: 'sine', freq: 55, freqTo: 55, start: t, dur: 1.0, gain: 0.035, attack: 0.2, release: 0.6, wet: 0.1 });
+  // Same cinematic riser and pulse. Only the half-open cancellation path owns
+  // these sources; approved envelopes and the natural ending are untouched.
+  const sources = [
+    whoosh(t, 1.1, 0.055, true, 0.2),
+    whoosh(t + 0.15, 0.9, 0.03, true, 0.18),
+    oscTone({ type: 'sine', freq: 110, freqTo: 220, start: t, dur: 0.9, gain: 0.055, release: 0.5, wet: 0.18 }),
+    oscTone({ type: 'triangle', freq: 220, freqTo: 440, start: t + 0.05, dur: 0.85, gain: 0.03, release: 0.5, wet: 0.22 }),
+    oscTone({ type: 'sine', freq: 440, freqTo: 660, start: t + 0.12, dur: 0.7, gain: 0.02, release: 0.45, wet: 0.25 }),
+    filteredNoise({ start: t, dur: 0.5, gain: 0.018, hp: 300, bp: 1200, q: 0.8, wet: 0.12 }),
+    oscTone({ type: 'sine', freq: 55, freqTo: 55, start: t, dur: 1.0, gain: 0.035, attack: 0.2, release: 0.6, wet: 0.1 }),
+  ];
+  return () => { for (const source of sources) { try { source?.stop(); } catch { /* Cue already ended. */ } } };
 }
 
 export function playPackTear() {

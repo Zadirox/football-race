@@ -1,0 +1,639 @@
+{
+  "version": 4,
+  "eggs": [
+    {
+      "id": "grinch",
+      "name": "Гринч",
+      "u": 0.1403607666290868,
+      "v": 0.39120631341600903,
+      "size": 0.44,
+      "hit": 0.29,
+      "animation": "grinch",
+      "photo": "photos/grinch-placeholder.svg",
+      "text": "Гринч официально признал своё поражение",
+      "volume": 0.9,
+      "duration": 4.6,
+      "cooldown": 5,
+      "condition": "always",
+      "enabled": true,
+      "cues": [
+        {
+          "file": "sounds/grinch/peek.mp3",
+          "at": 0.12,
+          "gain": 0.66,
+          "pan": -0.24
+        },
+        {
+          "file": "sounds/grinch/sting.mp3",
+          "at": 0.76,
+          "gain": 0.44668,
+          "pan": 0
+        },
+        {
+          "file": "sounds/grinch/laugh.mp3",
+          "at": 1.14,
+          "gain": 0.52625,
+          "pan": 0.27
+        },
+        {
+          "file": "sounds/grinch/duck-away.mp3",
+          "at": 2.93,
+          "gain": 0.62,
+          "pan": -0.13
+        }
+      ]
+    },
+    {
+      "id": "snowman",
+      "name": "Снеговик-снайпер",
+      "u": 0.9188275084554679,
+      "v": 0.6798196166854565,
+      "size": 0.42,
+      "hit": 0.3,
+      "animation": "snowman",
+      "text": "Я целился в сугроб. Ты откуда взялся?",
+      "volume": 1,
+      "duration": 2.72,
+      "cooldown": 4,
+      "condition": "always",
+      "enabled": true,
+      "cues": [
+        {
+          "file": "sounds/snowman/windup.mp3",
+          "at": 0.14,
+          "gain": 0.43102,
+          "pan": 0.27
+        },
+        {
+          "file": "sounds/snowman/flight.mp3",
+          "at": 0.64,
+          "gain": 0.47613,
+          "pan": 0.18
+        },
+        {
+          "file": "sounds/snowman/impact.mp3",
+          "at": 1.02,
+          "gain": 0.43287,
+          "pan": 0
+        },
+        {
+          "file": "sounds/snowman/settle.mp3",
+          "at": 1.15,
+          "gain": 0.45,
+          "pan": 0
+        },
+        {
+          "file": "sounds/snowman/react.mp3",
+          "at": 1.48,
+          "gain": 0.46,
+          "pan": 0.17
+        }
+      ]
+    },
+    {
+      "id": "gift",
+      "name": "Подозрительный подарок",
+      "u": 0.576662908680947,
+      "v": 0.5636978579481398,
+      "size": 0.36,
+      "hit": 0.27,
+      "animation": "gift",
+      "text": "Новогодний лут. Почти.",
+      "media": [
+        {
+          "text": "Мандарин с рейтингом 99",
+          "cues": [
+            {
+              "file": "sounds/gift/shake.mp3",
+              "at": 0.05,
+              "gain": 0.65,
+              "pan": 0
+            },
+            {
+              "file": "sounds/gift/v40/mythic-build-and-drop.ogg",
+              "at": 1.04,
+              "gain": 0.40648,
+              "pan": 0,
+              "length": 4.54
+            },
+            {
+              "file": "sounds/gift/open.mp3",
+              "at": 4.49,
+              "gain": 0.48584,
+              "pan": 0
+            },
+            {
+              "file": "sounds/gift/joke-0.mp3",
+              "at": 5.13,
+              "gain": 1.06,
+              "pan": 0.19
+            },
+            {
+              "file": "sounds/gift/close.mp3",
+              "at": 8.55,
+              "gain": 0.55,
+              "pan": 0
+            }
+          ],
+          "variantId": "mandarin-99"
+        },
+        {
+          "text": "Золотая утка — игрок года",
+          "cues": [
+            {
+              "file": "sounds/gift/shake.mp3",
+              "at": 0.05,
+              "gain": 0.65,
+              "pan": 0
+            },
+            {
+              "file": "sounds/gift/v40/mythic-build-and-drop.ogg",
+              "at": 1.04,
+              "gain": 0.40648,
+              "pan": 0,
+              "length": 4.54
+            },
+            {
+              "file": "sounds/gift/open.mp3",
+              "at": 4.49,
+              "gain": 0.48584,
+              "pan": 0
+            },
+            {
+              "file": "sounds/gift/joke-1.mp3",
+              "at": 5.13,
+              "gain": 0.47348,
+              "pan": 0.19
+            },
+            {
+              "file": "sounds/gift/close.mp3",
+              "at": 8.55,
+              "gain": 0.55,
+              "pan": 0
+            }
+          ],
+          "variantId": "golden-duck"
+        },
+        {
+          "text": "Носок легендарной редкости",
+          "cues": [
+            {
+              "file": "sounds/gift/shake.mp3",
+              "at": 0.05,
+              "gain": 0.65,
+              "pan": 0
+            },
+            {
+              "file": "sounds/gift/v40/mythic-build-and-drop.ogg",
+              "at": 1.04,
+              "gain": 0.40648,
+              "pan": 0,
+              "length": 4.54
+            },
+            {
+              "file": "sounds/gift/open.mp3",
+              "at": 4.49,
+              "gain": 0.48584,
+              "pan": 0
+            },
+            {
+              "file": "sounds/gift/joke-2.mp3",
+              "at": 5.13,
+              "gain": 0.3761,
+              "pan": 0.19
+            },
+            {
+              "file": "sounds/gift/close.mp3",
+              "at": 8.55,
+              "gain": 0.55,
+              "pan": 0
+            }
+          ],
+          "variantId": "legendary-sock"
+        },
+        {
+          "text": "Подарок с гарантией до вчерашнего дня",
+          "cues": [
+            {
+              "file": "sounds/gift/shake.mp3",
+              "at": 0.05,
+              "gain": 0.65,
+              "pan": 0
+            },
+            {
+              "file": "sounds/gift/v40/mythic-build-and-drop.ogg",
+              "at": 1.04,
+              "gain": 0.40648,
+              "pan": 0,
+              "length": 4.54
+            },
+            {
+              "file": "sounds/gift/open.mp3",
+              "at": 4.49,
+              "gain": 0.48584,
+              "pan": 0
+            },
+            {
+              "file": "sounds/gift/joke-0.mp3",
+              "at": 5.13,
+              "gain": 1.06,
+              "pan": 0.19
+            },
+            {
+              "file": "sounds/gift/close.mp3",
+              "at": 8.55,
+              "gain": 0.55,
+              "pan": 0
+            }
+          ],
+          "variantId": "warranty-yesterday"
+        }
+      ],
+      "volume": 0.9,
+      "duration": 9.55,
+      "cooldown": 5,
+      "condition": "always",
+      "enabled": true,
+      "cues": [
+        {
+          "file": "sounds/gift/shake.mp3",
+          "at": 0.05,
+          "gain": 0.65,
+          "pan": 0
+        },
+        {
+          "file": "sounds/gift/v40/mythic-build-and-drop.ogg",
+          "at": 1.04,
+          "gain": 0.40648,
+          "pan": 0,
+          "length": 4.54
+        },
+        {
+          "file": "sounds/gift/open.mp3",
+          "at": 4.49,
+          "gain": 0.48584,
+          "pan": 0
+        },
+        {
+          "file": "sounds/gift/joke-0.mp3",
+          "at": 5.13,
+          "gain": 1.06,
+          "pan": 0.19
+        },
+        {
+          "file": "sounds/gift/close.mp3",
+          "at": 8.55,
+          "gain": 0.55,
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "fan",
+      "name": "Безумный болельщик",
+      "u": 0.8652762119503946,
+      "v": 0.2807215332581736,
+      "size": 0.5,
+      "hit": 0.32,
+      "animation": "fan",
+      "team": "FootballRace",
+      "chant": "Вперёд!",
+      "photo": "photos/fan-placeholder.svg",
+      "text": "Абонемент не нужен. Нужен голос на завтра.",
+      "volume": 1,
+      "duration": 5.5,
+      "cooldown": 5,
+      "condition": "always",
+      "enabled": true,
+      "cues": [
+        {
+          "file": "sounds/fan/arena.mp3",
+          "at": 0.18,
+          "gain": 0.4,
+          "pan": 0
+        },
+        {
+          "file": "sounds/fan/call.mp3",
+          "at": 0.62,
+          "gain": 0.42199,
+          "pan": 0.22
+        },
+        {
+          "file": "sounds/fan/answer.mp3",
+          "at": 1.32,
+          "gain": 0.82,
+          "pan": -0.14
+        },
+        {
+          "file": "sounds/fan/cheer.mp3",
+          "at": 3.78,
+          "gain": 0.49135,
+          "pan": 0.04
+        }
+      ]
+    },
+    {
+      "id": "passenger",
+      "name": "Рождественский экспресс",
+      "u": 0.224,
+      "v": 0.328,
+      "size": 0.42,
+      "hit": 0.29,
+      "animation": "passenger",
+      "text": "Билет в один конец. Обратный рейс обещали после праздников.",
+      "volume": 0.88,
+      "duration": 10.65,
+      "cooldown": 6,
+      "condition": "always",
+      "enabled": true,
+      "cues": [
+        {
+          "file": "sounds/passenger/case.mp3",
+          "at": 0.95,
+          "gain": 0.42601,
+          "pan": -0.22
+        },
+        {
+          "file": "sounds/passenger/portal.mp3",
+          "at": 1.59,
+          "gain": 1.02,
+          "pan": -0.26
+        },
+        {
+          "file": "sounds/passenger/horn.mp3",
+          "at": 3.35,
+          "gain": 1.19,
+          "pan": -0.12
+        },
+        {
+          "file": "sounds/passenger/rails.mp3",
+          "at": 4.35,
+          "gain": 0.31849,
+          "pan": 0.25
+        },
+        {
+          "file": "sounds/passenger/collapse.mp3",
+          "at": 8.05,
+          "gain": 1,
+          "pan": -0.22
+        },
+        {
+          "file": "sounds/passenger/clasp.mp3",
+          "at": 8.8,
+          "gain": 0.33078,
+          "pan": -0.2
+        }
+      ]
+    },
+    {
+      "id": "magic",
+      "name": "Секретная новогодняя магия",
+      "u": 0.2987598647125141,
+      "v": 0.7891770011273957,
+      "size": 0.27,
+      "hit": 0.17,
+      "animation": "magic",
+      "text": "Ёлка заработала. Никому не говори, где выключатель.",
+      "volume": 0.87,
+      "duration": 12.2,
+      "cooldown": 7,
+      "condition": "always",
+      "enabled": true,
+      "cues": [
+        {
+          "file": "sounds/magic/score.mp3",
+          "at": 0.1,
+          "gain": 0.42996,
+          "pan": 0
+        },
+        {
+          "file": "sounds/magic/aurora.mp3",
+          "at": 0.85,
+          "gain": 0.56,
+          "pan": -0.3
+        },
+        {
+          "file": "sounds/magic/wave.mp3",
+          "at": 1.65,
+          "gain": 0.42,
+          "pan": 0.18
+        },
+        {
+          "file": "sounds/magic/tree.mp3",
+          "at": 2.45,
+          "gain": 0.84,
+          "pan": -0.1
+        },
+        {
+          "file": "sounds/magic/stands.mp3",
+          "at": 4.2,
+          "gain": 0.37,
+          "pan": 0.31
+        },
+        {
+          "file": "sounds/magic/crest.mp3",
+          "at": 6.4,
+          "gain": 0.73,
+          "pan": 0
+        },
+        {
+          "file": "sounds/magic/fireworks.mp3",
+          "at": 7.3,
+          "gain": 0.28664,
+          "pan": 0.1
+        },
+        {
+          "file": "sounds/magic/fade.mp3",
+          "at": 9.4,
+          "gain": 0.48,
+          "pan": -0.1
+        }
+      ]
+    },
+    {
+      "id": "chimneySanta",
+      "name": "Застрявший Санта",
+      "u": 0.1939120631341601,
+      "v": 0.939120631341601,
+      "size": 0.42,
+      "hit": 0.17,
+      "animation": "chimneySanta",
+      "text": "В следующий раз — через дверь!",
+      "volume": 0.83,
+      "duration": 6.35,
+      "cooldown": 6,
+      "condition": "always",
+      "enabled": true,
+      "cues": [
+        {
+          "file": "audio/v34/santa-grunt.mp3",
+          "at": 0.02,
+          "gain": 0.52,
+          "pan": -0.08,
+          "length": 1.093
+        },
+        {
+          "file": "audio/v34/santa-rattle.mp3",
+          "at": 0.24,
+          "gain": 0.63,
+          "pan": -0.04,
+          "length": 0.81
+        },
+        {
+          "file": "audio/v34/santa-pressure.mp3",
+          "at": 1.1,
+          "gain": 0.64,
+          "pan": -0.03,
+          "length": 0.933
+        },
+        {
+          "file": "audio/v34/santa-launch.mp3",
+          "at": 1.94,
+          "gain": 0.3809,
+          "pan": 0.02,
+          "length": 0.617
+        },
+        {
+          "file": "audio/v34/santa-flight.mp3",
+          "at": 2.12,
+          "gain": 0.6,
+          "pan": 0.15,
+          "length": 1.453
+        },
+        {
+          "file": "audio/v34/santa-gifts.mp3",
+          "at": 3.02,
+          "gain": 0.62,
+          "pan": 0.17,
+          "length": 0.96
+        },
+        {
+          "file": "audio/v34/santa-landing.mp3",
+          "at": 3.72,
+          "gain": 0.31268,
+          "pan": 0.19,
+          "length": 0.62
+        },
+        {
+          "file": "audio/v34/santa-line.mp3",
+          "at": 4.12,
+          "gain": 0.8,
+          "pan": 0.15,
+          "length": 1.498
+        },
+        {
+          "file": "audio/v34/santa-settle.mp3",
+          "at": 5.87,
+          "gain": 0.37,
+          "pan": 0.09,
+          "length": 0.39
+        }
+      ],
+      "hoverCues": [
+        {
+          "file": "audio/v34/santa-hover.mp3",
+          "at": 0,
+          "gain": 0.35,
+          "pan": -0.1,
+          "length": 0.512
+        }
+      ]
+    },
+    {
+      "id": "manholeUltra",
+      "name": "Подземный ультрас",
+      "u": 0.39740698985343853,
+      "v": 0.8241262683201804,
+      "size": 0.46,
+      "hit": 0.31,
+      "animation": "manholeUltra",
+      "text": "Судью в люк!",
+      "volume": 0.83,
+      "duration": 5.22,
+      "cooldown": 5,
+      "condition": "always",
+      "enabled": true,
+      "cues": [
+        {
+          "file": "audio/v34/ultra-buried.mp3",
+          "at": 0.06,
+          "gain": 0.53,
+          "pan": -0.01,
+          "length": 1.765
+        },
+        {
+          "file": "audio/v34/ultra-ratchet.mp3",
+          "at": 0.43,
+          "gain": 0.7,
+          "pan": -0.06,
+          "length": 0.62
+        },
+        {
+          "file": "audio/v34/ultra-lid-pop.mp3",
+          "at": 0.96,
+          "gain": 0.39093,
+          "pan": 0.06,
+          "length": 0.662
+        },
+        {
+          "file": "audio/v34/ultra-chant.mp3",
+          "at": 1.26,
+          "gain": 0.39093,
+          "pan": 0.04,
+          "length": 1.937
+        },
+        {
+          "file": "audio/v34/ultra-crowd.mp3",
+          "at": 1.39,
+          "gain": 0.35083,
+          "pan": 0,
+          "length": 2.82
+        },
+        {
+          "file": "audio/v34/ultra-confetti.mp3",
+          "at": 1.39,
+          "gain": 0.48,
+          "pan": -0.1,
+          "length": 1.4
+        },
+        {
+          "file": "audio/v34/ultra-toy-whistle.mp3",
+          "at": 3.42,
+          "gain": 0.6,
+          "pan": 0.12,
+          "length": 0.442
+        },
+        {
+          "file": "audio/v34/ultra-drop.mp3",
+          "at": 3.8,
+          "gain": 0.44,
+          "pan": 0.01,
+          "length": 0.455
+        },
+        {
+          "file": "audio/v34/ultra-lid-slam.mp3",
+          "at": 4.33,
+          "gain": 0.35288,
+          "pan": 0.02,
+          "length": 0.844
+        },
+        {
+          "file": "audio/v34/ultra-under-lid.mp3",
+          "at": 4.57,
+          "gain": 0.41,
+          "pan": -0.04,
+          "length": 0.64
+        }
+      ],
+      "hoverCues": [
+        {
+          "file": "audio/v34/ultra-hover.mp3",
+          "at": 0,
+          "gain": 0.29,
+          "pan": -0.03,
+          "length": 0.725
+        }
+      ]
+    }
+  ]
+}

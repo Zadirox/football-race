@@ -9,6 +9,9 @@
 import { mechanic, POLARITY_LABEL, type MechanicPolarity } from '@/lib/game/catalog';
 import type { PlainFlavor } from '@/lib/game/cell-flavor';
 import type { CellView } from '@/lib/types';
+import { WINTER_MECHANIC_PRESENTATION, type WinterMechanicCode } from '@/lib/game/winter-mechanic-presentation';
+import { WINTER_CHAPTER } from '@/lib/game/season-route';
+import { winterEventName, WINTER_EVENT_RULES } from '@/lib/game/winter-event-rules';
 
 export type CardTone = 'plain' | 'positive' | 'negative' | 'trap' | 'neutral' | 'start' | 'finish';
 
@@ -41,19 +44,30 @@ export function cellCardContent(
   cell: CellView,
   flavor: PlainFlavor | null,
   phase: CellCardPhase = 'ahead',
+  chapterBoundary = false,
 ): CardContent {
   if (cell.kind === 'start') {
     return {
       badge: 'Старт',
       tone: 'start',
       title: 'Старт',
-      line: 'Отсюда все начинают сезон',
+      line: cell.idx === WINTER_CHAPTER.firstCell ? 'Здесь начинается Зимняя столица' : 'Отсюда все начинают сезон',
       note: phase === 'current' ? 'Ты стоишь на этой клетке' : null,
       mechanicCode: null,
     };
   }
 
   if (cell.kind === 'finish') {
+    if (chapterBoundary) return {
+      badge: 'Граница главы',
+      tone: 'finish',
+      title: 'Конец главы',
+      line: cell.idx === WINTER_CHAPTER.lastCell
+        ? 'Остаток броска сохранится до открытия следующей главы'
+        : 'Продолжай путь в Зимнюю столицу',
+      note: null,
+      mechanicCode: null,
+    };
     return {
       badge: 'Финиш',
       tone: 'finish',
@@ -71,12 +85,30 @@ export function cellCardContent(
         tone: 'neutral',
         title: 'Секрет',
         line: 'Эта клетка откроется позже. Пока её эффект скрыт.',
-        note: 'Откроется для всех, когда кто-нибудь дойдёт до 30-й клетки',
+        note: cell.idx < WINTER_CHAPTER.firstCell ? 'Откроется для всех, когда кто-нибудь дойдёт до 30-й клетки' : null,
         mechanicCode: null,
       };
     }
     const entry = mechanic(cell.mechanicCode);
     if (!entry) {
+      const winterName = winterEventName(cell.mechanicCode);
+      if (winterName) {
+        const hunt = cell.mechanicCode === WINTER_EVENT_RULES.leaderHunt.code;
+        const tax = cell.mechanicCode === WINTER_EVENT_RULES.luxuryTax.code;
+        const info = WINTER_MECHANIC_PRESENTATION[cell.mechanicCode as WinterMechanicCode];
+        const badges = { choice: 'Выбор', notice: 'Событие', duel: 'Дуэль', confirm: 'Обмен', target: 'Выбор игрока', maze: 'Испытание' };
+        const details = hunt
+          ? { badge: 'Шанс', tone: 'positive', line: 'Шаг вперёд. Если лидер впереди на 15 клеток или больше, пройдёшь четыре.' } as const
+          : tax
+            ? { badge: POLARITY_LABEL.negative, tone: 'negative', line: 'Самый дорогой доступный кубик теряет один уровень.' } as const
+            : { badge: badges[info.type], tone: 'neutral', line: info.lead } as const;
+        return {
+          ...details,
+          title: winterName,
+          note: hunt || tax ? eventNote(phase) : 'В игре пока недоступно.',
+          mechanicCode: cell.mechanicCode,
+        };
+      }
       return {
         badge: 'Событие',
         tone: 'neutral',
@@ -90,7 +122,7 @@ export function cellCardContent(
       badge: POLARITY_LABEL[entry.polarity],
       tone: TONE_BY_POLARITY[entry.polarity],
       title: entry.name,
-      line: entry.tagline,
+      line: cell.idx >= WINTER_CHAPTER.firstCell ? entry.description : entry.tagline,
       note: eventNote(phase),
       mechanicCode: entry.code,
     };

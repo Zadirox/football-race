@@ -1,0 +1,203 @@
+{
+  "generatedAt": "2026-12-16T12:16:12.389Z",
+  "seed": 20252215,
+  "draws": 100000,
+  "promotionPacks": {
+    "professional": {
+      "common": 40252,
+      "rare": 34727,
+      "epic": 19967,
+      "legendary": 5054
+    },
+    "master": {
+      "common": 30115,
+      "rare": 39746,
+      "epic": 22963,
+      "legendary": 7176
+    },
+    "elite": {
+      "common": 49976,
+      "rare": 75936,
+      "epic": 55928,
+      "legendary": 18160
+    },
+    "legend": {
+      "common": 30124,
+      "rare": 69344,
+      "epic": 70321,
+      "legendary": 30211
+    }
+  },
+  "scoutDraft": {
+    "professional": {
+      "picksSimulated": 100000,
+      "pickedRarityCounts": {
+        "common": 16643,
+        "rare": 49237,
+        "epic": 31114,
+        "legendary": 3006
+      }
+    },
+    "master": {
+      "picksSimulated": 100000,
+      "pickedRarityCounts": {
+        "common": 4062,
+        "rare": 41369,
+        "epic": 46891,
+        "legendary": 7678
+      }
+    },
+    "elite": {
+      "picksSimulated": 100000,
+      "pickedRarityCounts": {
+        "common": 503,
+        "rare": 23101,
+        "epic": 62270,
+        "legendary": 14126
+      }
+    },
+    "legend": {
+      "picksSimulated": 200000,
+      "pickedRarityCounts": {
+        "common": 208,
+        "rare": 23069,
+        "epic": 131607,
+        "legendary": 45116
+      }
+    }
+  },
+  "mysteryCase": {
+    "professional": {
+      "outcomeCounts": {
+        "unlucky": 30107,
+        "lucky": 45049,
+        "bigWin": 19891,
+        "jackpot": 4953
+      },
+      "diceGold": 29797,
+      "diceSilver": 45049,
+      "diceBronze": 0,
+      "diceWood": 30107,
+      "ordinaryPacks": 84831,
+      "promotionPacks": 4953,
+      "tacticalItems": 0
+    },
+    "master": {
+      "outcomeCounts": {
+        "unlucky": 29931,
+        "lucky": 44809,
+        "bigWin": 20190,
+        "jackpot": 5070
+      },
+      "diceGold": 75139,
+      "diceSilver": 20190,
+      "diceBronze": 29931,
+      "diceWood": 0,
+      "ordinaryPacks": 85189,
+      "promotionPacks": 5070,
+      "tacticalItems": 5070
+    },
+    "elite": {
+      "outcomeCounts": {
+        "unlucky": 30024,
+        "lucky": 45087,
+        "bigWin": 20004,
+        "jackpot": 4885
+      },
+      "diceGold": 99750,
+      "diceSilver": 0,
+      "diceBronze": 30024,
+      "diceWood": 0,
+      "ordinaryPacks": 85095,
+      "promotionPacks": 4885,
+      "tacticalItems": 4885
+    },
+    "legend": {
+      "outcomeCounts": {
+        "unlucky": 30062,
+        "lucky": 44831,
+        "bigWin": 20079,
+        "jackpot": 5028
+      },
+      "diceGold": 100073,
+      "diceSilver": 30062,
+      "diceBronze": 44831,
+      "diceWood": 0,
+      "ordinaryPacks": 105068,
+      "promotionPacks": 5028,
+      "tacticalItems": 10056
+    }
+  },
+  "tacticalSet": {
+    "professional": {
+      "itemsRolled": 100000,
+      "itemCounts": {
+        "shield": 29933,
+        "second_chance": 24883,
+        "cleanse": 25118,
+        "trip": 20066
+      }
+    },
+    "master": {
+      "itemsRolled": 200000,
+      "itemCounts": {
+        "shield": 60163,
+        "second_chance": 49550,
+        "cleanse": 50202,
+        "trip": 40085
+      }
+    },
+    "elite": {
+      "itemsRolled": 200000,
+      "itemCounts": {
+        "shield": 60124,
+        "second_chance": 50067,
+        "cleanse": 49714,
+        "trip": 40095
+      }
+    },
+    "legend": {
+      "itemsRolled": 300000,
+      "itemCounts": {
+        "shield": 89722,
+        "second_chance": 75349,
+        "cleanse": 75190,
+        "trip": 59739
+      }
+    }
+  },
+  "identitySet": {
+    "rarityCounts": {
+      "rare": 49623,
+      "epic": 32448,
+      "legendary": 14891,
+      "mythic": 3038
+    }
+  },
+  "chestUpgrade": {
+    "I": {
+      "I": 85099,
+      "II": 11846,
+      "III": 2546,
+      "IV": 509
+    },
+    "II": {
+      "I": 0,
+      "II": 89996,
+      "III": 9006,
+      "IV": 998
+    },
+    "III": {
+      "I": 0,
+      "II": 0,
+      "III": 95933,
+      "IV": 4067
+    },
+    "IV": {
+      "I": 0,
+      "II": 0,
+      "III": 0,
+      "IV": 100000
+    }
+  }
+}

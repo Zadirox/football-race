@@ -1,0 +1,289 @@
+@import url('./puzzles.css');
+.trial-chimneySanta .fr66-chimney {
+ --roof:#182943;--snow:#c7e4f9;--fire:#ffca81;
+ isolation:isolate;overflow:hidden;padding:.65rem clamp(.35rem,1.9vw,.9rem) 0;color:#fff4db;max-width:820px;
+ border:0;border-radius:4px 26px 4px 26px;
+ background:var(--roof);box-shadow:0 12px 40px #020508a0;
+}
+.fr66-chimney .fr66-roof{
+ position:absolute;inset:0;width:100%;height:100%;opacity:.94;z-index:-3;pointer-events:none;
+}
+.fr66-chimney .fr66-chimney-caption {
+ width:max-content;max-width:100%;margin:0 auto .32rem;text-align:center;padding:.3rem .6rem .25rem;
+ background:#10213bea;border-block:1px solid #91bbda58;box-shadow:0 4px 9px #111e3b70;
+}
+.fr66-chimney .fr66-chimney-caption span{
+ display:block;color:#a8ddff;font:850 .62rem/1.05 system-ui;letter-spacing:.15em;
+}
+.fr66-chimney .fr66-chimney-caption p{
+ margin:.17rem 0 0;color:#fff4db;font-size:clamp(.75rem,2vw,.91rem);font-weight:780;line-height:1.13;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-stage{
+ display:block;position:relative;width:min(100%,clamp(244px,46vh,415px));max-width:none;margin:.28rem auto 0;
+ filter:drop-shadow(0 11px 20px #040812b3);
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-gridbox{
+ padding:0 clamp(5px,1.4vw,16px) .49rem;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-masonry{
+ inset:10% 0 0;border-radius:7px 7px 2px 2px;
+ clip-path:none;background:
+ linear-gradient(90deg,transparent 1%,#f2b98364 2%,transparent 9% 92%,#e0ad7964 98%,transparent),
+ repeating-linear-gradient(5deg,#9a5d50 0 9px,#71424b 10px 12px,#422c3d 13px 15px,#bc857a 16px 17px);
+ border:1px solid #1f1721;border-top:4px solid #c9deec;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-grid {
+ border:2px solid #54363d;border-top-color:#33222d;border-radius:0 0 4px 4px;
+ background:
+ radial-gradient(ellipse at 50% 105%,#7d493a,#281d2c 80%),
+ conic-gradient(#2d2026 25%,#3a2731 0 50%,#2d2026 0 75%,#3a2731 0) 0 0/33.333% 33.333%;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-grid::before{
+ background:repeating-linear-gradient(90deg,#ffdea200 0 calc(16.66667% - 1px),#f7c29946 calc(16.66667% - 1px) 16.666667%),
+ repeating-linear-gradient(0deg,#ffdea200 0 calc(16.66667% - 1px),#f7c29946 calc(16.66667% - 1px) 16.666667%);
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-exit{
+ position:relative;isolation:isolate;height:27px;border:0;border-radius:5px 5px 0 0;
+ font:900 clamp(.57rem,1.1vw,.72rem)/1 system-ui;color:#122934;
+ background:#aef7cb;box-shadow:0 0 16px #abffe891;z-index:3;letter-spacing:.022em;
+}
+.fr66-chimney .fr-santa-exit::after{
+ position:absolute;inset:100% 0 auto;height:210%;content:'';pointer-events:none;
+ background:linear-gradient(180deg,#b6ffdb48,transparent);
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-hearth{
+ background:radial-gradient(ellipse at 50% 90%,#ffb16e78,transparent 61%),#473432;
+ border-bottom:3px double #f5ac68;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-grid .fr-santa-piece.is-picked{
+ outline:2px solid #ffd397;outline-offset:-1px;border-color:#ffc47a7d;
+ box-shadow:inset 0 0 12px #c7845856;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-grid .fr-santa-piece:not(.is-picked):not(:disabled):hover{
+ background:#ffdfaa27;outline:1px solid #ffdfaaaf;outline-offset:0;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-axis{
+ background:#172137e5;color:#f7ecdb;font:800 .67rem/1 system-ui;
+ padding:.13rem .21rem;margin:.11rem;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-grid .fr66-santa-rail{
+ display:grid;place-items:center;z-index:1;align-self:stretch;justify-self:stretch;
+ min-height:0;margin:3px;padding:0;border-radius:4px;
+ color:#fbe4b4;background:#e4b47531;border:1px dashed #ffd096ab;font-size:clamp(.81rem,2.1vw,1.2rem);
+}
+.trial-chimneySanta .fr66-chimney .fr66-santa-rail:not(:disabled):hover,.trial-chimneySanta .fr66-chimney .fr66-santa-rail:focus-visible{
+ background:#ffe3a7;color:#362334;text-shadow:none;border-color:#ffebbf;
+}
+.trial-chimneySanta .fr66-chimney .fr66-santa-rail.fr66-pulse{
+ background:#fada96;color:#412737;text-shadow:none;animation:fr66-rail 1.13s ease-out infinite;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-piece.fr66-target:not(.is-picked){
+ outline:2px solid #ffe2a2;outline-offset:-2px;box-shadow:0 0 14px #f4bf80;animation:fr66-rail 1.13s ease-out infinite;
+}
+.fr66-chimney .fr66-chimney-controls {
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.22rem .59rem;
+ width:min(100%,555px);margin:.35rem auto 0;padding:.28rem .3rem .3rem;
+ background:#1b1721e8;border-top:2px solid #c28a70;
+}
+.fr66-chimney .fr66-chimney-selected {
+ display:flex;align-items:center;gap:.29rem;font-size:.73rem;line-height:1;min-height:20px;white-space:nowrap;
+}
+.fr66-chimney .fr66-chimney-selected span{color:#ffcca2;font-size:.75rem}
+.fr66-chimney .fr-santa-slides{display:flex;align-items:center;gap:.18rem;}
+.fr66-chimney .fr-santa-slides p{font-size:.71rem;margin:0;color:#e3c9c4}
+.trial-chimneySanta .fr66-chimney .fr-santa-slides button{
+ min-width:44px;min-height:44px;color:#ffe1b5;font-size:.77rem;
+ background:#362b3b;border-color:#997264;border-radius:3px;
+}
+.fr66-chimney .fr-santa-footer{margin:0;display:flex;align-items:center;gap:.35rem;}
+.trial-chimneySanta .fr66-chimney .fr-santa-footer :is(.fr-santa-undo,.featured){
+ min-height:44px;border-radius:3px;background:#d6bb93;color:#392a38;
+ font-size:.75rem;text-shadow:none;white-space:nowrap;padding:.2rem .48rem;
+}
+.fr66-chimney .fr-santa-footer i {font-size:1.12rem;font-style:normal;vertical-align:-.08em}
+@keyframes fr66-rail {from {filter:brightness(.91)} 66% {filter:brightness(1.17)} to {filter:brightness(.91)} }
+@media(max-width:530px) {
+ .trial-chimneySanta .fr66-chimney {max-width:100%;padding-top:.42rem}
+ .trial-chimneySanta .fr66-chimney .fr-santa-stage {width:min(100%,295px,42vh);}
+ .fr66-chimney .fr66-chimney-controls {width:100%;gap:.13rem .26rem;}
+ .fr66-chimney .fr-santa-footer{gap:.15rem;}
+ .trial-chimneySanta .fr66-chimney .fr-santa-slides button{min-width:36px;padding:0 .25rem;}
+ .trial-chimneySanta .fr66-chimney .fr-santa-axis{font-size:.61rem;margin:1px;}
+}
+@media(prefers-reduced-motion:reduce){.fr66-chimney *,.fr66-chimney *::before,.fr66-chimney *::after{animation:none!important;transition:none!important}}
+
+/* V6.7 · Winter rescue field print. The plate follows the existing live 6×6 board. */
+.trial-chimneySanta .fr66-chimney{
+ --roof:#e5dfcd;--snow:#c7e4f9;--fire:#ffca81;
+ background:radial-gradient(circle,#20478635 .55px,transparent 1px) 0 0 / 4px 4px,#e6e5dc;
+ border:1px solid #bac9c4;border-radius:0;box-shadow:0 12px 40px #020508a0;color:#242b33;
+}
+.trial-chimneySanta .fr66-chimney .fr66-roof{
+ opacity:.19;mix-blend-mode:multiply;filter:grayscale(.8) sepia(.35) hue-rotate(153deg);
+}
+.trial-chimneySanta .fr66-chimney::before{
+ content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;
+ background:linear-gradient(153deg,transparent 5%,#1e457823 5% 7%,transparent 7% 81%,#19427a18 81% 94%,transparent 94%);
+}
+.fr66-chimney .fr66-chimney-caption{
+ min-width:min(100%,285px);max-width:100%;margin-bottom:.4rem;
+ background:#244775;color:#fff3d8;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);
+ border:0;padding:.37rem .75rem;box-shadow:none;
+}
+.fr66-chimney .fr66-chimney-caption span{color:#ffe2ae;font-size:.67rem}
+.fr66-chimney .fr66-chimney-caption p{color:#fff4dc}
+.trial-chimneySanta .fr66-chimney .fr-santa-masonry{
+ border:2px solid #444654;border-top:3px solid #e5e9e9;border-radius:2px;
+ background:
+ repeating-linear-gradient(90deg,transparent 0 14px,#e5ddd322 15px 16px),
+ repeating-linear-gradient(0deg,#6e5960 0 9px,#48393e 9px 11px,#786872 11px 15px);
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-grid{
+ border:2px solid #687c99;border-top-color:#8fa4bf;border-radius:0;
+ background:conic-gradient(#2c405b 25%,#24344d 0 50%,#2c405b 0 75%,#24344d 0) 0 0/33.333% 33.333%;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-grid::before{
+ background:repeating-linear-gradient(90deg,transparent 0 calc(16.66667% - 1px),#aec7e142 calc(16.66667% - 1px) 16.666667%),
+ repeating-linear-gradient(0deg,transparent 0 calc(16.66667% - 1px),#aec7e142 calc(16.66667% - 1px) 16.666667%);
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-exit{
+ color:#281823;background:#ffe27d;border-radius:0;
+ box-shadow:0 0 14px #ffe58f83;font-weight:950;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-exit::after{background:linear-gradient(180deg,#ffe27d55,transparent)}
+.trial-chimneySanta .fr66-chimney .fr66-chimney-controls{
+ background:#193358;color:#fff2d6;border-top:3px solid #b42d28;border-radius:0;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-slides button{
+ min-width:44px;background:#f5e6c7;color:#1b1924;border:1px solid #f4deb2;border-radius:0;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-footer :is(.fr-santa-undo,.featured){
+ background:#efcf8e;color:#292029;border-radius:0;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-footer :is(.fr-santa-undo,.featured):hover{background:#ffdf9a}
+@media(min-width:700px){
+ .trial-chimneySanta .fr66-chimney::after{
+  content:'';position:absolute;inset:31% 5% auto;height:34%;z-index:-1;pointer-events:none;
+  background:linear-gradient(0deg,transparent calc(50% - 1px),#45618166 50%,transparent calc(50% + 1px)),
+  repeating-linear-gradient(90deg,#345e7e4d 0 1px,transparent 1px 14px);
+  mask-image:linear-gradient(90deg,#000 0 17%,transparent 18% 82%,#000 83%);
+ }
+}
+@media(min-width:730px){
+ .trial-chimneySanta .fr66-chimney{
+  display:grid;grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr);grid-template-areas:'entry board' 'controls controls';
+  align-items:center;gap:8px 7px;
+ }
+ .trial-chimneySanta .fr66-chimney-caption{
+  grid-area:entry;align-self:start;justify-self:start;margin:clamp(35px,8vh,84px) 0 0;
+  min-width:0;width:100%;text-align:left;padding:.7rem 7% .8rem 11%;
+  clip-path:polygon(5% 0,100% 0,91% 100%,0 100%);
+ }
+ .trial-chimneySanta .fr66-chimney-caption p{font-size:clamp(.84rem,1.48vw,1.06rem);line-height:1.26}
+ .trial-chimneySanta .fr66-chimney .fr-santa-stage{grid-area:board;justify-self:center;width:min(100%,395px,47vh)}
+ .trial-chimneySanta .fr66-chimney .fr66-chimney-controls{grid-area:controls;width:100%;margin-top:0}
+}
+
+/* V6.9 · Night rooftop cutaway, using the existing illustrated act as scenic
+   staging behind the same 6×6 board. No sprites, cells or rails move in CSS. */
+.trial-chimneySanta .fr66-chimney{
+ --roof:#172c41;--snow:#c7e4f9;--fire:#ffca81;
+ color:#f8ecd5;border:1px solid #b3cde17e;
+ background:linear-gradient(180deg,#0c1c2ccc,#18293b80 50%,#0d1626ec),url('../assets/art/chimneySanta.webp') center 43%/cover,#172b3c;
+ box-shadow:inset 0 0 0 3px #a4d5fb24,0 14px 36px #07111b95;
+}
+.trial-chimneySanta .fr66-chimney .fr66-roof{opacity:.13;mix-blend-mode:screen;filter:none}
+.trial-chimneySanta .fr66-chimney::before{
+ background:linear-gradient(180deg,transparent 25%,#12223266 70%,#101d2be8);
+}
+.trial-chimneySanta .fr66-chimney .fr66-chimney-caption{
+ clip-path:none;border:1px solid #f1c89694;border-inline-start:3px solid #ffcd8b;
+ background:#20364be8;color:#fff4dc;box-shadow:0 3px 8px #081020af;
+}
+.trial-chimneySanta .fr66-chimney .fr66-chimney-caption span{color:#ffd4a2}
+.trial-chimneySanta .fr66-chimney .fr-santa-masonry{
+ background:
+  repeating-linear-gradient(90deg,transparent 0 17px,#e6ac8a28 18px 20px),
+  repeating-linear-gradient(0deg,#77544f 0 9px,#533c43 9px 11px,#a8725b 11px 15px);
+ border-color:#553f42;border-top-color:#dbe5e7;
+ box-shadow:inset 0 0 9px #402634,0 0 12px #060916cd;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-grid{
+ border-color:#aa826b;
+ background:radial-gradient(ellipse at 50% 108%,#aa643b60,transparent 65%),
+ conic-gradient(#2c3b4e 25%,#233140 0 50%,#2c3b4e 0 75%,#233140 0) 0 0/33.333% 33.333%;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-exit{
+ border:1px solid #fff3ae;border-bottom:none;background:linear-gradient(#fff0b0,#ffcc7c);
+ color:#312334;box-shadow:0 0 15px #f4b474ad;
+}
+.trial-chimneySanta .fr66-chimney .fr66-chimney-controls{
+ border:1px solid #a4bed07b;border-top:2px solid #b7d1e6;background:#152838ee;color:#fff0d6;
+}
+.trial-chimneySanta .fr66-chimney .fr66-chimney-selected span{color:#f8d59f}
+
+/* V6.9.2 · Drag directly by a piece, with the legal landing cells shown below it. */
+.trial-chimneySanta .fr66-chimney .fr-santa-grid .fr-santa-piece{
+ -webkit-user-select:none;user-select:none;touch-action:none;cursor:default;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-grid .fr-santa-piece[data-movable=true]:not(:disabled){cursor:grab}
+.trial-chimneySanta .fr66-chimney .fr-santa-grid .fr-santa-piece.is-dragging{
+ z-index:5;cursor:grabbing;transition:none;animation:none;border-color:#ffc88e;
+ outline:2px solid #fff0bc;outline-offset:-1px;box-shadow:0 3px 9px #080708a0;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-drop-guide{
+ pointer-events:none;z-index:1;align-self:stretch;justify-self:stretch;margin:3px;
+ border:1px dashed #ffe49f;border-radius:4px;background:#ffe4a11b;
+ box-shadow:inset 0 0 10px #ffc87e4c;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-drop-guide[hidden]{display:none}
+.trial-chimneySanta .fr66-chimney .fr-santa-input-hint{
+ font-size:.72rem;line-height:1.2;color:#deeedf;
+}
+@media(pointer:coarse){
+ .trial-chimneySanta .fr66-chimney .fr-santa-input-hint{display:none}
+}
+
+/* V6.9.3 · Preserve the original pixels' ratio at every grid span.
+   The low-contrast tray shows the entire collision footprint, even for long blocks. */
+.trial-chimneySanta .fr66-chimney .fr-santa-piece:not(.t-santa) .fr-santa-token::before{
+ content:'';position:absolute;inset:2px;border-radius:4px;
+ background:#12212b88;box-shadow:inset 0 0 0 1px #b5c5ce35;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-piece:not(.t-santa).is-picked .fr-santa-token::before{
+ box-shadow:inset 0 0 0 1px #f4cb8270;
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-piece:is(.h,.t-santa) .fr-santa-token img{
+ position:relative;width:auto;height:auto;max-width:94cqw;max-height:88cqh;
+ object-fit:contain;filter:drop-shadow(0 2px 2px #0e0b15a8);
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-piece.v:not(.t-santa) .fr-santa-token img{
+ width:auto;height:auto;max-width:94cqh;max-height:88cqw;
+ object-fit:contain;filter:drop-shadow(0 2px 2px #0e0b15a8);
+}
+.trial-chimneySanta .fr66-chimney .fr-santa-piece.t-santa .fr-santa-token img{
+ max-width:88cqw;max-height:92cqh;
+}
+
+/* Use the measured play area. Pointer deltas still use the actual six-column grid. */
+@container trial-stage (min-width: 760px) and (min-height: 570px) {
+ .fr-trial-dialog[data-shell=stable] .trial-chimneySanta .fr66-chimney {
+   width:100%; max-width:1120px;
+ }
+ .fr-trial-dialog[data-shell=stable] .trial-chimneySanta .fr66-chimney .fr-santa-stage {
+   width:min(100%,calc(100cqh - 140px),710px);
+ }
+}
+
+/* Director interior: a brass service plate against warm masonry and cold roof art.
+   Do not change the measured 6x6 board, any hit target, or the drag projection. */
+.trial-chimneySanta .fr66-chimney{
+ border:1px solid #b88959;box-shadow:inset 0 0 0 3px #1a171c76;
+}
+.trial-chimneySanta .fr66-chimney .fr66-chimney-caption{
+ background:#182636f2;border-block:1px solid #e8ba795f;box-shadow:0 2px 6px #10131ac9;
+}
+.trial-chimneySanta .fr66-chimney .fr66-chimney-caption span{color:#f5cea0;letter-spacing:.1em}
+.trial-chimneySanta .fr66-chimney .fr66-chimney-selected{border-color:#e5b97f80}
+.trial-chimneySanta .fr66-chimney .fr-santa-undo{min-height:44px}
+.trial-chimneySanta .fr66-chimney .fr-santa-undo:focus-visible{outline:2px solid #ffebc5;outline-offset:-4px}

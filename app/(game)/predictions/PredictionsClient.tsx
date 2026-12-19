@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import booth from './broadcast-booth.module.css';
 import { useRouter } from 'next/navigation';
 import { Panel, EmptyState, Notice } from '@/components/ui/Panel';
 import { canAnswer, dayState, type MatchdayView } from '@/lib/game/day-state';
@@ -22,6 +23,11 @@ const STATUS_LABEL: Record<MatchView['status'], string> = {
   ABD: 'прерван',
 };
 
+function BroadcastCrest({name,url}:{name:string;url:string|null}){
+  const [failed,setFailed]=useState(false);
+  return url&&!failed?<img className={booth.crest} src={url} alt="" loading="lazy" onError={()=>setFailed(true)}/>
+   :<span aria-hidden="true" className={booth.monogram}>{name.split(/\s+/).slice(0,2).map(x=>x[0]??'').join('').toUpperCase()||'ФК'}</span>;
+}
 function kickoffMsk(iso: string): string {
   return formatRuKickoffMsk(iso);
 }
@@ -30,6 +36,7 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
   const router = useRouter();
   const nowMs = Date.parse(snapshot.serverNow);
 
+  const pastRequest=useRef(0);
   const [view, setView] = useState<'current' | string>('current');
   const [pastLoading, setPastLoading] = useState(false);
   const [pastError, setPastError] = useState<string | null>(null);
@@ -41,9 +48,10 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
   } | null>(null);
 
   const viewingPast = view !== 'current';
-  const activeMatchday = viewingPast ? pastData?.matchday ?? null : snapshot.matchday;
-  const matches = viewingPast ? (pastData?.matches ?? []) : snapshot.matches;
-  const questions = viewingPast ? (pastData?.questions ?? []) : snapshot.questions;
+  const shownPast=pastData?.id===view?pastData:null;
+  const activeMatchday = viewingPast ? shownPast?.matchday ?? null : snapshot.matchday;
+  const matches = viewingPast ? (shownPast?.matches ?? []) : snapshot.matches;
+  const questions = viewingPast ? (shownPast?.questions ?? []) : snapshot.questions;
   const demo = snapshot.demo;
   const phase = viewingPast ? 'closed' : dayState(snapshot.matchday, nowMs);
   const dayClosed = phase === 'closed' || viewingPast;
@@ -109,6 +117,8 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
   }, [snapshot.closedMatchdays, snapshot.matchday]);
 
   const openPastDay = async (id: string) => {
+    const request=++pastRequest.current;
+    setPastLoading(false);setPastError(null);
     if (id === 'current') {
       setView('current');
       setPastError(null);
@@ -120,6 +130,7 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
     setPastError(null);
     try {
       const res = await loadMatchdayPredictionsAction(id);
+      if(request!==pastRequest.current)return;
       if (!res.ok) {
         setPastError(res.message);
         setPastData(null);
@@ -127,10 +138,11 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
         setPastData({ id, matchday: res.data.matchday, matches: res.data.matches, questions: res.data.questions });
       }
     } catch {
+      if(request!==pastRequest.current)return;
       setPastError('Не удалось загрузить данные дня.');
       setPastData(null);
     } finally {
-      setPastLoading(false);
+      if(request===pastRequest.current)setPastLoading(false);
     }
   };
 
@@ -142,25 +154,14 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
 
   const visibleMatches = league ? matches.filter((m) => m.leagueCode === league) : matches;
 
-  // По умолчанию все матчи свёрнуты; участник раскрывает нужный вручную.
-  useEffect(() => {
-    if (viewingPast && !pastData) return;
-    setOpenMatches((prev) => {
-      const next = { ...prev };
-      for (const match of visibleMatches) {
-        if (next[match.id] !== undefined) continue;
-        next[match.id] = false;
-      }
-      return next;
-    });
-  }, [visibleMatches, questions, choices, viewingPast, pastData]);
+  // Стартуем с одного доступного матча; ручное раскрытие/сворачивание сохраняется.
+  const defaultMatchId=visibleMatches.find(m=>questions.some(q=>q.matchId===m.id))?.id??visibleMatches[0]?.id;
   const regular = questions.filter((q) => !q.isBonus);
   const answered = viewingPast
     ? regular.filter((q) => q.myChoice).length
     : regular.filter((q) => choices[q.id]).length;
-  const correctCount = viewingPast
-    ? regular.filter((q) => q.status === 'resolved' && q.myChoice && q.myChoice === q.correctOption).length
-    : 0;
+  const hasDayResult = viewingPast || (dayClosed && regular.some((q) => q.status === 'resolved'));
+  const correctCount = regular.filter((q) => q.status === 'resolved' && q.myChoice && q.myChoice === q.correctOption).length;
   const participation = regular.length ? answered / regular.length : 0;
 
   const pick = (questionId: string, key: string) => {
@@ -217,7 +218,7 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
     : null;
 
   const toggleMatch = (id: string) => {
-    setOpenMatches((prev) => ({ ...prev, [id]: !prev[id] }));
+    setOpenMatches((prev) => ({ ...prev, [id]: !(prev[id]??id===defaultMatchId) }));
   };
 
   return (
@@ -226,11 +227,11 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
       subtitle={viewingPast
         ? 'Архив: матчи, проценты ответов и твои результаты за выбранный игровой день.'
         : 'Отвечай на вопросы по матчам дня. Ответы проверяются автоматически по итогам игр. Кубик за день получат все: даже без угаданных ответов — деревянный, а за точные прогнозы — лучше.'}
-      size="wide"
+      size="wide" winterRoom="predictions"
       actions={answersChip}
     >
       {(pastOptions.length > 0 || viewingPast) && (
-        <div className="predictions-daybar">
+        <div className={`predictions-daybar ${booth.daybar}`}>
           <button
             type="button"
             className="filter"
@@ -266,10 +267,10 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
         </div>
       )}
 
-      {viewingPast && !pastError && pastData && (
+      {viewingPast && !pastError && shownPast && (
         <div style={{ marginBottom: 16 }}>
           <Notice tone="info">
-            Просмотр прошедшего дня ({formatRuDayMonthYear(pastData.matchday.gameDate)}): приём ответов закрыт. Показаны проценты ответов и итог (верно/мимо) по твоим прогнозам.
+            Просмотр прошедшего дня ({formatRuDayMonthYear(shownPast.matchday.gameDate)}): приём ответов закрыт. Показаны проценты ответов и итог (верно/мимо) по твоим прогнозам.
             {regular.length > 0 ? ` Угадано ${correctCount} из ${regular.length} (${formatDayAccuracy(correctCount, regular.length)}).` : ''}
           </Notice>
         </div>
@@ -332,37 +333,23 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
 
       {viewingPast && pastLoading ? (
         <EmptyState title="Загрузка…" text="Подтягиваем матчи, статистику и проценты ответов за выбранный день." />
-      ) : viewingPast && (!pastData || pastError) ? (
+      ) : viewingPast && (!shownPast || pastError) ? (
         !pastError ? <EmptyState title="Выберите день" text="Выберите прошлый игровой день, чтобы посмотреть статистику и результаты." /> : null
       ) : (
         <>
-          <div className="stats" style={{ marginBottom: 18 }}>
-            <div className="stat">
-              <div className="stat__label">{viewingPast ? 'Твой результат' : 'Твой прогресс'}</div>
-              <div className="stat__value stat__value--lime">{viewingPast ? correctCount : Math.round(participation * 100) + '%'}</div>
-              <div className="card__meta">{viewingPast ? `угадано ${correctCount} из ${regular.length} (${formatDayAccuracy(correctCount, regular.length)})` : `отвечено ${answered} из ${regular.length} основных`}</div>
-            </div>
-            <div className="stat">
-              <div className="stat__label">Основных вопросов</div>
-              <div className="stat__value">{regular.length}</div>
-            </div>
-            <div className="stat">
-              <div className="stat__label">Бонусных вопросов</div>
-              <div className="stat__value">{questions.filter((q) => q.isBonus).length}</div>
-            </div>
-            <div className="stat">
-              <div className="stat__label">{viewingPast ? 'Ответов дано' : 'Кубик за день'}</div>
-              <div className="stat__value" style={{ fontSize: viewingPast ? 28 : 15 }}>
-                {viewingPast ? answered : (!canPlay ? 'недоступен' : dayClosed ? 'день завершён' : 'деревянный или лучше')}
-              </div>
-              {!viewingPast && canPlay && !dayClosed && (
-                <div className="card__meta">кубик дадут всем участникам, даже без угаданных ответов</div>
-              )}
-            </div>
+          <div className={booth.desk} aria-label="Сводка эфира">
+            <section><span>Игровой день</span><strong>{activeMatchday?.gameDate?formatRuDayMonth(activeMatchday.gameDate):'Дата не назначена'}</strong>
+             <small>{dayClosed?'Приём закрыт':!canPlay?'Только просмотр':'До старта каждого матча'}</small></section>
+            <section><span>{hasDayResult?'Твой результат':'Твой прогресс'}</span>
+             <strong>{hasDayResult?`${correctCount} из ${regular.length}`:`${answered} из ${regular.length}`}</strong>
+             <small>{regular.length?(hasDayResult?`Верно · ${formatDayAccuracy(correctCount,regular.length)}`:`Отвечено · ${Math.round(participation*100)}%`):'Основные вопросы'}</small></section>
+            <section><span>{viewingPast?'Ответы':'Кубик за день'}</span>
+             <strong>{viewingPast?answered:!canPlay?'Недоступен':dayClosed?'День завершён':'Деревянный или лучше'}</strong>
+             <small>{questions.filter(q=>q.isBonus).length} бонусных вопросов</small></section>
           </div>
 
-          <div className="filters" role="group" aria-label="Фильтр по турниру">
-            <button type="button" className="filter" data-active={league === null} onClick={() => setLeague(null)}>
+          <div className={`filters ${booth.filters}`} role="group" aria-label="Фильтр по турниру">
+            <button type="button" className="filter" aria-pressed={league === null} data-active={league === null} onClick={() => setLeague(null)}>
               Все матчи
             </button>
             {leagues.map(([code, title]) => (
@@ -370,6 +357,7 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
                 key={code}
                 type="button"
                 className="filter"
+                aria-pressed={league === code}
                 data-active={league === code}
                 onClick={() => setLeague(code)}
               >
@@ -387,7 +375,7 @@ export function PredictionsClient({ snapshot }: { snapshot: SeasonSnapshot }) {
                 const regularQ = mq.filter((q) => !q.isBonus);
                 const answeredCount = regularQ.filter((q) => effectiveChoices[q.id]).length;
                 const complete = regularQ.length > 0 && answeredCount === regularQ.length;
-                const isOpen = openMatches[match.id] ?? false;
+                const isOpen = openMatches[match.id] ?? (match.id===defaultMatchId);
                 return (
                   <MatchQuestions
                     key={match.id}
@@ -441,8 +429,6 @@ function MatchQuestions({
   const regular = questions.filter((q) => !q.isBonus);
   const answered = answeredProp ?? regular.filter((q) => choices[q.id]).length;
   const allLocked = questions.length > 0 && questions.every((q) => !canAnswer(q, matchday, nowMs));
-  const live = match.status === 'LIVE' || match.status === 'HT';
-  const finished = match.status === 'FT';
   const hasScore = match.homeScore !== null && match.awayScore !== null;
 
   const home = teamDisplay(match.homeName);
@@ -475,7 +461,7 @@ function MatchQuestions({
 
   return (
     <section
-      className={`predictions-match${complete ? ' predictions-match--complete' : ''}${open ? ' predictions-match--open' : ''}`}
+      className={`predictions-match${complete ? ' predictions-match--complete' : ''}${open ? ' predictions-match--open' : ''} ${booth.program}`}
       data-complete={complete ? 'true' : undefined}
     >
       <div className="predictions-match__head">
@@ -484,36 +470,16 @@ function MatchQuestions({
           className="predictions-match__toggle"
           onClick={onToggle}
           aria-expanded={open}
-          aria-controls={`match-${match.id}-questions`}
+          aria-controls={open?`match-${match.id}-questions`:undefined}
         >
           <span className="predictions-match__chev" aria-hidden="true">{open ? '▾' : '▸'}</span>
-          <div className="predictions-match__head-main">
-            <div className="predictions-match__title" title={`${home.name} — ${away.name}`}>
-              {home.name} <span className="predictions-match__vs">—</span> {away.name}
-            </div>
-            <div className="predictions-match__meta">
-              <span className={live ? 'chip chip--positive' : finished ? 'chip chip--info' : 'chip chip--muted'}>
-                {STATUS_LABEL[match.status]}
-              </span>
-              <span className={live ? 'chip chip--info' : 'chip chip--muted'}>
-                {hasScore ? `${match.homeScore} : ${match.awayScore}` : '— : —'}
-                {match.minute !== null ? ` · ${match.minute}′` : ''}
-              </span>
-              <span className="chip chip--muted">{match.leagueTitle}</span>
-              <span className="chip chip--muted">начало {kickoffMsk(match.kickoffUtc)}</span>
-              {allLocked ? (
-                <span className="chip chip--trap">приём закрыт</span>
-              ) : (
-                <span className="chip chip--info">приём до {kickoffMsk(match.kickoffUtc)}</span>
-              )}
-            </div>
-            {showStats && (
-              <div className="predictions-match__meta predictions-match__stats">
-                <span className="chip chip--muted" title="Статистика матча (по последним данным)">
-                  {statParts.join(' · ')}
-                </span>
-              </div>
-            )}
+          <div className={booth.programTitle}>
+            <span className={booth.home}><BroadcastCrest key={match.homeLogo??home.name} name={home.name} url={match.homeLogo}/><b>{home.name}</b></span>
+            <span className={booth.score}><small>{STATUS_LABEL[match.status]}</small><strong>{hasScore?`${match.homeScore} : ${match.awayScore}`:'— : —'}</strong>
+              <small>{match.minute!==null?`${match.minute}′`:kickoffMsk(match.kickoffUtc)}</small></span>
+            <span className={booth.away}><BroadcastCrest key={match.awayLogo??away.name} name={away.name} url={match.awayLogo}/><b>{away.name}</b></span>
+            <span className={booth.bulletin}>{match.leagueTitle} · {allLocked?'Приём закрыт':`Начало ${kickoffMsk(match.kickoffUtc)}`}
+             {showStats&&<span className={booth.gameStats}>{statParts.join(' · ')}</span>}</span>
           </div>
           <div className="predictions-match__progress" aria-label={`Отвечено ${answered} из ${regular.length}`}>
             {complete ? (
@@ -526,8 +492,11 @@ function MatchQuestions({
       </div>
 
       {open && (
-      <div id={`match-${match.id}-questions`} className="predictions-match__questions">
-        {questions.map((question) => {
+      <div id={`match-${match.id}-questions`} className={booth.questions} data-bonus-present={questions.some(q=>q.kind==='exact_score')}>
+       {(['primary','bonus'] as const).map(track=>{
+        const trackQuestions=questions.filter(q=>track==='bonus'?q.kind==='exact_score':q.kind!=='exact_score');
+        return trackQuestions.length>0?<div key={track} className={booth.questionTrack} data-track={track}>
+        {trackQuestions.map((question) => {
           const selected = choices[question.id];
           const closed = !canAnswer(question, matchday, nowMs);
           const open = !closed && canPlay;
@@ -584,6 +553,7 @@ function MatchQuestions({
                 key={option.key}
                 type="button"
                 className="option"
+                aria-pressed={selected === option.key}
                 data-selected={selected === option.key}
                 data-correct={resolved && question.correctOption === option.key ? 'true' : undefined}
                 data-wrong={miss && selected === option.key ? 'true' : undefined}
@@ -600,9 +570,11 @@ function MatchQuestions({
           });
 
           return (
-            <div key={question.id} className="question question--compact" data-bonus={question.isBonus}>
+            <div key={question.id} className={`question question--compact ${booth.question}`} data-score={question.kind==='exact_score'} data-bonus={question.isBonus}>
               <div className="question__prompt">
-                <span>{localizeText(question.prompt)}</span>
+                <span className={booth.prompt}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+                  {localizeText(question.prompt)}</span>
                 <span className="question__tags">
                   {question.isBonus && <span className="chip chip--gold">бонус</span>}
                   {hit && <span className="chip chip--positive">верно</span>}
@@ -624,6 +596,7 @@ function MatchQuestions({
             </div>
           );
         })}
+       </div>:null;})}
       </div>
       )}
     </section>

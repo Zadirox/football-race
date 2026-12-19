@@ -1,0 +1,28 @@
+# Сердце города и Спасательная операция
+
+`MasterTrialHotspot` is mounted only by the authenticated winter-map host. Its permissions stay with existing server actions: discovery checks winter eligibility; attempt actions check the account and the attempt, enforce cooldown and deadlines, serialize moves and credit authoritative wins. There is no client-side award or persistent progress. A reconnect uses the current server state rather than replaying a click.
+
+- Magic exchanges the existing public cue or action position plus safe display metadata (currently shown ordinal and configured glyph/gap duration). The client has no seed or future rune sequence. If a cue response is too late, it is not replayed; under high latency the player can miss an official cue. Network fairness under injected latency is not verified.
+- Chimney forwards the existing sequenced commands. Legal-move hints are painted by the original Master renderer; preview animation reflects a confirmed position delta. The next command only uses the most recent successful server snapshot.
+- The renderer, training, game CSS, artwork and audio engine are copied byte-for-byte from Final Master in `public/trials/`. The visible shell and summary are Next.js adapters, not the standalone Master player. The approved audio engine intentionally has no continuous underscore in these two rounds. The actual play view omits scene music; the map opening is handled by the shared Master visual bridge below. Santa uses the original terminal review renderer when the server supplies the completed review. Magic does not offer a detailed review because the server does not attest that all cue frames were seen.
+- Scope of evidence: focused unit tests and PostgreSQL tests check private attempt/resume/cooldown and server wins. The exact render modules, asset decoding, keyboard rune input and Santa select were exercised in Chromium at 1440 and 390 CSS pixels in an isolated visual harness. A full authenticated browser walkthrough including trial success/failure, network latency, mobile touch and sound perception still needs verification in the integrated game.
+
+Grinch and Snowman still use their original authenticated Next.js trial adapters, now entered from the frozen Master reveal scenes. The active trial warning is the original Master WebAudio `time-low` pair and subsequent quiet `time-count` tones, driven by the existing authoritative deadline. Background frames, duplicate or reordered clock samples, countdown, and non-playing phases do not replay tones. A low-time visual/status treatment is independent from mute. Browser audio evidence verifies cue scheduling and mute, not subjective sound quality.
+
+## Completion pass: activation, archive and UI cooldown
+
+- Magic and Chimney Santa now enter through the same map-cinematic bridge as Grinch/Snowman. It uses the original actor, CityReveal, stills, mixer cues and scene clock. Magic reveals its card at 2.45 s and calls the existing plaza/stadium/fire triggers at 2.45 / 4.20 / 7.30 s (no flash with reduced motion); Santa reveals its card at the original 4.12 s anchor and uses the original bricks and delivery line. These are authored presentation cues, not official event schedules or reward triggers. Closing/skipping an opening cannot start a server attempt.
+- The Master archive style is copied from `src/demo/secret-collection/secret-collection.css` without artwork substitutions. `WinterSecretCollection` is mounted by the map, opens from winter settings and replays the original map hotspot only for a server-discovered item. It does not expose a closed item's name, scene ID or artwork. The opened gift artwork may be remembered locally as an allowlisted visual preference; it neither records a discovery nor grants/reveals progress.
+- Live discoveries are recorded by existing server actions only, including replay/collection timing. Badge progress in the archive uses the existing owner read action; it is not inferred from exploration. This snapshot does not contain a per-trial terminal/cooldown read model, so the archive doesn't guess one from a total. A trial's real eligibility, resume, result and cooldown still come from the corresponding existing server adapter. The live cooldown UI can recheck at zero only on explicit player input. Existing play methods, timings, reward logic and ordinary pack opening are unchanged.
+- See `docs/winter-capital/DEFERRED_TRIALS_VISUAL_HANDOFF.md` for the four deferred engine request/response semantics, clock ownership, sequence/idempotency and tests. The original, isolated Master player continues to provide their training, gameplay rendering, five-second cue, results/review and retry; the marked read-only cooldown fixture is not a live cooldown. No authority for granting them is introduced by this pass.
+- Existing browser and SQL wins from frozen e386c76 are prior evidence, not proof of this client pass. Retest audio perception on actual output, rich/low software profiles, touch on a physical device, hidden-tab/interrupted audio and latency with a real server.
+
+### Santa Rescue: input latency
+Only the live board uses the bounded visual queue. Pointer release, keyboard
+and undo project the existing Master move immediately; the queue sends one
+command at a time with the last acknowledged server sequence. Matching board
+acknowledgements do not repaint or interrupt an active drag. A mismatch or
+transport error clears pending dependencies; an uncertain write is never
+retried automatically. Use the existing attempt status check to reconcile.
+Historical undo not exposed by the server waits for its real response.
+Server time, acceptance, terminal outcome, review and grants are unchanged.

@@ -1,0 +1,494 @@
+/*
+  Map hotspot and activation stage for the accepted Grinch easter egg.
+  The trial board itself keeps the copied Master styles (winter-grinch-trial.css).
+*/
+
+.winter-egg {
+  --u: var(--inv-scale, 1);
+  position: absolute;
+  z-index: 5;
+  width: calc(150px * var(--u));
+  height: calc(150px * var(--u));
+  transform: translate(-50%, -50%);
+}
+
+.winter-egg--snowman { width: calc(160px * var(--u)); height: calc(170px * var(--u)); }
+.winter-egg--grinch { width: calc(170px * var(--u)); height: calc(150px * var(--u)); }
+
+.winter-egg__figure {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.winter-egg__figure canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.winter-egg__hit {
+  position: absolute;
+  inset: 10%;
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.winter-egg__hit:focus-visible {
+  outline: calc(3px * var(--u)) solid #f3c277;
+  outline-offset: calc(2px * var(--u));
+}
+
+.winter-egg__mark {
+  position: relative;
+  display: block;
+  width: calc(84px * var(--u));
+  height: calc(88px * var(--u));
+  transition: transform 180ms ease;
+}
+
+.winter-egg:hover .winter-egg__mark,
+.winter-egg:focus-within .winter-egg__mark {
+  transform: translateY(calc(-2px * var(--u))) scale(1.04);
+}
+
+.winter-egg__glow {
+  position: absolute;
+  inset: calc(14px * var(--u)) calc(2px * var(--u)) calc(-2px * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243, 194, 119, 0.34), rgba(243, 194, 119, 0) 68%);
+  opacity: 0.5;
+  animation: winter-egg-pulse 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.winter-egg__mound {
+  position: absolute;
+  left: calc(11px * var(--u));
+  bottom: calc(4px * var(--u));
+  width: calc(62px * var(--u));
+  height: calc(46px * var(--u));
+  border-radius: 52% 48% 44% 56% / 64% 62% 38% 36%;
+  background:
+    radial-gradient(ellipse at 38% 16%, #f4fbfd, #cfe2e9 42%, #98b3bf 72%, #6d8894);
+  box-shadow:
+    inset 0 calc(-6px * var(--u)) calc(10px * var(--u)) rgba(43, 74, 82, 0.45),
+    0 calc(5px * var(--u)) calc(12px * var(--u)) rgba(3, 10, 14, 0.45);
+  border: calc(1px * var(--u)) solid rgba(255, 255, 255, 0.4);
+}
+
+.winter-egg__mound::before {
+  content: '';
+  position: absolute;
+  left: 31%;
+  right: 27%;
+  bottom: 30%;
+  height: calc(7px * var(--u));
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 22% 45%, #d9f3b6 calc(1.6px * var(--u)), transparent calc(1.8px * var(--u))),
+    radial-gradient(circle at 72% 45%, #d9f3b6 calc(1.6px * var(--u)), transparent calc(1.8px * var(--u))),
+    radial-gradient(ellipse at 50% 70%, #16241c, #0d1811 78%);
+  opacity: 0.92;
+}
+
+.winter-egg__mark b {
+  position: absolute;
+  top: 0;
+  right: calc(2px * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(26px * var(--u));
+  height: calc(26px * var(--u));
+  border-radius: 50%;
+  color: #2a1c0d;
+  background: linear-gradient(160deg, #ffe6ae, #e0b168);
+  border: calc(1.5px * var(--u)) solid rgba(90, 60, 24, 0.55);
+  box-shadow: 0 calc(2px * var(--u)) calc(6px * var(--u)) rgba(3, 10, 14, 0.45);
+  font: 800 calc(15px * var(--u)) / 1 Georgia, 'Times New Roman', serif;
+}
+
+.winter-egg[data-discovered='true'] .winter-egg__mound {
+  box-shadow:
+    inset 0 calc(-6px * var(--u)) calc(10px * var(--u)) rgba(43, 74, 82, 0.45),
+    0 0 calc(14px * var(--u)) rgba(196, 232, 160, 0.5);
+}
+
+.winter-egg[data-discovered='true'] .winter-egg__mark b {
+  background: linear-gradient(160deg, #e5f5c4, #b7d38b);
+}
+
+.winter-egg__tag {
+  position: absolute;
+  bottom: calc(100% - 2px * var(--u));
+  left: 50%;
+  translate: -50% 0;
+  padding: calc(3px * var(--u)) calc(8px * var(--u));
+  white-space: nowrap;
+  color: #f3c277;
+  background: rgba(9, 17, 20, 0.86);
+  border: calc(1px * var(--u)) solid rgba(243, 194, 119, 0.4);
+  border-radius: calc(3px * var(--u));
+  font: 700 calc(11px * var(--u)) / 1.2 system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.winter-egg__error {
+  position: absolute;
+  top: calc(100% + 4px * var(--u));
+  left: 50%;
+  translate: -50% 0;
+  max-width: calc(220px * var(--u));
+  padding: calc(3px * var(--u)) calc(7px * var(--u));
+  border-radius: calc(3px * var(--u));
+  color: #ffd9cf;
+  background: rgba(58, 18, 14, 0.92);
+  font: 600 calc(10.5px * var(--u)) / 1.25 system-ui, sans-serif;
+  text-align: center;
+}
+
+@keyframes winter-egg-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.96); }
+  50% { opacity: 0.78; transform: scale(1.04); }
+}
+
+.winter-egg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 34px);
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(26, 52, 56, 0.78), rgba(4, 9, 12, 0.94) 64%),
+    rgba(4, 9, 12, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+.winter-egg-dialog {
+  --accent: #e7bd72;
+  position: relative;
+  width: min(1040px, 100%);
+  max-height: calc(100dvh - clamp(20px, 6vw, 68px));
+  overflow: auto;
+  color: #f6ead3;
+  background: linear-gradient(180deg, #132428, #0a1316 72%);
+  border: 1px solid rgba(233, 193, 120, 0.34);
+  border-radius: 6px;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.66),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.winter-egg-dialog[data-stage='trial'] {
+  padding: clamp(8px, 1.6vw, 18px);
+}
+
+.winter-egg-dialog__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(246, 234, 211, 0.28);
+  border-radius: 50%;
+  color: #f6ead3;
+  background: rgba(8, 15, 18, 0.7);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.winter-egg-dialog__close:hover {
+  border-color: #f3c277;
+  color: #f3c277;
+}
+
+.winter-egg-dialog__close:focus-visible {
+  outline: 2px solid #f3c277;
+  outline-offset: 2px;
+}
+
+.winter-egg-scene {
+  height: clamp(200px, 32vh, 320px);
+  background:
+    radial-gradient(ellipse at 50% 118%, rgba(243, 194, 119, 0.16), transparent 58%),
+    radial-gradient(ellipse at 50% -10%, rgba(64, 104, 112, 0.5), transparent 62%);
+  border-bottom: 1px solid rgba(233, 193, 120, 0.2);
+}
+
+.winter-egg-scene canvas {
+  display: block;
+}
+
+.winter-egg-offer {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  max-width: 660px;
+  margin-inline: auto;
+  padding: clamp(18px, 3vw, 34px);
+  text-align: center;
+}
+
+.winter-egg-offer__kicker {
+  color: #e7bd72;
+  font: 700 0.7rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.winter-egg-offer h2 {
+  margin: 0;
+  color: #fff3d2;
+  font: 700 clamp(1.6rem, 4.4vw, 2.4rem)/1.02 Georgia, 'Times New Roman', serif;
+}
+
+.winter-egg-offer p {
+  margin: 0;
+  max-width: 46ch;
+  color: #b9c8c9;
+  line-height: 1.5;
+}
+
+.winter-egg-offer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.winter-trial {
+  display: grid;
+  gap: 10px;
+  padding: clamp(6px, 1.6vw, 16px);
+}
+
+.winter-trial__kicker {
+  color: #e7bd72;
+  font: 700 0.68rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.winter-trial__loading,
+.winter-trial__error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(233, 193, 120, 0.3);
+  color: #f6ead3;
+  background: rgba(20, 35, 39, 0.8);
+  font-size: 0.9rem;
+}
+
+.winter-trial__error {
+  border-color: rgba(240, 140, 118, 0.5);
+  color: #ffd9cf;
+}
+
+.winter-trial__countdown {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  padding: clamp(40px, 10vh, 90px) 0;
+  text-align: center;
+}
+
+.winter-trial__countdown span {
+  color: #f3c277;
+  font: 700 clamp(3rem, 12vw, 5.4rem)/1 Georgia, 'Times New Roman', serif;
+  text-shadow: 0 0 28px rgba(243, 194, 119, 0.45);
+}
+
+.winter-trial__countdown p {
+  margin: 0;
+  color: #b9c8c9;
+  font: 700 0.7rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.winter-trial__result {
+  margin-inline: auto;
+}
+
+.winter-trial__score {
+  color: #e7bd72;
+  font: 700 0.85rem/1.3 ui-monospace, monospace;
+  letter-spacing: 0.06em;
+}
+
+.winter-trial__action {
+  justify-self: start;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid #f4d197;
+  border-radius: 2px;
+  color: #322318;
+  background: linear-gradient(150deg, #f9e0ac, #dca96c);
+  font: 800 0.82rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.winter-trial__action:hover {
+  background: #ffe5b6;
+  color: #241207;
+}
+
+.winter-trial__action:focus-visible {
+  outline: 2px solid #fff3d2;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-egg__glow { animation: none; opacity: 0.6; }
+  .winter-egg__mark { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .winter-egg__tag { display: none; }
+}
+
+.winter-egg-overlay-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--map-view-width, 0px);
+  height: var(--map-view-height, 0px);
+  transform-origin: 0 0;
+  transform: scale(var(--inv-scale, 1)) translate3d(var(--map-view-offset-x, 0px), var(--map-view-offset-y, 0px), 0);
+  z-index: 4;
+  pointer-events: none;
+}
+/* R3F sets pointer-events:auto on its full-screen wrapper. Hits belong to
+   DOM markers and resident buttons outside this decorative layer. */
+.winter-egg-overlay-layer > div,
+.winter-egg-overlay-layer canvas {
+  pointer-events: none !important;
+}
+
+.winter-music__mixer {
+  display: grid;
+  gap: .3rem;
+  padding-block: .4rem;
+}
+.winter-music__mixer label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4rem, 45%);
+  align-items: center;
+  font-size: .79rem;
+  gap: .45rem;
+}
+.winter-music__mixer input { width: 100%; accent-color: #9acedc; }
+.winter-music__panel {
+  position: fixed;
+  inset-inline-end: 20px;
+  inset-block-end: 66px;
+  box-sizing: border-box;
+  width: min(340px, calc(100dvw - 40px));
+  max-height: min(31rem, calc(100dvh - 92px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.winter-music__advanced { border-top: 1px solid #d5ebff2e; margin-top: .2rem; }
+.winter-music__advanced > summary { padding-block: .4rem; font-size: .79rem; color: #b7ddef; }
+.winter-music__advanced > summary::before { content: '▸'; margin-inline-end: .38rem; }
+.winter-music__advanced[open] > summary::before { content: '▾'; }
+.winter-music__scene-levels { display: grid; gap: .3rem; padding-block-end: .35rem; }
+
+/* Body portal: allow the full description to use the available viewport. */
+.cell-card[data-winter] {
+  z-index: 1100;
+  max-height: calc(100dvh - 24px);
+  overflow-wrap: anywhere;
+}
+
+/* Only the winter chapter uses the quieter board overlay. Preserve the route
+   controls and grow the targets on coarse pointers without moving cells. */
+.map-canvas[data-winter] .cell {
+  --marker: 28px;
+  width: calc(var(--marker) * var(--inv-scale, 1));
+  height: calc(var(--marker) * var(--inv-scale, 1));
+  margin: calc(-.5 * var(--marker) * var(--inv-scale, 1)) 0 0 calc(-.5 * var(--marker) * var(--inv-scale, 1));
+  font-size: calc(11px * var(--inv-scale, 1));
+  border-width: calc(1.7px * var(--inv-scale, 1));
+  box-shadow: 0 calc(1.5px * var(--inv-scale, 1)) calc(2px * var(--inv-scale, 1)) #10152bc0;
+}
+.map-canvas[data-winter] .cell[data-current='true'],
+.map-canvas[data-winter] .cell[data-kind='finish'] { --marker: 35px; }
+.map-canvas[data-winter] .cell[data-kind='event']::after {
+  width: calc(3px * var(--inv-scale, 1));
+  height: calc(3px * var(--inv-scale, 1));
+}
+.map-canvas[data-winter] .map-layer--svg path[filter] { display: none; }
+@media (pointer: coarse) {
+  .map-canvas[data-winter] .cell { --marker: 36px; }
+  .map-canvas[data-winter] .cell[data-current='true'],
+  .map-canvas[data-winter] .cell[data-kind='finish'] { --marker: 42px; }
+}
+
+.winter-resident-caption {
+  position: fixed;
+  inset: auto auto calc(5.2rem + env(safe-area-inset-bottom)) 50%;
+  z-index: 45;
+  transform: translateX(-50%);
+  max-width: min(530px, calc(100vw - 32px));
+  padding: .48rem .7rem;
+  color: #ffecd2;
+  background: #102135e8;
+  border: 1px solid #c9a5798c;
+  border-radius: .4rem;
+  text-align: center;
+  font-size: .88rem;
+  pointer-events: none;
+}
+
+/* Same RouteContact field as the shader, rasterized once for software rendering. */
+.winter-contact-raster {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  inline-size: var(--contact-size);
+  block-size: var(--contact-size);
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  animation: winter-contact-raster var(--contact-duration) steps(var(--contact-steps), end) both;
+}
+@keyframes winter-contact-raster { from { background-position: 0 0; } to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .winter-contact-raster { display: none; } }
+
+/* The actual map button remains interactive and accessible under its model.
+   Failure to load WebGL / GLB leaves the original game art untouched. */
+.token__body[data-winter-token-model] { opacity: 0; }
+.token:focus-visible .token__body[data-winter-token-model] { opacity: 1; }
+.dice-roll-overlay[data-roll-idle] { visibility: hidden; }
+.dice-roll-overlay[data-roll-idle] .dice-roll-overlay__content { min-width: 170px; min-height: 170px; }
+.winter-roll-skin { position: absolute; top: 0; width: 170px; height: 170px; visibility: hidden; }
+.winter-roll-skin[data-winter-dice-model] { position: relative; visibility: visible; }
+.winter-roll-skin[data-winter-dice-model] + .dice-roll-cube { display: none; }
+
+/* The Master D6 skins have authored pips. The foreground number is the
+   actual accepted result, never the decorative model's resting side. */
+.winter-roll-skin__result {
+  position: absolute;
+  inset: auto auto 3px 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid #f3d9a8;
+  background: #101723;
+  color: #fff3da;
+  box-shadow: 0 5px 16px #0009;
+  font: 800 38px / 1 var(--font-display);
+  pointer-events: none;
+}

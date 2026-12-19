@@ -1,0 +1,30 @@
+.board{border:1px solid #9db8d76e;border-radius:14px;overflow:hidden;background:#0b192e;color:#f2f5fa;box-shadow:0 12px 30px #03091091}
+.ribbon{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #739ac8;box-shadow:0 3px 15px #70b7fc27;background:linear-gradient(180deg,#193453b0,#0b172b)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;min-width:0}
+.filters button,.date{font:inherit;font-size:.81rem;min-height:44px;padding:6px 12px;color:#eff4ff;background:#152947;border:1px solid #9ab9d67d;border-radius:11px;cursor:pointer}
+.filters button[aria-pressed=true]{color:#102239;background:#ebcb8b;border-color:#ffe8b9;font-weight:800}
+.filters button b{margin-left:3px}
+.date{border-radius:8px;display:grid;place-items:center;white-space:nowrap;cursor:default;color:#f8e3b2}
+.matches{list-style:none;padding:0;margin:0}
+.row{display:grid;grid-template-columns:minmax(65px,1fr) minmax(0,2.4fr) minmax(78px,1fr) minmax(0,2.4fr) minmax(72px,1fr) 56px;gap:9px;min-height:80px;align-items:center;padding:8px 14px;border-bottom:1px solid #75b1dd68;background:linear-gradient(90deg,#0e2038,#1a3b6390 46%,#0e2038);}
+.row:nth-child(even){background:linear-gradient(90deg,#102540,#1e4065ad 52%,#102540)}
+.row[data-live=true] .score strong{color:#90d5f5}
+.league{width:fit-content;max-width:100%;border:1px solid #8da6c477;border-radius:7px;padding:3px 7px;font-size:.7rem;line-height:1.2;overflow-wrap:anywhere}
+.home,.away{display:flex;gap:10px;align-items:center;min-width:0;font:700 clamp(.87rem,2.05vw,1.3rem)/1.15 var(--league-serif);overflow-wrap:anywhere}
+.home{justify-content:flex-end;text-align:right}.home :is(.monogram,.crest){order:2}
+.crest,.monogram{width:clamp(27px,4vw,47px);height:clamp(27px,4vw,47px);object-fit:contain;flex:none}
+.monogram{display:grid;place-items:center;border:1px solid #bbd5e789;border-radius:50%;background:#213e5b;color:#f1d395;font:800 .76rem/1 sans-serif}
+.score,.status,.answers{text-align:center}.score strong{display:block;color:#ffefc8;font-size:clamp(1.13rem,2.9vw,2.15rem);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score>span,.status>span{display:block;color:#c5d8ee;font-size:.69rem;margin-top:3px}
+.status>b{color:#ffe5a7;border:1px solid #dfbf7d8f;border-radius:999px;padding:2px 6px;font-size:.71rem;line-height:1.15;display:inline-block}
+.answers{font-size:.77rem;white-space:nowrap;font-weight:700;color:#e3ebf7}.answers[data-complete=true] span{color:#b4edc8}
+.touchline{display:flex;align-items:flex-end;min-height:115px;padding:9px 14px;background:linear-gradient(180deg,#0b192e80,#0b192eeb),url('/art/winter-league/pitch.webp') center 77% / cover no-repeat}
+.touchline :global(.notice){font-size:.8rem;margin:0}
+@media(max-width:740px){
+ .ribbon{align-items:flex-start;flex-wrap:wrap;padding:9px}
+ .row{grid-template-columns:minmax(0,1fr) minmax(56px,auto) minmax(0,1fr);grid-template-areas:'home score away' 'league status answers';gap:7px 4px;padding:10px 6px}
+ .home{grid-area:home}.away{grid-area:away}.score{grid-area:score}.league{grid-area:league}.status{grid-area:status}.answers{grid-area:answers}
+ .home,.away{font-size:.78rem;line-height:1.13;gap:4px}
+ .status>span{font-size:.59rem}
+ .touchline{min-height:80px}
+}

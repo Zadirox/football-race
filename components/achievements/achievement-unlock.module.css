@@ -1,0 +1,56 @@
+.toast {
+  --medal:#eeb883; --rim:#7e5338; --velvet:#2b1d1b; --bloom:#c3815659;
+  position:fixed; z-index:52; inset-inline-end:max(16px,env(safe-area-inset-right)); inset-block-end:max(16px,env(safe-area-inset-bottom));
+  width:min(392px,calc(100vw - 32px)); padding:8px 8px 8px 5px; box-sizing:border-box;
+  display:grid; grid-template-columns:92px minmax(0,1fr) 44px; gap:7px; align-items:center;
+  border:1px solid var(--rim); border-radius:19px 9px 9px 19px;
+  color:#fff8e9; background:radial-gradient(ellipse at 13% 48%,var(--velvet),transparent 68%),#111b27;
+  box-shadow:0 12px 30px #03080ba8,inset 0 1px #eff7ff24; isolation:isolate;
+  pointer-events:none; animation:arrive .50s cubic-bezier(.15,.83,.26,1) both;
+}
+.toast::before {
+  content:""; position:absolute; inset:3px; border-radius:16px 7px 7px 16px;
+  border:1px solid color-mix(in srgb,var(--medal) 28%,transparent); pointer-events:none;
+}
+.toast[data-tier="silver"] {--medal:#e1ebff;--rim:#7b95b6;--velvet:#263a51;--bloom:#94badf5c}
+.toast[data-tier="gold"] {--medal:#ffda8d;--rim:#ae8240;--velvet:#4a361d;--bloom:#edb95461}
+.toast[data-tier="diamond"] {--medal:#bcf3ff;--rim:#63b0c1;--velvet:#173e4e;--bloom:#7de0fc64}
+.badge {
+  position:relative; isolation:isolate; width:92px; height:88px; display:grid; place-items:center;
+  color:var(--medal); background:radial-gradient(ellipse at center,var(--bloom),transparent 72%);
+  animation:medal-settle .66s cubic-bezier(.19,.67,.29,1) both;
+}
+.badge::before {
+  content:""; position:absolute; inset:9px 11px; transform:rotate(15deg); border:1px dotted var(--medal);
+  opacity:.45; border-radius:50%; z-index:-1;
+}
+.badge img {width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 3px 4px #05080cba)}
+.text {display:grid;gap:4px;min-width:0;overflow-wrap:anywhere;padding-block:4px}
+.text small {display:flex;align-items:center;gap:5px;color:var(--medal);text-transform:uppercase;letter-spacing:.07em;font-weight:780;font-size:10px}
+.text small::before {content:"";width:6px;height:6px;border:1px solid currentColor;transform:rotate(45deg);flex:none}
+.text strong {font-size:clamp(16px,3vw,21px);line-height:1.08;letter-spacing:-.018em}
+.text span {color:#cedae4;font-size:12px}
+.close {width:44px;height:44px;pointer-events:auto;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:24px;cursor:pointer}
+.close:hover,.close:focus-visible {background:#294657}
+@keyframes arrive { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:none} }
+@keyframes medal-settle { from {opacity:0;transform:scale(.82) rotate(-8deg)} 42% {opacity:1} to {opacity:1;transform:none} }
+@media(min-width:641px) {
+  /* Эмблема не перекрывает нижний блок броска и его сводку. */
+  .toast { inset-inline:0; margin-inline:auto; inset-block-start:calc(var(--header-h,60px) + 9px); inset-block-end:auto; }
+}
+@media(max-width:640px) {
+  /* На телефоне не накрываем кубики и оставляем справа проход к зуму. */
+  .toast {
+    inset-inline-start:max(10px,env(safe-area-inset-left)); inset-inline-end:auto;
+    inset-block-start:calc(var(--header-h,56px) + 9px); inset-block-end:auto;
+    width:min(392px,calc(100vw - 65px));
+    grid-template-columns:77px minmax(0,1fr) 44px;
+  }
+  .badge { width:77px;height:77px; }
+  .badge img { width:75px;height:75px; }
+}
+@media(prefers-reduced-motion:reduce) {.toast,.badge{animation:none}}
+:global(body[data-game-busy="1"]) .toast,
+:global(body[data-arrival-pending="1"]) .toast,
+:global(body:has(dialog[open], [aria-modal="true"], .winter-reveal-host)) .toast { visibility:hidden; pointer-events:none; }
+:global(body:has(dialog[open], [aria-modal="true"], .winter-reveal-host)) .toast .close { pointer-events:none; }

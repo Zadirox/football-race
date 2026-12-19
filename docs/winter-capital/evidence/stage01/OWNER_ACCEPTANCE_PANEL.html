@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage 01 — Owner Acceptance Panel</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff;margin:24px;line-height:1.45}
+  h1,h2,h3{margin:0 0 12px} h2{margin-top:28px}
+  a{color:#93c5fd}
+  .muted{color:#b7c3e0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:#141b33;border:1px solid #2a355f;border-radius:14px;padding:14px}
+  code{font-size:12px;word-break:break-all}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+  th,td{border:1px solid #2a355f;padding:8px 10px;vertical-align:top;text-align:left}
+  th{background:#182042}
+  .ok{color:#86efac}.warn{color:#fcd34d}.bad{color:#fca5a5}
+  ul{margin:8px 0 0 20px}
+</style>
+</head>
+<body>
+<h1>Stage 01 — Панель личной приёмки (FootballRace / Winter Capital)</h1>
+<p class="muted">Техническая панель для ручной приёмки владельцем. Визуальное качество (красота/художественное соответствие) подтверждает владелец. Модель не делает визуальных заявлений.</p>
+
+<h2>1. Ссылки на окружения</h2>
+<div class="grid">
+  <div class="card"><h3>Обычная игра (worktree)</h3><p><a href="http://127.0.0.1:32296/" target="_blank">http://127.0.0.1:32296/</a></p><p class="muted">next start из worktree. QA-роуты должны быть закрыты.</p></div>
+  <div class="card"><h3>QA (dev-copy)</h3><p><a href="http://127.0.0.1:32294/" target="_blank">http://127.0.0.1:32294/</a></p><p class="muted">next dev из final-review/dev с FOOTBALLRACE_VISUAL_QA=1.</p></div>
+  <div class="card"><h3>Original Master Runtime</h3><p><a href="http://127.0.0.1:32194/" target="_blank">http://127.0.0.1:32194/</a></p><p class="muted">Не трогался, только сравнение.</p></div>
+  <div class="card"><h3>HUNTER (существующий)</h3><p><a href="file:///E:/topprojects/FootballRace-Handoff/final-review/HUNTER.html" target="_blank">final-review/HUNTER.html</a></p><p class="muted">Готовые synthetic аккаунты/сценарии от Codex (переиспользовать, не изменять).</p></div>
+</div>
+
+<h2>2. QA-маршруты (только 32294)</h2>
+<table>
+  <tr><th>Маршрут</th><th>QA (32294)</th><th>Обычный (32296)</th></tr>
+  <tr><td><a href="http://127.0.0.1:32294/winter-master-qa" target="_blank">/winter-master-qa</a></td><td class="ok">200 (проверено)</td><td class="ok">404 (проверено)</td></tr>
+  <tr><td><a href="http://127.0.0.1:32294/winter-master-qa/cinematics" target="_blank">/winter-master-qa/cinematics</a></td><td class="ok">200</td><td class="ok">404</td></tr>
+  <tr><td><a href="http://127.0.0.1:32294/winter-master-qa/equipment" target="_blank">/winter-master-qa/equipment</a></td><td class="ok">200</td><td class="ok">404</td></tr>
+  <tr><td><a href="http://127.0.0.1:32294/winter-master-qa/mechanics" target="_blank">/winter-master-qa/mechanics</a></td><td class="ok">200</td><td class="ok">404</td></tr>
+  <tr><td><a href="http://127.0.0.1:32294/winter-master-qa/rewards" target="_blank">/winter-master-qa/rewards</a></td><td class="ok">200</td><td class="ok">404</td></tr>
+  <tr><td><a href="http://127.0.0.1:32294/winter-master-qa/tactics" target="_blank">/winter-master-qa/tactics</a></td><td class="ok">200</td><td class="ok">404</td></tr>
+  <tr><td><a href="http://127.0.0.1:32294/winter-master-qa/tactics/inventory" target="_blank">/winter-master-qa/tactics/inventory</a></td><td class="ok">200</td><td class="ok">404</td></tr>
+</table>
+
+<h2>3. Достижение "Охотник за секретами" (0/8–8/8)</h2>
+<div class="card">
+  <p>Готовые synthetic аккаунты и сценарии: <a href="file:///E:/topprojects/FootballRace-Handoff/final-review/HUNTER.html" target="_blank">HUNTER.html</a> (переиспользовать).</p>
+  <ul>
+    <li>Проверить 9 состояний 0/8–8/8 (значок/прогресс/награда).</li>
+    <li>Реальная победа 1→2 через обычный игровой интерфейс (seeded аккаунт в HUNTER.html).</li>
+    <li>Реальная победа 7→8 через обычный игровой интерфейс / Santa (seeded аккаунт в HUNTER.html).</li>
+    <li>После закрытия результата финального испытания автоматически открывается ChristmasThiefCinema.</li>
+    <li>Однократная серверная выдача эксклюзивной ауры.</li>
+    <li>Повторный ручной просмотр сцены.</li>
+    <li>Перезагрузка до завершения просмотра (сцена должна остаться pending).</li>
+    <li>Перезагрузка после завершения просмотра (авто-повтор не должен появиться).</li>
+    <li>Две одновременно открытые вкладки — без двойной выдачи/гонок.</li>
+    <li>Поражение/КД/повтор — без ложной выдачи.</li>
+    <li>Экипировка/снятие ауры без перезагрузки.</li>
+  </ul>
+  <p class="warn">Автоматический браузерный прогон реальных 1→2 / 7→8 в этой сессии: NOT TESTED (мини-игры интерактивны; модель без зрения). Кодовый блокер chimneySanta auto-reward исправлен (onRewardUnlocked подключён). Требуется ручная приёмка владельцем по HUNTER.html.</p>
+</div>
+
+<h2>4. Оригинальные значки Secret Hunter</h2>
+<div class="card">
+  <p>Сравнение: <a href="./secret-hunter-badges-compare.html" target="_blank">secret-hunter-badges-compare.html</a></p>
+  <p>Файлы: <a href="./secret-hunter-badges/bronze.svg" target="_blank">bronze</a> · <a href="./secret-hunter-badges/silver.svg" target="_blank">silver</a> · <a href="./secret-hunter-badges/gold.svg" target="_blank">gold</a> · <a href="./secret-hunter-badges/diamond.svg" target="_blank">diamond</a></p>
+  <p class="warn">SHA-256 совпадает с registry/source. Художественное подтверждение — за владельцем. Замена/генерация не выполнялась.</p>
+</div>
+
+<h2>5. Эксклюзивная наградная сцена и аура</h2>
+<div class="card">
+  <ul>
+    <li>Сцена: <code>components/christmas-thief/ChristmasThiefCinema.tsx</code> (оригинал).</li>
+    <li>Аура: <code>christmas-thief</code> (эксклюзив, 7-й aura-слот).</li>
+    <li>Фикс масштаба карты: <code>components/christmas-thief/WinterMapAuras.tsx</code> (привязка к ширине токена, anchor у основания; шейдеры/материалы не менялись).</li>
+    <li>Проверить вручную: размер/позиция относительно фишки, не скрыта под DOM-токеном, zoom уровни, экипировка/снятие без reload.</li>
+  </ul>
+</div>
+
+<h2>6. Косметика (25 предметов) и QA-палитры</h2>
+<div class="card">
+  <p>Состав: 6 tokens + 6 dice + 6 trails + 7 auras = 25.</p>
+  <p>Map QA (32294): <a href="http://127.0.0.1:32294/?winter-cosmetics-qa=01" target="_blank">01</a> · <a href="http://127.0.0.1:32294/?winter-cosmetics-qa=02" target="_blank">02</a> · <a href="http://127.0.0.1:32294/?winter-cosmetics-qa=03" target="_blank">03</a> · <a href="http://127.0.0.1:32294/?winter-cosmetics-qa=04" target="_blank">04</a> · <a href="http://127.0.0.1:32294/?winter-cosmetics-qa=05" target="_blank">05</a> · <a href="http://127.0.0.1:32294/?winter-cosmetics-qa=06" target="_blank">06</a></p>
+  <p>QA: <a href="http://127.0.0.1:32294/winter-master-qa/equipment" target="_blank">/equipment</a> · <a href="http://127.0.0.1:32294/winter-master-qa/tactics/inventory" target="_blank">/tactics/inventory</a> · <a href="http://127.0.0.1:32294/winter-master-qa/cinematics" target="_blank">/cinematics</a></p>
+  <p class="warn">Автоматическая per-item браузерная матрица (модель/материалы/zoom/движение/2 игрока) не закрыта полностью в этой сессии. Требуется ручная визуальная приёмка владельца.</p>
+</div>
+
+<table>
+  <tr><th>Группа</th><th>ID</th><th>Технический статус</th><th>Визуально (владелец)</th></tr>
+  <tr><td>Token</td><td>token-01..06</td><td class="warn">PARTIAL (код/QA-палитры есть; per-item mount/zoom не подтверждён)</td><td>NOT TESTED</td></tr>
+  <tr><td>Dice</td><td>dice-absolute-zero/magma/emperor/matrix/christmas/singularity</td><td class="warn">PARTIAL (каталог/скины есть; бросок/модель/результат per-item не подтверждён)</td><td>NOT TESTED</td></tr>
+  <tr><td>Trail</td><td>trail-01..06</td><td class="warn">PARTIAL (map render есть; реальное движение/исчезновение per-item не подтверждено)</td><td>NOT TESTED</td></tr>
+  <tr><td>Aura</td><td>aura-01..06</td><td class="warn">PARTIAL (Aura61 render есть; per-item на карте не подтверждён)</td><td>NOT TESTED</td></tr>
+  <tr><td>Aura (exclusive)</td><td>christmas-thief</td><td class="warn">PARTIAL (server equip/scene wiring + scale fix; визуальный размер/перекрытие требует подтверждения владельца)</td><td>NOT TESTED</td></tr>
+</table>
+
+<h2>7. Два игрока / трейлы / движение</h2>
+<div class="card">
+  <ul>
+    <li>На зимней карте 32294 видно несколько токенов одновременно (проверено: 35 DOM token markers при QA palette 01) — база для визуальной проверки наложения.</li>
+    <li>Одновременные движущиеся трейлы двух игроков: NOT TESTED (нужен реальный игровой сценарий движения).</li>
+    <li>Кубики: загрузка модели перед броском, анимация, соответствие результата серверу — NOT TESTED автоматически.</li>
+  </ul>
+</div>
+
+<h2>8. Документы / артефакты</h2>
+<ul>
+  <li><a href="../../OPENCODE_STAGE_01_REPORT.md" target="_blank">OPENCODE_STAGE_01_REPORT.md</a></li>
+  <li><a href="../../PERSONALIZATION_ART_HANDOFF.md" target="_blank">PERSONALIZATION_ART_HANDOFF.md</a></li>
+  <li><a href="./browser-smoke.json" target="_blank">browser-smoke.json</a></li>
+  <li><a href="./32296-winter-map-smoke.jpg" target="_blank">32296 screenshot</a> · <a href="./32294-winter-map-smoke.jpg" target="_blank">32294 screenshot</a></li>
+</ul>
+
+<p class="muted">Stage 02 не начат. Экономика/обычные паки/утверждённые правила не менялись.</p>
+
+  <h2>VFX adaptive (Stage 01 technical)</h2>
+  <ul>
+    <li>Exclusive aura uses existing readability profile (no second scaling mechanism). Scale = token width * profile.auraScale, max cap 1.18.</li>
+    <li>Tuning file: <code>components/vfx-readability/profile.ts</code> (<code>MAP_AURA_READABILITY_TUNING</code>).</li>
+    <li>Measurements: <a href="aura-adaptive-measurements.json">aura-adaptive-measurements.json</a></li>
+    <li>Smoke screenshots: <a href="disabled-webgl-32296.png">disabled-webgl-32296</a>, <a href="enabled-webgl-32296.png">enabled-webgl-32296</a>, <a href="aura-qa-desktop.png">aura-qa-desktop</a></li>
+    <li>Art quality is for owner/Shmakadek acceptance only.</li>
+  </ul>
+</body>
+</html>

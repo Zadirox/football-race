@@ -1,0 +1,477 @@
+/* FootballRace V6 · Полуночный кубок · presentation only.
+   Document flag is owned by the demo shell; no changes to timing, ARIA, hit boxes or data. */
+:root[data-v6-trials="true"] .fr-trial-dialog{
+ --cup-ice:#edf5fa;--cup-silver:#b9cfdd;--cup-brass:#e9cea2;--cup-line:#abc8dc62;
+ color:var(--cup-ice);background:#091522;border-color:#95b9d274;border-radius:12px;
+ box-shadow:0 24px 80px #02070ce6,0 0 0 4px #a5c1d31a,inset 0 1px #e6f4ff4d;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog::backdrop{background:#050a14db}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-bar{
+ background:linear-gradient(180deg,#223448,#101e2d);border-bottom-color:#b0d1e364;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-bar-title>svg{
+ box-sizing:content-box;padding:4px;color:#dcebf5;background:#0b1521;
+ border:1px solid #90b8d56b;border-radius:4px;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-bar #fr-trial-title{color:#f3f7fa}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-eyebrow{color:var(--cup-silver);font-size:.67rem}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-clock{
+ background:#080f1c;border-color:#92acbf7e;border-radius:5px;min-width:86px;padding-inline:9px;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-clock b{color:#ebf9ff;font-variant-numeric:tabular-nums}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-clock b[data-low]{color:#ffb49d}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-clock i{background:#b4dcf0}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-clock span{color:#b9cedd}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-hud{color:#adc7d9}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-hud [data-t2-hud]{color:#cbdde9}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-primary{
+ color:#132030;border:1px solid #fbebcd;border-radius:5px;
+ background:linear-gradient(#f9e4bb,#d8b27f);box-shadow:inset 0 1px #fff5df,0 2px 6px #000b;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog :is(.ft2-close,.ft2-secondary){
+ color:#e7f2fa;background:#122233;border-color:#9bbbd375;border-radius:5px;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog :is(.ft2-close,.ft2-secondary):hover{background:#243a4d}
+:root[data-v6-trials="true"] .fr-trial-dialog :is(button,summary):focus-visible{
+ outline-color:#b5edff;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-playfoot{
+ color:#b9cfdd;border-color:#abc8dc2d;background:#0c1a28;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-goal{
+ border:0;border-left:3px solid #d5b78d;border-radius:0;background:#182a3b;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-goal>span{color:#f1d9ad}
+
+/* 01 · Physical evidence on a single warm desk; variation by fixture position,
+   never by correct answer, symbol or evidence type. Keep original colour id/memory grid. */
+:root[data-v6-trials="true"] .trial-grinch .memory-study-file{
+ background:
+   radial-gradient(ellipse at 42% 33%,#d1a06945 0,transparent 58%),
+   linear-gradient(120deg,#201716b0,#2c1f17b0 55%,#111b24ed),
+   var(--memory-desk) center/cover;
+ border-radius:4px;border-color:#d6ad797c;box-shadow:inset 0 1px #ffdfa469,inset 0 0 30px #110c11;
+}
+:root[data-v6-trials="true"] .trial-grinch .memory-study-file .memory-clues{
+ border:1px solid #e8c99a61;border-radius:3px;padding:8px;gap:8px;
+ background:
+   radial-gradient(ellipse at 23% 12%,#9f805247,transparent 74%),
+   repeating-linear-gradient(3deg,#1d181d2b 0 1px,transparent 2px 5px),
+   linear-gradient(135deg,#402c20d7,#201b20eb);
+ box-shadow:inset 0 8px 13px #130a14be,0 4px 12px #08080bbd;
+}
+:root[data-v6-trials="true"] .trial-grinch .memory-study-file .memory-clues li{
+ min-height:103px;padding:5px 2px 7px;border-radius:2px;border-color:#c5a27e40;
+ background:radial-gradient(ellipse at 50% 46%,#edbb7830,transparent 71%),linear-gradient(147deg,#72523778,#3f2a22a1);
+ box-shadow:inset 0 1px #f7ddb63d,inset 0 -2px #1c1114a1;
+}
+:root[data-v6-trials="true"] .trial-grinch .memory-study-file .memory-evidence{
+ filter:hue-rotate(var(--sprite-hue,0deg)) drop-shadow(2px 7px 4px #10080cdc);
+}
+/* Legacy bare-clue colors must not override ink on the light paper tags. */
+:root[data-v6-trials="true"] .trial-grinch .memory-clues b:not(.memory-tag > *){
+ color:#fff3dc;font-size:clamp(.65rem,1.3vw,.84rem);text-shadow:0 1px 3px #100a0a;
+}
+:root[data-v6-trials="true"] .trial-grinch .memory-clues small:not(.memory-tag > *){color:#eed0a6}
+:root[data-v6-trials="true"] .trial-grinch .memory-study-file .memory-focus span{
+ color:#f8e6c6;background:#221a15c4;border-color:#d5a86279;
+}
+:root[data-v6-trials="true"] .trial-grinch .memory-interview{
+ background:repeating-linear-gradient(0deg,#eacc9c16 0 1px,transparent 1px 24px),linear-gradient(130deg,#342926,#182532);
+ border-radius:4px;border-color:#c6a57971;box-shadow:inset 4px 0 #b894639e;
+}
+:root[data-v6-trials="true"] .trial-grinch .memory-choice{min-height:44px;background:#1f2936}
+
+/* 02 · Local race-lane signals. Only visuals: leave .sn-target and warning position untouched. */
+:root[data-v6-trials="true"] .trial-snowman .sn-shell{
+ --sn-line:#92c6de66;background:linear-gradient(140deg,#142a42,#0f1b2b 68%);
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-head{padding-bottom:.55rem}
+:root[data-v6-trials="true"] .trial-snowman .sn-arena{
+ border-color:#abcfe78f;box-shadow:inset 0 0 0 2px #081727,0 7px 15px #0307098a;
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-corridor i{
+ background:linear-gradient(0deg,#112635d4,#4d849c33 53%,transparent);
+ border-left-color:#bde8fc7c;border-bottom-color:#91bad87d;
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-corridor i.is-player{
+ background:repeating-linear-gradient(90deg,transparent 0 14px,#a8d7e81e 15px 16px,transparent 17px 30px),linear-gradient(0deg,#16465bdd,#6bcbd94b 48%,transparent);
+ border-bottom:3px solid #c3f6ff;
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-marker b{
+ background:#173952;border-color:#ecfcff;box-shadow:0 0 0 3px #1d5b74,0 0 13px 3px #a4efff;
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-marker small{
+ font-size:10px;line-height:1;text-shadow:0 1px 2px #000,0 0 4px #000;
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-danger::before{
+ opacity:.8;background:repeating-linear-gradient(130deg,transparent 0 7px,#ffe3a7 8px 9px,transparent 11px 20px);
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-lane{
+ min-height:44px;border-radius:4px;box-shadow:inset 0 1px #dceff52b;
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-fx[data-kind="hit"]::after{
+ content:"";position:absolute;inset:-10px;width:20px;height:20px;border:2px solid #e3fbff;
+ border-radius:50%;box-shadow:0 0 4px #bbecff;opacity:0;pointer-events:none;
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-fx[data-kind="hit"][data-flare="1"]::after{animation:cup-ice-ring-a .24s ease-out both}
+:root[data-v6-trials="true"] .trial-snowman .sn-fx[data-kind="hit"][data-flare="0"]::after{animation:cup-ice-ring-b .24s ease-out both}
+@keyframes cup-ice-ring-a{from{transform:scale(.7);opacity:.85}to{transform:scale(1.7);opacity:0}}
+@keyframes cup-ice-ring-b{from{transform:scale(.7);opacity:.85}to{transform:scale(1.7);opacity:0}}
+
+/* 03 · Safe + analysis folio. Face shading (not geometry) makes the roller feel cylindrical. */
+:root[data-v6-trials="true"] .trial-gift .fr-gift-panel{
+ background:radial-gradient(ellipse at 23% 40%,#944b3f4d,transparent 46%),linear-gradient(128deg,#332128,#181e30 70%);
+ border-color:#d1a98085;
+}
+:root[data-v6-trials="true"] .trial-gift .fr-gift-safe{
+ isolation:isolate;filter:none;background:radial-gradient(ellipse at 49% 89%,#dbb48442 0,transparent 59%);
+}
+:root[data-v6-trials="true"] .trial-gift .fr-gift-safe::after{
+ content:"";position:absolute;inset:auto 10% 3% 10%;height:13%;z-index:-1;
+ background:radial-gradient(ellipse at center,#07070ee8 0%,transparent 73%);pointer-events:none;
+}
+:root[data-v6-trials="true"] .trial-gift .fr-drum-tape{
+ background:linear-gradient(180deg,#0b0c13 0%,#302020 24%,#985b33 45%,#573923 61%,#130e11 100%);
+ color:#fff0c9;border-inline-color:#fbcb7c99;box-shadow:inset 0 0 5px #0f090b;
+}
+:root[data-v6-trials="true"] .trial-gift .fr-drum-face[aria-pressed=true]::after{
+ border-block-color:#ffe8b7;box-shadow:0 0 9px #f9cb8370;
+}
+:root[data-v6-trials="true"] .trial-gift .fr-clue-card{
+ border-radius:3px;border-color:#d2a97681;box-shadow:inset 3px 0 #c6a16c68,0 6px 15px #08090f8a;
+ background:repeating-linear-gradient(0deg,#fad79f0c 0 1px,transparent 1px 23px),#151e2f;
+}
+:root[data-v6-trials="true"] .trial-gift .fr-clue-head{color:#ffe7bd;background:#303342}
+:root[data-v6-trials="true"] .trial-gift .fr-gift-method .fr-puzzle-buttons .featured{min-height:44px}
+:root[data-v6-trials="true"] .trial-gift .fr-gift-method:has([data-do="confirm"]) .fr-clue-card{
+ box-shadow:inset 3px 0 #f1c078,0 0 0 1px #edc38a32;
+}
+
+/* 04 · Live broadcast: protect the faces and reveal the existing arena rather than qualifying it as scenery. */
+:root[data-v6-trials="true"] .trial-fan .ft-stadium{
+ --ft-color:#c5efff;--ft-text:#bccfdf;--ft-ice:#f1f8fd;--ft-line:#99c3e16a;--ft-ground:#0b1c2b;--ft-rgb:100,174,205;
+ border-radius:4px;
+}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-horizon{opacity:.94;background-position:0 0,center 17%}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-ticker{
+ background:linear-gradient(90deg,#14394f,#101d31 63%);border-top:2px solid #b5dbef;border-bottom-color:#83b4cd;
+}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-score{
+ background:linear-gradient(90deg,#102439e6,#14263844 55%,#0a1427c9);
+}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-round{background:linear-gradient(180deg,#0c19293f,#091a29d9 61%)}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-hints{gap:4px}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-hint{
+ border:0;border-top:2px solid #a6d8eb91;border-radius:0;background:#112435e8;
+}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-card{
+ border-color:#a9c5de96;border-radius:3px;background:#111f2f;padding:3px;box-shadow:0 10px 20px #0009;
+}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-card .ft-photo{border-radius:1px}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-card-name{
+ background:linear-gradient(110deg,#233b51,#111e31);letter-spacing:.015em;
+}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-card:not(:disabled):hover{border-color:#d5efff;box-shadow:0 0 0 2px #c5eeff55,0 8px 16px #02080c}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-card:not(:disabled):active{transform:translateY(1px)}
+
+/* 05 · Model railway: the darker raised bank is separate from the operational rails. */
+:root[data-v6-trials="true"] .trial-passenger :is(.memory-study-ticket,.memory-recall-ticket){
+ background:radial-gradient(ellipse at 28% -4%,#295060a3,transparent 53%),linear-gradient(140deg,#202632,#162130 69%,#141925);
+ border-radius:4px;border-color:#c9af8a8e;
+}
+:root[data-v6-trials="true"] .trial-passenger :is(.memory-rail,.memory-route-picked){
+ border:1px solid #b9a1847e;border-radius:3px;
+ background:
+   radial-gradient(ellipse at 38% 30%,#bb895c5e,transparent 68%),
+   repeating-linear-gradient(90deg,transparent 0 15px,#bc987b28 16px 21px) center 62%/100% 16px no-repeat,
+   linear-gradient(140deg,#362831,#1c2531);
+ box-shadow:inset 0 5px 14px #0b111abd;
+}
+:root[data-v6-trials="true"] .trial-passenger .memory-route-picked{border-bottom:3px double #cda479b0}
+:root[data-v6-trials="true"] .trial-passenger .memory-rail::before{border-color:#e8c69b;opacity:.94}
+:root[data-v6-trials="true"] .trial-passenger .memory-empty{background:#121c2996;border-color:#b996737e}
+:root[data-v6-trials="true"] .trial-passenger :is(.memory-pick,.memory-wagon[aria-pressed=true]){
+ background:#3a312f;border-color:#e2c495;box-shadow:inset 0 0 0 1px #e2c49570;
+}
+:root[data-v6-trials="true"] .trial-passenger .memory-candidate{
+ background:linear-gradient(0deg,#101d2d 0 24%,#223444 25%,#243948 74%,#203040);
+ border-color:#99bed08c;border-radius:3px;
+}
+:root[data-v6-trials="true"] .trial-passenger .memory-candidate[aria-pressed=true]{
+ border-style:dashed;background:#17242d;box-shadow:none;
+}
+:root[data-v6-trials="true"] .trial-passenger .memory-candidate:not([aria-disabled=true]):is(:hover,:focus-visible){
+ box-shadow:inset 0 -3px #d0e5e9,0 3px 7px #060e15;border-color:#d0e5e9;
+}
+:root[data-v6-trials="true"] .trial-passenger .memory-guide{color:#e6d9c0}
+
+/* 06 · Recessed ice-metal altar, readable rune at its first authored frame. No timer changes. */
+:root[data-v6-trials="true"] .trial-magic .mg-temple{
+ --accent2:#c6dfed;background:
+   radial-gradient(ellipse at 27% 28%,#4a659b51,transparent 53%),
+   repeating-linear-gradient(105deg,#afc3d509 0 1px,transparent 2px 26px),#111c31;
+ border-color:#abc6daaf;
+}
+:root[data-v6-trials="true"] .trial-magic .mg-chamber{
+ background:radial-gradient(ellipse at 28% 47%,#44818d39 0,transparent 57%);
+}
+:root[data-v6-trials="true"] .trial-magic .mg-wheel{
+ border:2px solid #a4c9d7a1;background:radial-gradient(ellipse at 48% 40%,#151f37 0 39%,#366971a8 50%,#283e57 61%,#b4d3e6bc 67%,#263349 68%,#132534 73%);
+}
+:root[data-v6-trials="true"] .trial-magic .mg-wheel::before{
+ border:2px solid #a2ccdb88;box-shadow:inset 0 0 3px #d1f6ff,0 2px 5px #01101c;
+}
+:root[data-v6-trials="true"] .trial-magic .mg-temple[data-phase=show] .mg-wheel{
+ border-color:color-mix(in srgb,var(--beam) 74%,white);
+ box-shadow:0 9px 22px #030b18,inset 0 0 20px var(--beam),0 0 28px color-mix(in srgb,var(--beam) 68%,transparent);
+}
+:root[data-v6-trials="true"] .trial-magic .mg-sigil .mg-artifact{
+ filter:drop-shadow(0 5px 5px #020714) drop-shadow(0 0 12px color-mix(in srgb,var(--rune) 72%,transparent));
+}
+:root[data-v6-trials="true"] .trial-magic .mg-rune{
+ border-color:#92b6d480;background:radial-gradient(ellipse at 50% 51%,#49758a64,transparent 68%),linear-gradient(145deg,#2c435a,#17283c 66%);
+}
+:root[data-v6-trials="true"] .trial-magic .mg-rune[aria-disabled=false]:is(:focus-visible,:hover){
+ border-color:var(--rune);box-shadow:inset 0 -3px var(--rune),inset 0 0 18px color-mix(in srgb,var(--rune) 20%,transparent);
+}
+:root[data-v6-trials="true"] .trial-magic .mg-progress .live{outline:2px solid #c5f8ff;outline-offset:1px}
+
+/* 07 · Section cut through brick: warm interior, cold exit; keep the six-by-six grid unchanged. */
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-panel{
+ background:radial-gradient(ellipse at 31% 83%,#a3593a39,transparent 49%),linear-gradient(#222332,#101a2b 49%,#29202a);
+ border-color:#be997c85;
+}
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-masonry{
+ background:
+   linear-gradient(90deg,#18122244,#d6976270 7%,transparent 13% 86%,#d6976270 93%,#18122244),
+   repeating-linear-gradient(0deg,#4a3339 0 2px,#7d4d47 2px 9px,#986551 9px 10px,#684442 10px 15px);
+}
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-grid{
+ border-color:#b37c5fa6;border-top-color:#bd987d;box-shadow:inset 0 8px 24px #100e18fd,0 0 0 2px #362030;
+ background:radial-gradient(ellipse at 49% 91%,#bf64393d,transparent 69%),conic-gradient(#281e29 25%,#37272c 0 50%,#281e29 0 75%,#37272c 0) 0 0/33.333% 33.333%;
+}
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-grid .fr-santa-piece.is-picked{
+ outline:2px solid #e3f7fd;outline-offset:-1px;box-shadow:inset 0 0 13px #bde8ff59,0 4px 8px #170f19;
+}
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-piece.is-picked .fr-santa-axis{
+ background:#d7eef6;color:#122733;
+}
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-exit{
+ color:#142a39;background:linear-gradient(#f1f6f7,#a8d3e2);border-color:#d8f6ff;
+ box-shadow:0 -4px 12px #b9ebfd52;
+}
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-tools{
+ background:linear-gradient(147deg,#26394a,#142132);border-color:#a8bfd182;border-radius:4px;
+}
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-tools p{color:#d5dde5}
+
+/* 08 · An analyst's club, not the live show. Desk paper, pinned transfers and magnetic timeline. */
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker{
+ --ft-color:#efd3a7;--ft-ice:#fff0dc;--ft-text:#e0c8b8;--ft-line:#d4a87573;--ft-ground:#1d212c;--ft-rgb:160,101,69;
+ border-radius:4px;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker .ft-ticker{
+ background:linear-gradient(90deg,#473126,#272631 78%);border-top:2px solid #ccae79;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker .ft-round{
+ background:repeating-linear-gradient(0deg,#dfba8e0b 0 1px,transparent 2px 23px),linear-gradient(120deg,#292431ec,#1b2533d4);
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker :is(.ft-club,.ft-chain-node,.ft-id-strip){
+ border-radius:3px;background:linear-gradient(180deg,#534035,#312931);
+ color:#fff2dc;border-color:#d5b38087;box-shadow:inset 0 1px #e8cfaa3d,0 3px 5px #01060c6b;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker button.ft-club{min-height:44px}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker .ft-order div{
+ border-top:2px solid #cda779;background:
+ repeating-linear-gradient(135deg,transparent 0 9px,#e6c9a317 9px 10px),#151f2c;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker .ft-order div.is-filled{
+ background:#48382c;box-shadow:inset 3px 0 #e4c18c;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker [data-ft-kind="transfer"] .ft-chain{
+ padding:8px 5px;border-block:1px solid #cfa9775c;
+ background:repeating-linear-gradient(90deg,#c7a57615 0 1px,transparent 1px 35px),#101a2988;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker [data-ft-kind="match"] .ft-match-row{
+ padding:4px 0;border-bottom:1px solid #e6bb9150;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker [data-ft-kind="odd"] .ft-card{
+ border-top:2px solid #cfb17d;border-radius:3px;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker [data-ft-kind="cross"] .ft-requirements{
+ border-left:3px solid #e6bf89;background:#1a2938;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker button.ft-club[aria-pressed=true]{
+ background:#46505a;box-shadow:inset 0 -3px #f4d9af;border-color:#f4d9af;
+}
+
+/* Finish: embossed silver/brass medal and flat match report rather than another nested dashboard.
+   Style existing terminal-only content: do not mint/add any answer, hint or result information. */
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-result-bg::before{
+ background:linear-gradient(0deg,#081422 5%,#132037ee 46%,#101a2fa3 74%,#0b15257a);
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-result .ft2-medal{
+ border:2px solid #b9d0df;color:#dbe9f5;
+ background:radial-gradient(circle,#3c5270 0%,#23374d 58%,#15263c 72%);box-shadow:inset 0 0 0 5px #7596ab75,0 7px 20px #010716a6;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-win .ft2-medal{
+ border-color:#f4dcab;color:#fff4d8;
+ background:radial-gradient(circle,#654c31 0%,#392d29 60%,#1d222f 74%);
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .ft2-score{border-radius:3px;background:#142437;border-color:#94b4cc7c}
+:root[data-v6-trials="true"] .fr-trial-dialog :is(.r53-header,.r53-summary,.r53-block,.r53-answer,.r53-q-head){
+ border-radius:4px;border-color:#9cbad485;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .r53-content .r53-block{
+ background:#132235;border-color:#88a6bf6e;box-shadow:inset 2px 0 #9fbccc43;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .r53-content .r53-answer-correct{border-left:3px solid #bde7d3}
+
+@media(max-width:600px){
+ :root[data-v6-trials="true"] .fr-trial-dialog .ft2-bar-title>svg{padding:2px}
+ :root[data-v6-trials="true"] .fr-trial-dialog .ft2-clock{min-width:64px;padding-inline:4px}
+ :root[data-v6-trials="true"] .fr-trial-dialog .ft2-eyebrow{font-size:.57rem}
+ :root[data-v6-trials="true"] .trial-grinch .memory-study-file .memory-clues{gap:4px;padding:3px}
+ :root[data-v6-trials="true"] .trial-grinch .memory-study-file .memory-clues li{min-height:83px}
+ :root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker [data-ft-kind="match"] button.ft-club{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ :root[data-v6-trials="true"] .trial-snowman .sn-fx[data-kind="hit"]::after{animation:none}
+}
+:root[data-v6-trials="true"][data-reduce="true"] .trial-snowman .sn-fx[data-kind="hit"]::after,
+:root[data-v6-trials="true"] .fr-trial-quiet .sn-fx[data-kind="hit"]::after{animation:none}
+
+/* V6 scene pass: physical objects on the playing surface, not nested UI cards.
+   Film cues remain behind information and preserve live input and timers. */
+:root[data-v6-trials="true"] .trial-grinch .memory-study-file{
+ background:
+   radial-gradient(ellipse at 42% 15%,#f1be7248 0,transparent 58%),
+   linear-gradient(120deg,#171311ae,#50382795 55%,#111b24e2),
+   var(--memory-desk) center/cover;
+}
+:root[data-v6-trials="true"] .trial-grinch .memory-study-file .memory-clues{
+ background:
+   radial-gradient(ellipse at 44% 15%,#ad875448,transparent 70%),
+   repeating-linear-gradient(3deg,#1d181d2b 0 1px,transparent 2px 6px),
+   linear-gradient(135deg,#402c20d7,#201b20eb);
+ border-color:#c49c64aa;border-width:2px;
+}
+:root[data-v6-trials="true"] .trial-grinch .memory-study-file .memory-clues li{
+ /* Broad uniform tray cells let left/right/above/below remain unambiguous. */
+ border-color:#bc91654e;background:radial-gradient(ellipse at 50% 77%,#180f1276,transparent 66%),linear-gradient(155deg,#78533755,#33201d5a);
+}
+:root[data-v6-trials="true"] .trial-grinch .memory-study-file .memory-evidence{
+ max-height:72px;width:min(92%,122px);
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-danger{
+ box-shadow:inset 1px 0 #ffd2a9c5,inset -1px 0 #ffd2a9c5;
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-corridor i.is-player::after{
+ content:"";display:block;width:10px;height:7px;margin:5px auto 0;
+ background:#d0f8ff;clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.85;
+}
+:root[data-v6-trials="true"] .trial-snowman .sn-lane[aria-pressed=true]{
+ border-bottom:3px solid #e1fbff;color:#e3fbff;
+}
+:root[data-v6-trials="true"] .trial-gift .fr-gift-safe{
+ background:
+   radial-gradient(ellipse at 43% 17%,#ffd1a649 0%,transparent 53%),
+   radial-gradient(ellipse at 50% 87%,#dbb48442 0%,transparent 64%);
+}
+:root[data-v6-trials="true"] .trial-gift .fr-drum-control:not(:disabled):active{
+ background:#e9c585;color:#302120;
+}
+:root[data-v6-trials="true"] .trial-gift .fr-clue-card{
+ background:
+   radial-gradient(circle at 5px 5px,#dfb478 0 1px,#60422d 2px,transparent 3px) 2px 2px/100% 100% no-repeat,
+   repeating-linear-gradient(0deg,#fad79f0c 0 1px,transparent 1px 23px),#151e2f;
+}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-progress i.current{
+ outline:0;border-bottom:3px solid #d5faff;
+ background:#749ebd;
+}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-progress i.recorded{background:#5b829f}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-card.chosen{
+ border-color:#f0dcad;box-shadow:inset 0 0 0 1px #fff3d4,0 5px 8px #000b;
+}
+:root[data-v6-trials="true"] .trial-fan .ft-stadium .ft-card.chosen .ft-letter{
+ color:#1e2b36;background:#f1dfb8;
+}
+:root[data-v6-trials="true"] .trial-passenger .memory-route-picked{
+ background:
+   linear-gradient(#e9c797bb,#e9c797bb) center 40%/96% 1px no-repeat,
+   linear-gradient(#b98b5aba,#b98b5aba) center 67%/96% 2px no-repeat,
+   repeating-linear-gradient(90deg,transparent 0 14px,#dbb58960 14px 19px,transparent 20px 25px) center 51%/98% 43% no-repeat,
+   linear-gradient(155deg,#3b3339,#212733);
+}
+:root[data-v6-trials="true"] .trial-passenger .memory-route-picked>button{
+ background:radial-gradient(ellipse at 48% 63%,#a9885c41,transparent 76%),#252e3d;
+ border-bottom:3px solid #e0be94;
+}
+:root[data-v6-trials="true"] .trial-passenger .memory-rail .memory-station-art{
+ filter:hue-rotate(var(--sprite-hue,0deg)) drop-shadow(2px 6px 3px #100c14);
+}
+:root[data-v6-trials="true"] .trial-magic .mg-chamber{
+ background:
+  radial-gradient(ellipse at 28% 80%,#60bbc645,transparent 25%),
+  radial-gradient(ellipse at 31% 44%,#54828e50 0,transparent 55%),
+  linear-gradient(92deg,#101d3307,#101a2d21 61%,#14162e);
+}
+:root[data-v6-trials="true"] .trial-magic .mg-chamber::after{
+ inset:auto 0 0;height:45%;opacity:.9;transform:none;
+ background:
+   repeating-conic-gradient(from 25deg at 29% -18%,transparent 0 13deg,#c1d9e519 13deg 13.6deg,transparent 13.6deg 27deg),
+   repeating-linear-gradient(0deg,transparent 0 19px,#abccdd17 19px 20px),
+   linear-gradient(180deg,transparent,#0b182cbb);
+ mask-image:linear-gradient(transparent,#000);
+}
+:root[data-v6-trials="true"] .trial-magic .mg-temple[data-phase=show] .mg-crystals i{
+ opacity:1;
+}
+:root[data-v6-trials="true"] .trial-magic .mg-temple[data-phase=show] .mg-wheel::after{
+ content:"";position:absolute;inset:-10%;border-radius:50%;
+ border:1px solid color-mix(in srgb,var(--beam) 42%,transparent);
+ box-shadow:0 0 8px color-mix(in srgb,var(--beam) 27%,transparent);pointer-events:none;
+}
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-masonry{
+ background:
+  linear-gradient(90deg,#18122244,#d6976270 7%,transparent 13% 86%,#d6976270 93%,#18122244),
+  repeating-linear-gradient(90deg,transparent 0 29px,#291f26ae 29px 30px,transparent 30px 59px) 0 2px/100% 32px,
+  repeating-linear-gradient(90deg,transparent 0 29px,#281d25ae 29px 30px,transparent 30px 59px) 28px 17px/100% 32px,
+  repeating-linear-gradient(0deg,#433035 0 2px,#7b514b 2px 8px,#986551 8px 9px,#785049 9px 16px);
+}
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-gridbox{
+ /* The existing collision grid and object boxes are untouched. */
+ filter:drop-shadow(0 11px 9px #08080ca2);
+}
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-grid .fr-santa-piece.is-dragging .fr-santa-token img{
+ filter:drop-shadow(0 6px 4px #0f0b15);
+}
+:root[data-v6-trials="true"] .trial-chimneySanta .fr-santa-slides button:not(:disabled):active{
+ background:#bedbe6;color:#102031;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker [data-ft-kind="transfer"] .ft-chain-node i{
+ color:#151f2c;background:#d8b484;border-radius:50%;padding:5px;line-height:1;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker [data-ft-kind="order"] .ft-order div em{
+ color:#e4c69e;font-family:ui-monospace,monospace;text-shadow:0 1px #0a1019;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker [data-ft-kind="match"] .ft-match-row>i.is-linked{
+ background:#ead1ac;box-shadow:0 0 6px #ebceab5c;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker [data-ft-kind="odd"] .ft-archive{
+ border-color:#d4a87592;border-inline:none;border-radius:0;background:#312c33;
+}
+:root[data-v6-trials="true"] .trial-manholeUltra .ft-bunker [data-ft-kind="cross"] .ft-requirements{
+ background:repeating-linear-gradient(0deg,#93b2c51d 0 1px,transparent 1px 17px),#1a2938;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .r53-header{
+ background:linear-gradient(170deg,#26394a,#142132);border-bottom-color:#b3ccdf7e;
+}
+:root[data-v6-trials="true"] .fr-trial-dialog .r53-content .r53-stats>div{
+ background:#1b3043;border-color:#789bb6a6;border-top:2px solid #9dbdd4aa;border-radius:3px;
+}
+@media (max-width:600px){
+ :root[data-v6-trials="true"] .trial-grinch .memory-study-file .memory-evidence{max-height:46px}
+}

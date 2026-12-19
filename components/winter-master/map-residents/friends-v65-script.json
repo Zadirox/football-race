@@ -1,0 +1,575 @@
+[
+    {
+        "id": "screenshot",
+        "title": "Не закрывай",
+        "cast": [
+            "malder",
+            "proxy",
+            "serge"
+        ],
+        "beats": [
+            [
+                "malder",
+                "Point",
+                "Не закрывай счёт. Я скрин делаю.",
+                0.18
+            ],
+            [
+                "proxy",
+                "Phone",
+                "Уже закрыл.",
+                0.55
+            ],
+            [
+                "malder",
+                "Idle",
+                "Бля.",
+                0.3
+            ],
+            [
+                "serge",
+                "Nod",
+                "У меня есть. Тут ноль.",
+                0.18
+            ],
+            [
+                "malder",
+                "Gesture",
+                "Это ТВОЙ счёт!",
+                0.32
+            ]
+        ]
+    },
+    {
+        "id": "steam",
+        "title": "Кастрюля",
+        "cast": [
+            "fazzy",
+            "klyk"
+        ],
+        "beats": [
+            [
+                "fazzy",
+                "Point",
+                "Они опять лезут через горы. Щас я их…",
+                0.15
+            ],
+            [
+                "klyk",
+                "Nod",
+                "Фаззи. У тебя шипит.",
+                0.26,
+                "v65-steam"
+            ],
+            [
+                "fazzy",
+                "Idle",
+                "Это картошка. Погоди.",
+                1.05
+            ],
+            [
+                "fazzy",
+                "Eat",
+                null,
+                0,
+                "bottle"
+            ],
+            [
+                "fazzy",
+                "Idle",
+                "Бля, выкипела.",
+                0.3
+            ]
+        ]
+    },
+    {
+        "id": "muted",
+        "title": "Алло",
+        "cast": [
+            "klyk",
+            "malder",
+            "serge"
+        ],
+        "beats": [
+            [
+                "klyk",
+                "Phone",
+                null,
+                0,
+                "mute"
+            ],
+            [
+                "klyk",
+                "Phone",
+                null,
+                0.64
+            ],
+            [
+                "malder",
+                "Nod",
+                "Он губами матерится.",
+                0.38
+            ],
+            [
+                "serge",
+                "Point",
+                "Громче, чемпион.",
+                0.57
+            ],
+            [
+                "klyk",
+                "Nod",
+                null,
+                0.14,
+                "mute"
+            ],
+            [
+                "klyk",
+                "Gesture",
+                "Блять, где кнопка?",
+                0.25
+            ]
+        ]
+    },
+    {
+        "id": "delivery",
+        "title": "У двери",
+        "cast": [
+            "serge",
+            "proxy"
+        ],
+        "beats": [
+            [
+                "serge",
+                "Phone",
+                null,
+                0.62,
+                "delivery"
+            ],
+            [
+                "proxy",
+                "Idle",
+                "Если это еда, я не буду.",
+                0.95
+            ],
+            [
+                "serge",
+                "Phone",
+                "Я ещё дверь не открыл.",
+                1.08
+            ],
+            [
+                "proxy",
+                "Nod",
+                "А чем пахнет?",
+                0.3
+            ]
+        ]
+    },
+    {
+        "id": "ready",
+        "title": "Готовность",
+        "cast": [
+            "proxy",
+            "malder",
+            "fazzy"
+        ],
+        "beats": [
+            [
+                "proxy",
+                "Phone",
+                "Го. Я готов.",
+                0.15
+            ],
+            [
+                "malder",
+                "Point",
+                "Нажми уже.",
+                0.26
+            ],
+            [
+                "proxy",
+                "Idle",
+                null,
+                0.85
+            ],
+            [
+                "fazzy",
+                "Nod",
+                "Он игру запустил вообще?",
+                0.4
+            ],
+            [
+                "proxy",
+                "Gesture",
+                "Да я комп включаю.",
+                0.35
+            ]
+        ]
+    },
+    {
+        "id": "stillness",
+        "title": "Проверка звука",
+        "cast": [
+            "klyk",
+            "proxy"
+        ],
+        "beats": [
+            [
+                "klyk",
+                "Phone",
+                null,
+                0.8,
+                "phone"
+            ],
+            [
+                "proxy",
+                "Nod",
+                "У меня?",
+                0.28
+            ],
+            [
+                "klyk",
+                "Idle",
+                null,
+                0.8
+            ],
+            [
+                "proxy",
+                "Phone",
+                "Я сам себе пишу?",
+                0.5
+            ],
+            [
+                "klyk",
+                "Phone",
+                null,
+                0,
+                "mute"
+            ]
+        ]
+    },
+    {
+        "id": "ice",
+        "title": "Не смотри",
+        "cast": [
+            "serge",
+            "fazzy"
+        ],
+        "beats": [
+            [
+                "serge",
+                "Skate",
+                null,
+                0.45,
+                "skate"
+            ],
+            [
+                "fazzy",
+                "Idle",
+                "Я не смотрю.",
+                0.12
+            ],
+            [
+                "serge",
+                "Skate",
+                null,
+                0.85,
+                "skate"
+            ],
+            [
+                "serge",
+                "Gesture",
+                "Да отойди от борта!",
+                0.45
+            ],
+            [
+                "fazzy",
+                "Point",
+                "Это стол.",
+                0.36
+            ]
+        ]
+    },
+    {
+        "id": "string",
+        "title": "Одна нота",
+        "cast": [
+            "malder",
+            "klyk",
+            "serge"
+        ],
+        "beats": [
+            [
+                "malder",
+                "Strum",
+                null,
+                0.9,
+                "v65-guitar-tick"
+            ],
+            [
+                "serge",
+                "Idle",
+                "Я подумал, меня убили!",
+                0.45
+            ],
+            [
+                "malder",
+                "Strum",
+                null,
+                0.9,
+                "v65-guitar-tick"
+            ],
+            [
+                "klyk",
+                "Nod",
+                "Щас убьют.",
+                0.46
+            ],
+            [
+                "malder",
+                "Idle",
+                null,
+                0.62
+            ]
+        ]
+    },
+    {
+        "id": "scouting",
+        "title": "Тихо",
+        "cast": [
+            "proxy",
+            "malder"
+        ],
+        "beats": [
+            [
+                "malder",
+                "Point",
+                "Ща сзади зайду. Тихо…",
+                0.12
+            ],
+            [
+                "proxy",
+                "Phone",
+                "О! Рэшфорд!",
+                0.22
+            ],
+            [
+                "malder",
+                "Idle",
+                null,
+                1
+            ],
+            [
+                "proxy",
+                "Idle",
+                "А, старый повтор.",
+                0.64
+            ],
+            [
+                "malder",
+                "Nod",
+                "Да я уже умер.",
+                0.3
+            ]
+        ]
+    },
+    {
+        "id": "door",
+        "title": "Входи",
+        "cast": [
+            "fazzy",
+            "klyk",
+            "proxy"
+        ],
+        "beats": [
+            [
+                "klyk",
+                "Phone",
+                "У кого дверь открыта?",
+                0.4
+            ],
+            [
+                "fazzy",
+                "Eat",
+                "У меня. Не трогай.",
+                0.48
+            ],
+            [
+                "proxy",
+                "Idle",
+                "Он про голосовой.",
+                0.18
+            ],
+            [
+                "fazzy",
+                "Idle",
+                "А к двери кто пришёл?",
+                0.75
+            ],
+            [
+                "klyk",
+                "Phone",
+                null,
+                0,
+                "phone"
+            ]
+        ]
+    },
+    {
+        "id": "rush",
+        "title": "Пинг",
+        "cast": [
+            "serge",
+            "klyk",
+            "malder"
+        ],
+        "beats": [
+            [
+                "serge",
+                "Point",
+                null,
+                0.1,
+                "v65-ping-1"
+            ],
+            [
+                "serge",
+                "Point",
+                null,
+                0.1,
+                "v65-ping-2"
+            ],
+            [
+                "malder",
+                "Gesture",
+                "Там?! Ты про вот это место?!",
+                0.18
+            ],
+            [
+                "serge",
+                "Point",
+                null,
+                0.28,
+                "v65-ping-3"
+            ],
+            [
+                "klyk",
+                "Idle",
+                "А мышь у него работает.",
+                0.42
+            ]
+        ]
+    },
+    {
+        "id": "lobby",
+        "title": "Куда вышел",
+        "cast": [
+            "malder",
+            "serge",
+            "proxy"
+        ],
+        "beats": [
+            [
+                "serge",
+                "Gesture",
+                "Ну нахуй. Я вышел.",
+                0.87
+            ],
+            [
+                "malder",
+                "Idle",
+                "Ты в нашем лобби.",
+                0.26
+            ],
+            [
+                "serge",
+                "Phone",
+                null,
+                0.65,
+                "join"
+            ],
+            [
+                "proxy",
+                "Nod",
+                "Он меня обратно позвал.",
+                0.55
+            ],
+            [
+                "serge",
+                "Point",
+                "Заходи.",
+                0.3
+            ]
+        ]
+    },
+    {
+        "id": "tree",
+        "title": "Новогодняя встреча",
+        "cast": [
+            "malder",
+            "klyk",
+            "fazzy",
+            "proxy",
+            "serge"
+        ],
+        "beats": [
+            [
+                "malder",
+                "Strum",
+                null,
+                0.8,
+                "warm-holiday"
+            ],
+            [
+                "proxy",
+                "Gesture",
+                "А кто ёлку в мут кинул?",
+                0.33
+            ],
+            [
+                "klyk",
+                "Phone",
+                "Я себя, вообще-то.",
+                0.28
+            ],
+            [
+                "fazzy",
+                "Idle",
+                null,
+                0.84,
+                "mute"
+            ],
+            [
+                "serge",
+                "Point",
+                "Э! Кабель под ногой.",
+                0.19
+            ],
+            [
+                "malder",
+                "Idle",
+                null,
+                1.05
+            ],
+            [
+                "fazzy",
+                "Eat",
+                "А пельмени на ёлку вешать можно?",
+                0.42
+            ],
+            [
+                "serge",
+                "Nod",
+                "Уже можно.",
+                0.55
+            ],
+            [
+                "malder",
+                "Strum",
+                null,
+                0.48,
+                "guitar"
+            ]
+        ]
+    }
+]

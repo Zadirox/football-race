@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" style="--glint:#d9fff6">
+<defs>
+ <linearGradient id="metal" x1="0" x2=".82" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8ffff"/><stop offset=".29" stop-color="#9de1e0"/><stop offset=".49" stop-color="#307c85"/><stop offset=".67" stop-color="#9de1e0"/><stop offset="1" stop-color="#f8ffff"/></linearGradient>
+ <linearGradient id="shine" x1="0%" y1="0%" x2="95%" y2="92%"><stop stop-color="#f8ffff"/><stop offset=".5" stop-color="#307c85"/><stop offset="1" stop-color="#d9fff6"/></linearGradient>
+ <radialGradient id="enamel" cx=".49" cy=".35" r=".72"><stop stop-color="#295357"/><stop offset="1" stop-color="#101f26"/></radialGradient>
+ <linearGradient id="flame" x2="0" y2="100%"><stop stop-color="#fcffdd"/><stop offset="1" stop-color="#efac60"/></linearGradient>
+ <radialGradient id="ice" cx=".46" cy=".26" r=".76"><stop stop-color="#f8ffff"/><stop offset=".43" stop-color="#86e4e6"/><stop offset=".79" stop-color="#3d8da4"/><stop offset="1" stop-color="#1b5469"/></radialGradient>
+ <pattern id="engraved" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-1 1 1-1m-1 7 6-6m-1 7 2-2" stroke="#f8ffff" stroke-opacity=".078" stroke-width=".75"/></pattern>
+</defs>
+<path d="M100 6l30 17 20 2 17 29 22 36-16 29-8 29-33 20-32 24-32-24-33-20-8-29-16-29 22-36 17-29 20-2Z" transform="translate(0 3)" fill="#080d0c" stroke="#111716" stroke-width="4"/>
+<path d="M100 6l30 17 20 2 17 29 22 36-16 29-8 29-33 20-32 24-32-24-33-20-8-29-16-29 22-36 17-29 20-2Z" fill="url(#metal)" stroke="url(#shine)" stroke-width="1.7"/>
+<path d="M100 6l30 17 20 2 17 29 22 36-16 29-8 29-33 20-32 24-32-24-33-20-8-29-16-29 22-36 17-29 20-2Z" transform="translate(100 99) scale(.896) translate(-100 -99)" fill="url(#enamel)" stroke="#307c85" stroke-width="2.5"/>
+<path d="M100 6l30 17 20 2 17 29 22 36-16 29-8 29-33 20-32 24-32-24-33-20-8-29-16-29 22-36 17-29 20-2Z" transform="translate(100 99) scale(.851) translate(-100 -99)" fill="url(#engraved)" stroke="url(#shine)" stroke-width="1.2"/>
+<path d="M100 29l4 7-4 7-4-7zm-14 7 5-2m18 0 5 2" fill="var(--glint)" stroke="var(--glint)" stroke-width="1"/>
+<path d="M33 106q11 27 35 42m99-42q-11 27-35 42" stroke="url(#shine)" fill="none" opacity=".74"/>
+<g fill="url(#metal)" opacity=".81"><path d="M34 111q-4 9 9 15q-7-8 -9-15z"/><path d="M37 115q-3 9 10 15q-7-8 -10-15z"/><path d="M40 119q-2 9 11 15q-7-8 -11-15z"/><path d="M43 123q-1 9 12 15q-7-8 -12-15z"/><path d="M46 127q0 9 13 15q-7-8 -13-15z"/><path d="M49 131q1 9 14 15q-7-8 -14-15z"/><path d="M52 135q2 9 15 15q-7-8 -15-15z"/><g transform="translate(200) scale(-1 1)"><path d="M34 111q-4 9 9 15q-7-8 -9-15z"/><path d="M37 115q-3 9 10 15q-7-8 -10-15z"/><path d="M40 119q-2 9 11 15q-7-8 -11-15z"/><path d="M43 123q-1 9 12 15q-7-8 -12-15z"/><path d="M46 127q0 9 13 15q-7-8 -13-15z"/><path d="M49 131q1 9 14 15q-7-8 -14-15z"/><path d="M52 135q2 9 15 15q-7-8 -15-15z"/></g></g>
+<path d="M98 49 116 72l18 13 11 21-26 25-19 18-21-19-24-24 13-21 17-13z" fill="#112d37" stroke="url(#shine)" stroke-width="2.4"/><path d="m100 55 15 20-15 11-15-12Zm-17 23 10 12-29 13 8-16zm34 0 12 9 8 17-30-14zM100 90l32 17-32 32-32-32Z" fill="url(#ice)" stroke="#d7f9ee" stroke-opacity=".75" stroke-width="1.2"/><path d="M100 46v42m0 4 16 15-16 20-16-20zM59 106l24 1m34 0 24-1m-41 22v20" fill="none" stroke="#edfff8" stroke-opacity=".9" stroke-width="1.3"/><path d="M78 52l7 7m37-7-7 7m31 66 8 4m-108 0 8-4" stroke="var(--glint)" stroke-width="2" stroke-linecap="round"/><circle cx="100" cy="107" r="3" fill="#fff"/>
+<path d="M65 162h12m46 0h12" stroke="url(#shine)" opacity=".7"/>
+<g fill="var(--glint)"><path d="M75.5 159l2 3-2 3-2-3z"/><path d="M82.5 159l2 3-2 3-2-3z"/><path d="M89.5 159l2 3-2 3-2-3z"/><path d="M96.5 159l2 3-2 3-2-3z"/><path d="M103.5 159l2 3-2 3-2-3z"/><path d="M110.5 159l2 3-2 3-2-3z"/><path d="M117.5 159l2 3-2 3-2-3z"/><path d="M124.5 159l2 3-2 3-2-3z"/></g>
+</svg>

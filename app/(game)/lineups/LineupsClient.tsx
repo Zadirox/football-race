@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { removeLineupSlotAction, saveLineupSlotAction } from '@/lib/actions/lineups';
 import { CardTile } from '@/components/cards/CardTile';
+import league from './league-lineup.module.css';
 import { Notice } from '@/components/ui/Panel';
 import { teamDisplay } from '@/lib/data/team-names';
 import { LINEUP_POINTS } from '@/lib/game/cards';
@@ -14,20 +15,15 @@ import type { LineupSlotKind, MatchLineupView, OwnedCardView } from '@/lib/types
 type Props = {
   matches: MatchLineupView[];
   ownedCards: OwnedCardView[];
+  reviewSave?: (matchId:string, slot:LineupSlotKind, cardId:string|null)=>Promise<{ok:boolean;message:string}>;
 };
 
 const SLOTS: LineupSlotKind[] = ['OF1', 'OF2', 'GK'];
 
-const SLOT_META: Record<LineupSlotKind, { title: string; short: string; hint: string }> = {
-  GK: { title: 'Вратарь', short: 'GK', hint: 'Только GK карты этой команды' },
-  OF1: { title: 'Полевой 1', short: 'OF', hint: 'DEF / MID / FWD этой команды' },
-  OF2: { title: 'Полевой 2', short: 'OF', hint: 'DEF / MID / FWD этой команды' },
-};
-
-const PITCH_SLOT_CLASS: Record<LineupSlotKind, string> = {
-  GK: 'slot slot--gk',
-  OF1: 'slot slot--of1',
-  OF2: 'slot slot--of2',
+const SLOT_META: Record<LineupSlotKind, { title: string }> = {
+  GK: { title: 'Вратарь' },
+  OF1: { title: 'Полевой 1' },
+  OF2: { title: 'Полевой 2' },
 };
 
 function kickoffLabel(iso: string): string {
@@ -65,7 +61,29 @@ type SlotRuntime = {
   error: string | null;
 };
 
-export function LineupsClient({ matches, ownedCards }: Props) {
+export function LineupsClient({ matches, ownedCards, reviewSave }: Props) {
+  const [activeMatch,setActiveMatch]=useState(matches[0]?.matchId);
+  const [editing,setEditing]=useState<{matchId:string;slot:LineupSlotKind}|null>(null);
+  const picker=useRef<HTMLDialogElement>(null),returnTo=useRef<HTMLButtonElement|null>(null);
+  const shown=matches.find(x=>x.matchId===activeMatch)??matches[0];
+  const [clock,setClock]=useState(0);
+  useEffect(()=>{
+    if(!shown||shown.locked)return;
+    const wait=new Date(shown.kickoffUtc).getTime()-Date.now();
+    if(wait<=0||!Number.isFinite(wait))return;
+    const timer=setTimeout(()=>{setClock(Date.now());setEditing(null);},Math.min(wait+20,2_000_000_000));
+    return()=>clearTimeout(timer);
+  },[shown,clock]);
+  const editMatch=editing?matches.find(x=>x.matchId===editing.matchId):undefined;
+  useEffect(()=>{
+    const d=picker.current;
+    if(!editing||!d)return;
+    d.showModal();
+    return()=>{if(d.open)d.close();const trigger=returnTo.current;requestAnimationFrame(()=>{
+     if(trigger?.isConnected&&!trigger.disabled)trigger.focus({preventScroll:true});
+     else document.querySelector<HTMLElement>('[data-lineup-field-note]')?.focus({preventScroll:true});
+    });};
+  },[editing]);
   const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);
 
   const byMatchSelection = useMemo(() => {
@@ -147,7 +165,7 @@ export function LineupsClient({ matches, ownedCards }: Props) {
     const run = prevPromise.catch(() => undefined).then(async () => {
       const latest = requestIdsRef.current[key] ?? 0;
       if (!shouldApplySaveResult({ requestId, latestRequestId: latest })) return;
-      const res = desiredCardId
+      const res = reviewSave ? await reviewSave(matchId, slot, desiredCardId) : desiredCardId
         ? await saveLineupSlotAction({ matchId, slot, cardInstanceId: desiredCardId })
         : await removeLineupSlotAction({ matchId, slot });
 
@@ -182,8 +200,11 @@ export function LineupsClient({ matches, ownedCards }: Props) {
         }, 1500);
       }
     });
-    queuesRef.current[key] = run;
-  }, []);
+    queuesRef.current[key] = run.catch(() => {
+      if((requestIdsRef.current[key]??0)!==requestId)return;
+      setRuntime(p=>p[key]?{...p,[key]:{...p[key],desiredCardId:p[key].confirmedCardId,state:'error',error:'Не удалось сохранить состав. Попробуй ещё раз.'}}:p);
+    });
+  }, [reviewSave]);
 
   const setSlot = useCallback((matchId: string, slot: LineupSlotKind, cardInstanceId: string) => {
     const key = makeLineupSlotKey(matchId, slot);
@@ -220,386 +241,82 @@ export function LineupsClient({ matches, ownedCards }: Props) {
     });
   }, [ownedCards, selections]);
 
-  if (matches.length === 0) {
-    return (
-      <Notice tone="info">
-        Нет матчей, по которым можно поставить карточки игроков.
-      </Notice>
-    );
+  if (!shown) return <Notice tone="info">Пока нет матчей, для которых можно выставить состав.</Notice>;
+
+  const home=teamDisplay(shown.homeName),away=teamDisplay(shown.awayName);
+  const locked=shown.locked||new Date(shown.kickoffUtc).getTime()<=Date.now();
+  const isClub=isClubContestMatch({leagueCode:shown.leagueCode??null});
+  const editOptions=editing&&editMatch?eligibleCards(editMatch,editing.slot):[];
+  const editKey=editing?makeLineupSlotKey(editing.matchId,editing.slot):'';
+  const editSelected=runtime[editKey]?.desiredCardId;
+  const stillEditable=editMatch&&!editMatch.locked&&new Date(editMatch.kickoffUtc).getTime()>Date.now();
+  function commit(id:string|null){
+    if(!editing||!editMatch||editMatch.locked||new Date(editMatch.kickoffUtc).getTime()<=Date.now())return;
+    if(id!==null&&!eligibleCards(editMatch,editing.slot).some(x=>x.instanceId===id))return;
+    if(id!==null)setSlot(editMatch.matchId,editing.slot,id);else clear(editMatch.matchId,editing.slot);
+    setEditing(null);
   }
-
-  return (
-    <div className="lineups">
-      {feedback && (
-        <div style={{ marginBottom: 12 }}>
-          <Notice tone={feedback.ok ? 'info' : 'danger'}>{feedback.message}</Notice>
-        </div>
-      )}
-
-      <div className="card" style={{ marginBottom: 16, padding: 12 }}>
-        <p className="card__text" style={{ margin: 0 }}>
-          Состав на матч: <strong>1 вратарь + 2 полевых</strong> этой команды. Можно менять до дедлайна матча.
-          Потенциал бонуса: <strong>10/20/30/40</strong> за Common/Rare/Epic/Legend (если условие бонуса выполнено).
-          Изменения сохраняются автоматически.
-        </p>
-      </div>
-
-      <div className="grid" style={{ gap: 18 }}>
-        {matches.map((match) => {
-          const home = teamDisplay(match.homeName);
-          const away = teamDisplay(match.awayName);
-          const locked = match.locked || new Date(match.kickoffUtc).getTime() <= Date.now();
-          const clubContest = isClubContestMatch({ leagueCode: match.leagueCode ?? null });
-          const homeMark = clubContest ? null : teamFlag(home.name, null);
-          const awayMark = clubContest ? null : teamFlag(away.name, null);
-
-          return (
-            <section key={match.matchId} className="match-card-wrap card">
-              <div className="match-head">
-                <div className="match-head__teams">
-                  <span className="team-pill">
-                    {clubContest ? <TeamBadge name={home.name} logo={match.homeLogo ?? null} /> : <span aria-hidden="true">{homeMark}</span>}
-                    {home.name}
-                  </span>
-                  <span className="vs">vs</span>
-                  <span className="team-pill">
-                    {clubContest ? <TeamBadge name={away.name} logo={match.awayLogo ?? null} /> : <span aria-hidden="true">{awayMark}</span>}
-                    {away.name}
-                  </span>
-                </div>
-                <div className="match-head__meta">
-                  <span className="contest-chip">{clubContest ? 'Клубный матч' : 'Матч сборных'}</span>
-                  <span>{kickoffLabel(match.kickoffUtc)} МСК</span>
-                  <span className={`status-chip ${locked ? 'status-chip--locked' : 'status-chip--open'}`}>
-                    {locked ? 'Состав заблокирован' : 'Можно менять'}
-                  </span>
-                  <span className="card__meta">{match.status}</span>
-                </div>
-              </div>
-
-              <div className="pitch" aria-label="Слоты состава">
-                <div className="pitch__lines" aria-hidden="true" />
-                {SLOTS.map((slot) => {
-                  const slotState = match.slots.find((s) => s.slot === slot) ?? { matchId: match.matchId, slot, card: null };
-                  const currentCard = slotState.card ?? null;
-                  const key = makeLineupSlotKey(match.matchId, slot);
-                  const rt = runtime[key];
-                  const chosen = rt?.desiredCardId ?? (currentCard?.instanceId ?? '');
-                  const options = eligibleCards(match, slot);
-                  const meta = SLOT_META[slot];
-                  const selectedCard = chosen ? (ownedCards.find((c) => c.instanceId === chosen) ?? currentCard) : currentCard;
-                  const potential = selectedCard ? LINEUP_POINTS[selectedCard.rarity] : null;
-
-                  let bonusLine = 'Бонус ещё не проверен';
-                  let bonusTone: 'muted' | 'good' | 'bad' = 'muted';
-                  if (slotState.bonusAwarded) {
-                    bonusLine = `Бонус начислен: +${slotState.bonusPoints ?? 0} (${slotState.bonusMethod === 'auto' ? 'авто' : 'вручную'})`;
-                    bonusTone = 'good';
-                  } else if (slotState.bonusMethod) {
-                    bonusLine = 'Бонус не начислен';
-                    bonusTone = 'bad';
-                  } else if (potential != null) {
-                    bonusLine = `Потенциал: +${potential} (${RARITY_LABEL_RU[selectedCard!.rarity]})`;
-                  }
-
-                  const teamLabel = selectedCard ? lineupCardTeamLabel(selectedCard) : '';
-                  const saveState = rt?.state ?? 'idle';
-                  const saveError = rt?.error ?? null;
-                  const isSaving = saveState === 'saving';
-
-                  return (
-                    <div key={slot} className={PITCH_SLOT_CLASS[slot]}>
-                      <div className="slot__head">
-                        <span className="slot__badge">{meta.short}</span>
-                        <span className="slot__title">{meta.title}</span>
-                        <span className="slot__autosave" data-state={saveState} aria-live="polite">
-                          {saveState === 'saving' ? 'Сохраняем…' : saveState === 'saved' ? 'Сохранено' : saveState === 'error' ? 'Ошибка' : ''}
-                        </span>
-                      </div>
-
-                      <div className="slot__body">
-                        {selectedCard ? (
-                          <div className="slot__card">
-                            <CardTile card={selectedCard} size="sm" interactive={false} />
-                            {teamLabel && <div className="slot__preview-note">{teamLabel}</div>}
-                          </div>
-                        ) : (
-                          <div className="slot__empty">
-                            <div className="slot__empty-icon" aria-hidden="true">{slot === 'GK' ? '🧤' : '⚽'}</div>
-                            <div className="slot__empty-text">Слот пуст</div>
-                            <div className="slot__empty-hint">{meta.hint}</div>
-                          </div>
-                        )}
-
-                        <div className="slot__controls">
-                          <div className={`bonus-line bonus-line--${bonusTone}`}>{bonusLine}</div>
-
-                          <label className="field" style={{ marginBottom: 8 }}>
-                            <span className="filter__label">Карточка</span>
-                            <select
-                              className="select"
-                              value={chosen}
-                              disabled={locked || isSaving}
-                              onChange={(e) => setSlot(match.matchId, slot, e.target.value)}
-                              aria-label={`${meta.title}: выбрать карточку`}
-                            >
-                              <option value="">— не выбрано —</option>
-                              {options.map((c) => (
-                                <option key={c.instanceId} value={c.instanceId}>
-                                  {cardShort(c)} · {RARITY_LABEL_RU[c.rarity]} (+{LINEUP_POINTS[c.rarity]})
-                                </option>
-                              ))}
-                              {currentCard && !options.some((o) => o.instanceId === currentCard.instanceId) && chosen === currentCard.instanceId && (
-                                <option value={currentCard.instanceId}>
-                                  {cardShort(currentCard)} · {RARITY_LABEL_RU[currentCard.rarity]} (+{LINEUP_POINTS[currentCard.rarity]})
-                                </option>
-                              )}
-                            </select>
-                          </label>
-
-                          <div className="slot__actions">
-                            <button
-                              type="button"
-                              className="btn btn--sm"
-                              disabled={locked || isSaving || !chosen}
-                              onClick={() => clear(match.matchId, slot)}
-                            >
-                              Убрать
-                            </button>
-                          </div>
-
-                          <div className="slot__hint">
-                            {saveError ? <span style={{ color: '#ff9c88' }}>{saveError}</span> : locked ? (
-                              <span>Изменение недоступно: матч начался.</span>
-                            ) : options.length > 0 ? (
-                              <span>Доступно карточек: {options.length}. {meta.hint}.</span>
-                            ) : (
-                              <span>Нет подходящих карточек. Нужна {slot === 'GK' ? 'карточка GK' : 'полевая карточка (DEF/MID/FWD)'} этой команды в этом матче.</span>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
-      </div>
-
-      <style jsx>{`
-        .match-card-wrap { padding: 14px; }
-        .match-head {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: flex-start;
-          justify-content: space-between;
-          gap: 10px;
-          margin-bottom: 12px;
-        }
-        .match-head__teams {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 8px;
-          font-family: var(--font-display);
-          font-size: 18px;
-          font-weight: 800;
-          color: #fff;
-        }
-        .team-pill {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          padding: 4px 10px;
-          border-radius: 999px;
-          background: rgba(255,255,255,0.06);
-          border: 1px solid rgba(255,255,255,0.14);
-        }
-        .team-badge {
-          width: 22px;
-          height: 22px;
-          border-radius: 50%;
-          object-fit: contain;
-          flex: 0 0 22px;
-          background: rgba(255,255,255,0.08);
-        }
-        .team-badge--fallback {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: .02em;
-          color: var(--lime, #c8f25a);
-          border: 1px solid rgba(200,242,90,0.35);
-          background: rgba(200,242,90,0.08);
-        }
-        .contest-chip {
-          padding: 3px 8px;
-          border-radius: 999px;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: .04em;
-          border: 1px solid rgba(255,255,255,0.18);
-          background: rgba(255,255,255,0.05);
-          color: var(--text-dim, #e8e2d8);
-        }
-        .vs { color: var(--text-faint, #cfc6b8); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
-        .match-head__meta {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 8px;
-          font-size: 12px;
-          font-weight: 700;
-          color: var(--text-dim, #e8e2d8);
-        }
-        .status-chip {
-          padding: 3px 8px;
-          border-radius: 999px;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: .06em;
-          text-transform: uppercase;
-          border: 1px solid rgba(255,255,255,0.18);
-        }
-        .status-chip--open { color: var(--lime, #c8f25a); border-color: rgba(200,242,90,.35); background: rgba(200,242,90,.08); }
-        .status-chip--locked { color: #ffcc80; border-color: rgba(255,204,128,.35); background: rgba(255,204,128,.08); }
-
-        .pitch {
-          position: relative;
-          border-radius: 16px;
-          padding: 14px;
-          border: 2px solid rgba(255,255,255,0.16);
-          background:
-            radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,0.06), transparent 45%),
-            linear-gradient(180deg, rgba(63, 107, 74, 0.42), rgba(24, 54, 38, 0.55)),
-            rgba(10, 18, 16, 0.6);
-          overflow: hidden;
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          grid-template-areas:
-            "of1 of2"
-            "gk gk";
-          gap: 12px;
-        }
-        .pitch__lines {
-          position: absolute;
-          inset: 10px;
-          border: 1.5px solid rgba(255,255,255,0.16);
-          border-radius: 12px;
-          pointer-events: none;
-        }
-        .pitch__lines::before {
-          content: '';
-          position: absolute;
-          left: 50%; top: 0; bottom: 0;
-          width: 1.5px;
-          transform: translateX(-50%);
-          background: rgba(255,255,255,0.12);
-        }
-        .pitch__lines::after {
-          content: '';
-          position: absolute;
-          left: 50%; top: 50%;
-          width: 120px; height: 120px;
-          transform: translate(-50%, -50%);
-          border: 1.5px solid rgba(255,255,255,0.12);
-          border-radius: 50%;
-        }
-
-        .slot {
-          position: relative;
-          z-index: 1;
-          border-radius: 12px;
-          border: 1px solid rgba(255,255,255,0.16);
-          background: rgba(6, 10, 14, 0.55);
-          backdrop-filter: blur(2px);
-          padding: 10px;
-          min-width: 0;
-        }
-        .slot--of1 { grid-area: of1; }
-        .slot--of2 { grid-area: of2; }
-        .slot--gk { grid-area: gk; max-width: 520px; justify-self: center; width: 100%; }
-
-        .slot__head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-        .slot__badge {
-          display: inline-flex; align-items: center; justify-content: center;
-          min-width: 34px; height: 24px; padding: 0 8px;
-          border-radius: 999px;
-          background: rgba(200,242,90,0.12);
-          border: 1px solid rgba(200,242,90,0.35);
-          color: var(--lime, #c8f25a);
-          font-size: 11px; font-weight: 800; letter-spacing: .08em;
-        }
-        .slot__title { font-family: var(--font-display); font-size: 14px; font-weight: 800; color: #fff; }
-        .slot__autosave { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--text-faint, #cfc6b8); min-height: 16px; }
-        .slot__autosave[data-state="saving"] { color: #ffcc80; }
-        .slot__autosave[data-state="saved"] { color: var(--lime, #c8f25a); }
-        .slot__autosave[data-state="error"] { color: #ff9c88; }
-
-        .slot__body {
-          display: grid;
-          grid-template-columns: auto 1fr;
-          gap: 10px;
-          align-items: start;
-        }
-        .slot__card { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .slot__preview-note {
-          font-size: 11px; font-weight: 700; color: #ffcc80;
-          padding: 2px 8px; border-radius: 999px;
-          background: rgba(255,204,128,0.1); border: 1px solid rgba(255,204,128,0.25);
-        }
-        .slot__empty {
-          width: 170px;
-          min-height: 220px;
-          border-radius: 12px;
-          border: 1.5px dashed rgba(255,255,255,0.22);
-          background: rgba(255,255,255,0.03);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          text-align: center;
-          padding: 10px;
-          gap: 6px;
-        }
-        .slot__empty-icon { font-size: 22px; }
-        .slot__empty-text { font-weight: 800; color: #fff; }
-        .slot__empty-hint { font-size: 11px; color: var(--text-faint, #cfc6b8); line-height: 1.35; }
-
-        .slot__controls { min-width: 0; }
-        .bonus-line { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
-        .bonus-line--muted { color: var(--text-dim, #e8e2d8); }
-        .bonus-line--good { color: var(--lime, #c8f25a); }
-        .bonus-line--bad { color: #ff9c88; }
-        .slot__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-        .slot__hint { font-size: 12px; color: var(--text-faint, #cfc6b8); line-height: 1.4; }
-        .filter__label {
-          display: block;
-          font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-          color: var(--text-faint, #cfc6b8); margin-bottom: 4px;
-        }
-
-        @media (max-width: 860px) {
-          .slot__body { grid-template-columns: 1fr; justify-items: center; }
-          .slot__controls { width: 100%; }
-          .slot__empty { width: 100%; max-width: 220px; min-height: 140px; }
-        }
-        @media (max-width: 640px) {
-          .pitch {
-            grid-template-columns: 1fr;
-            grid-template-areas:
-              "of1"
-              "of2"
-              "gk";
-          }
-          .slot--gk { max-width: none; }
-          .match-head__teams { font-size: 16px; }
-        }
-      `}</style>
+  return <div className={league.clubhouse}>
+    {feedback&&!feedback.ok&&<Notice tone="danger">{feedback.message}</Notice>}
+    <div className={league.ticker}>
+      {matches.length>1&&<label>Матч<select value={shown.matchId} onChange={e=>setActiveMatch(e.target.value)}>
+       {matches.map(m=><option key={m.matchId} value={m.matchId}>{teamDisplay(m.homeName).name} · {teamDisplay(m.awayName).name}</option>)}
+      </select></label>}
+      <details className={league.terms}><summary>Как начисляется бонус</summary>
+       <p>Один вратарь и до двух полевых. Бонус за игрока: 10, 20, 30 или 40 очков в зависимости от редкости и выполнения условия бонуса. Изменения сохраняются автоматически.</p>
+      </details>
     </div>
-  );
+    <section className={league.arena} aria-label="Состав на выбранный матч">
+      <header className={league.match}>
+       <span className={league.team}>{home.name}{isClub?<TeamBadge name={home.name} logo={shown.homeLogo??null}/>:<span aria-hidden="true">{teamFlag(home.name,null)}</span>}</span>
+       <span className={league.matchInfo}><strong>{isClub?'Клубный матч':'Матч сборных'}</strong>
+        <time dateTime={shown.kickoffUtc}>{kickoffLabel(shown.kickoffUtc)} МСК</time></span>
+       <span className={league.team}>{isClub?<TeamBadge name={away.name} logo={shown.awayLogo??null}/>:<span aria-hidden="true">{teamFlag(away.name,null)}</span>}{away.name}</span>
+      </header>
+      <div className={league.pitch} aria-label="Слоты состава">
+       {SLOTS.map((slot)=>{
+        const slotState=shown.slots.find(x=>x.slot===slot);
+        const rt=runtime[makeLineupSlotKey(shown.matchId,slot)];
+        const chosen=rt?.desiredCardId??slotState?.card?.instanceId;
+        const card=chosen?ownedCards.find(x=>x.instanceId===chosen)??slotState?.card:null;
+        const stance=SLOT_META[slot];
+        const saving=rt?.state==='saving';
+        const options=eligibleCards(shown,slot);
+        const empty=card===null||card===undefined;
+        const note=rt?.error??(saving?'Сохраняем…':rt?.state==='saved'?'Сохранено':slotState?.bonusAwarded?`Начислено +${slotState.bonusPoints??0}`:slotState?.bonusMethod?'Бонус не начислен':card?`До +${LINEUP_POINTS[card.rarity]} очков`:options.length?`${options.length} в запасе`:'Нет подходящих карт');
+        return <div className={league.position} key={slot} data-slot={slot}>
+         <span className={league.positionName}>{stance.title}</span>
+         <button type="button" className={league.cardControl} disabled={locked||saving||(empty&&options.length===0)}
+          aria-label={`${stance.title}: ${card?locked?card.playerName:`заменить ${card.playerName}`:'выбрать карточку'}`}
+          aria-haspopup={locked?undefined:'dialog'} onClick={e=>{returnTo.current=e.currentTarget;setEditing({matchId:shown.matchId,slot});}}>
+          {card?<CardTile card={card} size="sm" palette="lux" interactive={false}/>:<span className={league.emptyCard}>
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 8h30v24H5z M13 16h14v16m-7-10v7m-3.5-3.5h7"/></svg>
+            {locked?'Слот пуст':'Выбрать карту'}
+          </span>}
+         </button>
+         <span className={league.saveNote} data-state={rt?.state} aria-live="polite">{note}</span>
+        </div>;
+       })}
+      </div>
+      <footer data-lineup-field-note tabIndex={-1} className={league.fieldNote} data-locked={locked}>
+       <span aria-hidden="true">{locked?'◆':'◈'}</span>
+       {locked?'Матч начался. Состав зафиксирован.':'Нажми на позицию, чтобы выбрать игрока. Состав сохраняется автоматически.'}
+      </footer>
+    </section>
+    {editing&&editMatch&&<dialog className={league.picker} ref={picker} aria-labelledby="league-lineup-picker-title" onCancel={e=>{e.preventDefault();setEditing(null);}}>
+      <header className={league.pickerHeader}>
+       <div><h3 id="league-lineup-picker-title">{SLOT_META[editing.slot].title} · запас</h3><p>Только подходящие игроки из твоей коллекции.</p></div>
+       <button className={league.close} type="button" aria-label="Закрыть выбор состава" onClick={()=>setEditing(null)}>×</button>
+      </header>
+      <div className={league.chooseGrid}>
+       {editOptions.length===0?<p>Нет доступных замен для этой позиции.</p>:editOptions.map(c=><button type="button" className={league.chooseTile} key={c.instanceId} aria-label={`Выбрать ${cardShort(c)}`} aria-pressed={c.instanceId===editSelected} disabled={!stillEditable} onClick={()=>commit(c.instanceId)}>
+        <CardTile card={c} size="sm" palette="lux" interactive={false}/>
+        <strong className={league.chooseName}>{c.playerName}</strong><span>{RARITY_LABEL_RU[c.rarity]} · до +{LINEUP_POINTS[c.rarity]}</span></button>)}
+      </div>
+      <footer className={league.pickerActions}>
+       {editSelected&&stillEditable&&<button type="button" className={league.remove} onClick={()=>commit(null)}>Убрать из состава</button>}
+       <button className={league.remove} type="button" onClick={()=>setEditing(null)}>К составу</button>
+      </footer>
+    </dialog>}
+  </div>;
 }

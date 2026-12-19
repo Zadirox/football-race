@@ -1,0 +1,76 @@
+/* One terminal record at a time; original proof stays in its own visual layer. */
+.fr-trial-dialog .r53-content.r69-review{display:grid;align-content:start;gap:clamp(10px,2vw,18px)}
+.r69-review .r69-overview{display:grid;gap:9px;min-width:0}
+.r69-review .r69-overview .r53-summary{margin:0;font:650 clamp(.87rem,1.8vw,1.05rem)/1.35 var(--font67,system-ui)}
+.fr-trial-dialog .r69-overview .r53-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:5px}
+.fr-trial-dialog .r69-overview .r53-stats>div{padding:7px 10px}
+.fr-trial-dialog .r69-overview .r53-stats dd{margin-top:3px}
+.r69-review .r69-metrics{margin:0}
+.r69-review .r69-metrics[open] .r53-stats{margin-top:6px}
+.r69-review .r69-pager,.r69-review .r69-page,.r69-review .r69-tabs{min-width:0;max-width:100%}
+.r69-review .r69-pager{display:grid;align-content:start;gap:8px}
+.r69-review .r69-tabs{
+ display:flex;flex-flow:row wrap;align-items:center;gap:6px;
+ padding:5px;border:1px solid color-mix(in srgb,var(--fr68-hi,#c4d7ec) 33%,transparent);
+ background:#0b1528;border-radius:4px;
+ color:#f5ecde;font:700 .77rem/1.1 var(--font67,system-ui)
+}
+.r69-review .r69-quick{display:flex;flex:0 1 auto;min-width:0;flex-wrap:wrap;gap:4px}
+.r69-review .r69-tab,.r69-review .r69-select{
+ color:#eeeaf0;background:#1a293a;border:1px solid #49546a;border-radius:3px;
+ min-width:40px;min-height:42px;padding:4px 8px;font:inherit;line-height:1.15;
+}
+.r69-review .r69-tab{cursor:pointer}
+.r69-review .r69-tab[aria-disabled=true]{opacity:.60;cursor:default}
+.r69-review .r69-tab[aria-current=true]{
+ color:#101821;background:var(--fr68-hi,#c4d7ec);border-color:var(--fr68-hi,#c4d7ec);
+ box-shadow:inset 0 -3px 0 #15222f50
+}
+.r69-review .r69-tab:focus-visible,.r69-review .r69-select:focus-visible{
+ outline:2px solid #f3d9a1;outline-offset:2px
+}
+.r69-review .r69-select{flex:1 1 11rem;min-width:0;max-width:100%;text-overflow:ellipsis}
+.r69-review .r69-counter{font-variant-numeric:tabular-nums;white-space:nowrap;margin-inline:2px 3px;color:#dacbb6}
+.r69-review .r69-tabs>.r69-tab{font-size:1.2rem}
+.r69-review .r69-page>.r53-block{margin:0}
+.r69-review .r69-dossier{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:clamp(10px,2vw,18px)}
+.r69-review .r69-dossier>*{min-width:0}
+.fr-trial-dialog .r69-review .r53-case{border-color:#b9a16a9c}
+.r69-review .r69-desk-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fr-trial-dialog .r69-review .r69-desk-head h3{margin:0}
+.r69-review .r69-desk-toggle{min-height:40px;color:#f5e9d1}
+.fr-trial-dialog .r69-review .r53-desk{aspect-ratio:2.2;box-shadow:inset 0 0 20px #000b}
+.fr-trial-dialog .r69-review .r53-evidence[data-highlight=true]{outline:1px solid #fff2cc;z-index:1}
+.fr-trial-dialog .r69-review .r53-desk[data-has-highlights=true] .r53-evidence:not([data-highlight=true]){opacity:.51}
+.r69-review .r53-case>.r53-detail{margin:0}
+@media(max-width:720px){
+ .r69-review .r69-dossier{grid-template-columns:minmax(0,1fr)}
+ .fr-trial-dialog .r69-overview .r53-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:400px){
+ .r69-review .r69-select{flex-basis:8rem}
+ .r69-review .r69-tabs{gap:4px;padding:4px}
+ .r69-review .r69-tab{min-width:40px;padding-inline:5px}
+ .r69-review .r69-counter{font-size:.70rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .fr-trial-dialog .r69-review .r53-evidence{transition:none}
+}
+
+/* Warehouse is a two-condition report. Never print an impossible 5 / 4. */
+.r69-wh-score{display:grid;gap:8px;padding:12px;border:1px solid #d38bc57a;background:#261b36;color:#f4eaf5}
+.r69-wh-score h3,.r69-wh-score p,.r69-wh-journal{margin:0}
+.r69-wh-score h3,.r69-wh-journal{font:650 clamp(1.05rem,3vw,1.35rem)/1.15 var(--headline67,system-ui)}
+.r69-wh-rule{font-size:.87rem;color:#e5ccdf}
+.r69-wh-score .r53-detail{margin:0}
+.r69-wh-gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.r69-wh-gate{display:grid;gap:4px;padding:7px 8px;min-width:0;background:#171c2a;border-top:2px solid #b1dbb7}
+.r69-wh-gate[data-met=false]{border-color:#ffb5a4}
+.r69-wh-gate b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.r69-wh-gate span{color:#c4efca;font-size:.81rem}
+.r69-wh-gate[data-met=false] span{color:#ffcabd}
+.r69-wh-type{display:block;color:#f1beda;font-size:.75rem;font-weight:650;margin-bottom:.3rem}
+.r69-wh-log>summary{margin-bottom:8px}
+.r69-review[data-r69-football] .r53-compare[data-single]{grid-template-columns:minmax(0,1fr)}
+.r69-review[data-r69-football] .r69-tab[data-verdict="unseen"]{color:#d5dded;border-style:dashed}
+.r69-review[data-r69-football] .r53-question[data-status="unseen"] .r53-verdict{color:#d5dded}

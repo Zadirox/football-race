@@ -185,7 +185,7 @@ export function parseDistribution(value: unknown): Record<string, number> | null
   return Object.fromEntries(entries.map(([key, count]) => [key, toNumber(count)]));
 }
 
-const EFFECT_CODES = new Set<EffectCode>(['tribuny', 'gazon', 'shieldki', 'yellow_card', 'tactics']);
+const EFFECT_CODES = new Set<EffectCode>(['tribuny', 'gazon', 'shieldki', 'yellow_card', 'tactics', 'press_trap', 'dirty_time', 'broken_boot', 'tribune_panic', 'second_breath', 'cursed_boot', 'trip_penalty', 'freeze']);
 const DICE_TIERS: DiceTier[] = ['wood', 'bronze', 'silver', 'gold'];
 const ACTIVITY_KINDS = new Set<ActivityView['kind']>([
   'roll',
@@ -200,6 +200,7 @@ const PENDING_KINDS = new Set<PendingChoiceView['kind']>([
   'passage',
   'locker',
   'tactics',
+  'second_chance',
   'pack_choice',
   'penalty',
   'dribble',

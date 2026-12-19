@@ -15,19 +15,16 @@ import {
   takeRollModifiers,
   type ActiveEffect,
   type PlayerState,
+  type RollModifiers,
 } from './engine';
 
 export type RollPlan = {
-  /** Что выпало на кубике до модификаторов. */
   base: number;
-  /** Итог броска: база + Трибуны − Газон, минимум 1. */
   value: number;
-  /** Состояние после списания Трибун и Газона. */
   state: PlayerState;
-  /** Нужен ли выбор «Тактической схемы» перед ходом. */
   needsTactics: boolean;
-  /** Проклятая бутса: движение уйдёт случайному сопернику. */
   cursedBoot: boolean;
+  mods: RollModifiers;
 };
 
 /**
@@ -45,6 +42,7 @@ export function planRoll(state: PlayerState, tier: DiceTier, random: () => numbe
     state: taken.state,
     needsTactics: hasEffect(taken.state, 'tactics'),
     cursedBoot: taken.mods.cursedBoot,
+    mods: taken.mods,
   };
 }
 

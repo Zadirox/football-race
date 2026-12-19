@@ -1,0 +1,65 @@
+{
+  "frames": [
+    [
+      2.65,
+      {
+        "frame": 56,
+        "calls": 82,
+        "triangles": 153896,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    [
+      3.54,
+      {
+        "frame": 57,
+        "calls": 88,
+        "triangles": 154080,
+        "points": 2688,
+        "lines": 256
+      }
+    ],
+    [
+      3.9,
+      {
+        "frame": 58,
+        "calls": 88,
+        "triangles": 154428,
+        "points": 2688,
+        "lines": 256
+      }
+    ],
+    [
+      4.14,
+      {
+        "frame": 59,
+        "calls": 88,
+        "triangles": 154428,
+        "points": 2688,
+        "lines": 256
+      }
+    ],
+    [
+      4.42,
+      {
+        "frame": 60,
+        "calls": 88,
+        "triangles": 154428,
+        "points": 2688,
+        "lines": 256
+      }
+    ],
+    [
+      5.67,
+      {
+        "frame": 61,
+        "calls": 84,
+        "triangles": 153936,
+        "points": 0,
+        "lines": 0
+      }
+    ]
+  ],
+  "errors": []
+}

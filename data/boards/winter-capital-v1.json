@@ -1,0 +1,519 @@
+{
+  "version": "winter-capital-v1",
+  "chapter": 2,
+  "mode": "inactive",
+  "districts": [
+    {
+      "id": 1,
+      "name": "Северный вокзал",
+      "first": 81,
+      "last": 96
+    },
+    {
+      "id": 2,
+      "name": "Стадионный квартал",
+      "first": 97,
+      "last": 112
+    },
+    {
+      "id": 3,
+      "name": "Праздничная ярмарка",
+      "first": 113,
+      "last": 128
+    },
+    {
+      "id": 4,
+      "name": "Золотой квартал",
+      "first": 129,
+      "last": 144
+    },
+    {
+      "id": 5,
+      "name": "Площадь чемпионов",
+      "first": 145,
+      "last": 160
+    }
+  ],
+  "cells": [
+    {
+      "idx": 81,
+      "kind": "start",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 82,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 83,
+      "kind": "event",
+      "mechanicCode": "05",
+      "secret": false
+    },
+    {
+      "idx": 84,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 85,
+      "kind": "event",
+      "mechanicCode": "40",
+      "secret": false
+    },
+    {
+      "idx": 86,
+      "kind": "event",
+      "mechanicCode": "04",
+      "secret": false
+    },
+    {
+      "idx": 87,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 88,
+      "kind": "event",
+      "mechanicCode": "41",
+      "secret": false
+    },
+    {
+      "idx": 89,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 90,
+      "kind": "event",
+      "mechanicCode": "02",
+      "secret": false
+    },
+    {
+      "idx": 91,
+      "kind": "event",
+      "mechanicCode": "53",
+      "secret": true
+    },
+    {
+      "idx": 92,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 93,
+      "kind": "event",
+      "mechanicCode": "08",
+      "secret": false
+    },
+    {
+      "idx": 94,
+      "kind": "event",
+      "mechanicCode": "19",
+      "secret": false
+    },
+    {
+      "idx": 95,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 96,
+      "kind": "event",
+      "mechanicCode": "39",
+      "secret": false
+    },
+    {
+      "idx": 97,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 98,
+      "kind": "event",
+      "mechanicCode": "38",
+      "secret": false
+    },
+    {
+      "idx": 99,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 100,
+      "kind": "event",
+      "mechanicCode": "24",
+      "secret": false
+    },
+    {
+      "idx": 101,
+      "kind": "event",
+      "mechanicCode": "44",
+      "secret": false
+    },
+    {
+      "idx": 102,
+      "kind": "event",
+      "mechanicCode": "39",
+      "secret": false
+    },
+    {
+      "idx": 103,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 104,
+      "kind": "event",
+      "mechanicCode": "26",
+      "secret": false
+    },
+    {
+      "idx": 105,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 106,
+      "kind": "event",
+      "mechanicCode": "22",
+      "secret": false
+    },
+    {
+      "idx": 107,
+      "kind": "event",
+      "mechanicCode": "42",
+      "secret": true
+    },
+    {
+      "idx": 108,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 109,
+      "kind": "event",
+      "mechanicCode": "06",
+      "secret": false
+    },
+    {
+      "idx": 110,
+      "kind": "event",
+      "mechanicCode": "54",
+      "secret": false
+    },
+    {
+      "idx": 111,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 112,
+      "kind": "event",
+      "mechanicCode": "09",
+      "secret": false
+    },
+    {
+      "idx": 113,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 114,
+      "kind": "event",
+      "mechanicCode": "47",
+      "secret": true
+    },
+    {
+      "idx": 115,
+      "kind": "event",
+      "mechanicCode": "25",
+      "secret": false
+    },
+    {
+      "idx": 116,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 117,
+      "kind": "event",
+      "mechanicCode": "45",
+      "secret": false
+    },
+    {
+      "idx": 118,
+      "kind": "event",
+      "mechanicCode": "46",
+      "secret": false
+    },
+    {
+      "idx": 119,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 120,
+      "kind": "event",
+      "mechanicCode": "52",
+      "secret": false
+    },
+    {
+      "idx": 121,
+      "kind": "event",
+      "mechanicCode": "48",
+      "secret": false
+    },
+    {
+      "idx": 122,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 123,
+      "kind": "event",
+      "mechanicCode": "07",
+      "secret": false
+    },
+    {
+      "idx": 124,
+      "kind": "event",
+      "mechanicCode": "49",
+      "secret": true
+    },
+    {
+      "idx": 125,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 126,
+      "kind": "event",
+      "mechanicCode": "54",
+      "secret": false
+    },
+    {
+      "idx": 127,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 128,
+      "kind": "event",
+      "mechanicCode": "26",
+      "secret": false
+    },
+    {
+      "idx": 129,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 130,
+      "kind": "event",
+      "mechanicCode": "38",
+      "secret": false
+    },
+    {
+      "idx": 131,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 132,
+      "kind": "event",
+      "mechanicCode": "04",
+      "secret": false
+    },
+    {
+      "idx": 133,
+      "kind": "event",
+      "mechanicCode": "50",
+      "secret": true
+    },
+    {
+      "idx": 134,
+      "kind": "event",
+      "mechanicCode": "46",
+      "secret": false
+    },
+    {
+      "idx": 135,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 136,
+      "kind": "event",
+      "mechanicCode": "52",
+      "secret": true
+    },
+    {
+      "idx": 137,
+      "kind": "event",
+      "mechanicCode": "51",
+      "secret": false
+    },
+    {
+      "idx": 138,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 139,
+      "kind": "event",
+      "mechanicCode": "26",
+      "secret": false
+    },
+    {
+      "idx": 140,
+      "kind": "event",
+      "mechanicCode": "53",
+      "secret": false
+    },
+    {
+      "idx": 141,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 142,
+      "kind": "event",
+      "mechanicCode": "24",
+      "secret": false
+    },
+    {
+      "idx": 143,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 144,
+      "kind": "event",
+      "mechanicCode": "48",
+      "secret": false
+    },
+    {
+      "idx": 145,
+      "kind": "event",
+      "mechanicCode": "43",
+      "secret": true
+    },
+    {
+      "idx": 146,
+      "kind": "event",
+      "mechanicCode": "25",
+      "secret": false
+    },
+    {
+      "idx": 147,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 148,
+      "kind": "event",
+      "mechanicCode": "45",
+      "secret": false
+    },
+    {
+      "idx": 149,
+      "kind": "event",
+      "mechanicCode": "24",
+      "secret": false
+    },
+    {
+      "idx": 150,
+      "kind": "event",
+      "mechanicCode": "25",
+      "secret": false
+    },
+    {
+      "idx": 151,
+      "kind": "event",
+      "mechanicCode": "39",
+      "secret": false
+    },
+    {
+      "idx": 152,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 153,
+      "kind": "event",
+      "mechanicCode": "36",
+      "secret": false
+    },
+    {
+      "idx": 154,
+      "kind": "event",
+      "mechanicCode": "29",
+      "secret": false
+    },
+    {
+      "idx": 155,
+      "kind": "event",
+      "mechanicCode": "26",
+      "secret": true
+    },
+    {
+      "idx": 156,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 157,
+      "kind": "event",
+      "mechanicCode": "39",
+      "secret": false
+    },
+    {
+      "idx": 158,
+      "kind": "event",
+      "mechanicCode": "54",
+      "secret": false
+    },
+    {
+      "idx": 159,
+      "kind": "plain",
+      "mechanicCode": null,
+      "secret": false
+    },
+    {
+      "idx": 160,
+      "kind": "finish",
+      "mechanicCode": null,
+      "secret": false
+    }
+  ]
+}

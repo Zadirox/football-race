@@ -1,0 +1,108 @@
+{
+  "before": {
+    "scale": "fixed 1.15 * tokenWorldWidth at all zooms",
+    "ringWeight": "far=1.04, play=1.02, close-profile=1.00, no-profile=0.81 (boosted at far)",
+    "arcAlpha": "far-branch=0.72 (non-close/non-play/non-close-tier)",
+    "particles": "far hidden (0), else demand*particleFactor; particleFactor far=0.30",
+    "secondary": "crown hidden at far; ice hidden at far/gameplay; gifts reduced at gameplay",
+    "screenSizeCap": "none (fixed ratio 1.15)"
+  },
+  "after": {
+    "scale": "tokenWorldWidth * profile.auraScale (smooth by zoom, capped by maxScale=1.18)",
+    "ringWeight": "activation * profile.glowFactor (smooth 0.52 far -> 1.0 close)",
+    "arcAlpha": "activation * profile.arcAlphaFactor (smooth 0.42 far -> 0.92 close)",
+    "particles": "demand * profile.particleFactor (0 far -> 1.0 close)",
+    "secondary": "secondaryFactor controls ice/crown/extra arcs/snow smoothly",
+    "screenSizeCap": "maxScale=1.18 in profile; far target 0.92, play 1.05, close 1.15"
+  },
+  "profiles": [
+    {
+      "zoom": 0.9,
+      "tier": "far",
+      "far": 1,
+      "detail": 0.28,
+      "particleFactor": 0,
+      "auraScale": 0.92,
+      "glowFactor": 0.52,
+      "arcAlphaFactor": 0.42,
+      "secondaryFactor": 0
+    },
+    {
+      "zoom": 1.2,
+      "tier": "far",
+      "far": 0.9910618012695313,
+      "detail": 0.28,
+      "particleFactor": 0.0028736114501953015,
+      "auraScale": 0.9240013130276946,
+      "glowFactor": 0.5215008455467224,
+      "arcAlphaFactor": 0.4215008455467224,
+      "secondaryFactor": 0
+    },
+    {
+      "zoom": 1.78,
+      "tier": "far",
+      "far": 0.7987899321289061,
+      "detail": 0.28,
+      "particleFactor": 0.1285081219092666,
+      "auraScale": 0.9710477620060716,
+      "glowFactor": 0.5880402126884461,
+      "arcAlphaFactor": 0.48804021268844605,
+      "secondaryFactor": 0.10866230130195628
+    },
+    {
+      "zoom": 2.5,
+      "tier": "play",
+      "far": 0.38285174609374983,
+      "detail": 0.31477178866070094,
+      "particleFactor": 0.4023750580525205,
+      "auraScale": 1.0454851001261538,
+      "glowFactor": 0.736689035241571,
+      "arcAlphaFactor": 0.6376549182599238,
+      "secondaryFactor": 0.4231361085630434
+    },
+    {
+      "zoom": 3.5,
+      "tier": "play",
+      "far": 0.0017091471557616478,
+      "detail": 0.6544146772251883,
+      "particleFactor": 0.736011211769241,
+      "auraScale": 1.1020020385034983,
+      "glowFactor": 0.8944044847076964,
+      "arcAlphaFactor": 0.8048048924083961,
+      "secondaryFactor": 0.7840091732657427
+    },
+    {
+      "zoom": 4.8,
+      "tier": "close",
+      "far": 0,
+      "detail": 1,
+      "particleFactor": 1,
+      "auraScale": 1.15,
+      "glowFactor": 1,
+      "arcAlphaFactor": 0.92,
+      "secondaryFactor": 1
+    }
+  ],
+  "tuning": {
+    "minZoom": 0.85,
+    "maxZoom": 5.5,
+    "steps": 192,
+    "scaleFar": 0.92,
+    "scalePlay": 1.05,
+    "scaleClose": 1.15,
+    "maxScale": 1.18,
+    "glowFar": 0.52,
+    "glowPlay": 0.78,
+    "glowClose": 1,
+    "arcFar": 0.42,
+    "arcPlay": 0.68,
+    "arcClose": 0.92,
+    "secondaryFar": 0,
+    "secondaryPlay": 0.55,
+    "secondaryClose": 1,
+    "particlesFar": 0,
+    "particlesPlay": 0.45,
+    "particlesClose": 1
+  },
+  "note": "Measurements are from getVfxReadability() (deterministic). No visual/art quality claim."
+}

@@ -1,0 +1,69 @@
+/* FootballRace Next host of the original Master V6.2 dialogue/portrait. */
+.winter-resident-hotspots { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: clip; }
+.winter-resident-slot { display: contents; }
+.winter-resident-hotspot {
+  position: absolute; pointer-events: auto; margin: 0; padding: 0; border: 0;
+  background: transparent; color: inherit; outline: 0; cursor: pointer; touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.winter-resident-hotspot:focus-visible { background: #a7e8f74f; }
+.winter-resident-hotspot[hidden], .winter-resident-hint[hidden], .winter-friends-ui[hidden] { display: none; }
+.winter-resident-hint {
+  position: absolute; max-width: 46vw; transform: translate(-50%, calc(-100% - 5px));
+  opacity: 0; pointer-events: none; padding: .23rem .43rem; color: #f2eee2; background: #101b27f4;
+  border-inline-start: 2px solid var(--resident-accent); font: 650 .71rem/1.26 system-ui, sans-serif;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.winter-resident-hotspot:focus-visible + .winter-resident-hint { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .winter-resident-hotspot:hover + .winter-resident-hint { opacity: 1; }
+}
+.winter-friends-ui { position: absolute; inset: 0; z-index: 44; pointer-events: none; }
+.winter-friends-dock {
+  position: absolute; z-index: 1; inset-inline-end: .75rem; inset-block-start: clamp(5rem, 17vh, 7rem);
+  display: grid; justify-items: end; pointer-events: none; width: min(20rem, calc(100dvw - 1.5rem));
+  color: #f5eee2;
+}
+.winter-friends-dock > summary, .winter-friends-panel button, .winter-friends-album > summary,
+.winter-resident-focus {
+  pointer-events: auto; display: inline-flex; gap: .45rem; align-items: center; justify-content: center;
+  min-height: 44px; padding: .37rem .67rem; border: 1px solid #6c8797;
+  border-radius: .42rem; color: #f5eee2; background: #111f2a; font: 650 .8rem/1.2 system-ui, sans-serif;
+  text-align: center; cursor: pointer; list-style: none;
+}
+.winter-friends-dock > summary { width: fit-content; margin-inline-start: auto; box-shadow: 0 3px 14px #09111bb0; }
+.winter-friends-dock > summary::-webkit-details-marker, .winter-friends-album > summary::-webkit-details-marker { display: none; }
+.winter-friends-dock > summary i {
+  width: .43rem; height: .43rem; border-radius: 50%; background: #809d9e;
+  box-shadow: 0 0 0 .11rem #7b929c32;
+}
+.winter-friends-dock[data-live="true"] > summary i { background: #f2ca88; box-shadow: 0 0 .6rem #f2ca88; }
+.winter-friends-dock > summary:focus-visible, .winter-friends-panel button:focus-visible,
+.winter-friends-album > summary:focus-visible, .winter-resident-focus:focus-visible:focus-visible {
+  outline: 2px solid #b9e8fb; outline-offset: 3px;
+}
+.winter-friends-panel {
+  pointer-events: auto; padding: .72rem; margin-block-start: .33rem; border: 1px solid #7f9fa9;
+  width: 100%; max-height: min(27rem, 58dvh); overflow: auto; overscroll-behavior: contain; touch-action: pan-y;
+  background: linear-gradient(132deg, #253440, #132330 45%, #101b27); border-radius: .5rem;
+  box-shadow: 0 7px 25px #070d18bf; font: 500 .83rem/1.4 system-ui, sans-serif;
+}
+.winter-friends-dock[data-dialogue="true"] .winter-friends-panel { visibility: hidden; }
+.winter-friends-panel p { margin: .38rem 0 .6rem; color: #cad7dc; }
+.winter-friends-panel button:disabled { opacity: .53; cursor: not-allowed; }
+.winter-friends-panel button:not(:disabled):hover, .winter-friends-dock > summary:hover:hover { background: #29444f; }
+.winter-friends-album { margin-top: .5rem; border-top: 1px solid #89a0aa52; }
+.winter-friends-album > summary { border: 0; background: transparent; padding-left: 0; }
+.winter-friends-album-row {
+  display: grid; grid-template-columns: 2.45rem minmax(0, 1fr) 44px 44px; gap: .25rem;
+  align-items: center; min-height: 50px; border-block-start: 1px solid #718a9750;
+}
+.winter-friends-album-row img { height: 2.35rem; width: 2.35rem; object-fit: cover; border: 1px solid var(--resident-accent); border-radius: .3rem; }
+.winter-friends-album-row small { display: block; color: #aabec8; font: 550 .68rem/1.13 system-ui,sans-serif; }
+.winter-friends-album-row button { min-width: 44px; padding: 0; font-size: 1.1rem; }
+.winter-resident-kicker { color: #f0c98e; font: 700 .59rem/1.3 system-ui,sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+.winter-resident-focus { margin-top: .25rem; }
+.winter-resident-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) {
+  .winter-friends-dock { inset-inline-end: .55rem; inset-block-start: max(7.5rem, calc(env(safe-area-inset-top) + 6.7rem)); }
+}

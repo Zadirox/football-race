@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { Panel } from '@/components/ui/Panel';
 import { RatingsClient } from './RatingsClient';
 import { buildRatings } from '@/lib/game/scoring';
 import { loadSeasonSnapshot } from '@/lib/repo/season';
@@ -33,20 +34,16 @@ async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?:
       closedDays={closedDays}
       selectedDayId={selectedDayId}
       dayResults={dayResults}
+      preferDay={Boolean(params.day && params.day === selectedDayId)}
     />
   );
 }
 
 function RatingsLoading() {
   return (
-    <div className="panel panel--wide">
-      <div className="panel__head">
-        <div>
-          <h1 className="panel__title">Рейтинги</h1>
-          <p className="panel__subtitle">Загружаем данные…</p>
-        </div>
-      </div>
-    </div>
+    <Panel title="Рейтинги" size="wide">
+      <p role="status">Загружаем рейтинги…</p>
+    </Panel>
   );
 }
 

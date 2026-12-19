@@ -1,0 +1,120 @@
+/* Director's Round 2: four Master game interiors. No board transforms or input/clock overrides. */
+
+/* 03: Warm glass-front prize arcade. The original metal claw and toys remain the only focal props. */
+.ft2-host.trial-gift .v66cl {
+  --r2-claw-ink:#241520; --r2-claw-frame:#c69665; --r2-claw-cream:#ffdfa8;
+  border:1px solid var(--r2-claw-frame); border-radius:14px 14px 6px 6px;
+  background:linear-gradient(180deg,#261624,#100d17);
+  box-shadow:inset 0 0 0 3px #90604242,0 13px 31px #08061177;
+}
+.ft2-host.trial-gift .v66cl .v65cl-deck {
+  border-bottom:3px solid #d59a68; padding-inline:clamp(7px,2.1vw,25px);
+  background:repeating-linear-gradient(130deg,#fbd7a30a 0 1px,transparent 1px 5px),linear-gradient(116deg,#3b211f,#56272c 45%,#221721);
+  box-shadow:inset 0 1px #eac39578;
+}
+.ft2-host.trial-gift .v66cl .v65cl-kicker { color:var(--r2-claw-cream); font-family:Georgia,serif; font-weight:700; letter-spacing:-.03em; }
+.ft2-host.trial-gift .v66cl .v65cl-kicker small,
+.ft2-host.trial-gift .v66cl .v65cl-meter>span { color:#f1d2b2; }
+.ft2-host.trial-gift .v66cl .v65cl-targets { background:#221720; border-color:#af795b; box-shadow:inset 0 2px 6px #090714,0 1px #a76351; }
+.ft2-host.trial-gift .v66cl .v65cl-arena {
+  height:clamp(295px,54svh,610px); border-inline:3px solid #6f4435;
+  background:radial-gradient(ellipse at 68% 37%,#a266613e,transparent 57%),radial-gradient(ellipse at 20% 58%,#665a8465,transparent 56%),#1c1929;
+}
+.ft2-host.trial-gift .v66cl .v65cl-arena::after { box-shadow:inset 0 -19px 34px #120f21b3,inset 2px 0 #f1b2775e,inset -2px 0 #f1b2775e; }
+.ft2-host.trial-gift .v66cl .v65cl-footer {
+  border-top:2px solid #e6b781;
+  background:repeating-linear-gradient(100deg,#ffe6bc09 0 1px,transparent 1px 5px),linear-gradient(132deg,#5b222b,#321a24);
+}
+.ft2-host.trial-gift .v66cl .v65cl-grab { background:linear-gradient(#ad5242,#713119); box-shadow:inset 0 1px #ffe2af67,0 3px #170e15; }
+.ft2-host.trial-gift .v66cl .v65cl-grab:not(:disabled):hover { background:linear-gradient(#bc5b49,#893923); }
+.ft2-host.trial-gift .v66cl .v65cl-views button[aria-pressed=true] { background:#ffdfaa; }
+
+/* 04: Green pitch-side TV desk on dark steel. Larger unchanged portrait panels and clear focus. */
+.ft2-host.trial-fan .ft-board.ft-stadium.ft-v67 {
+  --ft-bright:#ceef9d; --ft-bright-ink:#102016; --ft-border69:#9fbd806e; --ft-ice:#f6faf1;
+  --ft-accent69:#91c879; --ft-surface:#16291f; --ft-text:#d4eadb; --fr-blue:#234636;
+  --fr-red:#e2c36d; --fr-paper:#f2f7e9; --fr-ink:#101d17; --ft-timer-bg:#14281f;
+  border:1px solid #67856c; background:#0b1713;
+}
+.ft2-host.trial-fan .ft-board.ft-stadium .ft-horizon {
+  background-image:linear-gradient(170deg,#0d211552,#101c19e0 68%),var(--ft-image);
+  background-position:center,center 35%;
+}
+.ft2-host.trial-fan .ft-board.ft-stadium :is(.ft-livebar,.ft-score) { background:linear-gradient(105deg,#163526,#11201d 70%); }
+.ft2-host.trial-fan .ft-board.ft-stadium .ft-round { background:linear-gradient(135deg,#10251bea,#0a1613ed); }
+.ft2-host.trial-fan .ft-board.ft-stadium .ft-task { border-bottom-color:#b9da7a; }
+.ft2-host.trial-fan .ft-board.ft-stadium .ft-hint { background:#1b3427; }
+.ft2-host.trial-fan .ft-board.ft-stadium .ft-card {
+  background:#102217; border:1px solid #749277; box-shadow:0 6px 12px #080e0a80;
+}
+.ft2-host.trial-fan .ft-board.ft-stadium .ft-card .ft-photo { height:clamp(133px,28svh,298px); background:#243c2c; }
+.ft2-host.trial-fan .ft-board.ft-stadium .ft-card .ft-photo::after { background:linear-gradient(154deg,transparent 81%,#bad7859e 82%); }
+.ft2-host.trial-fan .ft-board.ft-stadium .ft-card-name { background:#152a1e; min-height:40px; }
+.ft2-host.trial-fan .ft-board.ft-stadium .ft-card:not(:disabled):hover,
+.ft2-host.trial-fan .ft-board.ft-stadium .ft-card:focus-visible { box-shadow:0 4px #b6d681; outline-color:#e4ffb6; }
+
+/* 05: Plum freight terminal, safety-beige labels. The belt renderer and DOM pick targets keep their native coordinate space. */
+.ft2-host.trial-passenger .wh { background:#1d1322; border:1px solid #945a7b; color:#f9edf7; box-shadow:0 12px 30px #12091a87; }
+.ft2-host.trial-passenger .wh .wh-room { height:clamp(275px,48svh,510px); background-color:#28182d; }
+.ft2-host.trial-passenger .wh .wh-shift {
+  background:repeating-linear-gradient(120deg,#f1c8e014 0 1px,transparent 1px 6px),linear-gradient(115deg,#51224e,#2a182e 66%);
+  border-bottom-color:#db92b9;
+}
+.ft2-host.trial-passenger .wh .wh-sign { background:#722452; border-color:#e3a7c8; }
+.ft2-host.trial-passenger .wh .wh-wayfinding {
+  color:#2f162b; background:#f0d7b6; border-inline-start:4px solid #ba637f; box-shadow:0 4px 11px #1c10258f;
+}
+.ft2-host.trial-passenger .wh .wh-wayfinding small { color:#6a385b; }
+.ft2-host.trial-passenger .wh .wh-room-mark { border-top-color:#f6ca92; }
+.ft2-host.trial-passenger .wh .wh-dock {
+  background:repeating-linear-gradient(125deg,#f6dfea0c 0 1px,transparent 1px 6px),#24172d;
+  border-bottom-color:#ce94b6;
+}
+.ft2-host.trial-passenger .wh .wh-slot:not([data-state="empty"]):not([data-state="sent"]):not([data-state="late"]) {
+  background:repeating-linear-gradient(#f6e5ca 0 19px,#edd4b5 19px 20px);
+}
+.ft2-host.trial-passenger .wh .wh-dock>.wh-return { background:#234f60; border-color:#8bb4c3; }
+.ft2-host.trial-passenger .wh .wh-dock>.wh-defect { background:#61283a; border-color:#d99489; }
+
+/* 08: Underground printed scouting docket, under amber lighting. Preserve all original question states and thumbnails. */
+.ft2-host.trial-manholeUltra .ft-board.ft-v67.ft-bunker {
+  --ft-ice:#f9ead2; --ft-text:#e3d5bf; --ft-bright:#f0c886; --ft-bright-ink:#24190e;
+  --ft-border69:#ab8e5a80; --ft-accent69:#c69e68; --ft-surface:#252023;
+  --ft-timer-bg:#282017; --ft-door69:url('/trials/assets/art/v69/ultra.webp'), var(--ft-image); --fr-ink:#251a18; --fr-paper:#fae3b9; --fr-red:#a95848; --fr-blue:#4c3538;
+  background:#1c171b; border:1px solid #857253;
+}
+.ft2-host.trial-manholeUltra .ft-board.ft-v67.ft-bunker .ft-horizon {
+  background-image:linear-gradient(140deg,#1d131894,#1b1519e9 73%),var(--ft-door69);
+  background-position:center,center 40%;
+}
+.ft2-host.trial-manholeUltra .ft-board.ft-v67.ft-bunker :is(.ft-livebar,.ft-score) {
+  background:linear-gradient(105deg,#3c2923,#20191c 73%);
+}
+.ft2-host.trial-manholeUltra .ft-board.ft-v67.ft-bunker .ft-round {
+  background:repeating-linear-gradient(0deg,#f5d3990a 0 1px,transparent 1px 6px),#241c1fea;
+}
+.ft2-host.trial-manholeUltra .ft-board.ft-v67.ft-bunker .ft-round[data-ft-kind=odd] .ft-task h3 {
+  background:#65302a; color:#ffecd1;
+}
+.ft2-host.trial-manholeUltra .ft-board.ft-v67.ft-bunker :is(.ft-order,.ft-match,.ft-requirements) {
+  padding:clamp(6px,1vw,12px); border-top:1px solid #bc986166;
+}
+.ft2-host.trial-manholeUltra .ft-board.ft-v67.ft-bunker .ft-card .ft-photo { height:clamp(110px,22svh,225px); }
+.ft2-host.trial-manholeUltra .ft-board.ft-v67.ft-bunker .ft-card .ft-photo::after {
+  background:linear-gradient(155deg,transparent 83%,#b8785880 84%);
+}
+.ft2-host.trial-manholeUltra .ft-board.ft-v67.ft-bunker .ft-club[aria-pressed=true] { background:#704e36; color:#fff0d6; }
+.ft2-host.trial-manholeUltra .ft-board.ft-v67.ft-bunker :is(.ft-club,.ft-back,.ft-submit,.ft-card):focus-visible {
+  outline-color:#ffe0a0;
+}
+
+@media(max-width:700px) {
+  .ft2-host.trial-gift .v66cl .v65cl-arena { height:clamp(215px,39svh,365px); }
+  .ft2-host.trial-passenger .wh .wh-room { height:clamp(188px,33svh,290px); }
+  .ft2-host.trial-fan .ft-board.ft-stadium .ft-card .ft-photo,
+  .ft2-host.trial-manholeUltra .ft-board.ft-v67.ft-bunker .ft-card .ft-photo { height:clamp(70px,13.2svh,120px); }
+}
+@media(max-height:520px) {
+  .ft2-host.trial-gift .v66cl .v65cl-arena { height:clamp(160px,36svh,240px); }
+  .ft2-host.trial-passenger .wh .wh-room { height:clamp(154px,34svh,240px); }
+}

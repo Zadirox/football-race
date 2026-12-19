@@ -1,0 +1,17 @@
+.medallion{position:relative;display:grid;place-items:center;flex:none;width:clamp(54px,7vw,100px);aspect-ratio:1;border-radius:50%;padding:4px;
+ background:conic-gradient(from 25deg,var(--player-light),var(--player-rim) 20%,#142b46 34%,var(--player-light) 49%,var(--player-rim) 72%,#142b46 84%,var(--player-light));
+ box-shadow:0 0 0 1px #e6d3a7b3,0 5px 15px #000b,0 0 17px color-mix(in srgb,var(--player-rim),transparent 30%);
+}
+.medallion :global(.avatar){width:100%!important;height:100%!important;min-width:0!important;aspect-ratio:1;border:2px solid #14243d;font-size:clamp(1.6rem,3.8vw,3rem)!important}
+.medallion[data-large=true]{--player-rim:#9c6128!important;--player-light:#ffe2a0!important;width:clamp(86px,13vw,164px);padding:6px;box-shadow:0 0 0 2px #c19a5c50,0 9px 23px #000b;}
+.medallion[data-large=true] :global(.avatar){font-size:clamp(2rem,6vw,4.2rem)!important;border-color:#263e63}
+.medallionCoin{position:absolute;width:27%;padding:2px;border-radius:50%;bottom:-3px;left:36.5%;color:#ffe5a7;background:#322716;border:1px solid currentColor}
+.role{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:2px 8px;border:1px solid #d5bc8e70;border-radius:99px;color:#eece93;background:#101d31;white-space:nowrap;line-height:1.5;text-transform:uppercase;letter-spacing:.065em;font-size:.57rem;font-weight:850}
+.role[data-role=admin]{box-shadow:inset 0 0 9px #f1b84931;border-color:#e4bd70b8;background:#3a2f21;color:#ffdf98}
+.role[data-role=spectator]{border-color:#9fc6e485;color:#b9daf6}
+.dice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:3px;padding:0;margin:0;list-style:none;min-width:0}
+.dice li{display:flex;align-items:center;justify-content:center;gap:2px;color:#e8f4ff;background:#0b1528;border:1px solid #a6c5e14a;border-radius:7px;min-width:0;padding:2px 4px;line-height:1.1;font-size:.76rem;font-weight:750;font-variant-numeric:tabular-nums}
+.dice img{object-fit:contain;flex:0 1 auto;width:clamp(15px,2.1vw,30px);height:auto;max-height:30px}
+.dice[data-large=true] li{background:transparent;border-color:transparent;font-size:clamp(.78rem,1.35vw,1.12rem)}
+.dice[data-large=true] img{width:clamp(20px,3vw,42px);max-height:42px}
+@media(max-width:600px){.medallion:not([data-large=true]){width:62px;padding:3px}.dice img{width:20px}}

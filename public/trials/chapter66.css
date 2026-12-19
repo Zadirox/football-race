@@ -1,0 +1,63 @@
+/* Chapters share a navigation skeleton, not a reskinned game scene. */
+.fr-trial-dialog[data-trial-id=grinch]{--poster-cut:polygon(0 0,100% 0,84% 100%,0 100%);--poster-mark:#d3d9a884;--curve:2px;--panel-ink:#151e17}
+.fr-trial-dialog[data-trial-id=snowman]{--poster-cut:polygon(0 0,100% 0,87% 68%,100% 100%,0 100%);--poster-mark:#91e7ffc7;--curve:4px;--panel-ink:#0b1c2a}
+.fr-trial-dialog[data-trial-id=gift]{--poster-cut:polygon(0 0,94% 0,100% 13%,100% 85%,91% 100%,0 100%);--poster-mark:#ffcd9bb7;--curve:9px;--panel-ink:#2b151d}
+.fr-trial-dialog[data-trial-id=fan]{--poster-cut:polygon(0 0,100% 0,75% 100%,0 100%);--poster-mark:#c6fd6bbf;--curve:1px;--panel-ink:#0d211d}
+.fr-trial-dialog[data-trial-id=passenger]{--poster-cut:polygon(0 0,87% 0,100% 21%,100% 100%,0 100%);--poster-mark:#ffb1fee0;--curve:3px;--panel-ink:#251a35}
+.fr-trial-dialog[data-trial-id=magic]{--poster-cut:polygon(0 0,83% 0,100% 50%,83% 100%,0 100%);--poster-mark:#e1c0ffdd;--curve:14px;--panel-ink:#1d132f}
+.fr-trial-dialog[data-trial-id=chimneySanta]{--poster-cut:polygon(0 0,92% 0,92% 24%,100% 24%,100% 77%,92% 77%,92% 100%,0 100%);--poster-mark:#ffac7cbf;--curve:5px;--panel-ink:#2d1b14}
+.fr-trial-dialog[data-trial-id=manholeUltra]{--poster-cut:polygon(0 0,100% 0,83% 25%,100% 50%,83% 75%,100% 100%,0 100%);--poster-mark:#e2a2ffbd;--curve:0px;--panel-ink:#221829}
+.fr-trial-dialog[data-phase=ready]:has(.fr66-entry),.fr-trial-dialog[data-phase=result]:has(.fr66-outcome){border-radius:var(--curve);background:var(--panel-ink);width:min(980px,calc(100vw - 16px))}
+.fr66-entry{display:grid;grid-template-columns:42% 58%;min-height:clamp(370px,65vh,490px)}
+.fr66-poster{clip-path:var(--poster-cut);position:relative;background-size:cover;background-position:center;isolation:isolate;display:grid;place-items:center;overflow:hidden}
+.fr66-poster::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(125deg,#0b0c1a17,transparent 45%,#080b1290)}
+.fr66-poster::after{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(133deg,transparent 0 24px,#f6f7ff10 24px 25px);mask-image:linear-gradient(0deg,#000 5%,transparent 60%);pointer-events:none}
+.fr66-number{position:absolute;bottom:-.24em;left:-.02em;color:var(--poster-mark);font:950 clamp(5rem,15vw,12rem)/1 system-ui;letter-spacing:-.13em;mix-blend-mode:screen;pointer-events:none}
+.fr66-sigil{color:var(--accent);filter:drop-shadow(0 6px 21px #0e0a19);display:none}
+.fr-trial-dialog .ft2-sheet.fr66-copy{display:grid;align-content:center;gap:8px;padding:24px clamp(19px,4vw,48px) 25px clamp(10px,2.4vw,31px);position:relative}
+.fr-trial-dialog .fr66-copy .ft2-eyebrow{max-width:calc(100% - 35px);margin:0;font:800 .69rem/1.35 system-ui;letter-spacing:.13em}
+.fr-trial-dialog .fr66-copy #fr-trial-title{margin:0;max-width:15ch;font-size:clamp(2rem,4.7vw,3.8rem);line-height:.98}
+.fr-trial-dialog .fr66-copy .ft2-instruction{max-width:38ch;margin:1px 0 2px;color:#f8f0f3;font-size:clamp(.93rem,1.8vw,1.15rem)}
+.fr66-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:13px;border-block:1px solid #fff3;list-style:none;padding:11px 0;margin:6px 0 1px}
+.fr66-flow li{display:flex;align-items:center;min-height:31px;gap:6px;font:700 clamp(.68rem,1.2vw,.86rem)/1.15 system-ui;position:relative}
+.fr66-flow li svg,.fr66-goal svg{flex-shrink:0;color:var(--accent)}
+.fr66-flow li svg{animation:fr66-demo 4s ease both;animation-delay:calc(.25s * var(--step))}
+@keyframes fr66-demo{0%,8%{opacity:.55}17%{transform:translateY(-3px);filter:drop-shadow(0 2px 6px var(--accent))}30%,100%{opacity:1;transform:none}}
+.fr-trial-dialog .fr66-copy .fr66-goal{display:flex;align-items:baseline;gap:6px;font-size:.81rem;margin:0;color:#e9dfed;line-height:1.28}
+.fr66-goal svg{align-self:center}
+.fr-trial-dialog .fr66-copy .ft2-actions{margin:3px 0 0;gap:8px}
+.fr66-copy small{color:#d8cbdc;font-size:.72rem;line-height:1.25}
+.fr-trial-dialog .fr66-copy .ft2-primary{border-radius:var(--curve);min-width:135px}
+.fr-trial-dialog .fr66-copy .ft2-secondary{border-radius:var(--curve);background:transparent}
+.fr-trial-dialog .fr66-copy .ft2-secondary:hover{background:#ffffff1a}
+.fr-trial-dialog[data-trial-id=fan] .fr66-copy #fr-trial-title,.fr-trial-dialog[data-trial-id=snowman] .fr66-copy #fr-trial-title{font-family:system-ui;letter-spacing:-.065em;font-weight:910}
+.fr-trial-dialog[data-trial-id=passenger] .fr66-copy #fr-trial-title,.fr-trial-dialog[data-trial-id=gift] .fr66-copy #fr-trial-title{font-family:system-ui;font-weight:900;letter-spacing:-.055em;font-size:clamp(1.75rem,4vw,3.3rem)}
+.fr-trial-dialog[data-trial-id=manholeUltra] .fr66-copy #fr-trial-title{font-family:system-ui;font-style:italic;letter-spacing:-.07em;font-weight:920;font-size:clamp(1.9rem,4.3vw,3.4rem)}
+.fr-trial-dialog[data-phase=result]:has(.fr66-outcome) .ft2-result{margin-left:clamp(0px,24vw,310px);display:flex;align-items:flex-start;text-align:left;flex-direction:column;padding:clamp(28px,6vh,62px) 19px 24px 17px}
+.fr-trial-dialog[data-phase=result]:has(.fr66-outcome) .ft2-result-bg::before{background:linear-gradient(90deg,transparent -15%,var(--panel-ink) 70%),linear-gradient(0deg,var(--panel-ink),transparent 90%)}
+.fr-trial-dialog[data-phase=result]:has(.fr66-outcome) .ft2-result .ft2-actions{justify-content:flex-start}
+.fr-trial-dialog[data-phase=result]:has(.fr66-outcome) .ft2-medal{border-radius:var(--curve);border-color:#e8e0ef68}
+.fr-trial-dialog[data-phase=result]:has(.fr66-outcome) .ft2-goal{border:0;border-left:2px solid var(--accent);border-radius:0;background:#ffffff0b}
+.fr-trial-dialog .fr66-outcome{font-size:.82rem;font-weight:850;letter-spacing:.04em;color:#ffb2a1}
+.fr-trial-dialog .ft2-win .fr66-outcome{color:var(--accent)}
+.fr-trial-dialog[data-phase=playing] .ft2-bar,.fr-trial-dialog[data-phase=tutorial] .ft2-bar{background:color-mix(in srgb,var(--panel-ink) 86%,#090c13);box-shadow:none}
+.fr-trial-dialog[data-phase=playing] .ft2-bar-title .ft2-eyebrow{display:none}
+.fr-trial-dialog[data-phase=tutorial] .ft2-tutorial-note{padding-block:3px}
+@media(max-width:600px){
+ .fr66-entry{display:block;min-height:0}
+ .fr66-poster{height:clamp(72px,20dvh,155px);clip-path:polygon(0 0,100% 0,100% 87%,0 100%);background-position:50% 48%}
+ .fr-trial-dialog .ft2-sheet.fr66-copy{padding:9px 13px 15px;gap:6px}
+ .fr-trial-dialog .fr66-copy #fr-trial-title{font-size:clamp(1.7rem,7.3vw,2.6rem)}
+ .fr66-flow{gap:4px;padding-block:6px}
+ .fr66-flow li{min-height:25px;font-size:.67rem}
+ .fr66-flow svg{width:17px}
+ .fr-trial-dialog[data-phase=result]:has(.fr66-outcome) .ft2-result{margin-left:0;padding:40px 14px 20px}
+ .fr-trial-dialog[data-phase=result]:has(.fr66-outcome) .ft2-result-bg::before{background:linear-gradient(0deg,var(--panel-ink) 35%,#110f1bc2)}
+}
+@media(max-height:490px) and (min-width:601px){.fr66-entry{min-height:0}.fr-trial-dialog .ft2-sheet.fr66-copy{padding-block:14px}}
+@media(prefers-reduced-motion:reduce){.fr66-flow li svg{animation:none}}
+/* The conveyor carries its own clock. Snow's hit/health HUD is in the arena. */
+.fr-trial-dialog[data-phase=playing][data-trial-id=passenger] .ft2-clock,
+.fr-trial-dialog[data-phase=playing]:is([data-trial-id=passenger],[data-trial-id=snowman]) [data-t2-hud]{display:none}
+.fr-trial-dialog[data-phase=playing][data-trial-id=passenger] .ft2-bar{grid-template-columns:minmax(0,1fr) 44px}
+@media(max-width:600px){.fr-trial-dialog[data-phase=playing][data-trial-id=passenger] .ft2-bar{grid-template-columns:minmax(0,1fr) 38px}}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 
 export type SearchSelectOption = {
   id: string;
@@ -24,6 +24,8 @@ export function SearchSelect({ name, label, options, placeholder, required, defa
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState(defaultValue ?? '');
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const listRef = useRef<HTMLDivElement | null>(null);
 
   const selected = useMemo(() => options.find((o) => o.id === selectedId) ?? null, [options, selectedId]);
 
@@ -35,7 +37,10 @@ export function SearchSelect({ name, label, options, placeholder, required, defa
   useEffect(() => {
     function onDoc(e: MouseEvent) {
       if (!rootRef.current) return;
-      if (!rootRef.current.contains(e.target as Node)) setOpen(false);
+      if (!rootRef.current.contains(e.target as Node)) {
+        setOpen(false);
+        setActiveIndex(-1);
+      }
     }
     document.addEventListener('mousedown', onDoc);
     return () => document.removeEventListener('mousedown', onDoc);
@@ -57,15 +62,57 @@ export function SearchSelect({ name, label, options, placeholder, required, defa
     return scored;
   }, [options, query]);
 
+  const activeOption = open ? filtered[activeIndex] : undefined;
+  const activeOptionId = activeOption ? `${listId}-option-${activeIndex}` : undefined;
+
+  useEffect(() => {
+    const list = listRef.current;
+    const option = activeOptionId ? document.getElementById(activeOptionId) : null;
+    if (!list || !option || !list.contains(option)) return;
+    const item = option.getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+    if (item.top < box.top) list.scrollTop -= box.top - item.top;
+    else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom;
+  }, [activeOptionId]);
+
+  function close() {
+    setOpen(false);
+    setActiveIndex(-1);
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'Escape' && open) {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      return;
+    }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      setOpen(true);
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      setActiveIndex((index) => !filtered.length ? -1
+        : !open || index < 0 ? (step === 1 ? 0 : filtered.length - 1)
+        : Math.min(filtered.length - 1, Math.max(0, index + step)));
+      return;
+    }
+    if (event.key === 'Enter' && activeOption) {
+      event.preventDefault();
+      choose(activeOption);
+    }
+  }
+
   function choose(option: SearchSelectOption) {
     setSelectedId(option.id);
     setQuery(option.context ? `${option.name} — ${option.context}` : option.name);
-    setOpen(false);
+    close();
   }
 
   function onChange(next: string) {
     setQuery(next);
     setOpen(true);
+    setActiveIndex(-1);
     // Сбрасываем выбор, если пользователь меняет текст вручную.
     if (selected) {
       const labelText = selected.context ? `${selected.name} — ${selected.context}` : selected.name;
@@ -74,7 +121,8 @@ export function SearchSelect({ name, label, options, placeholder, required, defa
   }
 
   return (
-    <div className="field" ref={rootRef} style={{ position: 'relative' }}>
+    <div className="field" ref={rootRef} style={{ position: 'relative' }}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}>
       <label htmlFor={id}>{label}</label>
       <input type="hidden" name={name} value={selectedId} />
       <input
@@ -85,15 +133,22 @@ export function SearchSelect({ name, label, options, placeholder, required, defa
         placeholder={placeholder}
         autoComplete="off"
         required={required}
+        role="combobox"
+        aria-autocomplete="list"
         aria-expanded={open}
-        aria-controls={listId}
+        aria-controls={open ? listId : undefined}
+        aria-activedescendant={activeOptionId}
         onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
+        onKeyDown={onKeyDown}
         onChange={(e) => onChange(e.target.value)}
       />
       {open && (
         <div
           id={listId}
+          ref={listRef}
           role="listbox"
+          aria-label={label}
           style={{
             position: 'absolute',
             zIndex: 30,
@@ -112,9 +167,11 @@ export function SearchSelect({ name, label, options, placeholder, required, defa
           {filtered.length === 0 ? (
             <div style={{ padding: '10px 12px', opacity: 0.7 }}>Ничего не найдено</div>
           ) : (
-            filtered.map((o) => (
+            filtered.map((o, index) => (
               <button
                 key={o.id}
+                id={`${listId}-option-${index}`}
+                tabIndex={-1}
                 type="button"
                 role="option"
                 aria-selected={o.id === selectedId}
@@ -125,7 +182,8 @@ export function SearchSelect({ name, label, options, placeholder, required, defa
                   width: '100%',
                   textAlign: 'left',
                   padding: '10px 12px',
-                  background: o.id === selectedId ? 'rgba(255,255,255,0.08)' : 'transparent',
+                  background: index === activeIndex ? 'rgba(255,255,255,0.17)'
+                    : o.id === selectedId ? 'rgba(255,255,255,0.08)' : 'transparent',
                   border: 'none',
                   color: 'inherit',
                   cursor: 'pointer',

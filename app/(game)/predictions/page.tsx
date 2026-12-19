@@ -1,7 +1,7 @@
 import { PredictionsClient } from './PredictionsClient';
-import { loadSeasonSnapshot } from '@/lib/repo/season';
+import { loadCurrentPredictionSnapshot } from '@/lib/repo/season';
 
 export default async function PredictionsPage() {
-  const snapshot = await loadSeasonSnapshot();
+  const snapshot = await loadCurrentPredictionSnapshot();
   return <PredictionsClient snapshot={snapshot} />;
 }

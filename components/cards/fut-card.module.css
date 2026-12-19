@@ -831,3 +831,17 @@
   .flipped .back { display: block; }
   .flipped .inner { display: none; }
 }
+
+/* Зимние растровые слои только на явно выбранных поверхностях, не в обычном раскрытии пака. */
+.winterTrim {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4; /* Под рейтингом, эмблемой и именем, над портретом только у края. */
+  inset: 0;
+  opacity: .8;
+  border-radius: inherit;
+  background: url('/art/winter-cards/winter-snow.webp') center / 100% 100% no-repeat;
+}
+.rarityRare .winterTrim { opacity: .9; background-image: url('/art/winter-cards/winter-crystals.webp'); }
+.rarityEpic .winterTrim { opacity: .9; background-image: url('/art/winter-cards/winter-filigree.webp'); }
+.rarityLegend .winterTrim { opacity: .94; background-image: url('/art/winter-cards/winter-gilded.webp'); }

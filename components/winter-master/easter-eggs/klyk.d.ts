@@ -1,0 +1,32 @@
+import type { EggCue } from './types';
+export type KlykTimes = {
+    warningsAt: readonly [number, number, number];
+    ringAt: number;
+    pickupAt: number;
+    voiceAt: number;
+    revealAt: number;
+    statAt: readonly [number, number, number, number, number, number];
+    countdownAt: number;
+    finalAt: number;
+    reactionAt: number;
+    duration: number;
+};
+export type KlykConfig = {
+    title: string;
+    name: string;
+    epithet: string;
+    rarity: string;
+    phrase: string;
+    caller: string;
+    finale: string;
+    closing: string;
+    stats: readonly string[];
+    warnings: readonly string[];
+    portrait: string | null;
+    originalPortrait?: string;
+    times: KlykTimes;
+    cues: readonly EggCue[];
+};
+export declare const DEFAULT_KLYK_TIMES: KlykTimes;
+export declare const DEFAULT_KLYK: KlykConfig;
+export declare function normalizeKlyk(raw: unknown): KlykConfig;

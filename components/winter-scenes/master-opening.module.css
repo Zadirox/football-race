@@ -1,0 +1,13 @@
+.impactCopy {
+  position: fixed;
+  top: 70%;
+  left: 50%;
+  z-index: 7;
+  max-width: min(390px, 85vw);
+  transform: translateX(-50%);
+  padding: .4rem .65rem;
+  background: #172436e0;
+  color: #f5fbff;
+  border: 1px solid #e0f6ff90;
+  text-align: center;
+}

@@ -1,0 +1,61 @@
+@font-face{font-family:Club Oswald;src:url('/fonts/oswald-variable.woff2') format('woff2');font-weight:200 700;font-display:swap}
+@font-face{font-family:Club Golos;src:url('/fonts/golos-text-variable.woff2') format('woff2');font-weight:400 900;font-display:swap}
+.pageScroll{position:relative;z-index:6;flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#556b83 #101a2a}
+.collection{--white:var(--winter-white,#eef5fe);--silver:#9eb2c7;--frost:var(--winter-ice,#a1cbec);--line:#35475e;--pad:clamp(12px,2.4vw,36px);position:relative;z-index:6;max-width:1516px;margin:12px auto 38px;width:calc(100% - 24px);min-width:0;background:#101b2c;color:var(--white);border:1px solid #3d5067;box-shadow:0 20px 65px #070d18b0;font:500 .92rem/1.35 'Club Golos',sans-serif}
+.collection :is(h1,h2,p,ul){margin:0}.collection a{color:inherit;text-decoration:none}
+.collection button,.collection select{font:inherit;color:inherit;min-height:44px;text-align:left;border:1px solid var(--line);background:#15263a;padding:.5rem .7rem;cursor:pointer}
+.collection button:disabled{cursor:default;color:var(--silver)}
+.collection :is(button,a,select):focus-visible{outline:2px solid #c1e3ff;outline-offset:3px;position:relative;z-index:3}
+.collection button:not(:disabled):hover{background:#223a53}
+.head{height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 var(--pad)}
+.wordmark{display:flex;gap:.72rem;align-items:center}.wordmark span{border:1px solid #738aa7;color:var(--frost);font:500 1.24rem/1 'Club Oswald',sans-serif;padding:.37rem;letter-spacing:-.05em}
+.wordmark p,.title p,.kicker{font-size:.67rem;font-weight:650;letter-spacing:.13em;color:var(--frost);line-height:1.55}.exit{display:grid;place-items:center;min-height:44px;padding:.3rem .55rem;font-size:.81rem}
+.title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:17px var(--pad) 14px}
+.title h1{font:500 clamp(2.1rem,5vw,4.35rem)/1.04 'Club Oswald',sans-serif;letter-spacing:-.028em}
+.title strong{font-size:.78rem;color:var(--silver);white-space:nowrap;display:grid;gap:5px;text-align:right}
+.title progress{width:100%;height:4px;accent-color:var(--frost);background:#293c51;border:0}
+.title progress::-webkit-progress-bar{background:#263951}.title progress::-webkit-progress-value{background:var(--frost)}
+.families{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);padding:0 var(--pad)}
+.families button{display:grid;grid-template-columns:auto 1fr;column-gap:.64rem;border:0;border-right:1px solid var(--line);border-bottom:3px solid transparent;padding:8px 10px 9px;background:transparent}
+.families button:first-child{border-left:1px solid var(--line)}
+.families button[aria-pressed=true]{border-bottom-color:#b2d8fa;background:#23374c}
+.families span{grid-row:span 2;color:var(--frost);font:400 1rem/1.65 'Club Oswald',sans-serif}.families b{font:500 1.13rem/1.12 'Club Oswald',sans-serif}.families small{font-size:.66rem;color:var(--silver)}
+.bay{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(230px,1fr);margin:0 var(--pad);border:1px solid var(--line);border-top:0}
+.stage,.pass{min-width:0}.stage{position:relative;background:#0c1625}.viewport,.emptyStage{position:relative;height:clamp(300px,38vw,505px);overflow:hidden;background:#162941;border-bottom:1px solid var(--line);isolation:isolate}
+.emptyStage .emptyMessage{position:relative;z-index:1;align-self:end;margin-top:clamp(72px,13vw,155px);text-align:center;max-width:23rem;padding:1rem 1.2rem;background:#0c1829f0;border-top:1px solid #607c95;color:#d0dfed;font-size:.85rem}
+.emptyMessage b{display:block;color:#f2f8ff;font:500 1.28rem/1.2 'Club Oswald',sans-serif;margin-bottom:.3rem}
+.controls,.setControls{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:8px}.controls button{font-size:.75rem;min-height:44px}.controls button[aria-pressed=true]{border-color:#85b3d6;color:#e3effb}.controls :global(audio){display:none}
+.setControls{border-top:1px solid var(--line);gap:8px}.setControls p{flex:1 0 100%;font-size:.73rem;color:var(--silver)}.setControls label{display:grid;gap:3px;font-size:.72rem;flex:1 1 124px;min-width:0}.setControls select{width:100%;font-size:.78rem;padding:.45rem .25rem}
+.pass{padding:clamp(13px,2vw,26px);border-left:1px solid var(--line);background:#17263a;display:flex;flex-direction:column;align-items:flex-start}
+.pass h2{font:500 clamp(1.7rem,2.8vw,3rem)/1.04 'Club Oswald',sans-serif;margin:.35rem 0 .68rem;overflow-wrap:anywhere}
+.flag{display:inline-block;color:var(--frost);letter-spacing:.09em;border-left:2px solid var(--gear);padding-left:.55rem;font-size:.66rem}.flag[data-active=true]{color:#e5ca9f}
+.pass .itemNote{color:#c6d6e6;font-size:.86rem;margin:.75rem 0 .9rem}
+.collection .equip{color:#102239;background:#b9daf3;border:0;border-bottom:3px solid #6c9cc5;font-weight:800;text-align:center;width:100%;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.collection .equip:not(:disabled):hover{background:#d6edff}.collection .equip:focus-visible{clip-path:none;outline-offset:2px}.collection .equip:disabled{background:#52667c;color:#f1f8ff}
+.pass .feedback{color:#e6d3ab;margin:.6rem 0 0;font-size:.78rem}
+.slotArea{width:100%;padding-top:1rem;margin-top:auto}.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:.35rem}
+.slots button{display:grid;grid-template-columns:auto 1fr;gap:0 .35rem;padding:.36rem .40rem;min-width:0;background:#132236}.slots button span{font:400 .95rem/1.5 'Club Oswald',sans-serif;color:#95b9d8;grid-row:span 2}.slots small{font-size:.65rem;color:var(--silver)}.slots b{font-size:.73rem;line-height:1.19;overflow-wrap:anywhere}
+.inventory{padding:12px var(--pad) 22px}.inventoryHead{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding-bottom:.5rem}.inventoryHead h2{font:500 1.45rem/1.2 'Club Oswald',sans-serif}.inventoryHead h2 span{color:var(--silver);font-size:.82rem}
+.filters{display:flex;gap:3px}.filters button{min-height:44px;background:transparent;border-color:transparent;font-size:.75rem}.filters button[aria-pressed=true]{border-bottom-color:var(--frost);color:#e6f4ff}
+.items{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(126px,100%),1fr));gap:5px}
+.items li{min-width:0}.items button{width:100%;height:100%;display:grid;grid-template-rows:auto minmax(66px,1fr) auto auto;gap:2px;position:relative;border-top:2px solid color-mix(in srgb,var(--item-ink) 70%,#1d334c);background:#18293c;padding:6px;overflow-wrap:anywhere}
+.items button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--item-ink);background:#243c55}
+.shelfIndex{color:var(--item-ink);font:400 .82rem/1 'Club Oswald',sans-serif}
+.items img{width:100%;height:clamp(69px,8vw,108px);object-fit:contain;mix-blend-mode:lighten}.items button[data-owned=false] img{opacity:.73}.items b{font-size:.78rem}.items small{font-size:.67rem;color:var(--silver)}
+.note{padding:.64rem var(--pad);color:var(--silver)}
+.stepper{position:absolute;z-index:2;right:11px;top:10px;display:flex;align-items:center;color:#e2f1ff;background:#152236ee;border-block:1px solid #526b87;font:500 .85rem/1 'Club Oswald',sans-serif}
+.stepper button{min-width:44px;text-align:center;padding:0;font:500 1.55rem/1 'Club Oswald',sans-serif;background:transparent;border-block:0}.stepper span{padding:0 .45rem}
+@media(min-width:731px) and (max-height:970px){.viewport,.emptyStage{height:clamp(280px,41vh,414px)}}
+@media(max-width:730px){.bay{grid-template-columns:1fr}.pass{border-left:0;border-top:1px solid var(--line)}.viewport,.emptyStage{height:clamp(245px,60vw,430px)}.families small{display:none}.families button{display:flex;gap:4px;align-items:center;padding:5px}.families span{font-size:.68rem}.families b{font-size:clamp(.83rem,3.8vw,1.1rem)}.slotArea{padding-top:.75rem}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:430px){.collection{width:calc(100% - 10px)}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.title{align-items:flex-start;flex-direction:column;gap:4px}.title strong{text-align:left}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.emptyStage .emptyMessage{margin:58px 12px 0;padding:.6rem .8rem}}
+@media(prefers-reduced-motion:no-preference){.collection button{transition:background .16s ease,border-color .16s ease}}
+/* Lighting cues belong to the bay, not the approved cosmetic/material itself. */
+.items > .note{grid-column:1/-1;padding-inline:0}
+
+/* The visible layer remains live while its successor resolves. Both use the
+   same full-size stage, so the off-screen renderer gets a real aspect ratio. */
+.previewLayer{min-width:0;position:relative}
+.previewLayer[data-prepare-layer=true]{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.viewport,.emptyStage{background:#0b1524}
+.emptyStage .emptyMessage{position:relative;z-index:1;align-self:center;background:#0a1422d8}
+.emptyStage{display:grid;place-items:center}

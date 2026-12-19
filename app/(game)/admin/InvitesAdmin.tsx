@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Notice, SectionTitle } from '@/components/ui/Panel';
 import { formatRuShortDateTimeMsk } from '@/lib/format';
@@ -23,7 +23,7 @@ function statusOf(inv: AdminInviteView, now: number): InviteStatus {
   return 'active';
 }
 
-export function InvitesAdmin({ enabled, invites }: { enabled: boolean; invites: AdminInviteView[] }) {
+export function InvitesAdmin({ enabled, invites, initialNow }: { enabled: boolean; initialNow: number; invites: AdminInviteView[] }) {
   const router = useRouter();
   const [nickname, setNickname] = useState('');
   const [pending, startTransition] = useTransition();
@@ -32,7 +32,14 @@ export function InvitesAdmin({ enabled, invites }: { enabled: boolean; invites: 
   const [copied, setCopied] = useState(false);
   const [filter, setFilter] = useState<'active' | 'used' | 'all'>('active');
 
-  const now = Date.now();
+  // Share the server clock for hydration, then advance it by elapsed browser time.
+  const [now, setNow] = useState(initialNow);
+  useEffect(() => {
+    setNow(initialNow);
+    const start = performance.now();
+    const timer = window.setInterval(() => setNow(initialNow + performance.now() - start), 1000);
+    return () => window.clearInterval(timer);
+  }, [initialNow]);
   const decorated = useMemo(() => invites.map((inv) => ({ inv, status: statusOf(inv, now) })), [invites, now]);
   const counts = useMemo(() => ({
     active: decorated.filter((x) => x.status === 'active').length,

@@ -88,6 +88,11 @@ describe('точность', () => {
   it('форматирует проценты', () => {
     expect(formatAccuracy(0.6667)).toBe('67%');
     expect(formatAccuracy(null)).toBe('—');
+    expect(formatAccuracy(Number.NaN)).toBe('—');
+    expect(formatAccuracy(Number.POSITIVE_INFINITY)).toBe('—');
+    expect(formatAccuracy(accuracyOf({ answered: 12, correct: 0 }))).toBe('0%');
+    expect(accuracyOf({ answered: 12, correct: Number.NaN })).toBeNull();
+    expect(accuracyOf({ answered: 12, correct: 13 })).toBeNull();
   });
 });
 

@@ -107,6 +107,7 @@ export function applyRollModifiers(
     brokenBoot?: boolean;
     tribunePanic?: boolean;
     dirtyTime?: boolean;
+    tripPenalty?: boolean;
   },
 ): { value: number; consumed: { tribuny: boolean; gazon: boolean } } {
   let result = value;
@@ -115,6 +116,7 @@ export function applyRollModifiers(
   if (mods.gazon) result -= 1;
   if (mods.brokenBoot) result -= 1;
   if (mods.tribunePanic) result -= 1;
+  if (mods.tripPenalty) result -= 1;
   if (mods.pressTrap) result -= 2;
   if (mods.dirtyTime && result >= 4) result = 3;
   return {

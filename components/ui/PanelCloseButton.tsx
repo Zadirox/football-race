@@ -1,7 +1,7 @@
 'use client';
 
 type PanelCloseButtonProps = {
-  onClose: () => void;
+  onClose: (trusted: boolean) => void;
 };
 
 export function PanelCloseButton({ onClose }: PanelCloseButtonProps) {
@@ -11,7 +11,7 @@ export function PanelCloseButton({ onClose }: PanelCloseButtonProps) {
       className="icon-btn panel__close"
       aria-label="Закрыть"
       title="Закрыть"
-      onClick={onClose}
+      onClick={(event) => onClose(event.nativeEvent.isTrusted)}
     >
       ✕
     </button>

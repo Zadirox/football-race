@@ -1,0 +1,116 @@
+{
+  "public/assets/cases/3d/elite-case.glb": {
+    "sha256": "e8a91d3b062770fd4dea2c1035c95d154c9601fe156ebc3960dbaa00b30d49d0",
+    "origin": "FINAL MASTER / approved-originals / public/assets/cases/3d/elite-case.glb",
+    "registryId": "CASES-3D:elite-case",
+    "bytes": 556912,
+    "clips": [
+      "unlock",
+      "open",
+      "close"
+    ]
+  },
+  "public/assets/cases/3d/legend-case.glb": {
+    "sha256": "eaf6993ffe0f0a9f24bf945676a780887ed501a5e4e05427bb5b14e363e6f691",
+    "origin": "FINAL MASTER / approved-originals / public/assets/cases/3d/legend-case.glb",
+    "registryId": "CASES-3D:legend-case",
+    "bytes": 556948,
+    "clips": [
+      "unlock",
+      "open",
+      "close"
+    ]
+  },
+  "public/assets/cases/3d/master-case.glb": {
+    "sha256": "41f82ebc934acf27a6e77767f42948f83d3e4c91f1c624865245c0d5ce9c1f13",
+    "origin": "FINAL MASTER / approved-originals / public/assets/cases/3d/master-case.glb",
+    "registryId": "CASES-3D:master-case",
+    "bytes": 534372,
+    "clips": [
+      "unlock",
+      "open",
+      "close"
+    ]
+  },
+  "public/assets/cases/3d/professional-case.glb": {
+    "sha256": "e16b0287f9fc491c0627ec9c00839c1412a3f28f5c1acd4b887ed12a164790e8",
+    "origin": "FINAL MASTER / approved-originals / public/assets/cases/3d/professional-case.glb",
+    "registryId": "CASES-3D:professional-case",
+    "bytes": 534368,
+    "clips": [
+      "unlock",
+      "open",
+      "close"
+    ]
+  },
+  "public/assets/items/3d/cleanse.glb": {
+    "sha256": "020feb3b6a90822f10d53e7c030914fdf28eccc4b98fcf7ebc4b679de1e5f875",
+    "origin": "FootballRace assets V2 runtime zip / items/cleanse.glb",
+    "registryId": "EXTERNAL:assets/items/3d/cleanse.glb",
+    "bytes": 239636,
+    "clips": []
+  },
+  "public/assets/items/3d/second-chance.glb": {
+    "sha256": "82a823ab4d3b7f609797a3c5939879959c789cc88d89f0b89d3e683ccbbf82a1",
+    "origin": "FootballRace assets V2 runtime zip / items/second-chance.glb",
+    "registryId": "EXTERNAL:assets/items/3d/second-chance.glb",
+    "bytes": 479148,
+    "clips": []
+  },
+  "public/assets/items/3d/shield.glb": {
+    "sha256": "b2f1ab89ed7fce20e4f04bb2dcd3afb4fa819d3fec390ed2a6535c897c668deb",
+    "origin": "FootballRace assets V2 runtime zip / items/shield.glb",
+    "registryId": "EXTERNAL:assets/items/3d/shield.glb",
+    "bytes": 179524,
+    "clips": []
+  },
+  "public/assets/items/3d/trip.glb": {
+    "sha256": "e22d0a98c3ddc5251b003ec1d68901623d672bb8a36eaaf75b7e6b66bc9c4d38",
+    "origin": "FootballRace assets V2 runtime zip / items/trip.glb",
+    "registryId": "EXTERNAL:assets/items/3d/trip.glb",
+    "bytes": 197084,
+    "clips": []
+  },
+  "public/assets/packs/3d/club-pack.glb": {
+    "sha256": "9e1d72c6d237a5d8a443036232566404f0d07b67142df26fead8dab7b0eabff9",
+    "origin": "Original baseline / public/assets/packs/3d/club-pack.glb",
+    "registryId": "STANDARD-PACK:assets/packs/3d/club-pack.glb",
+    "bytes": 1669420,
+    "clips": []
+  },
+  "public/assets/packs/3d/elite.glb": {
+    "sha256": "07b0c5a9c2edeec417a35ced168cb17469f2ec34d4f3cc8aa463acc532295073",
+    "origin": "FINAL MASTER / approved-originals / public/assets/packs/3d/elite.glb",
+    "registryId": "PACKS-3D:elite",
+    "bytes": 1947616,
+    "clips": []
+  },
+  "public/assets/packs/3d/legend.glb": {
+    "sha256": "947e9fb25a180e1631b077e3fb2446d9878cddb2c1584472d34a37ca605bb259",
+    "origin": "FINAL MASTER / approved-originals / public/assets/packs/3d/legend.glb",
+    "registryId": "PACKS-3D:legend",
+    "bytes": 2160060,
+    "clips": []
+  },
+  "public/assets/packs/3d/master.glb": {
+    "sha256": "92f8dd5d5be8a04a6a0101d37aecf4961eb68a54d6fa266d1a82d6a5276b2c32",
+    "origin": "FINAL MASTER / approved-originals / public/assets/packs/3d/master.glb",
+    "registryId": "PACKS-3D:master",
+    "bytes": 1940424,
+    "clips": []
+  },
+  "public/assets/packs/3d/national-pack.glb": {
+    "sha256": "f05b79699075a73591b344125d4e8c778ceb6e7fcc1eed5b33af76c8e94d378d",
+    "origin": "Original baseline / public/assets/packs/3d/national-pack.glb",
+    "registryId": "STANDARD-PACK:assets/packs/3d/national-pack.glb",
+    "bytes": 1829372,
+    "clips": []
+  },
+  "public/assets/packs/3d/professional.glb": {
+    "sha256": "a84552ee761ceabda4637fb7496220c4cd9c76b9919a6fe69894a9d4e699edfc",
+    "origin": "FINAL MASTER / approved-originals / public/assets/packs/3d/professional.glb",
+    "registryId": "PACKS-3D:professional",
+    "bytes": 1993044,
+    "clips": []
+  }
+}

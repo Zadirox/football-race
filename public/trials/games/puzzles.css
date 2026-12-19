@@ -1,0 +1,112 @@
+/* V2 art modules. Raster cutouts are decor attached to real controls; all views use responsive CSS. */
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-panel{box-sizing:border-box;position:relative;max-width:930px;margin:auto;padding:clamp(11px,2.4vw,25px);isolation:isolate;color:#f5e8d0;border:1px solid #e4be8a53;border-radius:20px;background:radial-gradient(ellipse at 34% 72%,#673a3970,transparent 71%),linear-gradient(145deg,#2c1e26,#1b141d 64%,#15101b);box-shadow:inset 0 0 45px #09060f58,0 13px 36px #05040a62}
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-panel *{box-sizing:border-box}
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-intro small{display:block;color:#ecd1a3;font:760 .67rem/1.3 system-ui,sans-serif;letter-spacing:.18em}
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-intro h2{color:#fff2dc;font:780 clamp(1.34rem,3vw,2.18rem)/1.07 system-ui,sans-serif;margin:5px 0 6px;letter-spacing:-.03em}
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-intro p{color:#e2cfbd;font-size:.80rem;line-height:1.42;margin:0}
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-panel button{cursor:pointer;min-height:34px;font:700 .90rem/1 system-ui,sans-serif;color:#f9eee0;border:1px solid #c3956754;border-radius:7px;background:linear-gradient(160deg,#49353c,#352830);text-shadow:0 1px 2px #100c14;transition:border-color .15s,background .15s,box-shadow .15s}
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-panel button:hover:not(:disabled){border-color:var(--accent,#f0bf80)}
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-panel button:focus-visible{outline:2px solid #ffe4a8;outline-offset:3px}
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-panel button:disabled{opacity:.55;cursor:default}
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-panel .featured{color:#281821;text-shadow:none;background:linear-gradient(164deg,#ffe4a1,#d89a64);border-color:#f8cb8f;font-size:.79rem;box-shadow:inset 0 1px #fff3ca85,0 3px 10px #0e070183}
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-panel .featured:hover:not(:disabled){background:linear-gradient(164deg,#fff1bc,#edab70)}
+.trial-gift .fr-gift-content{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(13px,3vw,32px);align-items:center;margin-top:12px}
+.trial-gift .fr-gift-safe{position:relative;width:min(100%,390px);aspect-ratio:1.03;isolation:isolate;justify-self:center}
+.trial-gift .fr-gift-safe::before{content:'';position:absolute;left:1%;right:1%;bottom:-1%;height:28%;border-radius:100%;background:radial-gradient(ellipse,#0c080ce3 15%,#0d0710a1 38%,transparent 69%);filter:blur(4px);transform:translateY(15%)}
+.trial-gift .fr-gift-closed,.trial-gift .fr-gift-open{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 11px 9px #0d090da0);pointer-events:none}
+.trial-gift .fr-gift-open{opacity:0}
+.trial-gift .fr-gift-drum-bank{position:absolute;z-index:3;inset:45.7% 21% 22.4%;display:grid;grid-template-columns:repeat(var(--drums),minmax(0,1fr));gap:5%}
+.trial-gift .fr-puzzle-tutorial .fr-gift-drum-bank{inset-inline:30%}
+.trial-gift .fr-drum{display:grid;grid-template-rows:17% 66% 17%;gap:0;min-width:0;justify-items:stretch}
+.trial-gift .fr-puzzle-panel .fr-drum-control{z-index:2;min-height:0;min-width:0;padding:0;position:relative;isolation:isolate;line-height:1;font-size:clamp(.53rem,1.3vw,.78rem);border-radius:3px;color:#ffe1a0;background:linear-gradient(180deg,#412c20ce,#1a1111d7);border-color:#a473496d;text-shadow:0 1px 2px #1a1016}
+.trial-gift .fr-puzzle-panel .fr-drum-control:hover{background:#755436;color:#fff4d1}
+.trial-gift .fr-puzzle-panel .fr-drum-face{font-weight:780;min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden;padding:0;background:transparent var(--drum-art) center/100% 100% no-repeat;border:0;border-radius:3px;box-shadow:none;isolation:isolate;touch-action:none;position:relative;outline-offset:1px;text-shadow:0 2px 3px #1b1015}
+.trial-gift .fr-drum-face[aria-pressed=true]::after{content:'';position:absolute;inset:36% 13%;border-block:1px solid #ffdc927e;box-shadow:0 0 6px #fbb97e38;pointer-events:none}
+.trial-gift .fr-drum-tape{display:grid;place-items:center;position:absolute;inset:11% 22%;background:linear-gradient(180deg,#281d17c4,#87643d67 48%,#231a17d4);border-radius:3px;border-inline:1px solid #e1b57260;color:#ffe5c0;font:790 clamp(.70rem,2.6vw,1.60rem)/.84 ui-monospace,monospace;clip-path:inset(0 round 2px);pointer-events:none}
+.trial-gift .fr-drum-tape i{font-style:normal;font-size:.56em;color:#e3c598a8;transform:scaleY(.75)}
+.trial-gift .fr-drum-tape strong{font:inherit;text-shadow:0 0 2px #f6b872d1,0 1px 2px #1b0c1a}
+.trial-gift .fr-drum-face.is-turning .fr-drum-tape :is(strong,i){animation:fr-drum-turn .20s cubic-bezier(.10,.70,.19,1) both}
+@keyframes fr-drum-turn{0%{transform:translateY(calc(-65% * var(--spin-dir))) scaleY(.66);filter:blur(1px)}64%{transform:translateY(calc(10% * var(--spin-dir))) scaleY(1.07);filter:none}100%{transform:none}}
+.trial-gift .fr-gift-sparks{position:absolute;pointer-events:none;inset:10% 12%;z-index:4;opacity:0;background:repeating-conic-gradient(from 13deg,#ffd58042 0 1deg,transparent 4deg 24deg);mask-image:radial-gradient(#000 12%,#000a 42%,transparent 71%)}
+.trial-gift .fr-puzzle-won .fr-gift-closed{opacity:0;animation:fr-lock-release .33s ease-in both}
+.trial-gift .fr-puzzle-won .fr-gift-open{opacity:1;animation:fr-lid-spring .57s cubic-bezier(.16,.76,.32,1.10) both}
+.trial-gift .fr-puzzle-won .fr-gift-drum-bank{visibility:hidden}
+.trial-gift .fr-puzzle-won .fr-gift-sparks{animation:fr-opening-sparks .61s ease-out both}
+@keyframes fr-lock-release{0%{opacity:1;transform:none}36%{transform:rotate(-1.5deg)}71%{transform:rotate(1deg)}100%{opacity:0}}
+@keyframes fr-lid-spring{0%,24%{opacity:0;transform:scale(.94) translateY(3%)}53%{opacity:1;transform:scale(1.045) translateY(-2%)}100%{opacity:1;transform:none}}
+@keyframes fr-opening-sparks{0%,20%{opacity:0;transform:scale(.67)}52%{opacity:1}100%{opacity:0;transform:scale(1.9) rotate(20deg)}}
+.trial-gift .fr-gift-method{display:grid;gap:8px;align-content:center}
+.trial-gift .fr-clue-card{overflow:hidden;padding:8px;background:radial-gradient(at 25% 0%,#864b3e3b,transparent 60%),#1c111ab3;border:1px solid #e3b46b55;border-radius:10px}
+.trial-gift .fr-clue-head,.trial-gift .fr-puzzle-clue{display:grid;grid-template-columns:minmax(74px,1.15fr) minmax(46px,.78fr) minmax(66px,1fr);align-items:center;gap:4px}
+.trial-gift .fr-clue-head{font:720 .67rem/1.16 system-ui,sans-serif;color:#eacba9;text-align:center;padding:0 0 6px;min-height:23px}
+.trial-gift .fr-clue-head span:first-child{text-align:left;padding-left:4px}
+.trial-gift .fr-clue-list{margin:0;padding:0;display:grid;gap:3px;list-style:none}
+.trial-gift .fr-puzzle-clue{min-height:25px;padding:2px 3px;background:#f9c9940c;border-radius:5px}
+.trial-gift .fr-puzzle-clue:nth-child(even){background:#f9c99413}
+.trial-gift .fr-puzzle-guess{display:flex;gap:3px}
+.trial-gift .fr-puzzle-guess b{display:grid;min-width:15px;min-height:18px;place-items:center;font:700 .77rem/1 ui-monospace,monospace;color:#f5e3d1;background:#5a3b3a68;border-bottom:1px solid #996a4d;border-radius:3px}
+.trial-gift .fr-puzzle-count{justify-self:center;display:grid;place-items:center;width:22px;height:20px;border-radius:5px;font:750 .7rem/1 ui-monospace,monospace}
+.trial-gift .fr-puzzle-count.exact{color:#bce6a0;background:#34443a;border:1px solid #65865965}
+.trial-gift .fr-puzzle-count.moved{color:#ffe0a2;background:#4f3d37;border:1px solid #b7795065}
+.trial-gift .fr-gift-copy,.trial-gift .fr-puzzle-details{margin:0;font:.72rem/1.36 system-ui,sans-serif;color:#e6cdb2}
+.trial-gift .fr-puzzle-details p{margin:4px 0 0}
+.trial-gift .fr-puzzle-details summary{cursor:pointer;color:#f9daab}
+.trial-gift .fr-puzzle-buttons{display:flex;gap:8px}
+.trial-gift .fr-puzzle-buttons button{flex:1;padding:0 9px}
+.trial-chimneySanta .fr-santa-panel{background:radial-gradient(at 33% 101%,#9e462b24,transparent 67%),linear-gradient(150deg,#2f252c,#241d28 51%,#17151f);border-color:#ce986a7f}
+.trial-chimneySanta .fr-santa-stage{display:grid;grid-template-columns:minmax(204px,1fr) minmax(132px,.52fr);gap:clamp(12px,3vw,27px);align-items:center;max-width:650px;margin:9px auto 0}
+.trial-chimneySanta .fr-santa-gridbox{position:relative;isolation:isolate;padding:0 12px 9px;min-width:0}
+.trial-chimneySanta .fr-santa-masonry{position:absolute;z-index:-1;inset:9% 0 0;background:linear-gradient(90deg,transparent 2%,#c88a5b63 4%,#e0ad7b77 7%,transparent 11% 89%,#ce8a5b5e 93%,#d6976d7f 96%,transparent 99%),repeating-linear-gradient(3deg,#724941 0 12px,#52313b 14px,#2d2028 16px,#80574c 18px);clip-path:polygon(0 5%,6% 2%,11% 3%,12% 0,94% 0,100% 6%,100% 100%,0 100%);box-shadow:0 10px 24px #100b16aa;border-radius:9px 9px 4px 4px}
+.trial-chimneySanta .fr-santa-masonry::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 12% 2%,#eee5d399 0 1.5%,transparent 6%),radial-gradient(ellipse at 91% 3%,#eee5d399 0 2%,transparent 6%);pointer-events:none}
+.trial-chimneySanta .fr-santa-exit{height:25px;position:relative;z-index:2;border:1px solid #c18a61;border-radius:8px 8px 0 0;color:#131f22;background:linear-gradient(150deg,#d9e7d0,#f6d5aa 49%,#cc966b);font:800 .64rem/1 system-ui,sans-serif;letter-spacing:.03em;display:grid;place-items:center;margin-left:calc(16.666% * var(--column));width:16.666%;text-wrap:nowrap}
+.trial-chimneySanta .fr-santa-grid{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);aspect-ratio:1;padding:0;border:2px solid #98705a;border-top-color:#623c3b;border-radius:7px 7px 4px 4px;background:conic-gradient(#2e1f29 25%,#3a272d 0 50%,#2e1f29 0 75%,#3a272d 0) 0 0/33.333% 33.333%;box-shadow:inset 0 0 13px #130d1cd9,0 0 15px #1a111a}
+.trial-chimneySanta .fr-santa-grid::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(16.666667% - 1px),#f7c29924 calc(16.666667% - 1px) 16.666667%),repeating-linear-gradient(0deg,transparent 0 calc(16.666667% - 1px),#f7c29924 calc(16.666667% - 1px) 16.666667%);pointer-events:none}
+.trial-chimneySanta .fr-santa-hearth{position:absolute;z-index:-1;inset:auto 0 0;height:22%;overflow:hidden;border-bottom:3px double #b47c53;background:radial-gradient(ellipse at 51% 100%,#e890444d,transparent 61%),linear-gradient(0deg,#1e111a,#73433b);pointer-events:none}
+.trial-chimneySanta .fr-santa-smoke{position:absolute;z-index:1;pointer-events:none;inset:-1% 0 auto;height:29%;background:radial-gradient(ellipse at 39% 48%,#d7c6ba22 0%,transparent 42%),radial-gradient(ellipse at 65% 58%,#dacdca17 0%,transparent 36%);filter:blur(5px);animation:fr-santa-flue 6s ease-in-out infinite alternate}
+@keyframes fr-santa-flue{to{transform:translateY(-13%) scale(1.08);opacity:.35}}
+.trial-chimneySanta .fr-santa-grid .fr-santa-piece{min-width:0;min-height:0;position:relative;margin:3px;padding:0;border:1px solid transparent;border-radius:6px;box-shadow:none;background:transparent;overflow:visible;touch-action:none;container-type:size;isolation:isolate}
+.trial-chimneySanta .fr-santa-grid .fr-santa-piece.is-picked{outline:1px solid #ffdc9b;outline-offset:1px;border-color:#e4ab6f9e;z-index:2;box-shadow:inset 0 0 13px #ffdba13b,0 2px 9px #200f18}
+.trial-chimneySanta .fr-santa-token{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.trial-chimneySanta .fr-santa-token img{width:100%;height:96%;object-fit:fill;filter:drop-shadow(0 4px 3px #160c17bd);user-select:none;pointer-events:none}
+.trial-chimneySanta .fr-santa-piece.v:not(.t-santa) .fr-santa-token img{width:96cqh;height:99cqw;max-width:none;transform:translate(-50%,-50%) rotate(90deg);position:absolute;left:50%;top:50%}
+.trial-chimneySanta .fr-santa-piece.h .fr-santa-token img{height:86%}
+.trial-chimneySanta .fr-santa-piece.t-santa .fr-santa-token img{height:100%;width:112%;object-fit:contain;max-width:none}
+.trial-chimneySanta .fr-santa-axis{position:absolute;z-index:3;right:2px;bottom:2px;padding:1px 3px;border-radius:3px;font:.71rem/1 ui-monospace,monospace;color:#fff5da;background:#20161fad;pointer-events:none}
+.trial-chimneySanta .fr-santa-grid .fr-santa-piece.is-dragging{z-index:4;cursor:grabbing;transition:none}
+.trial-chimneySanta .fr-santa-grid .fr-santa-piece.is-sliding:not(.is-dragging){animation:fr-santa-piece-slide .23s cubic-bezier(.16,.77,.25,1) both}
+@keyframes fr-santa-piece-slide{from{transform:translate(var(--slides-x),var(--slides-y))}to{transform:none}}
+.trial-chimneySanta .fr-santa-tools{display:grid;gap:10px;padding:10px;background:#1a1520a8;border:1px solid #cfab764c;border-radius:10px}
+.trial-chimneySanta .fr-santa-pick span{color:#e7c89d;font-size:.66rem}
+.trial-chimneySanta .fr-santa-pick strong{display:block;color:#fff4db;font:750 1.05rem/1.21 system-ui,sans-serif;padding:4px 0}
+.trial-chimneySanta .fr-santa-tools p{font-size:.72rem;color:#e2cabe;margin:0;line-height:1.28}
+.trial-chimneySanta .fr-santa-slides{display:grid;grid-template-columns:repeat(2,minmax(36px,1fr));gap:5px}
+.trial-chimneySanta .fr-santa-slides p{grid-column:1/-1}
+.trial-chimneySanta .fr-santa-footer{display:grid;gap:7px;color:#edc899;font:650 .72rem/1.2 system-ui,sans-serif}
+.trial-chimneySanta .fr-santa-footer .fr-santa-undo{font-size:.72rem;padding:0 5px}
+.trial-chimneySanta .fr-puzzle-won .fr-santa-grid .fr-santa-piece.t-santa{z-index:5;opacity:1;animation:fr-santa-fly .63s cubic-bezier(.27,.75,.32,1) both}
+@keyframes fr-santa-fly{0%{transform:translate(var(--slides-x),var(--slides-y))}33%{transform:translateY(-8%) rotate(-7deg);filter:brightness(1.16)}74%{transform:translateY(-36%) rotate(9deg)}100%{transform:translateY(-24%) rotate(0)}}
+@media(max-width:620px){
+ .trial-gift .fr-gift-content{grid-template-columns:1fr;gap:9px}
+ .trial-gift .fr-gift-safe{width:min(86%,285px)}
+ .trial-gift .fr-gift-method{gap:6px}
+ .trial-gift .fr-puzzle-clue{min-height:22px}
+}
+@media(max-width:530px){
+ .trial-chimneySanta .fr-santa-stage{grid-template-columns:1fr;gap:8px;max-width:310px}
+ .trial-chimneySanta .fr-santa-tools{grid-template-columns:minmax(98px,1fr) 1fr;gap:6px;padding:8px}
+ .trial-chimneySanta .fr-santa-hint,.trial-chimneySanta .fr-santa-footer{grid-column:1/-1}
+ .trial-chimneySanta .fr-santa-footer{grid-template-columns:1fr 1fr;align-items:center}
+ .trial-chimneySanta .fr-santa-exit{font-size:.54rem}
+ .trial-chimneySanta .fr-santa-grid .fr-santa-piece{margin:2px;border-radius:5px}
+}
+:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-reduced *,:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-reduced *:before,:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-reduced *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ :is(.trial-gift,.trial-chimneySanta) .fr-puzzle-panel *,:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-panel *:before,:is(.trial-gift,.trial-chimneySanta) .fr-puzzle-panel *:after{animation:none!important;transition:none!important}
+}
+.trial-gift .fr-gift-lesson-plate{position:absolute;z-index:2;inset:47.3% 12.5% auto;width:75%;height:34%;object-fit:fill;pointer-events:none;filter:drop-shadow(0 3px 4px #190c14bb)}
+.trial-gift .fr-puzzle-won .fr-gift-lesson-plate{visibility:hidden}
+/* Player header already names the active trial; avoid repeating it inside a short viewport. */
+.ft2-host.trial-gift .fr-gift-panel:not(.fr-puzzle-tutorial) .fr-puzzle-intro h2,
+.ft2-host.trial-chimneySanta .fr-santa-panel:not(.fr-puzzle-tutorial) .fr-puzzle-intro h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+.ft2-host :is(.fr-santa-panel,.fr-gift-panel):not(.fr-puzzle-tutorial) .fr-puzzle-intro small{margin-bottom:5px}
+.trial-gift .fr-drum-control::before{content:'';position:absolute;inset:-3px -3px -2px;pointer-events:auto}

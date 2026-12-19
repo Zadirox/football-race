@@ -1,0 +1,224 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+  color: #edf5fc;
+  overscroll-behavior: contain;
+  z-index: 300;
+  --arrival-shade: 1;
+  --arrival-bridgeOpacity: 0;
+  --arrival-streetOpacity: 0;
+  --arrival-chartOpacity: 0;
+  --arrival-titleOpacity: 0;
+  --arrival-bars: 0;
+  --arrival-mist: 0;
+  --arrival-drift: 0;
+}
+
+.scene::backdrop { background: transparent; }
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: #060c15;
+  opacity: var(--arrival-shade);
+}
+
+.images,
+.bridge,
+.street,
+.chart,
+.lens,
+.mist,
+.bridgeLight,
+.streetLight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.images {
+  overflow: hidden;
+  opacity: var(--arrival-shade);
+  perspective: 1300px;
+}
+.bridge,
+.street { overflow: hidden; }
+
+.bridge { opacity: var(--arrival-bridgeOpacity); }
+.street { opacity: var(--arrival-streetOpacity); }
+
+.bridge img,
+.street img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+
+.bridge img {
+  object-position: 70% 57%;
+  transform-origin: 60% 54%;
+  transform: translate3d(calc(var(--arrival-bridgeX, 0) * 1%), calc(var(--arrival-bridgeY, 0) * 1%), 0) scale(var(--arrival-bridgeScale, 1));
+  filter: contrast(1.05) saturate(.92);
+}
+.street img {
+  object-position: 48% 57%;
+  transform-origin: 42% 53%;
+  transform: translate3d(calc(var(--arrival-streetX, 0) * 1%), .4%, 0) scale(var(--arrival-streetScale, 1));
+  filter: contrast(1.03) saturate(.92);
+}
+
+/* Pools of warm light stay attached to the lamps; only the fine snow and
+   the frost wash live on separate planes. No texture loops remain mounted. */
+.bridgeLight {
+  background: radial-gradient(ellipse at 79% 59%, #ffc9882a 0%, transparent 34%);
+  mix-blend-mode: screen;
+}
+.streetLight {
+  background: radial-gradient(ellipse at 21% 40%, #ffb5572f 0%, transparent 33%);
+  mix-blend-mode: screen;
+}
+
+.chart {
+  background: url('/art/map/environment/chapter-02/chapter-02-city-night.jpg') center / cover no-repeat;
+  opacity: var(--arrival-chartOpacity);
+  transform: translate3d(0, 0, 0) scale(var(--arrival-chartScale, 1)) rotateX(calc(var(--arrival-chartTilt, 0) * 1deg));
+  filter: saturate(.95) contrast(1.06);
+}
+.mist {
+  opacity: var(--arrival-mist);
+  background:
+    radial-gradient(ellipse at 55% 83%, #c1e1f4a8 0%, transparent 73%),
+    radial-gradient(ellipse at 11% 27%, #8daeee7c 0%, transparent 61%),
+    radial-gradient(ellipse at 93% 61%, #9dbeda9e 0%, transparent 68%);
+  transform: translate3d(calc(var(--arrival-drift) * -.5%), 0, 0) scale(1.22);
+}
+.lens {
+  opacity: calc(var(--arrival-bars) * .75);
+  background: radial-gradient(ellipse at 54% 46%, transparent 41%, #02060dc4 100%);
+}
+.nearSnow,
+.farSnow {
+  position: absolute;
+  width: 104%;
+  height: 122%;
+  top: -19%;
+  left: -3%;
+  overflow: visible;
+  fill: #e4f2ff;
+  opacity: calc(var(--arrival-bars) * .72);
+  pointer-events: none;
+}
+.farSnow { transform: translate3d(calc(var(--arrival-drift) * -.36%), calc(var(--arrival-drift) * 1.15%), 0); }
+.nearSnow { transform: translate3d(calc(var(--arrival-drift) * -.72%), calc(var(--arrival-drift) * 1.65%), 0); }
+
+.title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(.6rem, 1.8dvh, 1.2rem);
+  opacity: var(--arrival-titleOpacity);
+  padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at center, #061220cc 0%, #07162755 43%, transparent 76%);
+  pointer-events: none;
+  text-shadow: 0 3px 22px #030913, 0 1px 3px #030913;
+  color: #edf5fe;
+}
+
+.title h1 {
+  margin: 0;
+  max-width: min(94vw, 21ch);
+  color: inherit;
+  font: 530 clamp(2.6rem, 6vw + .22rem, 7rem)/.97 var(--font-jost, Georgia), Georgia, serif;
+  text-align: center;
+  text-wrap: balance;
+  letter-spacing: -.047em;
+}
+
+.crest {
+  width: clamp(4.5rem, 10.5dvh, 7.5rem);
+  height: clamp(4.5rem, 10.5dvh, 7.5rem);
+  object-fit: contain;
+  filter: drop-shadow(0 3px 22px #02101b) drop-shadow(0 0 28px #87d0ff64);
+}
+
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  color: #d3b88a;
+  text-shadow: 0 1px 4px #030913, 0 2px 15px #030913;
+  text-transform: uppercase;
+  font: 650 clamp(.75rem, 1.2vw, .98rem)/1.1 var(--font-jost, Arial), Arial, sans-serif;
+  letter-spacing: .38em;
+}
+.chapter span,
+.titleRule {
+  width: clamp(1.4rem, 5vw, 4.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #dbbb84 85%);
+}
+.chapter span:last-child { transform: scaleX(-1); }
+.titleRule {
+  width: min(60vw, 20rem);
+  background: linear-gradient(90deg, transparent, #aac4deaa, transparent);
+}
+
+.filmEdge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-top: clamp(12px, 5dvh, 56px) solid #02060da8;
+  border-bottom: clamp(12px, 5dvh, 56px) solid #02060da8;
+  opacity: var(--arrival-bars);
+}
+
+.skip {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(clamp(20px, 6.4dvh, 70px), env(safe-area-inset-bottom));
+  padding: .38rem 1.1rem;
+  min-height: 46px;
+  border: 1px solid #aac2d57a;
+  border-radius: 3px;
+  background: #101c2bee;
+  color: #f0f8ff;
+  font: 560 1rem/1.1 var(--font-jost, Arial), Arial, sans-serif;
+  cursor: pointer;
+}
+.skip span { color: #d9bf92; margin-left: .3em; }
+.skip:hover { background-color: #1d3148; border-color: #dbefff; }
+.skip:focus-visible { outline: 2px solid #cceaff; outline-offset: 3px; }
+
+.scene[data-motion='reduced'] .title { opacity: var(--arrival-shade); }
+.scene[data-motion='reduced'] .backdrop { background: #102135; }
+.scene[data-motion='reduced'] .images,
+.scene[data-motion='reduced'] .filmEdge { display: none; }
+
+@media (max-width: 560px) {
+  .bridge img { object-position: 77% 55%; }
+  .street img { object-position: 49% 52%; }
+  .filmEdge { border-block-width: clamp(10px, 3.5dvh, 30px); }
+  .title h1 { font-size: clamp(2.65rem, 11vw, 5rem); }
+  .skip { bottom: max(18px, env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .images,
+  .filmEdge { display: none; }
+}

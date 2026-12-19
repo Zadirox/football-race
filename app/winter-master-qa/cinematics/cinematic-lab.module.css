@@ -1,0 +1,36 @@
+.main {
+  --ink: #e9e7da;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  background: #10191e;
+  color: var(--ink);
+  padding: clamp(14px, 4vw, 48px) max(clamp(14px, 4vw, 48px), calc((100% - 1300px)/2));
+  font-family: system-ui, sans-serif;
+}
+.masthead { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem 1rem; margin-bottom: 1rem; }
+.masthead a { color: #b6d2d7; }
+.masthead span { color: #e2c986; font-size: .82rem; }
+.masthead h1 { width: 100%; margin: 0; font-size: clamp(1.7rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: -.05em; }
+.nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr)); gap: .5rem; margin-bottom: .95rem; }
+.nav button, .hint button { font: inherit; color: inherit; border: 1px solid #ffffff36; cursor: pointer; min-height: 44px; }
+.nav button { text-align: left; padding: .62rem .8rem; border-inline-start: 3px solid var(--tint); background-color: #222b30; }
+.nav button[aria-pressed=true] { border-color: var(--tint); background-color: #353a3d; }
+.nav small, .nav b { display: block; }
+.nav small { color: var(--tint); font-size: .72rem; }
+.nav b { font-size: .91rem; }
+.draft { --tint: #e9c98b; }
+.identity { --tint: #a4d5ca; }
+.racer { --tint: #f3a087; }
+.art { --tint: #d3cad9; }
+.hint, .readout { color: #c8d4d7; font-size: .85rem; }
+.hint button { margin-left: .55rem; padding: .4rem .8rem; background: #263345; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1rem; }
+.plate { margin: 0; padding: 1rem; background: #172229; min-width: 0; border-top: 1px solid #82999b72; }
+.plate img { display: block; margin-inline: auto; width: min(100%, 176px); height: auto; aspect-ratio: 1; object-fit: contain; }
+.plate figcaption, .plate code, .plate strong { display: block; }
+.plate strong { margin-bottom: .35rem; }
+.plate small { color: #c5d5d9; }
+.plate code { margin-top: .2rem; overflow-wrap: anywhere; font-size: .68rem; }
+@media (max-width: 560px) { .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.tactical { --tint:#d9b786; }

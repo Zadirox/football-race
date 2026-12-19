@@ -27,3 +27,8 @@ coverage/
 
 .vercel
 .env*
+
+# Published Three.js modules required by the approved standalone chest runtime.
+!/public/triumph-cinema/vendor/three/build/
+!/public/triumph-cinema/vendor/three/build/three.module.js
+!/public/triumph-cinema/vendor/three/build/three.core.js

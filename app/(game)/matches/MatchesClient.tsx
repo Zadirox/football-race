@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Panel, EmptyState, Notice } from '@/components/ui/Panel';
-import { formatRuKickoffMsk } from '@/lib/format';
+import stadium from './stadium-board.module.css';
+import { formatRuDayMonth, formatRuKickoffMsk } from '@/lib/format';
 import { teamDisplay } from '@/lib/data/team-names';
 import type { MatchView } from '@/lib/types';
 
@@ -23,23 +24,12 @@ function kickoffMsk(iso: string): string {
 }
 
 function Crest({ name, url }: { name: string; url: string | null }) {
-  if (url) {
-    // Логотипы провайдера — внешние; приватный проект, поэтому без оптимизатора Next.
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img className="team__crest" src={url} alt="" loading="lazy" title={name} />;
-  }
-  return (
-    <span
-      className="team__crest"
-      title={name}
-      style={{ display: 'grid', placeItems: 'center', fontSize: 12, fontWeight: 800 }}
-    >
-      {name.slice(0, 2).toUpperCase()}
-    </span>
-  );
+  const [failed,setFailed]=useState(false);
+  return url&&!failed ? <img className={stadium.crest} src={url} alt="" loading="lazy" onError={()=>setFailed(true)}/>
+   : <span className={stadium.monogram} aria-hidden="true">{name.split(/\s+/).slice(0,2).map(x=>x[0]??'').join('').toUpperCase()||'ФК'}</span>;
 }
 
-export function MatchesClient({ matches }: { matches: MatchView[] }) {
+export function MatchesClient({ matches, gameDate }: { matches: MatchView[]; gameDate?: string }) {
   const router = useRouter();
   const leagues = useMemo(() => {
     const map = new Map<string, { code: string; title: string; count: number }>();
@@ -70,109 +60,43 @@ export function MatchesClient({ matches }: { matches: MatchView[] }) {
     return () => clearInterval(id);
   }, [matches, router]);
 
-  return (
-    <Panel
-      title="Матчи дня"
-      subtitle="Только разрешённые турниры: топ-5 лиг, Лига чемпионов, Лига наций, Евро, ЧМ и товарищеские топ-сборных. Время — МСК."
-      size="wide"
-      actions={
-        <Link href="/predictions" className="btn btn--primary btn--sm">
-          К предиктам
-        </Link>
-      }
-    >
-      <div className="filters" role="group" aria-label="Фильтр по турниру">
-        <button type="button" className="filter" data-active={league === null} onClick={() => setLeague(null)}>
-          Все <span className="filter__count">{matches.length}</span>
-        </button>
-        {leagues.map((item) => (
-          <button
-            key={item.code}
-            type="button"
-            className="filter"
-            data-active={league === item.code}
-            onClick={() => setLeague(item.code)}
-          >
-            {item.title} <span className="filter__count">{item.count}</span>
-          </button>
-        ))}
-      </div>
-
-      {visible.length === 0 ? (
-        <EmptyState title="Матчей нет" text="Игровой день ещё не собран. Как только расписание появится, матчи приедут сюда." />
-      ) : (
-        <div className="grid grid--cards grid--cards-3">
-          {visible.map((match) => {
-            const finished = match.status === 'FT';
-            const live = match.status === 'LIVE' || match.status === 'HT';
-            const acceptanceClosed = match.status !== 'NS';
-            const home = teamDisplay(match.homeName);
-            const away = teamDisplay(match.awayName);
-            return (
-              <article key={match.id} className="match-card">
-                <div className="match-card__top">
-                  <span>{match.leagueTitle}</span>
-                  <span className={live ? 'chip chip--positive' : 'chip chip--muted'}>{STATUS_LABEL[match.status]}</span>
-                </div>
-
-                <div className="match-card__teams">
-                  <div className="team" title={home.name}>
-                    <Crest name={home.name} url={match.homeLogo} />
-                    <span className="team__name" title={home.name}>
-                      {home.name}
-                    </span>
-                  </div>
-                  <div className={live ? 'score score--live' : 'score'}>
-                    <span className="score__line">
-                      {match.homeScore !== null && match.awayScore !== null ? (
-                        <>
-                          <span>{match.homeScore}</span>
-                          <span className="score__sep">:</span>
-                          <span>{match.awayScore}</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>—</span>
-                          <span className="score__sep">:</span>
-                          <span>—</span>
-                        </>
-                      )}
-                    </span>
-                    <span className="score__sub">
-                      {match.minute !== null ? `${match.minute}′` : kickoffMsk(match.kickoffUtc)}
-                    </span>
-                  </div>
-                  <div className="team team--away" title={away.name}>
-                    <Crest name={away.name} url={match.awayLogo} />
-                    <span className="team__name" title={away.name}>
-                      {away.name}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="card__meta" style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                  <span>
-                    {match.myAnswered} из {match.questionCount} ответов
-                  </span>
-                  <span>{acceptanceClosed ? 'приём закрыт' : 'приём открыт'}</span>
-                </div>
-                <div className="progress" aria-hidden="true">
-                  <div
-                    className="progress__bar"
-                    style={{ width: `${match.questionCount ? (match.myAnswered / match.questionCount) * 100 : 0}%` }}
-                  />
-                </div>
-              </article>
-            );
-          })}
+  return <Panel title="Матчи дня"
+    subtitle="Расписание допущенных турниров. Начало матчей указано по московскому времени."
+    size="wide" winterRoom="matches" actions={<Link href="/predictions" className="btn btn--primary btn--sm">К прогнозам</Link>}>
+    <section className={stadium.board} aria-label="Табло матчей">
+      <div className={stadium.ribbon}>
+        <div className={stadium.filters} role="group" aria-label="Фильтр по турниру">
+          <button type="button" aria-pressed={league===null} onClick={()=>setLeague(null)}>Все <b>{matches.length}</b></button>
+          {leagues.map(item=><button type="button" key={item.code} aria-pressed={league===item.code} onClick={()=>setLeague(item.code)}>
+            {item.title} <b>{item.count}</b>
+          </button>)}
         </div>
-      )}
-
-      <div style={{ marginTop: 18 }}>
-        <Notice tone="info">
-          Ночные матчи после 00:00 МСК относятся к предыдущему игровому дню — день закрывается в 08:59:59 МСК.
-        </Notice>
+        {gameDate&&<time dateTime={gameDate} className={stadium.date}>{formatRuDayMonth(gameDate)}</time>}
       </div>
-    </Panel>
-  );
+      {visible.length===0
+       ? <EmptyState title="Матчей нет" text="Расписание появится здесь, когда будет собран игровой день."/>
+       : <ul className={stadium.matches}>{visible.map(match=>{
+         const live=match.status==='LIVE'||match.status==='HT';
+         const home=teamDisplay(match.homeName),away=teamDisplay(match.awayName);
+         const haveResult=match.homeScore!==null&&match.awayScore!==null;
+         const done=match.questionCount>0&&match.myAnswered===match.questionCount;
+         return <li key={match.id} className={stadium.row} data-live={live}>
+          <div className={stadium.league}>{match.leagueTitle}</div>
+          <div className={stadium.home}><Crest key={match.homeLogo??home.name} name={home.name} url={match.homeLogo}/><span>{home.name}</span></div>
+          <div className={stadium.score}>
+           <strong>{haveResult?`${match.homeScore} : ${match.awayScore}`:'— : —'}</strong>
+           <span>{match.minute!==null?`${match.minute}′`:<time dateTime={match.kickoffUtc}>{kickoffMsk(match.kickoffUtc)}</time>}</span>
+          </div>
+          <div className={stadium.away}><Crest key={match.awayLogo??away.name} name={away.name} url={match.awayLogo}/><span>{away.name}</span></div>
+          <div className={stadium.status}><b>{STATUS_LABEL[match.status]}</b><span>{match.status==='NS'?'Приём открыт':'Приём закрыт'}</span></div>
+          <div className={stadium.answers} aria-label={`Ответов: ${match.myAnswered} из ${match.questionCount}`} data-complete={done}>
+           {done&&<span aria-hidden="true">✓ </span>}{match.myAnswered}/{match.questionCount}
+          </div>
+         </li>
+       })}</ul>}
+      <div className={stadium.touchline}>
+        <Notice tone="info">Ночные матчи после 00:00 МСК относятся к предыдущему игровому дню. Он закрывается в 08:59:59 МСК.</Notice>
+      </div>
+    </section>
+  </Panel>;
 }

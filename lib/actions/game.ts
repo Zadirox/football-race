@@ -1,5 +1,7 @@
 'use server';
 
+import { checkWinterPassForRoll, spendWinterPass } from '@/lib/repo/winter-pass';
+
 /**
  * Серверные действия игры.
  *
@@ -16,7 +18,9 @@ import { db } from '@/lib/db';
 import { getViewer, type Viewer } from '@/lib/auth/session';
 import { AppError, isAppError } from '@/lib/errors';
 import { hasDatabase, serverEnv } from '@/lib/env';
+import { recordTaskEvent } from '@/lib/repo/new-year-2027';
 import { type DiceTier } from '@/lib/game/dice';
+import { WINTER_CHAPTER } from '@/lib/game/season-route';
 import {
   applyAttackBreak,
   applyCorner,
@@ -56,12 +60,16 @@ import {
   logActivity,
   moveAndResolve,
   persistState,
+  playerState,
+  shiftPlayerPosition,
   requirePendingKind,
   type PlayerContext,
 } from '@/lib/repo/game-tx';
 import { getActiveClubPack, getActiveNationalPack, grantNationalPack } from '@/lib/repo/cards';
 import { parseOptions } from '@/lib/repo/mappers';
-import { loadMatchdayPredictions } from '@/lib/repo/season';
+import { invalidateSeasonSnapshotCache, loadMatchdayPredictions } from '@/lib/repo/season';
+import { createSecondChancePending, tacticalFeatureEnabled, lastCompletedRollAt } from '@/lib/repo/tactical-applications';
+import { applyTacticalPendingDelivery } from '@/lib/repo/triumph-chests';
 import { recordAchievementProgressSafe } from '@/lib/repo/achievements';
 
 export type RollResult = {
@@ -76,6 +84,7 @@ export type RollResult = {
   awaiting?: string | null;
   /** �����'��? �?�?�+�<�'��? �?�� ��>��'��?. */
   eventText?: string | null;
+  pendingId?: string | null;
 };
 
 export type ActionResult =
@@ -118,6 +127,7 @@ function demoOnly(): ActionResult {
 }
 
 function revalidateGame(): void {
+  invalidateSeasonSnapshotCache();
   revalidatePath('/', 'layout');
 }
 
@@ -140,12 +150,15 @@ export async function submitRollAction(input: {
   try {
     const viewer = await requireViewer();
     const tier = input.tier;
+    if (!UUID_RE.test(input.matchdayId)) throw new AppError('MATCHDAY_NOT_READY');
     if (!(tier in TIER_LABEL)) throw new AppError('NO_DICE');
 
     // Ключ приходит от клиента и переиспользуется при повторном клике:
     // параллельный дубль упирается в unique(idempotency_key) и не двигает дважды.
-    const key =
-      input.idempotencyKey && UUID_RE.test(input.idempotencyKey) ? input.idempotencyKey : crypto.randomUUID();
+    if (input.idempotencyKey !== undefined && !UUID_RE.test(input.idempotencyKey)) {
+      throw new AppError('INVALID_INPUT', 'Не удалось подготовить бросок. Обнови страницу.');
+    }
+    const key = input.idempotencyKey ?? crypto.randomUUID();
 
     const rollResult = await db().begin(async (tx): Promise<RollResult | null> => {
       const [matchday] = await tx<{ id: string; season_id: string }[]>`
@@ -155,9 +168,19 @@ export async function submitRollAction(input: {
 
       const ctx = await lockPlayer(tx, matchday.season_id, viewer.profileId);
 
-      if (ctx.position >= LAST_CELL) throw new AppError('PLAYER_FINISHED');
-      // Temporary pause: players at/after cell 50 cannot roll until post-finish flow is decided.
-      if (ctx.position >= 50) throw new AppError('ROLLS_PAUSED_AFTER_CELL_50');
+      const [repeated] = await tx<{ id: string }[]>`
+        select id from rolls where idempotency_key = ${key} and profile_id = ${viewer.profileId} and season_id = ${ctx.seasonId} limit 1
+      `;
+      if (repeated) return null;
+
+      const winterPass = await checkWinterPassForRoll(tx, ctx);
+
+      if (ctx.largeSeason) {
+        if (ctx.position >= WINTER_CHAPTER.lastCell) throw new AppError('CHAPTER_NOT_OPEN');
+      } else {
+        if (ctx.position >= LAST_CELL) throw new AppError('PLAYER_FINISHED');
+        if (ctx.position >= 50) throw new AppError('ROLLS_PAUSED_AFTER_CELL_50');
+      }
 
       const [pending] = await tx<{ id: string }[]>`
         select id
@@ -170,11 +193,6 @@ export async function submitRollAction(input: {
          limit 1
       `;
       if (pending) throw new AppError('PENDING_ACTION_BLOCKS_ROLL');
-
-      const [repeated] = await tx<{ id: string }[]>`
-        select id from rolls where idempotency_key = ${key} limit 1
-      `;
-      if (repeated) return null;
 
       const [die] = await tx<{ id: string }[]>`
         select id
@@ -191,7 +209,7 @@ export async function submitRollAction(input: {
 
       await tx`update dice set consumed_at = now() where id = ${die.id}`;
 
-      const plan = planRoll(makePlayer(ctx.position, ctx.effects), tier, Math.random);
+      const plan = planRoll(playerState(ctx), tier, Math.random);
 
       const [roll] = await tx<{ id: string }[]>`
         insert into rolls (
@@ -210,6 +228,7 @@ export async function submitRollAction(input: {
         returning id
       `;
       if (!roll) throw new AppError('CONFLICT_RETRY');
+      if (winterPass) await spendWinterPass(tx, ctx, roll.id, winterPass);
 
       await logActivity(
         tx,
@@ -229,6 +248,45 @@ export async function submitRollAction(input: {
         awaiting: plan.needsTactics ? 'tactics' : null,
         eventText: null,
       };
+
+      // Stage 04.4: optional Second Chance (server decides eligibility). Only normal roll, no tactics/cursedBoot.
+      if (tacticalFeatureEnabled() && !plan.needsTactics && !plan.cursedBoot) {
+        const inv = await tx<{ item: string }[]>`select item from public.season_tactical_items where season_id=${matchday.season_id} and profile_id=${viewer.profileId} and item='second-chance' limit 1`;
+        const [openSc] = await tx<{ id: string }[]>`select id from public.pending_actions where season_id=${matchday.season_id} and profile_id=${viewer.profileId} and kind='second_chance' and resolved_at is null limit 1`;
+        if (inv[0] && !openSc) {
+          const lastRollAt = await lastCompletedRollAt(tx, matchday.season_id, viewer.profileId);
+          const uses = await tx<{ created_at: Date }[]>`
+            select created_at from public.season_tactical_actions
+             where season_id=${matchday.season_id} and profile_id=${viewer.profileId} and status='applied'
+               and action_kind in ('manual_use','second_chance_reroll')
+             order by created_at desc limit 10 for update`;
+          const lastManual = uses[0]?.created_at ? new Date(uses[0].created_at) : null;
+          const inWindow = uses.filter((u) => new Date(u.created_at).getTime() >= (Date.now() - 24*60*60*1000)).length;
+          const intervalBlocked = !!(lastManual && (lastRollAt ? lastManual.getTime() >= lastRollAt.getTime() : true));
+          if (inWindow < 2 && !intervalBlocked) {
+            const sc = await createSecondChancePending(tx, {
+              seasonId: matchday.season_id,
+              profileId: viewer.profileId,
+              rollId: roll.id,
+              tier,
+              base: plan.base,
+              value: plan.value,
+              from: ctx.position,
+              now: new Date(),
+              stateAfterMods: plan.state,
+              mods: (plan as any).mods,
+              cursedBoot: plan.cursedBoot,
+            });
+            await persistState(tx, ctx, plan.state);
+            return {
+              ...info,
+              pendingId: sc.id,
+              awaiting: 'second_chance',
+              eventText: `Выпало ${plan.base}, после эффектов ${plan.value}. Оставь результат или используй «Второй шанс» (10 секунд).`,
+            };
+          }
+        }
+      }
 
       if (plan.needsTactics) {
         await persistState(tx, ctx, plan.state);
@@ -255,24 +313,21 @@ export async function submitRollAction(input: {
              and sp.is_active = true
              and sp.finished_at is null
         `;
+        let to = ctx.position;
+        let eventText = 'Проклятая бутса сдвинула соперника. Ты остаёшься на своей клетке.';
         if (opponents.length === 0) {
-          const next = moveBy(makePlayer(ctx.position, plan.state.effects), 1);
+          const next = moveBy(playerState(ctx, plan.state.effects), 1);
           await persistState(tx, ctx, next);
+          to = next.position;
+          eventText = to !== ctx.position ? 'Проклятая бутса: соперников нет, +1 клетка.' : 'Проклятая бутса: соперников нет.';
           await logActivity(tx, matchday.season_id, viewer.profileId, 'positive', `Проклятая бутса: соперников нет, ${ctx.nickname} получает +1 клетку.`);
         } else {
           const target = opponents[Math.floor(Math.random() * opponents.length)]!;
-          const newPos = Math.max(1, Math.min(LAST_CELL, target.position + plan.value));
-          await tx`
-            update season_players
-               set position = ${newPos},
-                   finished_at = case when ${newPos} >= ${LAST_CELL} and finished_at is null then now() else finished_at end
-             where season_id = ${matchday.season_id}
-               and profile_id = ${target.profile_id}
-          `;
+          await shiftPlayerPosition(tx, ctx, target, plan.value);
           await logActivity(tx, matchday.season_id, target.profile_id, 'neutral', `Проклятая бутса: бросок ${ctx.nickname} (${plan.value}) сдвинул ${target.nickname} на ${plan.value} клеток.`);
         }
-        await tx`update rolls set state = 'resolved', to_position = ${ctx.position} where id = ${roll.id}`;
-        return info;
+        await tx`update rolls set state = 'moved', to_position = ${to} where id = ${roll.id}`;
+        return { ...info, to, eventText };
       }
 
       const moveResult = await moveAndResolve(tx, ctx, plan.state, plan.value, roll.id);
@@ -287,10 +342,7 @@ export async function submitRollAction(input: {
     revalidateGame();
     return rollResult ? { ok: true, roll: rollResult } : { ok: true };
   } catch (error) {
-    // Защита от повторного unique-конфликта - идемпотентный повтор: бросок уже принят.
-    if ((error as { code?: string } | null)?.code === '23505') {
-      return { ok: true };
-    }
+    // Genuine replay is recognized under the player lock above; other conflicts are not rolls.
     return toResult(error);
   }
 }
@@ -320,7 +372,7 @@ export async function chooseTacticsAction(input: {
       `;
       if (!roll || roll.state !== 'pending_move') throw new AppError('ROLL_ALREADY_MOVED');
 
-      const choice = applyTacticsChoice(makePlayer(ctx.position, ctx.effects), Number(roll.value), input.delta);
+      const choice = applyTacticsChoice(playerState(ctx), Number(roll.value), input.delta);
       const cursedBoot = pending.payload.cursedBoot === true;
       if (cursedBoot) {
         await persistState(tx, ctx, choice.state);
@@ -333,23 +385,18 @@ export async function chooseTacticsAction(input: {
              and sp.is_active = true
              and sp.finished_at is null
         `;
+        let to = ctx.position;
         if (opponents.length === 0) {
-          const next = moveBy(makePlayer(ctx.position, choice.state.effects), 1);
+          const next = moveBy(playerState(ctx, choice.state.effects), 1);
           await persistState(tx, ctx, next);
+          to = next.position;
           await logActivity(tx, pending.season_id, viewer.profileId, 'positive', `Проклятая бутса: соперников нет, ${ctx.nickname} получает +1 клетку.`);
         } else {
           const target = opponents[Math.floor(Math.random() * opponents.length)]!;
-          const newPos = Math.max(1, Math.min(LAST_CELL, target.position + choice.value));
-          await tx`
-            update season_players
-               set position = ${newPos},
-                   finished_at = case when ${newPos} >= ${LAST_CELL} and finished_at is null then now() else finished_at end
-             where season_id = ${pending.season_id}
-               and profile_id = ${target.profile_id}
-          `;
+          await shiftPlayerPosition(tx, ctx, target, choice.value);
           await logActivity(tx, pending.season_id, target.profile_id, 'neutral', `Проклятая бутса: бросок ${ctx.nickname} (${choice.value}) сдвинул ${target.nickname} на ${choice.value} клеток.`);
         }
-        await tx`update rolls set state = 'resolved', to_position = ${ctx.position} where id = ${roll.id}`;
+        await tx`update rolls set state = 'moved', to_position = ${to} where id = ${roll.id}`;
       } else {
         await moveAndResolve(tx, ctx, choice.state, choice.value, roll.id);
       }
@@ -390,7 +437,7 @@ export async function chooseVarAction(input: {
       requirePendingKind(pending, 'var');
 
       const ctx = await lockPlayer(tx, pending.season_id, viewer.profileId);
-      const outcome = applyVar(makePlayer(ctx.position, ctx.effects), input.contest);
+      const outcome = applyVar(playerState(ctx), input.contest);
 
       await persistState(tx, ctx, outcome.state);
       await logActivity(tx, pending.season_id, viewer.profileId, input.contest ? 'neutral' : 'negative', outcome.log);
@@ -442,8 +489,8 @@ export async function choosePassageAction(input: {
       `;
 
       const result = applyPassage(
-        makePlayer(ctx.position, ctx.effects),
-        makePlayer(Number(target.position)),
+        playerState(ctx),
+        makePlayer(Number(target.position), [], ctx.largeSeason),
         true,
       );
 
@@ -453,9 +500,10 @@ export async function choosePassageAction(input: {
         nickname: targetProfile?.nickname ?? 'Игрок',
         position: Number(target.position),
         effects: [],
+        largeSeason: ctx.largeSeason,
       };
 
-      await persistState(tx, targetCtx, result.receiver);
+      await shiftPlayerPosition(tx, ctx, { profile_id: target.profile_id, position: Number(target.position) }, result.delta);
       await logActivity(
         tx,
         pending.season_id,
@@ -489,7 +537,7 @@ export async function chooseLockerAction(input: {
       requirePendingKind(pending, 'locker');
 
       const ctx = await lockPlayer(tx, pending.season_id, viewer.profileId);
-      const outcome = applyLocker(makePlayer(ctx.position, ctx.effects), input.remove);
+      const outcome = applyLocker(playerState(ctx), input.remove);
 
       await persistState(tx, ctx, outcome.state);
       await logActivity(
@@ -598,7 +646,7 @@ export async function choosePenaltyAction(input: {
       const pending = await lockPending(tx, input.pendingId, viewer.profileId);
       requirePendingKind(pending, 'penalty');
       const ctx = await lockPlayer(tx, pending.season_id, viewer.profileId);
-      const outcome = applyPenalty(makePlayer(ctx.position, ctx.effects), input.choice);
+      const outcome = applyPenalty(playerState(ctx), input.choice);
       await persistState(tx, ctx, outcome.state);
       await logActivity(tx, pending.season_id, viewer.profileId, outcome.delta >= 0 ? 'positive' : 'negative', outcome.log);
       await closePending(tx, pending, { choice: input.choice, delta: outcome.delta });
@@ -619,7 +667,7 @@ export async function chooseDribbleAction(input: {
       const pending = await lockPending(tx, input.pendingId, viewer.profileId);
       requirePendingKind(pending, 'dribble');
       const ctx = await lockPlayer(tx, pending.season_id, viewer.profileId);
-      const outcome = applyDribble(makePlayer(ctx.position, ctx.effects), input.choice);
+      const outcome = applyDribble(playerState(ctx), input.choice);
       await persistState(tx, ctx, outcome.state);
       await logActivity(tx, pending.season_id, viewer.profileId, outcome.delta >= 0 ? 'positive' : 'negative', outcome.log);
       await closePending(tx, pending, { choice: input.choice, delta: outcome.delta });
@@ -640,7 +688,7 @@ export async function chooseSuperSubAction(input: {
       const pending = await lockPending(tx, input.pendingId, viewer.profileId);
       requirePendingKind(pending, 'super_sub');
       const ctx = await lockPlayer(tx, pending.season_id, viewer.profileId);
-      const outcome = applySuperSub(makePlayer(ctx.position, ctx.effects), input.choice);
+      const outcome = applySuperSub(playerState(ctx), input.choice);
       await persistState(tx, ctx, outcome.state);
       await logActivity(tx, pending.season_id, viewer.profileId, 'positive', outcome.log);
       await closePending(tx, pending, { choice: input.choice, delta: outcome.delta });
@@ -661,7 +709,7 @@ export async function chooseCornerAction(input: {
       const pending = await lockPending(tx, input.pendingId, viewer.profileId);
       requirePendingKind(pending, 'corner');
       const ctx = await lockPlayer(tx, pending.season_id, viewer.profileId);
-      const outcome = applyCorner(makePlayer(ctx.position, ctx.effects), input.choice);
+      const outcome = applyCorner(playerState(ctx), input.choice);
       await persistState(tx, ctx, outcome.state);
       await logActivity(tx, pending.season_id, viewer.profileId, outcome.delta >= 0 ? 'positive' : 'negative', outcome.log);
       await closePending(tx, pending, { choice: input.choice, delta: outcome.delta });
@@ -682,7 +730,7 @@ export async function chooseFoulAction(input: {
       const pending = await lockPending(tx, input.pendingId, viewer.profileId);
       requirePendingKind(pending, 'foul');
       const ctx = await lockPlayer(tx, pending.season_id, viewer.profileId);
-      const outcome = applyFoul(makePlayer(ctx.position, ctx.effects), input.choice);
+      const outcome = applyFoul(playerState(ctx), input.choice);
       await persistState(tx, ctx, outcome.state);
       await logActivity(tx, pending.season_id, viewer.profileId, outcome.delta >= 0 ? 'neutral' : 'negative', outcome.log);
       await closePending(tx, pending, { choice: input.choice, delta: outcome.delta });
@@ -716,15 +764,9 @@ export async function chooseRedVarAction(input: {
          limit 1
       `;
       if (!target) throw new AppError('INVALID_INPUT', 'Цель недоступна');
-      const outcome = applyRedVar(makePlayer(ctx.position, ctx.effects));
+      const outcome = applyRedVar(playerState(ctx));
       if (outcome.sideEffects?.some((e) => e.kind === 'move_target')) {
-        const newPos = Math.max(1, Math.min(LAST_CELL, target.position - 3));
-        await tx`
-          update season_players
-             set position = ${newPos},
-                 finished_at = case when ${newPos} >= ${LAST_CELL} and finished_at is null then now() else finished_at end
-           where season_id = ${pending.season_id} and profile_id = ${input.targetProfileId}
-        `;
+        await shiftPlayerPosition(tx, ctx, target, -3);
         await logActivity(tx, pending.season_id, input.targetProfileId, 'negative', `Красный VAR: цель откатывается на 3 клетки.`);
       } else {
         await persistState(tx, ctx, outcome.state);
@@ -763,15 +805,10 @@ export async function chooseAttackBreakAction(input: {
         `;
         if (!target) throw new AppError('INVALID_INPUT', 'Цель недоступна');
         hasTarget = true;
-        const newPos = Math.max(1, target.position - 2);
-        await tx`
-          update season_players set position = ${newPos},
-            finished_at = case when ${newPos} >= ${LAST_CELL} and finished_at is null then now() else finished_at end
-           where season_id = ${pending.season_id} and profile_id = ${input.targetProfileId}
-        `;
+        await shiftPlayerPosition(tx, ctx, target, -2);
         await logActivity(tx, pending.season_id, input.targetProfileId, 'negative', `Срыв атаки: цель откатывается на 2 клетки.`);
       }
-      const outcome = applyAttackBreak(makePlayer(ctx.position, ctx.effects), hasTarget);
+      const outcome = applyAttackBreak(playerState(ctx), hasTarget);
       if (!hasTarget) await persistState(tx, ctx, outcome.state);
       await logActivity(tx, pending.season_id, viewer.profileId, hasTarget ? 'positive' : 'neutral', outcome.log);
       await closePending(tx, pending, { targetProfileId: input.targetProfileId, delta: outcome.delta });
@@ -803,7 +840,7 @@ export async function chooseLastMinuteAction(input: {
       }
 
       const ctx = await lockPlayer(tx, pending.season_id, viewer.profileId);
-      const res = applyLastMinute(makePlayer(ctx.position, ctx.effects), input.choice, stage, currentReward);
+      const res = applyLastMinute(playerState(ctx), input.choice, stage, currentReward);
 
       if (!res.done) {
         await tx`
@@ -1093,7 +1130,7 @@ export async function submitPartnerChoiceAction(input: {
         const winnerId = next.winner === 'initiator' ? initiatorId : partnerId;
         const loserId = next.winner === 'initiator' ? partnerId : initiatorId;
         const [winnerCtx, loserCtx] = await Promise.all([lockPlayer(tx, pending.season_id, winnerId), lockPlayer(tx, pending.season_id, loserId)]);
-        const winnerState = moveBy(makePlayer(winnerCtx.position, winnerCtx.effects), 3);
+        const winnerState = moveBy(playerState(winnerCtx), 3);
         await persistState(tx, winnerCtx, winnerState);
         // loser gets 0 (no penalty) - per spec "проигравшему ничего"
         await logActivity(tx, pending.season_id, winnerId, 'positive', `Ответный матч: победа ${winnerCtx.nickname}! Счёт ${next.initiatorScore}:${next.partnerScore}, +3 клетки.`);
@@ -1145,8 +1182,8 @@ export async function submitPartnerChoiceAction(input: {
         iDelta = res.initiatorDelta; pDelta = res.partnerDelta; log = res.log;
       }
 
-      const iState = moveBy(makePlayer(iCtx.position, iCtx.effects), iDelta);
-      const pState = moveBy(makePlayer(pCtx.position, pCtx.effects), pDelta);
+      const iState = moveBy(playerState(iCtx), iDelta);
+      const pState = moveBy(playerState(pCtx), pDelta);
       await persistState(tx, iCtx, iState);
       await persistState(tx, pCtx, pState);
       await logActivity(tx, pending.season_id, null, 'neutral', log);
@@ -1189,7 +1226,7 @@ export async function resolveTrainingBaseAction(input: { pendingId: string }): P
       }
 
       const reward = trainingBaseReward(next.hits);
-      const finalState = reward > 0 ? moveBy(makePlayer(ctx.position, ctx.effects), reward) : makePlayer(ctx.position, ctx.effects);
+      const finalState = reward > 0 ? moveBy(playerState(ctx), reward) : playerState(ctx);
       if (reward > 0) await persistState(tx, ctx, finalState);
       await logActivity(tx, pending.season_id, viewer.profileId, reward > 0 ? 'positive' : 'neutral', `Тренировочная база: ${next.hits} из 3 попаданий. ${reward > 0 ? '+2 клетки.' : 'Без награды.'}`);
       await closePending(tx, pending, { hits: next.hits, reward });
@@ -1230,7 +1267,7 @@ export async function submitGuessAnswerAction(input: { pendingId: string; answer
       const ctx = await lockPlayer(tx, pending.season_id, viewer.profileId);
       if (correct) {
         const reward = guessPlayerReward(revealed);
-        const finalState = moveBy(makePlayer(ctx.position, ctx.effects), reward);
+        const finalState = moveBy(playerState(ctx), reward);
         await persistState(tx, ctx, finalState);
         await logActivity(tx, pending.season_id, viewer.profileId, 'positive', `Узнай футболиста: верно! Открыто подсказок: ${revealed}, награда +${reward}.`);
         await closePending(tx, pending, { correct: true, revealed, reward });
@@ -1362,16 +1399,26 @@ export async function submitAnswerAction(input: {
       `;
 
       const wasInserted = upsertRows[0]?.inserted === true;
-      if (wasInserted && serverEnv().achievementsEnabled) {
-        await recordAchievementProgressSafe(
-          {
-            profileId: viewer.profileId,
-            seasonId: question.season_id,
-            metric: 'predictions_made',
-            value: 1,
-          },
-          tx as unknown as Parameters<typeof recordAchievementProgressSafe>[1],
-        );
+      if (wasInserted) {
+        if (serverEnv().achievementsEnabled) {
+          await recordAchievementProgressSafe(
+            {
+              profileId: viewer.profileId,
+              seasonId: question.season_id,
+              metric: 'predictions_made',
+              value: 1,
+            },
+            tx as unknown as Parameters<typeof recordAchievementProgressSafe>[1],
+          );
+        }
+        // NY2027: predictions_10 counts distinct accepted predictions (original acceptance only).
+        await recordTaskEvent(tx as any, {
+          profileId: viewer.profileId,
+          taskKey: 'predictions_10',
+          eventKey: `prediction:${question.id}`,
+          occurredAt: new Date(),
+          payload: { questionId: question.id, seasonId: question.season_id },
+        });
       }
     });
 

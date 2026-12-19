@@ -1,0 +1,112 @@
+import { type ResidentProjectedBounds } from '../anime-v62/AnimeResident62';
+import { type RefObject } from 'react';
+import { BufferGeometry, Vector3 } from 'three';
+import type { ResidentId, ResidentRole } from '../map-residents/catalog';
+import type { ResidentsRuntime, ResidentActor } from '../map-residents/runtime';
+type V2 = [number, number];
+type V4 = [number, number, number, number];
+type Part = {
+    id: string;
+    rect: V4;
+    at: V2;
+    pivot: V2;
+    parent?: string;
+    layer?: number;
+};
+type Atlas = {
+    atlas: V2;
+    height: number;
+    foot: V2;
+    parts: Part[];
+    renderScale?: number;
+    faces?: number;
+    facing?: 1 | -1;
+    grips?: {
+        fret: V2;
+        pick: V2;
+        wristL?: V2;
+        wristR?: V2;
+    };
+};
+export type AnimeVoiceSample = (id: ResidentId) => {
+    level: number;
+    round: number;
+    position: number;
+} | null;
+export declare const analyticBlink: (t: number, offset: number) => number;
+export declare function parseAnimeAtlas(raw: unknown): Atlas;
+type Layer = Part & {
+    parentLayer?: Layer;
+    layerIndex: number;
+    angle: number;
+    tx: number;
+    ty: number;
+    xs: number;
+    ys: number;
+    alpha: number;
+    wx: number;
+    wy: number;
+    wa: number;
+    fx: number;
+    fy: number;
+};
+export declare function makeAnimeGeometry(meta: Atlas): {
+    geometry: BufferGeometry<import("three").NormalBufferAttributes, import("three").BufferGeometryEventMap>;
+    slots: Layer[];
+    sorted: Layer[];
+    pos: Float32Array<ArrayBuffer>;
+    opacity: Float32Array<ArrayBuffer>;
+    by: Map<string, Layer>;
+    grids: Map<Layer, number>;
+};
+type Rig = ReturnType<typeof makeAnimeGeometry>;
+type Run = {
+    u: number;
+    v: number;
+    speed: number;
+    step: number;
+    elapsed: number;
+    face: number;
+    stage: number;
+    side: number;
+    lean: number;
+    energy: number;
+    line: number;
+    lineAt: number;
+    mouth: number;
+};
+export declare function animeRun(u: number, v: number, side: number): Run;
+type Motion = {
+    standOnly?: boolean;
+    time: number;
+    dt: number;
+    u: number;
+    v: number;
+    yaw: number;
+    walk: boolean;
+    action: ResidentActor['action'];
+    state: ResidentActor['state'];
+    entry: number;
+    visibility: number;
+    caption?: {
+        serial: number;
+        text: string;
+    };
+    otherLine?: boolean;
+    voice: number;
+    reduced: boolean;
+    role: ResidentId;
+    phaseOffset: number;
+};
+export declare function updateAnimeGeometry(rig: Rig, r: Run, meta: Atlas, m: Motion, roleScale: number): void;
+export declare function AnimeResident({ url, pose, runtime, role, anchor, voice, onBounds, standOnly }: {
+    url: string;
+    pose: ResidentActor;
+    runtime: ResidentsRuntime;
+    role: ResidentRole;
+    anchor: RefObject<Vector3>;
+    voice?: AnimeVoiceSample;
+    onBounds?: (id: ResidentId, bounds: ResidentProjectedBounds | null) => void;
+    standOnly?: boolean;
+}): import("react").JSX.Element;
+export {};

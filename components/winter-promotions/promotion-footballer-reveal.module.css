@@ -1,0 +1,1 @@
+.marker { position:fixed; top:max(.6rem,env(safe-area-inset-top)); left:50%; transform:translateX(-50%); z-index:81; pointer-events:none; padding:.35rem .7rem; width:max-content; max-width:90vw; border:1px solid #d5b88983; border-radius:.3rem; background:#0b1524e8; color:#fcebcb; font:600 .75rem/1.2 system-ui,sans-serif; text-align:center; }

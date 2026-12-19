@@ -1,0 +1,12 @@
+.winter-scene-qa-offer {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  padding: .8rem 1rem;
+  gap: .45rem;
+  color: #fff3da;
+  background: #131e28ed;
+  border-top: 1px solid rgba(var(--reveal-rgb), .44);
+}
+.winter-scene-qa-offer small { color: #d3cad1; line-height: 1.4; }
+.winter-scene-qa-offer a { justify-self: start; }

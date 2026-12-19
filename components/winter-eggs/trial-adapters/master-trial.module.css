@@ -1,0 +1,41 @@
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: manipulation;
+  z-index: 5;
+}
+.hotspot:focus-visible { outline: calc(2px * var(--inv-scale, 1)) solid #c9b0ff; outline-offset: 0; }
+.loadingFallback {
+  color: #f5ebd7;
+  background: #0b1521;
+  border: 1px solid #758699;
+  font: 400 16px/1.53 system-ui, sans-serif;
+}
+.loadingFallback > div { padding: clamp(20px, 5vw, 51px); }
+.loadingFallback > button { position: absolute; top: 11px; right: 11px; width: 44px; height: 44px; }
+.status { padding: .8rem 1rem; text-align: center; }
+.status strong { display: block; font-size: 1.65rem; }
+.offscreen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.result {
+  display: grid;
+  align-content: end;
+  min-height: min(52vh, 455px);
+  padding: clamp(20px, 5vw, 48px) 12px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #aa8fab;
+}
+.result[data-won="true"] { border-color: #b6d59a; }
+.result small { color: #e9c5e1; letter-spacing: .14em; }
+.result[data-won="true"] small { color: #dcfabf; }
+.result strong { font: 700 clamp(1.55rem, 3.6vw, 2.7rem)/1.1 var(--headline67, system-ui); }
+.resultActions { display: flex; justify-content: center; flex-wrap: wrap; gap: .55rem; margin-top: .6rem; }
+.trialTimerLow [role="timer"], .trialTimerLow [data-trial-countdown] { color: #ffd1b9; border-color: #efad84; }
+.serverTrialHidden[hidden] { display: none !important; }
+/* Scoped neutralization of Tailwind Preflight SVG display for authored inline glyphs. */
+.masterIcon { display: inline-block; vertical-align: baseline; }

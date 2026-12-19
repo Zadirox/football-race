@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CardRarity, OwnedCardView } from '@/lib/types';
 import { RARITY_LABEL_RU, ROLE_LABEL_RU, ROLE_TITLE_RU, positionTitleRu, teamFlag } from '@/lib/game/cards-ui';
 import { preloadRevealSfx } from '@/lib/game/reveal-sfx';
+import { acquirePackAudio } from '@/lib/ui/pack-audio-ownership';
 import { FutCard, type FutCardPalette, type FutCardVariant } from './FutCard';
 
 type Phase = 'intro' | 'spin' | 'final';
@@ -80,7 +81,6 @@ const BG_TRACKS = [
   '/sounds/packs/bg/bg-7.mp3',
   '/sounds/packs/bg/bg-8.mp3',
   '/sounds/packs/bg/bg-9.mp3',
-  '/sounds/packs/bg/bg-10.mp3',
 ];
 const REVEAL_SOUNDS: Record<CardRarity, string[]> = {
   common: [
@@ -219,7 +219,11 @@ export function PackOpenReveal({ card, collectionComplete, variant = 'fut', pale
     rarity: () => { tone(523, 0.18, 'sine', 0.03); tone(659, 0.18, 'sine', 0.03, 0.06); tone(784, 0.28, 'sine', 0.035, 0.12); tone(1047, 0.35, 'triangle', 0.02, 0.18); },
   };
 
-  const stopReveal = () => { if (revealAudioRef.current) { revealAudioRef.current.pause(); revealAudioRef.current.currentTime = 0; revealAudioRef.current = null; } };
+  const stopReveal = () => {
+    const player = revealAudioRef.current;
+    revealAudioRef.current = null;
+    if (player) { try { player.pause(); player.currentTime = 0; } catch { /* An interrupted file may not be seekable. */ } }
+  };
   const stopBg = () => {
     bgTokenRef.current++;
     if (bgStopTimerRef.current) { window.clearTimeout(bgStopTimerRef.current); bgStopTimerRef.current = null; }
@@ -283,12 +287,26 @@ export function PackOpenReveal({ card, collectionComplete, variant = 'fut', pale
     void a.play().catch(() => {});
   };
 
-  useEffect(() => () => {
-    mountedRef.current = false;
-    cancelledRef.current = true;
-    clearTimers();
-    stopBg(); stopReveal();
-    if (legendVideoRef.current) { try { legendVideoRef.current.pause(); } catch {} legendVideoRef.current = null; }
+  useEffect(() => {
+    // Strict Mode can run cleanup and setup again before the video ends.
+    mountedRef.current = true;
+    // This component is also used directly by the promotion reveal. On the
+    // ordinary route it nests under the lease acquired before the pre-open cue.
+    const releaseMapMusic = acquirePackAudio();
+    return () => {
+      mountedRef.current = false;
+      cancelledRef.current = true;
+      clearTimers();
+      stopBg(); stopReveal();
+      if (legendVideoRef.current) { try { legendVideoRef.current.pause(); } catch {} legendVideoRef.current = null; }
+      // Dispose of residual slot tones and the context only when the opener
+      // leaves, not between cards in a pack. The scene timeline is unchanged.
+      const audio = audioCtxRef.current;
+      audioCtxRef.current = null;
+      try { if (audio && audio.state !== 'closed') void audio.close().catch(() => undefined); }
+      catch { /* Optional audio must not strand the map lease. */ }
+      releaseMapMusic();
+    };
   }, []);
 
   useEffect(() => {

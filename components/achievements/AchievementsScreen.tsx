@@ -11,10 +11,15 @@ import {
   groupAchievementsByCategory,
 } from '@/lib/achievements/ui';
 import type { AchievementItemView, AchievementTier, AchievementsStateView } from '@/lib/types';
+import { SecretHunterCard } from './SecretHunterCard';
+import { SECRET_HUNTER_ID } from '@/lib/game/winter-trials';
 import { EmptyState, Notice, SectionTitle } from '@/components/ui/Panel';
+
+type WinterAuraRewardProp = { grantId: string; pendingFirstView: boolean };
 
 type Props = {
   initialState: AchievementsStateView;
+  winterAuraReward?: WinterAuraRewardProp | null;
 };
 
 type Filter = 'all' | 'earned' | 'in_progress' | 'locked';
@@ -42,7 +47,7 @@ function isLockedSecret(item: AchievementItemView): boolean {
 function Badge({ item }: { item: AchievementItemView }) {
   const [broken, setBroken] = useState(false);
   const lockedSecret = isLockedSecret(item);
-  const src = achievementBadgeSrc(item.id);
+  const src = achievementBadgeSrc(item.id, item.highestTier);
   const tierClass = item.highestTier ? `achievement-badge--${item.highestTier}` : 'achievement-badge--locked';
 
   if (lockedSecret) {
@@ -80,7 +85,7 @@ function TierLadder({ item }: { item: AchievementItemView }) {
         <div
           key={tier.tier}
           className={`achievement-tier ${tier.earned ? 'achievement-tier--earned' : ''} achievement-tier--${tier.tier}`}
-          title={tier.earned && tier.earnedAt ? `Получено: ${new Date(tier.earnedAt).toLocaleString('ru-RU')}` : `Порог: ${tier.threshold}`}
+          title={tier.earned && tier.earnedAt ? `Получено: ${new Date(tier.earnedAt).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })}` : `Порог: ${tier.threshold}`}
         >
           <div className="achievement-tier__head">
             <span className="achievement-tier__name">{ACHIEVEMENT_TIER_LABELS[tier.tier]}</span>
@@ -93,8 +98,11 @@ function TierLadder({ item }: { item: AchievementItemView }) {
   );
 }
 
-function AchievementCard({ item }: { item: AchievementItemView }) {
+function AchievementCard({ item, winterAuraReward }: { item: AchievementItemView; winterAuraReward?: WinterAuraRewardProp | null }) {
   const lockedSecret = isLockedSecret(item);
+  if (!lockedSecret && item.id === SECRET_HUNTER_ID && item.highestTier) {
+    return <SecretHunterCard item={item} tier={item.highestTier} winterAuraReward={winterAuraReward} />;
+  }
   const earned = !!item.highestTier;
   const target = nextTier(item);
   const targetThreshold = target?.threshold ?? 0;
@@ -145,17 +153,22 @@ function AchievementCard({ item }: { item: AchievementItemView }) {
   );
 }
 
-export function AchievementsScreen({ initialState }: Props) {
+export function AchievementsScreen({ initialState, winterAuraReward }: Props) {
   const [marked, setMarked] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
 
   useEffect(() => {
     if (marked || !initialState.isOwner || initialState.unseenCount <= 0) return;
     setMarked(true);
-    void markMyAchievementUnlocksSeenAction().catch(() => {
+    // A pending Hunter cinematic owns acknowledgement of its grant. The list
+    // must not silently consume it before the player sees or skips the scene.
+    const otherGrants = winterAuraReward?.pendingFirstView
+      ? initialState.recentGrants.filter(grant => grant.isNew && grant.id !== winterAuraReward.grantId).map(grant => grant.id)
+      : undefined;
+    void markMyAchievementUnlocksSeenAction(otherGrants).catch(() => {
       setMarked(false);
     });
-  }, [initialState.isOwner, initialState.unseenCount, marked]);
+  }, [initialState.isOwner, initialState.unseenCount, initialState.recentGrants, marked, winterAuraReward]);
 
   const earnedCount = initialState.achievements.filter((a) => !!a.highestTier).length;
   const totalCount = initialState.achievements.length;
@@ -224,7 +237,7 @@ export function AchievementsScreen({ initialState }: Props) {
             <SectionTitle>{group.label}</SectionTitle>
             <div className="achievements-grid">
               {group.items.map((item) => (
-                <AchievementCard key={item.id} item={item} />
+                <AchievementCard key={item.id} item={item} winterAuraReward={winterAuraReward} />
               ))}
             </div>
           </section>

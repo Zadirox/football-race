@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 
 type Flake = {
   x: number;
@@ -18,6 +19,11 @@ type Flake = {
  * и снижает плотность, если кадры проседают.
  */
 export function Snowfall() {
+  const path = usePathname();
+  return path === '/personalization' ? null : <OutdoorSnowfall />;
+}
+
+function OutdoorSnowfall() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {

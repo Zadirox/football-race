@@ -4,6 +4,7 @@ import { Panel, Notice } from '@/components/ui/Panel';
 import { getInviteByToken } from '@/lib/repo/invites';
 import { loadFavoritesOptions } from '@/lib/repo/reference-data';
 import { AcceptInviteForm } from './AcceptInviteForm';
+import styles from '../../(game)/login/login.module.css';
 
 export const metadata: Metadata = {
   title: 'Приглашение · Футбольная гонка',
@@ -14,20 +15,7 @@ export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ token: string }> };
 
 function InviteShell({ children }: { children: React.ReactNode }) {
-  return (
-    <main
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '24px 16px',
-        background: 'var(--night, #0b141c)',
-      }}
-    >
-      <div style={{ width: '100%', maxWidth: 760 }}>{children}</div>
-    </main>
-  );
+  return <main className={`${styles.frame} ${styles.inviteFrame}`}>{children}</main>;
 }
 
 export default async function InvitePage({ params }: Props) {

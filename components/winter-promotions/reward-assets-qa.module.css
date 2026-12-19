@@ -1,0 +1,60 @@
+.main {
+  min-height: 100dvh;
+  box-sizing: border-box;
+  background: #0c1920;
+  color: #f5f2e9;
+  padding: clamp(20px, 5vw, 64px);
+  font-family: system-ui, sans-serif;
+}
+.main header { max-width: 62ch; }
+.main h1 { font-size: clamp(32px, 6vw, 58px); margin: 0; line-height: 1.05; }
+.main p { color: #c4d2d7; }
+.main .kicker { color: #e8c776; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 320px);
+  gap: clamp(16px, 4vw, 44px);
+  margin-top: 24px;
+}
+.stage {
+  min-height: 400px;
+  position: relative;
+  height: min(57dvh, 590px);
+  background: radial-gradient(ellipse at 50% 40%, #26404a, #12252d 74%);
+  border: 1px solid #65a2a758;
+  border-radius: 12px;
+}
+.stage .empty { margin: 0; position: absolute; inset: 45% 14px auto; text-align: center; }
+.layout > div, .controls { min-width: 0; }
+.controls { display: grid; align-content: start; gap: 16px; }
+.controls label { display: grid; gap: 5px; font-weight: 650; }
+.controls select, .controls button, .stageControls button, .stageSecondary button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  color: #f5f2e9;
+  background: #142a33;
+  font: inherit;
+  padding: .65rem .75rem;
+  border: 1px solid #81b9bd7a;
+  border-radius: 6px;
+}
+.controls button, .stageControls button, .stageSecondary button { cursor: pointer; }
+.controls button:hover, .stageControls button:hover, .stageSecondary button:hover { border-color: #e8c776; }
+.clips { display: grid; gap: 8px; }
+.packChoices { display: grid; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.packChoices .caseCaption { grid-column: 1 / -1; margin: 0; font-size: .79rem; }
+.packChoices button { padding-inline: .35rem; }
+.packChoices button[aria-pressed=true] { border-color: #e8c776; background: #293634; color: #f9e3ae; }
+.stageControls, .stageSecondary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.stageControls button, .stageSecondary button { width: auto; }
+.stageControls button:first-child { border-color: #e8c776; color: #f9e0a4; }
+.stageControls { flex-wrap: nowrap; }
+.stageControls p { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin: 0 0 0 auto; font-size: .82rem; }
+.stageSecondary { margin: 10px 0 0; }
+.stageControls button:focus-visible, .stageSecondary button:focus-visible, .packChoices button:focus-visible { outline: 2px solid #f9e0a4; outline-offset: 3px; }
+
+@media (max-width: 680px) { .layout { grid-template-columns: minmax(0, 1fr); } .stage { min-height: 230px; height: 34dvh; } }
+
+.approved { display: flex; gap: .75rem; align-items: center; }
+.approved img { object-fit: contain; }

@@ -66,6 +66,30 @@ export async function markMyAchievementUnlocksSeenAction(ids?: string[]): Promis
   }
 }
 
+// Atomic one-time ownership of a passive announcement; it never creates or changes a grant.
+export async function claimMyAchievementAnnouncementAction(id: string): Promise<{ ok: boolean; claimed: boolean }> {
+  if (!serverEnv().achievementsEnabled || !hasDatabase() ||
+      typeof id !== 'string' || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id)) {
+    return { ok: false, claimed: false };
+  }
+  try {
+    const viewer = await getViewer();
+    if (!viewer) return { ok: false, claimed: false };
+    const rows = await db()<{ grant_id: string }[]>`
+      insert into achievement_unlock_seen (grant_id, profile_id, seen_at)
+      select g.id, g.profile_id, now()
+        from achievement_grants g
+       where g.id = ${id}::uuid and g.profile_id = ${viewer.profileId}::uuid
+         and not (g.achievement_id = 'secret_hunter' and g.tier = 'diamond' and g.reward_kind = 'cosmetic')
+      on conflict (grant_id, profile_id) do nothing
+      returning grant_id
+    `;
+    return { ok: true, claimed: rows.length === 1 };
+  } catch {
+    return { ok: false, claimed: false };
+  }
+}
+
 export async function setMyAchievementPrivacyAction(mode: unknown): Promise<{ ok: boolean }> {
   if (!serverEnv().achievementsEnabled) return { ok: false };
   if (!hasDatabase()) return { ok: false };

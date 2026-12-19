@@ -1,0 +1,142 @@
+# HANDOFF
+
+
+## 04.6.1-03 server v2 — прогресс (2026-12-18)
+
+- Активные ТЗ: `docs/winter-capital/FOOTBALLRACE_04_6_1_03_OPENCODE_SERVER_v2.md` + `docs/winter-capital/FOOTBALLRACE_0461_03_OPENCODE_REWARD_DETAILS.md`.
+- База/ветка: `codex/winter-final`, HEAD на старте 03 = `6a4b415d1fba71cd8ad4337ca0b2ea89370db11f` (tree `f6a523e7`). 04.6.1-01 base = `31f1a4f`.
+- PG 55459 восстановлен user-authorized (`pg_ctl start`, cluster `E:\topprojects\FootballRace-Handoff\final-review\pg`, PG 18.6). 5432/owner stand 32396 не трогались.
+
+### Сделано (код)
+- P1: discovery возвращает non-spoiler условие доступа (без утечки правил/ID). 4 UI-обработчика пасхалок показывают server error.message (только error-wiring, без художественных изменений; diff +9/-7).
+- K1 scout draft: pending санитизируется (optionKey only), confirm принимает `pickOptionKeys` + legacy `pickCardIds`, server-side валидация по offer, `receipt.details.pickedCards/collection`; open/getResult возвращают pending для pending_choice (F5 resume read-only); open возвращает `santaBonus` additive.
+- Reward details (дополнение ТЗ): `lib/game/triumph-chest-details.ts` + `options[].publicContents/publicDetails` (version `triumph-reward-details-v1`, 6x4). Таблица: `docs/winter-capital/REWARD_DETAILS_6x4_TABLE.md`.
+- CONTRACT_DELTA: `docs/winter-capital/CONTRACT_DELTA_STAGE_04_6_1_03.md` (разделы 1-6).
+- Export-copy адаптер (FootballRace_Visual_Workspace, без визуальных компонентов): `snapshot.ts` (wood/routeVersion/winterBoard 81..160/equipment revision shape), `triumph-mock.ts` (pending sanitize/contentResults/real-shaped individuality id/optionKey).
+
+### Проверки (факт)
+- `npx tsc --noEmit -p tsconfig.json` — PASS.
+- `npx vitest run tests/unit/triumph-reward-details.test.ts --reporter=verbose` — PASS (28/28).
+- `WINTER_CAPITAL_TEST_DB=postgresql://postgres@127.0.0.1:55459/footballrace_regression_s0432_fix1 npx vitest run tests/integration/triumph-chests.postgres.test.ts --reporter=verbose` — PASS (1/1).
+- SQL evidence (acceptance DB 55459): active season large-season-v1; eligible pos=83 player => eligible=true, dry-run insert+rollback PASS; chapter1 pos=10 => position restriction (ожидаемо).
+
+### Патч для Шмакадека
+- `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_01\FootballRace_04_6_1_03_server_patch_cumulative.zip`
+- SHA256: `bdcd8c83c4f2837e4164f69d52dd128b146141e9a4d60f6451bacd1b4d1576d7` (53158 B).
+
+### Не подтверждено / осталось (до полного закрытия 03 v2)
+- P0: изолированный Next build/stand на свободном порту + браузерные smoke 200/CSS/JS не поднимались в этой итерации.
+- P1: browser-доказательство на изолированном стенде по обычному маршруту не выполнено (есть DB/код доказательство).
+- A0/A1/C1/B2: реальные PG+browser сценарии (I->IV, santa A/B, 23/24->24/24, mystery pending embedded pack, draft IV 5/2, F5/reload, две вкладки, synthetic profiles) не закрыты.
+- K3: cumulative ZIP передан; отдельный main-repo-only patch-list по формату K3 можно дополнить при коммите.
+- И1/визуальная интеграция/художественная приёмка — не выполнялись.
+
+## Актуальный этап
+
+- **04.6.1-03 (серверная часть, v2) — В РАБОТЕ:** `docs/winter-capital/FOOTBALLRACE_04_6_1_03_OPENCODE_SERVER_v2.md` (источник: `E:\topprojects\FootballRace-Handoff\final-review\FOOTBALLRACE_04_6_1_03_OPENCODE_SERVER_v2.md`). Исторический Stage 03 не возобновлять. Граница: К0–К3, П0–П1, A0–A1, С1, Б2; И1 не начинать.
+- **04.6.1-01 (подготовка изолированной среды для визуального разработчика) — промежуточно принято:** `docs/winter-capital/FOOTBALLRACE_04_6_1_01_OPENCODE_WORKSPACE.md`. Audit-fix патч передан Шмакадеку.
+- Визуальные правки по предыдущему ТЗ приостановлены; прогресс Stage 04.6 сохранён.
+- База (зафиксирована для задания 03): `31f1a4f50d0bf07d23f9ee79bd53118f6b356cf5` (tree `2dcb2f1151a37ddd1b7f5503ef4f843c7e9411a7`, tag `stage04.6.1-01-base`). Фактический HEAD на старте 04.6.1-03: `6a4b415d1fba71cd8ad4337ca0b2ea89370db11f`.
+- Передача (ZIP, пересобран): `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_01\FootballRace_Visual_Workspace.zip` (660680357 B, SHA256 `fec41dbed1cafe4e6e55848f075f07cbadd162212b6b343e93d733f05a2d0b50`).
+- Части (<=300 МБ, восстановление без потери качества): part001 304087040 `d983813f941b22fcaabc3fc71d54162c1c8307ea3578b0ef5335b393fe8a9602`, part002 304087040 `9349ce9de74d16ba744153a7b57ad670728ffbab0f0e2adbd4c2127568d46fc1`, part003 52506277 `e1a2c4651cee1985acf715f12a4f4db6a24cca75f6632be46f392dd08b5f24b6`. Хеши: `SHA256SUMS.txt`. Команды восстановления Linux/Windows: `README_RU.md` (рядом с архивом).
+- Рядом с архивом для аудита координатором: `README_RU.md`, `SCENARIOS.md`, `ASSET_INDEX.md`, `MISSING_MATERIALS.md`, `OWNERSHIP.md`, `CONTRACTS.md`.
+- Запуск восстановленной копии (после `npm ci`): `npm run visual:start -- --scenario <name> --port 32397` (loopback). Сценарии S4 покрыты (4 уровня, 6 превращений, 6 наград, 80→81/отложенное открытие, Санта A/B+бонус+8/8, 8 пасхалок, задержка/ошибка ответа, history/pending-draft) — см. `SCENARIOS.md`.
+- Проверки: `npm ci` PASS на восстановленной копии (Windows). Smoke из восстановленного архива: `node visual-workspace/start.mjs --scenario chest-iv-upgrade --port 32399` -> HTTP 200 `/` (198255 bytes), маркер Visual Workspace присутствует. Статическая Linux-совместимость (импорты/пути/регистр) проверена; фактический Linux-run НЕ выполнялся (ограничение зафиксировано).
+- Предыдущий этап (контекст): Stage 04.6 C2 integration — `docs/winter-capital/FOOTBALLRACE_STAGE_04_6_OPENCODE.md` (база `930472b`).
+
+## Что сделано
+
+- Пакет C2 из `FOOTBALLRACE_STAGE04_TRIUMPH_CHESTS_PHASE_C2.zip` (SHA-256 `8362022b...34f5`) интегрирован в `public/triumph-cinema/` (runtime-ресурсы + лицензия Three.js; удалены docs/QA/demo/tests/служебные; оригинальный архив не менялся).
+- Добавлен `public/triumph-cinema/cinema/index.app.js` (браузерный вход; оригинал `index.js` сохранён). В public-копии исправлены bare-импорты three у 3 vendor-файлов (GLTFLoader/BufferGeometryUtils/SkeletonUtils) и восстановлен `three.core.js` (требуемая пара с three.module.js). В public нет дублирующей второй копии Three.
+- `components/winter-chests/TriumphChestCinema.tsx` — C2 обёртка (динамический импорт public-модуля, open/skip/close/replay/mute/volume, fallback/continue).
+- `components/winter-chests/TriumphChestChoicePanel.tsx` — UI выбора 1 из 6 наград (описания, доступность/причина, выбор коллекции, подтверждение, драфт/кейс).
+- `components/new-year/SantaGiftCollection.tsx` — реальный поток в коллекции: открытие/возобновление/история/повтор сцены (replay) + выбор награды/квитанция; награда только через server actions.
+- `components/map/PromotionReward.tsx` — повышение на карте переведено на triumph-chest flow при `WINTER_TRIUMPH_CHESTS_ENABLED=true` (ensure+open -> C2 -> выбор 6 наград), fallback на старый racer_pack при выключенном флаге.
+- `lib/actions/triumph-chests.ts` — добавлен `ensureAndOpenPromotionTriumphChestAction`.
+- `lib/game/triumph-chests.ts` — `TriumphChestPublicView` расширен `levelEarned/levelFinal/upgraded` (server state).
+- `app/(game)/layout.tsx` + `components/map/GameHud.tsx` — проброс `triumphChestsEnabled`.
+
+## Рабочий изолированный игровой стенд (локально)
+
+- App: http://127.0.0.1:32396 (Next dev, acceptance DB + local auth contour).
+- Auth contour (stage03): GoTrue 127.0.0.1:32391, gateway http://127.0.0.1:32390, vars `E:\topprojects\FootballRace-Handoff\final-review\stage03-auth-vars.json`.
+- Acceptance DB: `postgresql://postgres@127.0.0.1:55459/footballrace_stage046_acceptance` (41 миграция). Не regression DB.
+- C2 demo (пакет): http://127.0.0.1:8764/demo/.
+
+## Синтетические аккаунты (пароль у всех одинаковый)
+
+Пароль: `Stage046!LocalTest#2026`
+
+| Аккаунт | Назначение |
+|---|---|
+| promo-map@example.test | Повышение на карте (chapter 2, promotion-offer), сундук через карту |
+| chest-lvl1@example.test | Доступный сундук I (promotion) |
+| chest-lvl2@example.test | Доступный сундук II (promotion) |
+| chest-lvl3@example.test | Доступный сундук III (promotion) |
+| chest-lvl4@example.test | Доступный сундук IV (promotion) |
+| upgrade-1-4@example.test | Неожиданное повышение I -> IV (achievement_threshold, доступен) |
+| santa-gift@example.test | Подарок Деда Мороза (santa_gift, II, доступен) |
+| history-replay@example.test | Завершённый сундук (racer_pack) — история/повтор сцены без повторной выдачи |
+| draft4@example.test | Сундук IV в pending_choice/scout_draft — возобновление незавершённого драфта |
+| cosmetics@example.test | Косметика разных редкостей (real winter cosmetic grants) |
+| stage046-admin@example.test | Админ (служебный) |
+
+## Проверки (факт)
+
+- `npm run typecheck` — PASS.
+- `npm run build` — PASS.
+- Unit: `vitest` triumph-chests config/random/queue — PASS (3 files, 14 tests).
+- PG (WINTER_CAPITAL_TEST_DB=regression 55459): `triumph-chests.postgres`, `triumph-chest-queue.postgres`, `triumph-achievements.postgres`, `triumph-chests-issuance.postgres`, `triumph-full-team.postgres` — PASS (5 files, 8 tests).
+- Playwright (msedge headless, реальный UI): login `chest-lvl1@example.test` -> `/collection` -> «Открыть сундук» -> C2-диалог -> «Открыть сундук» в сцене -> «Пропустить» -> панель выбора «1 из 6» + «Подтвердить выбор» + 6 кнопок выбора видны. Скриншоты `%TEMP%\s046_*.png`.
+
+## Ограничения / не подтверждено ручной приёмкой
+
+- Ручной проход владельцем не выполнен. Авто-smoke подтвердил базовый путь (login->collection->open->cinema->skip->choice).
+- Не подтверждено вручную end-to-end: все 4 уровня отдельно, все 6 прямых повышений, Santa через коллекцию, X (закрыть с сохранением права) vs skip, F5/reopen/pending, выбор каждого из 6 семейств до финальной выдачи, экипировка косметики в гардеробе после получения.
+- Promotion map-flow переведён на triumph chest кодом, но ручная browser-приёмка promo-map аккаунта не выполнялась.
+- C2 import fix выполнен в public-копии (архив не менялся).
+- Production/5432/реальные данные/`.env`/секреты не трогались. Push/deploy не выполнялись.
+
+## 04.6.1-01 audit-fix (2026-12-17)
+
+- По ревизии Шмакадека (`FOOTBALLRACE_04_6_1_INITIAL_VISUAL_AUDIT/OPENCODE_REQUESTS.md`) подготовлен **маленький ZIP-патч** поверх уже переданной export-копии (полный 630MB архив не пересобирался).
+- Патч: `E:	opprojects\FootballRace-Handoffinal-review\_transfer_04_6_1_01\FootballRace_Visual_Workspace_patch_04_6_1_01_auditfix.zip` (166703 B, SHA256 `1c2dd21f7bec8b1445dca32c31f40e20b1c4f5f7d43ac92bd40e5bbe59e9d278`).
+- В патче: фикс mock контрактов (open/select/confirm/result/pending/options/receipt), `pending.options[].playerName/cardId`, детерминированные receipts 6 наград, `winterBoard` chapter 2 + 8 events + `isPlayer`, чистая кодировка сценариев/доков, корректный `SHA256SUMS.txt` без self. Визуальные компоненты (GameHud и др.) не включены.
+- Причина 9 SHA-256 расхождений: manifest включал сам себя и не был пересчитан после 8 правок export-copy.
+- Проверка: tsc после применения патча (без новых ошибок в зоне патча) + smoke `upgrade-1-4` HTTP 200.
+- Задание 03 (серверная часть) не начато; интеграцию И1 не начинать.
+
+## 04.6.1-05 · текущая контрольная точка
+
+- 05.0: проверены архив задания, три части и 3151 файл. Источник ef306e3 / 89159b6 (BASE.json); локальный снимок экспортных байтов 7d7710f / 0746ec47. Чистый эталон оставлен отдельно.
+- Linux: Node 24.24.0, npm 11.21.3, Next.js 15.5.29. Исходные typecheck, build и 691 тест / 24 пропуска прошли. Сборку с .next в отдельном временном каталоге запускать с NODE_PATH до исходных зависимостей.
+- 05.0/A: PostgreSQL 17.12 и GoTrue 2.200.0 подняты на loopback, 41 миграция применена, синтетический seed прошёл; password grant HTTP 200. Не Windows и не 5432.
+- Перенос: WINTER_LEAGUE проверен и наложен один раз с учётом CRLF; legacy mock и обычный opener не переносились.
+- A04/A05: подтверждённая проекция первого подарка и полного драфта, 24 канонических названия, тест PG драфта и Санты 4/4 на отдельной БД. Браузерную выдачу перепроверить отдельно.
+- B08: невалидный кэш статистики уступает чтению БД; NaN/Infinity и число верных выше общего не выводятся, 0% сохраняется при наличии ответов.
+- Следом: сборка кандидата, авторизованный браузер, A08 и визуальная регрессия. И1, 04.7 и production не начинались.
+
+### Контрольная точка после Linux QA
+
+- В изолированной связке PG 17.12 / GoTrue 2.200.0 / PostgREST 16.8: штатная форма входа; I→IV с постером, 6 эмблем → Подробнее → конкретный предмет → экипировка → история после F5. Квитанция и активный слот token-03, revision 2.
+- Найдена причина 404 в исходном FullDev: два runtime-файла внутри vendor/three/build не вошли в экспорт. Восстановлены точные байты C.2, оба HTTP 200 и сверены SHA-256. Модели и PackOpenReveal не изменены.
+- A06: сервер возвращает текущие доступные коллекции вложенного пака, включая восстановление pending. А07: discovery проверяет активного участника. PG проверяет 8 idempotent discoveries отдельно от браузера.
+- 711 тестов без БД, 24 пропущено; дополнительно 8 PG в пяти целевых файлах. Отклонения от старых PG-прогонов объяснены: ошибочное ожидание FORBIDDEN до зимней главы и глобально включённая механика Второго шанса в тесте обычного броска.
+- B: 8 экранов на 1895×941 и 390×844, «Составы»/«Участники» также 1920×1080 и 1366×768; штатное сохранение трёх слотов на синтетическом матче.
+- A08 OPEN: 6 исследовательских SwiftShader замеров I→IV показали 3.42–6.15 с длиннейшего разрыва. Испытана и отброшена неподтверждённая оптимизация разделением кадров; задержку не считаем исправленной. Физический GPU, звук и длительная сессия требуют отдельной проверки.
+- Ближайшие незакрытые: непрерывная без постера игровая запись I→IV, оба маршрута, все варианты превращений на полном стенде, бонусные границы Санты и все восемь браузерных испытаний.
+
+## 04.6.1 F4.2
+Для настольной приёмки используй OPENCODE_HANDOFF.md из поставки. Основа исключительно замороженная **F4.1 RC**, а не промежуточный F4.1. Облачные тесты не заменяют измерения на GTX 1050 Ti. Неподтверждённый код ошибки броска владельца нельзя определять по общему UI-сообщению; приложи серверный код и контрольные значения по обезличенному профилю.
+Локальный проверенный build gm_SyEhvxJHUCCD701pRE; автоматическая регрессия 879/879, typecheck и production build PASS. Новых миграций нет.
+Браузерный повтор броска на точном билде подтверждён: первое действие нативное, повтор после F5 через штатный DOM-обработчик, один коммит. Не смешивать с отдельным фактическим 80→81 в PostgreSQL или с неизвестным кодом отказа на машине владельца.
+
+## 04.6.1 F4.3
+Работы только в отдельной копии на базе финальной F4.2. Входные хеши, чек-лист, индекс доказательств и журнал в docs/f43; точные флаги, миграции и границы приёмки будут в итоговой поставке.
+- Для проверок достижений использовать одноразового участника с серверным грантом и две вкладки; само уведомление не выдаёт награды. Правый док по умолчанию закрыт; «Снаряжение» разворачивает прежние действия.
+- Новая миграция 0044, флаги WINTER_PASS_ENABLED и WINTER_PASS_START_DATE; не активировать в production. Настольный порядок проверки и ограничения в OPENCODE_HANDOFF и BACKLOG поставки.
+- Контрольный build HXtQzi6y1fNoU1pvyyBAw, 888/888. Пакет от точной F4.2. Старые GLB и обычный opener неизменны; включать зимний пропуск только в своём тестовом контуре.
+
+## F4.3.1
+Точка применения — точная F4.3, SHA-256 исходного ZIP указан в [журнале](docs/f431/ITERATION_LOG.md). Работать только на изолированной копии с синтетическими аккаунтами. Не разворачивать на production.
+Для OpenCode в архиве: единый патч с двусторонней сверкой SHA-256, инструкция Windows-приёмки, SQL-диагностика видимости журнала и доказательства. Сохранены неизменные SQL-правила выдачи, календарь и одобренное управление Склада.

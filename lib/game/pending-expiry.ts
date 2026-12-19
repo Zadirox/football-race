@@ -13,6 +13,7 @@ import { NEGATIVE_EFFECTS, type ActiveEffect, type EffectCode } from './engine';
 export type ExpiryDecision =
   | { kind: 'var'; contest: false }
   | { kind: 'tactics'; delta: 0 }
+  | { kind: 'second_chance'; choice: 'keep' }
   | { kind: 'locker'; remove: EffectCode | 'advance' }
   | { kind: 'passage'; targetId: null }
   | { kind: 'last_minute'; currentReward: 1 | 3 }
@@ -27,6 +28,7 @@ export type ExpiryDecision =
 export const EXPIRABLE_KINDS = [
   'var',
   'tactics',
+  'second_chance',
   'locker',
   'passage',
   'last_minute',
@@ -66,6 +68,8 @@ export function expiryDecision(
       return { kind: 'var', contest: false };
     case 'tactics':
       return { kind: 'tactics', delta: 0 };
+    case 'second_chance':
+      return { kind: 'second_chance', choice: 'keep' };
     case 'locker': {
       const negative = effects.find((effect) => NEGATIVE_EFFECTS.includes(effect.code) && effect.charges > 0);
       return { kind: 'locker', remove: negative ? negative.code : 'advance' };
@@ -110,6 +114,9 @@ export function expiryLog(who: string, decision: ExpiryDecision): string {
       break;
     case 'tactics':
       detail = 'бросок остаётся как есть';
+      break;
+    case 'second_chance':
+      detail = 'принят первый результат броска';
       break;
     case 'locker':
       detail = decision.remove === 'advance' ? 'шаг вперёд' : 'негатив снят';

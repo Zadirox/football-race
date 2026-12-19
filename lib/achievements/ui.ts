@@ -1,3 +1,4 @@
+import { SECRET_HUNTER_ID } from '@/lib/game/winter-trials';
 import type { AchievementCategory, AchievementRewardKind, AchievementTier } from './types';
 import type { AchievementGrantView, AchievementItemView, AchievementPrivacyMode, AchievementRewardView } from '@/lib/types';
 
@@ -90,6 +91,7 @@ export function formatAchievementReward(reward: Pick<AchievementRewardView, 'kin
   }
 }
 
-export function achievementBadgeSrc(achievementId: string): string {
+export function achievementBadgeSrc(achievementId: string, tier?: AchievementTier | null): string {
+  if (achievementId === SECRET_HUNTER_ID && tier) return `/art/reward/tiers/${tier}.svg`;
   return `/badges/achievements/${achievementId}.png`;
 }

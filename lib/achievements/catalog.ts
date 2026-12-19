@@ -1,3 +1,4 @@
+import { SECRET_HUNTER_ID, SECRET_HUNTER_METRIC } from '@/lib/game/winter-trials';
 import type { AchievementDef, AchievementReward, AchievementTierDef } from './types';
 
 /**
@@ -72,6 +73,30 @@ function oneOffTier(
 }
 
 export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
+  {
+    id: SECRET_HUNTER_ID,
+    category: 'secret',
+    kind: 'progressive',
+    scope: 'lifetime',
+    secret: true,
+    title: 'Охотник за секретами',
+    description: 'Победите в восьми испытаниях Зимней столицы.',
+    tiers: progressiveTiers([2, 4, 6, 8], BADGE, { kind: 'cosmetic', note: 'Похититель Рождества' }),
+    retroactive: 'no',
+    metric: SECRET_HUNTER_METRIC,
+  },
+  {
+    id: 'new_year_2027_curfew_badge',
+    category: 'activity',
+    kind: 'one_off',
+    scope: 'lifetime',
+    secret: false,
+    title: 'С Новым 2027 годом!',
+    description: 'Зайдите в FootballRace во время Боя курантов (31 декабря 2026 — 2 января 2027, МСК).',
+    tiers: oneOffTier('gold', 1, BADGE),
+    retroactive: 'no',
+    metric: 'new_year_2027_curfew_visit',
+  },
   // Прогнозы и матчи
   {
     id: 'predictor',

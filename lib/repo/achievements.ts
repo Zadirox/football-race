@@ -1,6 +1,9 @@
+import type { TransactionSql } from 'postgres';
 import { db } from '@/lib/db';
 import { hasDatabase } from '@/lib/env';
 import { ACHIEVEMENTS_CATALOG } from '@/lib/achievements/catalog';
+import { SECRET_HUNTER_ID } from '@/lib/game/winter-trials';
+import { countFullTeamsForProfile } from '@/lib/repo/full-team';
 import {
   highestTierForProgress,
   rewardForTier,
@@ -56,6 +59,7 @@ type AchievementGrantRow = {
   reward_kind: AchievementReward['kind'];
   reward_amount: number | string | null;
   reward_note: string | null;
+  reward_status?: 'issued' | 'pending' | 'failed';
   granted_at: string | Date;
   seen_at: string | Date | null;
 };
@@ -141,8 +145,9 @@ function buildAchievementItemView(args: {
   highestTier: AchievementTier | null;
   unlockedAt: string | null;
   grantRows: AchievementGrantRow[];
+  discloseExclusiveReward: boolean;
 }): AchievementItemView {
-  const { def, progress, highestTier, unlockedAt, grantRows } = args;
+  const { def, progress, highestTier, unlockedAt, grantRows, discloseExclusiveReward } = args;
   const earned = highestTier != null;
   const masked = maskSecret(def, earned);
 
@@ -174,7 +179,8 @@ function buildAchievementItemView(args: {
   const tiers: AchievementTierStateView[] = def.tiers.map((t) => ({
     tier: t.tier,
     threshold: t.threshold,
-    reward: rewardView(t.reward),
+    reward: rewardView(def.id === SECRET_HUNTER_ID && t.tier === 'diamond' && !discloseExclusiveReward
+      ? { kind: t.reward.kind } : t.reward),
     earned: earnedTiers.has(t.tier),
     earnedAt: earnedAtByTier.get(t.tier) ?? null,
   }));
@@ -218,7 +224,7 @@ async function listStateRows(profileId: string, seasonId: string, sql: DbClient)
 
 async function listGrantRows(profileId: string, seasonId: string, sql: DbClient): Promise<AchievementGrantRow[]> {
   return await sql<AchievementGrantRow[]>`
-    select g.id, g.profile_id, g.season_id, g.achievement_id, g.tier, g.reward_kind, g.reward_amount, g.reward_note, g.granted_at,
+    select g.id, g.profile_id, g.season_id, g.achievement_id, g.tier, g.reward_kind, g.reward_amount, g.reward_note, g.reward_status, g.granted_at,
            s.seen_at
     from achievement_grants g
     left join achievement_unlock_seen s on s.grant_id = g.id and s.profile_id = ${profileId}
@@ -305,6 +311,10 @@ export async function getAchievementsStateForProfile(
       grantsByAchievement.set(def.id, list);
     }
 
+    // The title of the exclusive cosmetic is not a public reward preview. Database
+    // grant semantics are unchanged; only notes in this read projection are redacted.
+    const discloseExclusiveReward = isOwner && (grantsByAchievement.get(SECRET_HUNTER_ID) ?? [])
+      .some(grant => grant.tier === 'diamond' && grant.reward_kind === 'cosmetic' && grant.reward_status === 'issued');
     const achievements = ACHIEVEMENTS_CATALOG
       .filter((def) => (visibleIdSet ? visibleIdSet.has(def.id) : true))
       .map((def) => {
@@ -317,6 +327,7 @@ export async function getAchievementsStateForProfile(
           highestTier,
           unlockedAt: toIso(state?.unlocked_at),
           grantRows: grants,
+          discloseExclusiveReward,
         });
       });
 
@@ -327,7 +338,9 @@ export async function getAchievementsStateForProfile(
       if (visibleIdSet && !visibleIdSet.has(def.id)) return false;
       return true;
     });
-    const recentGrants = visibleGrantRows.slice(0, 20).map(grantRowToView);
+    const recentGrants = visibleGrantRows.slice(0, 20).map(row => grantRowToView(
+      row.achievement_id === SECRET_HUNTER_ID && row.tier === 'diamond' && !discloseExclusiveReward
+        ? {...row, reward_note:null} : row));
     const unseenCount = visibleGrantRows.filter((row) => !toIso(row.seen_at)).length;
 
     return {
@@ -566,8 +579,8 @@ export async function recordAchievementProgressSafe(
   try {
     const canSavepoint = typeof (sql as unknown as { savepoint?: unknown }).savepoint === 'function';
     const grants = canSavepoint
-      ? await (sql as unknown as { savepoint: <T>(fn: (tx: DbClient) => Promise<T>) => Promise<T> }).savepoint((sp) =>
-          recordAchievementProgress(input, sp),
+      ? await (sql as unknown as { savepoint: <T>(fn: (tx: TransactionSql) => Promise<T>) => Promise<T> }).savepoint((sp) =>
+          recordAchievementProgressInTransaction(sp, input),
         )
       : await recordAchievementProgress(input, sql);
     // Opportunistic B1b reconciliation: only outside tx/savepoint to avoid tx poisoning/lifecycle issues.
@@ -584,130 +597,142 @@ export async function recordAchievementProgressSafe(
   }
 }
 
+function achievementDefinitions(input: RecordProgressInput): AchievementDef[] {
+  return ACHIEVEMENTS_CATALOG.filter((definition) =>
+    definition.metric === input.metric &&
+    (!input.retroactiveAllow || input.retroactiveAllow.includes(definition.retroactive)),
+  );
+}
+
 export async function recordAchievementProgress(
   input: RecordProgressInput,
   sql: DbClient = db(),
 ): Promise<AchievementGrantView[]> {
-  if (!hasDatabase()) return [];
-  const metric = input.metric;
-  if (typeof metric !== 'string' || metric.length === 0) return [];
-
-  let defs = ACHIEVEMENTS_CATALOG.filter((d) => d.metric === metric);
-  if (input.retroactiveAllow) {
-    const allowed = new Set(input.retroactiveAllow);
-    defs = defs.filter((d) => allowed.has(d.retroactive));
-  }
+  if (!hasDatabase() || typeof input.metric !== 'string' || input.metric.length === 0) return [];
+  const defs = achievementDefinitions(input);
   if (defs.length === 0) return [];
+  return sql.begin((tx) => applyAchievementProgress(tx, input, defs));
+}
 
+export function recordAchievementProgressInTransaction(
+  tx: TransactionSql,
+  input: RecordProgressInput,
+): Promise<AchievementGrantView[]> {
+  return applyAchievementProgress(tx, input, achievementDefinitions(input));
+}
+
+async function applyAchievementProgress(
+  tx: TransactionSql,
+  input: RecordProgressInput,
+  defs: readonly AchievementDef[],
+): Promise<AchievementGrantView[]> {
   const delta = toNum(input.value);
   const absolute = input.absolute === true;
   const grantedViews: AchievementGrantView[] = [];
 
-  await sql.begin(async (tx) => {
-    for (const def of defs) {
-      const scopedSeasonId = scopeSeasonId(def, input.seasonId);
-      if (def.scope === 'seasonal' && !scopedSeasonId) continue;
+  for (const def of defs) {
+    const scopedSeasonId = scopeSeasonId(def, input.seasonId);
+    if (def.scope === 'seasonal' && !scopedSeasonId) continue;
 
-      const stateRows = await tx<ProgressStateRow[]>`
-        select id, progress, highest_tier
-        from achievement_user_state
-        where profile_id = ${input.profileId}
-          and achievement_id = ${def.id}
-          and coalesce(season_id, ${LIFETIME_SEASON_KEY}::uuid) = coalesce(${scopedSeasonId}::uuid, ${LIFETIME_SEASON_KEY}::uuid)
-        limit 1
-        for update
-      `;
+    const stateRows = await tx<ProgressStateRow[]>`
+      select id, progress, highest_tier
+      from achievement_user_state
+      where profile_id = ${input.profileId}
+        and achievement_id = ${def.id}
+        and coalesce(season_id, ${LIFETIME_SEASON_KEY}::uuid) = coalesce(${scopedSeasonId}::uuid, ${LIFETIME_SEASON_KEY}::uuid)
+      limit 1
+      for update
+    `;
 
-      const current = stateRows[0];
-      const currentProgress = toNum(current?.progress ?? 0);
-      const nextProgress = absolute ? Math.max(0, Math.floor(delta)) : Math.max(0, currentProgress + Math.floor(delta));
+    const current = stateRows[0];
+    const currentProgress = toNum(current?.progress ?? 0);
+    const nextProgress = absolute ? Math.max(0, Math.floor(delta)) : Math.max(0, currentProgress + Math.floor(delta));
 
-      const thresholds = def.tiers.map((t) => t.threshold);
-      const nextHighest = highestTierForProgress(thresholds, nextProgress);
-      const currentHighest = (current?.highest_tier as AchievementTier | null) ?? null;
-      const finalHighest =
-        nextHighest && (!currentHighest || shouldReplaceTier(currentHighest, nextHighest))
-          ? nextHighest
-          : currentHighest ?? nextHighest;
+    const thresholds = def.tiers.map((t) => t.threshold);
+    const nextHighest = highestTierForProgress(thresholds, nextProgress);
+    const currentHighest = (current?.highest_tier as AchievementTier | null) ?? null;
+    const finalHighest =
+      nextHighest && (!currentHighest || shouldReplaceTier(currentHighest, nextHighest))
+        ? nextHighest
+        : currentHighest ?? nextHighest;
 
-      if (current) {
-        await tx`
-          update achievement_user_state
-          set progress = ${nextProgress},
-              highest_tier = ${finalHighest},
-              unlocked_at = case when ${finalHighest}::text is null then unlocked_at else coalesce(unlocked_at, now()) end,
-              updated_at = now()
-          where id = ${current.id}
-        `;
-      } else {
-        await tx`
-          insert into achievement_user_state (profile_id, season_id, achievement_id, progress, highest_tier, unlocked_at, updated_at)
-          values (
-            ${input.profileId},
-            ${scopedSeasonId},
-            ${def.id},
-            ${nextProgress},
-            ${finalHighest},
-            ${finalHighest ? tx`now()` : null},
-            now()
-          )
-          on conflict (profile_id, achievement_id, coalesce(season_id, '00000000-0000-0000-0000-000000000000'::uuid))
-          do update set
-            progress = excluded.progress,
-            highest_tier = case
-              when achievement_user_state.highest_tier is null then excluded.highest_tier
-              when excluded.highest_tier is null then achievement_user_state.highest_tier
-              when case excluded.highest_tier when 'bronze' then 0 when 'silver' then 1 when 'gold' then 2 when 'diamond' then 3 else -1 end
-                 > case achievement_user_state.highest_tier when 'bronze' then 0 when 'silver' then 1 when 'gold' then 2 when 'diamond' then 3 else -1 end
-              then excluded.highest_tier
-              else achievement_user_state.highest_tier
-            end,
-            unlocked_at = coalesce(achievement_user_state.unlocked_at, excluded.unlocked_at),
+    if (current) {
+      await tx`
+        update achievement_user_state
+        set progress = ${nextProgress},
+            highest_tier = ${finalHighest},
+            unlocked_at = case when ${finalHighest}::text is null then unlocked_at else coalesce(unlocked_at, now()) end,
             updated_at = now()
-        `;
-      }
-
-      if (!finalHighest) continue;
-      const highestRank = tierRank(finalHighest);
-
-      for (const tierDef of def.tiers) {
-        if (tierRank(tierDef.tier) > highestRank) continue;
-        const reward = rewardForTier({ kind: def.kind, tier: tierDef.tier, catalogReward: tierDef.reward });
-        const initialRewardStatus: 'issued' | 'pending' =
-          reward.kind === 'points' || reward.kind === 'pack' || reward.kind === 'valuable_pack' ? 'pending' : 'issued';
-        const inserted = await tx<AchievementGrantRow[]>`
-          insert into achievement_grants (
-            profile_id, season_id, achievement_id, tier, reward_kind, reward_amount, reward_note, granted_at, reward_status
-          )
-          values (
-            ${input.profileId},
-            ${scopedSeasonId},
-            ${def.id},
-            ${tierDef.tier},
-            ${reward.kind},
-            ${reward.amount ?? null},
-            ${reward.note ?? null},
-            now(),
-            ${initialRewardStatus}
-          )
-          on conflict (profile_id, achievement_id, tier, coalesce(season_id, '00000000-0000-0000-0000-000000000000'::uuid))
-          do nothing
-          returning id, profile_id, season_id, achievement_id, tier, reward_kind, reward_amount, reward_note, granted_at, null::timestamptz as seen_at
-        `;
-        const grant = inserted[0];
-        if (!grant) continue;
-
-        await issueAchievementReward(tx as unknown as DbClient, {
-          grantId: grant.id,
-          profileId: input.profileId,
-          seasonId: scopedSeasonId ?? input.seasonId,
-          reward,
-        });
-
-        grantedViews.push(grantRowToView(grant));
-      }
+        where id = ${current.id}
+      `;
+    } else {
+      await tx`
+        insert into achievement_user_state (profile_id, season_id, achievement_id, progress, highest_tier, unlocked_at, updated_at)
+        values (
+          ${input.profileId},
+          ${scopedSeasonId},
+          ${def.id},
+          ${nextProgress},
+          ${finalHighest},
+          ${finalHighest ? tx`now()` : null},
+          now()
+        )
+        on conflict (profile_id, achievement_id, coalesce(season_id, '00000000-0000-0000-0000-000000000000'::uuid))
+        do update set
+          progress = excluded.progress,
+          highest_tier = case
+            when achievement_user_state.highest_tier is null then excluded.highest_tier
+            when excluded.highest_tier is null then achievement_user_state.highest_tier
+            when case excluded.highest_tier when 'bronze' then 0 when 'silver' then 1 when 'gold' then 2 when 'diamond' then 3 else -1 end
+               > case achievement_user_state.highest_tier when 'bronze' then 0 when 'silver' then 1 when 'gold' then 2 when 'diamond' then 3 else -1 end
+            then excluded.highest_tier
+            else achievement_user_state.highest_tier
+          end,
+          unlocked_at = coalesce(achievement_user_state.unlocked_at, excluded.unlocked_at),
+          updated_at = now()
+      `;
     }
-  });
+
+    if (!finalHighest) continue;
+    const highestRank = tierRank(finalHighest);
+
+    for (const tierDef of def.tiers) {
+      if (tierRank(tierDef.tier) > highestRank) continue;
+      const reward = rewardForTier({ kind: def.kind, tier: tierDef.tier, catalogReward: tierDef.reward });
+      const initialRewardStatus: 'issued' | 'pending' =
+        reward.kind === 'points' || reward.kind === 'pack' || reward.kind === 'valuable_pack' ? 'pending' : 'issued';
+      const inserted = await tx<AchievementGrantRow[]>`
+        insert into achievement_grants (
+          profile_id, season_id, achievement_id, tier, reward_kind, reward_amount, reward_note, granted_at, reward_status
+        )
+        values (
+          ${input.profileId},
+          ${scopedSeasonId},
+          ${def.id},
+          ${tierDef.tier},
+          ${reward.kind},
+          ${reward.amount ?? null},
+          ${reward.note ?? null},
+          now(),
+          ${initialRewardStatus}
+        )
+        on conflict (profile_id, achievement_id, tier, coalesce(season_id, '00000000-0000-0000-0000-000000000000'::uuid))
+        do nothing
+        returning id, profile_id, season_id, achievement_id, tier, reward_kind, reward_amount, reward_note, granted_at, null::timestamptz as seen_at
+      `;
+      const grant = inserted[0];
+      if (!grant) continue;
+
+      await issueAchievementReward(tx as unknown as DbClient, {
+        grantId: grant.id,
+        profileId: input.profileId,
+        seasonId: scopedSeasonId ?? input.seasonId,
+        reward,
+      });
+
+      grantedViews.push(grantRowToView(grant));
+    }
+  }
 
   grantedViews.sort((a, b) => {
     const ta = Date.parse(a.grantedAt);
@@ -741,39 +766,11 @@ async function loadAdditionalAchievementMetrics(
   `;
   out.push({ metric: 'perfect_matchdays', value: toNum(perfectRows[0]?.cnt ?? 0), seasonId: null });
 
-  // Full team: same team, 11 cards covering GK/DEF/MID/FWD; if team has <11 total cards, all team cards + all available roles.
-  const fullTeamRows = await sql<{ cnt: number | string }[]>`
-    with owned as (
-      select distinct c.team_name, c.role_group, c.player_name
-      from card_instances ci
-      join cards c on c.id = ci.card_id
-      where ci.owner_id = ${profileId}
-        and c.team_name is not null and btrim(c.team_name) <> ''
-    ),
-    owned_agg as (
-      select team_name,
-             count(*)::int as owned_cards,
-             count(distinct role_group) filter (where role_group in ('GK','DEF','MID','FWD'))::int as owned_roles
-      from owned
-      group by team_name
-    ),
-    total_agg as (
-      select c.team_name,
-             count(distinct c.player_name)::int as total_cards,
-             count(distinct c.role_group) filter (where c.role_group in ('GK','DEF','MID','FWD'))::int as total_roles
-      from cards c
-      where c.team_name is not null and btrim(c.team_name) <> ''
-      group by c.team_name
-    )
-    select count(*)::int as cnt
-    from owned_agg o
-    join total_agg t on t.team_name = o.team_name
-    where
-      (t.total_cards >= 11 and o.owned_cards >= 11 and o.owned_roles >= 4)
-      or
-      (t.total_cards < 11 and o.owned_cards >= t.total_cards and o.owned_roles >= t.total_roles and t.total_roles > 0)
-  `;
-  out.push({ metric: 'full_teams_completed', value: toNum(fullTeamRows[0]?.cnt ?? 0), seasonId: null });
+  // Full team: specific team (stable ID: club_id/national_team_id; legacy name only when unambiguous),
+  // 11 different players and all GK/DEF/MID/FWD; if team has <11 total cards, all team cards + all available roles.
+  // Ownership by profile; real schema has no cards.team_name (uses club_id/club_name/national_team_id).
+  const fullTeamsCompleted = await countFullTeamsForProfile(sql, profileId);
+  out.push({ metric: 'full_teams_completed', value: fullTeamsCompleted, seasonId: null });
 
   // Perfect bet: any match where all selected lineup slots for profile were awarded.
   const perfectBetRows = await sql<{ cnt: number | string }[]>`
@@ -902,7 +899,7 @@ async function loadAdditionalAchievementMetrics(
       select case when exists (
         select 1
         from cell_events ce
-        join cells c on c.id = ce.cell_id
+        join cells c on c.season_id = ce.season_id and c.idx = ce.cell_idx
         where ce.season_id = ${seasonId}
           and ce.profile_id = ${profileId}
           and (c.kind in ('trap', 'penalty') or coalesce(c.mechanic_code, '') in ('trap', 'penalty', 'risk', 'lose_dice', 'lose_points'))

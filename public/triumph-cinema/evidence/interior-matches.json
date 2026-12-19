@@ -1,0 +1,443 @@
+{
+  "professional": {
+    "state": {
+      "phase": "ready",
+      "tier": "professional",
+      "time": 0,
+      "duration": 4.12,
+      "localDuration": 4.12,
+      "mode": "normal",
+      "kind": "triumph",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 8019.900000000023,
+      "playMs": null,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 56,
+        "calls": 44,
+        "triangles": 45754,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 2,
+      "lightFadeFrames": 0,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "ready",
+        "muted": true,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [],
+        "scheduled": [],
+        "failed": 0,
+        "context": "suspended"
+      },
+      "audioPrepared": true,
+      "lightCount": 0,
+      "models": [
+        "professional"
+      ],
+      "camera": {
+        "position": [
+          2.376188339607569,
+          4.097017463037357,
+          6.0601822591646
+        ],
+        "target": [
+          0,
+          1.5517752191280243,
+          -0.13
+        ],
+        "fov": 39,
+        "aspect": 1.6246737995824634
+      },
+      "three": "187",
+      "manual": true
+    },
+    "fx": {
+      "inner": {
+        "tier": "professional",
+        "matchedMaterials": [
+          "01 Walnut - flowing grain",
+          "02 Brushed gunmetal",
+          "07 Green baize lining",
+          "08 Emerald interior diffuser"
+        ],
+        "gain": 0.67,
+        "source": [
+          0,
+          0.7050766576383556,
+          0.0818714571685141
+        ]
+      },
+      "particles": {
+        "clock": 2.2700000000000005,
+        "santa": null,
+        "banks": [
+          {
+            "name": "dust",
+            "particles": []
+          }
+        ]
+      }
+    },
+    "unexpectedRequests": []
+  },
+  "master": {
+    "state": {
+      "phase": "ready",
+      "tier": "master",
+      "time": 0,
+      "duration": 4.62,
+      "localDuration": 4.62,
+      "mode": "normal",
+      "kind": "triumph",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 3111.0999999999767,
+      "playMs": null,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 56,
+        "calls": 62,
+        "triangles": 105315,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 2,
+      "lightFadeFrames": 0,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "ready",
+        "muted": true,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [],
+        "scheduled": [],
+        "failed": 0,
+        "context": "suspended"
+      },
+      "audioPrepared": true,
+      "lightCount": 0,
+      "models": [
+        "master"
+      ],
+      "camera": {
+        "position": [
+          -1.8691419199090062,
+          4.314863336187158,
+          5.963687743052845
+        ],
+        "target": [
+          0,
+          1.4685017142738763,
+          -0.15
+        ],
+        "fov": 34,
+        "aspect": 1.6246737995824634
+      },
+      "three": "187",
+      "manual": true
+    },
+    "fx": {
+      "inner": {
+        "tier": "master",
+        "matchedMaterials": [
+          "Master | Directionally brushed silver",
+          "Master | Polished silver bevel",
+          "Master | Crushed midnight lining",
+          "Master | Icy sapphire light guide"
+        ],
+        "gain": 0.67,
+        "source": [
+          0,
+          0.6847424710045125,
+          -0.08283163024257231
+        ]
+      },
+      "particles": {
+        "clock": 2.35,
+        "santa": null,
+        "banks": []
+      }
+    },
+    "unexpectedRequests": []
+  },
+  "elite": {
+    "state": {
+      "phase": "ready",
+      "tier": "elite",
+      "time": 0,
+      "duration": 5.13,
+      "localDuration": 5.13,
+      "mode": "normal",
+      "kind": "triumph",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 5907,
+      "playMs": null,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 56,
+        "calls": 57,
+        "triangles": 103298,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 2,
+      "lightFadeFrames": 0,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "ready",
+        "muted": true,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [],
+        "scheduled": [],
+        "failed": 0,
+        "context": "suspended"
+      },
+      "audioPrepared": true,
+      "lightCount": 0,
+      "models": [
+        "elite"
+      ],
+      "camera": {
+        "position": [
+          2.118084663661406,
+          4.151268911893902,
+          6.348794299694093
+        ],
+        "target": [
+          0,
+          1.3819657077468113,
+          -0.17
+        ],
+        "fov": 36,
+        "aspect": 1.6246737995824634
+      },
+      "three": "187",
+      "manual": true
+    },
+    "fx": {
+      "inner": {
+        "tier": "elite",
+        "matchedMaterials": [
+          "Interior · plum suede",
+          "Rim · bead-blasted black metal",
+          "Titanium · brushed graphite"
+        ],
+        "gain": 0.67,
+        "source": [
+          0,
+          0.8361008168935383,
+          -0.03689458285701946
+        ]
+      },
+      "particles": {
+        "clock": 2.938333,
+        "santa": null,
+        "banks": [
+          {
+            "name": "crystal",
+            "particles": []
+          }
+        ]
+      }
+    },
+    "unexpectedRequests": []
+  },
+  "legend": {
+    "state": {
+      "phase": "ready",
+      "tier": "legend",
+      "time": 0,
+      "duration": 5.68,
+      "localDuration": 5.68,
+      "mode": "normal",
+      "kind": "triumph",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 3127.4000000000233,
+      "playMs": null,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 56,
+        "calls": 85,
+        "triangles": 154888,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 2,
+      "lightFadeFrames": 0,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "ready",
+        "muted": true,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [],
+        "scheduled": [],
+        "failed": 0,
+        "context": "suspended"
+      },
+      "audioPrepared": true,
+      "lightCount": 0,
+      "models": [
+        "legend"
+      ],
+      "camera": {
+        "position": [
+          2.762177625937305,
+          4.153331806010119,
+          6.646629528758059
+        ],
+        "target": [
+          0,
+          1.8990136420207326,
+          -0.19
+        ],
+        "fov": 37,
+        "aspect": 1.6246737995824634
+      },
+      "three": "187",
+      "manual": true
+    },
+    "fx": {
+      "inner": {
+        "tier": "legend",
+        "matchedMaterials": [
+          "03 | Warm brushed trophy gold",
+          "04 | Honey gold polished edges",
+          "02 | Oxblood suede, embossed",
+          "08 | Warm electroluminescent gasket"
+        ],
+        "gain": 0.67,
+        "source": [
+          2.5014863447016164e-08,
+          0.7946048642356387,
+          -0.08696093278151489
+        ]
+      },
+      "particles": {
+        "clock": 2.6833329999999997,
+        "santa": null,
+        "banks": [
+          {
+            "name": "foil",
+            "particles": []
+          }
+        ]
+      }
+    },
+    "unexpectedRequests": []
+  },
+  "santa": {
+    "state": {
+      "phase": "ready",
+      "tier": "santa",
+      "time": 0,
+      "duration": 6.48,
+      "localDuration": 6.48,
+      "mode": "normal",
+      "kind": "santa",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 5051.600000000035,
+      "playMs": null,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 56,
+        "calls": 139,
+        "triangles": 169320,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 2,
+      "lightFadeFrames": 0,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "ready",
+        "muted": true,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [],
+        "scheduled": [],
+        "failed": 0,
+        "context": "suspended"
+      },
+      "audioPrepared": true,
+      "lightCount": 5,
+      "models": [
+        "santa"
+      ],
+      "camera": {
+        "position": [
+          -2.6798154574444,
+          5.264939984081128,
+          6.193249585391453
+        ],
+        "target": [
+          0,
+          1.6182298810376663,
+          -0.12
+        ],
+        "fov": 34,
+        "aspect": 1.6246737995824634
+      },
+      "three": "187",
+      "manual": true
+    },
+    "fx": {
+      "inner": {
+        "tier": "santa",
+        "matchedMaterials": [
+          "Santa | interior warm line",
+          "Santa | burnished champagne brass",
+          "Santa | polished gold trim",
+          "Santa | forest green velvet lining",
+          "Santa | damson velvet lining"
+        ],
+        "gain": 0.67,
+        "source": [
+          0,
+          0.9379099478524286,
+          -0.12452262106647008
+        ]
+      },
+      "particles": {
+        "clock": 3.261667,
+        "santa": {
+          "phase": "settle",
+          "time": 6.48,
+          "count": 0,
+          "turn": 0,
+          "lamplight": 0
+        },
+        "banks": []
+      }
+    },
+    "unexpectedRequests": []
+  }
+}

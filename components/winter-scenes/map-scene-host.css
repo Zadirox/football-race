@@ -1,0 +1,23 @@
+.winter-scene-hit {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: grab;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.winter-scene-hit:focus-visible { outline: 2px solid #f3c277; outline-offset: 0; }
+.winter-scene-notice {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  z-index: 1210;
+  color: #ffeadb;
+  background: #351c1b;
+  padding: .5rem .85rem;
+  border-radius: .35rem;
+}
+.winter-reveal-host { position: fixed; inset: 0; z-index: 1200; pointer-events: none; }
+.winter-reveal-host .cinematic-reveal { pointer-events: auto; }

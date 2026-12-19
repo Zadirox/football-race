@@ -1,0 +1,176 @@
+import { type RefObject } from 'react';
+import { BufferGeometry, Vector3, type Mesh, type Camera } from 'three';
+import type { ResidentId, ResidentRole } from '../map-residents/catalog';
+import type { ResidentsRuntime, ResidentActor } from '../map-residents/runtime';
+import type { ActorCue } from '../anime-v63/Director';
+type V2 = [number, number];
+type V4 = [number, number, number, number];
+type V3 = [number, number, number];
+export type Zone = readonly [number, number, number, number];
+export type ResidentProjectedBounds = {
+    head: Zone | null;
+    torso: Zone | null;
+    legs: Zone | null;
+    torsoAnchor: readonly [number, number];
+};
+export type ResidentWorldContacts = {
+    left: readonly [number, number, number] | null;
+    right: readonly [number, number, number] | null;
+    pelvis: readonly [number, number, number] | null;
+    seat: number;
+};
+type Part = {
+    extra?: number;
+    id: string;
+    rect: V4;
+    at: V2;
+    pivot: V2;
+    parent?: string;
+    layer?: number;
+};
+type Atlas = {
+    atlas: V2;
+    height: number;
+    foot: V2;
+    parts: Part[];
+    renderScale?: number;
+    faces?: number;
+    facing?: 1 | -1;
+    grips?: {
+        fret: V2;
+        pick: V2;
+        wristL?: V2;
+        wristR?: V2;
+    };
+};
+export type AnimeVoiceSample = (id: ResidentId) => {
+    level: number;
+    round: number;
+    position: number;
+} | null;
+export declare const analyticBlink: (t: number, offset: number) => number;
+export declare function parseAnimeAtlas(raw: unknown): Atlas;
+type Layer = Part & {
+    parentLayer?: Layer;
+    layerIndex: number;
+    angle: number;
+    tx: number;
+    ty: number;
+    xs: number;
+    ys: number;
+    alpha: number;
+    wx: number;
+    wy: number;
+    wa: number;
+    fx: number;
+    fy: number;
+    ax: number;
+    ay: number;
+    squash: number;
+};
+export declare function makeAnimeGeometry(meta: Atlas, role?: ResidentId): {
+    geometry: BufferGeometry<import("three").NormalBufferAttributes, import("three").BufferGeometryEventMap>;
+    slots: Layer[];
+    sorted: Layer[];
+    pos: Float32Array<ArrayBuffer>;
+    opacity: Float32Array<ArrayBuffer>;
+    by: Map<string, Layer>;
+    grids: Map<Layer, number>;
+    info: Float32Array<ArrayBuffer>;
+    uv: Float32Array<ArrayBuffer>;
+    poseUV: Float32Array<ArrayBuffer>;
+    descendants: Record<"L" | "R", Layer[]>;
+    forearmSlots: readonly [number, number];
+};
+type Rig = ReturnType<typeof makeAnimeGeometry>;
+type FootPlant = {
+    on: boolean;
+    x: number;
+    z: number;
+    w: number;
+};
+type Run = {
+    u: number;
+    v: number;
+    speed: number;
+    step: number;
+    facing: number;
+    side: number;
+    lean: number;
+    bank: number;
+    stage: number;
+    stageFrom: number;
+    stageWant: number;
+    stageAt: number;
+    line: number;
+    lineAt: number;
+    mouth: number;
+    move: number;
+    wantMove: boolean;
+    moveAt: number;
+    poseAction: string;
+    actionAt: number;
+    flex: number;
+    settle: number;
+    wasAtSeat: boolean;
+    actingBlend: number;
+    closed: [number, number];
+    cells: [string, string];
+    feet: [FootPlant, FootPlant];
+};
+type Motion = {
+    time: number;
+    dt: number;
+    u: number;
+    v: number;
+    yaw: number;
+    walk: boolean;
+    action: ResidentActor['action'];
+    state: ResidentActor['state'];
+    entry: number;
+    visibility: number;
+    caption?: {
+        serial: number;
+        text: string;
+    };
+    otherLine?: boolean;
+    voice: number;
+    reduced: boolean;
+    role: ResidentId;
+    phaseOffset: number;
+    personality?: boolean;
+    cue?: ActorCue | null;
+    rinkTurn?: boolean;
+    routePhone?: boolean;
+    exactFrame?: boolean;
+};
+export declare function residentMotion62(u: number, v: number, yaw: number, initiallySeated?: boolean): Run;
+type ContactResult = {
+    left: V3 | null;
+    right: V3 | null;
+    pelvis: V3 | null;
+    seat: number;
+};
+export declare function updateResident62(rig: Rig, r: Run, meta: Atlas, m: Motion, roleScale: number, seatAnchor?: V3, tableAnchor?: V3, detail?: boolean, contacts?: boolean): ContactResult | null;
+export declare const projectResident62: (rig: {
+    slots: ReadonlyArray<{
+        id: string;
+        alpha: number;
+    }>;
+    pos: Float32Array;
+}, mesh: Mesh, camera: Camera, id: ResidentId, V: Vector3) => ResidentProjectedBounds | null;
+type Props = {
+    url: string;
+    pose: ResidentActor;
+    runtime: ResidentsRuntime;
+    role: ResidentRole;
+    anchor: RefObject<Vector3>;
+    voice?: AnimeVoiceSample;
+    onBounds?: (id: ResidentId, bounds: ResidentProjectedBounds | null) => void;
+    onContacts?: (id: ResidentId, contacts: ResidentWorldContacts | null) => void;
+    seatAnchor?: V3;
+    tableAnchor?: V3;
+    personality?: boolean;
+};
+export declare function AnimeResident62({ url, pose, runtime, role, anchor, voice, onBounds, onContacts, seatAnchor, tableAnchor, personality }: Props): import("react").JSX.Element;
+export {};

@@ -24,6 +24,7 @@ export function CardTile({ card, compact, size, variant, palette, interactive }:
       variant={variant}
       palette={palette}
       interactive={interactive}
+      winterTrim
     />
   );
 }

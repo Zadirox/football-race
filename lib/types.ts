@@ -5,6 +5,9 @@
 
 import type { CellKind } from '@/lib/game/board';
 import type { DiceTier } from '@/lib/game/dice';
+import type { WinterMapCosmeticLoadout } from '@/lib/game/winter-cosmetics-map';
+import type { WinterEquipmentSnapshot } from '@/lib/game/winter-equipment-contract';
+import type { TacticalItem } from '@/lib/game/tactical-inventory';
 import type { ActiveEffect } from '@/lib/game/engine';
 import type {
   AchievementCategory,
@@ -18,7 +21,7 @@ export type Role = 'admin' | 'player' | 'spectator';
 export type CardRarity = 'common' | 'rare' | 'epic' | 'legend';
 export type CardRoleGroup = 'GK' | 'DEF' | 'MID' | 'FWD';
 export type LineupSlotKind = 'GK' | 'OF1' | 'OF2';
-export type PackGrantSource = 'admin' | 'matchday' | 'cell';
+export type PackGrantSource = 'admin' | 'matchday' | 'cell' | 'triumph_chest';
 
 export type QuestionOptionView = { key: string; label: string };
 
@@ -41,6 +44,8 @@ export type PlayerView = {
   correct: number;
   effects: ActiveEffect[];
   dice: Record<DiceTier, number>;
+  /** Optional server-verified equipped renderer keys; no client mutator. */
+  winterCosmetics?: WinterMapCosmeticLoadout;
   /** Что игрок сделал последним — для мини-профиля. */
   lastAction: string | null;
   isMe: boolean;
@@ -130,6 +135,7 @@ export type SeasonView = {
   id: string;
   slug: string;
   title: string;
+  routeVersion?: 'large-season-v1';
   status: 'draft' | 'active' | 'finished';
   startsOn: string;
   endsOn: string;
@@ -151,6 +157,7 @@ export type PendingChoiceView = {
     | 'passage'
     | 'locker'
     | 'tactics'
+    | 'second_chance'
     | 'pack_choice'
     | 'penalty'
     | 'dribble'
@@ -189,8 +196,53 @@ export type MyLastClosedDayResult = MatchdayResultView & {
   matchday: MatchdayView;
 };
 
+export type WinterBoardView = {
+  version: string;
+  chapter: 2;
+  cells: CellView[];
+};
+
+export type PromotionOfferView = {
+  seasonId: string;
+  chapter: number;
+  division: 'professional' | 'master' | 'elite' | 'legend';
+  dice: Partial<Record<DiceTier, number>>;
+};
+
+export type WinterArrivalView = {
+  kind: 'own-first-entry';
+  entryId: string;
+  chapter: 2;
+  seasonId: string;
+} | {
+  kind: 'already-visited' | 'visitor' | 'unavailable';
+  chapter: 2;
+};
+
 export type SeasonSnapshot = {
+  equippedWinterAuraIds?: string[];
+  /** Optional complete own read model for the client collection. No client authority. */
+  myWinterEquipment?: WinterEquipmentSnapshot;
+  tacticalInventories?: Record<string, TacticalItem[]>;
+  tacticalState?: {
+    autoShieldEnabled: boolean;
+    manualUsesIn24h: number;
+    manualLimitRemaining: number;
+    canUseManualNow: boolean;
+    lastCompletedRollAt: string | null;
+    lastManualUseAt: string | null;
+    rollIntervalBlocked: boolean;
+    notifications: Array<{ id: string; item: string; kind: string; message: string; createdAt: string; seenAt: string | null }>;
+    history: Array<{ id: string; profileId: string; item: string; actionKind: string; status: string; createdAt: string; targetProfileId: string | null; details: Record<string, unknown> }>;
+    appliedCounts: Record<string, number>;
+  };
+  winterTrialDiscoveries?: string[];
+  /** Own Chapter II arrival state; personal to the authenticated viewer. */
+  myWinterArrival?: WinterArrivalView;
+  myWinterPass?: import('@/lib/game/winter-pass-calendar').WinterPassView | null;
   season: SeasonView;
+  winterBoard?: WinterBoardView;
+  myPromotionOffers?: PromotionOfferView[];
   players: PlayerView[];
   cells: CellView[];
   matchday: MatchdayView | null;

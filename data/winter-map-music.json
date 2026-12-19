@@ -1,0 +1,38 @@
+[
+  {
+    "id": "winter-wish",
+    "title": "We Wish You a Merry Christmas · Тихий вальс",
+    "file": "winter-wish.ogg",
+    "author": "FootballRace arrangement · FreePats Upright Piano KW",
+    "licenseUrl": null,
+    "sourceUrl": "https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html",
+    "provenance": "Traditional English West Country melodic line only; no arrangement of Arthur Warrell. New instrumental arrangement/performance with sampled Kawai upright."
+  },
+  {
+    "id": "winter-tree",
+    "title": "O Christmas Tree · Окна ярмарки",
+    "file": "winter-tree.ogg",
+    "author": "FootballRace arrangement · FreePats Upright Piano KW",
+    "licenseUrl": null,
+    "sourceUrl": "https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html",
+    "provenance": "Traditional German O Tannenbaum tune, without lyrics. New instrumental arrangement/performance with sampled Kawai upright."
+  },
+  {
+    "id": "winter-jingle",
+    "title": "Jingle Bells (Calm)",
+    "file": "winter-jingle.ogg",
+    "author": "Kevin MacLeod · incompetech.com",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jingle_Bells_(Calm)_(ISRC_USUAN1100188).mp3",
+    "provenance": "Celesta and violin. Individual light reduction at 3.2 kHz and upper shelf; loudness and entry/exit fade applied. Complete recorded arrangement."
+  },
+  {
+    "id": "winter-shchedryk",
+    "title": "Щедрик (Shchedryk) · Зимний город",
+    "file": "winter-shchedryk.ogg",
+    "author": "Music by Jason Shaw @ audionautix.com",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shchedryk_(Carol_of_the_Bells)_-_Instrumental.ogg",
+    "provenance": "Historic Mykola Leontovych melody only, no Peter Wilhousky lyric. Original instrumental arrangement by Jason Shaw preserved; individual de-sharpening / fade and loudness applied."
+  }
+]

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { mechanic } from '@/lib/game/catalog';
+import { winterEventName } from '@/lib/game/winter-event-rules';
 import { flavorMap, type PlainFlavor } from '@/lib/game/cell-flavor';
 import { buildPathD, cellPoint, stackOffset } from '@/lib/game/map-layout';
 import { describeEffects } from '@/lib/game/engine';
@@ -9,6 +10,8 @@ import { avatarColor } from '@/lib/avatar';
 import type { Rect } from '@/lib/ui/card-placement';
 import type { CellView, PlayerView } from '@/lib/types';
 import { CellCard } from './CellCard';
+import { WinterToken } from '../winter-motion/WinterToken';
+import type { WinterBeat } from '../winter-motion/route-glide';
 
 type MapBoardProps = {
   cells: CellView[];
@@ -19,11 +22,16 @@ type MapBoardProps = {
   inverseScale?: number;
   /** Показывать маршрут и клетки (переключатель вида карты). */
   showOverlay?: boolean;
+  path?: string;
+  pointForCell?: (idx: number) => ReturnType<typeof cellPoint> | undefined;
+  chapterBoundary?: boolean;
+  winterBeats?: Record<string, WinterBeat | undefined>;
 };
 
 type ActiveCard = {
   idx: number;
   anchor: Rect;
+  target: Element;
   source: 'hover' | 'pin' | 'focus';
 };
 
@@ -47,6 +55,10 @@ export function MapBoard({
   selectedPlayerId,
   inverseScale = 1,
   showOverlay = true,
+  path = PATH_D,
+  pointForCell = cellPoint,
+  chapterBoundary = false,
+  winterBeats,
 }: MapBoardProps) {
   const [active, setActive] = useState<ActiveCard | null>(null);
 
@@ -70,7 +82,7 @@ export function MapBoard({
   const activeFlavor: PlainFlavor | null = activeCell ? flavors.get(activeCell.idx) ?? null : null;
 
   const open = useCallback((cell: CellView, element: Element, source: ActiveCard['source']) => {
-    setActive({ idx: cell.idx, anchor: anchorOf(element), source });
+    setActive({ idx: cell.idx, anchor: anchorOf(element), target: element, source });
   }, []);
 
   const closeIf = useCallback((idx: number, source: ActiveCard['source']) => {
@@ -111,7 +123,7 @@ export function MapBoard({
       if (event.key === 'Escape') setActive(null);
     };
 
-    const onWheel = () => setActive(null);
+    const onWheel = () => { if (!winterBeats) setActive(null); };
 
     window.addEventListener('pointerdown', onDown, true);
     window.addEventListener('pointermove', onMove, true);
@@ -126,7 +138,60 @@ export function MapBoard({
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('wheel', onWheel);
     };
-  }, [active]);
+  }, [active, winterBeats]);
+
+  const renderTokenGroups = () => Array.from(byCell.entries()).flatMap(([cellIdx, group]) =>
+          group.map((player, slot) => {
+            const point = pointForCell(cellIdx);
+            if (!point) return null;
+            const offset = stackOffset(slot, group.length);
+            const selected = player.profileId === selectedPlayerId;
+            const Token = winterBeats ? WinterToken : 'button';
+            return (
+              <Token
+                key={player.profileId}
+                {...(winterBeats && { beat: winterBeats[player.profileId], localContact: player.isMe })}
+                type="button"
+                className="token"
+                data-map-hotspot={path ? true : undefined}
+                data-me={player.isMe}
+                data-finished={chapterBoundary ? player.finishedAt !== null : player.position >= 80}
+                aria-label={`${player.nickname}, клетка ${player.position}${
+                  player.isMe ? ', это ты' : ''
+                }`}
+                style={{
+                  left: `${point.x * 100}%`,
+                  top: `${point.y * 100}%`,
+                  marginLeft: `${offset.x * inverseScale}px`,
+                  marginTop: `${offset.y * inverseScale}px`,
+                  zIndex: selected ? 12 : undefined,
+                }}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onSelectPlayer(player);
+                }}
+              >
+                <span
+                  key="body"
+                  className="token__body"
+                  data-map-token={player.profileId}
+                  style={{
+                              background: `linear-gradient(150deg, ${avatarColor(player.nickname, 0)}, ${avatarColor(player.nickname, 1)})`,
+                              overflow: 'hidden',
+                            }}
+                >
+                            {player.avatarUrl ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={player.avatarUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} loading="lazy" />
+                            ) : (
+                              player.nickname.slice(0, 1).toUpperCase()
+                            )}
+                          </span>
+                <span key="name" className="token__name">{player.nickname}</span>
+              </Token>
+            );
+          }),
+        );
 
   return (
     <>
@@ -160,7 +225,7 @@ export function MapBoard({
               </filter>
             </defs>
             <path
-              d={PATH_D}
+              d={path}
               fill="none"
               stroke="#071018"
               strokeWidth="44"
@@ -169,7 +234,7 @@ export function MapBoard({
               opacity="0.28"
             />
             <path
-              d={PATH_D}
+              d={path}
               fill="none"
               stroke="rgba(20, 38, 54, 0.55)"
               strokeWidth="28"
@@ -177,7 +242,7 @@ export function MapBoard({
               strokeLinejoin="round"
             />
             <path
-              d={PATH_D}
+              d={path}
               fill="none"
               stroke="url(#routeGlow)"
               strokeWidth="18"
@@ -187,7 +252,7 @@ export function MapBoard({
               filter="url(#routeSoftGlow)"
             />
             <path
-              d={PATH_D}
+              d={path}
               fill="none"
               stroke="rgba(255, 255, 255, 0.88)"
               strokeWidth="15"
@@ -195,7 +260,7 @@ export function MapBoard({
               strokeLinejoin="round"
             />
             <path
-              d={PATH_D}
+              d={path}
               fill="none"
               stroke="url(#routeLine)"
               strokeWidth="9"
@@ -204,7 +269,7 @@ export function MapBoard({
               opacity="0.98"
             />
             <path
-              d={PATH_D}
+              d={path}
               fill="none"
               stroke="rgba(255, 255, 255, 0.55)"
               strokeWidth="3.5"
@@ -217,19 +282,20 @@ export function MapBoard({
 
           <div className="map-layer map-layer--markers">
             {cells.map((cell) => {
-              const point = cellPoint(cell.idx);
+              const point = pointForCell(cell.idx);
+              if (!point) return null;
               const polarity = polarityOf(cell.mechanicCode);
               const isCurrent = players.some((p) => p.position === cell.idx && p.isMe);
               const flavor = flavors.get(cell.idx);
               const eventName =
-                cell.mechanicCode === 'secret' ? 'секрет' : mechanic(cell.mechanicCode)?.name;
+                cell.mechanicCode === 'secret' ? 'секрет' : mechanic(cell.mechanicCode)?.name ?? winterEventName(cell.mechanicCode);
               const label =
                 cell.kind === 'event'
                   ? `Клетка ${cell.idx}, ${eventName ?? 'событие'}`
                   : cell.kind === 'start'
                     ? `Клетка ${cell.idx}, старт`
                     : cell.kind === 'finish'
-                      ? `Клетка ${cell.idx}, финиш`
+                      ? `Клетка ${cell.idx}, ${chapterBoundary ? 'конец главы' : 'финиш'}`
                       : `Клетка ${cell.idx}, ${flavor?.title ?? 'обычная клетка'}, обычная клетка`;
               const isOpen = active?.idx === cell.idx;
 
@@ -238,6 +304,7 @@ export function MapBoard({
                   key={cell.idx}
                   type="button"
                   className="cell"
+                  data-map-hotspot={path ? true : undefined}
                   data-kind={cell.kind}
                   data-polarity={polarity}
                   data-current={isCurrent}
@@ -246,7 +313,7 @@ export function MapBoard({
                   style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }}
                   aria-label={label}
                   aria-describedby={isOpen ? 'cell-card' : undefined}
-                  onMouseEnter={(event) => open(cell, event.currentTarget, 'hover')}
+                  onPointerEnter={(event) => { if (!event.buttons && event.pointerType !== 'touch') open(cell, event.currentTarget, 'hover'); }}
                   onMouseLeave={() => closeIf(cell.idx, 'hover')}
                   onFocus={(event) => {
                     if (event.currentTarget.matches(':focus-visible')) open(cell, event.currentTarget, 'focus');
@@ -271,59 +338,16 @@ export function MapBoard({
 
       {showOverlay && (
       <div className="map-layer map-layer--players">
-        {Array.from(byCell.entries()).map(([cellIdx, group]) =>
-          group.map((player, slot) => {
-            const point = cellPoint(cellIdx);
-            const offset = stackOffset(slot, group.length);
-            const selected = player.profileId === selectedPlayerId;
-            return (
-              <button
-                key={player.profileId}
-                type="button"
-                className="token"
-                data-me={player.isMe}
-                data-finished={player.position >= 80}
-                aria-label={`${player.nickname}, клетка ${player.position}${
-                  player.isMe ? ', это ты' : ''
-                }`}
-                style={{
-                  left: `${point.x * 100}%`,
-                  top: `${point.y * 100}%`,
-                  marginLeft: `${offset.x * inverseScale}px`,
-                  marginTop: `${offset.y * inverseScale}px`,
-                  zIndex: selected ? 12 : undefined,
-                }}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onSelectPlayer(player);
-                }}
-              >
-                <span
-                  className="token__body"
-                  style={{
-                              background: `linear-gradient(150deg, ${avatarColor(player.nickname, 0)}, ${avatarColor(player.nickname, 1)})`,
-                              overflow: 'hidden',
-                            }}
-                >
-                            {player.avatarUrl ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img src={player.avatarUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} loading="lazy" />
-                            ) : (
-                              player.nickname.slice(0, 1).toUpperCase()
-                            )}
-                          </span>
-                <span className="token__name">{player.nickname}</span>
-              </button>
-            );
-          }),
-        )}
+        {winterBeats ? renderTokenGroups().flat() : renderTokenGroups()}
       </div>
       )}
 
       {showOverlay && activeCell && active && (
         <CellCard
+          chapterBoundary={chapterBoundary}
           cell={activeCell}
           flavor={activeFlavor}
+          target={active.target}
           anchor={active.anchor}
           phase={active.idx === myPosition ? 'current' : active.idx < myPosition ? 'passed' : 'ahead'}
         />

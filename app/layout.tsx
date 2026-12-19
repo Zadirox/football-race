@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import { Jost, Neucha } from 'next/font/google';
 import './globals.css';
+import './winter-grinch-trial.css';
+import './winter-snowman-trial.css';
+import './winter-snow-v67.css';
+import './winter-egg.css';
+import './winter-art-direction.css';
+import './winter-league.css';
 
 const jost = Jost({
   subsets: ['latin', 'cyrillic'],

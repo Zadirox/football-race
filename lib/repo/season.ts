@@ -12,13 +12,26 @@
 
 import { cache } from 'react';
 import { db } from '@/lib/db';
+import { readWinterPass } from '@/lib/repo/winter-pass';
+import { LARGE_SEASON_ROUTE, LEGACY_ROUTE } from '@/lib/game/season-route';
+import { chapterOneCells, hasCompleteChapterOne } from '@/lib/game/chapter-one-cells';
+import { loadVisibleWinterBoard } from '@/lib/repo/winter-board';
 import { getViewer } from '@/lib/auth/session';
 import { buildDemoSnapshot } from '@/lib/demo/snapshot';
-import { hasDatabase } from '@/lib/env';
+import { hasDatabase, serverEnv } from '@/lib/env';
+import { loadPromotionOffers } from '@/lib/repo/promotion-rewards';
+import { loadWinterArrivalForViewer } from '@/lib/repo/winter-arrival';
+import { loadTacticalInventories } from '@/lib/repo/tactical-inventory';
+import { getTacticalStateForSnapshot } from '@/lib/repo/tactical-applications';
+import { listEquippedWinterAuras } from '@/lib/repo/winter-aura';
+import { loadWinterCosmeticSnapshot, loadWinterPublicCosmeticsForSeason } from '@/lib/repo/winter-cosmetics';
+import { loadTrialDiscoveries } from '@/lib/repo/trials/discovery';
 import { loadClosedMatchdays, loadLatestClosedMatchdayResultForViewer } from '@/lib/repo/matchday-results';
+import { projectOwnPredictionChoices, type OwnPredictionChoice } from '@/lib/repo/prediction-choice-view';
 import {
   toActivityViews,
   toCellViews,
+  toEffectRows,
   toMatchdayView,
   toMatchView,
   toMeView,
@@ -90,10 +103,12 @@ async function readPrecomputedSnapshotCache(): Promise<SeasonSnapshot | null> {
   if (!hasDatabase()) return null;
   try {
     const sql = db();
-    const rows = await sql<{ payload: unknown }[]>`
-      select payload from season_snapshot_cache
-      where cache_key = 'season:public:v1'
-      limit 1
+    const rows = await sql<{ payload: unknown; route_version: string | null }[]>`
+      select cache.payload, to_jsonb(s)->>'route_version' as route_version
+        from season_snapshot_cache cache
+        join seasons s on s.id::text = cache.payload::jsonb->'season'->>'id' and s.status = 'active'
+       where cache.cache_key = 'season:public:v1'
+       limit 1
     `;
     const row = rows[0];
     if (!row?.payload) return null;
@@ -103,8 +118,18 @@ async function readPrecomputedSnapshotCache(): Promise<SeasonSnapshot | null> {
     }
     if (!payload || typeof payload !== 'object') return null;
     const p = payload as Partial<SeasonSnapshot>;
-    if (!p.season || !Array.isArray(p.players)) return null;
-    return p as SeasonSnapshot;
+    if (!p.season || !Array.isArray(p.players) || !hasCompleteChapterOne(p.cells)) return null;
+    // Older precomputed rows can lack counters; read the authoritative DB snapshot
+    // instead of rendering incomplete statistics as zeros or NaN.
+    if (!p.players.every((player) => player &&
+      Number.isSafeInteger(player.answered) && player.answered >= 0 &&
+      Number.isSafeInteger(player.correct) && player.correct >= 0 && player.correct <= player.answered &&
+      Number.isFinite(player.points))) return null;
+    const winterBoard = row.route_version === LARGE_SEASON_ROUTE.version
+      ? await loadVisibleWinterBoard(sql, p.season.id)
+      : undefined;
+    const routeVersion = row.route_version === LARGE_SEASON_ROUTE.version ? LARGE_SEASON_ROUTE.version : undefined;
+    return { ...p, cells: maskSecretCells(chapterOneCells(p.cells!), p.players), season: { ...p.season, routeVersion }, winterBoard } as SeasonSnapshot;
   } catch {
     return null;
   }
@@ -124,7 +149,11 @@ export function overlayViewer(base: SeasonSnapshot, viewer: SeasonViewer): Seaso
       questions,
       me: null,
       pending: null,
+      myPromotionOffers: undefined,
+      myWinterPass: undefined,
       myLastClosedDayResult: null,
+      winterTrialDiscoveries: undefined,
+      myWinterArrival: { kind: 'unavailable', chapter: 2 },
     };
   }
 
@@ -141,8 +170,14 @@ export function overlayViewer(base: SeasonSnapshot, viewer: SeasonViewer): Seaso
       isPlayer: viewer.role !== 'spectator' && inSeason,
     },
     // Personal fields from a public/precomputed/other-user snapshot are not viewer-safe.
+    myWinterPass: undefined,
     pending: null,
+    myPromotionOffers: undefined,
     myLastClosedDayResult: null,
+    winterTrialDiscoveries: undefined,
+    myWinterArrival: base.myWinterArrival ?? (base.season.routeVersion === LARGE_SEASON_ROUTE.version && base.winterBoard
+      ? { kind: 'visitor', chapter: 2 }
+      : { kind: 'unavailable', chapter: 2 }),
   };
 }
 
@@ -185,17 +220,141 @@ async function loadSeasonSnapshotUncachedForViewer(viewer: SeasonViewer): Promis
 
 export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
   const viewer = await getCachedViewer();
+  // The RSC route and server actions may use distinct module instances. Keep the
+  // expensive board cached, but never let that 5 s cache hide a successful
+  // spend, delivered item, or history entry on opening the tactical tray.
+  const snapshot = await loadCachedBoardSnapshot(viewer);
+  if (snapshot.degraded || snapshot.demo) return snapshot;
+  const env = serverEnv();
+  const seasonId = snapshot.season.id;
+  const tacticalInventoryEnabled = Boolean(snapshot.winterBoard && env.winterTacticalInventoryEnabled);
+  const ownTacticals = Boolean(snapshot.winterBoard && env.winterTacticalsEnabled && viewer);
+  const promotionsEnabled = Boolean(viewer && snapshot.me?.isPlayer &&
+    snapshot.season.routeVersion === LARGE_SEASON_ROUTE.version && env.winterPromotionsEnabled);
+  const ownPosition = snapshot.players.find(p => p.profileId === viewer?.profileId)?.position ?? 0;
+  const [offers, tacticalInventories, tacticalState, ownEffects, secondChanceRows, myWinterArrival, myWinterPass] = await Promise.all([
+    promotionsEnabled && viewer
+      ? withHardTimeout(loadPromotionOffers(db(), seasonId, viewer.profileId), 2500).catch(() => undefined)
+      : undefined,
+    tacticalInventoryEnabled
+      ? withHardTimeout(loadTacticalInventories(db(), seasonId), 2500).catch(() => undefined)
+      : undefined,
+    ownTacticals && viewer
+      ? withHardTimeout(getTacticalStateForSnapshot(db(), { seasonId, profileId: viewer.profileId, now: new Date() }), 2500).catch(() => undefined)
+      : undefined,
+    ownTacticals && viewer
+      ? withHardTimeout(db()<EffectRow[]>`
+          select profile_id, code, charges
+            from public.active_effects
+           where season_id = ${seasonId} and profile_id = ${viewer.profileId}
+             and (expires_at is null or expires_at > now()) and charges > 0
+        `, 2500).catch(() => undefined)
+      : undefined,
+    // The automatic roll refresh must not replace a freshly shown prompt
+    // with an older board snapshot's null pending during its 10-second window.
+    ownTacticals && viewer
+      ? withHardTimeout(db()<PendingRow[]>`
+          select id, event_id, kind, payload, expires_at
+            from public.pending_actions
+           where season_id = ${seasonId} and profile_id = ${viewer.profileId}
+             and kind = 'second_chance' and resolved_at is null and expires_at > now()
+           order by created_at desc
+           limit 1
+        `, 2500).catch(() => undefined)
+      : undefined,
+    // RSC and actions may run separate module instances: the board's five-
+    // second cache must not replay a cinematic already acknowledged in PG.
+    viewer && snapshot.winterBoard
+      ? withHardTimeout(loadWinterArrivalForViewer(
+          db(), seasonId, snapshot.season.routeVersion, viewer.profileId, true,
+        ), 2500).catch(() => undefined)
+      : undefined,
+    env.winterPassEnabled && viewer && snapshot.me?.isPlayer && snapshot.winterBoard &&
+      snapshot.season.routeVersion === LARGE_SEASON_ROUTE.version && ownPosition >= 81
+      ? withHardTimeout(readWinterPass(db(), seasonId, viewer.profileId), 2500).catch(() => undefined)
+      : undefined,
+  ]);
+  let pending = snapshot.pending;
+  if (secondChanceRows) {
+    const activeSecondChance = toPendingChoice(secondChanceRows[0] ?? null);
+    if (activeSecondChance || pending?.kind === 'second_chance') pending = activeSecondChance;
+  }
+  let players = snapshot.players;
+  if (viewer && ownEffects) {
+    const effects = toEffectRows(ownEffects).get(viewer.profileId) ?? [];
+    players = players.map((player) => player.profileId === viewer.profileId ? { ...player, effects } : player);
+  }
+  return {
+    ...snapshot,
+    players,
+    pending,
+    myWinterArrival: myWinterArrival ?? { kind: 'unavailable', chapter: 2 },
+    myWinterPass,
+    ...(promotionsEnabled ? { myPromotionOffers: offers } : {}),
+    ...(tacticalInventoryEnabled ? { tacticalInventories } : {}),
+    ...(ownTacticals ? { tacticalState } : {}),
+  };
+});
+
+/** Keep the current viewer's committed answers fresh on Predictions and Matches only. */
+export async function loadCurrentPredictionSnapshot(): Promise<SeasonSnapshot> {
+  const snapshot = await loadSeasonSnapshot();
+  if (snapshot.demo || snapshot.degraded || !snapshot.matchday || !snapshot.me || snapshot.questions.length === 0) {
+    return snapshot;
+  }
+  const viewer = await getCachedViewer();
+  if (!viewer || viewer.profileId !== snapshot.me.profileId) return snapshot;
+
+  // The RSC route may hold a board cache separate from the server action.
+  // Read only this viewer's answer rows; don't bypass or refresh the full board.
+  const rows = await withHardTimeout(db()<OwnPredictionChoice[]>`
+    select a.question_id, a.choice
+      from public.questions q
+      join public.answers a on a.question_id = q.id and a.profile_id = ${viewer.profileId}::uuid
+     where q.matchday_id = ${snapshot.matchday.id}::uuid
+  `, 2500).catch(() => undefined);
+  return rows ? { ...snapshot, ...projectOwnPredictionChoices(snapshot.questions, snapshot.matches, rows) } : snapshot;
+}
+
+async function loadCachedBoardSnapshot(viewer: SeasonViewer): Promise<SeasonSnapshot> {
   const key = viewer?.profileId ?? '__anon__';
   const now = Date.now();
   const hit = snapshotCache.get(key);
   if (hit && now - hit.at < SNAPSHOT_TTL_MS) return hit.value;
 
   const loadPromise = loadSeasonSnapshotUncachedForViewer(viewer)
-    .then((value) => {
-      snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(value) });
+    .then(async (value) => {
+      if (!value.degraded && value.winterBoard && serverEnv().winterCosmeticsEnabled) {
+        const [equipped, publicCosmetics, myEquipment] = await Promise.all([
+          withHardTimeout(listEquippedWinterAuras(db(), value.season.id), 2500).catch(() => undefined),
+          withHardTimeout(loadWinterPublicCosmeticsForSeason(db(), value.season.id), 2500).catch(() => undefined),
+          viewer ? withHardTimeout(loadWinterCosmeticSnapshot(db(), viewer.profileId), 2500).catch(() => undefined) : Promise.resolve(undefined),
+        ]);
+        if (equipped) value = { ...value, equippedWinterAuraIds: equipped };
+        if (publicCosmetics && publicCosmetics.size > 0) {
+          value = {
+            ...value,
+            players: value.players.map((player) => {
+              const loadout = publicCosmetics.get(player.profileId);
+              return loadout ? { ...player, winterCosmetics: loadout } : player;
+            }),
+          };
+        }
+        if (myEquipment) value = { ...value, myWinterEquipment: myEquipment };
+      }
+      if (!value.degraded && value.winterBoard && viewer && serverEnv().winterTrialsEnabled) {
+        const discoveries = await withHardTimeout(loadTrialDiscoveries(db(), viewer.profileId), 2500)
+          .catch(() => undefined);
+        if (discoveries) value = { ...value, winterTrialDiscoveries: discoveries };
+      }
+      // Do not repopulate an invalidated entry after a roll or claim committed.
+      if (snapshotCache.get(key)?.value === loadPromise) {
+        snapshotCache.set(key, { at: Date.now(), value: Promise.resolve(value) });
+      }
       return value;
     })
     .catch((err) => {
+      if (snapshotCache.get(key)?.value !== loadPromise) return degradedFallback(viewer);
       if (hit) {
         console.error('Failed to refresh snapshot, serving stale:', err);
         hit.at = Date.now();
@@ -208,15 +367,16 @@ export const loadSeasonSnapshot = cache(async (): Promise<SeasonSnapshot> => {
 
   snapshotCache.set(key, { at: now, value: loadPromise });
   return loadPromise;
-});
+}
 
 async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
   const sql = db();
 
-  const [seasonRows, effectRows, cellRows] = await Promise.all([
-    sql<SeasonRow[]>`
-      select id, slug, title, status, starts_on::text as starts_on, ends_on::text as ends_on
-      from seasons
+  const [seasonRows, effectRows] = await Promise.all([
+    sql<Array<SeasonRow & { route_version: string | null }>>`
+      select id, slug, title, status, starts_on::text as starts_on, ends_on::text as ends_on,
+             to_jsonb(s)->>'route_version' as route_version
+      from seasons s
       where status = 'active'
       order by starts_on desc
       limit 1
@@ -229,13 +389,6 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
         and (ae.expires_at is null or ae.expires_at > now())
         and ae.charges > 0
     `,
-    sql<CellRow[]>`
-      select c.idx, c.kind, c.mechanic_code
-      from cells c
-      join seasons s on s.id = c.season_id
-      where s.status = 'active'
-      order by c.idx
-    `,
   ]);
 
   const season = seasonRows[0];
@@ -246,7 +399,14 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
 
   const todayGameDate = gameDateOf(new Date());
 
-  const [playerRows, matchdayRows] = await Promise.all([
+  const [cellRows, playerRows, matchdayRows, winterBoard] = await Promise.all([
+    sql<CellRow[]>`
+      select idx, kind, mechanic_code
+        from cells
+       where season_id = ${season.id}
+         and idx between ${LEGACY_ROUTE.firstCell} and ${LEGACY_ROUTE.lastCell}
+       order by idx
+    `,
     sql<PlayerRow[]>`
       select
         sp.profile_id,
@@ -325,10 +485,14 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
         game_date desc
       limit 1
     `,
+    season.route_version === LARGE_SEASON_ROUTE.version
+      ? loadVisibleWinterBoard(sql, season.id)
+      : Promise.resolve(undefined),
   ]);
 
   const matchday = matchdayRows[0] ?? null;
   const viewerId = viewer?.profileId ?? null;
+  const routeVersion = season.route_version === LARGE_SEASON_ROUTE.version ? LARGE_SEASON_ROUTE.version : undefined;
 
   const [matchRows, questionRows, activityRows] = matchday
     ? await Promise.all([
@@ -430,7 +594,7 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
     : [];
 
   const players = toPlayerViews(playerRows, effectRows, viewerId);
-  const cells = maskSecretCells(toCellViews(cellRows), players);
+  const cells = maskSecretCells(chapterOneCells(toCellViews(cellRows)), players);
 
   const withSoftTimeout = async <T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> => {
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -462,7 +626,11 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
 
   const inScopeMatchIds = new Set(matchRows.filter((r) => r.in_scope).map((r) => r.id));
   return {
-    season: toSeasonView(season),
+    season: {
+      ...toSeasonView(season),
+      routeVersion,
+    },
+    winterBoard,
     players,
     cells,
     matchday: toMatchdayView(matchday),

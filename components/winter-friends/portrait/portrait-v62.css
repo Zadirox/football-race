@@ -1,0 +1,28 @@
+.v62-dialogue-portrait{--v62-talk:0;--v62-brow:0;--v62-squint:0;--v62-cheek:0;--v62-roll:0}
+.v62-portrait-bust{
+ transform-origin:50% 77%;
+ transform:translateY(calc(-1.6px * var(--v62-talk))) rotate(calc(4deg * var(--v62-roll)));
+}
+.v62-portrait-shoulder{
+ position:absolute;inset:0;pointer-events:none;overflow:hidden;
+ mask-image:linear-gradient(transparent 62%,#000 85%);
+ transform:translateY(calc(-1.9px * var(--v62-talk))) rotate(calc(-2deg * var(--v62-roll)));
+ transform-origin:54% 93%;
+}
+.v62-portrait-shoulder img{object-fit:fill!important}
+.v62-eye-brow{
+ opacity:clamp(0,calc((var(--v62-brow) + .12) * .53),.52);
+ transform:translateY(calc(-11px * var(--v62-brow)));
+}
+.v62-eye-squint{
+ opacity:clamp(0,calc(var(--v62-squint) * .77),.43);
+ transform:translateY(calc(-10px * var(--v62-squint)));
+}
+.v62-cheek{opacity:clamp(0,calc(var(--v62-cheek) * .42),.20)}
+.v62-dialogue-portrait[data-reduced=true] :is(.v62-portrait-bust,.v62-portrait-shoulder){transform:none}
+.v62-dialogue-portrait[data-reduced=true] :is(.v62-eye-brow,.v62-eye-squint,.v62-cheek){display:none}
+@media(prefers-reduced-motion:reduce){
+ .v62-dialogue-portrait :is(.v62-portrait-bust,.v62-portrait-shoulder){transform:none}
+}
+
+.v62-dialogue-portrait[data-mimic=false] :is(.v62-eye-brow,.v62-eye-squint,.v62-cheek,.v62-portrait-shoulder){display:none}

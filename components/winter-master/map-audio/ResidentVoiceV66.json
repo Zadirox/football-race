@@ -1,0 +1,32 @@
+{
+    "proxy-football:1": {
+        "file": "voice-v66/v66-proxy-flank.mp3",
+        "seconds": 2.735,
+        "caption": "Почему тренер опять не закрыл этот фланг?"
+    },
+    "v51-solo-fazzy-06:0": {
+        "file": "voice-v66/v66-fazzy-shower.mp3",
+        "seconds": 2.555,
+        "caption": "Какой душ? У меня война на три фронта!"
+    },
+    "v51-solo-proxy-05:0": {
+        "file": "voice-v66/v66-proxy-rashford-solo.mp3",
+        "seconds": 3.745958,
+        "caption": "Рэшфорд — гений. Просто вы футбол не понимаете"
+    },
+    "v51-solo-serge-02:0": {
+        "file": "voice-v66/v66-serge-okai-main.mp3",
+        "seconds": 0.905,
+        "caption": "Окай гарри"
+    },
+    "v51-shared-03:3": {
+        "file": "voice-v66/v66-serge-okai-light.mp3",
+        "seconds": 0.965,
+        "caption": "Окай гарри"
+    },
+    "v51-shared-30:3": {
+        "file": "voice-v66/v66-serge-okai-main.mp3",
+        "seconds": 0.905,
+        "caption": "Окай гарри"
+    }
+}

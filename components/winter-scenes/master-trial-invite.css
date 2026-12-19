@@ -1,0 +1,32 @@
+/* FINAL MASTER RUNTIME: scoped invitation from the original reveal. */
+.cinematic-reveal[data-trial-offer=true]{grid-template-rows:minmax(0,1fr) auto}
+.cinematic-reveal .v5-trial-invite{z-index:3;position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#eff4e8;padding:8px 11px 9px;background:linear-gradient(130deg,color-mix(in srgb,var(--reveal-accent) 9%,#141b25),#121b27);border-top:1px solid color-mix(in srgb,var(--reveal-accent) 52%,transparent);box-shadow:0 -4px 16px #09101b99;clip-path:polygon(0 0,100% 0,100% 100%,15px 100%,0 calc(100% - 15px));animation:v5-invite .3s ease-out both}
+.cinematic-reveal .v5-trial-invite>div{display:grid;min-width:0;gap:3px;line-height:1.13}
+.cinematic-reveal .v5-trial-invite>div span{font-size:.53rem;color:var(--reveal-accent);letter-spacing:.11em;font-weight:780}
+.cinematic-reveal .v5-trial-invite>div strong{font-size:clamp(.8rem,2vw,1.02rem);color:#fff3dd;font-weight:700}
+.cinematic-reveal .v5-trial-invite button{flex-shrink:0;font-size:.73rem;line-height:1.15;min-height:37px;padding:5px 8px}
+.cinematic-reveal .v5-trial-invite button i{font-style:normal;padding-left:4px}
+@keyframes v5-invite{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* V6.8: a discovered invitation, not a hint about a sealed secret. */
+.cinematic-reveal .v5-trial-invite .fr68-invite-teaser{display:block;color:#efe9dd;opacity:.88;font-size:.73rem;margin:.28rem 0 0;line-height:1.28;max-width:37ch;font-weight:550;letter-spacing:normal}
+.cinematic-reveal .v5-trial-invite .fr68-invite-kicker{display:flex;align-items:center;gap:.45rem}
+.cinematic-reveal .v5-trial-invite .fr68-invite-kicker::before{content:"";height:.55rem;width:.55rem;border:1px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 1px #13242e}
+@media(max-width:540px){.cinematic-reveal .v5-trial-invite .fr68-invite-teaser{display:none}}
+
+.cinematic-reveal .master-invite-enter{
+ pointer-events:auto;font-family:inherit;font-weight:780;cursor:pointer;
+ color:#152027;background:#cbe092;border:1px solid #e8f4bc;border-radius:4px;
+}
+.cinematic-reveal .master-invite-enter:hover{background:#e8f4bc}
+.cinematic-reveal .master-invite-enter:focus-visible{outline:2px solid #faf5dc;outline-offset:2px}
+.cinematic-reveal .fr68-invite-cooldown{color:#f1daac;font-size:.73rem;line-height:1.28}
+.cinematic-reveal .fr68-invite-cooldown span{font-size:inherit;color:inherit;font-variant-numeric:tabular-nums;letter-spacing:normal}
+@media(max-width:390px){.cinematic-reveal .v5-trial-invite{flex-wrap:wrap}}
+
+.winter-cd-notice {
+  position:fixed; z-index:1250; top: max(12px,env(safe-area-inset-top)); left:50%;
+  transform:translateX(-50%); width:max-content; max-width:94vw; padding:10px 16px;
+  pointer-events:none; color:#f1daac; background:#121b27; font-variant-numeric:tabular-nums;
+}
+.cinematic-reveal .v5-trial-invite .fr68-invite-cooldown span {font:inherit;color:inherit;letter-spacing:normal}

@@ -1,0 +1,11 @@
+# Индекс доказательств F4.3
+- F42_ARCHIVE.log / F42_SOURCE_BEFORE.log / F42_SOURCE_AFTER.log: входные хеши, результат восстановления базы.
+- `art/MEDIA_CHECK.txt`: размеры, альфа и SHA-256 графики Кубыча и журнала.
+- `ACHIEVEMENT_TARGETED.log`: атомарная запись при конкуренции, очередь и неизменность выдачи.
+- `TEXT_CORRUPTION_FINDINGS.log`: повторный поиск испорченных фраз четырьмя и более вопросительными знаками по app / components / lib.
+- `input/`: A/B с удержанием ответа и два скриншота, обычная авторизованная попытка, ровно один результат PG, короткий smoke восьми модулей.
+- `pass/` и `stand/`: реальные PG и авторизованный маршрут Кубыча, отдельные доказательства для тестовой и итоговой сборок.
+- `challenge/`: числовой баланс и восемь доступных находок; `visual/`: десктоп/мобильный журнал, рамки редкости и миниатюры с альфой.
+- `TYPECHECK_FINAL.log`, `REGRESSION_FINAL.log`, `PRODUCTION_BUILD_FINAL.log`: финальный билд HXtQzi6y1fNoU1pvyyBAw.
+- `ACHIEVEMENT_UI.json` и скриншот: штатный вход, очередь, F5 и компактное меню.
+- `stand/KUBYCH_FINAL_entry.json`, `stand/KUBYCH_FINAL_quota.json`, `stand/KUBYCH_FINAL_PG.log`: точное прохождение, F5 и записи PostgreSQL без дублирования.

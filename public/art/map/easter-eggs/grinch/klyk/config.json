@@ -1,0 +1,121 @@
+{
+  "title": "Клык, который украл Рождество",
+  "name": "Клык Морозович",
+  "epithet": "Человек, укравший Рождество раньше Гринча.",
+  "rarity": "ЗАКРЫТОЕ ДОСЬЕ № 847",
+  "phrase": "Ща я с малышкой на телефоне",
+  "caller": "Малышка",
+  "finale": "Рождество будет возвращено после завершения телефонного разговора.",
+  "closing": "Гринч официально признал своё поражение",
+  "stats": [
+    "Украдено подарков: 847",
+    "Пропущено звонков от друзей: 999+",
+    "Продолжительность разговора с малышкой: 184 часа",
+    "Доступность для друзей: 0%",
+    "Уровень новогодней угрозы: критический",
+    "Местонахождение: на телефоне"
+  ],
+  "warnings": [
+    "Рождество украдено",
+    "Гринч не является главным подозреваемым",
+    "Открывается секретное досье виновника"
+  ],
+  "portrait": "grinch/klyk/v40/christmas-dossier.webp",
+  "times": {
+    "warningsAt": [
+      2.9,
+      4.25,
+      5.65
+    ],
+    "ringAt": 18.05,
+    "pickupAt": 19.03,
+    "voiceAt": 19.24,
+    "revealAt": 7.45,
+    "statAt": [
+      9.1,
+      10.68,
+      12.28,
+      13.89,
+      15.51,
+      17.13
+    ],
+    "countdownAt": 17.62,
+    "finalAt": 22.52,
+    "reactionAt": 21.86,
+    "duration": 24
+  },
+  "cues": [
+    {
+      "file": "sounds/grinch/laugh.mp3",
+      "at": 0.21,
+      "gain": 0.43,
+      "pan": -0.1,
+      "length": 1.26
+    },
+    {
+      "file": "grinch/klyk/v40/midnight-investigation.ogg",
+      "at": 0.28,
+      "gain": 0.37088,
+      "pan": 0,
+      "length": 17.77,
+      "stopAt": "ringAt"
+    },
+    {
+      "file": "grinch/klyk/reveal.ogg",
+      "gain": 0.29024,
+      "pan": 0,
+      "length": 0.9,
+      "sync": "revealAt"
+    },
+    {
+      "file": "grinch/klyk/v40/case-file-ticks.ogg",
+      "gain": 0.47,
+      "pan": 0,
+      "length": 8.5,
+      "sync": "stat1At"
+    },
+    {
+      "file": "grinch/klyk/ringtone.ogg",
+      "gain": 0.47953,
+      "pan": 0.1,
+      "length": 0.58,
+      "sync": "ringAt"
+    },
+    {
+      "file": "grinch/klyk/ringtone.ogg",
+      "at": 18.63,
+      "gain": 0.34703,
+      "pan": 0.13,
+      "length": 0.385
+    },
+    {
+      "file": "grinch/klyk/pickup.ogg",
+      "gain": 0.66,
+      "pan": 0.09,
+      "length": 0.147,
+      "sync": "pickupAt"
+    },
+    {
+      "file": "grinch/klyk/v41/voice-personal.ogg",
+      "gain": 0.85,
+      "pan": 0.11,
+      "length": 2.493,
+      "sync": "voiceAt",
+      "stopAt": "reactionAt"
+    },
+    {
+      "file": "grinch/klyk/comedy.ogg",
+      "gain": 0.61,
+      "pan": 0.03,
+      "length": 0.6300000000000001,
+      "sync": "reactionAt"
+    },
+    {
+      "file": "grinch/klyk/v37/seal.ogg",
+      "gain": 0.62,
+      "pan": 0,
+      "length": 0.77,
+      "sync": "finalAt"
+    }
+  ]
+}

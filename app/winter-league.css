@@ -1,0 +1,116 @@
+/* Approved Winter League rooms; existing map, engines and route controls are untouched. */
+:root{--league-night:#0B1426;--league-panel:#16243C;--league-gold:#EBCB8B;--league-ice:#90D5F5;--league-ink:#F2F5FA;--league-bound:#b8d7ed40;--league-serif:Georgia,'Times New Roman',serif}
+.panel[data-winter-room]{
+ background:var(--league-night);color:var(--league-ink);border:1px solid #c3ae7ca8;border-radius:20px;
+ box-shadow:0 0 0 3px #10243caa,0 25px 85px #040b1acc,inset 0 0 70px #74afe413;
+ isolation:isolate;position:relative;
+}
+.panel[data-winter-room]:not([data-winter-room=collection]){--lime:var(--league-gold);--text:var(--league-ink);--text-dim:#d6e5f3;--text-faint:#a5bdd6;}
+.panel[data-winter-room].panel--wide{width:min(1360px,100%)}
+.panel[data-winter-room]::before{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#0b14262e 0%,#0b1426d4 285px,#0b1426 440px),var(--league-room-art,none) center top / 100% auto no-repeat;
+}
+.panel[data-winter-room]>.panel__head{
+ position:relative;flex-shrink:0;min-height:92px;align-items:center;padding:clamp(16px,2.4vw,27px) clamp(15px,3vw,34px) 13px;
+ border:0;border-bottom:1px solid #dfb87966;background:linear-gradient(90deg,#0b1426e6,#14274067 60%,#12223e21);
+}
+.panel[data-winter-room]>.panel__head::after{
+ content:'';position:absolute;right:4%;top:-54px;width:min(590px,58%);height:156px;z-index:-1;
+ background:url('/art/winter-league/garland.webp') 50% 50% / 100% 100% no-repeat;pointer-events:none;
+}
+.league-kicker{display:block;color:var(--league-gold);font-size:.64rem;letter-spacing:.18em;font-weight:800;text-transform:uppercase;margin-bottom:1px}
+.panel[data-winter-room] .panel__title{font:700 clamp(1.7rem,3.8vw,3rem)/1.04 var(--league-serif);letter-spacing:-.033em;color:#fff4db;text-shadow:0 3px 20px #000b}
+.panel[data-winter-room] .panel__subtitle{font-size:clamp(.77rem,1.3vw,.93rem);color:#d8e6f4;margin-top:6px;max-width:71ch}
+.panel[data-winter-room]>.panel__body{padding:clamp(11px,2.2vw,25px);scrollbar-color:#839faf71 transparent;}
+.panel[data-winter-room] :is(.notice,.empty){background:#152744db;border:1px solid #b2c8e855;color:#e8f1ff}
+.panel[data-winter-room] :is(.btn,.select,.panel__close):not(.pr *){color:var(--league-ink);border-color:#9fc4e282}
+.panel[data-winter-room] .btn--primary:not(.pr *){background:#e8c987;color:#161d30;border-color:#ffe8b3}
+.panel[data-winter-room] :is(button,input,select,a):not(.pr *):focus-visible,.topbar--winter-league :is(button,a,summary):focus-visible{outline:2px solid #b9ebff;outline-offset:3px}
+.panel[data-winter-room] .btn:not(:disabled,.pr *):hover{border-color:var(--league-gold)}
+.panel[data-winter-room] .panel__close{background:#12223bf2;border-radius:50%;height:44px;width:44px;box-shadow:none}
+.panel[data-winter-room] .select{background:#142843}
+.panel[data-winter-room=ratings]{--league-room-art:url('/art/winter-league/pitch.webp')}
+.panel[data-winter-room=profile]{--league-room-art:url('/art/winter-league/cabinet.webp')}
+.panel[data-winter-room=collection]{--league-room-art:url('/art/winter-league/archive.webp')}
+.panel[data-winter-room=achievements]{--league-room-art:url('/art/winter-league/trophies.webp')}
+.panel[data-winter-room=matches]{--league-room-art:url('/art/winter-league/pitch.webp')}
+.panel[data-winter-room=predictions]{--league-room-art:url('/art/winter-league/broadcast.webp')}
+.panel[data-winter-room=participants]{--league-room-art:url('/art/winter-league/dressing.webp')}
+
+.topbar.topbar--winter-league,.topbar.topbar--winter-league:has(.topbar__maps:not(:empty)){
+ grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr) max-content;
+ grid-template-areas:'left brand right actions' 'maps maps maps maps';align-items:center;gap:6px 12px;
+ min-height:0;padding:7px clamp(8px,2vw,25px) 6px;
+ background:linear-gradient(180deg,#0b1426fa,#142645f2 79%,#152845c9);box-shadow:0 1px 0 #e6c27a73,0 9px 23px #060e20ba;
+}
+.topbar--winter-league .brand{gap:9px;border-radius:9px;background:transparent;border:0;padding:1px 5px;color:#ffe9b6;box-shadow:none;transform:none}
+.topbar--winter-league .brand__text{text-align:left}
+.topbar--winter-league .brand__logo{font:700 clamp(.96rem,1.2vw,1.33rem)/1 var(--league-serif);color:var(--league-gold)}
+.topbar--winter-league .brand__timer{font-size:.69rem;color:#c2daee;background:none;padding:2px 0 0}
+.league-shield{width:37px;height:40px;flex:none;color:var(--league-gold);filter:drop-shadow(0 1px 6px #ebcb8b46)}
+.topbar--winter-league :is(.topbar__left,.topbar__right){justify-content:center;padding-top:0;min-width:0}
+.topbar--winter-league .topbar__maps:not(:empty){grid-area:maps;position:static;inset:auto;transform:none;justify-self:center;max-width:100%;padding-top:0}
+.topbar--winter-league .tabs{gap:clamp(2px,.55vw,8px);flex-wrap:wrap;justify-content:center}
+.topbar--winter-league .tab{border:1px solid transparent;border-radius:7px;color:#e0e9f4;background:none;box-shadow:none;padding:8px 7px;font-size:.81rem;white-space:nowrap;transform:none}
+.topbar--winter-league .tab[data-active=true]{border-color:#d6ad6e91;color:#ffe9bc;background:#30628b47;box-shadow:inset 0 -2px #e6bd77,0 0 13px #86bbff35}
+.topbar--winter-league .tab__icon{display:grid;place-items:center;color:var(--league-gold)}
+.topbar--winter-league .tab__icon svg{width:17px;height:17px}
+.topbar--winter-league .icon-btn{box-shadow:none;border-color:#b4cee360;background:#152947;color:#e8f3ff}
+.league-compact-nav{display:none;pointer-events:auto}
+@media(min-width:1541px) and (max-width:1690px){.topbar--winter-league .tab{font-size:.72rem;padding-inline:5px}.topbar--winter-league .tabs{gap:1px}}
+@media(max-width:1540px){
+ .topbar.topbar--winter-league,.topbar.topbar--winter-league:has(.topbar__maps:not(:empty)){grid-template-columns:auto minmax(0,1fr) max-content;grid-template-areas:'nav brand actions' 'maps maps maps';column-gap:5px;align-items:center}
+ .topbar--winter-league :is(.topbar__left,.topbar__right){display:none}
+ .league-compact-nav{display:block;position:relative;grid-area:nav}
+ .league-compact-nav summary{width:44px;height:44px;display:grid;place-items:center;list-style:none;border:1px solid #b5ceeb60;border-radius:10px;color:var(--league-gold);font-size:1.35rem;cursor:pointer;background:#152947}
+ .league-compact-nav summary::-webkit-details-marker{display:none}
+ .league-compact-nav nav{position:absolute;top:calc(100% + 10px);left:0;z-index:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(320px,calc(100vw - 20px));gap:4px;padding:8px;border:1px solid #d5b67c96;border-radius:12px;background:#0d192e;box-shadow:0 14px 40px #000b}
+ .league-compact-nav .tab{font-size:.83rem;min-height:44px;justify-content:flex-start}
+ .topbar--winter-league .topbar__center{min-width:0;justify-self:center}
+}
+@media(max-width:620px){
+ .panel-holder:has(>.panel[data-winter-room]){padding-inline:6px;padding-bottom:7px}
+ .panel[data-winter-room]{border-radius:13px}
+ .panel[data-winter-room]>.panel__head{min-height:81px;gap:6px}
+ .panel[data-winter-room]>.panel__head::after{right:1%;width:79%;top:-72px;opacity:.72}
+ .topbar--winter-league .topbar__actions{gap:3px}
+ .topbar--winter-league .topbar__actions .icon-btn{width:30px;height:34px}
+ .topbar--winter-league .brand{gap:4px;white-space:normal}
+ .league-shield{width:27px;height:33px}
+ .topbar--winter-league .brand__logo{font-size:clamp(.78rem,3.4vw,.97rem)}
+}
+@media(prefers-reduced-motion:reduce){.panel-holder:has(>.panel[data-winter-room]),.panel[data-winter-room]{animation:none!important}}
+.topbar--winter-league .brand{width:auto;min-height:44px;padding:3px 4px;filter:none}
+.topbar--winter-league .brand::before{display:none}
+.topbar--winter-league .brand__text{min-width:0;gap:3px;padding-bottom:0}
+.topbar--winter-league .brand__logo{white-space:normal;text-transform:none;text-shadow:none}
+.topbar--winter-league .brand__timer{white-space:normal;color:#b9daef;max-width:22ch}
+.topbar--winter-league .tabs{overflow:visible}
+@media(min-width:1541px){
+ .topbar--winter-league:has(.topbar__maps:not(:empty)) .tab__label{display:inline}
+}
+@media(max-width:620px){
+ .topbar--winter-league .brand__logo{font-size:.92rem;line-height:1}
+ .topbar--winter-league .brand__timer{font-size:.64rem;line-height:1}
+ .topbar--winter-league .brand{padding-inline:1px}
+}
+
+/* 04.6.1-05: keep the original winter art, tune hierarchy and contrast. */
+.panel[data-winter-room] .panel__title{
+ font-family:inherit;font-weight:850;font-size:clamp(1.65rem,3.55vw,2.85rem);
+ letter-spacing:-.045em;line-height:1.04;color:#fff4db
+}
+.panel[data-winter-room]>.panel__head::after{
+ top:-39px;height:147px;opacity:.94;filter:brightness(1.12) saturate(1.07);
+ mask-image:linear-gradient(to bottom,#000 58%,transparent 100%)
+}
+.panel[data-winter-room=lineups]>.panel__head{min-height:77px;padding-block:12px 9px}
+.topbar--winter-league .brand__logo{font-family:inherit;font-weight:850;letter-spacing:-.024em}
+@media(min-width:1691px){
+ .topbar--winter-league .tab{font-size:.87rem;font-weight:690}
+ .topbar--winter-league .league-shield{width:42px;height:44px}
+}
+@media(max-width:620px){
+ .panel[data-winter-room]>.panel__head::after{top:-58px;opacity:.72}
+ .panel[data-winter-room=lineups]>.panel__head{min-height:70px}
+}

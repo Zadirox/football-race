@@ -1,0 +1,116 @@
+.group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: #edf5f5;
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+.nav { position: relative; }
+.trigger, .option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.trigger {
+  min-height: 46px;
+  padding: 4px 10px 4px 7px;
+  border: 1px solid #6f8796;
+  border-radius: 9px;
+  background: #101f2a;
+  box-shadow: inset 0 1px #e6f4f719, 0 4px 12px #02080d66;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.trigger:hover, .trigger[aria-expanded='true'] { background: #1a3040; border-color: #b6d5e0; }
+.label { display: grid; gap: 3px; white-space: nowrap; font-size: 13px; font-weight: 700; line-height: 1.12; }
+.kicker { color: #b0c6d1; font-size: 8px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; }
+.crest { display: block; flex-shrink: 0; object-fit: contain; }
+.chevron { margin-left: 2px; color: #bbd5e0; flex-shrink: 0; transition: transform 160ms ease; }
+.trigger[aria-expanded='true'] .chevron { transform: rotate(180deg); }
+.panel {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  min-width: max(100%, 208px);
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border: 1px solid #8199a7;
+  border-radius: 10px;
+  background: #10202b;
+  box-shadow: 0 12px 32px #000b;
+  transform-origin: top;
+}
+.panel:not([hidden]) { animation: chapter-open 160ms cubic-bezier(.22,.74,.28,1) both; }
+.option {
+  min-height: 47px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+}
+.option[aria-current='true'] { border-color: #9dc1d45c; background: #20394a; }
+.option:hover { background: #294354; }
+.current { margin-inline-start: auto; color: #d3ef90; }
+.trigger:focus-visible, .option:focus-visible, .promotion > button:focus-visible { outline: 2px solid #e6faad; outline-offset: 2px; }
+.promotion:empty { display: none; }
+.promotion > button {
+  min-height: 44px;
+  padding: 4px 9px;
+  border: 1px solid #b99458;
+  border-radius: 8px;
+  background: #35281b;
+  color: #ffe3a8;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.promotion > button:hover { background: #4a3720; }
+@keyframes chapter-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 900px) {
+  .group { gap: 6px; justify-content: center; }
+  .trigger { min-height: 44px; }
+  .panel { inset-inline-start: 50%; translate: -50% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel:not([hidden]), .trigger, .chevron { animation: none; transition: none; }
+}
+
+/* Brushed silver trim ties the chapter switch to the winter HUD controls. */
+.trigger, .panel { background: var(--winter-midnight, #101b2c); border-color: #8299b0; }
+.trigger:hover, .trigger[aria-expanded='true'] { background: #243650; border-color: #b7dff5; }
+.option[aria-current='true'] { background: #263d58; border-color: #9dc5e05c; }
+.option:hover { background: #2c4660; }
+.current, .kicker { color: var(--winter-frost, #a7d8f6); }
+.trigger:focus-visible, .option:focus-visible, .promotion > button:focus-visible { outline-color: #d5f1ff; }
+
+/* Compact inline chapter control; the anchored menu shows full names at every size. */
+.group { justify-content:center; }
+.label { gap:2px; font-size:12px; }
+.trigger { min-height:40px; padding:3px 7px; gap:5px; background:#162b46; border-color:#a5bdd277; }
+.trigger .crest { width:27px; height:27px; }
+.chapterNumber { display:none; }
+.panel { z-index:5; }
+.promotion > button { min-height:37px; border-color:#d6ae6e9a; }
+@media (max-width:1000px) {
+  .trigger { min-height:38px; min-width:38px; padding:3px 5px; gap:4px; }
+  .trigger .crest { width:22px; height:23px; }
+  .trigger .label, .trigger .chevron { display:none; }
+  .chapterNumber { display:block; font-size:.62rem; font-weight:800; color:#f2d89e; line-height:1; }
+  .panel { inset-inline-start:50%; translate:-35% 0; }
+  .promotion > button { min-width:36px; width:36px; padding:0; font-size:0; }
+  .promotion > button::before { content:'✦'; font-size:1rem; line-height:1; }
+}
+@media (max-width:375px) {
+  .trigger { min-width:34px; padding-inline:4px; gap:2px; }
+  .trigger .crest { width:20px; }
+  .promotion > button { min-width:32px; width:32px; }
+}
+@media (max-width:420px) {
+  .promotion > button { min-width:32px; width:32px; }
+}

@@ -1,0 +1,47 @@
+.dialog {
+  width: min(91rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: min(68rem, calc(100dvh - 1rem));
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #e5edf1;
+  background: #0a131e;
+  border: 1px solid #6f837c;
+  border-radius: .75rem;
+  padding: 0;
+  color-scheme: dark;
+}
+.dialog::backdrop { background: #050d19d9; }
+.toolbar {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  background: #0d1a26;
+  border-bottom: 1px solid #445f6c;
+  padding: .55rem clamp(.8rem, 3vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.toolbar h2 {
+  margin: 0;
+  font: 650 clamp(.87rem,2.4vw,1.05rem)/1.2 system-ui,sans-serif;
+  letter-spacing: .01em;
+}
+.close {
+  min-height: 44px;
+  padding: .4rem .8rem;
+  border: 1px solid #718a99;
+  background: #182b3a;
+  border-radius: .4rem;
+  color: #e5edf1;
+  cursor: pointer;
+}
+.close:focus-visible { outline: 2px solid #8ccbea; outline-offset: 3px; }
+.loading { margin: 1.4rem; }
+
+.panes{display:flex;gap:.5rem;padding:.65rem clamp(.8rem,3vw,2rem);background:#111e2a;border-bottom:1px solid #385161}
+.panes button{min-height:44px;padding:.4rem .8rem;border:1px solid #718a99;border-radius:.4rem;background:#182b3a;color:#e5edf1;cursor:pointer;font:inherit}
+.panes button[aria-pressed=true]{border-color:#e4c487;color:#fff0d4;background:#3a3125}
+.panes button:focus-visible{outline:2px solid #8ccbea;outline-offset:3px}

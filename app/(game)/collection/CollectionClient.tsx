@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition, type KeyboardEvent, type ReactNode } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { openPackAction } from '@/lib/actions/cards';
 import { preloadRevealSfx, playRevealStart } from '@/lib/game/reveal-sfx';
+import { acquirePackAudio } from '@/lib/ui/pack-audio-ownership';
 import { CardTile } from '@/components/cards/CardTile';
 import type { FutCardPalette, FutCardVariant } from '@/components/cards/FutCard';
 import { PackOpenReveal } from '@/components/cards/PackOpenReveal';
@@ -11,6 +13,9 @@ import { Notice } from '@/components/ui/Panel';
 import { RARITY_LABEL_RU, ROLE_TITLE_RU } from '@/lib/game/cards-ui';
 import type { CollectionProgressView } from '@/lib/repo/cards';
 import type { CardSetKind, OwnedCardView, PackGrantView, PackOpenResultView } from '@/lib/types';
+import { RewardGalleryNavigation } from '@/components/winter-chests/RewardGalleryNavigation';
+import { asCollectionShelf, collectionShelves, collectionShelfFromHash, readShelfScroll, type CollectionShelf } from '@/lib/game/collection-shelves';
+import styles from './collection-desk.module.css';
 
 const NATIONAL_SET_ID = '00000000-0000-0000-0000-00000000c001';
 const CLUB_SET_ID = '00000000-0000-0000-0000-00000000c002';
@@ -32,7 +37,7 @@ const SET_TABS: SetTab[] = [
     id: NATIONAL_SET_ID,
     kind: 'national',
     title: 'Сборные',
-    packSubtitle: 'Невскрытые паки «Сборные». В каждом — 1 карточка, без дублей.',
+    packSubtitle: '1 карточка без дублей.',
     preopenKicker: 'NATIONAL PACK',
     preopenTitle: 'Сборные',
     teamFilterLabel: 'Сборная',
@@ -43,7 +48,7 @@ const SET_TABS: SetTab[] = [
     id: CLUB_SET_ID,
     kind: 'club',
     title: 'Клубы',
-    packSubtitle: 'Невскрытые паки «Клубный пак». 1 карточка + шанс 10% на вторую, без дублей.',
+    packSubtitle: '1 карточка + шанс 10% на вторую, без дублей.',
     preopenKicker: 'CLUB PACK',
     preopenTitle: 'Клубы',
     teamFilterLabel: 'Клуб',
@@ -56,6 +61,10 @@ type Props = {
   packs: PackGrantView[];
   cards: OwnedCardView[];
   progresses: CollectionProgressView[];
+  rewardGallery?: ReactNode;
+  initialShelf?: CollectionShelf;
+  initialReadyCount?: number;
+  sessionKey?: string;
 };
 
 const RARITY_ORDER: Record<OwnedCardView['rarity'], number> = {
@@ -67,6 +76,21 @@ const RARITY_ORDER: Record<OwnedCardView['rarity'], number> = {
 
 const RARITIES: OwnedCardView['rarity'][] = ['common', 'rare', 'epic', 'legend'];
 const ROLES: OwnedCardView['roleGroup'][] = ['GK', 'DEF', 'MID', 'FWD'];
+const PAGE_SIZE = 25;
+const PACK_SOURCE: Record<PackGrantView['source'], string> = {
+  admin: 'От админа',
+  matchday: 'За игровой день',
+  cell: 'За клетку карты',
+  triumph_chest: 'Из сундука триумфа',
+};
+
+function DeskMark({ kind }: { kind: CardSetKind }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    {kind === 'club'
+      ? <path d="M12 2.5 20 6v5.5c0 4.7-3.1 7.7-8 10-4.9-2.3-8-5.3-8-10V6l8-3.5Zm0 4v7.5m-3.5-4 3.5 4 3.5-4" />
+      : <><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18M5.2 7.5h13.6m-13.6 9h13.6" /></>}
+  </svg>;
+}
 
 function pct(owned: number, total: number): number {
   if (total <= 0) return 0;
@@ -87,7 +111,18 @@ function emptyProgress(setId: string): CollectionProgressView {
   };
 }
 
-export function CollectionClient({ packs, cards, progresses }: Props) {
+export function CollectionClient({ packs, cards, progresses, rewardGallery, initialShelf, initialReadyCount=0, sessionKey }: Props) {
+  const desk=useRef<HTMLDivElement>(null);
+  const sectionButtons=useRef<Partial<Record<CollectionShelf,HTMLButtonElement|null>>>({});
+  const scrollByShelf=useRef<Partial<Record<CollectionShelf,number>>>({});
+  const [shelf,setShelf]=useState<CollectionShelf>(rewardGallery?(initialShelf??'cards'):'cards');
+  const [readyCount,setReadyCount]=useState(initialReadyCount);
+  const [shelfRestored,setShelfRestored]=useState(false);
+  const activeShelf=useRef(shelf);
+  activeShelf.current=shelf;
+  const rewardNavigation=useMemo(()=>({section:(shelf==='history'?'history':'ready') as 'history'|'ready',reportReady:setReadyCount}),[shelf]);
+  const sectionLabels:Record<CollectionShelf,string>={cards:'Карточки',rewards:`Сундуки и подарки · ${readyCount}`,history:'История'};
+
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [packList, setPackList] = useState(packs);
@@ -98,6 +133,13 @@ export function CollectionClient({ packs, cards, progresses }: Props) {
   const [revealIndex, setRevealIndex] = useState(0);
   const [revealComplete, setRevealComplete] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const packFlow = useRef<{ release: () => void; stopIntro?: () => void } | null>(null);
+  useEffect(() => () => {
+    const flow = packFlow.current;
+    packFlow.current = null;
+    flow?.stopIntro?.();
+    flow?.release();
+  }, []);
 
   const progressBySet = useMemo(() => {
     const map = new Map<string, CollectionProgressView>();
@@ -156,13 +198,79 @@ export function CollectionClient({ packs, cards, progresses }: Props) {
   const [role, setRole] = useState<'all' | OwnedCardView['roleGroup']>('all');
   const [team, setTeam] = useState<'all' | string>('all');
   const [sort, setSort] = useState<'rarity' | 'rating' | 'name'>('rarity');
+  const [expansion, setExpansion] = useState<{ key: string; count: number } | null>(null);
+  const filterKey = JSON.stringify([activeTab.id, query, rarity, role, team, sort]);
+  const shownCount = expansion?.key === filterKey ? expansion.count : PAGE_SIZE;
 
-  useEffect(() => {
-    setQuery('');
-    setRarity('all');
-    setRole('all');
-    setTeam('all');
-  }, [activeSetId]);
+  const currentShelfSettings=useRef<Record<string,unknown>>({});
+  currentShelfSettings.current={shelf,activeSetId,query,rarity,role,team,sort,variant,palette,expansion};
+  const shelfStorageKey=sessionKey?`fr.collection.shelves.3:${sessionKey}`:null;
+  useEffect(()=>{
+    try {
+      const row=shelfStorageKey?JSON.parse(sessionStorage.getItem(shelfStorageKey)??'null'):null;
+      const requested=initialShelf??collectionShelfFromHash(location.hash)??asCollectionShelf(row?.shelf);
+      if(rewardGallery&&requested)setShelf(requested);
+      if(row&&typeof row==='object'){
+       scrollByShelf.current=readShelfScroll(row.scrolls);
+       if(SET_TABS.some(x=>x.id===row.activeSetId))setActiveSetId(row.activeSetId);
+       if(typeof row.query==='string')setQuery(row.query.slice(0,120));
+       if(row.rarity==='all'||RARITIES.includes(row.rarity))setRarity(row.rarity);
+       if(row.role==='all'||ROLES.includes(row.role))setRole(row.role);
+       if(typeof row.team==='string')setTeam(row.team.slice(0,120));
+       if(['rarity','rating','name'].includes(row.sort))setSort(row.sort);
+       if(row.variant==='fut'||row.variant==='premium')setVariant(row.variant);
+       if(row.palette==='fut'||row.palette==='lux')setPalette(row.palette);
+       const e=row.expansion;
+       if(e&&typeof e.key==='string'&&e.key.length<=500&&Number.isInteger(e.count)&&e.count>=PAGE_SIZE&&e.count<=5000)setExpansion(e);
+      }
+    } catch { /* A blocked browser storage permission must not affect Collection. */ }
+    setShelfRestored(true);
+    function followAnchor(){
+      const requested=collectionShelfFromHash(location.hash)??asCollectionShelf(new URL(location.href).searchParams.get('shelf'));
+      if(rewardGallery&&requested)setShelf(requested);
+    }
+    window.addEventListener('hashchange',followAnchor);window.addEventListener('popstate',followAnchor);
+    return()=>{window.removeEventListener('hashchange',followAnchor);window.removeEventListener('popstate',followAnchor);};
+    // Initial restore only: new RSC data should not overwrite local edits.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[shelfStorageKey]);
+  useLayoutEffect(()=>{
+    if(!shelfRestored)return;
+    const scroller=desk.current?.closest<HTMLElement>('.panel__body');
+    if(!scroller)return;
+    scroller.scrollTop=scrollByShelf.current[shelf]??0;
+  },[shelf,shelfRestored]);
+  useEffect(()=>{
+    if(!shelfRestored||!shelfStorageKey)return;
+    const scroller=desk.current?.closest<HTMLElement>('.panel__body');
+    let t:number|undefined;
+    const flush=()=>{try{sessionStorage.setItem(shelfStorageKey,JSON.stringify({...currentShelfSettings.current,scrolls:scrollByShelf.current}));}catch{/* optional */}};
+    const onScroll=()=>{
+      if(scroller)scrollByShelf.current[activeShelf.current]=scroller.scrollTop;
+      window.clearTimeout(t);t=window.setTimeout(flush,150);
+    };
+    scroller?.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('pagehide',flush);
+    return()=>{window.clearTimeout(t);scroller?.removeEventListener('scroll',onScroll);window.removeEventListener('pagehide',flush);flush();};
+  },[shelfRestored,shelfStorageKey]);
+  function selectShelf(next:CollectionShelf,focus=false){
+    if(!rewardGallery||revealActive)return;
+    const scroller=desk.current?.closest<HTMLElement>('.panel__body');
+    if(scroller)scrollByShelf.current[shelf]=scroller.scrollTop;
+    setShelf(next);
+    if(focus)sectionButtons.current[next]?.focus({preventScroll:true});
+    const url=new URL(location.href);
+    url.searchParams.set('shelf',next);
+    if(collectionShelfFromHash(url.hash))url.hash='';
+    window.history.replaceState(null,'',url);
+  }
+  function shelfKey(event:KeyboardEvent<HTMLButtonElement>,current:CollectionShelf){
+    const i=collectionShelves.indexOf(current);
+    const next=event.key==='Home'?0:event.key==='End'?2:
+      event.key==='ArrowRight'?(i+1)%3:event.key==='ArrowLeft'?(i+2)%3:-1;
+    if(next<0)return;
+    event.preventDefault();selectShelf(collectionShelves[next]!,true);
+  }
+
 
   const poolComplete = activeProgress.total > 0 && activeProgress.owned >= activeProgress.total;
   const percent = pct(activeProgress.owned, activeProgress.total);
@@ -207,22 +315,34 @@ export function CollectionClient({ packs, cards, progresses }: Props) {
   const hasActiveFilters = query.trim() !== '' || rarity !== 'all' || role !== 'all' || team !== 'all';
 
   const open = (grant: PackGrantView) => {
-    if (pending || preopen || revealQueue.length > 0 || revealComplete) return;
+    if (packFlow.current || pending || preopen || revealQueue.length > 0 || revealComplete) return;
+    // Owner starts inside the genuine gesture, before the existing intro cue.
+    // The same lease survives every card and only releases at the last exit.
+    const flow: { release: () => void; stopIntro?: () => void } = { release: acquirePackAudio() };
+    packFlow.current = flow;
+    const abort = () => {
+      if (packFlow.current !== flow) return;
+      packFlow.current = null;
+      flow.stopIntro?.();
+      flow.release();
+    };
     const tab = SET_TABS.find((t) => t.id === grant.setId) ?? activeTab;
     setError(null);
     setOpeningId(grant.id);
     setPreopenImgError(false);
     setPreopen(tab);
-    preloadRevealSfx();
-    playRevealStart();
+    try { preloadRevealSfx(); flow.stopIntro = playRevealStart(); }
+    catch { /* Audio availability never blocks the authorized pack action. */ }
     const started = Date.now();
     startTransition(async () => {
       try {
         const res = await openPackAction(grant.id);
         const wait = Math.max(0, 1800 - (Date.now() - started));
         if (wait) await new Promise((r) => setTimeout(r, wait));
+        if (packFlow.current !== flow) return; // Left the route; do not resurrect a detached scene.
         setOpeningId(null);
         if (!res.ok) {
+          abort();
           setPreopen(null);
           setError(res.message);
           return;
@@ -240,6 +360,8 @@ export function CollectionClient({ packs, cards, progresses }: Props) {
         }
         setPreopen(null);
       } catch {
+        if (packFlow.current !== flow) return;
+        abort();
         setOpeningId(null);
         setPreopen(null);
         setError('Не удалось открыть пак. Попробуйте ещё раз.');
@@ -262,14 +384,27 @@ export function CollectionClient({ packs, cards, progresses }: Props) {
     setRevealQueue([]);
     setRevealIndex(0);
     setRevealComplete(false);
+    const flow = packFlow.current;
+    packFlow.current = null;
+    flow?.stopIntro?.();
+    flow?.release();
     window.dispatchEvent(new Event('cards:packs-changed'));
     router.refresh();
   };
 
   const currentRevealCard = revealQueue[revealIndex] ?? null;
+  const [featuredPack, ...storedPacks] = activePacks;
 
   return (
-    <div className="collection">
+    <div ref={desk} className={styles.desk} data-collection-desk>
+      {rewardGallery&&<nav role="tablist" aria-label="Разделы Коллекции" className={styles.shelves}>
+        {collectionShelves.map((section,index)=><button type="button" role="tab" id={`collection-tab-${section}`} key={section}
+         aria-selected={section===shelf} aria-controls={section==='cards'?'collection-cards':'collection-rewards'}
+         tabIndex={section===shelf?0:-1} ref={node=>{sectionButtons.current[section]=node;}}
+         onClick={()=>selectShelf(section)} onKeyDown={event=>shelfKey(event,section)}>
+          <span aria-hidden="true" className={styles.shelfIndex}>0{index+1}</span> <span>{sectionLabels[section]}</span>
+        </button>)}
+      </nav>}
       {preopen && (
         <div className="pack-preopen" aria-live="polite" aria-label="Подготовка к открытию пака">
           <div className="pack-preopen__bg" />
@@ -312,217 +447,164 @@ export function CollectionClient({ packs, cards, progresses }: Props) {
         </div>
       )}
 
-      {availableTabs.length > 1 && (
-        <div className="set-tabs" role="tablist" aria-label="Наборы карточек">
-          {availableTabs.map((tab) => {
+      <div className={styles.cardsPane} role="tabpanel" id="collection-cards" aria-labelledby={rewardGallery?'collection-tab-cards':undefined} hidden={shelf!=='cards'}>
+      <div className={styles.showcase}>
+      <section className={styles.hero} aria-label="Обычные паки" data-has-pack={!!featuredPack}>
+        {featuredPack && <div className={styles.heroArt} aria-hidden="true">
+          <Image
+            src={`/packs/${activeTab.kind}-pack.png`}
+            alt="" width={300} height={390} sizes="(max-width: 620px) 140px, 250px"
+          />
+        </div>}
+        <div className={styles.heroContent}>
+          <div className={styles.kicker}>{featuredPack ? `Невскрытых паков · ${activePacks.length}` : 'Паки игрока'}</div>
+          <h2>{featuredPack ? featuredPack.packTitle : 'Невскрытых паков нет'}</h2>
+          <p>{poolComplete
+            ? 'Набор собран. Пак не даст новую карточку: дубли не выдаются.'
+            : featuredPack
+              ? activeTab.packSubtitle
+              : 'Пак можно получить за игровой день, на клетке «Пак на выбор» или от админа.'}</p>
+          {featuredPack && <div className={styles.heroActions}>
+            <button type="button" className={styles.primary} disabled={pending || revealActive} onClick={() => open(featuredPack)}>
+              <DeskMark kind={activeTab.kind} />{pending && openingId === featuredPack.id ? 'Открываем…' : 'Открыть пак'}
+            </button>
+            <span className={styles.packSource}>{PACK_SOURCE[featuredPack.source]}</span>
+          </div>}
+        </div>
+      </section>
+
+      {storedPacks.length > 0 && <details className={styles.disclosure}>
+        <summary>Остальные невскрытые паки <span>{storedPacks.length}</span></summary>
+        <ul className={styles.packList}>
+          {storedPacks.map(pack => <li key={pack.id}>
+            <DeskMark kind={activeTab.kind} />
+            <div><strong>{pack.packTitle}</strong><small>{PACK_SOURCE[pack.source]}</small></div>
+            <button type="button" className={styles.subtle} disabled={pending || revealActive}
+              aria-label={`Открыть пак: ${pack.packTitle}`} onClick={() => open(pack)}>
+              {pending && openingId === pack.id ? 'Открываем…' : 'Открыть'}
+            </button>
+          </li>)}
+        </ul>
+      </details>}
+
+      </div>
+
+      <div className={styles.catalogHead}>
+        <div className={styles.sets} role="group" aria-label="Наборы карточек">
+          {(availableTabs.length > 0 ? availableTabs : [activeTab]).map(tab => {
             const prog = progressBySet.get(tab.id) ?? emptyProgress(tab.id);
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={tab.id === activeTab.id}
-                className={`set-tab${tab.id === activeTab.id ? ' set-tab--active' : ''}`}
-                onClick={() => setActiveSetId(tab.id)}
-              >
-                <span className="set-tab__title">{tab.title}</span>
-                <span className="set-tab__meta">{prog.owned}/{prog.total}</span>
-              </button>
-            );
+            return <button key={tab.id} type="button" aria-pressed={tab.id === activeTab.id} onClick={() => {if(tab.id!==activeTab.id){setActiveSetId(tab.id);resetFilters();}}}>
+              <DeskMark kind={tab.kind} /><strong>{tab.title}</strong><span>{prog.owned}/{prog.total}</span>
+            </button>;
           })}
         </div>
-      )}
-
-      <section className="section">
-        <div className="section__head">
-          <div>
-            <h2 className="section__title">Паки — {activeTab.title}</h2>
-            <p className="section__sub">{activeTab.packSubtitle}</p>
+        <div className={styles.progress}>
+          <span>Прогресс <strong>{percent}%</strong></span>
+          <div role="progressbar" aria-label="Прогресс коллекции" aria-valuenow={percent} aria-valuetext={`${activeProgress.owned} из ${activeProgress.total}`}>
+            <div style={{ width: `${percent}%` }} />
           </div>
         </div>
-        {activePacks.length === 0 ? (
-          <div className="soft-note">
-            {poolComplete
-              ? 'Невскрытых паков нет. Коллекция этого набора полностью собрана — новые карточки больше не выпадают.'
-              : 'Невскрытых паков нет. Пак можно получить за игровой день, на клетке «Пак на выбор» или от админа.'}
-          </div>
-        ) : (
-          <div className="packs">
-            {activePacks.map((pack) => (
-              <div key={pack.id} className="pack-row">
-                <div className="pack-row__icon" aria-hidden="true">🎴</div>
-                <div className="pack-row__main">
-                  <div className="pack-row__title">{pack.packTitle}</div>
-                  <div className="pack-row__meta">
-                    Источник: {pack.source === 'admin' ? 'админ' : pack.source === 'matchday' ? 'игровой день' : 'клетка'}
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className="btn btn--sm btn--primary"
-                  disabled={pending}
-                  onClick={() => open(pack)}
-                >
-                  {pending && openingId === pack.id ? 'Открываем…' : 'Открыть'}
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
-        {poolComplete && activePacks.length > 0 && (
-          <div className="soft-note soft-note--warn" style={{ marginTop: 10 }}>
-            Пул этого набора собран. Открытие пака не даст новую карточку (дубли не выдаются).
-          </div>
-        )}
-      </section>
+      </div>
 
-      <section className="section">
-        <div className="section__head">
-          <div>
-            <h2 className="section__title">Коллекция — {activeTab.title}</h2>
-            <p className="section__sub">Прогресс и поиск по вашим карточкам.</p>
-          </div>
-          <div className="progress-pill" aria-label="Прогресс коллекции">
-            <span className="progress-pill__nums">{activeProgress.owned} / {activeProgress.total}</span>
-            <span className="progress-pill__pct">{percent}%</span>
-          </div>
+      <section className={styles.catalog} aria-label={`Карточки · ${activeTab.title}`}>
+        <div className={styles.filters}>
+          <label className={styles.search}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" />
+            </svg>
+            <input type="search" aria-label="Поиск по коллекции" value={query} onChange={event => setQuery(event.target.value)} placeholder={activeTab.searchPlaceholder} />
+          </label>
+          <label className={styles.field}>
+            <span>Редкость</span>
+            <select value={rarity} onChange={event => setRarity(event.target.value as typeof rarity)}>
+              <option value="all">Все редкости</option>
+              {RARITIES.map(r => <option key={r} value={r}>{RARITY_LABEL_RU[r]}</option>)}
+            </select>
+          </label>
+          <label className={styles.field}>
+            <span>Позиция</span>
+            <select value={role} onChange={event => setRole(event.target.value as typeof role)}>
+              <option value="all">Все позиции</option>
+              {ROLES.map(r => <option key={r} value={r}>{ROLE_TITLE_RU[r]}</option>)}
+            </select>
+          </label>
+          <label className={styles.field}>
+            <span>{activeTab.teamFilterLabel}</span>
+            <select value={team} onChange={event => setTeam(event.target.value)}>
+              <option value="all">{activeTab.teamFilterAll}</option>
+              {teams.map(t => <option key={t} value={t}>{t}</option>)}
+            </select>
+          </label>
         </div>
-
-        <div className="progress-wrap">
-          <div className="progress" role="progressbar" aria-valuenow={activeProgress.owned} aria-valuemin={0} aria-valuemax={activeProgress.total}>
-            <div className="progress__bar" style={{ width: `${percent}%` }} />
-          </div>
-          <div className="rarity-stats">
-            {RARITIES.map((r) => {
-              const s = activeProgress.byRarity[r];
-              return (
-                <div key={r} className="rarity-stat" data-rarity={r}>
-                  <span className="rarity-stat__dot" aria-hidden="true" />
-                  <span className="rarity-stat__label">{RARITY_LABEL_RU[r]}</span>
-                  <span className="rarity-stat__value">{s.owned}/{s.total}</span>
-                </div>
-              );
-            })}
-          </div>
-          {poolComplete && (
-            <div className="soft-note soft-note--ok" style={{ marginTop: 10 }}>
-              Коллекция этого набора собрана — новых карточек без дублей больше нет.
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="filters-panel">
-          <div className="filters-top">
-            <label className="search" aria-label="Поиск по коллекции">
-              <span className="search__icon" aria-hidden="true">⌕</span>
-              <input
-                className="search__input"
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={activeTab.searchPlaceholder}
-              />
-            </label>
-            <div className="filters-top__right">
-              <label className="mini-select">
-                <span>Сортировка</span>
-                <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
-                  <option value="rarity">Редкость → рейтинг</option>
-                  <option value="rating">Рейтинг</option>
-                  <option value="name">Имя</option>
+        <div className={styles.catalogTools}>
+          <label className={styles.sort}>
+            <span>Сортировка</span>
+            <select value={sort} onChange={event => setSort(event.target.value as typeof sort)}>
+              <option value="rarity">Редкость → рейтинг</option>
+              <option value="rating">Рейтинг</option>
+              <option value="name">Имя</option>
+            </select>
+          </label>
+          <details className={styles.popover}>
+            <summary>Вид карточек</summary>
+            <div className={styles.settings}>
+              <label className={styles.field}>
+                <span>Стиль</span>
+                <select value={variant} onChange={event => setVariant(event.target.value as FutCardVariant)}>
+                  <option value="fut">Классический FUT</option>
+                  <option value="premium">Премиум-тёмный</option>
                 </select>
               </label>
-              <label className="mini-select">
-                <span>{activeTab.teamFilterLabel}</span>
-                <select value={team} onChange={(e) => setTeam(e.target.value)}>
-                  <option value="all">{activeTab.teamFilterAll}</option>
-                  {teams.map((t) => <option key={t} value={t}>{t}</option>)}
+              <label className={styles.field}>
+                <span>Палитра</span>
+                <select value={palette} onChange={event => setPalette(event.target.value as FutCardPalette)}>
+                  <option value="fut">FUT-градиенты</option>
+                  <option value="lux">Тёмный люкс</option>
                 </select>
               </label>
             </div>
-          </div>
-
-          <div className="filter-group">
-            <div className="filter-group__label">Редкость</div>
-            <div className="pills" role="group" aria-label="Фильтр по редкости">
-              <button type="button" className={`pill${rarity === 'all' ? ' pill--active' : ''}`} onClick={() => setRarity('all')}>Все</button>
-              {RARITIES.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  className={`pill pill--${r}${rarity === r ? ' pill--active' : ''}`}
-                  onClick={() => setRarity(r)}
-                >
-                  {RARITY_LABEL_RU[r]}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="filter-group">
-            <div className="filter-group__label">Позиция</div>
-            <div className="pills" role="group" aria-label="Фильтр по позиции">
-              <button type="button" className={`pill${role === 'all' ? ' pill--active' : ''}`} onClick={() => setRole('all')}>Все</button>
-              {ROLES.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  className={`pill${role === r ? ' pill--active' : ''}`}
-                  onClick={() => setRole(r)}
-                >
-                  {ROLE_TITLE_RU[r]}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="filters-foot">
-            <span className="filters-foot__count">Показано: <strong>{visibleCards.length}</strong> из {activeCardsAll.length}</span>
-            {hasActiveFilters && (
-              <button type="button" className="btn btn--sm" onClick={resetFilters}>Сбросить</button>
-            )}
-          </div>
+          </details>
+          <details className={styles.popover}>
+            <summary>Прогресс по редкостям</summary>
+            <dl className={styles.rarityList}>
+              {RARITIES.map(r => <div key={r} data-rarity={r}>
+                <dt>{RARITY_LABEL_RU[r]}</dt><dd>{activeProgress.byRarity[r].owned}/{activeProgress.byRarity[r].total}</dd>
+              </div>)}
+            </dl>
+          </details>
         </div>
-
-        <details className="style-details">
-          <summary>Вид карточек (стиль и палитра)</summary>
-          <div className="style-details__body">
-            <label className="mini-select">
-              <span>Стиль</span>
-              <select value={variant} onChange={(e) => setVariant(e.target.value as FutCardVariant)}>
-                <option value="fut">Классический FUT</option>
-                <option value="premium">Премиум-тёмный</option>
-              </select>
-            </label>
-            <label className="mini-select">
-              <span>Палитра</span>
-              <select value={palette} onChange={(e) => setPalette(e.target.value as FutCardPalette)}>
-                <option value="fut">FUT-градиенты</option>
-                <option value="lux">Тёмный люкс</option>
-              </select>
-            </label>
-          </div>
-        </details>
-
+        <div className={styles.collectionStatus}>
+          <span aria-live="polite">Показано: <strong>{Math.min(visibleCards.length, shownCount)}</strong> из {visibleCards.length}{hasActiveFilters ? ` · всего в наборе ${activeCardsAll.length}` : ''}</span>
+          {hasActiveFilters && <button type="button" className={styles.subtle} onClick={resetFilters}>Сбросить фильтры</button>}
+          {poolComplete && <span className={styles.complete}>Набор собран</span>}
+        </div>
         {activeCardsAll.length === 0 ? (
-          <div className="empty">
-            <p>В вашей коллекции пока нет карточек этого набора. Откройте пак, чтобы получить первую карточку.</p>
+          <div className={styles.empty}>
+            <DeskMark kind={activeTab.kind} /><h3>Первая карточка ещё впереди</h3>
+            <p>Откройте пак, чтобы начать собирать этот набор.</p>
           </div>
         ) : visibleCards.length > 0 ? (
-          <div className="cards-grid">
-            {visibleCards.map((card) => (
-              <CardTile key={card.instanceId} card={card} variant={variant} palette={palette} />
-            ))}
-          </div>
+          <ul className={styles.gallery}>
+            {visibleCards.slice(0, shownCount).map(card => <li key={card.instanceId} className={styles.shelf} data-card-rarity={card.rarity}>
+              <CardTile card={card} variant={variant} palette={palette} />
+            </li>)}
+          </ul>
         ) : (
-          <div className="empty">
-            <p>По выбранным фильтрам ничего не найдено.</p>
-            <button type="button" className="btn btn--sm" onClick={resetFilters}>Сбросить фильтры</button>
+          <div className={styles.empty}><h3>Карточки не найдены</h3><p>Попробуйте изменить запрос или сбросить фильтры.</p>
+            <button type="button" className={styles.subtle} onClick={resetFilters}>Сбросить фильтры</button>
           </div>
         )}
+        {shownCount < visibleCards.length && <div className={styles.more}>
+          <button type="button" className={styles.subtle} onClick={() => setExpansion({ key: filterKey, count: shownCount + PAGE_SIZE })}>
+            Показать ещё {Math.min(PAGE_SIZE, visibleCards.length - shownCount)}
+          </button>
+        </div>}
       </section>
+
+      </div>
+      {rewardGallery && <section id="collection-rewards" role="tabpanel" className={styles.rewards} aria-labelledby={`collection-tab-${shelf==='history'?'history':'rewards'}`} hidden={shelf==='cards'} tabIndex={-1}>
+        <RewardGalleryNavigation.Provider value={rewardNavigation}>{rewardGallery}</RewardGalleryNavigation.Provider>
+      </section>}
 
       {(currentRevealCard || revealComplete) && (
         <PackOpenReveal
@@ -540,131 +622,11 @@ export function CollectionClient({ packs, cards, progresses }: Props) {
       )}
 
       <style jsx>{`
-        .collection { display: grid; gap: 16px; }
-        .set-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-        .set-tab {
-          appearance: none; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04);
-          color: var(--text-dim, #e8e2d8); padding: 10px 14px; border-radius: 12px; cursor: pointer;
-          display: inline-flex; align-items: center; gap: 10px; font-weight: 800;
-        }
-        .set-tab--active {
-          color: #0b1114; background: linear-gradient(180deg, #e9f7b5, #c8f25a); border-color: rgba(200,242,90,0.7);
-        }
-        .set-tab__title { font-size: 14px; }
-        .set-tab__meta { font-size: 12px; opacity: 0.85; font-variant-numeric: tabular-nums; }
         .reveal-counter {
           position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 90;
           padding: 6px 12px; border-radius: 999px; background: rgba(10,14,18,0.85); color: #fff;
           border: 1px solid rgba(255,255,255,0.18); font-size: 12px; font-weight: 800; letter-spacing: .04em;
           backdrop-filter: blur(6px);
-        }
-        .section {
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.10);
-          border-radius: 16px;
-          padding: 16px;
-        }
-        .section__head {
-          display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px;
-        }
-        .section__title { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 800; color: #fff; }
-        .section__sub { margin: 4px 0 0; font-size: 13px; color: var(--text-faint, #cfc6b8); }
-        .soft-note {
-          padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.45;
-          color: var(--text-dim, #e8e2d8); background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.08);
-        }
-        .soft-note--ok { border-color: rgba(200,242,90,0.22); background: rgba(200,242,90,0.06); }
-        .soft-note--warn { border-color: rgba(255,204,128,0.22); background: rgba(255,204,128,0.06); }
-        .packs { display: grid; gap: 8px; }
-        .pack-row {
-          display: flex; align-items: center; gap: 12px; padding: 10px 12px;
-          border-radius: 12px; background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.08);
-        }
-        .pack-row__icon { font-size: 22px; line-height: 1; }
-        .pack-row__main { flex: 1; min-width: 0; }
-        .pack-row__title { font-weight: 800; color: #fff; }
-        .pack-row__meta { font-size: 12px; color: var(--text-faint, #cfc6b8); margin-top: 2px; }
-        .progress-pill {
-          display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px;
-          border-radius: 999px; background: rgba(255,255,255,0.05);
-          border: 1px solid rgba(255,255,255,0.10); font-variant-numeric: tabular-nums;
-        }
-        .progress-pill__nums { font-weight: 800; color: #fff; }
-        .progress-pill__pct { font-size: 13px; font-weight: 700; color: var(--lime, #c8f25a); }
-        .progress-wrap { display: grid; gap: 10px; }
-        .progress { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
-        .progress__bar { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--lime, #c8f25a), #ffe08a); transition: width 300ms ease; }
-        .rarity-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-        .rarity-stat {
-          display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
-          background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10);
-          font-size: 12px; font-variant-numeric: tabular-nums;
-        }
-        .rarity-stat__dot { width: 8px; height: 8px; border-radius: 50%; background: #aab4c0; }
-        .rarity-stat[data-rarity='common'] .rarity-stat__dot { background: #b9a070; }
-        .rarity-stat[data-rarity='rare'] .rarity-stat__dot { background: #6ec8ff; }
-        .rarity-stat[data-rarity='epic'] .rarity-stat__dot { background: #d7a8ff; }
-        .rarity-stat[data-rarity='legend'] .rarity-stat__dot { background: #ffd978; box-shadow: 0 0 8px rgba(255,217,120,0.5); }
-        .rarity-stat__label { color: var(--text-dim, #e8e2d8); font-weight: 600; }
-        .rarity-stat__value { color: #fff; font-weight: 800; }
-        .filters-panel {
-          display: grid; gap: 14px; padding: 14px; border-radius: 14px;
-          background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
-          margin-bottom: 14px;
-        }
-        .filters-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
-        .filters-top__right { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
-        .search {
-          flex: 1 1 260px; display: flex; align-items: center; gap: 8px; min-width: 220px;
-          padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,0.18);
-          border: 1px solid rgba(255,255,255,0.10);
-        }
-        .search:focus-within { border-color: rgba(200,242,90,0.35); box-shadow: 0 0 0 3px rgba(200,242,90,0.08); }
-        .search__icon { color: var(--text-faint, #cfc6b8); font-size: 16px; }
-        .search__input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #fff; font-size: 14px; }
-        .search__input::placeholder { color: rgba(255,255,255,0.38); }
-        .mini-select { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--text-faint, #cfc6b8); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-        .mini-select select {
-          appearance: none; background: rgba(0,0,0,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.12);
-          border-radius: 10px; padding: 8px 10px; font-size: 13px; font-weight: 600; min-width: 160px;
-        }
-        .mini-select select:focus { outline: none; border-color: rgba(200,242,90,0.35); }
-        .filter-group { display: grid; gap: 8px; }
-        .filter-group__label { font-size: 12px; font-weight: 700; color: var(--text-dim, #e8e2d8); }
-        .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-        .pill {
-          appearance: none; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03);
-          color: var(--text-dim, #e8e2d8); padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
-          cursor: pointer; transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
-        }
-        .pill:hover { background: rgba(255,255,255,0.07); color: #fff; }
-        .pill--active { color: #0b1114; background: linear-gradient(180deg, #e9f7b5, #c8f25a); border-color: rgba(200,242,90,0.7); box-shadow: 0 6px 18px rgba(200,242,90,0.18); }
-        .pill--common.pill--active { background: linear-gradient(180deg, #efe1c2, #c9b07a); border-color: rgba(201,176,122,0.7); }
-        .pill--rare.pill--active { background: linear-gradient(180deg, #dff3ff, #8fd8ff); border-color: rgba(143,216,255,0.7); }
-        .pill--epic.pill--active { background: linear-gradient(180deg, #f2e2ff, #d8b0ff); border-color: rgba(216,176,255,0.7); }
-        .pill--legend.pill--active { background: linear-gradient(180deg, #fff2c6, #ffd978); border-color: rgba(255,217,120,0.8); }
-        .filters-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.06); }
-        .filters-foot__count { font-size: 13px; color: var(--text-faint, #cfc6b8); }
-        .filters-foot__count strong { color: #fff; }
-        .style-details { margin-bottom: 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); }
-        .style-details summary { cursor: pointer; padding: 10px 12px; font-size: 13px; font-weight: 700; color: var(--text-dim, #e8e2d8); list-style: none; }
-        .style-details summary::-webkit-details-marker { display: none; }
-        .style-details__body { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 12px 12px; }
-        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(204px, 1fr)); gap: 18px; align-items: start; justify-items: center; }
-        .empty { display: grid; justify-items: start; gap: 10px; padding: 18px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.14); color: var(--text-dim, #e8e2d8); }
-        .empty p { margin: 0; }
-        @media (max-width: 720px) {
-          .filters-top__right { margin-left: 0; width: 100%; }
-          .filters-top__right .mini-select { flex: 1 1 160px; }
-          .filters-top__right .mini-select select { width: 100%; min-width: 0; }
-        }
-        @media (max-width: 520px) {
-          .section { padding: 14px; }
-          .cards-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
-          .pack-row { flex-wrap: wrap; }
-          .pack-row .btn { width: 100%; }
         }
       `}</style>
     </div>

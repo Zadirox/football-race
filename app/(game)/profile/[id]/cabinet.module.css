@@ -1,0 +1,52 @@
+.cabinet{display:grid;gap:14px;color:#f2f5fa}
+.hero{isolation:isolate;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(10px,2.1vw,30px);min-height:clamp(178px,24vw,292px);padding:clamp(14px,3.8vw,48px);
+  margin:calc(-1 * clamp(11px,2.2vw,25px)) calc(-1 * clamp(11px,2.2vw,25px)) 0;
+  background:linear-gradient(90deg,#0b1426ee 0%,#0b1426c2 36%,#0b142647 65%,#0b142615),linear-gradient(0deg,#0b1426d9,transparent 55%),url('/art/winter-league/cabinet.webp') center 46% / cover no-repeat;
+  border-bottom:1px solid #e6c38a75;
+}
+.identity{max-width:570px;min-width:0}
+.nameLine{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.nameLine h2{margin:0;color:#fff0d6;text-shadow:0 2px 14px #000b;font-size:clamp(1.6rem,4vw,3.25rem);line-height:1;letter-spacing:-.036em;font-weight:780;overflow-wrap:anywhere;min-width:0}
+.rank{display:flex;align-items:center;gap:7px;line-height:1.15;color:#fad47f;font-size:clamp(.86rem,1.9vw,1.37rem);font-weight:750;margin:8px 0 11px;text-shadow:0 2px 7px #000}
+.rank svg,.stat svg,.label svg,.favoritesTitle svg{width:24px;height:24px;color:#eccc90;flex:none}
+.track{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;font-size:.81rem;font-weight:650;color:#d9ecff}
+.track progress{width:min(230px,100%);height:11px;appearance:none;border-radius:20px;overflow:hidden;border:1px solid #a1d1f099;background:#091628;color:#75b9df;box-shadow:0 0 12px #80bee040}
+.track progress::-webkit-progress-bar{background:#091628}
+.track progress::-webkit-progress-value{background:linear-gradient(90deg,#467fae,#9be4ff)}
+.track progress::-moz-progress-bar{background:linear-gradient(90deg,#467fae,#9be4ff)}
+.lastAction{margin:5px 0 0;color:#c1d5e7;font-size:.72rem;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(230px,1.75fr);gap:0;align-items:stretch;padding:9px 10px;
+ border:1px solid #b1dbf899;border-radius:17px;background:linear-gradient(120deg,#213c5edd,#10223c 45%,#152e50);box-shadow:inset 0 0 16px #bde8fc18,0 8px 19px #020711a0;
+}
+.stat{display:flex;align-items:center;gap:9px;min-width:0;padding:5px clamp(4px,1.3vw,16px);border-inline-start:1px solid #e8c68b49}
+.stat:first-child{border:0}.stat svg{width:clamp(18px,2.75vw,39px);height:auto;aspect-ratio:1}
+.stat dl,.stock dl{margin:0;min-width:0}.stat dt,.stock dt{color:#d8e6f4;font-size:clamp(.59rem,1.1vw,.79rem);text-transform:uppercase;letter-spacing:.07em;font-weight:800}
+.stat dd{margin:2px 0 0;color:#faecd0;font:700 clamp(1.08rem,3vw,2.65rem)/1 Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat:first-child dd{color:#f3cc82}.stat:nth-child(2) dd{color:#a5e5ff}
+.stat small{display:block;color:#bbcfe2;font-size:.66rem;line-height:1.25;margin-top:3px}
+.stock{display:grid;align-content:center;min-width:0;padding:5px 8px 5px 13px;border-inline-start:1px solid #e8c68b49}
+.stock dd{margin:2px 0 0}
+.cases{display:grid;grid-template-columns:1fr 1.18fr;gap:13px;align-items:stretch}
+.case{min-width:0;overflow:hidden;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;border:1px solid #d5b17ab5;border-radius:16px;background:radial-gradient(ellipse at 49% 58%,#274a73,#132541 70%,#102139);box-shadow:inset 0 0 25px #070d21,0 5px 16px #0006;}
+.label{display:flex;align-items:center;gap:9px;margin:0;padding:10px 15px;color:#faeace;line-height:1.13;font-size:1.15rem;border-bottom:1px solid #d4b98179;background:#142743da}
+.artRack{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(77px,1fr));gap:7px;margin:0;padding:13px 10px 10px;list-style:none}
+.artRack li{display:grid;justify-items:center;gap:5px;padding:3px 4px;min-width:0;text-align:center;color:#e9dfc9;font-size:.72rem;overflow-wrap:anywhere}
+.artRack img{display:block;width:min(100%,108px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 6px 6px #050c20ed)}
+.empty{display:grid;place-items:center;min-height:97px;margin:0;padding:17px;text-align:center;color:#d4e5f4;font-size:.83rem}
+.caseFoot{padding:9px 12px;display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;border-top:1px solid #94b5d03b;background:#10213ae8;color:#d1e4f4;font-size:.72rem}
+.favorites{display:flex;align-items:center;gap:7px 17px;flex-wrap:wrap;padding:9px 14px;border:1px solid #d2b380a0;border-radius:12px;background:#10213ce8;min-width:0}
+.favoritesTitle{display:flex;align-items:center;gap:6px;color:#e9c78e;margin:0;font-size:.94rem}
+.favorites dl{display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px;margin:0;min-width:0}
+.favorites dl div{display:flex;align-items:baseline;gap:5px;max-width:100%;flex-wrap:wrap}
+.favorites dd,.favorites dt{margin:0;overflow-wrap:anywhere;font-size:.79rem}
+.favorites dt{color:#b4cadf}.favorites dd{color:#f4eee1;font-weight:730}
+.favoritesEdit{margin-left:auto}
+.favoritesEdit>div{margin-top:0!important}
+.extra{display:grid;gap:10px;margin-top:3px}
+.extra h2{color:#eed9ae;margin:3px 0 0}
+.extra .contentCard{border:1px solid #a7c7e057;border-radius:13px;padding:12px 14px;background:#142640e8}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:9px}
+.badgeRow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;padding:8px 9px;border:1px solid #adc8df42;border-radius:10px;background:#0e1e34}
+.badgeRow img{object-fit:contain}.badgeRow h3{margin:0;color:#faeccf;overflow-wrap:anywhere}.badgeRow p{margin:2px 0 0;color:#c6d9ea;font-size:.76rem}
+@media(max-width:850px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stock{grid-column:1/-1;border:0;border-top:1px solid #e8c68b49;margin-top:8px;padding:7px 0 1px}.stock dd{max-width:400px}.stock dt{margin-left:4px}}
+@media(max-width:620px){.cabinet{gap:9px}.hero{gap:12px;padding:16px 10px;min-height:152px;background-position:60% 48%}.nameLine{gap:5px}.nameLine h2{font-size:clamp(1.3rem,7vw,2rem)}.rank{margin:7px 0;font-size:.91rem}.rank svg{width:17px;height:17px}.track{gap:3px;font-size:.72rem}.track progress{height:8px;width:100%}.stats{padding:5px}.stat{gap:5px;padding:3px 4px}.stat svg{display:none}.stat dt,.stock dt{font-size:.54rem}.stat dd{font-size:1.04rem}.stat small{font-size:.59rem}.cases{grid-template-columns:1fr;gap:9px}.artRack{grid-template-columns:repeat(auto-fit,minmax(68px,1fr));padding-top:7px}.favorites{padding:8px 10px}.favoritesEdit{margin-left:0;width:100%}}

@@ -13,9 +13,10 @@ import type { TransactionSql } from 'postgres';
 import { db } from '@/lib/db';
 import { hasDatabase } from '@/lib/env';
 import { isAppError } from '@/lib/errors';
-import { applyLocker, applyVar, makePlayer, moveBy } from '@/lib/game/engine';
+import { applyLocker, applyVar, moveBy } from '@/lib/game/engine';
 import { expiryDecision, expiryLog, isExpirableKind, type ExpiryDecision } from '@/lib/game/pending-expiry';
 import { applyTacticsChoice } from '@/lib/game/roll';
+import { resolveSecondChance } from '@/lib/repo/tactical-applications';
 import {
   closePending,
   lockAnyPending,
@@ -23,6 +24,7 @@ import {
   logActivity,
   moveAndResolve,
   persistState,
+  playerState,
   type PendingRow,
   type PlayerContext,
 } from '@/lib/repo/game-tx';
@@ -50,7 +52,7 @@ export async function applyExpiryDecision(
   ctx: PlayerContext,
   decision: ExpiryDecision,
 ): Promise<void> {
-  const state = makePlayer(ctx.position, ctx.effects);
+  const state = playerState(ctx);
 
   switch (decision.kind) {
     case 'var': {
@@ -76,7 +78,7 @@ export async function applyExpiryDecision(
     }
 
     case 'last_minute': {
-      const next = moveBy(makePlayer(ctx.position, ctx.effects), decision.currentReward);
+      const next = moveBy(playerState(ctx), decision.currentReward);
       await persistState(tx, ctx, next);
       await logActivity(
         tx,
@@ -115,6 +117,11 @@ export async function applyExpiryDecision(
            where id = ${pending.event_id}
         `;
       }
+      return;
+    }
+
+    case 'second_chance': {
+      await resolveSecondChance(tx, { pending, ctx, choice: 'keep', now: new Date(), source: 'timeout' });
       return;
     }
 

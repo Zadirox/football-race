@@ -1,0 +1,44 @@
+/* FINAL MASTER RUNTIME: original resident dialogue, hosted only inside the winter HUD. */
+.resident-relay.resident-dialogue{
+ position:absolute;z-index:8;isolation:isolate;left:13px;bottom:40px;width:min(483px,calc(100% - 28px));min-height:135px;
+ display:grid;grid-template-columns:125px minmax(0,1fr);align-content:stretch;overflow:hidden;color:#f5ede0;
+ font:400 16px/normal 'FR Golos Text',system-ui,sans-serif;pointer-events:none;background:#111b24;
+ clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,8px 100%,0 calc(100% - 8px));
+ animation:resident-chamber .28s cubic-bezier(.15,.83,.3,1) both;
+}
+.resident-dialogue::after{content:"";position:absolute;inset:0;border:1px solid #aeb8b46b;border-inline-start:2px solid var(--resident-accent);pointer-events:none;z-index:2}
+.resident-portrait{position:relative;min-width:0;min-height:100%;isolation:isolate;overflow:hidden;background:var(--resident-ink)}
+.resident-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--resident-crop)}
+.resident-portrait-current{animation:resident-portrait-swap .23s ease-out both}
+.resident-portrait span{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 71%,#111b24 100%)}
+.resident-dialogue-copy{padding:10px 12px 9px 7px;min-width:0;align-content:start}
+.resident-scene-label{color:#ced9d7;font:690 .59rem/1.25 'FR Golos Text',system-ui,sans-serif;letter-spacing:.065em;text-transform:uppercase;overflow-wrap:anywhere}
+.resident-scene-label i{display:inline-block;width:5px;height:5px;background:var(--resident-accent);rotate:45deg;margin:0 6px 1px 2px}
+.resident-scene-label b{opacity:.42;margin-inline:2px}
+.resident-identity{display:flex;flex-wrap:wrap;column-gap:9px;align-items:baseline;margin:3px 0 4px;min-width:0}
+.resident-identity strong{font:670 clamp(1.22rem,2.4vw,1.68rem)/1.07 'FR Oswald','Arial Narrow',Arial,sans-serif;color:#f5edda;letter-spacing:.002em}
+.resident-identity small{color:var(--resident-accent);font:690 .68rem/1.2 'FR Golos Text',system-ui,sans-serif}
+.resident-dialogue-line{min-height:3.8em;padding:5px 0 0;border-top:1px solid #b3b0a239;line-height:1.26;font-size:.88rem;overflow-wrap:anywhere;animation:resident-chamber .24s ease-out both}
+.resident-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%);border:0}
+.resident-debug{border:1px solid #67829b;border-radius:4px;padding:7px;line-height:1.3}
+.resident-debug select{max-width:100%;margin-inline:2px}
+@keyframes resident-chamber{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}
+@keyframes resident-portrait-swap{from{opacity:.12;transform:scale(1.015)}to{opacity:1;transform:none}}
+.resident-dialogue[data-reduced=true],.resident-dialogue[data-reduced=true] *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.resident-dialogue,.resident-dialogue *{animation:none!important}}
+@media(max-width:710px){.resident-relay.resident-dialogue{left:6px;bottom:36px;width:min(390px,calc(100% - 12px));min-height:110px;grid-template-columns:100px minmax(0,1fr)}
+ .resident-dialogue-copy{padding:7px 8px 7px 4px}.resident-scene-label{font-size:.53rem}.resident-identity strong{font-size:1.16rem}.resident-identity small{font-size:.61rem}
+ .resident-dialogue-line{min-height:3.9em;font-size:.77rem}
+}
+@media(max-width:390px){.resident-relay.resident-dialogue{grid-template-columns:86px minmax(0,1fr)}.resident-identity{column-gap:5px}.resident-dialogue-line{font-size:.73rem}}
+.resident-dialogue-copy{padding-right:40px}
+.resident-dialogue-line{margin-right:-24px}
+.resident-dialogue-close{position:absolute;z-index:3;top:3px;right:4px;width:33px;height:33px;padding:0;display:grid;place-items:center;pointer-events:auto;
+ background:#12212be5;color:#f2ecdc;border:1px solid #8eacbb76;cursor:pointer;font:520 1.18rem/1 'FR Golos Text',system-ui,sans-serif}
+.resident-dialogue-close:hover,.resident-dialogue-close:focus-visible{background:#304551}
+@media(pointer:coarse){.resident-dialogue-close{width:37px;height:37px;top:2px;right:3px}}
+.v51-parody-mark{font-size:.53rem;color:#cbd2de;letter-spacing:.06em;opacity:.82}
+
+.resident-relay.resident-dialogue:not(:has(.resident-portrait)){grid-template-columns:1fr}
+.resident-relay .resident-identity strong,.resident-relay .resident-identity small{display:inline}
+.resident-relay .resident-portrait img{display:block}

@@ -1,0 +1,61 @@
+.frame { display:flex; flex:1; min-height:0; pointer-events:none; }
+.frame :global(.panel-holder) { padding:clamp(10px,4vh,36px) 12px 12px; }
+.frame :global(.panel) {
+  width:min(440px,100%); background:#101f36; border:1px solid #d5b37b91; border-radius:17px;
+  box-shadow:0 20px 70px #02061ac2,0 0 44px #517db52a;
+}
+.frame :global(.panel__head) {
+  padding:clamp(17px,4vw,25px) clamp(17px,5vw,27px) 17px;
+  border-bottom:1px solid #dfbe8061;
+  background:linear-gradient(90deg,#112544f7 0%,#152b46df 53%,#12254055),url('/art/winter-league/garland.webp') 78% 40%/cover,#142645;
+}
+.frame :global(.panel__head)::before { content:none; }
+.frame :global(.panel__title) { margin:0;color:#ffefcd;font:800 clamp(1.7rem,6vw,2.1rem)/1.08 var(--font-display),system-ui,sans-serif; }
+.frame :global(.panel__subtitle) { color:#bcd3ec;margin:5px 0 0;font-size:.88rem;line-height:1.26; }
+.frame :global(.panel__close) {
+  background:#142943;border:1px solid #b1c8e487;border-radius:50%;box-shadow:none;color:#edf5ff;
+  min-width:38px;min-height:38px;transform:none;
+}
+.frame :global(.panel__close:hover) { background:#29466c;border-color:#d4e4f8;transform:none; }
+.frame :global(.panel__body) { padding:clamp(17px,5vw,27px); }
+.form { display:grid;gap:14px;min-width:0; }
+.field { display:grid;gap:5px;min-width:0; }
+.field label { color:#f0dcad;font-size:.85rem;font-weight:720; }
+.field input {
+  display:block;width:100%;min-height:43px;min-width:0;background:#0c1a2e;
+  border:1px solid #7796ba99;border-radius:8px;color:#f6fbff;padding:8px 11px;font-size:16px;
+  font-family:var(--font-body),system-ui,sans-serif;box-shadow:inset 0 1px 5px #0308166e;
+}
+.field input::placeholder { color:#8ca9c6;opacity:1; }
+.field input:focus { border-color:#cbe9ff;outline:2px solid #7eb7e952;outline-offset:1px; }
+.field input:-webkit-autofill { -webkit-text-fill-color:#eff7ff;box-shadow:inset 0 0 0 1000px #172a43; caret-color:#fff; }
+.passwordBox { position:relative; }
+.passwordBox input { padding-inline-end:52px; }
+.visibility {
+  display:grid;place-items:center;position:absolute;inset-block:0;inset-inline-end:0;width:44px;
+  border:0;border-inline-start:1px solid #7899bd44;border-radius:0 8px 8px 0;
+  background:#172a44;color:#c9e6ff;cursor:pointer;
+}
+.visibility:hover,.visibility[aria-pressed=true] { background:#254466;color:#ffe8b4; }
+.submit {
+  min-height:45px;padding:8px 14px;border:1px solid #f6cf84;border-radius:9px;
+  color:#251b0c;background:linear-gradient(180deg,#ffe4a8,#d4a450);font-size:1rem;font-weight:870;
+  cursor:pointer;box-shadow:inset 0 1px #fff2c2,0 4px 11px #03091588;
+}
+.submit:hover:not(:disabled) { background:#ffe9bc; }
+.submit:disabled { opacity:.63;cursor:default; }
+.visibility:focus-visible,.submit:focus-visible,.frame :global(.panel__close:focus-visible) { outline:2px solid #caecff;outline-offset:2px; }
+.error,.hint { font-size:.86rem;line-height:1.3;margin:0;color:#cbdbef; }
+.error { border-radius:7px;border:1px solid #e8a4866d;padding:8px 10px;color:#ffdfc5;background:#3c2330; }
+
+/* Same approved auth styling: all invitation status screens and account creation. */
+.inviteFrame {
+  position:fixed;inset:0;display:grid;align-content:center;justify-items:center;overflow:auto;pointer-events:auto;
+  background:linear-gradient(180deg,#0b172be0,#091327f5),url('/art/winter-league/cabinet.webp') center/cover,#0b172b;
+}
+.inviteFrame :global(.panel-holder) { width:min(580px,100%);height:auto;padding:16px 12px; }
+.inviteFrame :global(.panel) { width:100%;max-height:calc(100dvh - 32px); }
+.inviteFrame :global(.panel__body) { overflow:auto; }
+.inviteFrame :global(.notice) { color:#e7edf7;border:1px solid #9ab4d17c;background:#142b45;box-shadow:none;border-radius:8px; }
+.inviteFrame :global(.input) { color:#f2f8ff;background:#0c1a2e;border:1px solid #94add087;box-shadow:none;border-radius:8px; }
+.inviteFrame :global(.btn--primary) { color:#251b0c;background:linear-gradient(180deg,#ffe4a8,#d4a450);border:1px solid #f6cf84;border-radius:8px;box-shadow:none; }

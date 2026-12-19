@@ -1,12 +1,34 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { winterStoryRoomFree } from '@/lib/ui/winter-story-room';
+import { WinterPassCounter, WinterPassStory } from './WinterPassStory';
+import { RollOutcomeToast } from './RollOutcomeToast';
+import { KUBYCH_EMPTY } from '@/lib/game/kubych-dialogues';
+
+import { createRollKey, parseUncertainRoll, type RollRequest } from '@/lib/roll-request';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { RewardJourney, type RewardJourneyHandle } from '@/components/winter-chests/RewardJourney';
 import { MapScene } from '@/components/map/MapScene';
+import { MapChapterNavigation } from '@/components/map/MapChapterNavigation';
+import { MapCommentator } from '@/components/map/MapCommentator';
+import { MapUnavailableAction, MapUtilityDock } from '@/components/map/MapUtilityDock';
+import { MapAtlasOverlay, useMapAtlas } from '@/components/map/MapAtlasOverlay';
+import dynamic from 'next/dynamic';
+import { LARGE_SEASON_ROUTE, LEGACY_ROUTE, WINTER_CHAPTER } from '@/lib/game/season-route';
+import { winterCellPoint, winterPath } from '@/lib/game/winter-map-layout';
 import { MapBoard, PlayerBadge, avatarColor, effectSummary } from '@/components/map/MapBoard';
 import { usePanZoom } from '@/components/map/usePanZoom';
-import { usePlayerWalk } from '@/components/map/usePlayerWalk';
+import { WinterCityProvider } from '@/components/winter-settings/WinterCityProvider';
+import { WinterCityControls } from '@/components/winter-settings/WinterCityControls';
+import { BOARD_PIXEL_HEIGHT, BOARD_PIXEL_WIDTH } from '@/components/winter-eggs/world-projection';
+import type { CityEvent } from '@/lib/game/winter-city-settings';
+import { readWinterMapLoadout, readWinterMapQaStart, qaWinterMapLoadout, type WinterCosmeticKey } from '@/lib/game/winter-cosmetics-map';
+import type { WinterMapCosmeticActor } from '../winter-cosmetics/WinterMapCosmetics';
+import { usePlayerWalk, type WalkStepEvent } from '@/components/map/usePlayerWalk';
+import { hasWinterMotionSound, playWinterDiceCue, playWinterMapCue, warmWinterDiceCue, winterMotionCueForBeat } from './winter-motion-sound';
+import type { WinterBeat } from '../winter-motion/route-glide';
 import {
   applyLocker,
   applyPassage,
@@ -29,9 +51,14 @@ import { cellPoint } from '@/lib/game/map-layout';
 import { stepSequence, walkDelay } from '@/lib/game/walk';
 import { mechanic } from '@/lib/game/catalog';
 import { formatAccuracy } from '@/lib/game/scoring';
-import { isMuted, play, setMuted, startAmbient } from '@/lib/audio';
+import { isMuted, isRewardCinematicActive, play, setMapAmbientAllowed, setMuted, startAmbient } from '@/lib/audio';
+import type { CityAudioMixer } from '../winter-master/map-audio/CityAudioMixer';
 import type { ActivityView, PlayerView, SeasonSnapshot } from '@/lib/types';
+import { ArrivalScene } from '@/components/winter-immersion/ArrivalScene';
+import { winterArrivalDisposition, type WinterArrivalEnd } from '@/components/winter-immersion/arrival-direction';
+import { acknowledgeWinterArrivalAction } from '@/lib/actions/game-updates';
 import type { ActionResult } from '@/lib/actions/game';
+import { resolveSecondChanceAction, toggleAutoShieldAction, useCleanseAction, useTripAction } from '@/lib/actions/tactical';
 import {
   chooseAttackBreakAction,
   chooseCornerAction,
@@ -57,6 +84,17 @@ import {
   submitRollAction,
 } from '@/lib/actions/game';
 
+const WinterTerrain = dynamic(() => import('@/components/map/WinterTerrain').then((module) => module.WinterTerrain));
+const WinterMapMusic = dynamic(() => import('@/components/map/WinterMapMusic').then((module) => module.WinterMapMusic));
+const WinterCollectionEntry = dynamic(() => import('@/components/winter-cosmetics/WinterCollectionEntry').then((module) => module.WinterCollectionEntry), { ssr: false });
+const TacticalInventory = dynamic(() => import('@/components/map/TacticalInventory').then((module) => module.TacticalInventory), { ssr: false });
+const TacticalFxLayer = dynamic(() => import('@/components/map/TacticalFxLayer').then((module) => module.TacticalFxLayer), { ssr: false });
+const PromotionReward = dynamic(() => import('@/components/map/PromotionReward').then((module) => module.PromotionReward), { ssr: false });
+const WinterEggsLayer = dynamic(
+  () => import('@/components/winter-eggs/WinterEggsLayer').then((module) => module.WinterEggsLayer),
+  { ssr: false },
+);
+
 const TIER_ORDER: DiceTier[] = ['gold', 'silver', 'bronze', 'wood'];
 
 const TIER_LABEL: Record<DiceTier, string> = {
@@ -68,6 +106,7 @@ const TIER_LABEL: Record<DiceTier, string> = {
 
 type PendingBody =
   | { kind: 'tactics'; payload: { value: number; base: number; tier: DiceTier; from: number } }
+  | { kind: 'second_chance'; payload: { rollId?: string; value: number; base: number; tier: DiceTier; from: number; deadlineAt?: string } }
   | { kind: 'var'; payload: Record<string, never> }
   | { kind: 'passage'; payload: Record<string, never> }
   | { kind: 'locker'; payload: Record<string, never> }
@@ -116,6 +155,26 @@ function seedPending(view: SeasonSnapshot['pending']): Pending | null {
     };
   }
 
+  if (view.kind === 'second_chance') {
+    const payload = view.payload as Record<string, unknown>;
+    const value = payload.value;
+    const base = payload.base;
+    const from = payload.from;
+    if (typeof value !== 'number' || typeof base !== 'number' || !isDiceTier(payload.tier)) return null;
+    return {
+      id: view.id,
+      kind: 'second_chance',
+      payload: {
+        rollId: typeof payload.rollId === 'string' ? payload.rollId : undefined,
+        value,
+        base,
+        tier: payload.tier,
+        from: typeof from === 'number' ? from : 0,
+        deadlineAt: typeof payload.deadlineAt === 'string' ? payload.deadlineAt : view.expiresAt,
+      },
+    };
+  }
+
   if (view.kind === 'last_minute') {
     const stage = view.payload.stage;
     const currentReward = view.payload.currentReward;
@@ -135,13 +194,8 @@ function seedPending(view: SeasonSnapshot['pending']): Pending | null {
   return { id: view.id, kind: view.kind, payload: {} };
 }
 
-/** Ключ идемпотентности: один и тот же на повторный клик, новый — на следующий бросок. */
-function newRollKey(): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-}
-
 type LastRoll = {
+  displayId: number;
   base: number;
   value: number;
   tier: DiceTier;
@@ -152,7 +206,7 @@ type LastRoll = {
 };
 
 /** Грань на кубике во время броска: крутится, потом замирает на результате. */
-type Tumble = { tier: DiceTier; face: number; settled: boolean };
+type Tumble = { tier: DiceTier; face: number; settled: boolean; resultKnown?: boolean };
 
 /** Как часто меняется грань при прокрутке. */
 const TUMBLE_TICK_MS = 70;
@@ -185,13 +239,28 @@ function eventKind(code: string | null): ActivityView['kind'] {
   return 'system';
 }
 
-function timeLabel(iso: string): string {
-  const date = new Date(iso);
-  return date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow' });
+const WinterRollSkin = dynamic(() => import('../winter-cosmetics/WinterRollSkin'), { ssr: false });
+
+type GameHudProps = { snapshot: SeasonSnapshot; visualTrialQA?: boolean; triumphChestsEnabled?: boolean };
+export function GameHud(props: GameHudProps) {
+  // The club room is its own page, not another overlay above a running map.
+  // Leave the map and its WebGL/audio lifecycles unmounted while fitting gear.
+  const path = usePathname();
+  return path === '/personalization' ? null : <MountedGameHud {...props} />;
 }
 
-export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
+function MountedGameHud({ snapshot, visualTrialQA = false, triumphChestsEnabled = false }: GameHudProps) {
+  const promotionJourney = useRef<RewardJourneyHandle>(null);
+  const promotionOffer = snapshot.myPromotionOffers?.[0];
+  const promotionStoryKey = promotionOffer ? `${promotionOffer.seasonId}:${promotionOffer.chapter}` : null;
+  const [promotionStoryDone, setPromotionStoryDone] = useState<string | null>(null);
+  const settlePromotionStory = useCallback(() => setPromotionStoryDone(promotionStoryKey), [promotionStoryKey]);
   const router = useRouter();
+  const pathname = usePathname();
+  const [cosmeticsQA, setCosmeticsQA] = useState<WinterCosmeticKey>();
+  useEffect(() => {
+    setCosmeticsQA(visualTrialQA ? readWinterMapQaStart(new URL(location.href).searchParams.get('winter-cosmetics-qa')) : undefined);
+  }, [visualTrialQA]);
   const meSeed = snapshot.players.find((p) => p.isMe) ?? null;
 
   const [players, setPlayers] = useState<PlayerView[]>(snapshot.players);
@@ -206,31 +275,37 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
   const [tumble, setTumble] = useState<Tumble | null>(null);
   const tumbleTimer = useRef<number | null>(null);
   const settleTimer = useRef<number | null>(null);
-  const rollKeyRef = useRef<string>(newRollKey());
+  const uncertainRoll = useRef<{ scope: string; request: RollRequest } | null>(null);
+  const rollMatchday = snapshot.matchday?.id ?? '';
+  const rollRequestInFlight = useRef(false);
   const [feed, setFeed] = useState<ActivityView[]>(snapshot.activity);
   const [toast, setToast] = useState<{ text: string; kind: 'error' | 'info' } | null>(null);
   const [selectedPlayer, setSelectedPlayer] = useState<PlayerView | null>(null);
   const [lastRoll, setLastRoll] = useState<LastRoll | null>(null);
-  const [feedOpen, setFeedOpen] = useState(false);
-  const [unread, setUnread] = useState(0);
-  const feedLengthRef = useRef(snapshot.activity.length);
+  const rollDisplaySequence = useRef(0);
+  const [historyRequest, requestHistory] = useState(0);
+  const priorRollSnapshot = useRef(snapshot.pending);
   const [liveMuted, setLiveMuted] = useState(false);
+  const [winterMixer, setWinterMixer] = useState<CityAudioMixer | null>(null);
+  const [secretCollectionRequest, requestSecretCollection] = useState(0);
   const [showMapOverlay, setShowMapOverlay] = useState(true);
+  const [reviewChapter, setReviewChapter] = useState<1 | 2 | null>(null);
+  const largeSeason = snapshot.season.routeVersion === LARGE_SEASON_ROUTE.version;
 
-  useEffect(() => {
-    const added = feed.length - feedLengthRef.current;
-    feedLengthRef.current = feed.length;
-    if (added > 0 && !feedOpen) setUnread((value) => value + added);
-  }, [feed, feedOpen]);
-
-  useEffect(() => {
-    if (feedOpen) setUnread(0);
-  }, [feedOpen]);
-
-  const handleWalkStep = useCallback(() => {
+  const handleWalkStep = useCallback((event: WalkStepEvent) => {
+    // The Master uses a quiet anticipation/stop pair, not a tick on every cell.
+    if (event.cinematic && (reviewChapter === 1 || liveMuted || hasWinterMotionSound(winterMixer))) return;
     play('step');
-  }, []);
-  const { displayed, walking } = usePlayerWalk(players, { onStep: handleWalkStep });
+  }, [liveMuted, reviewChapter, winterMixer]);
+  const handleWinterBeat = useCallback((profileId: string, beat: WinterBeat) => {
+    if (profileId !== meSeed?.profileId || reviewChapter === 1 || liveMuted) return;
+    const cue = winterMotionCueForBeat(beat.phase);
+    if (cue) playWinterMapCue(winterMixer, cue);
+  }, [liveMuted, meSeed?.profileId, reviewChapter, winterMixer]);
+  const { displayed, walking, beats, contactCues } = usePlayerWalk(players, {
+    onStep: handleWalkStep, onWinterBeat: handleWinterBeat,
+    winterCinema: largeSeason, lastCell: largeSeason ? WINTER_CHAPTER.lastCell : undefined,
+  });
 
   const clearTumbleTimers = useCallback(() => {
     if (tumbleTimer.current !== null) {
@@ -261,7 +336,7 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
       window.clearInterval(tumbleTimer.current);
       tumbleTimer.current = null;
     }
-    setTumble((current) => (current ? { ...current, face: face ?? current.face, settled: true } : current));
+    setTumble((current) => (current ? { ...current, face: face ?? current.face, settled: true, resultKnown: face !== undefined } : current));
     if (settleTimer.current !== null) window.clearTimeout(settleTimer.current);
     settleTimer.current = window.setTimeout(() => setTumble(null), TUMBLE_SETTLE_MS);
   }, []);
@@ -271,15 +346,147 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
   const me = players.find((p) => p.isMe) ?? null;
   /** Кубики и предикты — только участнику сезона; зритель и гость смотрят. */
   const canPlay = snapshot.me?.isPlayer === true;
+  const isGuest = snapshot.me === null && !snapshot.demo;
   const isWalking = Boolean(me && walking[me.profileId]);
   const selectedDisplayed = selectedPlayer
     ? displayed.find((player) => player.profileId === selectedPlayer.profileId) ?? selectedPlayer
     : null;
-  const myFocus = me ? cellPoint(me.position) : undefined;
+  const displayedMe = displayed.find((player) => player.isMe);
+  const ownChapter = largeSeason && (displayedMe?.position ?? 0) >= WINTER_CHAPTER.firstCell ? 2 : 1;
+  // An older in-flight snapshot can arrive after a successful crossing.
+  // Retry the read only, never the roll or the claim.
+  const crossingPending = largeSeason && lastRoll !== null && lastRoll.from < WINTER_CHAPTER.firstCell &&
+    lastRoll.to >= WINTER_CHAPTER.firstCell && (!snapshot.winterBoard || !meSeed || meSeed.position < WINTER_CHAPTER.firstCell);
+  useEffect(() => {
+    if (!crossingPending || busy) return;
+    const retry = window.setTimeout(() => router.refresh(), 5500);
+    return () => window.clearTimeout(retry);
+  }, [crossingPending, busy, router, lastRoll]);
+
+  const winterVisible = Boolean(snapshot.winterBoard);
+  const shownChapter = winterVisible ? reviewChapter ?? ownChapter : 1;
+  const showingWinter = shownChapter === 2;
+
+  // Stage 03: own Chapter II first-entry cinematic (server-authoritative entryId).
+  const [arrivalActive, setArrivalActive] = useState(false);
+  const [arrivalHandled, setArrivalHandled] = useState<string | null>(null);
+  const [arrivalArtUnavailable, setArrivalArtUnavailable] = useState(false);
+  const arrivalAttemptRef = useRef<string | null>(null);
+  const arrivalAccess = snapshot.myWinterArrival ?? { kind: 'unavailable' as const, chapter: 2 as const };
+  const arrivalBusy = busy || isWalking || Boolean(pending) || Boolean(tumble);
+  const ownArrivalPending = arrivalActive || (arrivalAccess.kind === 'own-first-entry' && !arrivalHandled && !arrivalArtUnavailable);
+  const activePass = ownChapter === 2 ? snapshot.myWinterPass : undefined;
+  const refreshWinterPass = useCallback(() => router.refresh(), [router]);
+  useEffect(() => {
+    if (pathname !== '/' || snapshot.degraded || arrivalActive || arrivalArtUnavailable) return;
+    const tryShow = () => {
+      const action = winterArrivalDisposition(arrivalAccess, {
+        busy: arrivalBusy || !showingWinter || document.visibilityState !== 'visible',
+        handledEntryId: arrivalHandled ?? undefined,
+        targetReady: showingWinter && Boolean(snapshot.winterBoard) && !crossingPending,
+      });
+      if (action !== 'play' || arrivalAccess.kind !== 'own-first-entry') return;
+      if (arrivalAttemptRef.current === arrivalAccess.entryId) return;
+      // Defer until the map is idle and no blocking modal/cinematic is present.
+      if (isRewardCinematicActive() || !winterStoryRoomFree(document)) return;
+      arrivalAttemptRef.current = arrivalAccess.entryId;
+      setArrivalActive(true);
+    };
+    tryShow();
+    // Pending arrival may be blocked by a temporary modal (e.g. promotion). Retry safely.
+    if (arrivalAccess.kind === 'own-first-entry' && !arrivalHandled) {
+      const t = window.setInterval(tryShow, 1500);
+      return () => window.clearInterval(t);
+    }
+  }, [arrivalAccess, arrivalActive, arrivalArtUnavailable, arrivalBusy, arrivalHandled, crossingPending, pathname, showingWinter, snapshot.degraded, snapshot.winterBoard]);
+
+  useEffect(() => {
+    const busyNow = arrivalBusy || arrivalActive;
+    if (busyNow) document.body.dataset.gameBusy = '1';
+    else delete document.body.dataset.gameBusy;
+    const pendingArrival = arrivalAccess.kind === 'own-first-entry' && !arrivalHandled && !arrivalArtUnavailable;
+    if (pendingArrival) document.body.dataset.arrivalPending = '1';
+    else delete document.body.dataset.arrivalPending;
+    return () => { delete document.body.dataset.gameBusy; delete document.body.dataset.arrivalPending; };
+  }, [arrivalBusy, arrivalActive, arrivalAccess, arrivalHandled, arrivalArtUnavailable]);
+
+
+  const equippedWinterAuras = showingWinter && showMapOverlay && snapshot.equippedWinterAuraIds?.length
+    ? displayed.filter((player) => player.position >= WINTER_CHAPTER.firstCell && snapshot.equippedWinterAuraIds?.includes(player.profileId))
+    : [];
+  let qaOpponent = 0;
+  const winterActors: WinterMapCosmeticActor[] = showingWinter ? displayed
+    .filter((player) => player.position >= WINTER_CHAPTER.firstCell)
+    .map((player) => {
+      const qa = visualTrialQA && cosmeticsQA;
+      const loadout = qa ? qaWinterMapLoadout(qa, player.isMe ? 0 : ++qaOpponent) : readWinterMapLoadout(player.winterCosmetics);
+      return { profileId: player.profileId, loadout, exclusiveAura: snapshot.equippedWinterAuraIds?.includes(player.profileId) ?? false,
+        walking: Boolean(walking[player.profileId] && (beats[player.profileId]?.phase === 'ride' || !beats[player.profileId])) };
+    }) : [];
+  const winterDiceSkin = winterActors.find((actor) => actor.profileId === me?.profileId)?.loadout.dice;
+  useEffect(() => {
+    if (winterDiceSkin && !liveMuted) warmWinterDiceCue(winterMixer, winterDiceSkin);
+  }, [liveMuted, winterDiceSkin, winterMixer]);
+  const ownCellIsVisible = ownChapter === shownChapter;
+  const focusPosition = ownCellIsVisible && me ? me.position : showingWinter ? WINTER_CHAPTER.firstCell : 1;
+  const myFocus = showingWinter ? winterCellPoint(focusPosition) : me || largeSeason ? cellPoint(focusPosition) : undefined;
 
   const panZoom = usePanZoom({
+    maxZoomRatio: showingWinter ? 5.25 : undefined,
     focus: myFocus ? { x: myFocus.x * 4096, y: myFocus.y * 2048 } : undefined,
   });
+
+  const atlas = useMapAtlas({
+    available: winterVisible, current: shownChapter, seasonId: snapshot.season.id,
+    ownChapter, allowMotion: !busy && !isWalking && !pending,
+    showRoute: showMapOverlay, map: panZoom.canvasRef, viewport: panZoom.viewportRef,
+  });
+  const switchMapChapter = (chapter: 1 | 2, home = false) => {
+    const select = () => setReviewChapter(home ? null : chapter);
+    // Keep an active roll/walk or required move clear of the decorative transition.
+    // The existing rules for browsing either map are otherwise unchanged.
+    atlas.turnTo(chapter, select);
+  };
+
+  useEffect(() => setReviewChapter(null), [ownChapter, snapshot.season.id]);
+
+  const centerWinterMap = panZoom.centerOn;
+  const winterViewport = panZoom.viewportRef;
+  const winterTransform = panZoom.transform;
+  const focusWinterPoint = useCallback((u: number, v: number, level: number, keepZoom = true) => {
+    const viewport = winterViewport.current;
+    if (!viewport) return;
+    const baseZoom = Math.min(viewport.clientWidth / BOARD_PIXEL_WIDTH, viewport.clientHeight / BOARD_PIXEL_HEIGHT);
+    centerWinterMap({ x: u * BOARD_PIXEL_WIDTH, y: v * BOARD_PIXEL_HEIGHT },
+      keepZoom ? Math.max(winterTransform.current.scale, baseZoom * level) : baseZoom * level);
+  }, [centerWinterMap, winterViewport, winterTransform]);
+  const focusWinterEvent = useCallback((event: CityEvent) => {
+    switch (event) {
+      case 'plaza': focusWinterPoint(.515, .461, 1.75); break;
+      case 'stadium': focusWinterPoint(.792, .202, 2.85); break;
+      case 'fireworks': focusWinterPoint(.5, .5, 1, false); break;
+    }
+  }, [focusWinterPoint]);
+
+  useLayoutEffect(() => {
+    const sync = () => setMapAmbientAllowed(pathname === '/' && !showingWinter && !document.hidden);
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => { document.removeEventListener('visibilitychange', sync); setMapAmbientAllowed(false); };
+  }, [pathname, showingWinter]);
+
+  useEffect(() => {
+    if (!largeSeason) return;
+    const refreshOnReturn = () => {
+      if (document.visibilityState === 'visible') router.refresh();
+    };
+    document.addEventListener('visibilitychange', refreshOnReturn);
+    window.addEventListener('focus', refreshOnReturn);
+    return () => {
+      document.removeEventListener('visibilitychange', refreshOnReturn);
+      window.removeEventListener('focus', refreshOnReturn);
+    };
+  }, [largeSeason, router]);
 
   useEffect(() => {
     setLiveMuted(isMuted());
@@ -293,6 +500,13 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
     const mine = snapshot.players.find((player) => player.isMe);
     setDice(mine?.dice ?? { wood: 0, bronze: 0, silver: 0, gold: 0 });
     setPending(seedPending(snapshot.pending));
+    const previousPending = priorRollSnapshot.current;
+    priorRollSnapshot.current = snapshot.pending;
+    if (mine && previousPending && !snapshot.pending && previousPending.kind !== 'second_chance') {
+      setLastRoll(current => current?.awaiting === previousPending.kind
+        ? { ...current, to: mine.position, eventText: 'Выбор подтверждён', awaiting: null }
+        : current);
+    }
     setFeed(snapshot.activity);
   }, [snapshot]);
 
@@ -334,7 +548,7 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
       if (!me) return;
       const from = state.position;
       const landed = moveBy(state, value);
-      const cell = snapshot.cells[landed.position - 1];
+      const cell = snapshot.cells.find((entry) => entry.idx === landed.position);
       const outcome = resolveCell(landed, cell?.mechanicCode ?? null, me.nickname);
       const final = outcome.state;
 
@@ -384,6 +598,7 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
       }
 
       setLastRoll({
+        displayId: ++rollDisplaySequence.current,
         base,
         value,
         tier,
@@ -419,6 +634,7 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
       if (hasEffect(afterMods, 'tactics')) {
         syncMe(afterMods);
         setLastRoll({
+          displayId: ++rollDisplaySequence.current,
           base,
           value,
           tier,
@@ -445,53 +661,89 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
   );
 
   const handleRoll = useCallback(async () => {
-    if (!canPlay || !me || busy) return;
+    if (isGuest) {
+      setToast({ text: 'Чтобы бросать кубики, войди в игру через шапку.', kind: 'info' });
+      return;
+    }
+    if (!canPlay || !me || busy || rollRequestInFlight.current) return;
     if (pending) {
       setToast({ text: 'Сначала разберись с событием, потом бросай', kind: 'error' });
       return;
     }
-    if (me.position >= 80) {
-      setToast({ text: 'Ты уже на финише. Осталось дождаться остальных', kind: 'info' });
+    if (me.position >= (largeSeason ? WINTER_CHAPTER.lastCell : 80)) {
+      setToast({ text: largeSeason ? 'Броски возобновятся после открытия следующей карты' : 'Ты уже на финише. Осталось дождаться остальных', kind: 'info' });
       return;
     }
 
-    const tier = selectedTier && dice[selectedTier] > 0 ? selectedTier : firstAvailableTier(dice);
+    if (!snapshot.demo && !rollMatchday) {
+      setToast({ text: 'Игровой день ещё не собран', kind: 'info' });
+      return;
+    }
+    const scope = `footballrace:uncertain-roll:${me.profileId}:${rollMatchday}`;
+    let saved = uncertainRoll.current?.scope === scope ? uncertainRoll.current.request : null;
+    if (!saved && !snapshot.demo) {
+      try { saved = parseUncertainRoll(sessionStorage.getItem(scope), rollMatchday); } catch { /* Storage is optional. */ }
+    }
+    const tier = saved?.tier ?? (selectedTier && dice[selectedTier] > 0 ? selectedTier : firstAvailableTier(dice));
     if (!tier) {
       setToast({ text: 'Кубиков нет. Сделай предикты — и будут', kind: 'error' });
       return;
     }
 
     startAmbient();
-    play('roll');
+    if (winterDiceSkin && winterMixer && !liveMuted) {
+      void playWinterDiceCue(winterMixer, winterDiceSkin).then((played) => {
+        if (!played && !document.hidden && !isMuted()) play('roll');
+      });
+    } else play('roll');
     setBusy(true);
     startTumble(tier);
 
     if (!snapshot.demo) {
-      const result = await submitRollAction({
-        matchdayId: snapshot.matchday?.id ?? '',
-        tier,
-        idempotencyKey: rollKeyRef.current,
-      });
-      if (!result.ok) {
+      rollRequestInFlight.current = true;
+      const request = saved ?? { matchdayId: rollMatchday, tier, idempotencyKey: createRollKey(crypto) };
+      uncertainRoll.current = { scope, request };
+      try { sessionStorage.setItem(scope, JSON.stringify(request)); } catch { /* Keep the in-memory copy. */ }
+      const clearRequest = () => {
+        uncertainRoll.current = null;
+        try { sessionStorage.removeItem(scope); } catch { /* Storage is optional. */ }
+      };
+      let result: Awaited<ReturnType<typeof submitRollAction>>;
+      try {
+        result = await submitRollAction(request);
+      } catch {
         settleTumble();
         setBusy(false);
-        setToast({ text: result.message, kind: 'error' });
+        setToast({ text: 'Связь прервалась. Повтори, чтобы проверить этот же бросок.', kind: 'error' });
+        return;
+      } finally {
+        rollRequestInFlight.current = false;
+      }
+      if (!result.ok) {
+        // An unknown error may mean the commit happened but its acknowledgement was lost.
+        if (result.code && result.code !== 'CONFLICT_RETRY') clearRequest();
+        settleTumble();
+        setBusy(false);
+        setToast({ text: result.code === 'WINTER_PASS_EXHAUSTED' ? KUBYCH_EMPTY : result.message, kind: 'error' });
+        if (result.code === 'WINTER_PASS_EXHAUSTED') router.refresh();
         return;
       }
-      rollKeyRef.current = newRollKey();
-      setDice((prev) => ({ ...prev, [tier]: Math.max(0, prev[tier] - 1) }));
+      clearRequest();
+      window.dispatchEvent(new Event('achievements:changed'));
 
       // Показываем выпавшее число перед обновлением данных с сервера.
       if (result.roll) {
+        setDice((prev) => ({ ...prev, [tier]: Math.max(0, prev[tier] - 1) }));
         settleTumble(result.roll.base);
         const nextTo = typeof result.roll.to === 'number' ? result.roll.to : result.roll.from;
         const awaiting = (result.roll.needsTactics ? 'tactics' : (result.roll.awaiting ?? null)) as PendingBody['kind'] | null;
         const eventText = result.roll.needsTactics
-          ? 'Тактическая схема: выбери, оставить бросок или изменить его на ±1.'
+          ? 'Тактическая схема: выберите, оставить бросок как есть или изменить на 1.'
           : result.roll.eventText
-            ? `${result.roll.eventText}${awaiting ? ' Нужно выбрать действие.' : ''}`
-            : 'Бросок принят. Обновляем ход...';
+            ? `${result.roll.eventText}${awaiting && awaiting !== 'second_chance' ? ' Нужно выбрать действие.' : ''}`
+            : 'Ход подтверждён';
         setLastRoll({
+          displayId: ++rollDisplaySequence.current,
           base: result.roll.base,
           value: result.roll.value,
           tier: result.roll.tier,
@@ -500,8 +752,22 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
           eventText,
           awaiting,
         });
+        if (awaiting === 'second_chance' && result.roll.pendingId) {
+          setPending({
+            id: result.roll.pendingId,
+            kind: 'second_chance',
+            payload: {
+              rollId: undefined,
+              value: result.roll.value,
+              base: result.roll.base,
+              tier: result.roll.tier,
+              from: result.roll.from,
+              deadlineAt: undefined,
+            },
+          });
+        }
         clearTumbleTimers();
-        setTumble({ tier: result.roll.tier, face: result.roll.base, settled: true });
+        setTumble({ tier: result.roll.tier, face: result.roll.base, settled: true, resultKnown: true });
         window.setTimeout(() => {
           setTumble(null);
           setBusy(false);
@@ -518,7 +784,7 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
     }
 
     window.setTimeout(() => demoRoll(tier), TUMBLE_ROLL_MS);
-  }, [busy, canPlay, demoRoll, dice, me, pending, router, selectedTier, settleTumble, snapshot.demo, snapshot.matchday?.id, startTumble]);
+  }, [isGuest, busy, canPlay, demoRoll, dice, largeSeason, me, pending, router, selectedTier, settleTumble, snapshot.demo, rollMatchday, startTumble, liveMuted, winterDiceSkin, winterMixer]);
 
   const runServerChoice = useCallback(
     async (run: () => Promise<ActionResult>, sound: Parameters<typeof play>[0]) => {
@@ -790,6 +1056,54 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
     setPending(null); router.refresh();
   }, [pending, router, runServerChoice, snapshot.demo]);
 
+  const secondChanceInFlight = useRef(false);
+  const doSecondChance = useCallback((choice: 'keep' | 'reroll') => {
+    if (pending?.kind !== 'second_chance' || !pending.id || secondChanceInFlight.current) return;
+    const pendingId = pending.id;
+    const tier = pending.payload.tier;
+    secondChanceInFlight.current = true;
+    setBusy(true);
+    void (async () => {
+      try {
+        const result = await resolveSecondChanceAction({ pendingId, choice });
+        if (!result.ok) {
+          setToast({ text: result.message, kind: 'error' });
+          return;
+        }
+        setPending((current) => current?.id === pendingId ? null : current);
+        if (!result.stale) {
+          if (result.usedReroll && typeof result.finalBase === 'number' &&
+              Number.isInteger(result.finalBase) && result.finalBase >= 1 && result.finalBase <= DICE_SIDES[tier]) {
+            startTumble(tier);
+            settleTumble(result.finalBase);
+          }
+          if (typeof result.finalBase === 'number' && typeof result.finalValue === 'number' && typeof result.finalTo === 'number') {
+            setLastRoll({
+              displayId: ++rollDisplaySequence.current,
+              tier,
+              base: result.finalBase,
+              value: result.finalValue,
+              from: pending.payload.from,
+              to: result.finalTo,
+              eventText: result.eventText || (result.usedReroll ? 'Бросок переброшен' : 'Исходный результат сохранён'),
+              awaiting: null,
+            });
+          }
+          play('roll');
+        }
+        router.refresh();
+      } catch {
+        // The server might already have committed. Read the resulting state;
+        // never spend the item again merely because the response was lost.
+        setToast({ text: 'Связь прервалась. Проверяем, сохранился ли бросок.', kind: 'info' });
+        router.refresh();
+      } finally {
+        secondChanceInFlight.current = false;
+        setBusy(false);
+      }
+    })();
+  }, [pending, router, settleTumble, startTumble]);
+
   const toggleMute = () => {
     const next = !liveMuted;
     setLiveMuted(next);
@@ -801,10 +1115,12 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
 
   const isWaiting = Boolean(pending && (pending.payload as Record<string, unknown>).waiting === true);
   // Temporary pause: players at/after cell 50 cannot roll until post-finish flow is decided.
-  const rollsPausedAt50 = (me?.position ?? 0) >= 50 && (me?.position ?? 0) < 80;
-  const rollDisabled =
-    !canPlay || !me || busy || isWalking || (Boolean(pending) && !isWaiting) || total === 0 || me.position >= 80 || rollsPausedAt50;
-  const rollHelper = !canPlay
+  const rollsPausedAt50 = !largeSeason && (me?.position ?? 0) >= 50 && (me?.position ?? 0) < 80;
+  const atRouteLimit = (me?.position ?? 0) >= (largeSeason ? WINTER_CHAPTER.lastCell : 80);
+  const rollDisabled = !isGuest && (
+    !canPlay || !me || busy || isWalking || (Boolean(pending) && !isWaiting) || total === 0 || atRouteLimit || rollsPausedAt50
+  );
+  const rollHelper = isGuest ? null : !canPlay
     ? 'Сейчас бросают кубики только участники'
     : !me
       ? 'Ты смотришь как зритель'
@@ -814,34 +1130,44 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
           ? 'Сначала выбери, что делать'
           : pending && isWaiting
             ? 'Ждём ответа партнёра'
-            : me.position >= 80
-            ? 'Ты уже на финише'
+            : atRouteLimit
+            ? largeSeason ? 'Ожидание открытия следующей главы' : 'Ты уже на финише'
             : rollsPausedAt50
               ? 'Пауза перед финишем: броски временно отключены с 50-й клетки'
             : total === 0
               ? 'Кубиков нет — ответь на вопросы, чтобы получить'
-              : `${total} ${pluralDice(total)} в запасе`;
+              : null;
 
   return (
     <>
-      <div className="map-stage">
+      {triumphChestsEnabled && <RewardJourney triumphEnabled mapRef={promotionJourney}
+        onPromotionCompleted={() => setToast({ text: 'Награда за повышение получена.', kind: 'info' })} />}
+      <WinterCityProvider>
+      <div className="map-stage" data-winter-cosmetics-qa={visualTrialQA ? cosmeticsQA : undefined}>
         <div
           ref={panZoom.viewportRef}
           className="map-viewport"
           tabIndex={0}
-          aria-label="Карта сезона. Перетаскивай мышью, зум колёсиком"
+          aria-label={showingWinter ? 'Зимняя столица. Перетаскивай мышью, зум колёсиком' : 'Карта сезона. Перетаскивай мышью, зум колёсиком'}
           onClickCapture={(event) => {
-            if (panZoom.wasDrag()) {
+            if (event.currentTarget.contains(event.target as Node) && panZoom.wasDrag()) {
               event.stopPropagation();
               event.preventDefault();
             }
           }}
         >
-          <div ref={panZoom.canvasRef} className="map-canvas" style={{ visibility: 'hidden' }}>
-            <MapScene />
+          <div ref={panZoom.canvasRef} className="map-canvas" data-winter={showingWinter || undefined} style={{ visibility: 'hidden' }}>
+            {showingWinter ? <WinterTerrain scale={panZoom.scale} /> : <MapScene />}
             <MapBoard
-              cells={snapshot.cells}
-              players={displayed}
+              key={shownChapter}
+              cells={showingWinter ? snapshot.winterBoard!.cells : snapshot.cells}
+              players={largeSeason
+                ? displayed.filter((player) => (player.position >= WINTER_CHAPTER.firstCell) === showingWinter)
+                : displayed}
+              path={showingWinter ? winterPath : undefined}
+              pointForCell={showingWinter ? winterCellPoint : undefined}
+              winterBeats={showingWinter ? beats : undefined}
+              chapterBoundary={largeSeason}
               selectedPlayerId={selectedPlayer?.profileId ?? null}
               inverseScale={1 / Math.max(0.0001, panZoom.scale)}
               showOverlay={showMapOverlay}
@@ -850,8 +1176,32 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
                 play('click');
               }}
             />
+            {showingWinter && snapshot.winterBoard && (
+              <WinterEggsLayer
+                key={me?.profileId ?? 'guest'}
+                discoveries={snapshot.winterTrialDiscoveries}
+                visualTrialQA={visualTrialQA}
+                transform={panZoom.transform}
+                muted={liveMuted}
+                equippedAuras={equippedWinterAuras}
+                cosmetics={showMapOverlay ? winterActors : []}
+                moving={isWalking}
+                routeMotion={showMapOverlay && displayedMe ? { position: displayedMe.position, walking: isWalking, beat: beats[displayedMe.profileId], profileId: displayedMe.profileId, contactCues } : undefined}
+                onMixer={setWinterMixer}
+                onFocusWinterResidentPoint={focusWinterPoint}
+                secretCollectionRequest={secretCollectionRequest}
+                onReward={(text) => { setToast({ text, kind: 'info' }); window.dispatchEvent(new Event('achievements:changed')); }}
+              />
+            )}
           </div>
         </div>
+
+        {winterVisible && <MapAtlasOverlay panel={atlas.panel} surface={atlas.surface} />}
+        {!showingWinter && showMapOverlay && snapshot.cells.length < LEGACY_ROUTE.lastCell && (
+          <div className="map-hint map-hint--incomplete-board" role="status">
+            Не все клетки загрузились. Обнови страницу, чтобы повторить загрузку.
+          </div>
+        )}
 
         <div className="map-controls" data-shifted={!canPlay ? (snapshot.demo ? 'stacked' : 'true') : 'false'}>
           <button type="button" className="icon-btn" onClick={() => panZoom.zoomBy(1.18)} aria-label="Приблизить карту">
@@ -860,12 +1210,73 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
           <button type="button" className="icon-btn" onClick={() => panZoom.zoomBy(0.85)} aria-label="Отдалить карту">
             −
           </button>
-          <button type="button" className="icon-btn" onClick={() => panZoom.reset()} aria-label="Вернуться к своей клетке">
+          <button type="button" className="icon-btn" onClick={() => {
+              if (shownChapter !== ownChapter) switchMapChapter(ownChapter, true);
+              else panZoom.reset();
+            }} aria-label="Вернуться к своей клетке">
             ⌂
           </button>
         </div>
 
-        <div className="map-view-controls" aria-label="Управление видом и звуком">
+        {winterVisible && (
+          <MapChapterNavigation
+            current={shownChapter}
+            onChoose={(chapter) => switchMapChapter(chapter)}
+            promotion={promotionOffer && (
+              <PromotionReward
+                key={`${promotionOffer.seasonId}:${promotionOffer.chapter}`}
+                autoOpen={pathname === '/' && showingWinter && ownChapter === 2 && !busy && !isWalking && !pending && !arrivalActive && !(arrivalAccess.kind === 'own-first-entry' && !arrivalHandled && !arrivalArtUnavailable)}
+                offer={promotionOffer}
+                onSequenceSettled={settlePromotionStory}
+                onOpenTriumph={() => promotionJourney.current?.openPromotion({seasonId:promotionOffer.seasonId,chapter:promotionOffer.chapter}) ?? false}
+                winterAudio={showingWinter ? winterMixer : null}
+                triumphChestsEnabled={triumphChestsEnabled}
+                onClaimed={() => {
+                  setToast({ text: 'Награда за повышение получена.', kind: 'info' });
+                  // The claim action already revalidates this layout.
+                }}
+              />
+            )}
+          />
+        )}
+
+        <div style={{ position:'fixed', zIndex:40, pointerEvents:'none' }}><TacticalFxLayer /></div>
+      </div>
+
+      <div className="map-view-controls" data-winter={showingWinter || undefined} aria-label="Управление видом и звуком">
+          {winterVisible && <WinterMapMusic active={showingWinter} mapActive={pathname === '/'} mixer={winterMixer} />}
+          {winterVisible && <MapUtilityDock>
+            {showingWinter && snapshot.myWinterEquipment ? <WinterCollectionEntry muted={liveMuted} equipment={snapshot.myWinterEquipment}
+              observedLoadout={readWinterMapLoadout(me?.winterCosmetics)}
+              exclusiveAura={Boolean(me && snapshot.equippedWinterAuraIds?.includes(me.profileId))} /> : <MapUnavailableAction
+              kind="wardrobe" label="Персонализация" reason={!showingWinter ? 'Персонализация доступна на карте «Зимняя столица».' : isGuest ? 'Войди, чтобы открыть свою персонализацию.' : 'Личный шкафчик сейчас недоступен.'}/>}
+            {showingWinter && snapshot.tacticalInventories ? <TacticalInventory
+              mapDock
+              inventories={snapshot.tacticalInventories}
+              players={snapshot.players}
+              real={me && snapshot.tacticalState ? {
+                myProfileId: me.profileId,
+                myEffects: me.effects.map((e) => e.code),
+                tacticalState: snapshot.tacticalState,
+                onToggleAutoShield: async (enabled: boolean) => {
+                  const res = await toggleAutoShieldAction({ enabled });
+                  if (!res.ok) throw new Error(res.message);
+                  router.refresh();
+                },
+                onUseCleanse: async (effectCode: string) => {
+                  const res = await useCleanseAction({ effectCode, idempotencyKey: crypto.randomUUID() });
+                  if (!res.ok) throw new Error(res.message);
+                  router.refresh();
+                },
+                onUseTrip: async (targetProfileId: string) => {
+                  const res = await useTripAction({ targetProfileId, idempotencyKey: crypto.randomUUID() });
+                  if (!res.ok) throw new Error(res.message);
+                  router.refresh();
+                },
+              } : undefined}
+            /> : <MapUnavailableAction kind="tactics" label="Тактика"
+              reason={!showingWinter ? 'Тактика доступна на карте «Зимняя столица».' : isGuest ? 'Войди, чтобы открыть тактический инвентарь.' : 'Тактический инвентарь сейчас недоступен.'}/>}
+          </MapUtilityDock>}
           <button
             type="button"
             className="icon-btn"
@@ -876,7 +1287,11 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
           >
             {liveMuted ? '🔇' : '🔊'}
           </button>
-          <button
+          {showingWinter ? (
+            <WinterCityControls overlays={showMapOverlay} onOverlays={() => setShowMapOverlay(v => !v)}
+              onSecrets={snapshot.winterTrialDiscoveries ? () => requestSecretCollection(v => v + 1) : undefined}
+              onEvent={focusWinterEvent} busy={isWalking || busy || Boolean(pending)} />
+          ) : <button
             type="button"
             className="icon-btn"
             data-on={showMapOverlay}
@@ -889,139 +1304,88 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
             title={showMapOverlay ? 'Скрыть клетки, линии и участников' : 'Показать клетки, линии и участников'}
           >
             📍
-          </button>
-        </div>
-
-        <div className="map-hint">
-          <span>Перетаскивай карту</span>
-          <span>•</span>
-          <span>Колёсико — зум</span>
-          <span>•</span>
-          <span>Клик по персонажу — профиль</span>
-        </div>
+          </button>}
       </div>
+
+      </WinterCityProvider>
 
       {snapshot.demo && (
         <div className="demo-banner">
           <span>Демо-режим</span>
           <span>·</span>
-          <span>подключи Supabase, чтобы играть с друзьями</span>
+          <span>Здесь можно освоиться без входа</span>
         </div>
       )}
 
-      {!canPlay && (
+      {!canPlay && snapshot.me && (
         <div className={`role-banner${snapshot.demo ? ' role-banner--stacked' : ''}`}>
-          {snapshot.me ? (
-            <span>Ты зритель: смотри и болей, кубики и предикты недоступны</span>
-          ) : (
-            <>
-              <span>Ты гость: войди, чтобы играть</span>
-              <Link href="/login" className="role-banner__link">
-                Войти
-              </Link>
-            </>
-          )}
+          <span>Ты зритель: смотри и болей, кубики и предикты недоступны</span>
         </div>
       )}
 
-      <div className="feed" aria-live="polite">
-        <button type="button" className="feed__toggle" onClick={() => setFeedOpen((v) => !v)} aria-expanded={feedOpen}>
-          <span>Комментатор</span>
-          {!feedOpen && unread > 0 && (
-            <span className="feed__badge" aria-label={`${unread} новых записей`}>
-              {unread > 9 ? '9+' : unread}
-            </span>
-          )}
-          <span style={{ marginLeft: 'auto', color: 'var(--lime)' }}>{feedOpen ? '−' : '+'}</span>
-        </button>
-        {feedOpen && (
-          <div className="feed__list">
-            {feed.slice(0, 30).map((item, index) => (
-              <div
-                key={item.id}
-                className="feed__item feed__item--enter"
-                data-kind={item.kind}
-                style={{ animationDelay: `${Math.min(index * 30, 200)}ms` }}
-              >
-                <span className="feed__time">{timeLabel(item.createdAt)}</span>
-                <span>{item.message}</span>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      <MapCommentator feed={feed} visible={pathname === '/'} muted={liveMuted} historyRequest={historyRequest} />
 
-      <div className="dice-tray" data-disabled={!canPlay}>
-        <div className="dice-bank" role="group" aria-label="Твои кубики">
-          {TIER_ORDER.map((tier) => (
+      <section className="dice-tray dice-tray--frost" aria-label="Управление ходом">
+        <div className="dice-console">
+          <div className="dice-console__heading">
+            <span>Кубики</span>
+            <WinterPassCounter pass={activePass} />
+            <span className="dice-console__stock" aria-label={`В запасе ${total} ${pluralDice(total)}`}><small>Запас</small> <b>{total}</b></span>
+          </div>
+          <div className="dice-console__line">
+            <div className="dice-bank" role="group" aria-label="Твои кубики">
+              {TIER_ORDER.map((tier) => (
+                <button
+                  key={tier}
+                  type="button"
+                  className="dice-chip"
+                  data-selected={selectedTier === tier}
+                  aria-pressed={selectedTier === tier}
+                  disabled={!canPlay || dice[tier] === 0}
+                  onClick={() => {
+                    setSelectedTier(tier);
+                    play('click');
+                  }}
+                  aria-label={`${TIER_LABEL[tier]} кубик, осталось ${dice[tier]}`}
+                >
+                  <span
+                    className={`die die--${tier}${
+                      tumble?.tier === tier ? (tumble.settled ? ' die--settle' : ' die--tumbling') : ''
+                    }`}
+                  >
+                    {tumble?.tier === tier ? tumble.face : `d${DICE_SIDES[tier]}`}
+                  </span>
+                  <span className="dice-console__quantity"><span aria-hidden="true">×</span>{dice[tier]}</span>
+                </button>
+              ))}
+            </div>
             <button
-              key={tier}
               type="button"
-              className="dice-chip"
-              data-selected={selectedTier === tier}
-              disabled={!canPlay || dice[tier] === 0}
-              onClick={() => {
-                setSelectedTier(tier);
-                play('click');
-              }}
-              aria-label={`${TIER_LABEL[tier]} кубик, осталось ${dice[tier]}`}
+              className="dice-roll-btn"
+              data-busy={busy}
+              data-tumbling={Boolean(tumble && !tumble.settled)}
+              disabled={rollDisabled}
+              onClick={handleRoll}
+              aria-describedby={rollHelper ? 'map-roll-reason' : undefined}
             >
               <span
-                className={`die die--${tier}${
-                  tumble?.tier === tier ? (tumble.settled ? ' die--settle' : ' die--tumbling') : ''
+                aria-hidden="true"
+                className={`die die--${tumble?.tier ?? selectedTier ?? 'gold'}${
+                  tumble ? (tumble.settled ? ' die--settle' : ' die--tumbling') : ''
                 }`}
               >
-                {tumble?.tier === tier ? tumble.face : `d${DICE_SIDES[tier]}`}
+                {tumble ? tumble.face : busy ? '…' : '↗'}
               </span>
-              ×{dice[tier]}
+              {busy ? 'Бросаем' : 'Бросить кубик'}
             </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          className="dice-roll-btn"
-          data-busy={busy}
-          data-tumbling={Boolean(tumble && !tumble.settled)}
-          disabled={rollDisabled}
-          onClick={handleRoll}
-        >
-          <span
-            className={`die die--${tumble?.tier ?? selectedTier ?? 'gold'}${
-              tumble ? (tumble.settled ? ' die--settle' : ' die--tumbling') : ''
-            }`}
-          >
-            {tumble ? tumble.face : busy ? '…' : '★'}
-          </span>
-          {busy ? 'Бросаем' : 'Бросить кубик'}
-        </button>
-        <div className="dice-helper">{rollHelper}</div>
-        {lastRoll && (
-          <div className="dice-summary" aria-live="polite">
-            <div className="dice-summary__line">
-              <strong>Кубик:</strong> {TIER_LABEL[lastRoll.tier]} (d{DICE_SIDES[lastRoll.tier]})
-            </div>
-            <div className="dice-summary__line">
-              <strong>На кубике:</strong> {lastRoll.base}
-              {lastRoll.value !== lastRoll.base
-                ? `, но по итогу идёшь на ${lastRoll.value} ${pluralCells(lastRoll.value)}`
-                : ` — идёшь на ${lastRoll.value} ${pluralCells(lastRoll.value)}`}
-            </div>
-            <div className="dice-summary__line">
-              <strong>Ход:</strong> с клетки {lastRoll.from} на клетку {lastRoll.to}
-            </div>
-            {lastRoll.eventText && (
-              <div className="dice-summary__line">
-                <strong>Что произошло:</strong> {lastRoll.eventText}
-              </div>
-            )}
-            {lastRoll.awaiting && (
-              <div className="dice-summary__line dice-summary__line--active">
-                <strong>Сейчас:</strong> {me?.nickname ?? 'Игрок'} выбирает, что делать
-              </div>
-            )}
           </div>
-        )}
-      </div>
+          {rollHelper && <p className="dice-helper" id="map-roll-reason" role="status">{rollHelper}</p>}
+        </div>
+        {lastRoll && <RollOutcomeToast key={lastRoll.displayId} roll={lastRoll}
+          ready={pathname === '/' && !busy && !tumble && !isWalking && !arrivalActive && (!pending || isWaiting) && !lastRoll.awaiting}
+          die={`${TIER_LABEL[lastRoll.tier]} кубик (d${DICE_SIDES[lastRoll.tier]})`}
+          onHistory={() => requestHistory(current => current + 1)} />}
+      </section>
 
       {toast && (
         <div className="toast" data-kind={toast.kind} role={toast.kind === 'error' ? 'alert' : 'status'}>
@@ -1033,10 +1397,12 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
         <PlayerPopover player={selectedDisplayed} onClose={() => setSelectedPlayer(null)} />
       )}
 
-      {tumble && (
-        <div className="dice-roll-overlay" role="dialog" aria-modal="true" aria-label="Бросок кубика">
-          <div className="dice-roll-overlay__backdrop" />
+      {(winterDiceSkin || tumble) && (
+        <div className="dice-roll-overlay" data-roll-idle={!tumble || undefined} role={tumble ? "dialog" : undefined} aria-modal={tumble ? true : undefined} aria-hidden={!tumble || undefined} aria-label="Бросок кубика">
+          {tumble && <div className="dice-roll-overlay__backdrop" />}
           <div className="dice-roll-overlay__content">
+            {winterDiceSkin && <WinterRollSkin key={winterDiceSkin} id={winterDiceSkin} active={Boolean(tumble)} settled={tumble?.settled ?? false} result={tumble?.resultKnown ? tumble.face : undefined} />}
+            {tumble && <>
             <div className={`dice-roll-cube die--${tumble.tier} ${tumble.settled ? 'dice-roll-cube--settle' : 'dice-roll-cube--tumbling'}`}>
               <div className="dice-roll-cube__scene">
                 <div className="dice-roll-cube__cube">
@@ -1050,11 +1416,12 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
               </div>
             </div>
             <div className="dice-roll-overlay__label">
-              {tumble.settled ? `Выпало: ${tumble.face}` : 'Кубик крутится...'}
+              {tumble.settled ? tumble.resultKnown ? `Выпало: ${tumble.face}` : 'Бросок не подтверждён' : 'Кубик крутится...'}
             </div>
             <div className="dice-roll-overlay__tier">
               {TIER_LABEL[tumble.tier]} кубик (d{DICE_SIDES[tumble.tier]})
             </div>
+            </>}
           </div>
         </div>
       )}
@@ -1085,6 +1452,7 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
           onSubmitGuessAnswer={doSubmitGuessAnswer}
           onFanSector={doFanSector}
           onCoachContract={doCoachContract}
+          onSecondChance={doSecondChance}
           onCancel={() => {
             if (!snapshot.demo) {
               setToast({ text: 'Событие нужно решить: оно держит следующий бросок', kind: 'info' });
@@ -1094,21 +1462,34 @@ export function GameHud({ snapshot }: { snapshot: SeasonSnapshot }) {
           }}
         />
       )}
-      {pending && me && isWaiting && (
+      
+      <WinterPassStory pass={activePass} player={me?.profileId} season={snapshot.season.id}
+        active={pathname === '/' && showingWinter && !snapshot.degraded}
+        arrival={ownArrivalPending || crossingPending} promotion={!!promotionStoryKey && promotionStoryDone !== promotionStoryKey}
+        blocked={arrivalBusy} serverNow={snapshot.serverNow} refresh={refreshWinterPass} />
+      {pathname === '/' && arrivalActive && arrivalAccess.kind === 'own-first-entry' && (
+        <ArrivalScene onEnd={(reason: WinterArrivalEnd) => {
+          setArrivalActive(false);
+          if (reason === 'art-unavailable') {
+            setArrivalArtUnavailable(true);
+            return;
+          }
+          setArrivalHandled(arrivalAccess.entryId);
+          void acknowledgeWinterArrivalAction(arrivalAccess.entryId, reason).then((res) => {
+            if (!res.ok) {
+              // Allow next reload/server state to retry; no infinite loop in this mount.
+              console.warn('[winter-arrival] ack failed', res);
+            }
+          }).catch((err) => console.warn('[winter-arrival] ack failed', err));
+        }} />
+      )}
+{pending && me && isWaiting && (
         <div className="toast toast--info" style={{ position: 'fixed', bottom: 16, right: 16, zIndex: 60 }}>
           Ожидаем ответ партнёра по событию. Можно бросать кубик дальше.
         </div>
       )}
     </>
   );
-}
-
-function pluralCells(n: number): string {
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  if (mod10 === 1 && mod100 !== 11) return 'клетку';
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'клетки';
-  return 'клеток';
 }
 
 function PlayerPopover({ player, onClose }: { player: PlayerView; onClose: () => void }) {
@@ -1220,6 +1601,7 @@ function EventModal({
   onSubmitGuessAnswer,
   onFanSector,
   onCoachContract,
+  onSecondChance,
   onCancel,
 }: {
   pending: Pending;
@@ -1246,10 +1628,28 @@ function EventModal({
   onSubmitGuessAnswer: (answer: string) => void;
   onFanSector: (submit: boolean) => void;
   onCoachContract: (sign: boolean) => void;
+  onSecondChance: (choice: 'keep' | 'reroll') => void;
   onCancel: () => void;
 }) {
   const [guess, setGuess] = useState('');
   const others = players.filter((p) => !p.isMe && p.position < 80);
+
+  if (pending.kind === 'second_chance') {
+    return (
+      <div className="modal" role="dialog" aria-modal="true" aria-label="Второй шанс">
+        <div className="modal__card">
+          <div className="modal__eyebrow">Тактика · Второй шанс</div>
+          <h2 className="modal__title">Оставить результат или перебросить?</h2>
+          <p className="modal__text">Выпало <strong>{pending.payload.base}</strong>, итог с модификаторами: <strong>{pending.payload.value}</strong>.</p>
+          <p className="modal__text">«Перебросить» использует предмет и даёт новый обязательный результат. Если время истечёт, останется первый результат.</p>
+          <div className="modal__actions">
+            <button type="button" className="btn btn--primary" onClick={() => onSecondChance('keep')}>Оставить</button>
+            <button type="button" className="btn" onClick={() => onSecondChance('reroll')}>Перебросить</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (pending.kind === 'tactics') {
     return (

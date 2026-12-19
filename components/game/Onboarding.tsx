@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 /**
  * Первый заход (docs/07 §2): три шага вместо простыни правил.
@@ -33,6 +33,8 @@ const STEPS: Step[] = [
 
 export function Onboarding({ forceOpen = false }: { forceOpen?: boolean }) {
   const router = useRouter();
+  const pathname = usePathname();
+  const onLogin = pathname === '/login';
   const searchParams = useSearchParams();
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
@@ -58,6 +60,7 @@ export function Onboarding({ forceOpen = false }: { forceOpen?: boolean }) {
   );
 
   useEffect(() => {
+    if (onLogin) { setOpen(false); return; }
     let seen = false;
     try {
       seen = window.localStorage.getItem(STORAGE_KEY) === '1';
@@ -67,31 +70,31 @@ export function Onboarding({ forceOpen = false }: { forceOpen?: boolean }) {
     const fromLink = new URLSearchParams(window.location.search).get('intro') === '1';
     setMounted(true);
     if (forceOpen || fromLink || !seen) setOpen(true);
-  }, [forceOpen]);
+  }, [forceOpen, onLogin]);
 
   // Ссылка «Показать обучение» меняет только query: layout не перемонтируется,
   // поэтому реагируем на параметр отдельно.
   useEffect(() => {
-    if (searchParams.get('intro') !== '1') return;
+    if (onLogin || searchParams.get('intro') !== '1') return;
     setMounted(true);
     setStep(0);
     setOpen(true);
-  }, [searchParams]);
+  }, [onLogin, searchParams]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || onLogin) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') finish(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [finish, open]);
+  }, [finish, onLogin, open]);
 
   useEffect(() => {
     if (open) nextRef.current?.focus();
   }, [open, step]);
 
-  if (!mounted || !open) return null;
+  if (onLogin || !mounted || !open) return null;
 
   const current = STEPS[step];
   if (!current) return null;

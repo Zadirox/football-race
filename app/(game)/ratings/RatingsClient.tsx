@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import styles from './ratings-room.module.css';
 import Link from 'next/link';
 import { Panel, EmptyState } from '@/components/ui/Panel';
 import { avatarColor } from '@/components/map/MapBoard';
@@ -21,7 +23,7 @@ const TABS: Array<{ key: Mode; label: string }> = [
 function formatGameDate(gameDate: string): string {
   const date = new Date(`${gameDate}T12:00:00Z`);
   if (Number.isNaN(date.getTime())) return gameDate;
-  return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', timeZone: 'Europe/Moscow' });
+  return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: 'Europe/Moscow' });
 }
 
 function Avatar({ name, avatarUrl }: { name: string; avatarUrl?: string | null }) {
@@ -46,10 +48,10 @@ function Avatar({ name, avatarUrl }: { name: string; avatarUrl?: string | null }
 
 function PlayerCell({ nickname, avatarUrl, profileId, meId }: { nickname: string; avatarUrl?: string | null; profileId: string; meId: string | null }) {
   return (
-    <Link href={`/profile/${profileId}`} className="player-cell" style={{ color: 'inherit', textDecoration: 'none' }}>
+    <Link href={`/profile/${profileId}`} className={styles.person}>
       <Avatar name={nickname} avatarUrl={avatarUrl} />
-      <span>{nickname}</span>
-      {profileId === meId && <span className="chip chip--positive">Вы</span>}
+      <span className={styles.personName}>{nickname}</span>
+      {profileId === meId && <span className={styles.you}>Вы</span>}
     </Link>
   );
 }
@@ -58,20 +60,52 @@ function SeasonPlayerCell({ row, meId }: { row: RatingRow; meId: string | null }
   return <PlayerCell nickname={row.nickname} avatarUrl={row.avatarUrl} profileId={row.profileId} meId={meId} />;
 }
 
+type Medal = {profileId: string; nickname: string; avatarUrl?: string | null; rank: number};
+function Podium({ leaders, meId }: { leaders: Medal[]; meId: string | null }) {
+  if (!leaders.length) return null;
+  return <ol className={styles.podium} data-count={leaders.length} aria-label="Лидеры зачёта">
+    {leaders.map(row => <li className={styles.stand} key={row.profileId} data-place={row.rank}>
+      <Link href={`/profile/${row.profileId}`} aria-label={`Место ${row.rank}: ${row.nickname}${row.profileId===meId?', вы':''}`} className={styles.leaderLink} data-me={row.profileId===meId}>
+        <div className={styles.portrait}>
+          {row.rank===1&&<svg aria-hidden="true" className={styles.crown} viewBox="0 0 42 28"><path d="M5 8l8 6 8-11 8 11 8-6-4 17H9z" fill="#c88a37" stroke="#ffe0a2" strokeWidth="2"/><path d="M9 21h24m-12-9v5" stroke="#ffedc5" strokeWidth="1.6"/><circle cx="21" cy="3" r="2" fill="#fff1d0"/></svg>}
+          <Avatar name={row.nickname} avatarUrl={row.avatarUrl}/>
+        </div>
+        <span className={styles.nameplate}>{row.nickname}</span>
+        <div className={styles.step} aria-hidden="true">{row.rank}</div>
+        <svg aria-hidden="true" className={styles.laurel} viewBox="0 0 74 40" fill="none" stroke="currentColor" strokeWidth="1.15"><path d="M32 36C16 33 8 22 5 5m37 31C58 33 66 22 69 5M15 25C8 24 6 19 4 15m15 15C11 32 7 28 5 24m21 10c-4-1-8-7-8-12m-5-3c-3-3-4-7-3-11m49 17c7-1 9-6 11-10M55 30c8 2 12-2 14-6m-21 10c4-1 8-7 8-12m5-3c3-3 4-7 3-11"/></svg>
+      </Link>
+    </li>)}
+  </ol>;
+}
+
 export function RatingsClient({
   rows,
   meId,
   closedDays,
   selectedDayId,
   dayResults,
+  preferDay = false,
 }: {
   rows: RatingRow[];
   meId: string | null;
   closedDays: ClosedMatchdayOption[];
   selectedDayId: string | null;
   dayResults: MatchdayResultView[];
+  preferDay?: boolean;
 }) {
-  const [mode, setMode] = useState<Mode>('distance');
+  const [mode, setMode] = useState<Mode>(preferDay?'day':'distance');
+  const router = useRouter();
+  const pathname = usePathname();
+  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
+  function moveTab(event: KeyboardEvent<HTMLButtonElement>,i: number) {
+    const next = event.key==='ArrowRight' ? (i+1)%TABS.length : event.key==='ArrowLeft' ? (i+TABS.length-1)%TABS.length : event.key==='Home' ? 0 : event.key==='End' ? TABS.length-1 : -1;
+    if(next<0)return;
+    const tab=TABS[next];
+    if(!tab)return;
+    event.preventDefault();
+    setMode(tab.key);
+    tabsRef.current[next]?.focus();
+  }
 
   const byDistance = rows;
   const byPoints = [...rows].sort((a, b) => a.pointsRank - b.pointsRank);
@@ -84,41 +118,50 @@ export function RatingsClient({
 
   const list = mode === 'distance' ? byDistance : mode === 'points' ? byPoints : byAccuracy;
 
+  const placement = (row: RatingRow) => mode==='distance'?row.distanceRank:mode==='points'?row.pointsRank:row.accuracyRank;
+  const leaders = (mode==='day'
+    ? dayResults.flatMap(row=>row.rank===undefined?[]:[{...row,rank:row.rank}])
+    : list.flatMap(row=>{const rank=placement(row);return rank===null?[]:[{...row,rank}]})).slice(0,3);
+
   return (
     <Panel
+      winterRoom="ratings"
       title="Рейтинги"
-      subtitle="Три зачёта сезона и итоги по каждому закрытому игровому дню. Дистанция решает путь к кубку, очки — за события и предикты, точность — доля верных ответов."
+      subtitle="Дистанция, очки и точность за сезон. За день можно посмотреть итоги закрытых туров."
       size="wide"
     >
-      <div className="tabs-lite" role="tablist" aria-label="Вид рейтинга">
-        {TABS.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            role="tab"
-            aria-selected={mode === tab.key}
-            data-active={mode === tab.key}
-            onClick={() => setMode(tab.key)}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <div className={styles.room}>
+        <div className={styles.scoreboard}>
+          <div className={styles.filters}>
+            <div className={styles.tabs} role="tablist" aria-label="Вид рейтинга">
+              {TABS.map((tab,i)=><button key={tab.key} id={`rating-tab-${tab.key}`}
+                ref={el=>{tabsRef.current[i]=el;}} type="button" role="tab" aria-selected={mode===tab.key}
+                aria-controls="rating-table" tabIndex={mode===tab.key?0:-1}
+                onClick={()=>setMode(tab.key)} onKeyDown={event=>moveTab(event,i)}>{tab.label}</button>)}
+            </div>
+            {mode==='day'&&closedDays.length>0&&<label className={styles.date}>Игровой день
+              <select value={selectedDayId??''} onChange={event=>router.push(`${pathname}?day=${encodeURIComponent(event.target.value)}`,{scroll:false})}>
+                {closedDays.map(day=><option key={day.id} value={day.id}>{formatGameDate(day.gameDate)}</option>)}
+              </select>
+            </label>}
+          </div>
+          <Podium leaders={leaders} meId={meId}/>
+        </div>
+        <div id="rating-table" role="tabpanel" aria-labelledby={`rating-tab-${mode}`}>
 
       {mode === 'day' ? (
         <DayResultsView
           closedDays={closedDays}
-          selectedDayId={selectedDayId}
           dayResults={dayResults}
           meId={meId}
         />
       ) : list.length === 0 ? (
         <EmptyState title="Пока пусто" text="Рейтинг появится, как только участники сделают первые броски и ответят на вопросы." />
       ) : (
-        <table className="table table--cards">
+        <table className={`table table--cards ${styles.table}`}>
           <thead>
             <tr>
-              <th style={{ width: 44 }}>#</th>
+              <th>Место</th>
               <th>Участник</th>
               {mode === 'distance' && (
                 <>
@@ -142,14 +185,13 @@ export function RatingsClient({
             </tr>
           </thead>
           <tbody>
-            {list.map((row, index) => {
-              const rank =
-                mode === 'distance' ? row.distanceRank : mode === 'points' ? row.pointsRank : row.accuracyRank;
+            {list.map((row) => {
+              const rank = placement(row);
               const low = mode === 'accuracy' && row.lowData;
               return (
                 <tr key={row.profileId} data-me={row.profileId === meId} data-low={low}>
-                  <td className="rank" data-top={rank ?? undefined}>
-                    {mode === 'accuracy' && low ? '—' : `#${index + 1}`}
+                  <td className={`rank ${styles.rank}`} data-top={rank ?? undefined}>
+                    {rank===null ? '—' : `#${rank}`}
                   </td>
                   <td data-label="Участник">
                     <div className="table-value table-value--stack">
@@ -161,7 +203,7 @@ export function RatingsClient({
                     <>
                       <td data-label="Клетка">
                         <span className="table-value">
-                          <strong>{row.position}</strong> / 80
+                          <strong>{row.position}</strong>
                         </span>
                       </td>
                       <td className="card__meta" data-label="Финиш">
@@ -194,18 +236,18 @@ export function RatingsClient({
           </tbody>
         </table>
       )}
+        </div>
+      </div>
     </Panel>
   );
 }
 
 function DayResultsView({
   closedDays,
-  selectedDayId,
   dayResults,
   meId,
 }: {
   closedDays: ClosedMatchdayOption[];
-  selectedDayId: string | null;
   dayResults: MatchdayResultView[];
   meId: string | null;
 }) {
@@ -215,26 +257,13 @@ function DayResultsView({
 
   return (
     <>
-      <div className="filters" role="group" aria-label="Выбор игрового дня" style={{ marginBottom: 16 }}>
-        {closedDays.map((day) => (
-          <Link
-            key={day.id}
-            href={`/ratings?day=${encodeURIComponent(day.id)}`}
-            className="filter"
-            data-active={day.id === selectedDayId}
-          >
-            {formatGameDate(day.gameDate)}
-          </Link>
-        ))}
-      </div>
-
       {dayResults.length === 0 ? (
         <EmptyState title="Нет данных за этот день" text="Для выбранного дня пока нет результатов." />
       ) : (
-        <table className="table table--cards">
+        <table className={`table table--cards ${styles.table}`}>
           <thead>
             <tr>
-              <th style={{ width: 44 }}>#</th>
+              <th>Место</th>
               <th>Участник</th>
               <th>Верно</th>
               <th>Всего</th>
@@ -243,10 +272,10 @@ function DayResultsView({
             </tr>
           </thead>
           <tbody>
-            {dayResults.map((row, index) => (
+            {dayResults.map((row) => (
               <tr key={row.profileId} data-me={row.profileId === meId}>
-                <td className="rank" data-top={row.rank && row.rank <= 3 ? row.rank : undefined}>
-                  {row.rank ? `#${row.rank}` : `#${index + 1}`}
+                <td className={`rank ${styles.rank}`} data-top={row.rank && row.rank <= 3 ? row.rank : undefined}>
+                  {row.rank ? `#${row.rank}` : '—'}
                 </td>
                 <td data-label="Участник">
                   <PlayerCell nickname={row.nickname} avatarUrl={row.avatarUrl} profileId={row.profileId} meId={meId} />
@@ -257,8 +286,10 @@ function DayResultsView({
                 <td data-label="Всего">{row.total}</td>
                 <td data-label="Точность">{formatDayAccuracy(row.correct, row.total)}</td>
                 <td data-label="Кубик за день">
-                  {dayResultDieLabel(row.dieTier) ?? '—'}
-                  {row.bonusHit ? ' (+бонус)' : ''}
+                  <span className={styles.dailyDie}>
+                    {row.dieTier&&<img src={`/art/reward/details/dice-${row.dieTier}.webp`} alt="" loading="lazy"/>}
+                    <span>{dayResultDieLabel(row.dieTier) ?? '—'}{row.bonusHit ? ' (+бонус)' : ''}</span>
+                  </span>
                 </td>
               </tr>
             ))}

@@ -16,6 +16,7 @@ type Props = {
   size?: FutCardSize;
   interactive?: boolean;
   className?: string;
+  winterTrim?: boolean;
 };
 
 const RARITY_CLASS: Record<OwnedCardView['rarity'], string> = {
@@ -48,6 +49,7 @@ export function FutCard({
   size = 'md',
   interactive = true,
   className,
+  winterTrim = false,
 }: Props) {
   const [flipped, setFlipped] = useState(false);
   const [portraitRatio, setPortraitRatio] = useState<'tall' | 'square'>('tall');
@@ -96,6 +98,7 @@ export function FutCard({
           <div className={styles.shine} aria-hidden="true" />
           <div className={styles.frame} aria-hidden="true" />
           <div className={styles.ornament} aria-hidden="true" />
+          {winterTrim && <span className={styles.winterTrim} aria-hidden="true" />}
 
           <div className={styles.top}>
             <div className={styles.rating}>{card.rating}</div>

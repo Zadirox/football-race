@@ -6,7 +6,7 @@
  * появился в карточке клетки.
  */
 
-const MECHANIC_CODE = /^(0[1-9]|[12]\d|3[0-7])$/;
+const MECHANIC_CODE = /^(0[1-9]|[12]\d|[34]\d|5[0-4])$/;
 
 export function artSrcFor(code: string | null | undefined): string | null {
   if (!code || !MECHANIC_CODE.test(code)) return null;

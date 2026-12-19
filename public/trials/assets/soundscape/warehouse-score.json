@@ -1,0 +1,59 @@
+{
+  "bpm": 108,
+  "bars": 16,
+  "sampleRate": 32000,
+  "samples": 1137778,
+  "duration": 35.5555625,
+  "phaseMix": [
+    {
+      "p": 0,
+      "lufsI": -24.2,
+      "dBTP": -15.2,
+      "weights": [
+        0.955,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "p": 1,
+      "lufsI": -24.2,
+      "dBTP": -14.2,
+      "weights": [
+        0.9109,
+        0.9109,
+        0.0
+      ]
+    },
+    {
+      "p": 2,
+      "lufsI": -24.2,
+      "dBTP": -12.7,
+      "weights": [
+        0.8079,
+        0.9649,
+        1.0323
+      ]
+    }
+  ],
+  "stems": {
+    "warehouse-base": {
+      "bytes": 133309,
+      "lufsI": -23.8,
+      "dBTP": -14.8,
+      "sha256": "da434659a50c581e5ccf0652e72c505316325ec9371983dcf92d0b70363d5516"
+    },
+    "warehouse-rhythm": {
+      "bytes": 219341,
+      "lufsI": -30.9,
+      "dBTP": -22.8,
+      "sha256": "7d9923913ad7ec0bfb448b3aa6f5cc20e44bf07d3a8fce3ab849e7a07f4090a4"
+    },
+    "warehouse-peak": {
+      "bytes": 235824,
+      "lufsI": -32.3,
+      "dBTP": -21.0,
+      "sha256": "89907a990715a2dc0c577f9d187f93103085cd877271e27cb934e7388c8cf9a3"
+    }
+  }
+}

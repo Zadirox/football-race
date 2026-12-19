@@ -1,0 +1,71 @@
+.set {
+ position:relative; isolation:isolate; display:grid; justify-items:center; gap:1rem;
+ padding:clamp(20px,4vw,48px) clamp(13px,5vw,56px); color:#f8efd9;
+ border:1px solid #d5ba7970; border-top-color:#f1d18f9c; border-radius:12px;
+ background:#081623 url('/art/winter-league/archive.webp') center 40%/cover no-repeat;
+ box-shadow:inset 0 0 0 1px #ffdf9a12,0 30px 80px #02070c72;
+}
+.set::before {
+ content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(180deg,#0a1927ef 0,#091723e6 50%,#06121bee 100%);
+}
+.set[data-prize-set=finish] {
+ min-block-size:clamp(365px,49vh,540px); align-content:center;
+ background:#0b1c2a url('/art/winter-promotions/cinema/racer-circuit.svg') center 65%/cover no-repeat;
+}
+.set[data-prize-set=finish]::before{
+ background:linear-gradient(180deg,#0b1c2df5 6%,#102d419a 45%,#07141fe8 93%),
+  radial-gradient(ellipse at 50% 43%,#f3cc7e52,transparent 58%);
+}
+.set h2 {
+ color:#ffedc8; margin:0; text-align:center; text-wrap:balance;
+ font:600 clamp(1.65rem,5vw,3rem)/1 Georgia,serif; text-shadow:0 6px 20px #000b;
+}
+.prizes {
+ list-style:none; margin:0; padding:0; width:min(100%,850px);
+ display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(8px,2vw,20px);
+}
+.prize {
+ --prize-accent:#edc983; --prize-glow:#c6934c;
+ width:min(170px,calc((100% - 24px) / 2)); flex:0 1 auto;
+ min-width:0; display:grid; grid-template-rows:auto 1fr;
+ color:#f7edd6; background:#0a1a28ea; border:1px solid color-mix(in srgb,var(--prize-accent) 48%,#10243a);
+ border-radius:10px 10px 8px 8px; overflow:hidden; box-shadow:0 10px 22px #030a129e,inset 0 0 0 1px #eef2ff08;
+}
+.prize[data-prize-tone=silver]{--prize-accent:#bde1f5;--prize-glow:#6b9db6}
+.prize[data-prize-tone=bronze]{--prize-accent:#f0aa7e;--prize-glow:#c27049}
+.prize[data-prize-tone=wood]{--prize-accent:#dfb289;--prize-glow:#977351}
+.prize[data-prize-tone=tactical]{--prize-accent:#a8def4;--prize-glow:#4f9baa}
+.prize[data-prize-tone=pack]{--prize-accent:#e0bbec;--prize-glow:#8f65b5}
+.display {
+ position:relative; isolation:isolate; display:grid; place-items:center;
+ height:clamp(78px,11vw,139px); overflow:hidden;
+ background:radial-gradient(ellipse at 50% 57%,color-mix(in srgb,var(--prize-glow) 33%,#102035),transparent 74%);
+}
+.display::after {
+ content:'';z-index:-1;position:absolute;width:69%;height:28%;border-radius:50%;
+ top:67%;background:radial-gradient(ellipse,color-mix(in srgb,var(--prize-accent) 37%,#001529),transparent 66%);
+}
+.display img {width:83%;height:100%;object-fit:contain;filter:drop-shadow(0 11px 9px #000a)}
+.nameplate {
+ display:grid; grid-template-columns:minmax(0,1fr) max-content; align-content:start;
+ align-items:start;gap:4px 6px; padding:9px 10px 11px; border-top:1px solid #b9926555;
+}
+.nameplate strong {grid-column:1; color:#f8edd3;font-size:.90rem;line-height:1.13;text-wrap:pretty;overflow-wrap:anywhere}
+.note {grid-column:1/-1;grid-row:2;color:#c9d6e0;font-size:.73rem;line-height:1.27;overflow-wrap:anywhere}
+.quantity {grid-column:2;grid-row:1; color:var(--prize-accent);font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.09}
+.empty {
+ color:#e7d8b8;margin:0;padding:16px 21px;max-width:37ch;text-align:center;line-height:1.48;
+ border-block:1px solid #d4ae6364;
+}
+.set[data-prize-set=finish] .prize {width:min(235px,calc((100% - 12px)/2));}
+.set[data-prize-set=finish] .display{height:clamp(126px,18vw,220px)}
+.set[data-prize-set=finish] .nameplate{padding:10px 13px 13px}
+.set[data-prize-set=finish] .nameplate strong{font:600 clamp(1rem,3vw,1.3rem)/1.17 Georgia,serif}
+.set[data-prize-set=finish] .quantity{font-size:clamp(1rem,3vw,1.36rem)}
+@media(max-width:500px){
+ .set[data-prize-set=finish]{min-block-size:0;padding-block:25px;}
+ .nameplate{padding-inline:7px;}
+ .set[data-prize-set=finish] .nameplate{padding-inline:8px;}
+ .prize{width:calc((100% - 11px)/2)}
+}

@@ -1,48 +1,32 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { Panel } from '@/components/ui/Panel';
-import { Avatar } from '@/components/ui/Avatar';
+import { PlayerDice, PlayerMedallion, PlayerRole } from './PlayerDisplay';
+import styles from './roster.module.css';
 import { describeEffects } from '@/lib/game/engine';
+import { LARGE_SEASON_ROUTE, LEGACY_ROUTE } from '@/lib/game/season-route';
 import { accuracyOf, formatAccuracy, MIN_ANSWERS_FOR_ACCURACY } from '@/lib/game/scoring';
 import { loadFavoritesOptions } from '@/lib/repo/reference-data';
 import { loadSeasonSnapshot } from '@/lib/repo/season';
-import type { PlayerView } from '@/lib/types';
 import { EditFavorites } from './EditFavorites';
 
-const ROLE_LABEL: Record<PlayerView['role'], string> = {
-  admin: 'админ',
-  player: 'игрок',
-  spectator: 'зритель',
-};
+type ParticipantSearch = { q?: string | string[] };
 
-const ROLE_CHIP: Record<PlayerView['role'], string> = {
-  admin: 'chip--gold',
-  player: 'chip--positive',
-  spectator: 'chip--info',
-};
+const searchKey = (text: string) => text.normalize('NFC').trim().replace(/\s+/gu, ' ').toLocaleLowerCase('ru').replace(/ё/gu, 'е');
 
-const DICE_ORDER: Array<{ tier: keyof PlayerView['dice']; label: string }> = [
-  { tier: 'gold', label: 'd6' },
-  { tier: 'silver', label: 'd4' },
-  { tier: 'bronze', label: 'd3' },
-  { tier: 'wood', label: 'd2' },
-];
-
-function hueFor(name: string): number {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) % 360;
-  return hash;
-}
-
-async function ParticipantsContent() {
+async function ParticipantsContent({searchParams}: {searchParams: Promise<ParticipantSearch>}) {
   const snapshot = await loadSeasonSnapshot();
-  const players = [...snapshot.players].sort((a, b) => b.position - a.position);
+  const allPlayers = [...snapshot.players].sort((a, b) => b.position - a.position);
+  const params = await searchParams;
+  const query = typeof params.q === 'string' ? params.q.trim().slice(0, 80) : '';
+  const needle = searchKey(query);
+  const players = needle ? allPlayers.filter(player=>searchKey(player.nickname).includes(needle)) : allPlayers;
   const favoritesOptions = await loadFavoritesOptions();
 
   return (
     <Panel
       title="Участники"
-      subtitle={`${snapshot.season.title} · ${players.length} человек. У каждого свой цвет на карте, свои эффекты и свой запас кубиков.`}
+      subtitle={snapshot.season.title}
       size="wide"
       actions={
         <Link href="/ratings" className="btn btn--sm">
@@ -50,103 +34,49 @@ async function ParticipantsContent() {
         </Link>
       }
     >
-      <div className="grid grid--cards">
-        {players.map((player) => {
-          const effects = describeEffects({
-            position: player.position,
-            effects: player.effects,
-            finished: player.position >= 80,
-          });
-          const hue = hueFor(player.nickname);
-          const accuracy = accuracyOf(player);
-          return (
-            <article key={player.profileId} className="card">
-              <div className="card__head">
-                <Link
-                  href={`/profile/${player.profileId}`}
-                  style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'inherit', textDecoration: 'none', minWidth: 0 }}
-                  aria-label={`Профиль ${player.nickname}`}
-                >
-                  <Avatar nickname={player.nickname} avatarUrl={player.avatarUrl} size="md" />
-                  <div style={{ minWidth: 0 }}>
-                    <h2 className="card__title">{player.nickname}</h2>
-                    <div className="card__meta">клетка {player.position} из 80</div>
-                  </div>
-                </Link>
-                <span className={`chip ${ROLE_CHIP[player.role]}`} style={{ marginLeft: 'auto' }}>
-                  {ROLE_LABEL[player.role]}
-                </span>
+      {allPlayers.length>0&&<form role="search" aria-label="Поиск участника" method="get" action="/participants" className="search">
+        <label className="sr-only" htmlFor="participant-search">Ник участника</label>
+        <input id="participant-search" name="q" type="search" maxLength={80} defaultValue={query} placeholder="Найти по нику"/>
+        <button type="submit" className="btn btn--sm">Найти</button>
+        {needle&&<Link href="/participants" className="btn btn--ghost btn--sm">Сбросить поиск</Link>}
+      </form>}
+      <div className={styles.lockerLedger}><span>{needle?`Найдено: ${players.length} из ${allPlayers.length}`:`Участников: ${allPlayers.length}`}</span><small>Профили и личный запас</small></div>
+      {players.length===0?<p>{needle?'Участники с таким ником не найдены.':'В этом сезоне пока нет участников.'}</p>:<div className={styles.roster}>
+        {players.map(player=>{
+          const effects=describeEffects({position:player.position,effects:player.effects,finished:Boolean(player.finishedAt)||(snapshot.season.routeVersion!==LARGE_SEASON_ROUTE.version&&player.position>=LEGACY_ROUTE.lastCell)});
+          const url=`/profile/${player.profileId}`;
+          return <article className={styles.plate} data-self={player.isMe} key={player.profileId}>
+            <div className={styles.core}>
+              <PlayerMedallion player={player}/>
+              <div className={styles.bio}>
+                <div className={styles.nameLine}><h2><Link href={url} aria-label={`Профиль: ${player.nickname}`}>{player.nickname}</Link></h2><PlayerRole role={player.role}/></div>
+                <p className={styles.location}>Клетка {player.position}{player.isMe?' · Вы':''}</p>
+                <dl className={styles.ledger}>
+                  <div><dt>Очки</dt><dd>{player.points}</dd></div>
+                  <div><dt>Точность</dt><dd>{formatAccuracy(accuracyOf(player))}</dd></div>
+                  <div><dt>Ответов</dt><dd>{player.answered}</dd></div>
+                </dl>
+                <PlayerDice dice={player.dice}/>
               </div>
-
-              <div className="stats" style={{ marginBottom: 12 }}>
-                <div className="stat">
-                  <div className="stat__label">Очки</div>
-                  <div className="stat__value stat__value--lime" style={{ fontSize: 18 }}>
-                    {player.points}
-                  </div>
-                </div>
-                <div className="stat">
-                  <div className="stat__label">Точность</div>
-                  <div className="stat__value" style={{ fontSize: 18 }}>
-                    {formatAccuracy(accuracy)}
-                  </div>
-                </div>
-                <div className="stat">
-                  <div className="stat__label">Ответов</div>
-                  <div className="stat__value" style={{ fontSize: 18 }}>
-                    {player.answered}
-                  </div>
-                </div>
+            </div>
+            <details className={styles.drawer} aria-label={`${player.nickname}: эффекты и любимые`}>
+              <summary>{player.isMe?'Эффекты и настройки любимых':'Эффекты и любимые'}</summary>
+              <div className={styles.drawerBody}>
+                <h3>Эффекты</h3>
+                {effects.length?<ul className={styles.effects}>{effects.map(effect=><li key={effect.code}>{effect.label}{effect.charges>1?` ×${effect.charges}`:''}</li>)}</ul>:<span>Нет активных эффектов</span>}
+                <h3>Любимые</h3>
+                <dl className={styles.favorites}>
+                  <div><dt>Сборная</dt><dd>{player.favoriteNationalTeam?.name??'—'}</dd></div>
+                  <div><dt>Клуб</dt><dd>{player.favoriteClub?.name??'—'}</dd></div>
+                  <div><dt>Игрок</dt><dd>{player.favoritePlayer?.name??'—'}</dd></div>
+                </dl>
+                {player.isMe&&<EditFavorites player={player} teams={favoritesOptions.teams} clubs={favoritesOptions.clubs} players={favoritesOptions.players}/>}
+                {player.answered<MIN_ANSWERS_FOR_ACCURACY&&<p>До зачёта точности ещё {MIN_ANSWERS_FOR_ACCURACY-player.answered} ответов.</p>}
               </div>
-
-              <div className="dice-bank" style={{ marginBottom: 12, background: 'rgba(255,255,255,0.03)' }}>
-                {DICE_ORDER.map(({ tier, label }) => (
-                  <span key={tier} className="dice-chip" style={{ cursor: 'default' }}>
-                    <span className={`die die--${tier}`}>{label}</span>×{player.dice[tier]}
-                  </span>
-                ))}
-              </div>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
-                {effects.length === 0 ? (
-                  <span className="chip chip--muted">эффектов нет</span>
-                ) : (
-                  effects.map((effect) => (
-                    <span key={effect.code} className="chip chip--info">
-                      {effect.label}
-                      {effect.charges > 1 ? ` ×${effect.charges}` : ''}
-                    </span>
-                  ))
-                )}
-              </div>
-
-              <div style={{ fontSize: 14 }}>
-                <div className="card__meta" style={{ marginBottom: 6 }}>Любимые</div>
-                <div style={{ display: 'grid', gap: 4 }}>
-                  <div><span style={{ opacity: 0.7 }}>Сборная:</span> {player.favoriteNationalTeam?.name ?? '—'}</div>
-                  <div><span style={{ opacity: 0.7 }}>Клуб:</span> {player.favoriteClub?.name ?? '—'}</div>
-                  <div><span style={{ opacity: 0.7 }}>Игрок:</span> {player.favoritePlayer?.name ?? '—'}</div>
-                </div>
-              </div>
-
-              {player.isMe && (
-                <EditFavorites
-                  player={player}
-                  teams={favoritesOptions.teams}
-                  clubs={favoritesOptions.clubs}
-                  players={favoritesOptions.players}
-                />
-              )}
-
-              {player.answered < MIN_ANSWERS_FOR_ACCURACY && (
-                <p className="card__meta" style={{ marginTop: 10 }}>
-                  До зачёта точности нужно {MIN_ANSWERS_FOR_ACCURACY - player.answered} ответов.
-                </p>
-              )}
-            </article>
-          );
+            </details>
+          </article>;
         })}
-      </div>
+      </div>}
     </Panel>
   );
 }
@@ -159,10 +89,10 @@ function ParticipantsLoading() {
   );
 }
 
-export default function ParticipantsPage() {
+export default function ParticipantsPage({searchParams}: {searchParams: Promise<ParticipantSearch>}) {
   return (
     <Suspense fallback={<ParticipantsLoading />}>
-      <ParticipantsContent />
+      <ParticipantsContent searchParams={searchParams} />
     </Suspense>
   );
 }

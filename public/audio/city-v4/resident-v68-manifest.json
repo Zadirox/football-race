@@ -1,0 +1,65 @@
+{
+  "version": "6.8",
+  "items": [
+    {
+      "id": "v68-line-negotiations-00",
+      "file": "voice-v68/v68-line-negotiations-00.mp3",
+      "duration": 2.3,
+      "sha256": "4975496c31874e2d6c51f68092b5fe5d59174bb18f4f225f28fc1a1134cc0979"
+    },
+    {
+      "id": "v68-line-negotiations-01",
+      "file": "voice-v68/v68-line-negotiations-01.mp3",
+      "duration": 0.44,
+      "sha256": "9d63b223ac39a49963ff8c0a95d7965d11e78f533382b365c11a70bb7c347138"
+    },
+    {
+      "id": "v68-line-negotiations-02",
+      "file": "voice-v68/v68-line-negotiations-02.mp3",
+      "duration": 1.76,
+      "sha256": "f94c6f5467975dc647a6b2a11dfd67a636e44915049933b6b277b8e592db373d"
+    },
+    {
+      "id": "v68-line-negotiations-03",
+      "file": "voice-v68/v68-line-negotiations-03.mp3",
+      "duration": 2.48,
+      "sha256": "37771e6bce829fd13f9a5baa4f8be56b7a3309bfe1f81cec86820f5028bc56b9"
+    },
+    {
+      "id": "v68-line-negotiations-04",
+      "file": "voice-v68/v68-line-negotiations-04.mp3",
+      "duration": 1.06,
+      "sha256": "e81b7dee904bb0dada40df0c8a4dcc8e3edb94473d95dee52a9fbcf27aee7595"
+    },
+    {
+      "id": "v68-line-concert-00",
+      "file": "voice-v68/v68-line-concert-00.mp3",
+      "duration": 0.88,
+      "sha256": "b0e7ec1db5e19a9b87430688b3e84976363f65b6ca780ee5fa981af485de0a05"
+    },
+    {
+      "id": "v68-line-concert-01",
+      "file": "voice-v68/v68-line-concert-01.mp3",
+      "duration": 0.76,
+      "sha256": "fd8ea915755bceaf04b98ec557448a8b6f7bff8367a03d9ab29ce382f6b1194b"
+    },
+    {
+      "id": "warehouse-serge-start",
+      "file": "voice-v68/warehouse-serge-start.mp3",
+      "duration": 2.2,
+      "sha256": "e1979f33ba1c9a0d229470104d671e7f507461395d6aa98949708b13ecf79582"
+    },
+    {
+      "id": "warehouse-serge-first-error",
+      "file": "voice-v68/warehouse-serge-first-error.mp3",
+      "duration": 0.67,
+      "sha256": "e214de25dc9c08d7639265662bdc4cd3e8f525b5d72c2290271ac219320aea1e"
+    },
+    {
+      "id": "warehouse-serge-rush",
+      "file": "voice-v68/warehouse-serge-rush.mp3",
+      "duration": 1.39,
+      "sha256": "e27ecdfe37b732211476d7d6a80b3ada89ab917abd90659bb1bcb766fd78fa55"
+    }
+  ]
+}

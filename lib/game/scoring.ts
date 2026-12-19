@@ -30,7 +30,7 @@ export type RatingRow = RatingInput & {
 export const MIN_ANSWERS_FOR_ACCURACY = 30;
 
 export function accuracyOf(row: Pick<RatingInput, 'answered' | 'correct'>): number | null {
-  if (row.answered <= 0) return null;
+  if (!Number.isSafeInteger(row.answered) || row.answered <= 0 || !Number.isSafeInteger(row.correct) || row.correct < 0 || row.correct > row.answered) return null;
   return row.correct / row.answered;
 }
 
@@ -94,6 +94,6 @@ export function buildRatings(rows: readonly RatingInput[]): RatingRow[] {
 
 /** Проценты для UI: 0.6667 → «67%». */
 export function formatAccuracy(value: number | null): string {
-  if (value === null) return '—';
+  if (value === null || !Number.isFinite(value) || value < 0 || value > 1) return '—';
   return `${Math.round(value * 100)}%`;
 }

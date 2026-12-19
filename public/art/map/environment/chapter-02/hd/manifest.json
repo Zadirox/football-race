@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "width": 1774,
+  "height": 887,
+  "tileSize": 512,
+  "gutter": 2,
+  "orientation": "top-left",
+  "origin": "normalized-image",
+  "levels": [
+    {
+      "scale": 1,
+      "width": 1774,
+      "height": 887,
+      "cols": 4,
+      "rows": 2,
+      "url": "l1/{x}_{y}.webp",
+      "bytes": 746520
+    },
+    {
+      "scale": 2,
+      "width": 3548,
+      "height": 1774,
+      "cols": 7,
+      "rows": 4,
+      "url": "l2/{x}_{y}.webp",
+      "bytes": 2080168
+    },
+    {
+      "scale": 4,
+      "width": 7096,
+      "height": 3548,
+      "cols": 14,
+      "rows": 7,
+      "url": "l4/{x}_{y}.webp",
+      "bytes": 4539180
+    }
+  ],
+  "sourceSHA256": "6d5ccdc1e3a6c337e1969530cbcd432516480db081a569fafbd4f2a69f89507f",
+  "tileBytesTotal": 7365868
+}

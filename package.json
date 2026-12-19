@@ -10,11 +10,13 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit -p vendor/winter-master/tsconfig.json && tsc --noEmit",
+    "build:winter-master": "tsc -p vendor/winter-master/tsconfig.json",
     "seed": "tsx scripts/seed.ts",
     "bootstrap:admin": "tsx scripts/bootstrap-admin.ts",
     "bootstrap:season": "tsx scripts/bootstrap-season.ts",
-    "load:reference-data": "tsx scripts/load-reference-data.ts"
+    "load:reference-data": "tsx scripts/load-reference-data.ts",
+    "sim:stage04": "tsx scripts/stage04-sim/run.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

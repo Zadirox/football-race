@@ -1,0 +1,97 @@
+{
+    "keep": [
+        "klyk-voice",
+        "proxy-football",
+        "serge-rank",
+        "serge-top",
+        "v51-solo-malder-01",
+        "v51-solo-malder-02",
+        "v51-solo-malder-03",
+        "v51-solo-malder-04",
+        "v51-solo-malder-06",
+        "v51-solo-malder-08",
+        "v51-solo-klyk-01",
+        "v51-solo-klyk-02",
+        "v51-solo-klyk-03",
+        "v51-solo-klyk-06",
+        "v51-solo-klyk-07",
+        "v51-solo-klyk-10",
+        "v51-solo-fazzy-01",
+        "v51-solo-fazzy-02",
+        "v51-solo-fazzy-03",
+        "v51-solo-fazzy-06",
+        "v51-solo-fazzy-07",
+        "v51-solo-fazzy-09",
+        "v51-solo-proxy-01",
+        "v51-solo-proxy-02",
+        "v51-solo-proxy-05",
+        "v51-solo-proxy-07",
+        "v51-solo-proxy-08",
+        "v51-solo-serge-01",
+        "v51-solo-serge-02",
+        "v51-solo-serge-03",
+        "v51-solo-serge-04",
+        "v51-solo-serge-05",
+        "v51-solo-serge-08",
+        "v52-solo-malder-02",
+        "v52-solo-malder-03",
+        "v52-solo-klyk-02",
+        "v52-solo-klyk-03",
+        "v52-solo-fazzy-01",
+        "v52-solo-proxy-03",
+        "v52-solo-serge-03",
+        "v51-shared-01",
+        "v51-shared-03",
+        "v51-shared-07",
+        "v51-shared-22",
+        "v51-shared-25",
+        "v51-shared-30"
+    ],
+    "revise": {
+        "malder-guitar": {
+            "end": 8.2,
+            "keep": [
+                0,
+                1
+            ]
+        },
+        "klyk-consult": {
+            "end": 7,
+            "keep": [
+                0,
+                1,
+                2
+            ]
+        },
+        "fazzy-iq": {
+            "end": 4,
+            "keep": [
+                0
+            ],
+            "title": "Из чата"
+        },
+        "fazzy-tarragon": {
+            "end": 3.4,
+            "keep": [
+                0
+            ],
+            "title": "Тархун"
+        },
+        "proxy-workout": {
+            "end": 5.8,
+            "keep": [
+                0,
+                1
+            ],
+            "title": "Ещё подход"
+        },
+        "serge-business": {
+            "end": 9.7,
+            "keep": [
+                0,
+                2
+            ],
+            "title": "На линии"
+        }
+    }
+}

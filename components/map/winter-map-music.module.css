@@ -1,0 +1,42 @@
+:global(.winter-music__panel) .volume {
+  justify-content: space-between;
+  align-items: center;
+  padding-block: .35rem;
+  font-size: .79rem;
+}
+.volume input {
+  width: 45%;
+  accent-color: #9acedc;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: .35rem;
+}
+.actions button { min-height: 44px; }
+.state {
+  margin: .45rem 0;
+  min-height: 1.25em;
+  color: #b7ddef;
+  font-size: .8rem;
+}
+:global(.winter-music__panel) .checkbox {
+  align-items: baseline;
+  min-height: 30px;
+  font-size: .85rem;
+}
+.checkbox input {
+  accent-color: #9acedc;
+  flex: 0 0 auto;
+}
+.playlistTitle {
+  border-top: 1px solid #d5ebff2e;
+  margin: .35rem 0 0;
+  padding-top: .6rem;
+  font-size: .87rem;
+  font-weight: 600;
+}
+@media (pointer: coarse) {
+  .checkbox { min-height: 44px; }
+}

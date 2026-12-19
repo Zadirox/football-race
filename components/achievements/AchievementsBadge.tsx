@@ -2,82 +2,100 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { getMyAchievementsStateAction, markMyAchievementUnlocksSeenAction } from '@/lib/actions/achievements';
+import { achievementAnnouncementQueue } from '@/lib/achievements/announcement-queue';
+import { isRewardCinematicActive, play, subscribeRewardCinematic } from '@/lib/audio';
+import { isPackAudioHeld, subscribePackAudio } from '@/lib/ui/pack-audio-ownership';
+import { getMyAchievementsStateAction, claimMyAchievementAnnouncementAction } from '@/lib/actions/achievements';
 import type { AchievementGrantView, AchievementItemView } from '@/lib/types';
 import { AchievementUnlockToast } from './AchievementUnlockToast';
 
-type Props = {
-  enabled: boolean;
-  isLoggedIn: boolean;
-};
+type Props = { enabled: boolean; isLoggedIn: boolean; activityId?: string };
+type Entry = { grant: AchievementGrantView; achievement: AchievementItemView | null };
 
-export function AchievementsBadge({ enabled, isLoggedIn }: Props) {
+const overlays = 'dialog[open],[aria-modal="true"],[data-trial-id][open],[data-arrival-scene][open],.winter-reveal-host';
+function blocked() {
+  return document.visibilityState !== 'visible' ||
+    document.body.dataset.gameBusy === '1' || document.body.dataset.arrivalPending === '1' ||
+    !!document.querySelector(overlays) || isRewardCinematicActive() || isPackAudioHeld();
+}
+
+export function AchievementsBadge({ enabled, isLoggedIn, activityId }: Props) {
   const router = useRouter();
   const [unseenCount, setUnseenCount] = useState(0);
-  const [activeGrant, setActiveGrant] = useState<AchievementGrantView | null>(null);
-  const [activeAchievement, setActiveAchievement] = useState<AchievementItemView | null>(null);
-  const autoShownGrantIdsRef = useRef<Set<string>>(new Set());
-  const inFlightRef = useRef(false);
+  const [active, setActive] = useState<Entry | null>(null);
+  const [hidden, setHidden] = useState(true);
+  const [queue, setQueue] = useState<Entry[]>([]);
+  const consumed = useRef(new Set<string>());
+  const inFlight = useRef(false);
+  const retryAfter = useRef(0);
+  const claimInFlight = useRef(false);
+  const sounded = useRef<string | null>(null);
 
-  const refresh = useCallback(async (opts?: { allowAutoShow?: boolean }) => {
-    if (!enabled || !isLoggedIn || inFlightRef.current) return;
-    inFlightRef.current = true;
+  const refresh = useCallback(async () => {
+    if (!enabled || !isLoggedIn || inFlight.current || document.hidden) return;
+    inFlight.current = true;
     try {
       const state = await getMyAchievementsStateAction();
-      setUnseenCount(Math.max(0, Number(state.unseenCount) || 0));
-
-      if (opts?.allowAutoShow) {
-        const nextGrant = state.recentGrants.find((g) => g.isNew && !autoShownGrantIdsRef.current.has(g.id));
-        if (nextGrant) {
-          autoShownGrantIdsRef.current.add(nextGrant.id);
-          const achievement = state.achievements.find((a) => a.id === nextGrant.achievementId) ?? null;
-          setActiveGrant(nextGrant);
-          setActiveAchievement(achievement);
-        }
-      }
-    } catch {
-      // keep previous state
-    } finally {
-      inFlightRef.current = false;
-    }
+      if (!state.isOwner || !state.profileId) return;
+      setUnseenCount(Math.max(0, state.unseenCount || 0));
+      setQueue(achievementAnnouncementQueue(state.recentGrants, consumed.current).map(grant => ({
+        grant, achievement: state.achievements.find(item => item.id === grant.achievementId) ?? null,
+      })));
+    } catch { /* Retry without discarding the last confirmed state. */ }
+    finally { inFlight.current = false; }
   }, [enabled, isLoggedIn]);
 
+  useEffect(() => { void refresh(); }, [refresh, activityId]);
   useEffect(() => {
-    if (!enabled || !isLoggedIn) {
-      setUnseenCount(0);
-      setActiveGrant(null);
-      setActiveAchievement(null);
-      return;
-    }
-
-    void refresh({ allowAutoShow: true });
-    const onFocus = () => void refresh();
-    const onVisibility = () => {
-      if (document.visibilityState === 'visible') void refresh();
-    };
-    const onChanged = () => void refresh({ allowAutoShow: true });
-    window.addEventListener('focus', onFocus);
-    document.addEventListener('visibilitychange', onVisibility);
-    window.addEventListener('achievements:changed', onChanged as EventListener);
-    const interval = window.setInterval(() => void refresh(), 60000);
-
+    if (!enabled || !isLoggedIn) return;
+    const wake = () => { void refresh(); };
+    window.addEventListener('focus', wake);
+    window.addEventListener('achievements:changed', wake);
+    document.addEventListener('visibilitychange', wake);
+    const poll = window.setInterval(wake, 20000);
     return () => {
-      window.removeEventListener('focus', onFocus);
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('achievements:changed', onChanged as EventListener);
-      window.clearInterval(interval);
+      window.removeEventListener('focus', wake);
+      window.removeEventListener('achievements:changed', wake);
+      document.removeEventListener('visibilitychange', wake);
+      window.clearInterval(poll);
     };
   }, [enabled, isLoggedIn, refresh]);
 
-  const closeUnlock = useCallback(async () => {
-    const grantId = activeGrant?.id;
-    setActiveGrant(null);
-    setActiveAchievement(null);
-    if (grantId) {
-      setUnseenCount((c) => Math.max(0, c - 1));
-      void markMyAchievementUnlocksSeenAction([grantId]);
+  useEffect(() => {
+    if (!enabled || !isLoggedIn || (!queue.length && !active)) return;
+    const tick = () => {
+      const isBlocked = blocked();
+      setHidden(isBlocked);
+      if (isBlocked || active || claimInFlight.current || performance.now() < retryAfter.current) return;
+      const next = queue.find(entry => !consumed.current.has(entry.grant.id));
+      if (!next) return;
+      claimInFlight.current = true;
+      void claimMyAchievementAnnouncementAction(next.grant.id).then(result => {
+        if (!result.ok) { retryAfter.current = performance.now() + 3000; return; }
+        consumed.current.add(next.grant.id);
+        // Keep a claimed entry even if a refresh replaced the queue during the request.
+        setQueue(prev => prev.filter(row => row.grant.id !== next.grant.id));
+        setUnseenCount(count => Math.max(0, count - 1));
+        if (result.claimed) { setHidden(blocked()); setActive(next); }
+      }).catch(() => { retryAfter.current = performance.now() + 3000; })
+        .finally(() => { claimInFlight.current = false; });
+    };
+    tick();
+    const timer = window.setInterval(tick, 190);
+    const cinematic = subscribeRewardCinematic(tick);
+    const packs = subscribePackAudio(tick);
+    document.addEventListener('visibilitychange', tick);
+    return () => { window.clearInterval(timer); cinematic(); packs(); document.removeEventListener('visibilitychange', tick); };
+  }, [active, queue, enabled, isLoggedIn]);
+
+  const closeUnlock = useCallback(() => setActive(null), []);
+  useEffect(() => {
+    if (hidden || !active) return;
+    if (sounded.current !== active.grant.id && !blocked()) {
+      sounded.current = active.grant.id;
+      play('achievement');
     }
-  }, [activeGrant?.id]);
+  }, [hidden, active]);
 
   if (!enabled || !isLoggedIn) return null;
 
@@ -121,7 +139,7 @@ export function AchievementsBadge({ enabled, isLoggedIn }: Props) {
           </span>
         ) : null}
       </button>
-      <AchievementUnlockToast grant={activeGrant} achievement={activeAchievement} onClose={() => void closeUnlock()} />
+      {!hidden && active && <AchievementUnlockToast key={active.grant.id} grant={active.grant} achievement={active.achievement} onClose={closeUnlock} />}
     </>
   );
 }

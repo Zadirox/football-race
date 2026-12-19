@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { Panel, Notice } from '@/components/ui/Panel';
+import { Panel } from '@/components/ui/Panel';
 import { getViewer } from '@/lib/auth/session';
 import { serverEnv } from '@/lib/env';
 import { LoginForm } from './LoginForm';
+import styles from './login.module.css';
 
 export const metadata: Metadata = {
   title: 'Вход · Футбольная гонка',
@@ -23,19 +24,10 @@ export default async function LoginPage() {
   if (viewer) redirect('/');
 
   return (
-    <Panel
-      title="Вход"
-      subtitle="Вход по нику и паролю (по приглашению). Админ может войти по почте. Зрители видят карту, но не бросают кубики."
-      size="narrow"
-    >
-      <LoginForm configured={configured} />
-
-      <div style={{ marginTop: 18 }}>
-        <Notice>
-          Роли: <strong>admin</strong> играет и управляет днём, <strong>player</strong> играет,{' '}
-          <strong>spectator</strong> только смотрит. Роль меняется в админке.
-        </Notice>
-      </div>
-    </Panel>
+    <div className={styles.frame} data-season-login>
+      <Panel title="Вход" subtitle="Войди с данными из приглашения." size="narrow" hug>
+        <LoginForm configured={configured} />
+      </Panel>
+    </div>
   );
 }

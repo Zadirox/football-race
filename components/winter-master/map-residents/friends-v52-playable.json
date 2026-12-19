@@ -1,0 +1,407 @@
+[
+    {
+        "id": "v52-solo-malder-01",
+        "speaker": "malder",
+        "text": "Блять, я тебе десять голов забил. Это уже не Rematch, это благотворительный матч.",
+        "style": "boast",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-malder-02",
+        "speaker": "malder",
+        "text": "Макс, ты когда-нибудь не уставший вообще бываешь?",
+        "style": "skeptical",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-malder-03",
+        "speaker": "malder",
+        "text": "Сейчас я вам всё объясню, дебилы любимые.",
+        "style": "deadpan",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-klyk-01",
+        "speaker": "klyk",
+        "text": "Сыны шлюх, консилиум объявляю открытым.",
+        "style": "deadpan",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-klyk-02",
+        "speaker": "klyk",
+        "text": "Я врач, а не волшебник. Вашу команду уже хуй спасёшь.",
+        "style": "dry",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-klyk-03",
+        "speaker": "klyk",
+        "text": "Ща я с малышкой на телефоне. Не начинайте без меня. Хотя начинайте.",
+        "style": "casual",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-fazzy-01",
+        "speaker": "fazzy",
+        "text": "Блять, я не могу сейчас помыться. У меня государственный переворот.",
+        "style": "urgent",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-fazzy-02",
+        "speaker": "fazzy",
+        "text": "Картошка закончилась. Объявляю чрезвычайное положение.",
+        "style": "dramatic",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-fazzy-03",
+        "speaker": "fazzy",
+        "text": "Ты сначала Европу захвати, потом мне про макро рассказывай.",
+        "style": "irritated",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-proxy-01",
+        "speaker": "proxy",
+        "text": "Мужики, я так переел, что мне даже в Valorant заходить тяжело.",
+        "style": "exhausted",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-proxy-02",
+        "speaker": "proxy",
+        "text": "Бля, я сегодня морально потренировался. Физически завтра.",
+        "style": "dry",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-proxy-03",
+        "speaker": "proxy",
+        "text": "Рэшфорд ещё всем вам покажет. Запомните этот день.",
+        "style": "earnest",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-serge-01",
+        "speaker": "serge",
+        "text": "Сучёныш, ты куда пошёл?! Ты с картой вообще знаком?",
+        "style": "tension",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-serge-02",
+        "speaker": "serge",
+        "text": "Блять, у нас не команда, а программа помощи населению.",
+        "style": "frustrated",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-solo-serge-03",
+        "speaker": "serge",
+        "text": "Дякую, чемпион. Ещё одну такую игру — и я нахуй удалю Лигу.",
+        "style": "sarcastic",
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-shared-charity-01",
+        "speaker": "malder",
+        "text": "Десять ноль. Я предлагаю признать это благотворительным матчем.",
+        "style": "boast",
+        "scene": "charity",
+        "title": "Благотворительный матч",
+        "beat": 0,
+        "pauseAfterMs": 440
+    },
+    {
+        "id": "v52-shared-charity-02",
+        "speaker": "proxy",
+        "text": "А деньги кому пойдут?",
+        "style": "curious",
+        "scene": "charity",
+        "title": "Благотворительный матч",
+        "beat": 1,
+        "pauseAfterMs": 610
+    },
+    {
+        "id": "v52-shared-charity-03",
+        "speaker": "serge",
+        "text": "Тебе. Чтобы ты купил карту и наконец нашёл свои ворота.",
+        "style": "sarcastic",
+        "scene": "charity",
+        "title": "Благотворительный матч",
+        "beat": 2,
+        "pauseAfterMs": 690
+    },
+    {
+        "id": "v52-shared-coup-01",
+        "speaker": "fazzy",
+        "text": "Я уже включил воду. Но там начался госпереворот.",
+        "style": "urgent",
+        "scene": "coup",
+        "title": "Душ подождёт",
+        "beat": 0,
+        "pauseAfterMs": 470
+    },
+    {
+        "id": "v52-shared-coup-02",
+        "speaker": "klyk",
+        "text": "Где, в ванной?",
+        "style": "dry",
+        "scene": "coup",
+        "title": "Душ подождёт",
+        "beat": 1,
+        "pauseAfterMs": 630
+    },
+    {
+        "id": "v52-shared-coup-03",
+        "speaker": "fazzy",
+        "text": "В Европе. Ванная пока сохраняет нейтралитет.",
+        "style": "deadpan",
+        "scene": "coup",
+        "title": "Душ подождёт",
+        "beat": 2,
+        "pauseAfterMs": 850
+    },
+    {
+        "id": "v52-shared-dumbbell-01",
+        "speaker": "proxy",
+        "text": "Я сегодня гантель потрогал. Она холодная.",
+        "style": "exhausted",
+        "scene": "dumbbell",
+        "title": "Гантель на карантине",
+        "beat": 0,
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-shared-dumbbell-02",
+        "speaker": "serge",
+        "text": "Окай, Гарри. А поднять её ты пробовал?",
+        "style": "skeptical",
+        "scene": "dumbbell",
+        "title": "Гантель на карантине",
+        "beat": 1,
+        "pauseAfterMs": 480
+    },
+    {
+        "id": "v52-shared-dumbbell-03",
+        "speaker": "proxy",
+        "text": "Не стал. У неё явно температура.",
+        "style": "deadpan",
+        "scene": "dumbbell",
+        "title": "Гантель на карантине",
+        "beat": 2,
+        "pauseAfterMs": 760
+    },
+    {
+        "id": "v52-shared-dessert-01",
+        "speaker": "proxy",
+        "text": "Я больше не ем. Всё, отбой.",
+        "style": "insistent",
+        "scene": "dessert",
+        "title": "Дополнительное время",
+        "beat": 0,
+        "pauseAfterMs": 500
+    },
+    {
+        "id": "v52-shared-dessert-02",
+        "speaker": "klyk",
+        "text": "Торт будешь?",
+        "style": "casual",
+        "scene": "dessert",
+        "title": "Дополнительное время",
+        "beat": 1,
+        "pauseAfterMs": 400
+    },
+    {
+        "id": "v52-shared-dessert-03",
+        "speaker": "proxy",
+        "text": "Буду. Но это уже дополнительное время.",
+        "style": "deadpan",
+        "scene": "dessert",
+        "title": "Дополнительное время",
+        "beat": 2,
+        "pauseAfterMs": 750
+    },
+    {
+        "id": "v52-shared-cape-01",
+        "speaker": "malder",
+        "text": "Кабо-Верде выиграет чемпионат мира. Я уже репетирую речь.",
+        "style": "earnest",
+        "scene": "cape",
+        "title": "Диктор чемпионата",
+        "beat": 0,
+        "pauseAfterMs": 440
+    },
+    {
+        "id": "v52-shared-cape-02",
+        "speaker": "serge",
+        "text": "Они-то хоть знают?",
+        "style": "dry",
+        "scene": "cape",
+        "title": "Диктор чемпионата",
+        "beat": 1,
+        "pauseAfterMs": 710
+    },
+    {
+        "id": "v52-shared-cape-03",
+        "speaker": "malder",
+        "text": "Нет. Я им сюрприз готовлю.",
+        "style": "deadpan",
+        "scene": "cape",
+        "title": "Диктор чемпионата",
+        "beat": 2,
+        "pauseAfterMs": 750
+    },
+    {
+        "id": "v52-shared-prescription-01",
+        "speaker": "serge",
+        "text": "Клык, выпиши мне что-нибудь от этой команды.",
+        "style": "exhausted",
+        "scene": "prescription",
+        "title": "Справка для рейтинга",
+        "beat": 0,
+        "pauseAfterMs": 480
+    },
+    {
+        "id": "v52-shared-prescription-02",
+        "speaker": "klyk",
+        "text": "Справку дам. В ней напишу, что соперник был здоровее.",
+        "style": "deadpan",
+        "scene": "prescription",
+        "title": "Справка для рейтинга",
+        "beat": 1,
+        "pauseAfterMs": 610
+    },
+    {
+        "id": "v52-shared-prescription-03",
+        "speaker": "serge",
+        "text": "Дякую, чемпион. Вот теперь я точно выздоровел.",
+        "style": "sarcastic",
+        "scene": "prescription",
+        "title": "Справка для рейтинга",
+        "beat": 2,
+        "pauseAfterMs": 770
+    },
+    {
+        "id": "v52-shared-pings-01",
+        "speaker": "serge",
+        "text": "Сучёныш, ты четыре раза пинганул. Я тебе не микроволновка.",
+        "style": "frustrated",
+        "scene": "pings",
+        "title": "Извинение в чат",
+        "beat": 0,
+        "pauseAfterMs": 540
+    },
+    {
+        "id": "v52-shared-pings-02",
+        "speaker": "fazzy",
+        "text": "Да я извиниться хотел. Просто кнопка одна.",
+        "style": "defensive",
+        "scene": "pings",
+        "title": "Извинение в чат",
+        "beat": 1,
+        "pauseAfterMs": 575
+    },
+    {
+        "id": "v52-shared-pings-03",
+        "speaker": "serge",
+        "text": "Понял. В следующий раз напиши, когда разогреюсь.",
+        "style": "dry",
+        "scene": "pings",
+        "title": "Извинение в чат",
+        "beat": 2,
+        "pauseAfterMs": 700
+    },
+    {
+        "id": "v52-shared-conference-01",
+        "speaker": "fazzy",
+        "text": "Я в Europa Universalis одну провинцию захватил. Час договаривался.",
+        "style": "earnest",
+        "scene": "conference",
+        "title": "Европа и буфер обмена",
+        "beat": 0,
+        "pauseAfterMs": 530
+    },
+    {
+        "id": "v52-shared-conference-02",
+        "speaker": "malder",
+        "text": "Так а со своими ты снова даже в голосовой не договорился?",
+        "style": "skeptical",
+        "scene": "conference",
+        "title": "Европа и буфер обмена",
+        "beat": 1,
+        "pauseAfterMs": 660
+    },
+    {
+        "id": "v52-shared-conference-03",
+        "speaker": "fazzy",
+        "text": "Вы мне условия мира в чат скинули. Там было «иди нахуй».",
+        "style": "dry",
+        "scene": "conference",
+        "title": "Европа и буфер обмена",
+        "beat": 2,
+        "pauseAfterMs": 850
+    },
+    {
+        "id": "v52-shared-gilticus-01",
+        "speaker": "klyk",
+        "text": "Гилтикус, если ты занят, моргни два раза.",
+        "style": "casual",
+        "scene": "gilticus",
+        "title": "Полчаса с Гилтикусом",
+        "beat": 0,
+        "pauseAfterMs": 590
+    },
+    {
+        "id": "v52-shared-gilticus-02",
+        "speaker": "proxy",
+        "text": "Я бы моргнул, но тогда усну.",
+        "style": "exhausted",
+        "scene": "gilticus",
+        "title": "Полчаса с Гилтикусом",
+        "beat": 1,
+        "pauseAfterMs": 540
+    },
+    {
+        "id": "v52-shared-gilticus-03",
+        "speaker": "klyk",
+        "text": "Это положительный симптом. Оставим под наблюдением.",
+        "style": "deadpan",
+        "scene": "gilticus",
+        "title": "Полчаса с Гилтикусом",
+        "beat": 2,
+        "pauseAfterMs": 710
+    },
+    {
+        "id": "v52-shared-shortcut-01",
+        "speaker": "proxy",
+        "text": "Я в Deadlock нашёл короткий путь до базы.",
+        "style": "pleased",
+        "scene": "shortcut",
+        "title": "Срезал через меню",
+        "beat": 0,
+        "pauseAfterMs": 470
+    },
+    {
+        "id": "v52-shared-shortcut-02",
+        "speaker": "serge",
+        "text": "Ты вышел из матча.",
+        "style": "dry",
+        "scene": "shortcut",
+        "title": "Срезал через меню",
+        "beat": 1,
+        "pauseAfterMs": 730
+    },
+    {
+        "id": "v52-shared-shortcut-03",
+        "speaker": "proxy",
+        "text": "Ну и где я теперь, по-твоему? Дома.",
+        "style": "deadpan",
+        "scene": "shortcut",
+        "title": "Срезал через меню",
+        "beat": 2,
+        "pauseAfterMs": 760
+    }
+]

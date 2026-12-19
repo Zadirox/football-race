@@ -1,0 +1,193 @@
+.surface {
+  position:relative;
+  isolation:isolate;
+  grid-row:1 / -1;
+  min-width:0;
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  box-sizing:border-box;
+  display:flex;
+  background:#101a28;
+  color:#f7ecdb;
+  padding:clamp(18px,4vw,50px);
+}
+.art {
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background-size:cover;
+  background-position:center 44%;
+  background-color:#101a28;
+  pointer-events:none;
+}
+.art::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 50% 43%,#111d2ce0 14%,#111c2cba 50%,#0a111d80 94%),
+    linear-gradient(0deg,#090f1bed 4%,transparent 34%,transparent 75%,#10172287);
+}
+.center {
+  display:grid;
+  width:min(580px,100%);
+  justify-items:center;
+  text-align:center;
+  align-content:center;
+  margin:auto;
+  padding:clamp(12px,2.7vw,34px);
+  gap:.77rem;
+  isolation:isolate;
+}
+.plate {
+  display:grid;
+  place-items:center;
+  width:clamp(76px,10vw,112px);
+  aspect-ratio:1;
+  color:#f1d29d;
+  filter:drop-shadow(0 5px 16px #0b111c);
+}
+.plate > svg {
+  width:100%;
+  height:100%;
+  fill:#151d28;
+}
+.plate > svg > g {
+  fill:none;
+}
+.eyebrow {
+  margin:0;
+  font:700 .74rem/1.35 var(--d2-type,system-ui);
+  letter-spacing:.14em;
+  color:#ead3ab;
+  text-transform:uppercase;
+}
+.title {
+  margin:0;
+  text-wrap:balance;
+  color:#fff2da;
+  font:700 clamp(1.95rem,5.1vw,3.8rem)/1.01 var(--d2-head,system-ui);
+}
+.title:focus { outline:none }
+.explanation {
+  margin:0;
+  max-width:42ch;
+  line-height:1.53;
+  font-size:clamp(.86rem,1.8vw,1.04rem);
+  color:#f2e4d3;
+}
+.score {
+  box-sizing:border-box;
+  display:grid;
+  gap:4px;
+  width:min(380px,100%);
+  margin:.28rem auto;
+  padding:.75rem .68rem;
+  border-block:1px solid #b59c7666;
+  font-variant-numeric:tabular-nums;
+}
+.score b {
+  color:#f9ddad;
+  font:730 clamp(1.24rem,4vw,2.12rem)/1.12 var(--d2-head,system-ui);
+  text-wrap:balance;
+}
+.score small { color:#ede2d1; font-size:.82rem }
+.progress {
+  color:#ecd7b3;
+  font-size:.84rem;
+  margin:0;
+}
+.reward {
+  padding:.56rem .8rem;
+  color:#fff1cf;
+  background:#4d372675;
+  border:1px solid #e8c99471;
+  border-radius:8px;
+  font-size:.86rem;
+  margin:0;
+}
+.actions {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:.55rem;
+  margin-top:.4rem;
+}
+.surface .actions > button {
+  min-height:44px;
+  padding:.56rem .9rem;
+  font:680 .94rem/1.25 var(--d2-type,system-ui);
+  letter-spacing:0;
+  text-transform:none;
+  box-shadow:none;
+}
+.surface .actions > button[data-primary] {
+  color:#231b13;
+  background:#edcf9f;
+  border:1px solid #fff0c8;
+}
+.surface .actions > button[data-primary]:hover {
+  background:#ffe5b8;
+}
+.surface .actions > button:not([data-primary]) {
+  color:#f2e5d1;
+  background:#1b2634;
+  border:1px solid #b4a0898a;
+}
+.surface .actions > button:not([data-primary]):hover { background:#283746 }
+.surface .actions > button:focus-visible { outline:2px solid #fef1d4; outline-offset:3px }
+.review {
+  align-items:flex-start;
+  padding-block:clamp(16px,3.8dvh,33px);
+}
+.review .art::after {
+  background:linear-gradient(180deg,#0b1425b8,#101a28 45%);
+}
+.report {
+  width:min(1050px,100%);
+  margin:0 auto;
+  min-width:0;
+  display:grid;
+  align-content:start;
+  gap:.95rem;
+}
+.reviewHeading {
+  display:flex;
+  gap:.85rem;
+  align-items:center;
+  margin-inline-end:45px;
+}
+.reviewHeading .plate {
+  width:52px;
+  flex:none;
+}
+.reviewHeading .title {
+  font-size:clamp(1.5rem,4vw,2.65rem);
+}
+.reviewBody {
+  min-width:0;
+  border:1px solid #9d876364;
+  border-radius:10px;
+  overflow:hidden;
+}
+.surface :global(.ft2-close) {
+  position:absolute;
+  inset:8px 8px auto auto;
+  z-index:1;
+  width:44px;
+  height:44px;
+}
+@media (max-width:520px) {
+  .surface { padding:18px 12px }
+  .center { padding-inline:4px; padding-block:42px 12px }
+  .actions { width:min(350px,100%) }
+  .actions > button { flex:1 1 124px }
+}
+@media (max-height:490px) and (min-width:521px) {
+  .center { padding:6px; gap:.44rem }
+  .plate { width:52px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .center { animation:enter .21s ease-out both }
+  @keyframes enter { from { opacity:.63 } to { opacity:1 } }
+}

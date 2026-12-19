@@ -1,0 +1,93 @@
+{
+  "method": "Original stereo synth loops, EBU R128/decoded true peak. No source audio or third-party samples. Playback gain and shared map categories not included.",
+  "tracks": {
+    "grinch": {
+      "bpm": 94,
+      "instrument": "pizz",
+      "sampleRate": 32000,
+      "duration": 20.4255,
+      "bytes": 129403,
+      "lufsI": -25.3,
+      "dBTP": -13.3,
+      "circularSampleStep": 0.000391,
+      "sha256": "0e35db9718c3beb7a760c0c6b93b09313da1597a6064881184cad6a7800669fd"
+    },
+    "snowman": {
+      "bpm": 111,
+      "instrument": "glass",
+      "sampleRate": 32000,
+      "duration": 17.2973,
+      "bytes": 101370,
+      "lufsI": -25.2,
+      "dBTP": -13.9,
+      "circularSampleStep": 0.005549,
+      "sha256": "3367fe10362e61d7ab8f3899dcb76f7ea6b88c8c4649ed4e0710e69a3f8a1be1"
+    },
+    "gift": {
+      "bpm": 105,
+      "instrument": "toy",
+      "sampleRate": 32000,
+      "duration": 18.2857,
+      "bytes": 117331,
+      "lufsI": -25.3,
+      "dBTP": -13.7,
+      "circularSampleStep": 0.001657,
+      "sha256": "d14ebfb4e225f9be80efeb317b0c8d9b42d053eafc28a5051d2546f646aff5d4"
+    },
+    "fan": {
+      "bpm": 99,
+      "instrument": "strings",
+      "sampleRate": 32000,
+      "duration": 19.3939,
+      "bytes": 118822,
+      "lufsI": -25.2,
+      "dBTP": -14.6,
+      "circularSampleStep": 0.001831,
+      "sha256": "6a92f645f4862f7f3845bf7e3bf0d4c5193d68a87aa5720c0e507300542df1d5"
+    },
+    "passenger": {
+      "bpm": 110,
+      "instrument": "marimba",
+      "sampleRate": 32000,
+      "duration": 17.4545,
+      "bytes": 108300,
+      "lufsI": -25.2,
+      "dBTP": -13.8,
+      "circularSampleStep": 0.00164,
+      "sha256": "4f876738035770cd2d0ae52c4ad4045752ede1e7781acd613f1ead9343c0a2b4"
+    },
+    "magic": {
+      "bpm": 78,
+      "instrument": "halo",
+      "sampleRate": 32000,
+      "duration": 24.6154,
+      "bytes": 146675,
+      "lufsI": -25.2,
+      "dBTP": -13.1,
+      "circularSampleStep": 0.001862,
+      "sha256": "f47d9c17beb1ba15ea6b5337b6e4708003f98e391a2114fa5f15b8c70a1182eb"
+    },
+    "chimneySanta": {
+      "bpm": 97,
+      "instrument": "wool",
+      "sampleRate": 32000,
+      "duration": 19.7938,
+      "bytes": 121866,
+      "lufsI": -25.3,
+      "dBTP": -13.4,
+      "circularSampleStep": 0.001979,
+      "sha256": "443ff1d893e4b06850741b35c9c6545d65012adc6692672407baa7b3fbdf2750"
+    },
+    "manholeUltra": {
+      "bpm": 91,
+      "instrument": "tape",
+      "sampleRate": 32000,
+      "duration": 21.0989,
+      "bytes": 128126,
+      "lufsI": -25.2,
+      "dBTP": -13.0,
+      "circularSampleStep": 0.000268,
+      "sha256": "3f0301ac71feda83def193be52866f56df7f4fdd2df32836c82caac2fb9e15f0"
+    }
+  }
+}

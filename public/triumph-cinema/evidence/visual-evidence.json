@@ -1,0 +1,399 @@
+{
+  "comparison": {
+    "professional": {
+      "C2": {
+        "view": {
+          "position": [
+            2.376195602762996,
+            4.09693580898953,
+            6.060201180331378
+          ],
+          "quaternion": [
+            -0.17917829203952054,
+            0.1791841699745227,
+            0.03320873351906827,
+            0.9667912664636567
+          ],
+          "fov": 39,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 10102.299999999988,
+        "metrics": {
+          "frame": 56,
+          "calls": 44,
+          "triangles": 45754,
+          "points": 0,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "C1": {
+        "view": {
+          "position": [
+            2.376195602762996,
+            4.09693580898953,
+            6.060201180331378
+          ],
+          "quaternion": [
+            -0.17917829203952054,
+            0.1791841699745227,
+            0.03320873351906827,
+            0.9667912664636567
+          ],
+          "fov": 39,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 3124.7999999999884,
+        "metrics": {
+          "frame": 56,
+          "calls": 44,
+          "triangles": 45754,
+          "points": 0,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    "master": {
+      "C2": {
+        "view": {
+          "position": [
+            -1.8691348206914908,
+            4.314852525376022,
+            5.963664522558646
+          ],
+          "quaternion": [
+            -0.20562796039716216,
+            -0.14457942086230532,
+            -0.030731304586734686,
+            0.9674034938351324
+          ],
+          "fov": 34,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 2284.899999999965,
+        "metrics": {
+          "frame": 56,
+          "calls": 62,
+          "triangles": 105315,
+          "points": 0,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "C1": {
+        "view": {
+          "position": [
+            -1.8691348206914908,
+            4.314852525376022,
+            5.963664522558646
+          ],
+          "quaternion": [
+            -0.20562796039716216,
+            -0.14457942086230532,
+            -0.030731304586734686,
+            0.9674034938351324
+          ],
+          "fov": 34,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 2252.7000000000116,
+        "metrics": {
+          "frame": 56,
+          "calls": 62,
+          "triangles": 105315,
+          "points": 0,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    "elite": {
+      "C2": {
+        "view": {
+          "position": [
+            2.1180813141108428,
+            4.151275999409532,
+            6.348783990837467
+          ],
+          "quaternion": [
+            -0.18845982001408487,
+            0.15356032331158387,
+            0.029849103116593674,
+            0.969541723902502
+          ],
+          "fov": 36,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 4927.799999999988,
+        "metrics": {
+          "frame": 56,
+          "calls": 57,
+          "triangles": 103298,
+          "points": 0,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "C1": {
+        "view": {
+          "position": [
+            2.1180813141108428,
+            4.151275999409532,
+            6.348783990837467
+          ],
+          "quaternion": [
+            -0.18845982001408487,
+            0.15356032331158387,
+            0.029849103116593674,
+            0.969541723902502
+          ],
+          "fov": 36,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 4372.099999999977,
+        "metrics": {
+          "frame": 56,
+          "calls": 57,
+          "triangles": 103298,
+          "points": 0,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    "legend": {
+      "C2": {
+        "view": {
+          "position": [
+            2.761972648874026,
+            4.153075493294556,
+            6.646651984785148
+          ],
+          "quaternion": [
+            -0.1450815510857966,
+            0.18870064745453952,
+            0.028199005374145544,
+            0.9708492289128554
+          ],
+          "fov": 37,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 3721.2000000000116,
+        "metrics": {
+          "frame": 56,
+          "calls": 85,
+          "triangles": 154888,
+          "points": 0,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "C1": {
+        "view": {
+          "position": [
+            2.761972648874026,
+            4.153075493294556,
+            6.646651984785148
+          ],
+          "quaternion": [
+            -0.1450815510857966,
+            0.18870064745453952,
+            0.028199005374145544,
+            0.9708492289128554
+          ],
+          "fov": 37,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 3429.6999999999534,
+        "metrics": {
+          "frame": 56,
+          "calls": 84,
+          "triangles": 153936,
+          "points": 0,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    "santa": {
+      "C2": {
+        "view": {
+          "position": [
+            -2.679810363833425,
+            5.264709480102662,
+            6.193237585595986
+          ],
+          "quaternion": [
+            -0.2370537362948182,
+            -0.19344643835333078,
+            -0.048229127736160025,
+            0.9508196216080559
+          ],
+          "fov": 34,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 4049.100000000035,
+        "metrics": {
+          "frame": 56,
+          "calls": 139,
+          "triangles": 169320,
+          "points": 0,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "C1": {
+        "view": {
+          "position": [
+            -2.679810363833425,
+            5.264709480102662,
+            6.193237585595986
+          ],
+          "quaternion": [
+            -0.2370537362948182,
+            -0.19344643835333078,
+            -0.048229127736160025,
+            0.9508196216080559
+          ],
+          "fov": 34,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 3901,
+        "metrics": {
+          "frame": 56,
+          "calls": 138,
+          "triangles": 168368,
+          "points": 0,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    "legend-peak": {
+      "C2": {
+        "view": {
+          "position": [
+            1.799972545490477,
+            3.4751404881432695,
+            6.325377580313866
+          ],
+          "quaternion": [
+            -0.12511915080275018,
+            0.1342002518475117,
+            0.01708357449099967,
+            0.9828751914607844
+          ],
+          "fov": 35.608499054760074,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 3818.7999999999884,
+        "metrics": {
+          "frame": 56,
+          "calls": 89,
+          "triangles": 155380,
+          "points": 2688,
+          "lines": 256
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "C1": {
+        "view": {
+          "position": [
+            1.799972545490477,
+            3.4751404881432695,
+            6.325377580313866
+          ],
+          "quaternion": [
+            -0.12511915080275018,
+            0.1342002518475117,
+            0.01708357449099967,
+            0.9828751914607844
+          ],
+          "fov": 35.608499054760074,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 2926,
+        "metrics": {
+          "frame": 56,
+          "calls": 85,
+          "triangles": 154428,
+          "points": 0,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    "santa-peak": {
+      "C2": {
+        "view": {
+          "position": [
+            -2.0876830684773227,
+            4.228161009428293,
+            6.180862974325322
+          ],
+          "quaternion": [
+            -0.19594512630128139,
+            -0.15713411032438243,
+            -0.03182657297783387,
+            0.9674199957122173
+          ],
+          "fov": 33.92107097461971,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 4161.099999999977,
+        "metrics": {
+          "frame": 56,
+          "calls": 142,
+          "triangles": 169768,
+          "points": 223,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "C1": {
+        "view": {
+          "position": [
+            -2.0876830684773227,
+            4.228161009428293,
+            6.180862974325322
+          ],
+          "quaternion": [
+            -0.19594512630128139,
+            -0.15713411032438243,
+            -0.03182657297783387,
+            0.9674199957122173
+          ],
+          "fov": 33.92107097461971,
+          "aspect": 1.614650106837607
+        },
+        "readyMs": 2448.7999999999884,
+        "metrics": {
+          "frame": 56,
+          "calls": 141,
+          "triangles": 168928,
+          "points": 69,
+          "lines": 0
+        },
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    }
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "fits": true,
+    "lights": 5,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "metrics": {
+      "frame": 72,
+      "calls": 139,
+      "triangles": 169320,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  "storyboard": []
+}

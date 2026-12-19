@@ -1,0 +1,9 @@
+.fr-trial-dialog .ft2-playfoot .fr-trial-music-actions{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;margin-left:auto}
+.fr-trial-dialog .ft2-playfoot button.fr-trial-music{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;inline-size:104px;min-block-size:44px;padding:5px 7px;line-height:1;font-size:.75rem;font-weight:650;white-space:nowrap;cursor:pointer}
+.fr-trial-dialog .ft2-playfoot button.fr-trial-music svg{flex:0 0 auto;width:15px;height:15px}
+.fr-trial-dialog .ft2-playfoot button.fr-trial-music .mute-line{display:none}
+.fr-trial-dialog .ft2-playfoot button.fr-trial-music[aria-pressed=false] .mute-line{display:block}
+.fr-trial-dialog .ft2-playfoot button.fr-trial-music[aria-pressed=true]{color:var(--fr-ui-ice,#dbf1ff);border-color:#86b9d1}
+.fr-trial-dialog .ft2-playfoot button.fr-trial-music[aria-disabled=true]{opacity:.64;cursor:default}
+.fr-trial-dialog .ft2-playfoot button.fr-trial-music:focus-visible{outline:2px solid #e8c988;outline-offset:2px}
+.fr-trial-dialog .ft2-playfoot button.fr-trial-music[data-focus-pause=true]{border-style:dashed}

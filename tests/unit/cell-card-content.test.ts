@@ -4,6 +4,18 @@ import { cellCardContent } from '@/lib/ui/cell-card-content';
 const flavor = { title: 'Тики-така', line: 'Три паса назад — и вперёд' };
 
 describe('cellCardContent', () => {
+  it('describes all 17 winter mechanics without promising unimplemented grants', () => {
+    for (let i = 38; i <= 54; i++) {
+      const card = cellCardContent({ idx: 134, kind: 'event', mechanicCode: String(i) }, null);
+      expect(card.line.length).toBeGreaterThan(25);
+      expect(card.line).not.toBe('Событие пока недоступно.');
+      if (i !== 51 && i !== 54) expect(card.note).toContain('недоступно');
+    }
+  });
+  it('never projects winter secret identity or artwork', () => {
+    const card = cellCardContent({ idx: 120, kind: 'event', mechanicCode: 'secret' }, null);
+    expect(card).toMatchObject({ title: 'Секрет', mechanicCode: null, note: null });
+  });
   it('обычная клетка явно называет себя обычной', () => {
     const content = cellCardContent({ idx: 27, kind: 'plain', mechanicCode: null }, flavor);
     expect(content.badge).toBe('Обычная клетка');

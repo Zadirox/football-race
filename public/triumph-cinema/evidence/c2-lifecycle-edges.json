@@ -1,0 +1,917 @@
+[
+  {
+    "case": "skip-live-peak-legend",
+    "state": {
+      "phase": "choice",
+      "tier": "legend",
+      "time": 5.329499999999989,
+      "duration": 5.68,
+      "localDuration": 5.68,
+      "mode": "normal",
+      "kind": "triumph",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 6606.400000000023,
+      "playMs": 6737.700000000012,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 78,
+        "calls": 84,
+        "triangles": 154886,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 24,
+      "lightFadeFrames": 0,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "ready",
+        "muted": false,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [],
+        "scheduled": [],
+        "failed": 0,
+        "context": "running"
+      },
+      "audioPrepared": true,
+      "lightCount": 0,
+      "models": [
+        "legend"
+      ],
+      "camera": {
+        "position": [
+          2.762177625937305,
+          4.153331806010119,
+          6.646629528758059
+        ],
+        "target": [
+          0,
+          1.8990136420207326,
+          -0.19
+        ],
+        "fov": 37,
+        "aspect": 1.540667808219178
+      },
+      "three": "187",
+      "manual": false
+    },
+    "events": [
+      {
+        "type": "scene-ready",
+        "fallback": null,
+        "hasUpgrade": false,
+        "mode": "normal",
+        "kind": "triumph",
+        "baseTier": "legend",
+        "finalTier": "legend",
+        "ts": 6606.5
+      },
+      {
+        "type": "skipped",
+        "reason": "skip",
+        "mode": "normal",
+        "kind": "triumph",
+        "baseTier": "legend",
+        "finalTier": "legend",
+        "ts": 12630.799999999988
+      },
+      {
+        "type": "choice-ready",
+        "reason": "skip",
+        "previewOnly": true,
+        "mode": "normal",
+        "kind": "triumph",
+        "baseTier": "legend",
+        "finalTier": "legend",
+        "ts": 12630.799999999988
+      }
+    ],
+    "models": [
+      "legend.glb"
+    ],
+    "requestFailures": [],
+    "warnings": [],
+    "externalRequests": [],
+    "skippedAt": 5.329499999999989
+  },
+  {
+    "case": "skip-live-peak-santa",
+    "state": {
+      "phase": "choice",
+      "tier": "santa",
+      "time": 4.358300000000012,
+      "duration": 6.48,
+      "localDuration": 6.48,
+      "mode": "normal",
+      "kind": "santa",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 4529.799999999988,
+      "playMs": 4728.799999999988,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 61,
+        "calls": 139,
+        "triangles": 169320,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 7,
+      "lightFadeFrames": 0,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "ready",
+        "muted": false,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [],
+        "scheduled": [],
+        "failed": 0,
+        "context": "running"
+      },
+      "audioPrepared": true,
+      "lightCount": 5,
+      "models": [
+        "santa"
+      ],
+      "camera": {
+        "position": [
+          -2.6798154574444,
+          5.264939984081128,
+          6.193249585391453
+        ],
+        "target": [
+          0,
+          1.6182298810376663,
+          -0.12
+        ],
+        "fov": 34,
+        "aspect": 1.540667808219178
+      },
+      "three": "187",
+      "manual": false
+    },
+    "events": [
+      {
+        "type": "scene-ready",
+        "fallback": null,
+        "hasUpgrade": false,
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 4530.099999999977
+      },
+      {
+        "type": "skipped",
+        "reason": "skip",
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 10278.699999999953
+      },
+      {
+        "type": "choice-ready",
+        "reason": "skip",
+        "previewOnly": true,
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 10278.699999999953
+      }
+    ],
+    "models": [
+      "santa.glb"
+    ],
+    "requestFailures": [],
+    "warnings": [],
+    "externalRequests": [],
+    "skippedAt": 4.358300000000012
+  },
+  {
+    "case": "bounded-raf-after-choice",
+    "state": {
+      "phase": "choice",
+      "tier": "legend",
+      "time": 6.146199999999988,
+      "duration": 5.68,
+      "localDuration": 5.68,
+      "mode": "normal",
+      "kind": "triumph",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 4168.099999999977,
+      "playMs": 4296.700000000012,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 78,
+        "calls": 84,
+        "triangles": 154886,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 24,
+      "lightFadeFrames": 1,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "playing",
+        "muted": false,
+        "volume": 0.85,
+        "playing": true,
+        "ready": true,
+        "cues": [
+          "rotor",
+          "petals",
+          "open",
+          "fanfare",
+          "crowd",
+          "settle"
+        ],
+        "scheduled": [],
+        "failed": 0,
+        "context": "running"
+      },
+      "audioPrepared": true,
+      "lightCount": 0,
+      "models": [
+        "legend"
+      ],
+      "camera": {
+        "position": [
+          2.762177625937305,
+          4.153331806010119,
+          6.646629528758059
+        ],
+        "target": [
+          0,
+          1.8990136420207326,
+          -0.19
+        ],
+        "fov": 37,
+        "aspect": 1.540667808219178
+      },
+      "three": "187",
+      "manual": false
+    },
+    "events": [
+      {
+        "type": "scene-ready",
+        "fallback": null,
+        "hasUpgrade": false,
+        "mode": "normal",
+        "kind": "triumph",
+        "baseTier": "legend",
+        "finalTier": "legend",
+        "ts": 4168.200000000012
+      },
+      {
+        "type": "finished",
+        "reason": "complete",
+        "mode": "normal",
+        "kind": "triumph",
+        "baseTier": "legend",
+        "finalTier": "legend",
+        "ts": 10472.299999999988
+      },
+      {
+        "type": "choice-ready",
+        "reason": "complete",
+        "previewOnly": true,
+        "mode": "normal",
+        "kind": "triumph",
+        "baseTier": "legend",
+        "finalTier": "legend",
+        "ts": 10472.299999999988
+      }
+    ],
+    "models": [
+      "legend.glb"
+    ],
+    "requestFailures": [],
+    "warnings": [],
+    "externalRequests": [],
+    "samples": [
+      24,
+      24
+    ]
+  },
+  {
+    "case": "replay-return-to-history-without-choice",
+    "state": {
+      "phase": "closed",
+      "tier": "elite",
+      "time": 6.489600000000011,
+      "duration": 5.13,
+      "localDuration": 5.13,
+      "mode": "replay",
+      "kind": "triumph",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 5551.099999999977,
+      "playMs": 5675.299999999988,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 64,
+        "calls": 57,
+        "triangles": 103298,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 10,
+      "lightFadeFrames": 0,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "disposed",
+        "muted": false,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [],
+        "scheduled": [],
+        "failed": 0,
+        "context": "closed"
+      },
+      "audioPrepared": true,
+      "lightCount": 0,
+      "models": [],
+      "camera": {
+        "position": [
+          2.118084663661406,
+          4.151268911893902,
+          6.348794299694093
+        ],
+        "target": [
+          0,
+          1.3819657077468113,
+          -0.17
+        ],
+        "fov": 36,
+        "aspect": 1.4419070512820513
+      },
+      "three": "187",
+      "manual": false
+    },
+    "events": [
+      {
+        "type": "scene-ready",
+        "fallback": null,
+        "hasUpgrade": false,
+        "mode": "replay",
+        "kind": "triumph",
+        "baseTier": "elite",
+        "finalTier": "elite",
+        "ts": 5551.399999999965
+      },
+      {
+        "type": "finished",
+        "reason": "complete",
+        "mode": "replay",
+        "kind": "triumph",
+        "baseTier": "elite",
+        "finalTier": "elite",
+        "ts": 12184.799999999988
+      },
+      {
+        "type": "history-return",
+        "reason": "complete",
+        "mode": "replay",
+        "kind": "triumph",
+        "baseTier": "elite",
+        "finalTier": "elite",
+        "ts": 12184.899999999965
+      }
+    ],
+    "models": [
+      "elite.glb"
+    ],
+    "requestFailures": [],
+    "warnings": [],
+    "externalRequests": []
+  },
+  {
+    "case": "second-launch-clock-resets-no-grant",
+    "state": {
+      "phase": "closed",
+      "tier": "professional",
+      "time": 4.962899999999976,
+      "duration": 4.12,
+      "localDuration": 4.12,
+      "mode": "replay",
+      "kind": "triumph",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 20131.600000000035,
+      "playMs": 20180.400000000023,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 63,
+        "calls": 44,
+        "triangles": 45754,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 9,
+      "lightFadeFrames": 0,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "disposed",
+        "muted": false,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [],
+        "scheduled": [],
+        "failed": 0,
+        "context": "closed"
+      },
+      "audioPrepared": true,
+      "lightCount": 0,
+      "models": [],
+      "camera": {
+        "position": [
+          2.376188339607569,
+          4.097017463037357,
+          6.0601822591646
+        ],
+        "target": [
+          0,
+          1.5517752191280243,
+          -0.13
+        ],
+        "fov": 39,
+        "aspect": 1.4419070512820513
+      },
+      "three": "187",
+      "manual": false
+    },
+    "events": [
+      {
+        "type": "scene-ready",
+        "fallback": null,
+        "hasUpgrade": false,
+        "mode": "replay",
+        "kind": "triumph",
+        "baseTier": "professional",
+        "finalTier": "professional",
+        "ts": 20131.600000000035
+      },
+      {
+        "type": "finished",
+        "reason": "complete",
+        "mode": "replay",
+        "kind": "triumph",
+        "baseTier": "professional",
+        "finalTier": "professional",
+        "ts": 25159.79999999999
+      },
+      {
+        "type": "history-return",
+        "reason": "complete",
+        "mode": "replay",
+        "kind": "triumph",
+        "baseTier": "professional",
+        "finalTier": "professional",
+        "ts": 25159.79999999999
+      }
+    ],
+    "models": [
+      "professional.glb"
+    ],
+    "requestFailures": [],
+    "warnings": [],
+    "externalRequests": []
+  },
+  {
+    "case": "mute-unmute-muted",
+    "state": {
+      "phase": "choice",
+      "tier": "santa",
+      "time": 7.488100000000011,
+      "duration": 6.48,
+      "localDuration": 6.48,
+      "mode": "normal",
+      "kind": "santa",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 2836.5999999999767,
+      "playMs": 2923.2999999999884,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 68,
+        "calls": 139,
+        "triangles": 169320,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 14,
+      "lightFadeFrames": 2,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "ready",
+        "muted": true,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [
+          "lamp-1",
+          "lamp-2",
+          "lamp-3",
+          "lamp-4",
+          "lamp-5",
+          "ribbon",
+          "rotor",
+          "latch",
+          "open",
+          "snow",
+          "winter-reflection",
+          "settle"
+        ],
+        "scheduled": [],
+        "failed": 0,
+        "context": "running"
+      },
+      "audioPrepared": true,
+      "lightCount": 5,
+      "models": [
+        "santa"
+      ],
+      "camera": {
+        "position": [
+          -2.6798154574444,
+          5.264939984081128,
+          6.193249585391453
+        ],
+        "target": [
+          0,
+          1.6182298810376663,
+          -0.12
+        ],
+        "fov": 34,
+        "aspect": 1.540667808219178
+      },
+      "three": "187",
+      "manual": false
+    },
+    "events": [
+      {
+        "type": "scene-ready",
+        "fallback": null,
+        "hasUpgrade": false,
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 2836.7999999999884
+      },
+      {
+        "type": "finished",
+        "reason": "complete",
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 10427.899999999965
+      },
+      {
+        "type": "choice-ready",
+        "reason": "complete",
+        "previewOnly": true,
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 10427.899999999965
+      }
+    ],
+    "models": [
+      "santa.glb"
+    ],
+    "requestFailures": [],
+    "warnings": [],
+    "externalRequests": []
+  },
+  {
+    "case": "mobile-390-santa-reduced",
+    "state": {
+      "phase": "choice",
+      "tier": "santa",
+      "time": 0,
+      "duration": 6.48,
+      "localDuration": 6.48,
+      "mode": "normal",
+      "kind": "santa",
+      "quality": "low",
+      "reduced": true,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 3337.7999999999884,
+      "playMs": null,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 57,
+        "calls": 139,
+        "triangles": 169320,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 3,
+      "lightFadeFrames": 0,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "ready",
+        "muted": false,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [],
+        "scheduled": [],
+        "failed": 0,
+        "context": "running"
+      },
+      "audioPrepared": true,
+      "lightCount": 5,
+      "models": [
+        "santa"
+      ],
+      "camera": {
+        "position": [
+          -2.8543715821672864,
+          5.534107536310387,
+          6.60447804478889
+        ],
+        "target": [
+          0,
+          1.6498603365214224,
+          -0.12
+        ],
+        "fov": 40.32609109675121,
+        "aspect": 0.7597925703662634
+      },
+      "three": "187",
+      "manual": false
+    },
+    "events": [
+      {
+        "type": "scene-ready",
+        "fallback": null,
+        "hasUpgrade": false,
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 3338.0999999999767
+      },
+      {
+        "type": "finished",
+        "reason": "reduced-motion",
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 3448.9000000000233
+      },
+      {
+        "type": "choice-ready",
+        "reason": "reduced-motion",
+        "previewOnly": true,
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 3448.9000000000233
+      }
+    ],
+    "models": [
+      "santa.glb"
+    ],
+    "requestFailures": [],
+    "warnings": [],
+    "externalRequests": [],
+    "wallOpenToChoiceSec": 0.189
+  },
+  {
+    "case": "mobile-390-santa-live",
+    "state": {
+      "phase": "choice",
+      "tier": "santa",
+      "time": 9.521,
+      "duration": 6.48,
+      "localDuration": 6.48,
+      "mode": "normal",
+      "kind": "santa",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": null,
+      "readyMs": 4456.5,
+      "playMs": 4547.5,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": {
+        "frame": 73,
+        "calls": 139,
+        "triangles": 169320,
+        "points": 0,
+        "lines": 0
+      },
+      "motionFrames": 19,
+      "lightFadeFrames": 3,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "audio": {
+        "state": "playing",
+        "muted": false,
+        "volume": 0.85,
+        "playing": true,
+        "ready": true,
+        "cues": [
+          "lamp-1",
+          "lamp-2",
+          "lamp-3",
+          "lamp-4",
+          "lamp-5",
+          "ribbon",
+          "rotor",
+          "latch",
+          "open",
+          "snow",
+          "winter-reflection",
+          "settle"
+        ],
+        "scheduled": [],
+        "failed": 0,
+        "context": "running"
+      },
+      "audioPrepared": true,
+      "lightCount": 5,
+      "models": [
+        "santa"
+      ],
+      "camera": {
+        "position": [
+          -2.8543715821672864,
+          5.534107536310387,
+          6.60447804478889
+        ],
+        "target": [
+          0,
+          1.6498603365214224,
+          -0.12
+        ],
+        "fov": 40.32609109675121,
+        "aspect": 0.7597925703662634
+      },
+      "three": "187",
+      "manual": false
+    },
+    "events": [
+      {
+        "type": "scene-ready",
+        "fallback": null,
+        "hasUpgrade": false,
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 4456.599999999977
+      },
+      {
+        "type": "finished",
+        "reason": "complete",
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 14108.200000000012
+      },
+      {
+        "type": "choice-ready",
+        "reason": "complete",
+        "previewOnly": true,
+        "mode": "normal",
+        "kind": "santa",
+        "baseTier": "santa",
+        "finalTier": "santa",
+        "ts": 14108.200000000012
+      }
+    ],
+    "models": [
+      "santa.glb"
+    ],
+    "requestFailures": [],
+    "warnings": [],
+    "externalRequests": []
+  },
+  {
+    "case": "webgl-off-static-fallback",
+    "state": {
+      "phase": "choice",
+      "tier": "master",
+      "time": 0,
+      "duration": 4.62,
+      "localDuration": 4.62,
+      "mode": "normal",
+      "kind": "triumph",
+      "quality": "low",
+      "reduced": false,
+      "hasUpgrade": false,
+      "fallback": "webgl-unavailable",
+      "readyMs": 251.69999999995343,
+      "playMs": null,
+      "prewarmMs": 0,
+      "upgradeWallMs": null,
+      "metrics": null,
+      "motionFrames": 0,
+      "lightFadeFrames": 0,
+      "driver": null,
+      "audio": {
+        "state": "ready",
+        "muted": false,
+        "volume": 0.85,
+        "playing": false,
+        "ready": true,
+        "cues": [],
+        "scheduled": [],
+        "failed": 0,
+        "context": "running"
+      },
+      "audioPrepared": true,
+      "lightCount": 0,
+      "models": [],
+      "camera": null,
+      "three": "187",
+      "manual": false
+    },
+    "events": [
+      {
+        "type": "error",
+        "code": "webgl-unavailable",
+        "recoverable": true,
+        "detail": "THREE.WebGLRenderer: Error creating WebGL context.",
+        "mode": "normal",
+        "kind": "triumph",
+        "baseTier": "master",
+        "finalTier": "master",
+        "ts": 251.69999999995343
+      },
+      {
+        "type": "scene-ready",
+        "fallback": "webgl-unavailable",
+        "hasUpgrade": false,
+        "mode": "normal",
+        "kind": "triumph",
+        "baseTier": "master",
+        "finalTier": "master",
+        "ts": 251.69999999995343
+      },
+      {
+        "type": "finished",
+        "reason": "fallback",
+        "mode": "normal",
+        "kind": "triumph",
+        "baseTier": "master",
+        "finalTier": "master",
+        "ts": 541.8999999999651
+      },
+      {
+        "type": "choice-ready",
+        "reason": "fallback",
+        "previewOnly": true,
+        "mode": "normal",
+        "kind": "triumph",
+        "baseTier": "master",
+        "finalTier": "master",
+        "ts": 542
+      }
+    ],
+    "models": [],
+    "requestFailures": [],
+    "warnings": [
+      "THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."
+    ],
+    "externalRequests": []
+  }
+]

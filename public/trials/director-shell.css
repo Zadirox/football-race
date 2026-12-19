@@ -1,0 +1,352 @@
+/* Director's Cut • Eight winter secrets. One shell, eight identities.
+   Layouts stop at the board edge: no gameplay grid, Canvas or hitbox is styled. */
+.fr-trial-dialog.fr-director-shell {
+  --d2-type: "FR67 Body", system-ui, sans-serif;
+  --d2-head: "FR67 Display", "Arial Narrow", sans-serif;
+  --d2-highlight: var(--fr68-hi,#f4d899);
+  --d2-text: #f6f1e7;
+  --d2-muted: var(--fr68-muted,#d3d9db);
+  --d2-panel: #11191c;
+  --d2-stage: #0c1317;
+  --d2-border: color-mix(in srgb,var(--d2-highlight) 30%,#3b434b);
+  --d2-edge: clamp(18px, 3.2vw, 56px);
+  font: 400 16px/1.53 var(--d2-type);
+  color: var(--d2-text);
+  border: 1px solid var(--d2-border);
+  border-radius: 12px !important; /* original editorial sheet sets its own !important radius */
+  background: var(--d2-panel);
+  box-shadow: 0 32px 95px #05080dd9,0 1px 0 #ffffff17 inset;
+}
+.fr-trial-dialog.fr-director-shell::backdrop { background:#080c14e0; }
+.fr-director-shell[data-trial-id=grinch] { --d2-highlight:#d5dfab;--d2-panel:#20251d;--d2-stage:#131b17;--d2-cover:56% 48%;--d2-archive:"СЛЕДСТВЕННЫЙ АРХИВ"; }
+.fr-director-shell[data-trial-id=snowman] { --d2-highlight:#a2e8fc;--d2-panel:#142a39;--d2-stage:#0c1a28;--d2-cover:49% 43%;--d2-archive:"СНЕЖНЫЙ ПАТРУЛЬ"; }
+.fr-director-shell[data-trial-id=gift] { --d2-highlight:#ffc299;--d2-panel:#321d2d;--d2-stage:#1e1724;--d2-cover:50% 45%;--d2-archive:"ВЫДАЧА ПРИЗОВ"; }
+.fr-director-shell[data-trial-id=fan] { --d2-highlight:#d7f59c;--d2-panel:#122b26;--d2-stage:#0c1c19;--d2-cover:52% 47%;--d2-archive:"ПРЯМОЙ ЭФИР"; }
+.fr-director-shell[data-trial-id=passenger] { --d2-highlight:#f5bae1;--d2-panel:#2a2036;--d2-stage:#1b1729;--d2-cover:58% 47%;--d2-archive:"СЕВЕРНЫЙ ХАБ"; }
+.fr-director-shell[data-trial-id=magic] { --d2-highlight:#ffdd91;--d2-panel:#132c37;--d2-stage:#101e2b;--d2-cover:51% 49%;--d2-archive:"АРТЕФАКТ ПЛОЩАДИ"; }
+.fr-director-shell[data-trial-id=chimneySanta] { --d2-highlight:#ffba94;--d2-panel:#30211a;--d2-stage:#201812;--d2-cover:51% 47%;--d2-archive:"СЛУЖБА ДОСТАВКИ"; }
+.fr-director-shell[data-trial-id=manholeUltra] { --d2-highlight:#bac5ff;--d2-panel:#22223b;--d2-stage:#16172d;--d2-cover:42% 45%;--d2-archive:"СЕКТОР МИНУС ОДИН"; }
+
+/* Native dialog and only the authored shell's direct children. */
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] > .ft2-body-scroll { scrollbar-gutter:auto; }
+.fr-trial-dialog.fr-director-shell[data-shell=stable] :is(button.ft2-close,button.ft2-primary,button.ft2-secondary):focus-visible {
+  outline: 2px solid #fff8df; outline-offset: 3px;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .ft2-close {
+  background:#10151be6; color:var(--d2-text); border:1px solid #f3f0e052; border-radius:8px;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .ft2-close:hover { background:#38424c; color:#fff; }
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable][data-phase=ready] > .ft2-close {
+ inset-block-start:18px; inset-inline-end:18px;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable]:is([data-phase=ready],[data-phase=confirm-start]):has(.fr66-entry) {
+  background:var(--d2-panel); color:var(--d2-text); border-color:var(--d2-border); grid-template-rows:minmax(0,1fr);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-entry {
+  display:grid; grid-template-columns:minmax(0,49fr) minmax(0,51fr);
+  min-block-size:100%; min-inline-size:0; background:var(--d2-panel);
+}
+.fr-trial-dialog.fr-director-shell .fr66-entry::before { content:none; }
+
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-entry .fr66-poster {
+  min-inline-size:0; min-block-size:100%;
+  clip-path:none; isolation:isolate; display:block; border:0;
+  background-position:var(--d2-cover); background-size:cover;
+}
+.fr-trial-dialog.fr-director-shell .fr66-entry .fr66-poster::before {
+  /* Black only at the two type-safe edges; don't tint the illustration. */
+  background:linear-gradient(180deg,#071016c9 0%,transparent 23%,transparent 66%,#080d14dd 100%); z-index:0;
+}
+.fr-trial-dialog.fr-director-shell .fr66-entry .fr66-poster::after { content:none; }
+.fr-trial-dialog.fr-director-shell .fr66-entry .fr67-masthead {
+  position:absolute; inset:var(--d2-edge) auto auto var(--d2-edge);
+  transform:none; padding:0 0 .58rem; background:transparent; color:#fff7e8;
+  box-shadow:none; border-block-end:1px solid #f7e9c971;
+  font:650 clamp(1.05rem,2.1vw,1.53rem)/1 var(--d2-head); letter-spacing:.11em;
+}
+.fr-trial-dialog.fr-director-shell .fr66-entry .fr67-masthead small {
+  margin:.32rem 0 0; color:#e3ddcf; font:680 .59rem/1.15 var(--d2-type); letter-spacing:.18em;
+}
+.fr-trial-dialog.fr-director-shell .fr66-entry .fr66-number { display:none; }
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-entry .fr66-sigil {
+  display:grid; place-items:center; position:absolute; right:var(--d2-edge); bottom:var(--d2-edge);
+  padding:0; color:var(--d2-highlight); filter:none;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell .fr66-entry .fr66-sigil .fr69-medal-mark {
+  width:clamp(34px,4vw,63px); height:auto; clip-path:none; background:none;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-entry .fr67-caption {
+  inset:auto auto calc(var(--d2-edge) + 1px) var(--d2-edge);
+  color:#faf0df; background:none; padding:0; clip-path:none; text-shadow:0 1px 10px #000;
+  letter-spacing:.12em; font:700 .66rem/1.25 var(--d2-type);
+}
+.fr-trial-dialog.fr-director-shell .fr66-entry .fr67-caption::before {
+  content:var(--d2-archive); display:block; margin-bottom:.4rem;
+  color:var(--d2-highlight); letter-spacing:.11em;
+  font:630 clamp(.98rem,2vw,1.48rem)/1 var(--d2-head);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-entry .ft2-sheet.fr66-copy {
+  align-content:center; justify-items:start; gap:0; max-width:none;
+  padding:calc(var(--d2-edge) + 20px) var(--d2-edge) var(--d2-edge);
+  border-inline-start:1px solid var(--d2-border); min-inline-size:0; background:var(--d2-panel);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .ft2-eyebrow {
+  min-width:0; color:var(--d2-muted); margin:0 0 .88rem; padding:0;
+  font:720 .67rem/1.35 var(--d2-type); letter-spacing:.115em;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .fr67-mark {
+  clip-path:none; border:1px solid var(--d2-highlight); border-radius:3px;
+  padding:5px 7px; color:var(--d2-highlight); background:none; margin:0;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy #fr-trial-title {
+  color:var(--d2-text); max-width:15ch; margin:0; text-align:start; text-wrap:balance;
+  font:670 clamp(2.35rem,4.4vw,5.1rem)/.99 var(--d2-head); letter-spacing:-.018em;
+  overflow-wrap:anywhere; text-shadow:none;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .fr68-teaser {
+  max-width:46ch; margin:1.04rem 0 1.28rem; color:var(--d2-muted);
+  font:440 clamp(.94rem,1.25vw,1.12rem)/1.52 var(--d2-type); text-wrap:pretty;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .ft2-instruction {
+  padding-block-start:.9rem; border-block-start:1px solid var(--d2-border);
+  max-width:43ch; margin:0 0 .55rem; color:var(--d2-text); text-wrap:pretty;
+  font:690 clamp(.97rem,1.2vw,1.14rem)/1.42 var(--d2-type);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .fr66-goal {
+  min-width:0; max-width:50ch; margin:0; color:var(--d2-highlight);
+  font:630 .87rem/1.35 var(--d2-type);
+}
+.fr-trial-dialog.fr-director-shell .fr66-entry .fr66-copy .fr66-goal > svg { color:inherit; }
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .fr68-tip {
+  margin-top:.85rem; max-width:min(100%,55ch); color:var(--d2-muted); background:#080b102c;
+  padding:.55rem .7rem; border-inline-start:2px solid var(--d2-border);
+  font:490 .83rem/1.46 var(--d2-type); text-wrap:pretty;
+}
+.fr-trial-dialog.fr-director-shell .fr66-copy .fr68-tip > svg { display:inline-block; vertical-align:-.17em; }
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy small {
+  color:var(--d2-muted); font:480 .76rem/1.35 var(--d2-type); padding:0;
+}
+.fr-trial-dialog.fr-director-shell .fr66-copy .fr68-timing { margin-top:.45rem; }
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .ft2-actions {
+  gap:10px; align-items:stretch; min-width:0; margin:1.18rem 0 .64rem;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy :is(.ft2-primary,.ft2-secondary) {
+  min-height:46px; min-width:0; border-radius:6px; padding:.54rem .9rem;
+  box-shadow:none; text-transform:none; letter-spacing:0;
+  font:730 .9rem/1.22 var(--d2-type);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .ft2-primary {
+  background:var(--d2-highlight); color:#171822; border:1px solid var(--d2-highlight);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .ft2-primary:disabled {
+  opacity:1; color:var(--d2-muted); border-color:var(--d2-border); background:#151922; cursor:not-allowed;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .ft2-secondary {
+  color:var(--d2-text); background:#0b0e1520; border:1px solid var(--d2-border);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .ft2-secondary:hover {
+  background:#ffffff19; border-color:var(--d2-muted);
+}
+.fr-trial-dialog.fr-director-shell [role=timer] { font-variant-numeric:tabular-nums; }
+
+/* Stage chrome is horizontal on purpose; board space is never divided into side panels. */
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] > .ft2-bar {
+  padding-inline:clamp(10px,2.1vw,32px); background:var(--d2-panel);
+  border-block-end:1px solid var(--d2-border);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] > .ft2-bar #fr-trial-title {
+  color:var(--d2-text); font:650 clamp(1.18rem,2.3vw,2rem)/1.05 var(--d2-head);
+  letter-spacing:.015em; overflow-wrap:anywhere; text-wrap:pretty;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] > .ft2-bar .ft2-clock {
+  color:var(--d2-text); background:var(--d2-stage); border:1px solid var(--d2-border);
+  border-radius:5px; font-family:var(--d2-type);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] > .ft2-stage-reserve {
+  background:var(--d2-stage); min-block-size:0;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] > :is(.ft2-hud,.ft2-tutorial-note,.ft2-playfoot) {
+  padding-inline:clamp(10px,2.1vw,32px); background:var(--d2-panel); color:var(--d2-muted);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] > .ft2-playfoot {
+  border-block-start:1px solid var(--d2-border);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] > .ft2-playfoot :is(.ft2-primary,.ft2-secondary) {
+  font:690 .85rem/1.26 var(--d2-type); border:1px solid var(--d2-border); border-radius:6px;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr69-loading-sheet h2 {
+  color:var(--d2-text); font:650 clamp(2rem,4.2vw,4.25rem)/1 var(--d2-head);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr69-loading-sheet p {
+  color:var(--d2-muted); font:500 .94rem/1.46 var(--d2-type);
+}
+
+@media (max-width:760px) {
+  .fr-trial-dialog.fr-director-shell { --d2-edge:18px; }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-entry { display:block; }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-entry .fr66-poster {
+    min-block-size:0; height:clamp(132px,24dvh,230px);
+  }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-entry .ft2-sheet.fr66-copy {
+    padding:1.12rem var(--d2-edge) calc(1.3rem + env(safe-area-inset-bottom)); border:0;
+  }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy #fr-trial-title {
+    font-size:clamp(1.95rem,7.8vw,3.55rem);
+  }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .fr68-teaser {
+    margin:.7rem 0 .85rem; font-size:.92rem;
+  }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .ft2-eyebrow { margin-bottom:.5rem; }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .ft2-actions {
+    margin:.9rem 0 .6rem; width:100%; gap:8px;
+  }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy :is(.ft2-primary,.ft2-secondary) {
+    flex:auto; padding-inline:.55rem;
+  }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable][data-phase=ready] > .ft2-close { inset:8px 8px auto auto; }
+}
+@media (max-width:420px) {
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] > .ft2-bar #fr-trial-title { font-size:1.11rem; }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy .ft2-eyebrow { font-size:.61rem; }
+}
+@media (max-height:520px) and (min-width:761px) {
+  .fr-trial-dialog.fr-director-shell { --d2-edge:16px; }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy #fr-trial-title { font-size:clamp(2rem,4.3vw,3.8rem); }
+}
+@media (forced-colors:active) {
+  .fr-trial-dialog.fr-director-shell, .fr-trial-dialog.fr-director-shell :is(.ft2-primary,.ft2-close,.ft2-secondary) { border:1px solid CanvasText; }
+}
+
+/* Final polish: keep the original illustrations, palettes and game surfaces.
+   Frame each board, not the playable coordinates inside it. */
+.fr-trial-dialog.fr-director-shell {
+  --d2-ease: cubic-bezier(.22,.72,.28,1);
+  --d2-control: 180ms;
+  --d2-enter: 420ms;
+  --d2-result: 480ms;
+  --d2-poster-span: 49fr;
+  --d2-title-measure: 16ch;
+  --d2-board: 1280px;
+}
+.fr-director-shell[data-trial-id=grinch] { --d2-poster-span:51fr; --d2-board:1140px; }
+.fr-director-shell[data-trial-id=snowman] { --d2-poster-span:54fr; --d2-board:1300px; }
+.fr-director-shell[data-trial-id=gift] { --d2-poster-span:47fr; --d2-title-measure:19ch; --d2-board:1370px; }
+.fr-director-shell[data-trial-id=fan] { --d2-poster-span:52fr; --d2-board:1190px; }
+.fr-director-shell[data-trial-id=passenger] { --d2-poster-span:45fr; --d2-title-measure:23ch; --d2-board:1400px; }
+.fr-director-shell[data-trial-id=magic] { --d2-poster-span:54fr; --d2-title-measure:18ch; --d2-board:1150px; }
+.fr-director-shell[data-trial-id=chimneySanta] { --d2-poster-span:51fr; --d2-title-measure:19ch; --d2-board:1170px; }
+.fr-director-shell[data-trial-id=manholeUltra] { --d2-poster-span:46fr; --d2-board:1070px; }
+
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable][open] {
+  animation: frDirectorSurface var(--d2-enter) var(--d2-ease) both;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-copy #fr-trial-title {
+  max-width:min(100%,var(--d2-title-measure));
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] :is(button.ft2-close,button.ft2-primary,button.ft2-secondary) {
+  transition: background-color var(--d2-control) var(--d2-ease), border-color var(--d2-control) var(--d2-ease), color var(--d2-control) var(--d2-ease);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .ft2-stage-reserve > .ft2-body-scroll {
+  display:flex;
+  flex-direction:column;
+  /* Auto margins align in spare space but collapse at overflow, allowing the
+     start and end of an oversized board to remain reachable on short screens. */
+  scrollbar-gutter:stable both-edges;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .ft2-stage-reserve > .ft2-body-scroll > .ft2-host {
+  box-sizing:border-box;
+  flex:none;
+  inline-size:min(100%,var(--d2-board));
+  margin:auto;
+  padding-block:clamp(7px,1.15dvh,15px);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] > .ft2-stage-reserve {
+  background:
+    radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--d2-stage) 90%,var(--d2-highlight)),transparent 76%),
+    var(--d2-stage);
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] > .ft2-tutorial-note {
+  font-size:.78rem;
+  line-height:1.35;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .ft2-clock b {
+  font-variant-numeric:tabular-nums;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .ft2-result-scroll > .ft2-result {
+  animation:frDirectorResult var(--d2-result) var(--d2-ease) both;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable][data-phase=result] .ft2-result .fr692-result-medal {
+  animation:none;
+}
+@keyframes frDirectorSurface { from { opacity:.15 } to { opacity:1 } }
+@keyframes frDirectorResult { from { opacity:.18; translate:0 7px } to { opacity:1; translate:0 0 } }
+
+@media (min-width:761px) {
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .fr66-entry {
+    grid-template-columns:minmax(0,var(--d2-poster-span)) minmax(0,51fr);
+  }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable][data-phase=result] .ft2-result-bg {
+    inset-inline-end:calc(100% - var(--d2-outcome-poster,45%));
+    background-position:var(--d2-cover);
+  }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable][data-phase=result] .ft2-result {
+    margin-inline-start:var(--d2-outcome-poster,45%);
+    text-align:start;
+  }
+  .fr-trial-dialog.fr-director-shell[data-trial-id=passenger],
+  .fr-trial-dialog.fr-director-shell[data-trial-id=manholeUltra] { --d2-outcome-poster:42%; }
+  .fr-trial-dialog.fr-director-shell[data-trial-id=snowman],
+  .fr-trial-dialog.fr-director-shell[data-trial-id=magic] { --d2-outcome-poster:49%; }
+}
+@media (max-width:760px) {
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .ft2-stage-reserve > .ft2-body-scroll {
+    scrollbar-gutter:auto;
+  }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .ft2-stage-reserve > .ft2-body-scroll > .ft2-host {
+    padding-block:6px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable][open],
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .ft2-result-scroll > .ft2-result {
+    animation:none;
+  }
+  .fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] :is(button.ft2-close,button.ft2-primary,button.ft2-secondary) {
+    transition:none;
+  }
+}
+.fr-trial-dialog.fr-director-shell.fr-trial-quiet[data-shell=stable][open],
+.fr-trial-dialog.fr-director-shell.fr-trial-quiet[data-shell=stable] .ft2-result-scroll > .ft2-result {
+  animation:none;
+}
+
+/* Таймер принадлежит игровой площадке, а не заголовку окна.
+   Место под него отведено отдельной строкой: поверх целей он не рисуется. */
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable][data-stage-clock-layout]:is([data-phase=countdown],[data-phase=playing]){
+ grid-template-rows:58px 0 minmax(0,1fr) auto;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable][data-stage-clock-layout]:is([data-phase=countdown],[data-phase=playing])>.ft2-bar{
+ grid-template-columns:minmax(0,1fr) 44px;
+}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable][data-stage-clock-layout]>.ft2-bar>.ft2-close{grid-column:2}
+.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .ft2-board-clock-anchor{
+ display:grid;flex:none;inline-size:min(100%,var(--d2-board));margin:auto;
+ padding-block:clamp(6px,1.15dvh,15px);gap:4px;
+}
+.fr-trial-dialog .ft2-board-clock-anchor > .ft2-host{min-inline-size:0;}
+@media(max-width:760px){.fr-trial-dialog.fr-night69.fr-director-shell[data-shell=stable] .ft2-board-clock-anchor{padding-block:6px;}}
+.fr-trial-dialog .ft2-stage-clock{
+ display:flex;align-items:center;justify-self:center;gap:10px;justify-content:center;
+ min-block-size:32px;max-inline-size:100%;margin-block-start:5px;padding:3px 12px;
+ border:1px solid var(--d2-border,#c5dcea);border-block-end:2px solid var(--d2-accent,var(--accent,#c5dcea));
+ border-radius:4px;background:var(--d2-panel,#111b28);color:var(--d2-text,#f4fbff);
+ pointer-events:none;white-space:nowrap;
+}
+.fr-trial-dialog .ft2-stage-clock span{font-size:clamp(.65rem,2.6vw,.8rem);font-weight:700}
+.fr-trial-dialog .ft2-stage-clock b{
+ font:800 clamp(1.05rem,3.8vw,1.5rem)/1 var(--d2-type,system-ui);
+ font-variant-numeric:tabular-nums;min-inline-size:3ch;text-align:center;
+}
+.fr-trial-dialog .ft2-stage-clock[data-low]{
+ color:#ffdfb4;border-color:#ffc98a;background:#35251d;
+}

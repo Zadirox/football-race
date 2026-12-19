@@ -199,25 +199,40 @@ export async function resolveFanSectorPending(actorId: string, input: FanSectorR
 /** Меняет роль, но не даёт остаться без админа. */
 export async function setRole(actorId: string, input: RoleChangeInput): Promise<void> {
   const sql = db();
+  const verifiedActorId = actorId.toLowerCase();
+  const targetId = input.profileId.toLowerCase();
 
   await sql.begin(async (tx) => {
-    const [profile] = await tx<{ role: string }[]>`
-      select role from profiles where id = ${input.profileId} for update
+    // Keep administrator changes serialized by locking the small admin roster
+    // and both accounts in one stable order. Recheck the actor inside this
+    // transaction; a previously valid session alone must not grant this write.
+    const accounts = await tx<{ id: string; role: string }[]>`
+      select id, role from public.profiles
+      where role = 'admin' or id in (${verifiedActorId}::uuid, ${targetId}::uuid)
+      order by id
+      for update
     `;
+    if (accounts.find((account) => account.id === verifiedActorId)?.role !== 'admin') {
+      throw new AppError('FORBIDDEN', 'Только для админа');
+    }
+    const profile = accounts.find((account) => account.id === targetId);
     if (!profile) throw new AppError('PLAYER_NOT_IN_SEASON', 'Игрок не найден');
     if (profile.role === input.role) return;
 
-    if (profile.role === 'admin') {
-      const [admins] = await tx<{ n: number }[]>`
-        select count(*)::int as n from profiles where role = 'admin'
-      `;
-      if (Number(admins?.n ?? 0) <= 1) {
-        throw new AppError('FORBIDDEN', 'В сезоне должен остаться хотя бы один админ');
-      }
+    if (profile.role === 'admin' && accounts.filter((account) => account.role === 'admin').length <= 1) {
+      throw new AppError('FORBIDDEN', 'В сезоне должен остаться хотя бы один админ');
     }
 
-    await tx`update profiles set role = ${input.role}::user_role where id = ${input.profileId}`;
-    await audit(tx, actorId, 'profile.role', 'profile', input.profileId, { role: profile.role }, { role: input.role });
+    // The existing role-change trigger calls is_admin() via auth.uid(). API
+    // connections have that identity, but the explicit server DB transaction
+    // does not. Bind only the verified/locked server actor for this transaction.
+    const claims = JSON.stringify({ sub: verifiedActorId });
+    await tx`select set_config('request.jwt.claim.sub', ${verifiedActorId}, true), set_config('request.jwt.claims', ${claims}, true)`;
+    await tx`update public.profiles set role = ${input.role}::user_role where id = ${targetId}::uuid`;
+    // Keep this authorization audit as structured JSON, not a quoted JSON string.
+    await tx`insert into public.audit_log (actor_id, action, entity, entity_id, before, after)
+      values (${verifiedActorId}::uuid, 'profile.role', 'profile', ${targetId},
+        ${tx.json({ role: profile.role })}, ${tx.json({ role: input.role })})`;
   });
 }
 
@@ -690,6 +705,28 @@ export async function submitManualLineupBonusBatch(
             },
             tx as unknown as Parameters<typeof recordAchievementProgressSafe>[1],
           );
+        }
+        if (serverEnv().winterTriumphChestsEnabled) {
+          try {
+            const { ingestLineupBonusAward } = await import('@/lib/repo/triumph-achievements');
+            await ingestLineupBonusAward(tx as any, {
+              profileId: slot.profile_id,
+              seasonId: slot.season_id,
+              matchId: slot.match_id,
+              slot: slot.slot,
+              awarded: true,
+              sourceEventKey: `lineup_slot:${slot.id}`,
+              occurredAt: new Date(),
+              now: new Date(),
+            });
+          } catch (e) {
+            const msg = e instanceof Error ? e.message : String(e);
+            if (/relation .*triumph_achievement|triumph_achievement_launch/i.test(msg)) {
+              console.warn('[triumph-achievements] lineup bonus hook skipped:', msg);
+            } else {
+              throw e;
+            }
+          }
         }
       } else {
         await tx`

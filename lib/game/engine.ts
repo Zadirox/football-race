@@ -9,9 +9,10 @@
  */
 
 import { mechanicName } from './catalog';
+import { LEGACY_ROUTE, planSeasonAdvance, planSeasonRollback, WINTER_CHAPTER } from './season-route';
 
-export const FIRST_CELL = 1;
-export const LAST_CELL = 80;
+export const FIRST_CELL: number = LEGACY_ROUTE.firstCell;
+export const LAST_CELL: number = LEGACY_ROUTE.lastCell;
 
 export type EffectCode =
   | 'tribuny'
@@ -24,7 +25,9 @@ export type EffectCode =
   | 'broken_boot'
   | 'tribune_panic'
   | 'second_breath'
-  | 'cursed_boot';
+  | 'cursed_boot'
+  | 'trip_penalty'
+  | 'freeze';
 
 export type ActiveEffect = {
   code: EffectCode;
@@ -35,6 +38,8 @@ export type PlayerState = {
   position: number;
   effects: ActiveEffect[];
   finished: boolean;
+  largeSeason?: true;
+  retainedSteps?: number;
 };
 
 /** Debuffs removable by Раздевалка (07) / Бутылка с водой (36). */
@@ -46,9 +51,12 @@ export const NEGATIVE_EFFECTS: readonly EffectCode[] = [
   'broken_boot',
   'tribune_panic',
   'cursed_boot',
+  'trip_penalty',
+  'freeze',
 ];
 
-export function makePlayer(position = FIRST_CELL, effects: ActiveEffect[] = []): PlayerState {
+export function makePlayer(position = FIRST_CELL, effects: ActiveEffect[] = [], largeSeason = false): PlayerState {
+  if (largeSeason) return { position, effects, finished: planSeasonAdvance(position, 0).finished, largeSeason: true };
   return { position, effects, finished: position >= LAST_CELL };
 }
 
@@ -84,6 +92,12 @@ export function spendCharge(state: PlayerState, code: EffectCode): PlayerState {
 }
 
 export function moveBy(state: PlayerState, delta: number): PlayerState {
+  if (state.largeSeason) {
+    if (delta === 0 || state.position === WINTER_CHAPTER.lastCell) return state;
+    if (delta < 0) return { ...state, position: planSeasonRollback(state.position, -delta) };
+    const move = planSeasonAdvance(state.position, delta);
+    return { ...state, position: move.position, finished: move.finished, retainedSteps: move.unusedSteps };
+  }
   const next = Math.min(LAST_CELL, Math.max(FIRST_CELL, state.position + delta));
   return { ...state, position: next, finished: next >= LAST_CELL };
 }
@@ -97,6 +111,7 @@ export type RollModifiers = {
   tribunePanic: boolean;
   dirtyTime: boolean;
   cursedBoot: boolean;
+  tripPenalty: boolean;
 };
 
 /**
@@ -115,6 +130,7 @@ export function takeRollModifiers(state: PlayerState): { state: PlayerState; mod
     tribunePanic: hasEffect(state, 'tribune_panic'),
     dirtyTime: hasEffect(state, 'dirty_time'),
     cursedBoot: hasEffect(state, 'cursed_boot'),
+    tripPenalty: hasEffect(state, 'trip_penalty'),
   };
   let next = state;
   if (mods.tribuny) next = spendCharge(next, 'tribuny');
@@ -125,6 +141,7 @@ export function takeRollModifiers(state: PlayerState): { state: PlayerState; mod
   if (mods.tribunePanic) next = spendCharge(next, 'tribune_panic');
   if (mods.dirtyTime) next = spendCharge(next, 'dirty_time');
   if (mods.cursedBoot) next = spendCharge(next, 'cursed_boot');
+  if (mods.tripPenalty) next = spendCharge(next, 'trip_penalty');
   return { state: next, mods };
 }
 
@@ -853,6 +870,8 @@ export function describeEffects(state: PlayerState): Array<{ code: EffectCode; l
     tribune_panic: 'Паника на трибунах',
     second_breath: 'Суперзамена: +2',
     cursed_boot: 'Проклятая бутса',
+    trip_penalty: 'Подножка (-1 к следующему броску)',
+    freeze: 'Заморозка',
   };
   return state.effects
     .filter((e) => e.charges > 0)

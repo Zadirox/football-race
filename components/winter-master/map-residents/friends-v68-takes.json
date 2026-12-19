@@ -1,0 +1,30 @@
+{
+    "v68-line-negotiations-00": {
+        "seconds": 2.3,
+        "file": "voice-v68/v68-line-negotiations-00.mp3"
+    },
+    "v68-line-negotiations-01": {
+        "seconds": 0.44,
+        "file": "voice-v68/v68-line-negotiations-01.mp3"
+    },
+    "v68-line-negotiations-02": {
+        "seconds": 1.76,
+        "file": "voice-v68/v68-line-negotiations-02.mp3"
+    },
+    "v68-line-negotiations-03": {
+        "seconds": 2.48,
+        "file": "voice-v68/v68-line-negotiations-03.mp3"
+    },
+    "v68-line-negotiations-04": {
+        "seconds": 1.06,
+        "file": "voice-v68/v68-line-negotiations-04.mp3"
+    },
+    "v68-line-concert-00": {
+        "seconds": 0.88,
+        "file": "voice-v68/v68-line-concert-00.mp3"
+    },
+    "v68-line-concert-01": {
+        "seconds": 0.76,
+        "file": "voice-v68/v68-line-concert-01.mp3"
+    }
+}

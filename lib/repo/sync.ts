@@ -18,8 +18,10 @@ import { syncWindow } from '@/lib/data/sync-window';
 import { isAppError } from '@/lib/errors';
 import { grantPacksForResolvedMatchday } from '@/lib/repo/cards-grants';
 import { evaluateCoachContractsForMatchday } from '@/lib/repo/coach-contracts';
+import { ingestMatchdayPredictionsAndAccuracy, markTriumphMatchdayIngestJobDone } from '@/lib/repo/triumph-achievements';
+import { ingestNewYearMatchdayExactScores } from '@/lib/repo/new-year-2027';
 import { syncResolvedMatchdayAchievementMetrics } from '@/lib/repo/achievements';
-import { CLUB_COMPETITIONS, CLUB_COMPETITION_BY_LEAGUE_CODE, isClubMatchAllowedForCompetition, isWhitelistedClubMatch } from '@/lib/data/club-phase';
+import { CLUB_COMPETITIONS, CLUB_COMPETITION_BY_LEAGUE_CODE, isClubMatchAllowedForCompetition } from '@/lib/data/club-phase';
 import {
   allMatchesFinal,
   nextMatchdayStatus,
@@ -1562,13 +1564,7 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
             errors.push(`review:${match.provider}:${match.externalId}:${msg}`);
           }
         }
-        // Если матч затрагивает клуб из нашего списка, не блокируем привязку:
-        // это реальный матч отслеживаемого клуба (часто кубковый соперник вне словаря).
-        const allowTrackedUnknownOpponent =
-          identity.reason?.startsWith('unknown_team:') && isWhitelistedClubMatch(match.homeName, match.awayName);
-        if (!allowTrackedUnknownOpponent) {
-          continue;
-        }
+        continue;
       }
 
       // Поиск канонического матча в матчдэе: сначала по canonical_key (DB guard), затем fallback.
@@ -1883,6 +1879,24 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
         await sql`select public.rpc_resolve_matchday(${mdId}::uuid)`;
         try { await evaluateCoachContractsForMatchday(mdId, sql); } catch (e) { errors.push(`coach-contracts:${mdId}:${e instanceof Error ? e.message : String(e)}`); }
         try {
+          await sql.begin(async (tx) => {
+            await ingestMatchdayPredictionsAndAccuracy(tx, { matchdayId: mdId, now: new Date() });
+          });
+          await markTriumphMatchdayIngestJobDone(sql, { matchdayId: mdId });
+        } catch (e) {
+          const msg = e instanceof Error ? e.message : String(e);
+          errors.push(`triumph-achievements:${mdId}: ${msg}`);
+          await markTriumphMatchdayIngestJobDone(sql, { matchdayId: mdId, error: msg });
+        }
+        try {
+          await sql.begin(async (tx) => {
+            await ingestNewYearMatchdayExactScores(tx, { matchdayId: mdId, now: new Date() });
+          });
+        } catch (e) {
+          const msg = e instanceof Error ? e.message : String(e);
+          errors.push(`new-year-exact:${mdId}: ${msg}`);
+        }
+        try {
           if (serverEnv().achievementsEnabled) {
             const [md] = await sql<{ season_id: string }[]>`select season_id from matchdays where id = ${mdId} limit 1`;
             await syncResolvedMatchdayAchievementMetrics(mdId, md?.season_id ?? null, sql);
@@ -2058,6 +2072,26 @@ export async function advanceMatchdays(now = new Date()): Promise<AdvanceReport>
           report.errors.push(
             `${day.id}: coach contracts failed: ${error instanceof Error ? error.message : String(error)}`,
           );
+        }
+        try {
+          await sql.begin(async (tx) => {
+            await ingestMatchdayPredictionsAndAccuracy(tx, { matchdayId: day.id, now });
+          });
+          await markTriumphMatchdayIngestJobDone(sql, { matchdayId: day.id, now });
+        } catch (error) {
+          const msg = error instanceof Error ? error.message : String(error);
+          report.errors.push(
+            `${day.id}: triumph achievement accounting failed: ${msg}`,
+          );
+          await markTriumphMatchdayIngestJobDone(sql, { matchdayId: day.id, now, error: msg });
+        }
+        try {
+          await sql.begin(async (tx) => {
+            await ingestNewYearMatchdayExactScores(tx, { matchdayId: day.id, now });
+          });
+        } catch (error) {
+          const msg = error instanceof Error ? error.message : String(error);
+          report.errors.push(`${day.id}: new-year exact scores failed: ${msg}`);
         }
         try {
           if (serverEnv().achievementsEnabled) {

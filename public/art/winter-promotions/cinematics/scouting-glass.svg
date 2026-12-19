@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0d1b27"/><stop offset="1" stop-color="#314a4e"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#e0f9f4" stop-opacity=".85"/><stop offset=".14" stop-color="#a8e8ed" stop-opacity=".45"/><stop offset="1" stop-color="#8ecedc" stop-opacity="0"/></radialGradient>
+  <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#335b48"/><stop offset="1" stop-color="#101e1c"/></linearGradient>
+  <pattern id="seats" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="4" x="1" y="1" rx="1" fill="#466068"/><path d="M0 7h12" stroke="#1b2b32"/></pattern>
+ </defs>
+ <rect width="1200" height="480" fill="url(#sky)"/>
+ <path d="M0 110Q600-54 1200 110v167H0Z" fill="#14262e"/>
+ <path d="M20 155Q600 29 1180 155l-36 104H57Z" fill="url(#seats)"/>
+ <path d="M0 181Q600 69 1200 181M0 218Q600 119 1200 218M0 250Q600 190 1200 250" fill="none" stroke="#8ba4a6" stroke-opacity=".44" stroke-width="2"/>
+ <path d="m60 149 101 118m130-156 66 137m130-157 11 151m221-141-13 143m216-117-61 126m207-101-112 123" stroke="#101c23" stroke-width="12"/>
+ <path d="M120 275 1070 275 1200 459H0Z" fill="url(#grass)"/>
+ <path d="M213 277 117 443h201l56-166m113 0-22 164h180l-9-164m106 0 31 164h175l-65-164" fill="#7cac74" opacity=".12"/>
+ <g fill="none" stroke="#cdded1" stroke-width="2" opacity=".58"><path d="M163 289h875l101 143H56Zm438 0v144M127 343h114l-22 43H98m969-43H949l22 43h126"/><ellipse cx="599" cy="355" rx="95" ry="25"/></g>
+ <path d="M0 87Q600-49 1200 87" fill="none" stroke="#88acb7" stroke-width="6" stroke-dasharray="3 12" opacity=".65"/>
+ <g><ellipse cx="201" cy="82" rx="208" ry="110" fill="url(#halo)"/><ellipse cx="1007" cy="82" rx="208" ry="110" fill="url(#halo)"/></g>
+ <g fill="#e1fff6"><path d="M157 79h84v4h-84zm806 0h84v4h-84z"/><path d="M158 88h82v2h-82zm806 0h82v2h-82z"/></g>
+ <path d="M331 0v480m544-480v480M0 450h1200" stroke="#111718" stroke-width="15"/>
+ <path d="M341 0v480m544-480v480" stroke="#a8b4a1" opacity=".23"/>
+ <path d="m365 35 65-10-70 240m554-150 97-15-72 273" fill="none" stroke="#edf9dd" stroke-width="2" opacity=".18"/>
+</svg>

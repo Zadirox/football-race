@@ -1,0 +1,124 @@
+/* snowman base imported via winter-snowman-trial.css */
+/* Winter tournament broadcast: powder-white angular tabs frame the live snowfield. */
+.trial-snowman .sn-v67{--snow-white:#edf4ff;--snow-ink:#11182b;--snow-blue:#224e92;--snow-red:#a93129;max-width:980px}
+.trial-snowman .sn-mark{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ min-height:30px;background:repeating-linear-gradient(135deg,#82a0df3b 0 1px,transparent 1px 5px),#162547;
+ font:850 .76rem/1.13 system-ui;letter-spacing:.12em;color:#fff4dc
+}
+.trial-snowman .sn-mark>span{display:flex;align-items:center;padding:6px 26px 6px 10px;gap:7px;background:var(--snow-blue);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.trial-snowman .sn-mark i{display:inline-block;width:7px;height:7px;background:#d7f0ff;transform:rotate(45deg)}
+.trial-snowman .sn-mark strong{padding:6px 10px 6px 21px;white-space:nowrap;background:var(--snow-red);clip-path:polygon(13px 0,100% 0,100% 100%,0 100%)}
+.trial-snowman .sn-v67 .sn-arena{border:0;border-radius:0;box-shadow:none;isolation:isolate}
+.trial-snowman .sn-v67 .sn-haze{
+ background:repeating-linear-gradient(95deg,#9cc8ff1b 0 1px,transparent 1px 12px),linear-gradient(180deg,#07122289,transparent 34% 72%,#0d1b33c7)
+}
+.trial-snowman .sn-v67 .sn-visor{inset:6px 8px}
+.trial-snowman .sn-v67 .sn-visor i{border-color:#e4f0ffe6;width:15px;height:15px}
+.trial-snowman .sn-v67 .sn-head{inset:13px 13px auto;text-shadow:none;grid-template-columns:1fr auto 1fr}
+.trial-snowman .sn-v67 :is(.sn-hits,.sn-integrity){width:max-content;max-width:100%;padding:5px 16px 6px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);background:var(--snow-white);color:var(--snow-ink)}
+.trial-snowman .sn-v67 .sn-integrity{
+ clip-path:polygon(10px 0,100% 0,100% 100%,0 100%);padding-inline:18px 9px;
+ background:var(--snow-ink);color:#eaf3ff;border-bottom:3px solid #dceaff
+}
+.trial-snowman .sn-v67 .sn-head small{color:inherit;font-weight:870}
+.trial-snowman .sn-v67 .sn-hits b{
+ color:var(--snow-ink);font:950 clamp(22px,6vw,42px)/.94 system-ui;letter-spacing:-.08em;
+ font-variant-numeric:tabular-nums
+}
+.trial-snowman .sn-v67 .sn-hits em{color:var(--snow-blue);font-weight:850;font-size:.52em}
+.trial-snowman .sn-v67 .sn-sight{mix-blend-mode:normal;filter:none;color:#edf6ff}
+.trial-snowman .sn-v67 .sn-sight svg{width:24px;text-shadow:none}
+.trial-snowman .sn-v67 .sn-health svg{filter:none}
+.trial-snowman .sn-v67 .sn-danger{background:repeating-linear-gradient(127deg,#ffbea16b 0 2px,transparent 2px 11px),linear-gradient(0deg,#d74721c9,#ad3a2666 90%);border-color:#ffe6bb}
+.trial-snowman .sn-v67 .sn-message{background:#0e1a31ec;min-height:23px;margin:0;padding:4px 6px}
+.trial-snowman .sn-v67 .sn-alert .sn-message{background:#8c2824;color:#fff8df;border-color:#ffc789}
+.trial-snowman .sn-v67 .sn-command{margin:0;gap:2px;background:#131d32}
+.trial-snowman .sn-v67 .sn-lane{
+ min-height:44px;background:#203355;border:0;border-bottom:3px solid #b6c4df70;color:#f0f3ff;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%)
+}
+.trial-snowman .sn-v67 .sn-lane[aria-pressed=true]{background:#e8effb;color:#172541;border-bottom-color:#315c9b;box-shadow:none}
+.trial-snowman .sn-v67 .sn-lane[aria-pressed=true] kbd{color:#174a88}
+.trial-snowman .sn-v67 .sn-lane.is-danger{background:#962e2b;color:#fff1df;border-bottom-color:#ffd0ad;box-shadow:none}
+.trial-snowman .sn-v67 .sn-lane.is-danger kbd{color:#fff1df}
+.trial-snowman .sn-v67 .sn-help{padding-block:4px}
+.trial-snowman .sn-v67 .sn-target kbd{border-radius:0;background:#e8f3ff;color:#152444;border:0}
+.trial-snowman .sn-v67 .sn-target:focus-visible{outline:2px solid #80dffa}
+.trial-snowman .sn-v67 .sn-fx[data-kind=hit]>b{font-family:system-ui;letter-spacing:-.08em}
+@media(max-width:600px){
+ .trial-snowman .sn-mark{min-height:23px;font-size:.63rem}
+ .trial-snowman .sn-mark>span,.trial-snowman .sn-mark strong{padding-block:4px}
+ .trial-snowman .sn-v67 .sn-head{inset:9px 10px auto}
+ .trial-snowman .sn-v67 .sn-hits{padding-right:10px}
+ .trial-snowman .sn-v67 .sn-integrity{padding-left:12px}
+ .trial-snowman .sn-v67 .sn-message{min-height:18px;padding-block:2px}
+}
+
+/* V6.9 · Ice station. Reshape only the visual plates: lane hit boxes,
+   warning placement/animation and FPS-independent trajectories stay the same. */
+.trial-snowman .sn-v67{--snow-white:#e0f6ff;--snow-ink:#0b2835;--snow-blue:#1a455e;--snow-red:#733528}
+.trial-snowman .sn-v67 .sn-mark{
+ background:linear-gradient(105deg,#132836,#1f455a 50%,#112936);
+ border:1px solid #adf1ff67;border-bottom:none;box-shadow:inset 0 2px #e1fbff38;color:#ecfcff;
+}
+.trial-snowman .sn-v67 .sn-mark>span,.trial-snowman .sn-v67 .sn-mark strong{
+ clip-path:none;background:none;padding-inline:clamp(7px,2vw,14px);
+}
+.trial-snowman .sn-v67 .sn-mark strong{color:#c8efff;border-inline-start:1px solid #c5f8ff65}
+.trial-snowman .sn-v67 .sn-mark i{border-radius:100%;width:7px;height:7px;background:#a9eaff;box-shadow:0 0 9px #a0edff89;transform:none}
+.trial-snowman .sn-v67 .sn-arena{border:1px solid #87d3f27a;box-shadow:inset 0 0 23px #122c4799}
+.trial-snowman .sn-v67 .sn-haze{
+ background:linear-gradient(180deg,#07141ecc,transparent 29% 69%,#05131faa),
+  radial-gradient(ellipse at 64% 38%,transparent 25%,#16445c48 100%);
+}
+.trial-snowman .sn-v67 :is(.sn-hits,.sn-integrity){
+ clip-path:none;border:1px solid #8dc4dd9e;border-bottom:2px solid #95d7ee;
+ background:#102a38ef;color:#effaff;border-radius:2px 2px 4px 4px;box-shadow:0 2px 8px #08151975;
+}
+.trial-snowman .sn-v67 .sn-hits b{color:#f5fcff;letter-spacing:-.045em}
+.trial-snowman .sn-v67 .sn-hits em{color:#91d8f1}
+.trial-snowman .sn-v67 .sn-message{background:#112e3de9;color:#f3fbff;border-top:1px solid #90ddff59;letter-spacing:.025em}
+.trial-snowman .sn-v67 .sn-alert .sn-message{color:#fff8e9;background:#76301fe8;border-color:#ffd1aa}
+.trial-snowman .sn-v67 .sn-command{gap:4px;padding-top:4px;background:none}
+.trial-snowman .sn-v67 .sn-lane{
+ clip-path:none;background:linear-gradient(#1b4255,#102a37);
+ border:1px solid #77acc16e;border-bottom:2px solid #8acbe19a;border-radius:3px;
+}
+.trial-snowman .sn-v67 .sn-lane[aria-pressed=true]:not(.is-danger){
+ background:#d9f3fb;color:#102c39;border-color:#84cad7;box-shadow:inset 0 1px #fff8,0 0 12px #9accdf2f;
+}
+.trial-snowman .sn-v67 .sn-lane.is-danger{background:#74321f;color:#fff6e2;border-color:#ffc399}
+
+/* Director interior: night broadcast, no changes to lane coordinates or timing. */
+.trial-snowman .sn-v67{width:100%;max-width:1240px;box-sizing:border-box}
+.trial-snowman .sn-v67 .sn-mark{
+ background:linear-gradient(95deg,#162d41,#274658 58%,#181e31);
+ border-top:2px solid #91c6db;letter-spacing:.1em;
+}
+.trial-snowman .sn-v67 .sn-haze{
+ background:linear-gradient(180deg,#0e1c32b3,transparent 23% 76%,#102339a8),radial-gradient(ellipse at 68% 42%,transparent 42%,#20406236);
+}
+.trial-snowman .sn-v67 .sn-lane{min-height:44px}
+.trial-snowman .sn-v67 .sn-lane:focus-visible{outline:2px solid #fff4d8;outline-offset:-3px}
+.trial-snowman .sn-v67 .sn-target[data-sn-queued] > div{outline:2px dashed #edc581;outline-offset:-4px}
+.trial-snowman .sn-v67 :is(.sn-target,.sn-lane){touch-action:manipulation}
+.trial-snowman .sn-v67 .sn-head .sn-hits{border-block-end-color:#e4ba78}
+@media(min-width:850px) and (min-height:640px){
+ .trial-snowman .sn-v67 .sn-arena{height:clamp(300px,50vh,550px)}
+}
+@media(min-width:850px) and (max-height:639px){
+ .trial-snowman .sn-v67 .sn-arena{height:clamp(200px,43vh,275px)}
+}
+
+.trial-snowman .sn-v67 .sn-message{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px 12px}
+.trial-snowman .sn-v67 .sn-message [role="timer"]{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Прицельная плашка в одной строке с попаданиями и здоровьем. */
+.trial-snowman .sn-v67 .sn-play-time{
+ display:grid;place-items:center;gap:1px;align-self:start;padding:4px 11px;
+ border:1px solid #9de1f3;border-block-end:2px solid #9de1f3;border-radius:4px;
+ background:#0d2439f5;color:#f3fbff;white-space:nowrap;pointer-events:none;
+}
+.trial-snowman .sn-v67 .sn-play-time small{margin:0;font-size:clamp(7px,2vw,10px)}
+.trial-snowman .sn-v67 .sn-play-time b{font-size:clamp(16px,3vw,24px);font-variant-numeric:tabular-nums;line-height:1}
+.trial-snowman .sn-v67 .sn-message[hidden]{display:none}

@@ -1,0 +1,44 @@
+﻿{
+  "date": "2026-12-14",
+  "worktree": "C:/Users/shahm/.codex/worktrees/winter-final/football",
+  "head": "f0720e8",
+  "ports": {
+    "32296": "next start from worktree (site.ps1 start 32296), HTTP 200 /login, build contains winter-egg-overlay-layer CSS marker",
+    "32294": "next dev from final-review/dev synced copy (site.ps1 dev 32294, FOOTBALLRACE_VISUAL_QA=1), HTTP 200 /login",
+    "32194": "master runtime listening (untouched)",
+    "55459": "local postgres, footballrace_regression used for tests; footballrace_real_auth untouched"
+  },
+  "smoke_32296": {
+    "url": "http://127.0.0.1:32296/",
+    "authorized": true,
+    "winter_chapter_pressed": true,
+    "canvases": [{"i":0,"w":1000,"h":700,"cw":1000,"ch":700,"cls":"","vis":"visible","display":"block","opacity":"1"},{"i":1,"cls":"snow-canvas","w":1000,"h":700}],
+    "webgl2_main_canvas": {"ok":true,"attrs":{"alpha":true,"antialias":false,"depth":true,"desynchronized":false,"failIfMajorPerformanceCaveat":false,"powerPreference":"high-performance","premultipliedAlpha":true,"preserveDrawingBuffer":false,"stencil":false,"xrCompatible":false}},
+    "overlay_layer_present": true,
+    "overlay_child_canvases": 1,
+    "secret_egg_buttons_count": 8,
+    "secret_egg_cells": ["Клетка 91, секрет","Клетка 107, секрет","Клетка 114, секрет","Клетка 124, секрет","Клетка 133, секрет","Клетка 136, секрет","Клетка 145, секрет","Клетка 155, секрет"],
+    "residents_count": 5,
+    "residents": ["Житель города: Вова Малдер","Житель города: Клык","Житель города: Фаззи","Житель города: Макс Прокси","Житель города: Серж"],
+    "resident_hud_present": true,
+    "loaded_3d_assets": ["art/map/map-night.webp","environment/chapter-02/chapter-02-city-night.jpg","easter-eggs/models/passenger-model-v32.glb","easter-eggs/media/chimney-santa-mask.webp","chapter-02/hd/rink-source.webp","chapter-02/hd/station-source.webp","residents/anime/malder-atlas.webp","vfx/v63/resident-props.webp","vfx/v64/resident-forearms.webp","residents/anime/klyk-atlas.webp","residents/anime/fazzy-atlas.webp"],
+    "console_errors_clean_reload": [],
+    "animation_raf_focused": {"frames":30,"ms":123,"fps":245},
+    "zoom_click_changed_scale": true,
+    "screenshot": "docs/winter-capital/evidence/stage01/32296-winter-map-smoke.jpg",
+    "notes": "Initial dirty inspection mistakenly called getContext('2d') on WebGL canvas causing a false 'existing context of a different type' console error; clean reload after that had no console errors. 10 3D environment layers not DOM-counted (canvas scene); code-level layer structure not fully enumerated in this smoke."
+  },
+  "smoke_32294": {
+    "url": "http://127.0.0.1:32294/",
+    "authorized": true,
+    "winter_chapter_pressed": true,
+    "webgl2_main_canvas_ok": true,
+    "canvas_count": 2,
+    "overlay_layer_present": true,
+    "secret_egg_buttons_count": 8,
+    "residents_count": 5,
+    "residents": ["Житель города: Вова Малдер","Житель города: Клык","Житель города: Фаззи","Житель города: Макс Прокси","Житель города: Серж"],
+    "console_errors": [],
+    "screenshot": "docs/winter-capital/evidence/stage01/32294-winter-map-smoke.jpg"
+  }
+}

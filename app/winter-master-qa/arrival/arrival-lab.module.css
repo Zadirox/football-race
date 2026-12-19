@@ -1,0 +1,74 @@
+.fixture {
+  min-height: 100dvh;
+  font-family: var(--font-jost, Arial), Arial, sans-serif;
+}
+.panel {
+  position: absolute;
+  z-index: 20;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  width: min(390px, calc(100vw - 32px));
+  padding: clamp(14px, 2.2vw, 22px);
+  border: 1px solid #6d849e;
+  border-radius: 6px;
+  background: #0c1826fa;
+  color: #e6f4ff;
+  box-shadow: 0 7px 25px #020508ad;
+}
+.kicker {
+  color: #b6cae3;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .73rem;
+  font-weight: 650;
+}
+.panel h1 {
+  margin: 3px 0 8px;
+  line-height: 1.08;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-weight: 620;
+}
+.scenario {
+  display: grid;
+  gap: 5px;
+  font-size: .87rem;
+  color: #c1d5e8;
+}
+.scenario select,
+.controls button {
+  min-height: 44px;
+  border: 1px solid #6b819a;
+  border-radius: 3px;
+  color: #f0f8ff;
+  background: #16283a;
+  font: inherit;
+}
+.scenario select { padding: .3em .55em; max-width: 100%; }
+.controls {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.controls button {
+  flex: 1 1 44%;
+  font-size: .88rem;
+  padding-inline: .5em;
+}
+.controls button:first-child {
+  color: #0e1e2c;
+  background: #c7dce9;
+  font-weight: 650;
+}
+.controls button:disabled { opacity: .60; }
+.panel :is(button, select):focus-visible {
+  outline: 2px solid #e8f4ff;
+  outline-offset: 3px;
+}
+.panel p {
+  margin: 9px 0 0;
+  color: #cee3f1;
+  font-size: .88rem;
+  line-height: 1.3;
+}

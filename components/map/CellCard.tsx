@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { PlainFlavor } from '@/lib/game/cell-flavor';
 import type { CellView } from '@/lib/types';
@@ -20,8 +20,10 @@ type CellCardProps = {
   cell: CellView;
   flavor: PlainFlavor | null;
   anchor: Rect;
+  target: Element;
   /** Где игрок относительно клетки: на ней, позади или впереди. */
   phase?: CellCardPhase;
+  chapterBoundary?: boolean;
 };
 
 function stampFor(cell: CellView): string {
@@ -30,19 +32,19 @@ function stampFor(cell: CellView): string {
   return '⚽';
 }
 
-export function CellCard({ cell, flavor, anchor, phase = 'ahead' }: CellCardProps) {
-  const content = useMemo(() => cellCardContent(cell, flavor, phase), [cell, flavor, phase]);
+export function CellCard({ cell, flavor, target, anchor, phase = 'ahead', chapterBoundary = false }: CellCardProps) {
+  const content = useMemo(() => cellCardContent(cell, flavor, phase, chapterBoundary), [cell, flavor, phase, chapterBoundary]);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [placement, setPlacement] = useState<Placement | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const measure = () => {
       const card = cardRef.current;
       if (!card) return;
-      const rect = card.getBoundingClientRect();
+      const rect = { width: card.offsetWidth, height: card.offsetHeight };
       setPlacement(
         placeCard(
-          anchor,
+          target.getBoundingClientRect(),
           { width: rect.width, height: rect.height },
           { width: window.innerWidth, height: window.innerHeight },
         ),
@@ -50,9 +52,14 @@ export function CellCard({ cell, flavor, anchor, phase = 'ahead' }: CellCardProp
     };
 
     measure();
+    const canvas = target.closest('.map-canvas');
+    const observer = new MutationObserver(measure);
+    if (canvas) observer.observe(canvas, { attributes: true, attributeFilter: ['style'] });
+    const size = new ResizeObserver(measure);
+    size.observe(cardRef.current!);
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [anchor, cell.idx, content.title, content.line, content.note]);
+    return () => { size.disconnect(); observer.disconnect(); window.removeEventListener('resize', measure); };
+  }, [target, anchor, cell.idx, content.title, content.line, content.note]);
 
   const style = placement
     ? { left: placement.left, top: placement.top, opacity: 1 }
@@ -63,6 +70,7 @@ export function CellCard({ cell, flavor, anchor, phase = 'ahead' }: CellCardProp
       ref={cardRef}
       id="cell-card"
       className="cell-card"
+      data-winter={cell.idx >= 81 || undefined}
       data-tone={content.tone}
       data-side={placement?.side ?? 'top'}
       role="tooltip"
@@ -73,7 +81,7 @@ export function CellCard({ cell, flavor, anchor, phase = 'ahead' }: CellCardProp
       )}
       <span className="cell-card__stripe" aria-hidden="true" />
       <div className="cell-card__head">
-        <span className="cell-card__num">{cell.kind === 'finish' ? '★' : cell.idx}</span>
+        <span className="cell-card__num">{cell.kind === 'finish' && cell.idx < 81 ? '★' : cell.idx}</span>
         <span className="cell-card__badge">{content.badge}</span>
       </div>
       <div className="cell-card__body">

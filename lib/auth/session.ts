@@ -1,10 +1,8 @@
 /**
  * Server-side viewer resolver (Supabase Auth, cookie-based).
  *
- * Fast local session read first, then fallback to server auth check.
- * Caches profile briefly and reuses stale cache on transient profile failures.
- * Does NOT invent a fake viewer when profile is unavailable - returns null instead
- * to avoid broken/stuck login state.
+ * Verifies the cookie session with Auth before resolving the game profile.
+ * The profile cache is used only after Auth confirms the current identity.
  */
 
 import { cookies } from 'next/headers';
@@ -67,21 +65,9 @@ export async function getViewer(): Promise<Viewer | null> {
       },
     });
 
-    // Fast local path: read session from cookie (no network roundtrip).
-    const sessionResult = await withTimeout(supabase.auth.getSession(), 1500);
-    let userId = sessionResult?.data?.session?.user?.id ?? null;
-
-    // Fallback: verify with auth server if local session read failed/timed out.
-    if (!userId) {
-      const authResult = await withTimeout(supabase.auth.getUser(), 2500);
-      if (authResult?.data?.user?.id) {
-        userId = authResult.data.user.id;
-      } else {
-        const definitiveNoUser = !!sessionResult && !sessionResult.data?.session && !!authResult && !authResult.data?.user;
-        if (definitiveNoUser) return null;
-        return null;
-      }
-    }
+    const authResult = await withTimeout(supabase.auth.getUser(), 2500);
+    if (!authResult || authResult.error || !authResult.data.user) return null;
+    const userId = authResult.data.user.id;
 
     const cached = getCachedViewerProfile(userId);
 
@@ -103,12 +89,9 @@ export async function getViewer(): Promise<Viewer | null> {
       return viewer;
     }
 
-    // Transient profile failure: keep last known viewer to avoid false logout.
-    if (cached) {
-      return cached;
-    }
-
-    // No cache and profile unavailable - try one more quick read before giving up.
+    // A cached nickname can keep the shell recognizable, but granting a
+    // prior role after a failed lookup could ignore a restriction just set.
+    // Retry once before treating the authenticated session as read-only.
     const retry = await withTimeout(
       Promise.resolve(
         supabase
@@ -126,10 +109,10 @@ export async function getViewer(): Promise<Viewer | null> {
       return viewer;
     }
 
-    // Authenticated session exists but profile temporarily unavailable.
-    // Return a minimal safe fallback rather than getting stuck in guest/login loop.
-    console.warn('[getViewer] profile unavailable, using fallback for authenticated user');
-    return { profileId: userId, nickname: 'Игрок', role: 'player' };
+    // Keep the authenticated shell instead of a login loop. A valid identity
+    // alone does not establish that the current player or admin role is allowed.
+    console.warn('[getViewer] profile unavailable, using read-only fallback for authenticated user');
+    return { profileId: userId, nickname: cached?.nickname ?? 'Игрок', role: 'spectator' };
   } catch {
     return null;
   }

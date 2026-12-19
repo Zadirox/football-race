@@ -1,0 +1,43 @@
+{
+  "gain": 0.13399999999999998,
+  "frames": 1,
+  "motionFrames": 31,
+  "e": [
+    {
+      "type": "scene-ready",
+      "fallback": null,
+      "hasUpgrade": false,
+      "mode": "normal",
+      "kind": "triumph",
+      "baseTier": "professional",
+      "finalTier": "professional",
+      "ts": 5787
+    },
+    {
+      "type": "finished",
+      "reason": "complete",
+      "mode": "normal",
+      "kind": "triumph",
+      "baseTier": "professional",
+      "finalTier": "professional",
+      "ts": 10017.200000000012
+    },
+    {
+      "type": "choice-ready",
+      "reason": "complete",
+      "previewOnly": true,
+      "mode": "normal",
+      "kind": "triumph",
+      "baseTier": "professional",
+      "finalTier": "professional",
+      "ts": 10017.200000000012
+    }
+  ],
+  "at": {
+    "gain": 0.67,
+    "frame": 0,
+    "ts": 10017.200000000012
+  },
+  "motionFramesAfterHold": 31,
+  "errors": []
+}

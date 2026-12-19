@@ -8,14 +8,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  * так драг не вызывает ререндер React на каждом кадре.
  */
 
+export type MapTransform = Readonly<{ x: number; y: number; scale: number }>;
+
 export type PanZoomOptions = {
   worldWidth?: number;
   worldHeight?: number;
+  maxZoomRatio?: number;
   /** Точка фокуса в координатах мира (обычно клетка игрока). */
   focus?: { x: number; y: number };
 };
 
-export function usePanZoom({ worldWidth = 4096, worldHeight = 2048, focus }: PanZoomOptions = {}) {
+export function usePanZoom({ worldWidth = 4096, worldHeight = 2048, maxZoomRatio, focus }: PanZoomOptions = {}) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLDivElement | null>(null);
   const transform = useRef({ x: 0, y: 0, scale: 1 });
@@ -31,8 +34,8 @@ export function usePanZoom({ worldWidth = 4096, worldHeight = 2048, focus }: Pan
     const fitH = viewport.clientHeight / worldHeight;
     const contain = Math.min(fitW, fitH);
     const cover = Math.max(fitW, fitH);
-    return { min: Math.max(0.18, contain), max: Math.max(1.2, cover * 3.6) };
-  }, [worldHeight, worldWidth]);
+    return { min: Math.max(0.18, contain), max: maxZoomRatio ? cover * maxZoomRatio : Math.max(1.2, cover * 3.6) };
+  }, [maxZoomRatio, worldHeight, worldWidth]);
 
   const apply = useCallback(() => {
     const canvas = canvasRef.current;
@@ -40,6 +43,8 @@ export function usePanZoom({ worldWidth = 4096, worldHeight = 2048, focus }: Pan
     const { x, y, scale: s } = transform.current;
     canvas.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
     canvas.style.setProperty('--inv-scale', String(1 / s));
+    canvas.style.setProperty('--map-view-offset-x', `${-x}px`);
+    canvas.style.setProperty('--map-view-offset-y', `${-y}px`);
     canvas.style.visibility = 'visible';
   }, []);
 
@@ -122,11 +127,18 @@ export function usePanZoom({ worldWidth = 4096, worldHeight = 2048, focus }: Pan
     if (!viewport) return;
 
     reset();
+    const syncViewportSize = () => {
+      canvasRef.current?.style.setProperty('--map-view-width', `${viewport.clientWidth}px`);
+      canvasRef.current?.style.setProperty('--map-view-height', `${viewport.clientHeight}px`);
+    };
+    syncViewportSize();
     const onResize = () => {
+      syncViewportSize();
       clamp();
       apply();
     };
-    window.addEventListener('resize', onResize);
+    const observer = new ResizeObserver(onResize);
+    observer.observe(viewport);
 
     const stopInertia = () => {
       if (inertiaFrame.current !== null) {
@@ -147,7 +159,9 @@ export function usePanZoom({ worldWidth = 4096, worldHeight = 2048, focus }: Pan
         vx: 0,
         vy: 0,
       };
-      viewport.setPointerCapture(event.pointerId);
+      // Hotspots keep a real click unless this gesture actually becomes a drag.
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target?.closest('[data-map-hotspot]')) viewport.setPointerCapture(event.pointerId);
       viewport.dataset.dragging = 'true';
     };
 
@@ -165,7 +179,10 @@ export function usePanZoom({ worldWidth = 4096, worldHeight = 2048, focus }: Pan
       transform.current.y += dy;
       clamp();
       apply();
-      if (drag.moved > 6) didDrag.current = true;
+      if (drag.moved > 6) {
+        didDrag.current = true;
+        if (!viewport.hasPointerCapture(event.pointerId)) viewport.setPointerCapture(event.pointerId);
+      }
     };
 
     const onPointerUp = (event: PointerEvent) => {
@@ -235,7 +252,7 @@ export function usePanZoom({ worldWidth = 4096, worldHeight = 2048, focus }: Pan
 
     return () => {
       stopInertia();
-      window.removeEventListener('resize', onResize);
+      observer.disconnect();
       viewport.removeEventListener('pointerdown', onPointerDown);
       viewport.removeEventListener('pointermove', onPointerMove);
       viewport.removeEventListener('pointerup', onPointerUp);
@@ -244,14 +261,17 @@ export function usePanZoom({ worldWidth = 4096, worldHeight = 2048, focus }: Pan
       viewport.removeEventListener('dblclick', onDoubleClick);
       viewport.removeEventListener('keydown', onKeyDown);
     };
+    // Rebind input when the active chapter changes the camera limits.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [maxZoomRatio]);
 
   return {
     viewportRef,
     canvasRef,
+    transform,
     scale,
     reset,
+    centerOn,
     zoomBy,
     wasDrag: () => didDrag.current,
   };

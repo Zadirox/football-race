@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * RELEASE 04.7 вЂ” РІРѕСЃРїСЂРѕРёР·РІРѕРґРёРјРѕРµ РїСЂРёРјРµРЅРµРЅРёРµ РЅРµРґРѕСЃС‚Р°СЋС‰РёС… РјРёРіСЂР°С†РёР№ F4.3.1 РЅР° production-Р‘Р”.
  *
@@ -29,6 +29,8 @@ function arg(name, def = null) {
   return args[i + 1] ?? def;
 }
 const dryRun = args.includes('--dry-run');
+const reconcileSecurity = args.includes('--reconcile-security');
+const SECURITY_RECONCILE_IDS = new Set(['0026_local_frontend_guards','0043_recalculate_matchday_refresh_answers','0045_resolve_matchday_computable_only_fix']);
 const dbUrl = arg('--db') || process.env.SUPABASE_DB_URL || process.env.DATABASE_URL;
 const psql = arg('--psql') || process.env.PSQL_BIN || 'psql';
 const migrationsDir = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../supabase/migrations');
@@ -72,7 +74,8 @@ const MIGRATIONS = [
   { file: '0025_winter_aura_equipment.sql', id: '0025_winter_aura_equipment',
     check: "select to_regclass('public.winter_aura_equipment') is not null;", expect: 't', reason: 'winter_aura_equipment' },
   { file: '0026_local_frontend_guards.sql', id: '0026_local_frontend_guards',
-    check: "select to_regclass('public.season_snapshot_cache') is not null;", expect: 't', reason: 'season_snapshot_cache' },
+    check: "select (to_regclass('public.season_snapshot_cache') is not null) and exists (select 1 from information_schema.columns where table_schema='public' and table_name='season_snapshot_cache' and column_name='updated_at') and exists (select 1 from pg_policies where schemaname='public' and tablename='profiles' and policyname='profiles_self_insert' and coalesce(with_check,'') like '%role%') and has_table_privilege('service_role','public.season_snapshot_cache','insert') and not has_table_privilege('anon','public.season_snapshot_cache','select');",
+    expect: 't', reason: 'season_snapshot_cache + policy/grants reconciled' },
   { file: '0027_winter_cosmetic_ownership.sql', id: '0027_winter_cosmetic_ownership',
     check: "select to_regclass('public.winter_cosmetic_grants') is not null;", expect: 't', reason: 'winter_cosmetic_grants' },
   { file: '0028_game_update_releases.sql', id: '0028_game_update_releases',
@@ -109,8 +112,8 @@ const MIGRATIONS = [
   { file: '0042_promotion_notice.sql', id: '0042_promotion_notice',
     check: "select to_regclass('public.season_promotion_notices') is not null;", expect: 't', reason: 'season_promotion_notices' },
   { file: '0043_recalculate_matchday_refresh_answers.sql', id: '0043_recalculate_matchday_refresh_answers',
-    check: "select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='rpc_recalculate_matchday';",
-    expect: '1', reason: 'rpc_recalculate_matchday()' },
+    check: "select exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='rpc_recalculate_matchday' and pg_get_functiondef(p.oid) like '%fn_question_answer%' and pg_get_functiondef(p.oid) like '%recalculate_matchday%') and has_function_privilege('service_role','public.rpc_recalculate_matchday(uuid,uuid,text)','execute') and not has_function_privilege('anon','public.rpc_recalculate_matchday(uuid,uuid,text)','execute') and not has_function_privilege('authenticated','public.rpc_recalculate_matchday(uuid,uuid,text)','execute') and not exists (select 1 from information_schema.role_routine_grants where routine_schema='public' and routine_name='rpc_recalculate_matchday' and grantee='PUBLIC');",
+    expect: 't', reason: 'rpc_recalculate_matchday() body+grants reconciled' },
   { file: '0044_winter_pass.sql', id: '0044_winter_pass',
     check: "select to_regclass('public.season_winter_pass_rolls') is not null;", expect: 't', reason: 'season_winter_pass_rolls' },
   { file: '0045_resolve_matchday_computable_only_fix.sql', id: '0045_resolve_matchday_computable_only_fix',
@@ -121,7 +124,7 @@ const MIGRATIONS = [
 console.log(`DB: ${mask(dbUrl)}`);
 console.log(`psql: ${psql}`);
 console.log(`migrations: ${migrationsDir}`);
-console.log(`mode: ${dryRun ? 'DRY-RUN' : 'APPLY'}`);
+console.log(`mode: ${dryRun ? 'DRY-RUN' : (reconcileSecurity ? 'RECONCILE-SECURITY' : 'APPLY')}`);
 console.log('');
 
 // Preflight: original 0020 effect must exist (production already has it)
@@ -146,18 +149,27 @@ for (const m of MIGRATIONS) {
     console.error(`MISSING FILE: ${m.file}`);
     failed++; break;
   }
+  const forceReconcile = reconcileSecurity && SECURITY_RECONCILE_IDS.has(m.id);
+  if (reconcileSecurity && !forceReconcile) {
+    console.log(`SKIP  ${m.id} (not in reconcile-security set)`);
+    skipped++;
+    continue;
+  }
   let present = false;
   try { present = q1(m.check) === m.expect; } catch (e) { present = false; }
-  if (present) {
+  if (present && !forceReconcile) {
     console.log(`SKIP  ${m.id} (${m.reason})`);
     skipped++;
     continue;
   }
+  if (present && forceReconcile) {
+    console.log(`RECONCILE ${m.id} (already compliant, re-applying for ACL/policy safety) ...`);
+  }
   if (dryRun) {
-    console.log(`WOULD APPLY ${m.id}`);
+    console.log(`WOULD ${forceReconcile ? 'RECONCILE' : 'APPLY'} ${m.id}`);
     continue;
   }
-  console.log(`APPLY ${m.id} ...`);
+  if (!forceReconcile) console.log(`APPLY ${m.id} ...`);
   const r = psqlFile(file);
   if (r.status !== 0) {
     console.error(`FAIL  ${m.id}`);

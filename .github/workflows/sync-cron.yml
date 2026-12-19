@@ -37,3 +37,11 @@ jobs:
       - name: Expire pending
         if: always()
         run: npx tsx scripts/cron-sync.ts expire
+
+      - name: Triumph maintenance
+        if: always()
+        env:
+          WINTER_TRIUMPH_CHESTS_ENABLED: 'true'
+          WINTER_PROMOTIONS_ENABLED: 'true'
+          ACHIEVEMENTS_ENABLED: 'true'
+        run: npx tsx scripts/cron-sync.ts triumph-maintenance

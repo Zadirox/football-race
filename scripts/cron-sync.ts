@@ -1,6 +1,7 @@
-﻿import { closeDb } from '../lib/db';
+﻿import { closeDb, db } from '../lib/db';
 import { advanceMatchdays, syncFixtures } from '../lib/repo/sync';
 import { expirePending } from '../lib/repo/pending';
+import { advanceDueTriumphChestQueues } from '../lib/repo/triumph-chests';
 
 const task = process.argv[2];
 
@@ -27,6 +28,12 @@ async function main() {
     const r = await expirePending();
     console.log(JSON.stringify(r));
     if (!r.ok) process.exitCode = 1;
+    return;
+  }
+  if (task === 'triumph-maintenance' || task === 'maintenance') {
+    const r = await advanceDueTriumphChestQueues(db());
+    console.log(JSON.stringify(r));
+    if ((r as any)?.ok === false) process.exitCode = 1;
     return;
   }
   throw new Error(`Unknown task: ${task}`);

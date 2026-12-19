@@ -1,4 +1,4 @@
--- The server reads an optional, precomputed public season. A cold cache has no rows.
+﻿-- The server reads an optional, precomputed public season. A cold cache has no rows.
 create table if not exists public.season_snapshot_cache (
   cache_key text primary key,
   payload jsonb not null
@@ -11,3 +11,4 @@ grant select, insert, update, delete on public.season_snapshot_cache to service_
 -- Keep profiles_admin_all for authorized role management.
 alter policy profiles_self_insert on public.profiles
   with check (id = auth.uid() and role <> 'admin'::public.user_role);
+

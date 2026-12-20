@@ -147,4 +147,19 @@ describe('HOTFIX 047.3 fuzzy dedup safety', () => {
     expect(d.safe).toBe(false);
     expect(d.homeScore).toBe(1);
   });
+
+  it('does not merge youth/reserve squads with the main team', () => {
+    const cases = [
+      { existingHome: 'Barcelona', existingAway: 'Real Madrid', incomingHome: 'Barcelona B', incomingAway: 'Real Madrid' },
+      { existingHome: 'Real Madrid', existingAway: 'Sevilla', incomingHome: 'Real Madrid Castilla', incomingAway: 'Sevilla' },
+      { existingHome: 'PSV', existingAway: 'Ajax', incomingHome: 'Jong PSV', incomingAway: 'Ajax' },
+      { existingHome: 'Bayern Munich', existingAway: 'Borussia Dortmund', incomingHome: 'Bayern Munich II', incomingAway: 'Borussia Dortmund' },
+      { existingHome: 'Спартак Москва', existingAway: 'Зенит', incomingHome: 'Спартак Москва 2', incomingAway: 'Зенит' },
+      { existingHome: 'Manchester United', existingAway: 'Chelsea', incomingHome: 'Manchester United U21', incomingAway: 'Chelsea' },
+    ];
+    for (const c of cases) {
+      const d = evaluateFuzzyMatchPair(c);
+      expect(d.safe, JSON.stringify(c)).toBe(false);
+    }
+  });
 });

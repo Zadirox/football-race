@@ -11,17 +11,17 @@
 1. [x] Контекст восстановлен; state docs заведены.
 2. [x] Первопричина подтверждена кодом + локальным воспроизведением + prod read-only аудитом.
 3. [x] Цепочка проверена: API->sync->IDs->вопросы/ответы/live/polling/keys/sort/race/cron.
-4. [x] Read-only prod SQL аудит выполнен (read-only транзакции, без вывода секретов). Подтверждены 3 повреждённых вопроса (2 матчдэя, 19 ответов, 9 score_events prediction_hit). Косметические alias-варианты имён (11 вопросов) отделены от реальной порчи.
-5. [x] Минимальный hotfix усилен: fuzzy только exact/substring по ОБЕИМ сторонам; общий lock fixtures+live; безопасный refresh/generate вопросов; tie-breaker kickoff,id.
-6. [x] Проверки: tsc PASS; vitest match-identity 16/16 PASS; vitest unit 841 PASS / 2 FAIL pre-existing (triumph-cinema-static-assets hash). Build PASS ранее. Push/deploy не выполнялись.
-7. [x] Доки обновлены; commit готовится; SQL-ремедиация НЕ выполнялась.
+4. [x] Read-only prod SQL аудит выполнен (read-only транзакции, без вывода секретов). Подтверждены 3 повреждённых вопроса (2 матчдэя, 19 ответов, 9 score_events prediction_hit). Косметические alias-варианты имён отделены от реальной порчи.
+5. [x] Минимальный hotfix усилен: fuzzy только exact/substring по ОБЕИМ сторонам; squad-marker guard (B/II/U21/Castilla/Jong/2 и т.п.); общий advisory lock fixtures/live на одной зарезервированной DB-сессии с гарантированным unlock+release в `finally`; безопасный refresh/generate вопросов; tie-breaker kickoff,id.
+6. [x] Проверки: tsc PASS; vitest match-identity 17/17 PASS; vitest unit 841 PASS / 2 FAIL pre-existing (triumph-cinema-static-assets hash mismatch); `npm run build` PASS на финальном коде.
+7. [x] Доки обновлены; исторические 3 кейса зафиксированы как инцидент с сохранением наград (решение владельца). SQL-ремедиация запрещена/не выполнялась.
+8. [ ] Публикация: fast-forward push в `frontend-finish` (после финальной проверки чистоты/дивергенции).
 
 ### Результат
-- Первопричина: fuzzy dedup в `lib/repo/sync.ts` связывал входящий матч с чужим canonical по одному общему токену (Real Madrid/Atletico Madrid => общий madrid, score 0+1) при близком kickoff; затем sync мог перезаписать canonical `matches` и/или обновить `questions.prompt/options` именами входящего матча. Дополнительно fixtures/live имели разные advisory lock keys (параллельная гонка возможна).
-- Симптом: header/options из строки матча, prompt из вопроса => рассинхрон (пример: "Депортиво/Реал" в шапке и "Сельта/Атлетико" в тексте). Текущее DB-состояние reported-match выглядит исправленным последующим sync, но окно порчи было реальным.
-- Prod-audit (read-only): 3 подтверждённых повреждённых вопроса, 2 матчдэя (оба closed), 2 матча, 19 ответов игроков (все resolved), 9 score_events prediction_hit (90 очков), 26 dice записей на эти матчдэи (начисления матчдня, не только от этих вопросов).
-- Файлы: `lib/repo/sync.ts`, `lib/data/match-identity.ts`, `lib/repo/season.ts`, `tests/unit/match-identity.test.ts`, docs.
-- Блокеры/решение владельца: ремедиация 3 повреждённых вопросов и решение по 90 очкам/влиянию на dice tiers в 2 закрытых матчдэях — только после подтверждения владельца; push/deploy; проверить дубль cron на старом Render.
+- Первопричина: fuzzy dedup в `lib/repo/sync.ts` связывал входящий матч с чужим canonical по одному общему токену/substring при близком kickoff; затем sync мог перезаписать canonical `matches` и/или обновить `questions.prompt/options`. Дополнительно fixtures/live имели разные advisory lock keys.
+- Prod-audit (read-only): 3 подтверждённых повреждённых вопроса, 2 закрытых матчдэя, 2 матча, 19 ответов, 9 score_events prediction_hit (90 очков), 26 dice записей на эти матчдэи. Кейсы зафиксированы в BUG_REGISTER.
+- Решение владельца: награды сохранить; SQL-ремедиацию не выполнять; пересчёт/списание/отзыв/смена позиций запрещены.
+- Публикация: разрешён fast-forward push проверенного hotfix в `frontend-finish`; Auto-Deploy Render OFF; ручной deploy владельцем на новом Render.
 
 # WORKING_STATE
 

@@ -177,14 +177,19 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
   const hasFootballData = Boolean(env.footballDataToken);
   let fdQuotaExhausted = false;
 
-  const sql = db();
+  const dbPool = db();
 
   const SYNC_LOCK_KEY_SHARED = 918273645;
   // HOTFIX 047.3: fixtures and live must not run in parallel (both mutate matches/questions).
+  // Use one reserved physical connection so session-level advisory lock protects the whole sync.
   const syncLockKey = SYNC_LOCK_KEY_SHARED;
   let lockAcquired = false;
   const errors: string[] = [];
+  let reservedSql: Awaited<ReturnType<typeof dbPool.reserve>> | null = null;
+  let sql: typeof dbPool | Awaited<ReturnType<typeof dbPool.reserve>> = dbPool;
   try {
+    reservedSql = await dbPool.reserve();
+    sql = reservedSql;
     const [lockRow] = await sql<{ locked: boolean }[]>`
       select pg_try_advisory_lock(${syncLockKey}) as locked
     `;
@@ -193,6 +198,10 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
     errors.push(`sync-lock: ${error instanceof Error ? error.message : String(error)}`);
   }
   if (!lockAcquired) {
+    if (reservedSql) {
+      try { reservedSql.release(); } catch {}
+      reservedSql = null;
+    }
     await logSyncRun({
       endpoint,
       status: 'skipped',
@@ -1964,6 +1973,9 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
   } finally {
     if (lockAcquired) {
       await sql`select pg_advisory_unlock(${syncLockKey})`.catch(() => {});
+    }
+    if (reservedSql) {
+      try { reservedSql.release(); } catch {}
     }
   }
 }

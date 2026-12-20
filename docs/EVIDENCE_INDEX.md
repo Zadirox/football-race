@@ -333,7 +333,11 @@ px vitest run tests/unit --reporter=verbose PASS (102 files, 686 tests). WINTER_
 
 ## HOTFIX 047.3 (2026-12-20)
 
-- Код: `lib/repo/sync.ts` (fuzzy-dedup + безопасный выбор имён для question refresh/generate), `lib/repo/season.ts` (tie-breaker `order by m.kickoff_utc, m.id`).
-- Воспроизведение первопричины (локальный скрипт): Deportivo La Coruna vs Real Madrid против Celta Vigo vs Atletico Madrid => old match: homeScore=0 awayScore=1 total=12 (ложное совпадение по "madrid"), new: blocked (one-sided). Команда: `node --input-type=commonjs -e ...` (лог сессии 2026-12-20).
-- Проверки: `npx --no-install tsc --noEmit -p tsconfig.json` PASS; `npx --no-install vitest run tests/unit` => 841 PASS / 2 FAIL (pre-existing `tests/unit/triumph-cinema-static-assets.test.ts` hash mismatch), 137 files PASS / 1 FAIL; `npm run build` PASS.
-- Браузерное доказательство: ограничено отсутствием доступа к prod DB/данным с инцидентом; локальный build/typecheck PASS. Требуется post-deploy smoke на prod с проблемным матчднем.
+- Код: `lib/repo/sync.ts` (fuzzy exact/substring both-sides + общий advisory lock fixtures/live + безопасный выбор имён question refresh/generate), `lib/data/match-identity.ts` (pure evaluator + нормализация), `lib/repo/season.ts` (tie-breaker `order by m.kickoff_utc, m.id`), `tests/unit/match-identity.test.ts` (regression tests).
+- Воспроизведение первопричины: old fuzzy logic давала false match для Deportivo vs Real Madrid / Celta vs Atletico Madrid (homeScore=0 awayScore=1 total=12). Новый evaluator блокирует one-sided token и same-city collisions (Real/Atletico, Man United/Man City, Real Betis/Real Sociedad, AC/Inter Milan).
+- Prod read-only audit (2026-12-20, BEGIN READ ONLY / ROLLBACK, psql 18.6, DB postgres): подтверждены 3 повреждённых вопроса / 2 матчдэя / 19 ответов / 9 score_events prediction_hit / 90 points. Идентификаторы:
+  - q `1d77e7c8-1b41-432c-b447-9621eb6a4d9c`, match `de93f756-8e63-4018-9ef7-63bf880bb17d` (Man City vs Hull, sstats 1557524), matchday `c98e1388-7f99-4435-9237-f97d6ce3d12c` (2026-12-19 closed), 7 answers/7 resolved.
+  - q `0889f027-4b28-4ab6-8d7c-4f68b31141fe`, match `53d76340-7ae2-42b7-94fb-a6b499816450` (Arsenal vs Real Madrid, sstats 1635610), matchday `4ed7df31-ab8a-4d83-ae6c-e000f372e7f3` (2026-12-09 closed), 6 answers/6 resolved.
+  - q `a02d42bf-0b22-4001-88cd-255446443efd`, same match/matchday, 6 answers/6 resolved.
+- Проверки: `npx --no-install tsc --noEmit -p tsconfig.json` PASS; `npx --no-install vitest run tests/unit/match-identity.test.ts` 16/16 PASS; `npx --no-install vitest run tests/unit` 841 PASS / 2 FAIL pre-existing (`tests/unit/triumph-cinema-static-assets.test.ts` hash mismatch); `npm run build` PASS (предыдущий прогон).
+- Не проверено: live браузер на prod (нет доступа к инцидентному UI/окну), remediation SQL (запрещено).

@@ -13,7 +13,7 @@ import { enrichSstatsMatchesWithStats, fetchSstatsFixtures, fetchSstatsGameDetai
 import { normalizeMatch, normalizeMatches, type NormalizedMatch } from '@/lib/data/normalize';
 import { generateMatchQuestions, questionFor } from '@/lib/data/questions';
 import { teamNameRu } from '@/lib/data/team-names';
-import { canonicalMatchKey } from '@/lib/data/match-identity';
+import { canonicalMatchKey, evaluateFuzzyMatchPair, normalizeMatchTeamName } from '@/lib/data/match-identity';
 import { syncWindow } from '@/lib/data/sync-window';
 import { isAppError } from '@/lib/errors';
 import { grantPacksForResolvedMatchday } from '@/lib/repo/cards-grants';
@@ -179,9 +179,9 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
 
   const sql = db();
 
-  const SYNC_LOCK_KEY_FULL = 918273645;
-  const SYNC_LOCK_KEY_LIVE = 918273646;
-  const syncLockKey = isLiveMode ? SYNC_LOCK_KEY_LIVE : SYNC_LOCK_KEY_FULL;
+  const SYNC_LOCK_KEY_SHARED = 918273645;
+  // HOTFIX 047.3: fixtures and live must not run in parallel (both mutate matches/questions).
+  const syncLockKey = SYNC_LOCK_KEY_SHARED;
   let lockAcquired = false;
   const errors: string[] = [];
   try {
@@ -1596,16 +1596,6 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
       const targetTime = match.kickoffUtc.getTime();
       const inHome = normalizeName(match.homeName);
       const inAway = normalizeName(match.awayName);
-      const teamScore = (a: string, b: string): number => {
-        if (!a || !b) return 0;
-        if (a === b) return 3;
-        if (a.includes(b) || b.includes(a)) return 2;
-        const at = new Set(a.split(' ').filter(Boolean));
-        const bt = new Set(b.split(' ').filter(Boolean));
-        let inter = 0;
-        for (const t of at) if (bt.has(t)) inter += 1;
-        return inter > 0 ? 1 : 0;
-      };
 
       let canonical: (typeof linked)[number] | null =
         (linkedByKey ? linked.find((m) => m.id === linkedByKey!.match_id) ?? null : null) ??
@@ -1617,19 +1607,19 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
         for (const m of linked) {
           const dt = Math.abs(new Date(m.kickoff_utc).getTime() - targetTime);
           if (dt > 6 * 60 * 60 * 1000) continue;
-          const hn = normalizeName(m.home_name);
-          const an = normalizeName(m.away_name);
-          const homeScore = teamScore(hn, inHome);
-          const awayScore = teamScore(an, inAway);
-          // HOTFIX 047.3: both sides must match. A one-sided token overlap (e.g. shared "Madrid")
-          // must never merge two different matches and corrupt match/question linkage.
-          if (homeScore <= 0 || awayScore <= 0) continue;
-          const s = homeScore + awayScore;
+          const pair = evaluateFuzzyMatchPair({
+            existingHome: m.home_name,
+            existingAway: m.away_name,
+            incomingHome: match.homeName,
+            incomingAway: match.awayName,
+          });
+          // HOTFIX 047.3: ambiguous fuzzy match => do NOT merge automatically.
+          // Blocks one-sided token overlap and same-city/same-brand collisions.
+          if (!pair.safe) continue;
           const timeScore = dt <= 2 * 60 * 1000 ? 2 : dt <= 30 * 60 * 1000 ? 1 : 0;
-          const total = s * 10 + timeScore;
-          if (total < 22) continue; // require meaningful similarity on both sides (not 1+1 by accident)
+          const total = pair.total * 10 + timeScore;
           if (!best || total > best.score || (total === best.score && dt < best.dt)) {
-            best = { m, score: total, dt, homeScore, awayScore };
+            best = { m, score: total, dt, homeScore: pair.homeScore, awayScore: pair.awayScore };
           }
         }
         if (best) canonical = best.m;

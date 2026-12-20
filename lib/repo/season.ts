@@ -540,7 +540,7 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
           from matchday_matches mm
           join matches m on m.id = mm.match_id
           where mm.matchday_id = ${matchday.id}
-          order by m.kickoff_utc
+          order by m.kickoff_utc, m.id
         `,
         sql<QuestionRow[]>`
           select
@@ -721,7 +721,7 @@ export async function loadMatchdayPredictions(matchdayId: string): Promise<Match
       from matchday_matches mm
       join matches m on m.id = mm.match_id
       where mm.matchday_id = ${matchday.id}
-      order by m.kickoff_utc
+      order by m.kickoff_utc, m.id
     `,
     sql<QuestionRow[]>`
       select

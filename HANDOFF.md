@@ -1,5 +1,16 @@
 # HANDOFF
 
+## HOTFIX 047.3 — P0 Match & Prediction Synchronization (2026-12-20)
+
+- Ветка/копия: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\_work_f431\hotfix_047_3` (`hotfix/047.3-match-prediction-sync`, base `2959e5d` origin/frontend-finish).
+- Первопричина: `lib/repo/sync.ts` fuzzy-dedup допускал одно-стороннее совпадение имени (shared token типа `madrid`) и мог привязать входящий матч к чужому canonical матчу; далее перезаписывал canonical match row и/или обновлял question prompt/options именами входящего матча. Это даёт рассинхрон header/options vs prompt.
+- Исправление (минимальное): fuzzy требует совпадения обеих сторон + score>=22; refresh/generate вопросов использует имена фактической целевой строки (не перезаписывает protected canonical чужими именами); добавлен стабильный tie-breaker `ORDER BY kickoff_utc, id`.
+- Проверки: `tsc --noEmit` PASS; `vitest unit` 841 PASS / 2 FAIL pre-existing (`triumph-cinema-static-assets` hash); `next build` PASS. Локальное воспроизведение root cause: old fuzzy match=true (0+1, total=12), new blocked.
+- Не сделано (ограничения): push/deploy; изменения prod DB; read-only prod SQL аудит (нет доступа). Нужен owner decision на SQL-аудит/ремедиацию повреждённых данных и проверку дублей cron после переноса Render.
+- Риск начислений: при повреждённой связке вопрос может отображаться под чужим матчем, но ответы хранятся по `question_id` (не по match header). До ремедиации данных возможна путаница пользователя; автоначисление/закрытие не менялось этим hotfix.
+
+
+
 
 ## 04.6.1-03 server v2 — прогресс (2026-12-18)
 

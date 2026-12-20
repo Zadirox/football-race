@@ -330,3 +330,10 @@ pm run build PASS (Next 15.5.29). Original .next backed up/restored; isolated bu
 - Tests: 
 px vitest run tests/unit --reporter=verbose PASS (102 files, 686 tests). WINTER_CAPITAL_TEST_DB=...55459/footballrace_regression_s0432_fix1 npx vitest run tests/integration/triumph-chests.postgres.test.ts --reporter=verbose PASS (1/1).
 - Not done: auth-contour browser P1 egg click (32390/32391 not running); full A0/A1/C1/B2 browser+PG synthetic scenarios; all 03 parameterized PG cases.
+
+## HOTFIX 047.3 (2026-12-20)
+
+- Код: `lib/repo/sync.ts` (fuzzy-dedup + безопасный выбор имён для question refresh/generate), `lib/repo/season.ts` (tie-breaker `order by m.kickoff_utc, m.id`).
+- Воспроизведение первопричины (локальный скрипт): Deportivo La Coruna vs Real Madrid против Celta Vigo vs Atletico Madrid => old match: homeScore=0 awayScore=1 total=12 (ложное совпадение по "madrid"), new: blocked (one-sided). Команда: `node --input-type=commonjs -e ...` (лог сессии 2026-12-20).
+- Проверки: `npx --no-install tsc --noEmit -p tsconfig.json` PASS; `npx --no-install vitest run tests/unit` => 841 PASS / 2 FAIL (pre-existing `tests/unit/triumph-cinema-static-assets.test.ts` hash mismatch), 137 files PASS / 1 FAIL; `npm run build` PASS.
+- Браузерное доказательство: ограничено отсутствием доступа к prod DB/данным с инцидентом; локальный build/typecheck PASS. Требуется post-deploy smoke на prod с проблемным матчднем.

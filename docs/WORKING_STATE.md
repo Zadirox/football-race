@@ -1,3 +1,27 @@
+## Текущая итерация (HOTFIX 047.3 — P0 Match & Prediction Synchronization, 2026-12-20)
+
+- Этап: **HOTFIX 047.3 (P0, production)** — в работе. Разработка Competitive Balance 2.0 приостановлена (состояние сохранено отдельно в `_transfer_04_6_1_06/WORKING_STATE_BONUS_2_0.md` и audit-копии `audit_bonus_2_0`).
+- ТЗ: сообщение владельца 2026-12-20 (hotfix 047.3). Приоритет максимальный.
+- Рабочая копия: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\_work_f431\hotfix_047_3`
+- Ветка: `hotfix/047.3-match-prediction-sync`
+- Базовый коммит: `2959e5d` (`origin/frontend-finish`)
+- Ограничения: без push/deploy; без изменений production-БД (только read-only диагностика при наличии доступа); без изменений Bonus 2.0/постороннего рефакторинга; не маскировать отключением live-обновлений.
+
+### Чек-лист hotfix 047.3
+1. [x] Контекст восстановлен; state docs заведены.
+2. [x] Первопричина подтверждена кодом + локальным воспроизведением.
+3. [x] Проверена цепочка sync/match-question binding (код). Обнаружены 2 дефекта в sync; UI keys/order проверены (стабильные id-ключи). Cron lock отсутствует (риск параллельных запусков зафиксирован).
+4. [~] Read-only аудит prod БД не выполнен: нет доступа к prod credentials в этой сессии. Кодовый риск: повреждение match/question linkage при fuzzy collision. SQL-аудит обязателен после доступа.
+5. [x] Минимальный hotfix применён (sync fuzzy + safe question names; tie-breaker order).
+6. [x] Проверки: typecheck PASS, vitest unit 841 PASS / 2 FAIL pre-existing (triumph-cinema-static-assets), build PASS. Browser evidence на prod данных недоступно (нет prod DB/инцидентного среза); regression smoke локально ограничен build/typecheck.
+7. [x] Отчёт/доки обновлены; commit/деплой НЕ выполнялись (нет разрешения владельца).
+
+### Результат
+- Первопричина: fuzzy dedup в `lib/repo/sync.ts` мог связать входящий матч с чужим canonical матчом при одно-стороннем совпадении токена имени команды (пример: `Real Madrid` vs `Atletico Madrid` => общий `madrid`, score 0+1) и близком kickoff. Далее sync мог перезаписать canonical `matches` и/или обновить `questions.prompt/options` именами входящего матча.
+- Симптом из инцидента воспроизводится моделью: header/options берутся из текущей строки матча, prompt — из question row; при stale/неверном refresh получается "Депортиво-Реал" в шапке/опциях и "Сельта-Атлетико" в тексте.
+- Файлы: `lib/repo/sync.ts`, `lib/repo/season.ts`, docs (`BUG_REGISTER/EVIDENCE_INDEX/DECISION_LOG/WORKING_STATE/HANDOFF`).
+- Блокеры/решение владельца нужно: доступ/разрешение на read-only SQL-аудит prod; решение по ремедиации повреждённых строк; разрешение на push/deploy; проверка Render cron (не дублируется ли старый контур).
+
 # WORKING_STATE
 
 ## СРОЧНЫЙ БЛОКЕР (2026-12-17, Stage 04.6.1 handoff) — УСТРАНЁН

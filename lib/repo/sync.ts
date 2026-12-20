@@ -13,7 +13,7 @@ import { enrichSstatsMatchesWithStats, fetchSstatsFixtures, fetchSstatsGameDetai
 import { normalizeMatch, normalizeMatches, type NormalizedMatch } from '@/lib/data/normalize';
 import { generateMatchQuestions, questionFor } from '@/lib/data/questions';
 import { teamNameRu } from '@/lib/data/team-names';
-import { canonicalMatchKey } from '@/lib/data/match-identity';
+import { canonicalMatchKey, evaluateFuzzyMatchPair, normalizeMatchTeamName } from '@/lib/data/match-identity';
 import { syncWindow } from '@/lib/data/sync-window';
 import { isAppError } from '@/lib/errors';
 import { grantPacksForResolvedMatchday } from '@/lib/repo/cards-grants';
@@ -179,33 +179,14 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
 
   const sql = db();
 
-  const SYNC_LOCK_KEY_FULL = 918273645;
-  const SYNC_LOCK_KEY_LIVE = 918273646;
-  const syncLockKey = isLiveMode ? SYNC_LOCK_KEY_LIVE : SYNC_LOCK_KEY_FULL;
-  let lockAcquired = false;
+  const SYNC_LOCK_KEY_SHARED = 918273645;
+  // HOTFIX 047.3: fixtures and live must not run in parallel (both mutate matches/questions).
+  // Lock is taken inside the mutation transaction (pg_try_advisory_xact_lock) on the tx connection:
+  // one physical DB session for the protected section, auto-release on commit/rollback, pooler-safe.
+  const syncLockKey = SYNC_LOCK_KEY_SHARED;
+  let syncLockSkipped = false;
   const errors: string[] = [];
-  try {
-    const [lockRow] = await sql<{ locked: boolean }[]>`
-      select pg_try_advisory_lock(${syncLockKey}) as locked
-    `;
-    lockAcquired = lockRow?.locked === true;
-  } catch (error) {
-    errors.push(`sync-lock: ${error instanceof Error ? error.message : String(error)}`);
-  }
-  if (!lockAcquired) {
-    await logSyncRun({
-      endpoint,
-      status: 'skipped',
-      httpStatus: null,
-      durationMs: Date.now() - startedAt,
-      requestsUsed: 0,
-      error: errors.join('; ') || 'Sync already running',
-      provider: 'multi',
-    });
-    return finish('SYNC_ALREADY_RUNNING', { error: errors.join('; ') || 'Sync already running' });
-  }
 
-  try {
   const [season] = await sql<{ id: string }[]>`
     select id from seasons where status = 'active' order by starts_on desc limit 1
   `;
@@ -1392,6 +1373,13 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
 
   tDbStartMs = Date.now();
   await sql.begin(async (tx) => {
+    const [lockRow] = await tx<{ locked: boolean }[]>`
+      select pg_try_advisory_xact_lock(${syncLockKey}) as locked
+    `;
+    if (!lockRow?.locked) {
+      syncLockSkipped = true;
+      return;
+    }
     const hasQuestionsCache = new Map<string, boolean>();
     const questionExists = async (matchdayId: string, matchId: string): Promise<boolean> => {
       const key = `${matchdayId}:${matchId}`;
@@ -1596,16 +1584,6 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
       const targetTime = match.kickoffUtc.getTime();
       const inHome = normalizeName(match.homeName);
       const inAway = normalizeName(match.awayName);
-      const teamScore = (a: string, b: string): number => {
-        if (!a || !b) return 0;
-        if (a === b) return 3;
-        if (a.includes(b) || b.includes(a)) return 2;
-        const at = new Set(a.split(' ').filter(Boolean));
-        const bt = new Set(b.split(' ').filter(Boolean));
-        let inter = 0;
-        for (const t of at) if (bt.has(t)) inter += 1;
-        return inter > 0 ? 1 : 0;
-      };
 
       let canonical: (typeof linked)[number] | null =
         (linkedByKey ? linked.find((m) => m.id === linkedByKey!.match_id) ?? null : null) ??
@@ -1613,21 +1591,26 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
         null;
 
       if (!canonical) {
-        let best: { m: (typeof linked)[number]; score: number; dt: number } | null = null;
+        let best: { m: (typeof linked)[number]; score: number; dt: number; homeScore: number; awayScore: number } | null = null;
         for (const m of linked) {
           const dt = Math.abs(new Date(m.kickoff_utc).getTime() - targetTime);
           if (dt > 6 * 60 * 60 * 1000) continue;
-          const hn = normalizeName(m.home_name);
-          const an = normalizeName(m.away_name);
-          const s = teamScore(hn, inHome) + teamScore(an, inAway);
+          const pair = evaluateFuzzyMatchPair({
+            existingHome: m.home_name,
+            existingAway: m.away_name,
+            incomingHome: match.homeName,
+            incomingAway: match.awayName,
+          });
+          // HOTFIX 047.3: ambiguous fuzzy match => do NOT merge automatically.
+          // Blocks one-sided token overlap and same-city/same-brand collisions.
+          if (!pair.safe) continue;
           const timeScore = dt <= 2 * 60 * 1000 ? 2 : dt <= 30 * 60 * 1000 ? 1 : 0;
-          const total = s * 10 + timeScore;
-          if (total <= 0) continue;
+          const total = pair.total * 10 + timeScore;
           if (!best || total > best.score || (total === best.score && dt < best.dt)) {
-            best = { m, score: total, dt };
+            best = { m, score: total, dt, homeScore: pair.homeScore, awayScore: pair.awayScore };
           }
         }
-        if (best && best.score >= 10) canonical = best.m;
+        if (best) canonical = best.m;
       }
 
       let targetMatchId = canonical?.id ?? saved.id;
@@ -1744,54 +1727,74 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
       }
 
       // Вопросы генерируем один раз на матч в матчдэе.
+      // HOTFIX 047.3: question text must follow the ACTUAL target match row.
+      // Using incoming names when target is an existing canonical row that was not overwritten
+      // corrupts question prompts (header/options from match row, prompt from wrong incoming match).
+      const targetIsCanonical = Boolean(canonical && targetMatchId === canonical.id);
+      const targetNames = targetIsCanonical && !shouldOverwriteCanonical
+        ? { homeName: canonical!.home_name, awayName: canonical!.away_name }
+        : { homeName: match.homeName, awayName: match.awayName };
+      const namesMatchTarget = normalizeName(targetNames.homeName) === inHome && normalizeName(targetNames.awayName) === inAway;
+
+      // Вопросы создаём один раз на матч в матчдэе.
       if (!(await questionExists(matchdayId, targetMatchId))) {
-        const seed = Math.abs(hashString(`${match.provider}:${match.externalId}`));
-        const generated = generateMatchQuestions({ homeName: match.homeName, awayName: match.awayName }, seed, 4);
-        for (const question of generated) {
-          await tx`
-            insert into questions (
-              matchday_id, match_id, kind, template, prompt, options, rule,
-              locks_at, is_bonus, status, source
-            ) values (
-              ${matchdayId}, ${targetMatchId}, ${question.kind}, ${question.rule.type}, ${question.prompt},
-              ${tx.json(question.options as any)}, ${tx.json(question.rule as any)},
-              ${match.kickoffUtc}, ${question.isBonus}, 'open', 'auto'
-            )
-          `;
-          createdQuestions += 1;
+        // Safety: do not generate questions for a remapped canonical target when names diverge.
+        if (targetIsCanonical && !namesMatchTarget && !shouldOverwriteCanonical) {
+          errors.push(`question-skip:name-mismatch:${match.provider}:${match.externalId}->${targetMatchId}`);
+        } else {
+          const seed = Math.abs(hashString(`${match.provider}:${match.externalId}`));
+          const generated = generateMatchQuestions(targetNames, seed, 4);
+          for (const question of generated) {
+            await tx`
+              insert into questions (
+                matchday_id, match_id, kind, template, prompt, options, rule,
+                locks_at, is_bonus, status, source
+              ) values (
+                ${matchdayId}, ${targetMatchId}, ${question.kind}, ${question.rule.type}, ${question.prompt},
+                ${tx.json(question.options as any)}, ${tx.json(question.rule as any)},
+                ${match.kickoffUtc}, ${question.isBonus}, 'open', 'auto'
+              )
+            `;
+            createdQuestions += 1;
+          }
+          hasQuestionsCache.set(`${matchdayId}:${targetMatchId}`, true);
         }
-        hasQuestionsCache.set(`${matchdayId}:${targetMatchId}`, true);
       } else {
         // Guard: if match team names changed, refresh stale prompt/options without touching rule/keys/answers.
         try {
-          const existing = await tx<{ id: string; rule: unknown; prompt: string; options: unknown }[]>`
-            select id, rule, prompt, options
-            from questions
-            where matchday_id = ${matchdayId} and match_id = ${targetMatchId}
-          `;
-          for (const q of existing) {
-            const rule = q.rule as { type?: string } | null;
-            if (!rule || typeof rule.type !== 'string') continue;
-            let expected;
-            try {
-              expected = questionFor(rule as any, { homeName: match.homeName, awayName: match.awayName });
-            } catch {
-              continue;
-            }
-            const oldOpts = Array.isArray(q.options) ? (q.options as Array<{ key?: string; label?: string }>) : [];
-            const newOpts = expected.options;
-            const sameKeys =
-              oldOpts.length === newOpts.length &&
-              oldOpts.every((o, i) => String(o?.key ?? '') === String(newOpts[i]?.key ?? ''));
-            if (!sameKeys) continue;
-            const samePrompt = q.prompt === expected.prompt;
-            const sameLabels = oldOpts.every((o, i) => String(o?.label ?? '') === String(newOpts[i]?.label ?? ''));
-            if (samePrompt && sameLabels) continue;
-            await tx`
-              update questions
-                 set prompt = ${expected.prompt}, options = ${tx.json(newOpts as any)}
-               where id = ${q.id}
+          // Never rewrite questions for a canonical row using names that do not belong to that row.
+          if (targetIsCanonical && !shouldOverwriteCanonical && !namesMatchTarget) {
+            errors.push(`question-refresh-skip:name-mismatch:${match.provider}:${match.externalId}->${targetMatchId}`);
+          } else {
+            const existing = await tx<{ id: string; rule: unknown; prompt: string; options: unknown }[]>`
+              select id, rule, prompt, options
+              from questions
+              where matchday_id = ${matchdayId} and match_id = ${targetMatchId}
             `;
+            for (const q of existing) {
+              const rule = q.rule as { type?: string } | null;
+              if (!rule || typeof rule.type !== 'string') continue;
+              let expected;
+              try {
+                expected = questionFor(rule as any, targetNames);
+              } catch {
+                continue;
+              }
+              const oldOpts = Array.isArray(q.options) ? (q.options as Array<{ key?: string; label?: string }>) : [];
+              const newOpts = expected.options;
+              const sameKeys =
+                oldOpts.length === newOpts.length &&
+                oldOpts.every((o, i) => String(o?.key ?? '') === String(newOpts[i]?.key ?? ''));
+              if (!sameKeys) continue;
+              const samePrompt = q.prompt === expected.prompt;
+              const sameLabels = oldOpts.every((o, i) => String(o?.label ?? '') === String(newOpts[i]?.label ?? ''));
+              if (samePrompt && sameLabels) continue;
+              await tx`
+                update questions
+                   set prompt = ${expected.prompt}, options = ${tx.json(newOpts as any)}
+                 where id = ${q.id}
+              `;
+            }
           }
         } catch (err) {
           console.warn('[sync] question refresh failed', { matchdayId, matchId: targetMatchId, err });
@@ -1924,6 +1927,20 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
 
   const timingInfo = `[timing:list=${tListMs}ms,enrich=${tEnrichMs}ms,db=${tDbStartMs ? Date.now() - tDbStartMs : 0}ms,clubFetched=${clubFetched},clubKept=${clubKept}]`;
   const errorText = (errors.length ? `${errors.join('; ')} ${timingInfo}` : timingInfo).slice(0, 500);
+
+  if (syncLockSkipped) {
+    await logSyncRun({
+      endpoint,
+      status: 'skipped',
+      httpStatus: null,
+      durationMs: Date.now() - startedAt,
+      requestsUsed,
+      error: errors.join('; ') || 'Sync already running',
+      provider: 'multi',
+    });
+    return finish('SYNC_ALREADY_RUNNING', { error: errors.join('; ') || 'Sync already running' });
+  }
+
   await logSyncRun({
     endpoint,
     status: 'ok',
@@ -1946,11 +1963,6 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
     httpStatus,
     error: errorText,
   };
-  } finally {
-    if (lockAcquired) {
-      await sql`select pg_advisory_unlock(${syncLockKey})`.catch(() => {});
-    }
-  }
 }
 
 function hashString(value: string): number {

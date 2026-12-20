@@ -330,3 +330,19 @@ pm run build PASS (Next 15.5.29). Original .next backed up/restored; isolated bu
 - Tests: 
 px vitest run tests/unit --reporter=verbose PASS (102 files, 686 tests). WINTER_CAPITAL_TEST_DB=...55459/footballrace_regression_s0432_fix1 npx vitest run tests/integration/triumph-chests.postgres.test.ts --reporter=verbose PASS (1/1).
 - Not done: auth-contour browser P1 egg click (32390/32391 not running); full A0/A1/C1/B2 browser+PG synthetic scenarios; all 03 parameterized PG cases.
+
+## HOTFIX 047.3 (2026-12-20)
+
+- Код: `lib/repo/sync.ts` (fuzzy exact/substring both-sides + общий advisory lock fixtures/live на одной зарезервированной DB-сессии с unlock+release в `finally` + безопасный выбор имён question refresh/generate), `lib/data/match-identity.ts` (pure evaluator + нормализация + блок squad-marker youth/reserve различий), `lib/repo/season.ts` (tie-breaker `order by m.kickoff_utc, m.id`), `tests/unit/match-identity.test.ts` (regression tests).
+- Воспроизведение первопричины: old fuzzy logic давала false match для Deportivo vs Real Madrid / Celta vs Atletico Madrid (homeScore=0 awayScore=1 total=12). Новый evaluator блокирует one-sided token и same-city collisions (Real/Atletico, Man United/Man City, Real Betis/Real Sociedad, AC/Inter Milan), а также молодёжные/резервные составы (B/II/U21/Castilla/Jong/2).
+- Prod read-only audit (2026-12-20, BEGIN READ ONLY / ROLLBACK, psql 18.6, DB postgres): подтверждены 3 повреждённых вопроса / 2 матчдэя / 19 ответов / 9 score_events prediction_hit / 90 points. Идентификаторы:
+  - q `1d77e7c8-1b41-432c-b447-9621eb6a4d9c`, match `de93f756-8e63-4018-9ef7-63bf880bb17d` (Man City vs Hull, sstats 1557524), matchday `c98e1388-7f99-4435-9237-f97d6ce3d12c` (2026-12-19 closed), 7 answers/7 resolved.
+  - q `0889f027-4b28-4ab6-8d7c-4f68b31141fe`, match `53d76340-7ae2-42b7-94fb-a6b499816450` (Arsenal vs Real Madrid, sstats 1635610), matchday `4ed7df31-ab8a-4d83-ae6c-e000f372e7f3` (2026-12-09 closed), 6 answers/6 resolved.
+  - q `a02d42bf-0b22-4001-88cd-255446443efd`, same match/matchday, 6 answers/6 resolved.
+- Проверки (финальный проход): `npx --no-install tsc --noEmit -p tsconfig.json` PASS; `npx --no-install vitest run tests/unit/match-identity.test.ts` 17/17 PASS; `npx --no-install vitest run tests/unit` 841 PASS / 2 FAIL pre-existing (`tests/unit/triumph-cinema-static-assets.test.ts` hash mismatch); `npm run build` PASS на финальном коде перед публикацией.
+- Smoke (2026-12-20, prod DB env, фиксированный код, без close-matchday): fixtures ok=true fetched=107 kept=33 matchdays=3 questions=10 duration=57469ms; live ok=true fetched=64 kept=5 matchdays=1 questions=0 duration=14578ms.
+- Финальный повторный smoke после redeploy d87ab27 (2026-12-20): fixtures ok=true fetched=108 kept=33 matchdays=3 questions=0 duration=56557ms; live ok=true fetched=64 kept=4 matchdays=1 questions=0 duration=13412ms. name-mismatch/cross-match corruption нет. suspicious:sstats:1584505:unknown_team:away:Alanyaspor (качество данных, не corruption).
+- Lock-проверка (2 DB-сессии, pg_try_advisory_xact_lock 918273645): first=true, second_while_held=false, after_release=true.
+- Post-run read-only аудит (BEGIN READ ONLY): новых cross-match повреждений вопросов (prompt/options команды не соответствуют матчу) не найдено; 3 исторических кейса на месте без изменений (те же question_id/ответы/correct_option); live-матчи 2026-12-20 (Сельта-Атлетико, Арсенал-МЮ, Riviera-Монако, Аталанта-Наполи, Ланс-Reipertswiller, Atalanta BC U23-Dolomiti Bellunesi) имеют согласованные prompt/options/match names.
+- Обнаружен P0 в e843362: `sql.begin is not a function` на reserved connection postgres.js 3.4.9. Локально исправлено (xact lock внутри tx). Требуется redeploy.
+- Не проверено: live браузер на prod UI, Render service URL/health (URL не найден в репо/env), реальный GitHub Actions URL нового Render (в workflow URL не используется — cron запускает scripts напрямую).

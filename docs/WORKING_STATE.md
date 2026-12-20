@@ -1,3 +1,33 @@
+## Текущая итерация (HOTFIX 047.3 — P0 Match & Prediction Synchronization, 2026-12-20)
+
+- Этап: **HOTFIX 047.3 (P0, production)** — в работе. Разработка Competitive Balance 2.0 приостановлена (состояние сохранено отдельно в `_transfer_04_6_1_06/WORKING_STATE_BONUS_2_0.md` и audit-копии `audit_bonus_2_0`).
+- ТЗ: сообщение владельца 2026-12-20 (hotfix 047.3). Приоритет максимальный.
+- Рабочая копия: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\_work_f431\hotfix_047_3`
+- Ветка: `hotfix/047.3-match-prediction-sync`
+- Базовый коммит: `2959e5d` (`origin/frontend-finish`)
+- Ограничения: без push/deploy; без изменений production-БД (только read-only диагностика при наличии доступа); без изменений Bonus 2.0/постороннего рефакторинга; не маскировать отключением live-обновлений.
+
+### Чек-лист hotfix 047.3
+1. [x] Контекст восстановлен; state docs заведены.
+2. [x] Первопричина подтверждена кодом + локальным воспроизведением + prod read-only аудитом.
+3. [x] Цепочка проверена: API->sync->IDs->вопросы/ответы/live/polling/keys/sort/race/cron.
+4. [x] Read-only prod SQL аудит выполнен (read-only транзакции, без вывода секретов). Подтверждены 3 повреждённых вопроса (2 матчдэя, 19 ответов, 9 score_events prediction_hit). Косметические alias-варианты имён отделены от реальной порчи.
+5. [x] Минимальный hotfix усилен: fuzzy только exact/substring по ОБЕИМ сторонам; squad-marker guard (B/II/U21/Castilla/Jong/2 и т.п.); общий advisory lock fixtures/live на одной зарезервированной DB-сессии с гарантированным unlock+release в `finally`; безопасный refresh/generate вопросов; tie-breaker kickoff,id.
+6. [x] Проверки: tsc PASS; vitest match-identity 17/17 PASS; vitest unit 841 PASS / 2 FAIL pre-existing (triumph-cinema-static-assets hash mismatch); `npm run build` PASS на финальном коде.
+7. [x] Доки обновлены; исторические 3 кейса зафиксированы как инцидент с сохранением наград (решение владельца). SQL-ремедиация запрещена/не выполнялась.
+8. [x] Push/деплой владельцем выполнен для `e8433627edca1864d18ba9eaeeb25bd8395c47e2` (по сообщению владельца).
+9. [!] Smoke обнаружил P0: на e843362 `sql.begin is not a function` (postgres.js v3.4.9 reserved connection). Фикс сделан локально (xact lock внутри tx). Нужен срочный push+redeploy фикса.
+10. [x] Контролируемый локальный запуск (prod DB env, без close-matchday, фиксированный код): fixtures PASS, live PASS (повторный финальный прогон после redeploy d87ab27).
+11. [x] Post-run проверка: новых cross-match повреждений в 2026-12-20 не найдено (0/50); 3 исторических кейса без изменений; свежие sync_runs ok без name-mismatch.
+12. [x] Параллельный запуск/освобождение транзакционной блокировки проверены (2 DB-сессии, pg_try_advisory_xact_lock): first=true, second_while_held=false, after_release=true.
+13. [x] Подготовлено минимальное исправление `sync-cron.yml` (close только при success fixtures+live). Не опубликовано, ожидает согласования.
+
+### Результат
+- Первопричина: fuzzy dedup в `lib/repo/sync.ts` связывал входящий матч с чужим canonical по одному общему токену/substring при близком kickoff; затем sync мог перезаписать canonical `matches` и/или обновить `questions.prompt/options`. Дополнительно fixtures/live имели разные advisory lock keys.
+- Prod-audit (read-only): 3 подтверждённых повреждённых вопроса, 2 закрытых матчдэя, 2 матча, 19 ответов, 9 score_events prediction_hit (90 очков), 26 dice записей на эти матчдэи. Кейсы зафиксированы в BUG_REGISTER.
+- Решение владельца: награды сохранить; SQL-ремедиацию не выполнять; пересчёт/списание/отзыв/смена позиций запрещены.
+- Публикация: разрешён fast-forward push проверенного hotfix в `frontend-finish`; Auto-Deploy Render OFF; ручной deploy владельцем на новом Render.
+
 # WORKING_STATE
 
 ## СРОЧНЫЙ БЛОКЕР (2026-12-17, Stage 04.6.1 handoff) — УСТРАНЁН

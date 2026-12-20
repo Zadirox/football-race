@@ -1,4 +1,28 @@
+## HOTFIX 047.3 (FINAL RELEASE GO)
+
+- База: `origin/frontend-finish` @ `2959e5d`. Ветка: `hotfix/047.3-match-prediction-sync`.
+- Финальные коммиты hotfix: `e0efe3c`, `95f0f93` + финальный commit публикации (см. git log).
+- Первопричина: fuzzy dedup sync ошибочно склеивал матчи по общему токену/substring; fixtures/live имели разные advisory-lock ключи.
+- Фикс: only both-sides exact/substring, squad-marker guard (B/II/U21/Castilla/Jong/2/резерв/дубль), общий advisory lock на одной зарезервированной DB-сессии (`pg_try_advisory_lock`/unlock+release в finally), безопасный refresh/generate вопросов, tie-breaker `kickoff_utc,id`.
+- Prod read-only аудит (без записи): 3 подтверждённых повреждённых вопроса / 2 закрытых матчдэя / 19 ответов / 9 `prediction_hit` (90 очков) / 26 dice записей матчдэев. ID в `docs/BUG_REGISTER.md` и `docs/EVIDENCE_INDEX.md`.
+- Решение владельца: исторические награды сохранить; SQL-ремедиацию НЕ выполнять; пересчёт/списание/отзыв/смена позиций запрещены.
+- Проверки: tsc PASS; vitest match-identity 17/17 PASS; vitest unit 841 PASS / 2 FAIL pre-existing (`triumph-cinema-static-assets` hash); `npm run build` PASS.
+- Публикация: разрешён fast-forward push в `frontend-finish` (force push запрещён). Auto-Deploy Render OFF, ручной deploy владельцем.
+- **ВАЖНО:** e843362 задеплоен владельцем, но содержит P0 (`sql.begin is not a function` на postgres.js 3.4.9 reserved connection) => sync на Render может падать. Нужен срочный фикс-коммит + redeploy.
+- После deploy фикса: проверить live SHA, GitHub Actions URL нового Render, отсутствие второго cron-контура. Первый smoke — контролируемый sync fixtures/live БЕЗ auto-close matchdays. Проверить заголовки/вопросы/варианты/порядок/live-статистику/сохранность ответов/отсутствие cross-match повреждений. Затем восстановить штатный Sync cron (включая close-matchday).
+
 # HANDOFF
+
+## HOTFIX 047.3 — P0 Match & Prediction Synchronization (2026-12-20)
+
+- Ветка/копия: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\_work_f431\hotfix_047_3` (`hotfix/047.3-match-prediction-sync`, base `2959e5d` origin/frontend-finish).
+- Первопричина: `lib/repo/sync.ts` fuzzy-dedup допускал одно-стороннее совпадение имени (shared token типа `madrid`) и мог привязать входящий матч к чужому canonical матчу; далее перезаписывал canonical match row и/или обновлял question prompt/options именами входящего матча. Это даёт рассинхрон header/options vs prompt.
+- Исправление (минимальное): fuzzy требует совпадения обеих сторон + score>=22; refresh/generate вопросов использует имена фактической целевой строки (не перезаписывает protected canonical чужими именами); добавлен стабильный tie-breaker `ORDER BY kickoff_utc, id`.
+- Проверки: `tsc --noEmit` PASS; `vitest unit` 841 PASS / 2 FAIL pre-existing (`triumph-cinema-static-assets` hash); `next build` PASS. Локальное воспроизведение root cause: old fuzzy match=true (0+1, total=12), new blocked.
+- Не сделано (ограничения): push/deploy; изменения prod DB; read-only prod SQL аудит (нет доступа). Нужен owner decision на SQL-аудит/ремедиацию повреждённых данных и проверку дублей cron после переноса Render.
+- Риск начислений: при повреждённой связке вопрос может отображаться под чужим матчем, но ответы хранятся по `question_id` (не по match header). До ремедиации данных возможна путаница пользователя; автоначисление/закрытие не менялось этим hotfix.
+
+
 
 
 ## 04.6.1-03 server v2 — прогресс (2026-12-18)

@@ -17,8 +17,10 @@
 7. [x] Доки обновлены; исторические 3 кейса зафиксированы как инцидент с сохранением наград (решение владельца). SQL-ремедиация запрещена/не выполнялась.
 8. [x] Push/деплой владельцем выполнен для `e8433627edca1864d18ba9eaeeb25bd8395c47e2` (по сообщению владельца).
 9. [!] Smoke обнаружил P0: на e843362 `sql.begin is not a function` (postgres.js v3.4.9 reserved connection). Фикс сделан локально (xact lock внутри tx). Нужен срочный push+redeploy фикса.
-10. [x] Контролируемый локальный запуск (prod DB env, без close-matchday, фиксированный код): fixtures PASS, live PASS.
-11. [x] Read-only post-run аудит: новых cross-match повреждений не найдено; 3 исторических кейса без изменений; ответы сохранены.
+10. [x] Контролируемый локальный запуск (prod DB env, без close-matchday, фиксированный код): fixtures PASS, live PASS (повторный финальный прогон после redeploy d87ab27).
+11. [x] Post-run проверка: новых cross-match повреждений в 2026-12-20 не найдено (0/50); 3 исторических кейса без изменений; свежие sync_runs ok без name-mismatch.
+12. [x] Параллельный запуск/освобождение транзакционной блокировки проверены (2 DB-сессии, pg_try_advisory_xact_lock): first=true, second_while_held=false, after_release=true.
+13. [x] Подготовлено минимальное исправление `sync-cron.yml` (close только при success fixtures+live). Не опубликовано, ожидает согласования.
 
 ### Результат
 - Первопричина: fuzzy dedup в `lib/repo/sync.ts` связывал входящий матч с чужим canonical по одному общему токену/substring при близком kickoff; затем sync мог перезаписать canonical `matches` и/или обновить `questions.prompt/options`. Дополнительно fixtures/live имели разные advisory lock keys.

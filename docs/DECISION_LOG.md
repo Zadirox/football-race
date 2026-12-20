@@ -25,3 +25,9 @@
 - Контекст: при smoke после деплоя e843362 обнаружено, что `reserve()`+`sql.begin()` ломает sync (`begin` отсутствует у reserved sql в postgres.js 3.4.9).
 - Решение: использовать `pg_try_advisory_xact_lock` внутри существующей mutation-транзакции (`sql.begin(tx=>...)`). Это сохраняет требования: одна физическая DB-сессия/tx для защищённой секции, авто-release при commit/rollback/ошибке, совместимость с pooler.
 - Статус: реализовано локально, подтверждено контролируемым запуском fixtures/live без close-matchday. Требует срочного push+redeploy (замена e843362 на фикс-коммит).
+
+## D-047.3-005 (2026-12-20) — Предложение: gate close-matchday в sync-cron.yml
+
+- Контекст: workflow запускает close-matchday с `if: always()` даже при ошибке/lock-skip sync.
+- Предложение (не опубликовано): дать `sync_fixtures`/`sync_live` id и запускать `Close/advance matchdays` только при `steps.sync_fixtures.outcome == 'success' && steps.sync_live.outcome == 'success'`. `Expire pending` и `Triumph maintenance` оставить `always()`.
+- Статус: Ожидает согласования. Изменение в репо не применялось/не публиковалось.

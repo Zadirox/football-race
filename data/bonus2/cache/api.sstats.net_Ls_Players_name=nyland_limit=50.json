@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=nyland&limit=50",
+    "fetchedAt": "2026-12-20T01:35:20.404Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "4zBE1TCi",
+        "slug": "nyland-henrik",
+        "name": "Henrik Nyland",
+        "shortName": "Nyland H.",
+        "countryId": 145,
+        "role": "Midfielder",
+        "createdAt": "2026-10-05T06:33:51.7706649+03:00",
+        "lastUpdateAt": "2026-10-14T04:32:40.6240375+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1994-04-29",
+        "photoUrl": "fPuzgbWg-vDs9XnqF.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "xnffG0Um",
+        "profileUpdatedAt": "2026-10-14T04:32:40.6240375+03:00"
+      },
+      {
+        "country": {
+          "num": 181,
+          "id": "sweden",
+          "name": "Sweden",
+          "abbr2": "se",
+          "abbr3": "SWE"
+        },
+        "id": "b74sYj25",
+        "slug": "nylander-anton",
+        "name": "Anton Nylander",
+        "shortName": "Nylander A.",
+        "countryId": 181,
+        "role": "Player",
+        "createdAt": "2026-09-27T20:38:11.7651389+03:00",
+        "lastUpdateAt": "2026-10-24T17:00:17.875643+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "OxWCw5bD",
+        "profileUpdatedAt": "2026-10-24T17:00:17.875643+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "EDBKr8NN",
+        "slug": "nyland-sander",
+        "name": "Sander Nyland",
+        "shortName": "Nyland S.",
+        "countryId": 145,
+        "role": null,
+        "createdAt": "2026-09-30T22:43:32.4915199+03:00",
+        "lastUpdateAt": "2026-09-30T23:00:31.9781575+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1993-12-22",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-09-30T23:00:31.9781575+03:00"
+      },
+      {
+        "country": {
+          "num": 181,
+          "id": "sweden",
+          "name": "Sweden",
+          "abbr2": "se",
+          "abbr3": "SWE"
+        },
+        "id": "l6fbp7j5",
+        "slug": "nylander-noah",
+        "name": "Noah Nylander",
+        "shortName": "Nylander N.",
+        "countryId": 181,
+        "role": "Goalkeeper",
+        "createdAt": "2026-10-05T05:42:57.9516191+03:00",
+        "lastUpdateAt": "2026-10-14T06:33:02.9686949+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-06-13",
+        "photoUrl": "EyR0rdWg-hICVAubQ.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "dtFHZGgp",
+        "profileUpdatedAt": "2026-10-14T06:33:02.9686949+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "lQG52UL6",
+        "slug": "nyland-niklas",
+        "name": "Niklas Nyland",
+        "shortName": "Nyland N.",
+        "countryId": 145,
+        "role": null,
+        "createdAt": "2026-10-11T17:30:51.7869162+03:00",
+        "lastUpdateAt": "2026-10-11T17:36:01.7807084+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-11T17:36:01.7807084+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "SIz6RSok",
+        "slug": "nyland-eirik",
+        "name": "Eirik Nyland",
+        "shortName": "Nyland E.",
+        "countryId": 145,
+        "role": "Midfielder",
+        "createdAt": "2026-09-30T21:59:02.7869747+03:00",
+        "lastUpdateAt": "2026-10-03T09:45:57.9892877+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2007-07-15",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "IDDWgzKt",
+        "profileUpdatedAt": "2026-09-30T22:08:03.2067206+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "UJ9btoDi",
+        "slug": "nyland-orjan",
+        "name": "Orjan Nyland",
+        "shortName": "Nyland O.",
+        "countryId": 145,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T17:52:29.4077115+03:00",
+        "lastUpdateAt": "2026-11-28T07:09:55.4783902+03:00",
+        "currentMarketValue": "€749k",
+        "birthdate": "1990-09-10",
+        "photoUrl": "E3Pfeof5-je9EQSC3.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "KbS1suSm",
+        "profileUpdatedAt": "2026-11-28T07:09:55.4783902+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "W0rCSf9t",
+        "slug": "orsahl-august",
+        "name": "August Nyland",
+        "shortName": "Nyland A.",
+        "countryId": 145,
+        "role": "Coach",
+        "createdAt": "2026-09-27T20:50:40.0177007+03:00",
+        "lastUpdateAt": "2026-11-23T16:21:02.7470332+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-07-06",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "MwWABeO4",
+        "profileUpdatedAt": "2026-11-23T16:21:02.7470332+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-243ff415c9a1f328b90489a7def0d808-871c7d4be2ece0dc-02"
+  }
+}

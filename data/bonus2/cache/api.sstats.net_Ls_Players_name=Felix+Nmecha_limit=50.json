@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Felix+Nmecha&limit=50",
+    "fetchedAt": "2026-12-20T01:33:40.746Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "80RErj9O",
+        "slug": "nmecha-felix",
+        "name": "Felix Nmecha",
+        "shortName": "Nmecha F.",
+        "countryId": 81,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T19:35:27.5878932+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:38.2033242+03:00",
+        "currentMarketValue": "€53.8m",
+        "birthdate": "2000-10-10",
+        "photoUrl": "ED6rZhyS-YmEqyQ16.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "nP1i5US1",
+        "profileUpdatedAt": "2026-11-23T21:53:38.2033242+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b3b3b914a091ebd150fdbbbbbea24a7e-9c68faf4291c8a88-02"
+  }
+}

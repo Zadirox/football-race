@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Jay+Dasilva&limit=50",
+    "fetchedAt": "2026-12-20T01:32:46.930Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "IwVjF8o7",
+        "slug": "dasilva-jay",
+        "name": "Jay Dasilva",
+        "shortName": "Dasilva J.",
+        "countryId": 207,
+        "role": "Defender",
+        "createdAt": "2026-09-27T22:53:38.0218912+03:00",
+        "lastUpdateAt": "2026-11-23T05:34:40.6158312+03:00",
+        "currentMarketValue": "€8.7m",
+        "birthdate": "1998-04-22",
+        "photoUrl": "Q5yFW2YA-QaKdaKVa.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "GOvB22xg",
+        "profileUpdatedAt": "2026-11-23T05:34:40.6158312+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3ccc26b1458c4e6048083c708127d836-9fb6b1fc7c975a05-02"
+  }
+}

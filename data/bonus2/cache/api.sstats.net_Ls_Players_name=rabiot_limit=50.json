@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=rabiot&limit=50",
+    "fetchedAt": "2026-12-20T01:25:34.787Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "l08EAP2Q",
+        "slug": "rabiot-adrien",
+        "name": "Adrien Rabiot",
+        "shortName": "Rabiot A.",
+        "countryId": 77,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:30:21.1863684+03:00",
+        "lastUpdateAt": "2026-11-24T14:17:12.8711827+03:00",
+        "currentMarketValue": "€18.4m",
+        "birthdate": "1995-04-03",
+        "photoUrl": "SzgmysGG-fwaFxGWJ.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "8Sa8HInO",
+        "profileUpdatedAt": "2026-11-24T14:17:12.8711827+03:00"
+      },
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "Wh36mrG4",
+        "slug": "rabiot",
+        "name": "Rabiot",
+        "shortName": "Rabiot",
+        "countryId": 39,
+        "role": null,
+        "createdAt": "2026-10-16T02:25:29.588504+03:00",
+        "lastUpdateAt": "2026-10-16T02:25:51.072236+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-16T02:25:51.072236+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f8d884de07c9bfa42cda9a295b6c40b1-8aeeb72453c3561a-02"
+  }
+}

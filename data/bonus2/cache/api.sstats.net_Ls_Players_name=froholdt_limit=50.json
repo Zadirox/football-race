@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=froholdt&limit=50",
+    "fetchedAt": "2026-12-20T01:31:51.798Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "MT3X8wqn",
+        "slug": "froholdt-victor",
+        "name": "Victor Froholdt",
+        "shortName": "Froholdt V.",
+        "countryId": 63,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T15:11:55.3818336+03:00",
+        "lastUpdateAt": "2026-11-26T03:30:36.3837535+03:00",
+        "currentMarketValue": "€48.2m",
+        "birthdate": "2006-02-25",
+        "photoUrl": "Klhatmil-69t7V4i8.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "S2NmScGp",
+        "profileUpdatedAt": "2026-11-26T03:30:36.3837535+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "p6gya4vm",
+        "slug": "froholdt-hjalte",
+        "name": "Hjalte Froholdt",
+        "shortName": "Froholdt H.",
+        "countryId": 63,
+        "role": "Defender",
+        "createdAt": "2026-09-27T23:14:10.129469+03:00",
+        "lastUpdateAt": "2026-11-22T23:33:35.4175367+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2008-05-24",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "vNt65kUG",
+        "profileUpdatedAt": "2026-11-22T23:33:35.4175367+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a1f0846756d36f9914650113cef88c8f-e68791af13aed8ba-02"
+  }
+}

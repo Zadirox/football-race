@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Mike+Maignan&limit=50",
+    "fetchedAt": "2026-12-20T01:25:21.301Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "S6gN2QNC",
+        "slug": "maignan-mike",
+        "name": "Mike Maignan",
+        "shortName": "Maignan M.",
+        "countryId": 77,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T16:30:21.1863684+03:00",
+        "lastUpdateAt": "2026-11-24T14:17:10.6390969+03:00",
+        "currentMarketValue": "€19.0m",
+        "birthdate": "1995-07-03",
+        "photoUrl": "Gdg0yRDa-dYRvp1Mf.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "8Sa8HInO",
+        "profileUpdatedAt": "2026-11-24T14:17:10.6390969+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-bdfeecdbd04703424e605520b70ebfd7-15fc7b22c8232e60-02"
+  }
+}

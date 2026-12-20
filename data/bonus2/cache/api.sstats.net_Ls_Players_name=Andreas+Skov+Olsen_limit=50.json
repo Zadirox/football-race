@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Andreas+Skov+Olsen&limit=50",
+    "fetchedAt": "2026-12-20T01:35:06.363Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "l2cmORl4",
+        "slug": "skov-olsen-andreas",
+        "name": "Andreas Skov Olsen",
+        "shortName": "Skov Olsen A.",
+        "countryId": 63,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:53:34.2974436+03:00",
+        "lastUpdateAt": "2026-11-25T07:30:17.8390548+03:00",
+        "currentMarketValue": "€5.9m",
+        "birthdate": "1999-12-29",
+        "photoUrl": "htDyaBEa-ADuZnEv8.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "YqP5NmC1",
+        "profileUpdatedAt": "2026-11-25T07:30:17.8390548+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-41a8a7ba546d450e977f3d8948dbab93-c59a01bf06fe59ac-02"
+  }
+}

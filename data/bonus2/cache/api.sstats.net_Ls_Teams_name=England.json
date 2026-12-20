@@ -1,0 +1,423 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=England",
+    "fetchedAt": "2026-12-20T01:10:20.473Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 18,
+    "data": [
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "4z0LSSBt",
+        "shortName": null,
+        "abbreviation": "ENG",
+        "logoUrl": "pE259PPq-j1Ih2sWe.png",
+        "updated": "2026-12-18T12:36:23.5635361+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "24afb42f-809d-11f0-982a-3cecef730a49",
+        "id": "england/4z0LSSBt",
+        "slug": "england",
+        "name": "England U17 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "8AEGdxvh",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "8rgwqVme-Y9BcELgf.png",
+        "updated": "2025-10-19T01:43:33.3547149+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "249ac3ac-80b1-11f0-982a-3cecef730a49",
+        "id": "england/8AEGdxvh",
+        "slug": "england",
+        "name": "England U16 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "8CwpNa1m",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "0OvdUsXH-llARUFjp.png",
+        "updated": "2025-10-18T23:39:45.2469385+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "04a4a88a-80a1-11f0-982a-3cecef730a49",
+        "id": "england/8CwpNa1m",
+        "slug": "england",
+        "name": "England U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10"
+          ],
+          "pari": [
+            "581640"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "j9N9ZNFA",
+        "shortName": null,
+        "abbreviation": "ENG",
+        "logoUrl": "lfoVvLPq-Iyld3bDd.png",
+        "updated": "2026-11-21T04:02:46.8142734+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "8379a847-023e-11ee-aee6-a0313308fc1d",
+        "id": "england/j9N9ZNFA",
+        "slug": "england",
+        "name": "England"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10281"
+          ],
+          "pari": [
+            "443610"
+          ]
+        },
+        "countryId": 200,
+        "uniqueId": "KbQySOF9",
+        "shortName": null,
+        "abbreviation": "REV",
+        "logoUrl": "fPHu8l7k-rkUhltSr.png",
+        "updated": "2026-10-20T08:58:06.1071878+03:00",
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "uid": "0d6c073f-0260-11ee-aee6-a0313308fc1d",
+        "id": "new-england-revolution/KbQySOF9",
+        "slug": "new-england-revolution",
+        "name": "New England Revolution II"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "KdELfsy2",
+        "shortName": null,
+        "abbreviation": "ENG",
+        "logoUrl": "IN3ExMBr-KW2a9xs1.png",
+        "updated": "2026-10-15T21:04:34.57836+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "e12e864e-16a4-11f1-9833-3cecef730a49",
+        "id": "england/KdELfsy2",
+        "slug": "england",
+        "name": "England U20 B"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1721"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "KI2O8L8F",
+        "shortName": null,
+        "abbreviation": "ENG",
+        "logoUrl": "2smbj6VH-j1Ih2sWe.png",
+        "updated": "2026-12-14T12:58:15.5245672+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a6e58ee-1a0d-11ee-b461-bf26d837e884",
+        "id": "england/KI2O8L8F",
+        "slug": "england",
+        "name": "England W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27219"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "l8PAPyv4",
+        "shortName": null,
+        "abbreviation": "ENG",
+        "logoUrl": "nVnTo5gT-j1Ih2sWe.png",
+        "updated": "2026-10-17T21:03:20.5685363+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "b6f61df8-c369-11f0-982d-3cecef730a49",
+        "id": "england/l8PAPyv4",
+        "slug": "england",
+        "name": "England U20 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27100"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "MVJd4Gxe",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "j7GTYVRq-QV018gR3.png",
+        "updated": "2025-11-21T15:23:58.4678487+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "44529df7-80b1-11f0-982a-3cecef730a49",
+        "id": "england/MVJd4Gxe",
+        "slug": "england",
+        "name": "England U23 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "Myenxt8t",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "tCR7yXyS-QV018gR3.png",
+        "updated": "2026-03-01T12:11:54.7529574+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "b078ae85-154e-11f1-9833-3cecef730a49",
+        "id": "england/Myenxt8t",
+        "slug": "england",
+        "name": "England U23"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10309"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "pEqnyyJ5",
+        "shortName": null,
+        "abbreviation": "ENG",
+        "logoUrl": "WliC78Rq-j1Ih2sWe.png",
+        "updated": "2026-11-19T05:30:28.5167763+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "b2851a80-49a7-11ee-b462-f7d33c9444ce",
+        "id": "england/pEqnyyJ5",
+        "slug": "england",
+        "name": "England U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "SMaVweFA",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "GCqNmMiT-j1Ih2sWe.png",
+        "updated": "2025-10-31T09:31:56.6188421+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "36da2fd3-80a1-11f0-982a-3cecef730a49",
+        "id": "england/SMaVweFA",
+        "slug": "england",
+        "name": "England U16"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1609"
+          ],
+          "pari": [
+            "441797"
+          ]
+        },
+        "countryId": 200,
+        "uniqueId": "tr3oe8I8",
+        "shortName": null,
+        "abbreviation": "ENG",
+        "logoUrl": "dUopT5UH-xhRqHy1g.png",
+        "updated": "2026-12-19T15:19:30.72657+03:00",
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "uid": "80c31b14-0216-11ee-a159-d8cb8ac15be9",
+        "id": "new-england-revolution/tr3oe8I8",
+        "slug": "new-england-revolution",
+        "name": "New England Revolution"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "19061"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "Us9gX83P",
+        "shortName": null,
+        "abbreviation": "ENG",
+        "logoUrl": "SYNNgV76-j1Ih2sWe.png",
+        "updated": "2026-12-18T13:22:10.6196485+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "fdb4056b-809c-11f0-982a-3cecef730a49",
+        "id": "england/Us9gX83P",
+        "slug": "england",
+        "name": "England U19 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "17949"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "xhzyM6kJ",
+        "shortName": null,
+        "abbreviation": "ENG",
+        "logoUrl": "E7s5E9AN-EwKl3NGk.png",
+        "updated": "2026-12-17T02:30:27.1826922+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "1b30417b-805b-11f0-982a-3cecef730a49",
+        "id": "england/xhzyM6kJ",
+        "slug": "england",
+        "name": "England U17"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "Y3h9yS7q",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "06Fbh3EG-C0A1Du90.png",
+        "updated": "2025-08-25T06:41:01.8922769+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "4edfb449-8165-11f0-982a-3cecef730a49",
+        "id": "england/Y3h9yS7q",
+        "slug": "england",
+        "name": "England C"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "YsbduoAB",
+        "shortName": null,
+        "abbreviation": "ENG",
+        "logoUrl": "4EkoeFoe-EwKl3NGk.png",
+        "updated": "2026-12-16T20:00:56.4848676+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "e7571f81-805a-11f0-982a-3cecef730a49",
+        "id": "england/YsbduoAB",
+        "slug": "england",
+        "name": "England U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8190"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "zkytYbUh",
+        "shortName": null,
+        "abbreviation": "ENG",
+        "logoUrl": "rDsaVdiT-zTntrV7l.png",
+        "updated": "2026-11-27T07:40:26.9701302+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "a6043042-805a-11f0-982a-3cecef730a49",
+        "id": "england/zkytYbUh",
+        "slug": "england",
+        "name": "England U21"
+      }
+    ],
+    "traceId": "00-2ed9ae9e2b3b766250e2a5d7a9e5eb86-913cabf2f29d0168-02"
+  }
+}

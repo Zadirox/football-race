@@ -1,0 +1,234 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Chelsea",
+    "fetchedAt": "2026-12-20T01:08:58.524Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 9,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "49"
+          ],
+          "pari": [
+            "474535"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "4fGZN2oK",
+        "shortName": null,
+        "abbreviation": "CHE",
+        "logoUrl": "lMxEQ8me-vcRg8e0j.png",
+        "updated": "2026-12-12T23:12:19.7179192+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "4099692c-0223-11ee-a159-d8cb8ac15be9",
+        "id": "chelsea/4fGZN2oK",
+        "slug": "chelsea",
+        "name": "Chelsea"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7192"
+          ],
+          "pari": [
+            "488998"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "djHKuVdN",
+        "shortName": null,
+        "abbreviation": "CHE",
+        "logoUrl": "UoPK6gT0-p0NoeRrN.png",
+        "updated": "2026-12-15T01:23:43.9314275+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "668d7acf-023e-11ee-aee6-a0313308fc1d",
+        "id": "chelsea/djHKuVdN",
+        "slug": "chelsea",
+        "name": "Chelsea U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15391"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "hSC5nDWJ",
+        "shortName": null,
+        "abbreviation": "CHE",
+        "logoUrl": "fcpOv96k-lQwX4sBe.png",
+        "updated": "2026-12-20T01:17:48.5908795+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "e98ee3bb-8008-11f0-982a-3cecef730a49",
+        "id": "chelsea/hSC5nDWJ",
+        "slug": "chelsea",
+        "name": "Chelsea U18"
+      },
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "I7alNnOA",
+        "shortName": null,
+        "abbreviation": "CHE",
+        "logoUrl": "bcm3GxeM-fyxBZhGn.png",
+        "updated": "2026-10-15T18:22:35.8056676+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "5c31202a-15de-11f1-9833-3cecef730a49",
+        "id": "chelsea/I7alNnOA",
+        "slug": "chelsea",
+        "name": "Chelsea B"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "11918"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "lz3CFgdg",
+        "shortName": null,
+        "abbreviation": "CHE",
+        "logoUrl": "AiBrSDhl-thvO5Hdr.png",
+        "updated": "2026-10-09T00:51:42.9174195+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "7389cf9d-1db8-11ee-b461-bf26d837e884",
+        "id": "chelsea/lz3CFgdg",
+        "slug": "chelsea",
+        "name": "Chelsea U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 82,
+        "uniqueId": "OUt3uZIl",
+        "shortName": null,
+        "abbreviation": "BEC",
+        "logoUrl": "tdEpYRZA-6Ld0aIU5.png",
+        "updated": "2026-10-15T18:29:57.3287967+03:00",
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "uid": "cd88cff4-1643-11f1-9833-3cecef730a49",
+        "id": "berekum-chelsea/OUt3uZIl",
+        "slug": "berekum-chelsea",
+        "name": "Berekum Chelsea U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1853"
+          ],
+          "pari": [
+            "417773"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "Q7Hu2UDD",
+        "shortName": null,
+        "abbreviation": "CHE",
+        "logoUrl": "ltBbMPU0-dQ3CHKf1.png",
+        "updated": "2026-12-20T01:17:32.901879+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "515626ed-1dbe-11ee-b461-bf26d837e884",
+        "id": "chelsea/Q7Hu2UDD",
+        "slug": "chelsea",
+        "name": "Chelsea W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7892"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "QiWDto1I",
+        "shortName": null,
+        "abbreviation": "CHE",
+        "logoUrl": "6Vzes2Pq-Op3nmCpn.png",
+        "updated": "2026-11-06T22:55:13.9423698+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "b199bce0-0240-11ee-aee6-a0313308fc1d",
+        "id": "chelsea/QiWDto1I",
+        "slug": "chelsea",
+        "name": "Chelsea U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12244"
+          ],
+          "pari": [
+            "422467"
+          ]
+        },
+        "countryId": 82,
+        "uniqueId": "UBpNz1Q2",
+        "shortName": null,
+        "abbreviation": "BEC",
+        "logoUrl": "dKwSSMme-fqbpNxiS.png",
+        "updated": "2026-12-19T08:08:11.3627658+03:00",
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "uid": "d9003be7-021c-11ee-a159-d8cb8ac15be9",
+        "id": "berekum-chelsea/UBpNz1Q2",
+        "slug": "berekum-chelsea",
+        "name": "Berekum Chelsea"
+      }
+    ],
+    "traceId": "00-c94025329a3ac09bb9ce228fee831d7d-b30b7f0c9534035d-02"
+  }
+}

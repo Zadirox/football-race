@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Aleksey+Batrakov&limit=50",
+    "fetchedAt": "2026-12-20T01:24:20.483Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-4738ecc0a7ab9c1e4e571daa71ff542a-a4efedf6c80fab62-02"
+  }
+}

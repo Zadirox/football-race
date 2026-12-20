@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Fermin+Lopez&limit=50",
+    "fetchedAt": "2026-12-20T01:34:06.117Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-aef89d89e355243b40703409906e4e82-2d846c233d609601-02"
+  }
+}

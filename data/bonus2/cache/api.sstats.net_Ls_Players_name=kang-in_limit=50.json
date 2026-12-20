@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=kang-in&limit=50",
+    "fetchedAt": "2026-12-20T01:21:42.464Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 106,
+          "id": "south-korea",
+          "name": "South Korea",
+          "abbr2": "kr",
+          "abbr3": "KOR"
+        },
+        "id": "YTVIJfxO",
+        "slug": "lee-kangin",
+        "name": "Kang-In Lee",
+        "shortName": "Lee Kang-In",
+        "countryId": 106,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T12:53:50.7636135+03:00",
+        "lastUpdateAt": "2026-11-28T04:22:02.2600986+03:00",
+        "currentMarketValue": "€28.6m",
+        "birthdate": "2001-02-19",
+        "photoUrl": "x2Or2ZCr-EBgIeNqE.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "jaarqpLQ",
+        "profileUpdatedAt": "2026-11-28T04:22:02.2600986+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-505c23315bc5ea2860e820445817feff-68d2a8ff7307c4d6-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Devyne+Rensch&limit=50",
+    "fetchedAt": "2026-12-20T01:23:40.397Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "8WyJ5NrU",
+        "slug": "rensch-devyne",
+        "name": "Devyne Rensch",
+        "shortName": "Rensch D.",
+        "countryId": 139,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:56:35.1175802+03:00",
+        "lastUpdateAt": "2026-11-26T13:52:44.6948113+03:00",
+        "currentMarketValue": "€8.2m",
+        "birthdate": "2003-01-18",
+        "photoUrl": "AyxYKbAr-fi8nJFkC.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "zVqqL0ma",
+        "profileUpdatedAt": "2026-11-26T13:52:44.6948113+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-29991ced917e79ebf3e26d3be54d4025-b91865ab40ab046d-02"
+  }
+}

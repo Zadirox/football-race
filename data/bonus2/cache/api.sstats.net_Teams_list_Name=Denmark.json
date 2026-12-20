@@ -1,0 +1,167 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Denmark",
+    "fetchedAt": "2026-12-20T01:10:36.217Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 12,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "0KUdxQVi"
+          ]
+        },
+        "id": 21,
+        "name": "Denmark",
+        "flashId": "0KUdxQVi",
+        "logoUrl": "https://sstats.net/assets/logos/21.png",
+        "country": {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "W0rDArJ8"
+          ]
+        },
+        "id": 1779,
+        "name": "Denmark W",
+        "flashId": "W0rDArJ8",
+        "logoUrl": "https://sstats.net/assets/logos/1779.png",
+        "country": {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "IFJp32Gm"
+          ]
+        },
+        "id": 8189,
+        "name": "Denmark U21",
+        "flashId": "IFJp32Gm",
+        "logoUrl": "https://sstats.net/assets/logos/8189.png",
+        "country": {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10189,
+        "name": "Denmark U23",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10189.png",
+        "country": {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10331,
+        "name": "Denmark U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10331.png",
+        "country": {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "b1yXMnzD"
+          ]
+        },
+        "id": 17948,
+        "name": "Denmark U17",
+        "flashId": "b1yXMnzD",
+        "logoUrl": "https://sstats.net/assets/logos/17948.png",
+        "country": {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22428,
+        "name": "Denmark U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22428.png",
+        "country": {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22429,
+        "name": "Denmark U20",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22429.png",
+        "country": {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27095,
+        "name": "Denmark U16 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27095.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27096,
+        "name": "Denmark U17 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27096.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27097,
+        "name": "Denmark U19 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27097.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "fyIPjTo3"
+          ]
+        },
+        "id": 27098,
+        "name": "Denmark U23 W",
+        "flashId": "fyIPjTo3",
+        "logoUrl": "https://sstats.net/assets/logos/27098.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      }
+    ],
+    "TotalCount": 12,
+    "traceId": "00-33ad8733d26d14cc58c184dfa728d6a9-2ef3b55827ad26e8-02"
+  }
+}

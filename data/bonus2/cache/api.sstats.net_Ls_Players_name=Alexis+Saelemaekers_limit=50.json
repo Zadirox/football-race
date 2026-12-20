@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Alexis+Saelemaekers&limit=50",
+    "fetchedAt": "2026-12-20T01:22:28.154Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "n5cPVwks",
+        "slug": "saelemaekers-alexis",
+        "name": "Alexis Saelemaekers",
+        "shortName": "Saelemaekers A.",
+        "countryId": 32,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:15:31.8260918+03:00",
+        "lastUpdateAt": "2026-11-24T04:12:41.9245548+03:00",
+        "currentMarketValue": "€20.1m",
+        "birthdate": "1999-06-27",
+        "photoUrl": "GAOBcHfM-CWE1668E.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "8Sa8HInO",
+        "profileUpdatedAt": "2026-11-24T04:12:41.9245548+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-ce2e08ae52799ae703aff2cabc21ae95-d69968bdeb3a6dcd-02"
+  }
+}

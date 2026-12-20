@@ -1,0 +1,258 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=England",
+    "fetchedAt": "2026-12-20T01:10:19.270Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 17,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "j9N9ZNFA"
+          ],
+          "pari": [
+            "581640"
+          ]
+        },
+        "id": 10,
+        "name": "England",
+        "flashId": "j9N9ZNFA",
+        "logoUrl": "https://sstats.net/assets/logos/10.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "tr3oe8I8"
+          ],
+          "pari": [
+            "441797"
+          ]
+        },
+        "id": 1609,
+        "name": "New England Revolution",
+        "flashId": "tr3oe8I8",
+        "logoUrl": "https://sstats.net/assets/logos/1609.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "KI2O8L8F"
+          ]
+        },
+        "id": 1721,
+        "name": "England W",
+        "flashId": "KI2O8L8F",
+        "logoUrl": "https://sstats.net/assets/logos/1721.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "zkytYbUh"
+          ]
+        },
+        "id": 8190,
+        "name": "England U21",
+        "flashId": "zkytYbUh",
+        "logoUrl": "https://sstats.net/assets/logos/8190.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "KbQySOF9"
+          ],
+          "pari": [
+            "443610"
+          ]
+        },
+        "id": 10281,
+        "name": "New England II",
+        "flashId": "KbQySOF9",
+        "logoUrl": "https://sstats.net/assets/logos/10281.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "pEqnyyJ5"
+          ]
+        },
+        "id": 10309,
+        "name": "England U20",
+        "flashId": "pEqnyyJ5",
+        "logoUrl": "https://sstats.net/assets/logos/10309.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10332,
+        "name": "England U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10332.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "xhzyM6kJ"
+          ]
+        },
+        "id": 17949,
+        "name": "England U17",
+        "flashId": "xhzyM6kJ",
+        "logoUrl": "https://sstats.net/assets/logos/17949.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Us9gX83P"
+          ]
+        },
+        "id": 19061,
+        "name": "England U19 W",
+        "flashId": "Us9gX83P",
+        "logoUrl": "https://sstats.net/assets/logos/19061.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 21466,
+        "name": "England U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/21466.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22254,
+        "name": "England U16",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22254.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 25227,
+        "name": "England U17 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/25227.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "I1OJAxU1"
+          ],
+          "pari": [
+            "822466"
+          ]
+        },
+        "id": 26064,
+        "name": "New England FC",
+        "flashId": "I1OJAxU1",
+        "logoUrl": "https://sstats.net/assets/logos/26064.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27099,
+        "name": "England U16 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27099.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "MVJd4Gxe"
+          ]
+        },
+        "id": 27100,
+        "name": "England U23 W",
+        "flashId": "MVJd4Gxe",
+        "logoUrl": "https://sstats.net/assets/logos/27100.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "l8PAPyv4"
+          ]
+        },
+        "id": 27219,
+        "name": "England U20 W",
+        "flashId": "l8PAPyv4",
+        "logoUrl": "https://sstats.net/assets/logos/27219.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27613,
+        "name": "New England Mutiny W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27613.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      }
+    ],
+    "TotalCount": 17,
+    "traceId": "00-432a063900ca2a3e2053586a0f8c3cd5-12c86f2ef7c7d13c-02"
+  }
+}

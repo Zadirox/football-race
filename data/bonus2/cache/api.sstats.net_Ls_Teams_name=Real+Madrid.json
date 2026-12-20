@@ -1,0 +1,238 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Real+Madrid",
+    "fetchedAt": "2026-12-20T01:07:18.119Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 9,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "26996"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "2anA8FkF",
+        "shortName": null,
+        "abbreviation": "REA",
+        "logoUrl": "4QId81GG-SKpsUss3.png",
+        "updated": "2026-09-28T04:07:20.1119856+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "e7dfdc20-809b-11f0-982a-3cecef730a49",
+        "id": "real-madrid/2anA8FkF",
+        "slug": "real-madrid",
+        "name": "Real Madrid U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "22142"
+          ],
+          "pari": [
+            "698307"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "46uFRv4a",
+        "shortName": null,
+        "abbreviation": "REA",
+        "logoUrl": "QkdVRkRq-QkBtimSf.png",
+        "updated": "2026-12-20T03:08:51.5248647+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "a416452b-498e-11ee-b462-f7d33c9444ce",
+        "id": "real-madrid/46uFRv4a",
+        "slug": "real-madrid",
+        "name": "Real Madrid C"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15224",
+            "6377"
+          ],
+          "pari": [
+            "423083"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "4xlfVfnP",
+        "shortName": null,
+        "abbreviation": "REA",
+        "logoUrl": "IyIWdi8k-WpmKUEXD.png",
+        "updated": "2026-12-19T23:15:14.2679877+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "2c424ef1-0226-11ee-a159-d8cb8ac15be9",
+        "id": "real-madrid/4xlfVfnP",
+        "slug": "real-madrid",
+        "name": "Real Madrid W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "9575"
+          ],
+          "pari": [
+            "408969"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "fyNss8GQ",
+        "shortName": null,
+        "abbreviation": "REA",
+        "logoUrl": "zTQ2vZme-ltKPQjEk.png",
+        "updated": "2026-12-13T13:09:38.6859837+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "abcecd6d-1dd5-11ee-b461-bf26d837e884",
+        "id": "real-madrid/fyNss8GQ",
+        "slug": "real-madrid",
+        "name": "Real Madrid B"
+      },
+      {
+        "mappings": {
+          "pari": [
+            "506646"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "pUPG4G4l",
+        "shortName": null,
+        "abbreviation": "REA",
+        "logoUrl": "tOYCyziC-WWikX7gC.png",
+        "updated": "2026-12-20T01:48:06.575408+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "161422ee-8074-11f0-982a-3cecef730a49",
+        "id": "real-madrid/pUPG4G4l",
+        "slug": "real-madrid",
+        "name": "Real Madrid B W"
+      },
+      {
+        "mappings": {},
+        "countryId": 176,
+        "uniqueId": "rX13BBmh",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "GUrxCjDa-n7f9UlQg.png",
+        "updated": "2025-08-25T01:41:06.5978514+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "66efcfe3-813b-11f0-982a-3cecef730a49",
+        "id": "real-madrid/rX13BBmh",
+        "slug": "real-madrid",
+        "name": "Real Madrid U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7926"
+          ],
+          "pari": [
+            "418436"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "SlAdQJK4",
+        "shortName": null,
+        "abbreviation": "REA",
+        "logoUrl": "6VInxEiT-xGwa4c2B.png",
+        "updated": "2026-12-13T15:01:59.592737+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "d6fbd255-0239-11ee-aee6-a0313308fc1d",
+        "id": "real-madrid/SlAdQJK4",
+        "slug": "real-madrid",
+        "name": "Real Madrid U19"
+      },
+      {
+        "mappings": {},
+        "countryId": 176,
+        "uniqueId": "UiUgFWdq",
+        "shortName": null,
+        "abbreviation": "REA",
+        "logoUrl": "U5UWKUfM-tEPHI8vJ.png",
+        "updated": "2026-10-06T08:01:01.1107945+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "754d3efc-8125-11f0-982a-3cecef730a49",
+        "id": "real-madrid/UiUgFWdq",
+        "slug": "real-madrid",
+        "name": "Real Madrid U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "541"
+          ],
+          "pari": [
+            "419907"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "W8mj7MDD",
+        "shortName": null,
+        "abbreviation": "RMA",
+        "logoUrl": "CGPhnpne-ttfpEDUq.png",
+        "updated": "2026-12-18T23:27:16.0911676+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "80acde00-0226-11ee-a159-d8cb8ac15be9",
+        "id": "real-madrid/W8mj7MDD",
+        "slug": "real-madrid",
+        "name": "Real Madrid"
+      }
+    ],
+    "traceId": "00-711fd74207f721b66adc466735d4f12e-54aa5a27303a1597-02"
+  }
+}

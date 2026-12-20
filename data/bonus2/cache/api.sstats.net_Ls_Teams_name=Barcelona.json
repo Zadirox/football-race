@@ -1,0 +1,469 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Barcelona",
+    "fetchedAt": "2026-12-20T01:06:51.872Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 20,
+    "data": [
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "2ecLxYk5",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "4lQuMRYA-EoKnXLBc.png",
+        "updated": "2026-10-06T15:02:24.3732053+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "71edec98-a787-11f1-983d-3cecef730a49",
+        "id": "barcelona-ec/2ecLxYk5",
+        "slug": "barcelona-ec",
+        "name": "Barcelona EC U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 176,
+        "uniqueId": "f5AB9sxC",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "CYa4Xjg5-zuRuF9Q6.png",
+        "updated": "2026-03-03T05:47:38.3321199+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "56998fcf-16ab-11f1-9833-3cecef730a49",
+        "id": "barcelona/f5AB9sxC",
+        "slug": "barcelona",
+        "name": "Barcelona U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "23276"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "fuBQOHQa",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "vul3WkDN-0UMWyebh.png",
+        "updated": "2026-10-11T18:06:03.2368272+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "f4e07fb3-808a-11f0-982a-3cecef730a49",
+        "id": "barcelona-fc/fuBQOHQa",
+        "slug": "barcelona-fc",
+        "name": "Barcelona U20"
+      },
+      {
+        "mappings": {
+          "pari": [
+            "441666"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "GjU6Q32N",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "UcinVSU0-AevxdPLf.png",
+        "updated": "2026-12-14T01:04:03.8073364+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "161422f3-8074-11f0-982a-3cecef730a49",
+        "id": "barcelona/GjU6Q32N",
+        "slug": "barcelona",
+        "name": "Barcelona B W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "25961"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "GlR4VY35",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "AelwFdme-bNFKVDGk.png",
+        "updated": "2026-10-06T01:03:06.3934557+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "52160d2c-7574-11f0-982a-3cecef730a49",
+        "id": "barcelona-ec/GlR4VY35",
+        "slug": "barcelona-ec",
+        "name": "Barcelona EC"
+      },
+      {
+        "mappings": {},
+        "countryId": 176,
+        "uniqueId": "I98ekKfK",
+        "shortName": null,
+        "abbreviation": "RAY",
+        "logoUrl": "MTdUNS7k-EL0eSRsA.png",
+        "updated": "2026-09-29T21:13:45.8611758+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "28a18212-17a1-11f1-9833-3cecef730a49",
+        "id": "rayo-de-barcelona-kings-league/I98ekKfK",
+        "slug": "rayo-de-barcelona-kings-league",
+        "name": "Rayo de Barcelona"
+      },
+      {
+        "mappings": {},
+        "countryId": 61,
+        "uniqueId": "IwJYzl9J",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "p6WyIdyS-dlSyGkB0.png",
+        "updated": "2026-10-16T12:29:42.4393524+03:00",
+        "country": {
+          "num": 61,
+          "id": "cyprus",
+          "name": "Cyprus",
+          "abbr2": "cy",
+          "abbr3": "CYP"
+        },
+        "uid": "930c0b93-13c7-11f1-9833-3cecef730a49",
+        "id": "barcelona-fa/IwJYzl9J",
+        "slug": "barcelona-fa",
+        "name": "Barcelona FA W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "712"
+          ],
+          "pari": [
+            "408751"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "K4P35GyD",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "IJO8CukC-nVU1Jlk0.png",
+        "updated": "2026-12-14T01:22:36.1989279+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "19fa52bb-096b-11ee-b462-879841420925",
+        "id": "barcelona/K4P35GyD",
+        "slug": "barcelona",
+        "name": "Barcelona B"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "23571"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "KSmugyX9",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "dbi4keiT-MNgcboH0.png",
+        "updated": "2026-10-19T13:08:50.0678981+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "82393bef-811a-11f0-982a-3cecef730a49",
+        "id": "barcelona-sp/KSmugyX9",
+        "slug": "barcelona-sp",
+        "name": "Barcelona SP"
+      },
+      {
+        "mappings": {},
+        "countryId": 176,
+        "uniqueId": "lA9rXAPK",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "YB9Id6cM-6FaruvQF.png",
+        "updated": "2026-10-15T13:18:46.5988113+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "85c2f90c-15dc-11f1-9833-3cecef730a49",
+        "id": "barcelona-legends/lA9rXAPK",
+        "slug": "barcelona-legends",
+        "name": "Barcelona Legends"
+      },
+      {
+        "mappings": {},
+        "countryId": 68,
+        "uniqueId": "MuKNj5PI",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "xOmKiVFG-C8QhZxo9.png",
+        "updated": "2026-10-05T14:16:01.0105225+03:00",
+        "country": {
+          "num": 68,
+          "id": "ecuador",
+          "name": "Ecuador",
+          "abbr2": "ec",
+          "abbr3": "ECU"
+        },
+        "uid": "e14bebf1-80f8-11f0-982a-3cecef730a49",
+        "id": "barcelona-sc/MuKNj5PI",
+        "slug": "barcelona-sc",
+        "name": "Barcelona SC W"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "n5tat4H8",
+        "shortName": "Barcelona RO W",
+        "abbreviation": "BAR",
+        "logoUrl": "fsyMpBYg-CrFKAmKO.png",
+        "updated": "2026-12-13T01:39:12.3456488+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "d83778a9-f67c-11f1-9843-3cecef730a49",
+        "id": "barcelona-ro/n5tat4H8",
+        "slug": "barcelona-ro",
+        "name": "Barcelona RO W"
+      },
+      {
+        "mappings": {},
+        "countryId": 51,
+        "uniqueId": "nLQ3Kq1E",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "A5JFbpgl-xSJd4OXk.png",
+        "updated": "2026-10-05T18:20:02.8858767+03:00",
+        "country": {
+          "num": 51,
+          "id": "chile",
+          "name": "Chile",
+          "abbr2": "cl",
+          "abbr3": "CHI"
+        },
+        "uid": "fa233c02-072a-11ef-b469-b93d1b66f207",
+        "id": "barcelona/nLQ3Kq1E",
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7823"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "Ox3a1fGU",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "4jXYbg6k-2cFUeZdE.png",
+        "updated": "2026-11-14T21:10:14.9377107+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "e4edbc6a-0958-11ee-b462-879841420925",
+        "id": "barcelona-ro/Ox3a1fGU",
+        "slug": "barcelona-ro",
+        "name": "Barcelona RO"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1152"
+          ],
+          "pari": [
+            "425689"
+          ]
+        },
+        "countryId": 68,
+        "uniqueId": "pCMG6CNp",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "4U7abDU0-WErjuywa.png",
+        "updated": "2026-12-18T17:02:18.1424394+03:00",
+        "country": {
+          "num": 68,
+          "id": "ecuador",
+          "name": "Ecuador",
+          "abbr2": "ec",
+          "abbr3": "ECU"
+        },
+        "uid": "bf065f32-0213-11ee-a159-d8cb8ac15be9",
+        "id": "barcelona-sc/pCMG6CNp",
+        "slug": "barcelona-sc",
+        "name": "Barcelona SC"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "529"
+          ],
+          "pari": [
+            "420062"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "SKbpVP5K",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "jZ8dSYS0-fcDVLdrL.png",
+        "updated": "2026-12-20T03:07:47.7663756+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "8b19bdcd-022f-11ee-a159-d8cb8ac15be9",
+        "id": "barcelona/SKbpVP5K",
+        "slug": "barcelona",
+        "name": "Barcelona"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "SnxKEYhD",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "zFP2ROBN-6B7bUPkh.png",
+        "updated": "2026-10-13T10:23:37.5250767+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "503aac04-807d-11f0-982a-3cecef730a49",
+        "id": "barcelona-fc/SnxKEYhD",
+        "slug": "barcelona-fc",
+        "name": "Barcelona W"
+      },
+      {
+        "mappings": {},
+        "countryId": 66,
+        "uniqueId": "WzpSXOKT",
+        "shortName": null,
+        "abbreviation": "CLU",
+        "logoUrl": "C6MwTnZg-hvlWeuiI.png",
+        "updated": "2026-10-11T13:26:52.3526543+03:00",
+        "country": {
+          "num": 66,
+          "id": "dominican-republic",
+          "name": "Dominican Republic",
+          "abbr2": "DO",
+          "abbr3": "DOM"
+        },
+        "uid": "3c744e36-1422-11f1-9833-3cecef730a49",
+        "id": "barcelona-atletico/WzpSXOKT",
+        "slug": "barcelona-atletico",
+        "name": "Barcelona Atletico"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7885"
+          ],
+          "pari": [
+            "486139"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "xYDyBxfd",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "A9zomTWH-I5FjZXgm.png",
+        "updated": "2026-12-14T15:24:57.5028766+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "e9815837-023a-11ee-aee6-a0313308fc1d",
+        "id": "barcelona/xYDyBxfd",
+        "slug": "barcelona",
+        "name": "Barcelona U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1918"
+          ],
+          "pari": [
+            "418281"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "YFBOvfnB",
+        "shortName": null,
+        "abbreviation": "BAR",
+        "logoUrl": "QeH6QujT-GvCqDNeg.png",
+        "updated": "2026-12-17T04:48:37.2843535+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "67405673-0225-11ee-a159-d8cb8ac15be9",
+        "id": "barcelona/YFBOvfnB",
+        "slug": "barcelona",
+        "name": "Barcelona W"
+      }
+    ],
+    "traceId": "00-7fe7f27f7477f7823c6738dee676a402-0910a557450d26f7-02"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=damsgaard&limit=50",
+    "fetchedAt": "2026-12-20T01:31:55.309Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "hzmkZbBd",
+        "slug": "damsgaard-benjamin",
+        "name": "Benjamin Damsgaard",
+        "shortName": "Damsgaard B.",
+        "countryId": 63,
+        "role": null,
+        "createdAt": "2026-10-10T07:30:56.7452046+03:00",
+        "lastUpdateAt": "2026-10-10T07:42:57.0796735+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2005-07-21",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-10T07:42:57.0796735+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "OIJaebdj",
+        "slug": "damsgaard-oliver",
+        "name": "Oliver Damsgaard",
+        "shortName": "Damsgaard O.",
+        "countryId": 63,
+        "role": "Player",
+        "createdAt": "2026-10-05T08:59:38.1769818+03:00",
+        "lastUpdateAt": "2026-10-13T23:51:46.3485889+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "jVJ9wqQr",
+        "profileUpdatedAt": "2026-10-13T23:51:46.3485889+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "rRKtkpUP",
+        "slug": "damsgaard",
+        "name": "Damsgaard",
+        "shortName": "Damsgaard",
+        "countryId": 63,
+        "role": null,
+        "createdAt": "2026-10-05T17:19:33.3529191+03:00",
+        "lastUpdateAt": "2026-10-05T17:22:03.8939072+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1988-09-04",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-05T17:22:03.8939072+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "WIxH5hxa",
+        "slug": "damsgaard-mikkel",
+        "name": "Mikkel Damsgaard",
+        "shortName": "Damsgaard M.",
+        "countryId": 63,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T20:11:47.9706089+03:00",
+        "lastUpdateAt": "2026-11-23T19:22:37.1925294+03:00",
+        "currentMarketValue": "€30.6m",
+        "birthdate": "2000-07-03",
+        "photoUrl": "2u8X9Kh5-dlKalK1H.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "xYe7DwID",
+        "profileUpdatedAt": "2026-11-23T19:22:37.1925294+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "WMAO2xO5",
+        "slug": "damsgaard-tobias",
+        "name": "Tobias Damsgaard",
+        "shortName": "Damsgaard T.",
+        "countryId": 63,
+        "role": null,
+        "createdAt": "2026-10-06T16:30:43.5537996+03:00",
+        "lastUpdateAt": "2026-10-07T23:21:26.650247+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-08-03",
+        "photoUrl": "U3cxlRCr-h0TuKl14.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-07T01:03:34.102287+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "x44VYGLj",
+        "slug": "damsgaard-signe",
+        "name": "Signe Damsgaard",
+        "shortName": "Damsgaard S.",
+        "countryId": 63,
+        "role": "Defender",
+        "createdAt": "2026-10-02T05:54:26.7906508+03:00",
+        "lastUpdateAt": "2026-10-20T05:33:53.9796612+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-03-10",
+        "photoUrl": "Ic5uGnXg-8KXwrRrp.png",
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": "67a7kBje",
+        "profileUpdatedAt": "2026-10-20T05:33:53.9796612+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "YawNqmDF",
+        "slug": "damsgaard-simon",
+        "name": "Simon Damsgaard",
+        "shortName": "Damsgaard S.",
+        "countryId": 63,
+        "role": "Defender",
+        "createdAt": "2026-10-05T08:24:19.2640998+03:00",
+        "lastUpdateAt": "2026-10-05T22:36:02.4019259+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-08-18",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "zX2yNDVE",
+        "profileUpdatedAt": "2026-10-05T08:29:27.5560336+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-63e9c9247e1194c44c90d393a35dafb5-9a93dbba65b6c7b7-02"
+  }
+}

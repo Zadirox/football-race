@@ -1,0 +1,135 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Vitinha&limit=50",
+    "fetchedAt": "2026-12-20T01:35:34.613Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 5,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "2qkzOnkF",
+        "slug": "vitinha",
+        "name": "Vitinha",
+        "shortName": "Vitinha",
+        "countryId": 155,
+        "role": null,
+        "createdAt": "2026-10-15T16:10:48.0021777+03:00",
+        "lastUpdateAt": "2026-10-19T00:56:45.5863123+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1986-02-11",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-19T00:56:45.5863123+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "AazXYT3h",
+        "slug": "vitinha",
+        "name": "Vitinha",
+        "shortName": "Vitinha",
+        "countryId": 155,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:21:13.9702495+03:00",
+        "lastUpdateAt": "2026-11-25T22:30:08.7554186+03:00",
+        "currentMarketValue": "€7.6m",
+        "birthdate": "2000-03-15",
+        "photoUrl": "fPTL4BEG-2FYdWLeE.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "d0PJxeie",
+        "profileUpdatedAt": "2026-11-25T22:30:08.7554186+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "Sz9SH7zj",
+        "slug": "vitinha",
+        "name": "Vitinha",
+        "shortName": "Vitinha",
+        "countryId": 155,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T13:12:23.6177457+03:00",
+        "lastUpdateAt": "2026-11-28T04:19:03.2089869+03:00",
+        "currentMarketValue": "€146.9m",
+        "birthdate": "2000-02-13",
+        "photoUrl": "l67bUhGG-UuPdHetg.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "CjhkPw0k",
+        "profileUpdatedAt": "2026-11-28T04:19:03.2089869+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "W02O98zP",
+        "slug": "vitinha",
+        "name": "Vitinha",
+        "shortName": "Vitinha",
+        "countryId": 155,
+        "role": "Defender",
+        "createdAt": "2026-09-28T06:45:58.5246305+03:00",
+        "lastUpdateAt": "2026-10-22T07:48:20.3912791+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-01-30",
+        "photoUrl": "jo06ajf5-r1bTc5Ua.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "jaM2NNF9",
+        "profileUpdatedAt": "2026-10-22T07:48:20.3912791+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "zct4RvFF",
+        "slug": "vitinha",
+        "name": "Vitinha",
+        "shortName": "Vitinha",
+        "countryId": 155,
+        "role": null,
+        "createdAt": "2026-10-15T02:02:35.4773308+03:00",
+        "lastUpdateAt": "2026-10-19T18:14:37.7304182+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1991-03-07",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-19T18:14:37.7304182+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-e8876a43aa929ee6c9a1b51ff679e952-0f8b85da06f116b3-02"
+  }
+}

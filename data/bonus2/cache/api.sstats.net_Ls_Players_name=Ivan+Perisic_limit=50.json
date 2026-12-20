@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Ivan+Perisic&limit=50",
+    "fetchedAt": "2026-12-20T01:30:38.968Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "4AbKyVr9",
+        "slug": "perisic-ivan",
+        "name": "Ivan Perisic",
+        "shortName": "Perisic I.",
+        "countryId": 59,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:18:29.8367596+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:38.2087022+03:00",
+        "currentMarketValue": "€1.2m",
+        "birthdate": "1989-02-02",
+        "photoUrl": "4tW4t3il-ANfZmSvP.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "M9UEHJWi",
+        "profileUpdatedAt": "2026-11-24T22:13:38.2087022+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a96814d7e15c44b5207f996f7cc55096-2811689a386e00ec-02"
+  }
+}

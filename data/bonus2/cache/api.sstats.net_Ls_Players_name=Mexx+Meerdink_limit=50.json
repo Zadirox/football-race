@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Mexx+Meerdink&limit=50",
+    "fetchedAt": "2026-12-20T01:33:47.408Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "OjqNXAED",
+        "slug": "meerdink-mexx",
+        "name": "Mexx Meerdink",
+        "shortName": "Meerdink M.",
+        "countryId": 139,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:32:23.8364635+03:00",
+        "lastUpdateAt": "2026-11-25T17:37:28.1064481+03:00",
+        "currentMarketValue": "€8.1m",
+        "birthdate": "2003-07-24",
+        "photoUrl": "n1gfTTCr-x6tspYVo.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "2RxOow1i",
+        "profileUpdatedAt": "2026-11-25T17:37:28.1064481+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-4e91bf30fbcd17db3a1c3c8a0b182fd4-9070666af53dd6e4-02"
+  }
+}

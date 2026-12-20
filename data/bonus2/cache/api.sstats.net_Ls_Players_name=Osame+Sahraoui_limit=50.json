@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Osame+Sahraoui&limit=50",
+    "fetchedAt": "2026-12-20T01:24:00.662Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 134,
+          "id": "morocco",
+          "name": "Morocco",
+          "abbr2": "ma",
+          "abbr3": "MAR"
+        },
+        "id": "KjBOZTeI",
+        "slug": "sahraoui-osame",
+        "name": "Osame Sahraoui",
+        "shortName": "Sahraoui O.",
+        "countryId": 134,
+        "role": "Forward",
+        "createdAt": "2026-09-28T02:13:35.550793+03:00",
+        "lastUpdateAt": "2026-11-22T07:24:16.304682+03:00",
+        "currentMarketValue": "€8.4m",
+        "birthdate": "2001-06-11",
+        "photoUrl": "Sh4xZddM-00a5IiBf.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "pfDZL71o",
+        "profileUpdatedAt": "2026-11-22T07:24:16.304682+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-0ed67ee1a6020fb0dc49db9acd44d035-4e84a856fa21f9d6-02"
+  }
+}

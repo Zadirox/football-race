@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Gustav+Isaksen&limit=50",
+    "fetchedAt": "2026-12-20T01:31:44.407Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "d0vohCHH",
+        "slug": "isaksen-gustav",
+        "name": "Gustav Isaksen",
+        "shortName": "Isaksen G.",
+        "countryId": 63,
+        "role": "Forward",
+        "createdAt": "2026-09-27T19:24:27.4184584+03:00",
+        "lastUpdateAt": "2026-11-23T23:09:03.1357165+03:00",
+        "currentMarketValue": "€15.5m",
+        "birthdate": "2001-04-19",
+        "photoUrl": "pKZVaEjl-WxZt0qKp.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "URcSl02h",
+        "profileUpdatedAt": "2026-11-23T23:09:03.1357165+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-bef05fdb6aa1d6114399a37ecbd2deb9-f8e6b1779a79911d-02"
+  }
+}

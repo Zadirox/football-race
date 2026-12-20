@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=mbeumo&limit=50",
+    "fetchedAt": "2026-12-20T01:20:50.042Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 46,
+          "id": "cameroon",
+          "name": "Cameroon",
+          "abbr2": "cm",
+          "abbr3": "CMR"
+        },
+        "id": "0WvaapUG",
+        "slug": "lonzi-kuevin",
+        "name": "Brice Mbeumo",
+        "shortName": "Mbeumo B.",
+        "countryId": 46,
+        "role": "Forward",
+        "createdAt": "2026-10-04T23:31:47.6961238+03:00",
+        "lastUpdateAt": "2026-10-14T23:34:38.0617586+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2000-03-05",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "jymyugz8",
+        "profileUpdatedAt": "2026-10-14T23:34:38.0617586+03:00"
+      },
+      {
+        "country": {
+          "num": 46,
+          "id": "cameroon",
+          "name": "Cameroon",
+          "abbr2": "cm",
+          "abbr3": "CMR"
+        },
+        "id": "8KDrOl80",
+        "slug": "mbeumo-bryan",
+        "name": "Bryan Mbeumo",
+        "shortName": "Mbeumo B.",
+        "countryId": 46,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:50:48.0715853+03:00",
+        "lastUpdateAt": "2026-11-25T08:40:12.368153+03:00",
+        "currentMarketValue": "€74.5m",
+        "birthdate": "1999-08-07",
+        "photoUrl": "4EuHOrAr-CWEoNGGr.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-25T08:40:12.368153+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-13f82fcf65fba55fb6b474b50248c229-e65cfb1422a71f5e-02"
+  }
+}

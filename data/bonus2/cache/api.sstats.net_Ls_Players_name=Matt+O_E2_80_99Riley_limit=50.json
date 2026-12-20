@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Matt+O%E2%80%99Riley&limit=50",
+    "fetchedAt": "2026-12-20T01:21:27.191Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-a7c03dc7d31e625267e6bbc3378e4b65-2478425b74185ece-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=batrakov&limit=50",
+    "fetchedAt": "2026-12-20T01:24:21.958Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 158,
+          "id": "russia",
+          "name": "Russia",
+          "abbr2": "ru",
+          "abbr3": "RUS"
+        },
+        "id": "YonOaxsi",
+        "slug": "batrakov-alexey",
+        "name": "Alexey Batrakov",
+        "shortName": "Batrakov A.",
+        "countryId": 158,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:59:30.47204+03:00",
+        "lastUpdateAt": "2026-11-26T11:45:15.8439235+03:00",
+        "currentMarketValue": "€29.0m",
+        "birthdate": "2005-06-09",
+        "photoUrl": "fwglUpXg-4CKwfS68.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "riaqqurF",
+        "profileUpdatedAt": "2026-11-26T11:45:15.8439235+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-6c074b2a7cb219ae84a8cff4ff4d8431-88d13655b69bbbf3-02"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Cristian+Romero&limit=50",
+    "fetchedAt": "2026-12-20T01:21:30.221Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "dYhjwyrr",
+        "slug": "romero-cristian",
+        "name": "Cristian Romero",
+        "shortName": "Romero C.",
+        "countryId": 176,
+        "role": "Defender",
+        "createdAt": "2026-10-08T10:13:18.0550397+03:00",
+        "lastUpdateAt": "2026-10-08T10:23:22.4622286+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-06-05",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "hzm1TSVQ",
+        "profileUpdatedAt": "2026-10-08T10:23:22.4622286+03:00"
+      },
+      {
+        "country": {
+          "num": 205,
+          "id": "venezuela",
+          "name": "Venezuela",
+          "abbr2": "ve",
+          "abbr3": "VEN"
+        },
+        "id": "IPAlmyQ0",
+        "slug": "romero-cristian",
+        "name": "Cristian Romero",
+        "shortName": "Romero C.",
+        "countryId": 205,
+        "role": "Midfielder",
+        "createdAt": "2026-09-28T12:11:40.1590019+03:00",
+        "lastUpdateAt": "2026-11-28T19:48:49.1843152+03:00",
+        "currentMarketValue": "€272k",
+        "birthdate": "2005-02-18",
+        "photoUrl": "AwsoHAil-pYSDuFUP.png",
+        "contractExpires": "2026-12-31",
+        "gender": 1,
+        "currentTeamId": "l0k1Tw5i",
+        "profileUpdatedAt": "2026-11-28T19:48:49.1843152+03:00"
+      },
+      {
+        "country": {
+          "num": 22,
+          "id": "argentina",
+          "name": "Argentina",
+          "abbr2": "ar",
+          "abbr3": "ARG"
+        },
+        "id": "jNwgfrt4",
+        "slug": "romero-cristian",
+        "name": "Cristian Romero",
+        "shortName": "Romero C.",
+        "countryId": 22,
+        "role": "Defender",
+        "createdAt": "2026-10-05T18:49:08.9568398+03:00",
+        "lastUpdateAt": "2026-10-05T18:50:16.7909806+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1991-11-15",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "4vq9fGkf",
+        "profileUpdatedAt": "2026-10-05T18:50:16.7909806+03:00"
+      },
+      {
+        "country": {
+          "num": 51,
+          "id": "chile",
+          "name": "Chile",
+          "abbr2": "cl",
+          "abbr3": "CHI"
+        },
+        "id": "tQZr72F8",
+        "slug": "romero-cristian",
+        "name": "Cristian Romero",
+        "shortName": "Romero C.",
+        "countryId": 51,
+        "role": null,
+        "createdAt": "2026-10-08T23:57:38.9008455+03:00",
+        "lastUpdateAt": "2026-10-09T00:08:44.0692376+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-09T00:08:44.0692376+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-93b6c142472b323fc5e2cd5e4e44dd76-2c69ad96e6eb2ac5-02"
+  }
+}

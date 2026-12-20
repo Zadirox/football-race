@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=quansah&limit=50",
+    "fetchedAt": "2026-12-20T01:29:32.716Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "06beLHNa",
+        "slug": "quansah-keenan",
+        "name": "Keenan Quansah",
+        "shortName": "Quansah K.",
+        "countryId": 198,
+        "role": "Defender",
+        "createdAt": "2026-09-29T11:08:36.0745406+03:00",
+        "lastUpdateAt": "2026-10-06T10:50:40.9749637+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1997-05-25",
+        "photoUrl": "4MCKVuyB-CfVYNsuF.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "xxE3g458",
+        "profileUpdatedAt": "2026-09-29T11:12:24.9004414+03:00"
+      },
+      {
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "id": "2Xrp6tdt",
+        "slug": "quansah-alfred",
+        "name": "Alfred Quansah",
+        "shortName": "Quansah A.",
+        "countryId": 82,
+        "role": "Defender",
+        "createdAt": "2026-10-03T21:33:58.1865677+03:00",
+        "lastUpdateAt": "2026-12-02T22:10:58.9541245+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "QyLlExSh",
+        "profileUpdatedAt": "2026-12-02T22:10:58.9541245+03:00"
+      },
+      {
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "id": "67L7Jfws",
+        "slug": "quansah-bennash",
+        "name": "Bennash Quansah",
+        "shortName": "Quansah B.",
+        "countryId": 82,
+        "role": "Midfielder",
+        "createdAt": "2026-09-28T03:43:52.7674311+03:00",
+        "lastUpdateAt": "2026-09-28T03:44:32.5725415+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1996-07-20",
+        "photoUrl": "ricBZxgl-lpIpJoNr.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "Wbd1dyAk",
+        "profileUpdatedAt": "2026-09-28T03:44:32.5725415+03:00"
+      },
+      {
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "id": "fyn1sChb",
+        "slug": "quansah-isaac",
+        "name": "Isaac Quansah",
+        "shortName": "Quansah I.",
+        "countryId": 82,
+        "role": "Forward",
+        "createdAt": "2026-09-29T21:36:15.59544+03:00",
+        "lastUpdateAt": "2026-10-09T01:57:01.0613176+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1995-12-21",
+        "photoUrl": "6H8YreFa-GUIq5kBB.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "Gd1MPm5h",
+        "profileUpdatedAt": "2026-09-29T21:41:57.1940755+03:00"
+      },
+      {
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "id": "Glp4sRV3",
+        "slug": "quansah-samuel",
+        "name": "Samuel Quansah",
+        "shortName": "Quansah S.",
+        "countryId": 82,
+        "role": "Midfielder",
+        "createdAt": "2026-09-29T20:43:19.6955454+03:00",
+        "lastUpdateAt": "2026-09-29T20:47:28.0771216+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-02-12",
+        "photoUrl": "ERHFNnGG-S4YtaEyQ.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "AX15Kdd9",
+        "profileUpdatedAt": "2026-09-29T20:47:28.0771216+03:00"
+      },
+      {
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "id": "hjRJ9sjF",
+        "slug": "quansah-joseph",
+        "name": "Joseph Quansah",
+        "shortName": "Quansah J.",
+        "countryId": 82,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:21:22.1495324+03:00",
+        "lastUpdateAt": "2026-11-24T18:49:14.7673015+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2000-09-01",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "OtgQeGAO",
+        "profileUpdatedAt": "2026-11-24T18:49:14.7673015+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "KtIpCeFE",
+        "slug": "quansah-jarell",
+        "name": "Jarell Quansah",
+        "shortName": "Quansah J.",
+        "countryId": 198,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:49.9253277+03:00",
+        "currentMarketValue": "€43.4m",
+        "birthdate": "2003-01-29",
+        "photoUrl": "Iwm8x3Wg-4IDAwjgm.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "4jcj2zMd",
+        "profileUpdatedAt": "2026-11-24T21:54:49.9253277+03:00"
+      },
+      {
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "id": "tvhifahC",
+        "slug": "quansah-emmanuel",
+        "name": "Emmanuel Quansah",
+        "shortName": "Quansah E.",
+        "countryId": 82,
+        "role": "Forward",
+        "createdAt": "2026-10-02T05:09:55.5168197+03:00",
+        "lastUpdateAt": "2026-10-20T07:35:57.8419458+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2010-05-15",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "UBpNz1Q2",
+        "profileUpdatedAt": "2026-10-20T07:35:57.8419458+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-5bacff322aa47cd405d156566a522702-b960cbc724426ed7-02"
+  }
+}

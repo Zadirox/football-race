@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Ruben+Neves&limit=50",
+    "fetchedAt": "2026-12-20T01:35:00.084Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "Ea90ReE4",
+        "slug": "neves-ruben",
+        "name": "Ruben Neves",
+        "shortName": "Neves R.",
+        "countryId": 155,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:12:39.6462203+03:00",
+        "lastUpdateAt": "2026-11-25T02:25:06.5448562+03:00",
+        "currentMarketValue": "€25.9m",
+        "birthdate": "1997-03-13",
+        "photoUrl": "rqP7VMCr-2F0fwAqD.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "hxxcePl9",
+        "profileUpdatedAt": "2026-11-25T02:25:06.5448562+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "fZY9k895",
+        "slug": "neves-ruben",
+        "name": "Ruben Neves",
+        "shortName": "Neves R.",
+        "countryId": 155,
+        "role": null,
+        "createdAt": "2026-10-02T10:46:11.0317794+03:00",
+        "lastUpdateAt": "2026-10-04T20:22:30.1445283+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1991-05-12",
+        "photoUrl": "Str944FG-dzRzAlQG.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-04T20:22:30.1445283+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a9dcdf39f3b0aa633b06e13e1f1788d9-a0e6cf96e292ea97-02"
+  }
+}

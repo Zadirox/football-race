@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Josip+Misic&limit=50",
+    "fetchedAt": "2026-12-20T01:34:47.245Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "fZGwievc",
+        "slug": "misic-josip",
+        "name": "Josip Misic",
+        "shortName": "Misic J.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:11:04.7244583+03:00",
+        "lastUpdateAt": "2026-11-27T23:48:43.0854317+03:00",
+        "currentMarketValue": "€993k",
+        "birthdate": "1994-06-28",
+        "photoUrl": "pfSMLHil-tCrtcISt.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "8G5ufQTg",
+        "profileUpdatedAt": "2026-11-27T23:48:43.0854317+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-feaef32adb2a5726612a6bd5f6f5387d-ab02579f38ca9fdf-02"
+  }
+}

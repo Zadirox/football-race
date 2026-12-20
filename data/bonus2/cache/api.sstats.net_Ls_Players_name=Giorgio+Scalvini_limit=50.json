@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Giorgio+Scalvini&limit=50",
+    "fetchedAt": "2026-12-20T01:25:52.772Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "hvC4gron",
+        "slug": "scalvini-giorgio",
+        "name": "Giorgio Scalvini",
+        "shortName": "Scalvini G.",
+        "countryId": 98,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:53:27.6330248+03:00",
+        "lastUpdateAt": "2026-11-26T15:54:59.8715475+03:00",
+        "currentMarketValue": "€36.6m",
+        "birthdate": "2003-12-11",
+        "photoUrl": "zNDSCQFG-AVrfAVUB.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "8C9JjMXu",
+        "profileUpdatedAt": "2026-11-26T15:54:59.8715475+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-5a374ce1a61d8f78a28da542aa6b171e-508ee63b6f518f2a-02"
+  }
+}

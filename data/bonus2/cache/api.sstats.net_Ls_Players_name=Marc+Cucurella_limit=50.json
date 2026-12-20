@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Marc+Cucurella&limit=50",
+    "fetchedAt": "2026-12-20T01:29:02.142Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "QTynbZd3",
+        "slug": "cucurella-marc",
+        "name": "Marc Cucurella",
+        "shortName": "Cucurella M.",
+        "countryId": 176,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:45.6586413+03:00",
+        "currentMarketValue": "€58.7m",
+        "birthdate": "1998-07-22",
+        "photoUrl": "O2SxLvDr-SrL9t31b.png",
+        "contractExpires": "2032-06-30",
+        "gender": 1,
+        "currentTeamId": "W8mj7MDD",
+        "profileUpdatedAt": "2026-11-24T21:54:45.6586413+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-7cb2b0ed9f53163d414d008777df7813-ebcf4651e7bad42c-02"
+  }
+}

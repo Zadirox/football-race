@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Alessandro+Bastoni&limit=50",
+    "fetchedAt": "2026-12-20T01:25:56.736Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "On4TkPTN",
+        "slug": "bastoni-alessandro",
+        "name": "Alessandro Bastoni",
+        "shortName": "Bastoni A.",
+        "countryId": 98,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:58:59.3012035+03:00",
+        "lastUpdateAt": "2026-11-26T12:21:29.2556253+03:00",
+        "currentMarketValue": "€64.5m",
+        "birthdate": "1999-04-13",
+        "photoUrl": "OQ4tQag5-YyK54mXG.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "Iw7eKK25",
+        "profileUpdatedAt": "2026-11-26T12:21:29.2556253+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1fac8c49fbb3985441671abaf0737781-64fb500ed3437b6c-02"
+  }
+}

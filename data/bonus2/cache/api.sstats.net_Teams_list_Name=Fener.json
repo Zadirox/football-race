@@ -1,0 +1,62 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Fener",
+    "fetchedAt": "2026-12-20T01:15:31.275Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "MsbmracL"
+          ],
+          "pari": [
+            "488292"
+          ]
+        },
+        "id": 611,
+        "name": "Fenerbahçe",
+        "flashId": "MsbmracL",
+        "logoUrl": "https://sstats.net/assets/logos/611.png",
+        "country": {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27868,
+        "name": "Fenerbahce W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27868.png",
+        "country": {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "l6gMWq4r"
+          ],
+          "pari": [
+            "462035"
+          ]
+        },
+        "id": 28245,
+        "name": "Fenerbahce U19",
+        "flashId": "l6gMWq4r",
+        "logoUrl": "https://sstats.net/assets/logos/28245.png",
+        "country": {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      }
+    ],
+    "TotalCount": 3,
+    "traceId": "00-1f2a68120c34fe4e3956693803dc41cc-968d3cf5adafb60a-02"
+  }
+}

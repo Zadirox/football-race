@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=J%C3%A9r%C3%A9mie+Boga&limit=50",
+    "fetchedAt": "2026-12-20T01:22:51.550Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-811d0268769975bfd71d45171972a5b1-0908d9c5d8c1e790-02"
+  }
+}

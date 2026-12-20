@@ -1,0 +1,135 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Ben+Davies&limit=50",
+    "fetchedAt": "2026-12-20T01:32:43.492Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 5,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "65AlIpKT",
+        "slug": "davies-ben",
+        "name": "Ben Davies",
+        "shortName": "Davies B.",
+        "countryId": 207,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:34:47.9858158+03:00",
+        "lastUpdateAt": "2026-11-27T06:11:36.0531726+03:00",
+        "currentMarketValue": "€2.9m",
+        "birthdate": "1993-04-24",
+        "photoUrl": "Svum7wXg-zuLn9l2F.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "UDg08Ohm",
+        "profileUpdatedAt": "2026-11-27T06:11:36.0531726+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "bJLEZXDL",
+        "slug": "davies-ben",
+        "name": "Ben Davies",
+        "shortName": "Davies B.",
+        "countryId": 198,
+        "role": "Defender",
+        "createdAt": "2026-09-27T15:24:31.8645082+03:00",
+        "lastUpdateAt": "2026-11-25T20:42:12.9876135+03:00",
+        "currentMarketValue": "€783k",
+        "birthdate": "1995-08-11",
+        "photoUrl": "AqKiD8Ca-65bnnwTP.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "Or1bBrWD",
+        "profileUpdatedAt": "2026-11-25T20:42:12.9876135+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "hpWNqMyD",
+        "slug": "davies-ben",
+        "name": "Ben Davies",
+        "shortName": "Davies B.",
+        "countryId": 198,
+        "role": null,
+        "createdAt": "2026-10-09T08:55:21.8568297+03:00",
+        "lastUpdateAt": "2026-10-12T16:05:39.6823039+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1981-05-27",
+        "photoUrl": "hrg9hYEa-IH3PrMA4.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-12T16:05:39.6823039+03:00"
+      },
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "QixycW0U",
+        "slug": "davies-ben",
+        "name": "Ben Davies",
+        "shortName": "Davies B.",
+        "countryId": 207,
+        "role": "Midfielder",
+        "createdAt": "2026-09-30T15:00:48.7334958+03:00",
+        "lastUpdateAt": "2026-10-01T21:57:59.8979106+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2001-02-28",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "jLQKgwnm",
+        "profileUpdatedAt": "2026-09-30T15:08:40.7432143+03:00"
+      },
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "t0pJ5T7q",
+        "slug": "davies-ruben",
+        "name": "Ruben Davies",
+        "shortName": "Davies R.",
+        "countryId": 207,
+        "role": "Forward",
+        "createdAt": "2026-09-30T13:14:26.9636247+03:00",
+        "lastUpdateAt": "2026-09-30T13:26:42.193978+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-05-02",
+        "photoUrl": null,
+        "contractExpires": "2027-05-31",
+        "gender": 1,
+        "currentTeamId": "xOUtSVR7",
+        "profileUpdatedAt": "2026-09-30T13:26:42.193978+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-be2e3e16aa8ef69d994ee154ec34afcd-0a95a8d637d1077f-02"
+  }
+}

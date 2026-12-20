@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Kevin+De+Bruyne&limit=50",
+    "fetchedAt": "2026-12-20T01:26:51.381Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "MsPs6OI5",
+        "slug": "de-bruyne-kevin",
+        "name": "Kevin De Bruyne",
+        "shortName": "De Bruyne K.",
+        "countryId": 32,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:15:31.8260918+03:00",
+        "lastUpdateAt": "2026-11-24T04:12:41.2584649+03:00",
+        "currentMarketValue": "€8.5m",
+        "birthdate": "1991-06-28",
+        "photoUrl": "vVht2TZA-t8drsUCf.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "69Dxbc61",
+        "profileUpdatedAt": "2026-11-24T04:12:41.2584649+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-91fc0c9a3bc69817279bf1f880ef4dc5-5f03e8744c4730c4-02"
+  }
+}

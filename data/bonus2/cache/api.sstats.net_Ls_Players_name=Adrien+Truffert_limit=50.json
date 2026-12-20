@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Adrien+Truffert&limit=50",
+    "fetchedAt": "2026-12-20T01:25:29.154Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "WQprkBYj",
+        "slug": "truffert-adrien",
+        "name": "Adrien Truffert",
+        "shortName": "Truffert A.",
+        "countryId": 77,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:25:20.3875557+03:00",
+        "lastUpdateAt": "2026-11-27T12:21:35.144493+03:00",
+        "currentMarketValue": "€29.4m",
+        "birthdate": "2001-11-20",
+        "photoUrl": "zXYvy4Br-UewRLIU2.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "OtpNdwrc",
+        "profileUpdatedAt": "2026-11-27T12:21:35.144493+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-d0d52dd4f3637535ea0a87cecbfcf9fe-cfc5cb26fcc06b9c-02"
+  }
+}

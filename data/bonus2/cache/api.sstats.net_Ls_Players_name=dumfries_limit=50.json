@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=dumfries&limit=50",
+    "fetchedAt": "2026-12-20T01:33:57.198Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "QR0j1ejk",
+        "slug": "dumfries-denzel",
+        "name": "Denzel Dumfries",
+        "shortName": "Dumfries D.",
+        "countryId": 139,
+        "role": "Defender",
+        "createdAt": "2026-09-27T19:35:12.7423156+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:44.110264+03:00",
+        "currentMarketValue": "€24.8m",
+        "birthdate": "1996-04-18",
+        "photoUrl": "trP5CBe5-zD2Tu89m.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "W8mj7MDD",
+        "profileUpdatedAt": "2026-11-23T21:53:44.110264+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-e6a5010edc876c2c1dfc95a185036299-deb88a24f759ed6b-02"
+  }
+}

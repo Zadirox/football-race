@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Quinten+Timber&limit=50",
+    "fetchedAt": "2026-12-20T01:33:59.031Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "Ag97KtSd",
+        "slug": "timber-quinten",
+        "name": "Quinten Timber",
+        "shortName": "Timber Q.",
+        "countryId": 139,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T19:35:12.5685172+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:51.2435813+03:00",
+        "currentMarketValue": "€23.4m",
+        "birthdate": "2001-06-17",
+        "photoUrl": "Sx2t23GG-GCNP7AO9.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "AovF1Mia",
+        "profileUpdatedAt": "2026-11-23T21:53:51.2435813+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-fba240fb5f58f7da16dfdade1ecda12c-80f845a44a983686-02"
+  }
+}

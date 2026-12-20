@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Marc-Andre+ter+Stegen&limit=50",
+    "fetchedAt": "2026-12-20T01:27:05.312Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-607da91df4baca4640636b3f0016ed6d-45d980d7e9f243bb-02"
+  }
+}

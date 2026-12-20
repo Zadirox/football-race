@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Christian+Pulisic&limit=50",
+    "fetchedAt": "2026-12-20T01:22:32.084Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "id": "vTuaEfRq",
+        "slug": "pulisic-christian",
+        "name": "Christian Pulisic",
+        "shortName": "Pulisic C.",
+        "countryId": 200,
+        "role": "Forward",
+        "createdAt": "2026-09-27T18:37:43.4723485+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:40.0076164+03:00",
+        "currentMarketValue": "€39.7m",
+        "birthdate": "1998-09-18",
+        "photoUrl": "QggpCWXg-URo72rkj.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "8Sa8HInO",
+        "profileUpdatedAt": "2026-11-24T02:37:40.0076164+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a482f7fef832d267da5ac2e6e3dcc3cc-39f9557700d40bca-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Declan+Rice&limit=50",
+    "fetchedAt": "2026-12-20T01:29:37.502Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "zkQ8Cm6n",
+        "slug": "rice-declan",
+        "name": "Declan Rice",
+        "shortName": "Rice D.",
+        "countryId": 198,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:55.3173838+03:00",
+        "currentMarketValue": "€125.9m",
+        "birthdate": "1999-01-14",
+        "photoUrl": "tnRncqFa-SAZLQhci.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "hA1Zm19f",
+        "profileUpdatedAt": "2026-11-24T21:54:55.3173838+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-bd9620d22874a3e8cb2124c40b4ca0a4-6923bf5a8d2614c3-02"
+  }
+}

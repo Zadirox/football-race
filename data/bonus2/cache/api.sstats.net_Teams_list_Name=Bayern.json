@@ -1,0 +1,126 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Bayern",
+    "fetchedAt": "2026-12-20T01:18:33.049Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "nVp0wiqd"
+          ],
+          "pari": [
+            "424862"
+          ]
+        },
+        "id": 157,
+        "name": "Bayern München",
+        "flashId": "nVp0wiqd",
+        "logoUrl": "https://sstats.net/assets/logos/157.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "vkjy3nF9"
+          ],
+          "pari": [
+            "413869"
+          ]
+        },
+        "id": 1860,
+        "name": "Bayern Munich W",
+        "flashId": "vkjy3nF9",
+        "logoUrl": "https://sstats.net/assets/logos/1860.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "GO2n1oyf"
+          ]
+        },
+        "id": 4674,
+        "name": "Bayern München II",
+        "flashId": "GO2n1oyf",
+        "logoUrl": "https://sstats.net/assets/logos/4674.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "EB4MBHlG"
+          ]
+        },
+        "id": 7887,
+        "name": "Bayern München U19",
+        "flashId": "EB4MBHlG",
+        "logoUrl": "https://sstats.net/assets/logos/7887.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "tUpAgLSK"
+          ]
+        },
+        "id": 9361,
+        "name": "Bayern Alzenau",
+        "flashId": "tUpAgLSK",
+        "logoUrl": "https://sstats.net/assets/logos/9361.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "SGsmFETl"
+          ]
+        },
+        "id": 12737,
+        "name": "Bayern Hof",
+        "flashId": "SGsmFETl",
+        "logoUrl": "https://sstats.net/assets/logos/12737.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "pMOwrKVk"
+          ]
+        },
+        "id": 22295,
+        "name": "Bayern München II W",
+        "flashId": "pMOwrKVk",
+        "logoUrl": "https://sstats.net/assets/logos/22295.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      }
+    ],
+    "TotalCount": 7,
+    "traceId": "00-b99e1224b0263cfa3bb8b6043bc50e94-1baf4f67d35075bd-02"
+  }
+}

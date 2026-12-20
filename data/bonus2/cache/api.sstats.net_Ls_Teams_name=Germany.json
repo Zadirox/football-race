@@ -1,0 +1,372 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Germany",
+    "fetchedAt": "2026-12-20T01:09:39.985Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 16,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "27116"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "0fUDOOQt",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "nVoZ2uhT-bwfSIJYi.png",
+        "updated": "2025-12-03T23:24:34.8816654+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "df57f53a-80b0-11f0-982a-3cecef730a49",
+        "id": "germany/0fUDOOQt",
+        "slug": "germany",
+        "name": "Germany U23 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1719"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "4CDRh3hH",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "fswr75UH-jwMhrJiF.png",
+        "updated": "2026-12-14T12:58:15.6676283+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "10adc56d-1a0d-11ee-b461-bf26d837e884",
+        "id": "germany/4CDRh3hH",
+        "slug": "germany",
+        "name": "Germany W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "EgcQIuu0",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "QRxoFqA6-4Q9KdAaL.png",
+        "updated": "2026-10-01T18:19:05.5162887+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "4dae95d7-f55a-11f0-9833-3cecef730a49",
+        "id": "team-germany/EgcQIuu0",
+        "slug": "team-germany",
+        "name": "Team Germany"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "hK6sslzh",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "EXxQs1A6-UTKdsw7L.png",
+        "updated": "2025-10-18T23:44:44.4134837+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "6a4ace46-80a1-11f0-982a-3cecef730a49",
+        "id": "germany/hK6sslzh",
+        "slug": "germany",
+        "name": "Germany U16"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "19084"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "jw5C2EWj",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "46HujBzS-jwMhrJiF.png",
+        "updated": "2026-10-05T07:10:31.6854608+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "308c7484-80b0-11f0-982a-3cecef730a49",
+        "id": "germany/jw5C2EWj",
+        "slug": "germany",
+        "name": "Germany U20 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "Kt3jc6fh",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "Qw7409hT-raJr9r28.png",
+        "updated": "2026-12-16T20:00:56.4694297+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "e13b2938-805a-11f0-982a-3cecef730a49",
+        "id": "germany/Kt3jc6fh",
+        "slug": "germany",
+        "name": "Germany U19"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "MqIFQxv6",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "KG8p74kC-UTKdsw7L.png",
+        "updated": "2026-12-18T12:36:23.6396587+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "317b2db2-809d-11f0-982a-3cecef730a49",
+        "id": "germany/MqIFQxv6",
+        "slug": "germany",
+        "name": "Germany U17 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "17954"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "Ovg4vnk6",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "hMSw786k-lfZlm1uk.png",
+        "updated": "2026-12-17T02:30:27.2703557+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0da6dde8-805b-11f0-982a-3cecef730a49",
+        "id": "germany/Ovg4vnk6",
+        "slug": "germany",
+        "name": "Germany U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "25"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "ptQide1O",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "0SofTgVH-fB4vYUZp.png",
+        "updated": "2026-11-21T04:02:46.4407029+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "d69cb39e-023e-11ee-aee6-a0313308fc1d",
+        "id": "germany/ptQide1O",
+        "slug": "germany",
+        "name": "Germany"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "rsjjwfvJ",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "j7wDYFyB-618DRca7.png",
+        "updated": "2026-10-05T08:24:36.3666731+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "17e0d045-80a1-11f0-982a-3cecef730a49",
+        "id": "germany/rsjjwfvJ",
+        "slug": "germany",
+        "name": "Germany U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "19063"
+          ],
+          "pari": [
+            "496338"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "SMIBRIOa",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "CjHQmAQq-jwMhrJiF.png",
+        "updated": "2026-12-18T13:22:10.5103964+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a0f3460-809d-11f0-982a-3cecef730a49",
+        "id": "germany/SMIBRIOa",
+        "slug": "germany",
+        "name": "Germany U19 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "tWEpr74S",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "Wr4jPoiT-2cNVZDJ8.png",
+        "updated": "2025-08-29T19:49:32.9406577+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "eaf0bb72-80af-11f0-982a-3cecef730a49",
+        "id": "germany/tWEpr74S",
+        "slug": "germany",
+        "name": "Germany Med."
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "v9n5ERGc",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "hdV0NLhT-618DRca7.png",
+        "updated": "2025-10-19T01:43:16.6255648+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "11b121fe-80b1-11f0-982a-3cecef730a49",
+        "id": "germany/v9n5ERGc",
+        "slug": "germany",
+        "name": "Germany U16 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10310"
+          ],
+          "pari": [
+            "491770"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "xA3qsZh4",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "My9LtpgT-vZG58BBc.png",
+        "updated": "2026-11-19T05:30:28.520593+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "b2851a7c-49a7-11ee-b462-f7d33c9444ce",
+        "id": "germany/xA3qsZh4",
+        "slug": "germany",
+        "name": "Germany U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8196"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "YR1xIaFa",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "0jbNFnVH-ht99hStl.png",
+        "updated": "2026-11-27T07:40:26.9873861+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "b229f769-805a-11f0-982a-3cecef730a49",
+        "id": "germany/YR1xIaFa",
+        "slug": "germany",
+        "name": "Germany U21"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "zmMJPdgC",
+        "shortName": null,
+        "abbreviation": "GER",
+        "logoUrl": "WtJ624GG-UTKdsw7L.png",
+        "updated": "2026-10-10T07:57:23.7737993+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "acc2d513-13da-11f1-9833-3cecef730a49",
+        "id": "germany/zmMJPdgC",
+        "slug": "germany",
+        "name": "Germany Ol."
+      }
+    ],
+    "traceId": "00-7a4e805367464b83b8ed7dfdb76eec0f-55b2a50880b5c288-02"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Assane+Diao&limit=50",
+    "fetchedAt": "2026-12-20T01:23:26.037Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "6yGQceNh",
+        "slug": "diao-assane",
+        "name": "Assane Diao",
+        "shortName": "Diao A.",
+        "countryId": 176,
+        "role": "Forward",
+        "createdAt": "2026-10-14T22:18:40.838753+03:00",
+        "lastUpdateAt": "2026-10-14T22:21:04.2501853+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "hONkzw0r",
+        "profileUpdatedAt": "2026-10-14T22:21:04.2501853+03:00"
+      },
+      {
+        "country": {
+          "num": 166,
+          "id": "senegal",
+          "name": "Senegal",
+          "abbr2": "sn",
+          "abbr3": "SEN"
+        },
+        "id": "rZziaoTk",
+        "slug": "diao-assane",
+        "name": "Assane Diao",
+        "shortName": "Diao A.",
+        "countryId": 166,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:15:39.8433764+03:00",
+        "lastUpdateAt": "2026-11-27T21:50:58.2179605+03:00",
+        "currentMarketValue": "€29.8m",
+        "birthdate": "2005-09-07",
+        "photoUrl": "Wj8ADVzB-lQo2LYmN.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "ttyLthOA",
+        "profileUpdatedAt": "2026-11-27T21:50:58.2179605+03:00"
+      },
+      {
+        "country": {
+          "num": 166,
+          "id": "senegal",
+          "name": "Senegal",
+          "abbr2": "sn",
+          "abbr3": "SEN"
+        },
+        "id": "xf9mRaxG",
+        "slug": "diao-alassane",
+        "name": "Alassane Diao",
+        "shortName": "Diao A.",
+        "countryId": 166,
+        "role": "Midfielder",
+        "createdAt": "2026-10-01T05:47:25.6124413+03:00",
+        "lastUpdateAt": "2026-10-01T05:51:58.940469+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-04-12",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "v7GATwmr",
+        "profileUpdatedAt": "2026-10-01T05:51:58.940469+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-73f48e0eab3e425b58c9ffd38abf1b47-5b54e5e3913b1ef4-02"
+  }
+}

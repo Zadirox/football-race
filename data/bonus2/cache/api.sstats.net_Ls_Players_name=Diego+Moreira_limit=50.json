@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Diego+Moreira&limit=50",
+    "fetchedAt": "2026-12-20T01:26:59.335Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "0QNoKs1B",
+        "slug": "moreira-diego",
+        "name": "Diego Moreira",
+        "shortName": "Moreira D.",
+        "countryId": 32,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:15:31.9760651+03:00",
+        "lastUpdateAt": "2026-11-24T04:12:28.7672836+03:00",
+        "currentMarketValue": "€24.1m",
+        "birthdate": "2004-08-06",
+        "photoUrl": "I5mNkLWg-4bVmH5mp.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "8Sa8HInO",
+        "profileUpdatedAt": "2026-11-24T04:12:28.7672836+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-50c6cb90db26c4510eae91799f452361-2d7e0f41b3f89bd4-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Josh+Sheehan&limit=50",
+    "fetchedAt": "2026-12-20T01:32:55.942Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "OGsSHY2H",
+        "slug": "sheehan-josh",
+        "name": "Josh Sheehan",
+        "shortName": "Sheehan J.",
+        "countryId": 207,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T15:24:31.8645082+03:00",
+        "lastUpdateAt": "2026-11-25T20:42:18.5820309+03:00",
+        "currentMarketValue": "€386k",
+        "birthdate": "1995-03-30",
+        "photoUrl": "p4erF8zB-049OHMPP.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "Or1bBrWD",
+        "profileUpdatedAt": "2026-11-25T20:42:18.5820309+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1388e52d483a9dbbc4a2047beee79862-1985ab34fbd1dd8c-02"
+  }
+}

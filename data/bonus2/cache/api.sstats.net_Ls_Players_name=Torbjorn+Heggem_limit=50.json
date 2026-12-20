@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Torbjorn+Heggem&limit=50",
+    "fetchedAt": "2026-12-20T01:32:07.419Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-084c14fffc5804e6cbca5f54b2f2d83c-3f3fab18b442b146-02"
+  }
+}

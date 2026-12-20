@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Orjan+Nyland&limit=50",
+    "fetchedAt": "2026-12-20T01:35:18.607Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "UJ9btoDi",
+        "slug": "nyland-orjan",
+        "name": "Orjan Nyland",
+        "shortName": "Nyland O.",
+        "countryId": 145,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T17:52:29.4077115+03:00",
+        "lastUpdateAt": "2026-11-28T07:09:55.4783902+03:00",
+        "currentMarketValue": "€749k",
+        "birthdate": "1990-09-10",
+        "photoUrl": "E3Pfeof5-je9EQSC3.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "KbS1suSm",
+        "profileUpdatedAt": "2026-11-28T07:09:55.4783902+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-4d5164181512a253cf51f6c488b8d3c6-7e2d3e2bc6910dc4-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Antonio+Nusa&limit=50",
+    "fetchedAt": "2026-12-20T01:32:25.023Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "rHwRvHQp",
+        "slug": "nusa-antonio",
+        "name": "Antonio Nusa",
+        "shortName": "Nusa A.",
+        "countryId": 145,
+        "role": "Forward",
+        "createdAt": "2026-09-27T17:52:29.2820005+03:00",
+        "lastUpdateAt": "2026-11-28T07:10:10.0698741+03:00",
+        "currentMarketValue": "€34.9m",
+        "birthdate": "2005-04-17",
+        "photoUrl": "p4XL5sjl-25H2zoUE.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "KbS1suSm",
+        "profileUpdatedAt": "2026-11-28T07:10:10.0698741+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-67e89372492c878fb091ecaec471b03c-e650d2c61dc24519-02"
+  }
+}

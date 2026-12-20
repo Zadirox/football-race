@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Elliot+Anderson&limit=50",
+    "fetchedAt": "2026-12-20T01:29:41.924Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "KdYCbsbE",
+        "slug": "anderson-elliott",
+        "name": "Elliot Anderson",
+        "shortName": "Anderson E.",
+        "countryId": 198,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:47.983279+03:00",
+        "currentMarketValue": "€77.7m",
+        "birthdate": "2002-11-06",
+        "photoUrl": "4jVbVRYA-IJWwx5gq.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-24T21:54:47.983279+03:00"
+      },
+      {
+        "country": {
+          "num": 199,
+          "id": "scotland",
+          "name": "Scotland",
+          "abbr2": "gb-sct",
+          "abbr3": "SCO"
+        },
+        "id": "WKq8epqt",
+        "slug": "anderson-elliot",
+        "name": "Elliot Anderson",
+        "shortName": "Anderson E.",
+        "countryId": 199,
+        "role": null,
+        "createdAt": "2026-10-16T11:04:04.1162318+03:00",
+        "lastUpdateAt": "2026-10-16T11:10:48.4859223+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2000-02-29",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-16T11:10:48.4859223+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-721636fe92fd0319ec7aec59e4781ba8-2811d07db9393516-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Lucas+Da+Cunha&limit=50",
+    "fetchedAt": "2026-12-20T01:25:36.405Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "IXqHAIWJ",
+        "slug": "da-cunha-lucas",
+        "name": "Lucas Da Cunha",
+        "shortName": "Da Cunha L.",
+        "countryId": 77,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:15:39.8433764+03:00",
+        "lastUpdateAt": "2026-11-27T21:51:28.7780461+03:00",
+        "currentMarketValue": "€19.9m",
+        "birthdate": "2001-06-09",
+        "photoUrl": "KG82ujjl-KSYR4JfM.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "ttyLthOA",
+        "profileUpdatedAt": "2026-11-27T21:51:28.7780461+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-32bdec530dffcbd1b67754eeba81803b-6ec5f4b795b4b8fc-02"
+  }
+}

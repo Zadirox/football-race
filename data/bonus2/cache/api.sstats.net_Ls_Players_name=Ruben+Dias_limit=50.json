@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Ruben+Dias&limit=50",
+    "fetchedAt": "2026-12-20T01:30:55.137Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "OpVD3nmU",
+        "slug": "dias-ruben",
+        "name": "Ruben Dias",
+        "shortName": "Dias R.",
+        "countryId": 155,
+        "role": "Defender",
+        "createdAt": "2026-09-27T18:38:24.7177133+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:05.7017444+03:00",
+        "currentMarketValue": "€55.4m",
+        "birthdate": "1997-05-14",
+        "photoUrl": "0WLiPFGG-KhpHYXII.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-24T02:37:05.7017444+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-931e555ec051314c7990012cfb337a08-738396a327c7d770-02"
+  }
+}

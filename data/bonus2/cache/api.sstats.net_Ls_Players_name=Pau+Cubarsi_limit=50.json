@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Pau+Cubarsi&limit=50",
+    "fetchedAt": "2026-12-20T01:28:51.493Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "UgTrNwCF",
+        "slug": "cubarsi-pau",
+        "name": "Pau Cubarsi",
+        "shortName": "Cubarsi P.",
+        "countryId": 176,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:42.0116841+03:00",
+        "currentMarketValue": "€103.5m",
+        "birthdate": "2007-01-22",
+        "photoUrl": "hhTGHsDa-p2Ij2bCm.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "SKbpVP5K",
+        "profileUpdatedAt": "2026-11-24T21:54:42.0116841+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-cea458f2b150dcd60df3be787fc9059e-917bf3eca3cb1b02-02"
+  }
+}

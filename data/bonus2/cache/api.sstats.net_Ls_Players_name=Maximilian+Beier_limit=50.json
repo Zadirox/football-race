@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Maximilian+Beier&limit=50",
+    "fetchedAt": "2026-12-20T01:21:55.498Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "6PhlgcmU",
+        "slug": "beier-maximilian",
+        "name": "Maximilian Beier",
+        "shortName": "Beier M.",
+        "countryId": 81,
+        "role": "Forward",
+        "createdAt": "2026-09-27T19:35:27.7490166+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:28.6774412+03:00",
+        "currentMarketValue": "€38.0m",
+        "birthdate": "2002-10-17",
+        "photoUrl": "jBoNzSwS-KQF0mH0q.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "nP1i5US1",
+        "profileUpdatedAt": "2026-11-23T21:53:28.6774412+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-ba2169eec6433c75eaf11e250650bdf5-ae1e938a213d7328-02"
+  }
+}

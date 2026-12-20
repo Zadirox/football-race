@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=simeone&limit=50",
+    "fetchedAt": "2026-12-20T01:21:38.822Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "country": {
+          "num": 22,
+          "id": "argentina",
+          "name": "Argentina",
+          "abbr2": "ar",
+          "abbr3": "ARG"
+        },
+        "id": "6m566fII",
+        "slug": "simeone-giovanni",
+        "name": "Giovanni Simeone",
+        "shortName": "Simeone G.",
+        "countryId": 22,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:22:41.3048017+03:00",
+        "lastUpdateAt": "2026-11-25T21:37:45.88393+03:00",
+        "currentMarketValue": "€6.5m",
+        "birthdate": "1995-07-05",
+        "photoUrl": "UiaRUhYg-fcLcrjqA.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "MZFZnvX4",
+        "profileUpdatedAt": "2026-11-25T21:37:45.88393+03:00"
+      },
+      {
+        "country": {
+          "num": 22,
+          "id": "argentina",
+          "name": "Argentina",
+          "abbr2": "ar",
+          "abbr3": "ARG"
+        },
+        "id": "AZ18LjKN",
+        "slug": "simeone-diego",
+        "name": "Diego Simeone",
+        "shortName": "Simeone D.",
+        "countryId": 22,
+        "role": "Coach",
+        "createdAt": "2026-09-27T12:53:51.8648043+03:00",
+        "lastUpdateAt": "2026-11-28T04:21:04.4871004+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1970-04-28",
+        "photoUrl": "WMuo6rAr-KUHt3oft.png",
+        "contractExpires": "2027-06-30",
+        "gender": null,
+        "currentTeamId": "jaarqpLQ",
+        "profileUpdatedAt": "2026-11-28T04:21:04.4871004+03:00"
+      },
+      {
+        "country": {
+          "num": 22,
+          "id": "argentina",
+          "name": "Argentina",
+          "abbr2": "ar",
+          "abbr3": "ARG"
+        },
+        "id": "IJTJu41i",
+        "slug": "simeone-giuliano",
+        "name": "Giuliano Simeone",
+        "shortName": "Simeone G.",
+        "countryId": 22,
+        "role": "Forward",
+        "createdAt": "2026-09-27T12:53:51.8648043+03:00",
+        "lastUpdateAt": "2026-11-28T04:21:38.6766575+03:00",
+        "currentMarketValue": "€40.3m",
+        "birthdate": "2002-12-18",
+        "photoUrl": "vooBfuYg-fNz37Lsg.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "jaarqpLQ",
+        "profileUpdatedAt": "2026-11-28T04:21:38.6766575+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "no1qkauh",
+        "slug": "lipani-simeone",
+        "name": "Simeone Lipani",
+        "shortName": "Lipani S.",
+        "countryId": 98,
+        "role": "Defender",
+        "createdAt": "2026-10-08T04:44:36.8583568+03:00",
+        "lastUpdateAt": "2026-10-08T04:50:53.77784+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-06-13",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "6uemfhd7",
+        "profileUpdatedAt": "2026-10-08T04:50:53.77784+03:00"
+      },
+      {
+        "country": {
+          "num": 22,
+          "id": "argentina",
+          "name": "Argentina",
+          "abbr2": "ar",
+          "abbr3": "ARG"
+        },
+        "id": "roYcbF1k",
+        "slug": "simeone-gianluca",
+        "name": "Gianluca Simeone",
+        "shortName": "Simeone G.",
+        "countryId": 22,
+        "role": null,
+        "createdAt": "2026-10-02T11:01:39.278644+03:00",
+        "lastUpdateAt": "2026-10-05T01:04:12.6947947+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-07-23",
+        "photoUrl": "UDCMqbEG-KtOA3nDq.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-02T11:02:21.3752654+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "viC5vX0R",
+        "slug": "simeone-rafael",
+        "name": "Rafael Simeone",
+        "shortName": "Simeone R.",
+        "countryId": 98,
+        "role": "Midfielder",
+        "createdAt": "2026-10-17T17:00:51.4886525+03:00",
+        "lastUpdateAt": "2026-10-17T17:15:02.1571716+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "vmNqd0S4",
+        "profileUpdatedAt": "2026-10-17T17:15:02.1571716+03:00"
+      },
+      {
+        "country": {
+          "num": 103,
+          "id": "kenya",
+          "name": "Kenya",
+          "abbr2": "ke",
+          "abbr3": "KEN"
+        },
+        "id": "vVs5jOHs",
+        "slug": "makiri-simeone",
+        "name": "Simeone Makiri",
+        "shortName": "Makiri S.",
+        "countryId": 103,
+        "role": "Player",
+        "createdAt": "2026-10-04T10:53:38.0982273+03:00",
+        "lastUpdateAt": "2026-10-04T11:02:28.7599915+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "hnHKvkYg",
+        "profileUpdatedAt": "2026-10-04T11:02:28.7599915+03:00"
+      },
+      {
+        "country": {
+          "num": 128,
+          "id": "mexico",
+          "name": "Mexico",
+          "abbr2": "mx",
+          "abbr3": "MEX"
+        },
+        "id": "xQgvs1fo",
+        "slug": "henrique-simeone",
+        "name": "Simeone",
+        "shortName": "Simeone",
+        "countryId": 128,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:20:41.425095+03:00",
+        "lastUpdateAt": "2026-11-27T17:53:54.1375194+03:00",
+        "currentMarketValue": "€24k",
+        "birthdate": "2007-06-12",
+        "photoUrl": "8dPWvjjl-WMSAumQk.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "Iy4albIC",
+        "profileUpdatedAt": "2026-11-27T17:53:54.1375194+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-16266fcd5b206cde28bae7ce3e2c7c20-b3006791d01173bf-02"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=GbB957na&limit=1000",
+    "fetchedAt": "2026-12-20T01:09:37.175Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "n14cbFT8",
+        "slug": "van-bommel-mark",
+        "name": "Mark van Bommel",
+        "shortName": "van Bommel M.",
+        "countryId": 139,
+        "role": "Coach",
+        "createdAt": "2026-09-28T05:27:48.4272404+03:00",
+        "lastUpdateAt": "2026-11-21T15:52:45.7102619+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1977-04-22",
+        "photoUrl": "C21dQwdM-nD9A5DLl.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "GbB957na",
+        "profileUpdatedAt": "2026-11-21T15:52:45.7102619+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "v1ELIhCI",
+        "slug": "fichaux-claude",
+        "name": "Claude Fichaux",
+        "shortName": "Fichaux C.",
+        "countryId": 77,
+        "role": "Coach",
+        "createdAt": "2026-09-30T11:03:26.0305029+03:00",
+        "lastUpdateAt": "2026-09-30T11:09:22.755403+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1969-03-24",
+        "photoUrl": "OzUHDtGG-p4VqvkNS.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "GbB957na",
+        "profileUpdatedAt": "2026-09-30T11:09:22.755403+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-42bd3c79e82e9f07341d85b506b26795-13ac779e6a3dd320-02"
+  }
+}

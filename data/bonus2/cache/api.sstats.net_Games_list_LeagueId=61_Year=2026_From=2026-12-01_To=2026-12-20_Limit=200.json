@@ -1,0 +1,3079 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Games/list?LeagueId=61&Year=2026&From=2026-12-01&To=2026-12-20&Limit=200",
+    "fetchedAt": "2026-12-20T01:36:02.777Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 18,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": "YoDu3Xa5",
+          "pari": "70186623"
+        },
+        "id": 1552844,
+        "flashId": "YoDu3Xa5",
+        "date": "2026-12-04T22:45:00+03:00",
+        "dateUtc": 1796413500,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 2,
+        "homeHTResult": 0,
+        "awayHTResult": 2,
+        "homeFTResult": 0,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "MLmY2yB1"
+            ],
+            "pari": [
+              "425987"
+            ]
+          },
+          "id": 96,
+          "name": "Toulouse",
+          "flashId": "MLmY2yB1",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "CjhkPw0k"
+            ],
+            "pari": [
+              "473404"
+            ]
+          },
+          "id": 85,
+          "name": "Paris Saint Germain",
+          "flashId": "CjhkPw0k",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 6.5
+              },
+              {
+                "name": "Away",
+                "value": 1.4
+              },
+              {
+                "name": "Draw",
+                "value": 5.25
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 5
+              },
+              {
+                "name": "Away",
+                "value": 1.17
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 2.75
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.17
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.12
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.44
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.67
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "G8RihGom",
+          "pari": "70186627"
+        },
+        "id": 1552838,
+        "flashId": "G8RihGom",
+        "date": "2026-12-05T19:15:00+03:00",
+        "dateUtc": 1796487300,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 1,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "pfDZL71o"
+            ],
+            "pari": [
+              "471749"
+            ]
+          },
+          "id": 79,
+          "name": "Lille",
+          "flashId": "pfDZL71o",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "MTLr36WA"
+            ],
+            "pari": [
+              "425999"
+            ]
+          },
+          "id": 108,
+          "name": "Auxerre",
+          "flashId": "MTLr36WA",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.4
+              },
+              {
+                "name": "Away",
+                "value": 8.5
+              },
+              {
+                "name": "Draw",
+                "value": 4.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.11
+              },
+              {
+                "name": "Away",
+                "value": 6.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.08
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.18
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.75
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.53
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 0.5",
+                "value": 1.83
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "WI4KAO1E",
+          "pari": "70186655"
+        },
+        "id": 1552837,
+        "flashId": "WI4KAO1E",
+        "date": "2026-12-05T22:45:00+03:00",
+        "dateUtc": 1796499900,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 0,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {},
+          "id": 116,
+          "name": "Lens",
+          "flashId": null,
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "CIEe04GT"
+            ],
+            "pari": [
+              "426006"
+            ]
+          },
+          "id": 111,
+          "name": "Le Havre",
+          "flashId": "CIEe04GT",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.33
+              },
+              {
+                "name": "Away",
+                "value": 8.5
+              },
+              {
+                "name": "Draw",
+                "value": 5.25
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.1
+              },
+              {
+                "name": "Away",
+                "value": 7
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.07
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.17
+              },
+              {
+                "name": "Draw/Away",
+                "value": 3.4
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.3
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "dnT7lYpC",
+          "pari": "70186631"
+        },
+        "id": 1552840,
+        "flashId": "dnT7lYpC",
+        "date": "2026-12-05T22:45:00+03:00",
+        "dateUtc": 1796499900,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 1,
+        "homeFTResult": 2,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "2PIvr8o4"
+            ],
+            "pari": [
+              "469835"
+            ]
+          },
+          "id": 91,
+          "name": "Monaco",
+          "flashId": "2PIvr8o4",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "SAlF91iL"
+            ],
+            "pari": [
+              "472392"
+            ]
+          },
+          "id": 77,
+          "name": "Angers",
+          "flashId": "SAlF91iL",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.27
+              },
+              {
+                "name": "Away",
+                "value": 11
+              },
+              {
+                "name": "Draw",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.07
+              },
+              {
+                "name": "Away",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.05
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.12
+              },
+              {
+                "name": "Draw/Away",
+                "value": 3.75
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.57
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 0.5",
+                "value": 1.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "4CWFnCFO",
+          "pari": "70186643"
+        },
+        "id": 1552841,
+        "flashId": "4CWFnCFO",
+        "date": "2026-12-05T22:45:00+03:00",
+        "dateUtc": 1796499900,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 0,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 0,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "0OEHEprs"
+            ],
+            "pari": [
+              "425994"
+            ]
+          },
+          "id": 114,
+          "name": "Paris FC",
+          "flashId": "0OEHEprs",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "ER0NeOOp"
+            ],
+            "pari": [
+              "410427"
+            ]
+          },
+          "id": 1298,
+          "name": "Le Mans",
+          "flashId": "ER0NeOOp",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.44
+              },
+              {
+                "name": "Away",
+                "value": 7
+              },
+              {
+                "name": "Draw",
+                "value": 4.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.14
+              },
+              {
+                "name": "Away",
+                "value": 5.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.1
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.18
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.62
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.3
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.5
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "QL9X4gVh",
+          "pari": "70186635"
+        },
+        "id": 1552843,
+        "flashId": "QL9X4gVh",
+        "date": "2026-12-05T22:45:00+03:00",
+        "dateUtc": 1796499900,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 2,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 0,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "nP6UzIU1"
+            ],
+            "pari": [
+              "471381"
+            ]
+          },
+          "id": 95,
+          "name": "Strasbourg",
+          "flashId": "nP6UzIU1",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "jgNAYRGi"
+            ],
+            "pari": [
+              "443862"
+            ]
+          },
+          "id": 97,
+          "name": "Lorient",
+          "flashId": "jgNAYRGi",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.3
+              },
+              {
+                "name": "Away",
+                "value": 3.2
+              },
+              {
+                "name": "Draw",
+                "value": 3.3
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.62
+              },
+              {
+                "name": "Away",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.33
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.33
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.4
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "tCGm1BUH",
+          "pari": "70186639"
+        },
+        "id": 1552845,
+        "flashId": "tCGm1BUH",
+        "date": "2026-12-06T17:00:00+03:00",
+        "dateUtc": 1796565600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 2,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 1,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "fsfAHubD"
+            ],
+            "pari": [
+              "425989"
+            ]
+          },
+          "id": 110,
+          "name": "Estac Troyes",
+          "flashId": "fsfAHubD",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "2akflumR"
+            ],
+            "pari": [
+              "427031"
+            ]
+          },
+          "id": 80,
+          "name": "Lyon",
+          "flashId": "2akflumR",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.6
+              },
+              {
+                "name": "Away",
+                "value": 2
+              },
+              {
+                "name": "Draw",
+                "value": 3.4
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.75
+              },
+              {
+                "name": "Away",
+                "value": 1.4
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.8
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.3
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.25
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.44
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.73
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "h8BP6F0t",
+          "pari": "70186647"
+        },
+        "id": 1552842,
+        "flashId": "h8BP6F0t",
+        "date": "2026-12-06T19:15:00+03:00",
+        "dateUtc": 1796573700,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 4,
+        "awayResult": 3,
+        "homeHTResult": 2,
+        "awayHTResult": 1,
+        "homeFTResult": 4,
+        "awayFTResult": 3,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "d2nnj1IE"
+            ],
+            "pari": [
+              "472101"
+            ]
+          },
+          "id": 94,
+          "name": "Rennes",
+          "flashId": "d2nnj1IE",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "Cr4VGaUl"
+            ],
+            "pari": [
+              "354339"
+            ]
+          },
+          "id": 106,
+          "name": "Stade Brestois 29",
+          "flashId": "Cr4VGaUl",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2
+              },
+              {
+                "name": "Away",
+                "value": 3.5
+              },
+              {
+                "name": "Draw",
+                "value": 3.7
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.44
+              },
+              {
+                "name": "Away",
+                "value": 2.62
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.28
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.57
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.53
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "OYUajfGa",
+          "pari": "70186651"
+        },
+        "id": 1552839,
+        "flashId": "OYUajfGa",
+        "date": "2026-12-06T22:45:00+03:00",
+        "dateUtc": 1796586300,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 0,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "SblU3Hee"
+            ],
+            "pari": [
+              "443863"
+            ]
+          },
+          "id": 81,
+          "name": "Marseille",
+          "flashId": "SblU3Hee",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "YagoQJpq"
+            ],
+            "pari": [
+              "474496"
+            ]
+          },
+          "id": 84,
+          "name": "Nice",
+          "flashId": "YagoQJpq",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2
+              },
+              {
+                "name": "Away",
+                "value": 3.6
+              },
+              {
+                "name": "Draw",
+                "value": 3.6
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.44
+              },
+              {
+                "name": "Away",
+                "value": 2.62
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.28
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.53
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "Uk44Jhpn",
+          "pari": "70395787"
+        },
+        "id": 1552847,
+        "flashId": "Uk44Jhpn",
+        "date": "2026-12-11T22:45:00+03:00",
+        "dateUtc": 1797018300,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "MTLr36WA"
+            ],
+            "pari": [
+              "425999"
+            ]
+          },
+          "id": 108,
+          "name": "Auxerre",
+          "flashId": "MTLr36WA",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "MLmY2yB1"
+            ],
+            "pari": [
+              "425987"
+            ]
+          },
+          "id": 96,
+          "name": "Toulouse",
+          "flashId": "MLmY2yB1",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 4.5
+              },
+              {
+                "name": "Away",
+                "value": 1.8
+              },
+              {
+                "name": "Draw",
+                "value": 3.6
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3
+              },
+              {
+                "name": "Away",
+                "value": 1.36
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.91
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.22
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.4
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.75
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "nTkhU9b4",
+          "pari": "70395771"
+        },
+        "id": 1552852,
+        "flashId": "nTkhU9b4",
+        "date": "2026-12-12T19:15:00+03:00",
+        "dateUtc": 1797092100,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 0,
+        "homeHTResult": 2,
+        "awayHTResult": 0,
+        "homeFTResult": 2,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "CjhkPw0k"
+            ],
+            "pari": [
+              "473404"
+            ]
+          },
+          "id": 85,
+          "name": "Paris Saint Germain",
+          "flashId": "CjhkPw0k",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "0OEHEprs"
+            ],
+            "pari": [
+              "425994"
+            ]
+          },
+          "id": 114,
+          "name": "Paris FC",
+          "flashId": "0OEHEprs",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.5
+              },
+              {
+                "name": "Away",
+                "value": 5.75
+              },
+              {
+                "name": "Draw",
+                "value": 4.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.2
+              },
+              {
+                "name": "Away",
+                "value": 4.33
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.14
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.18
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.5
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.4
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "EPEeakaU",
+          "pari": "70395791"
+        },
+        "id": 1552846,
+        "flashId": "EPEeakaU",
+        "date": "2026-12-12T22:45:00+03:00",
+        "dateUtc": 1797104700,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 0,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "SAlF91iL"
+            ],
+            "pari": [
+              "472392"
+            ]
+          },
+          "id": 77,
+          "name": "Angers",
+          "flashId": "SAlF91iL",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "nP6UzIU1"
+            ],
+            "pari": [
+              "471381"
+            ]
+          },
+          "id": 95,
+          "name": "Strasbourg",
+          "flashId": "nP6UzIU1",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.9
+              },
+              {
+                "name": "Away",
+                "value": 1.95
+              },
+              {
+                "name": "Draw",
+                "value": 3.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.75
+              },
+              {
+                "name": "Away",
+                "value": 1.4
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.8
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.25
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.4
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.75
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "xG7CHWEb",
+          "pari": "70395779"
+        },
+        "id": 1552848,
+        "flashId": "xG7CHWEb",
+        "date": "2026-12-12T22:45:00+03:00",
+        "dateUtc": 1797104700,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 0,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "Cr4VGaUl"
+            ],
+            "pari": [
+              "354339"
+            ]
+          },
+          "id": 106,
+          "name": "Stade Brestois 29",
+          "flashId": "Cr4VGaUl",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "fsfAHubD"
+            ],
+            "pari": [
+              "425989"
+            ]
+          },
+          "id": 110,
+          "name": "Estac Troyes",
+          "flashId": "fsfAHubD",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.75
+              },
+              {
+                "name": "Away",
+                "value": 4.33
+              },
+              {
+                "name": "Draw",
+                "value": 3.8
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.33
+              },
+              {
+                "name": "Away",
+                "value": 3.25
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.22
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.95
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.4
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "AT5KFAqB",
+          "pari": "70395783"
+        },
+        "id": 1552849,
+        "flashId": "AT5KFAqB",
+        "date": "2026-12-12T22:45:00+03:00",
+        "dateUtc": 1797104700,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 0,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 2,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "CIEe04GT"
+            ],
+            "pari": [
+              "426006"
+            ]
+          },
+          "id": 111,
+          "name": "Le Havre",
+          "flashId": "CIEe04GT",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "ER0NeOOp"
+            ],
+            "pari": [
+              "410427"
+            ]
+          },
+          "id": 1298,
+          "name": "Le Mans",
+          "flashId": "ER0NeOOp",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.75
+              },
+              {
+                "name": "Away",
+                "value": 2.62
+              },
+              {
+                "name": "Draw",
+                "value": 3.3
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.83
+              },
+              {
+                "name": "Away",
+                "value": 1.83
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.44
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.33
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.44
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.53
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.53
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "v3npWVTi",
+          "pari": "70395775"
+        },
+        "id": 1552851,
+        "flashId": "v3npWVTi",
+        "date": "2026-12-12T22:45:00+03:00",
+        "dateUtc": 1797104700,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 2,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 1,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "YagoQJpq"
+            ],
+            "pari": [
+              "474496"
+            ]
+          },
+          "id": 84,
+          "name": "Nice",
+          "flashId": "YagoQJpq",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {},
+          "id": 116,
+          "name": "Lens",
+          "flashId": null,
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.3
+              },
+              {
+                "name": "Away",
+                "value": 2.88
+              },
+              {
+                "name": "Draw",
+                "value": 3.7
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.67
+              },
+              {
+                "name": "Away",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.4
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.57
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "Ig9SDlEN",
+          "pari": "70395763"
+        },
+        "id": 1552850,
+        "flashId": "Ig9SDlEN",
+        "date": "2026-12-13T17:00:00+03:00",
+        "dateUtc": 1797170400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 0,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 2,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "jgNAYRGi"
+            ],
+            "pari": [
+              "443862"
+            ]
+          },
+          "id": 97,
+          "name": "Lorient",
+          "flashId": "jgNAYRGi",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "pfDZL71o"
+            ],
+            "pari": [
+              "471749"
+            ]
+          },
+          "id": 79,
+          "name": "Lille",
+          "flashId": "pfDZL71o",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.3
+              },
+              {
+                "name": "Away",
+                "value": 2.3
+              },
+              {
+                "name": "Draw",
+                "value": 3.1
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2
+              },
+              {
+                "name": "Away",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.5
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.36
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.36
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.5
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.53
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.44
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.75
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "fgg0SmTG",
+          "pari": "70395767"
+        },
+        "id": 1552853,
+        "flashId": "fgg0SmTG",
+        "date": "2026-12-13T19:15:00+03:00",
+        "dateUtc": 1797178500,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 4,
+        "awayResult": 2,
+        "homeHTResult": 2,
+        "awayHTResult": 1,
+        "homeFTResult": 4,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "d2nnj1IE"
+            ],
+            "pari": [
+              "472101"
+            ]
+          },
+          "id": 94,
+          "name": "Rennes",
+          "flashId": "d2nnj1IE",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "2PIvr8o4"
+            ],
+            "pari": [
+              "469835"
+            ]
+          },
+          "id": 91,
+          "name": "Monaco",
+          "flashId": "2PIvr8o4",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.3
+              },
+              {
+                "name": "Away",
+                "value": 3
+              },
+              {
+                "name": "Draw",
+                "value": 3.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.67
+              },
+              {
+                "name": "Away",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.36
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.57
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.57
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.67
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "n9ab8Syo",
+          "pari": "70395795"
+        },
+        "id": 1552854,
+        "flashId": "n9ab8Syo",
+        "date": "2026-12-13T22:45:00+03:00",
+        "dateUtc": 1797191100,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 2,
+        "homeHTResult": 1,
+        "awayHTResult": 2,
+        "homeFTResult": 1,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "2akflumR"
+            ],
+            "pari": [
+              "427031"
+            ]
+          },
+          "id": 80,
+          "name": "Lyon",
+          "flashId": "2akflumR",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "SblU3Hee"
+            ],
+            "pari": [
+              "443863"
+            ]
+          },
+          "id": 81,
+          "name": "Marseille",
+          "flashId": "SblU3Hee",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "b250bb2b-65af-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "KIShoMk3"
+              ],
+              "pari": [
+                "11920",
+                "142107",
+                "49403"
+              ]
+            },
+            "id": 61,
+            "name": "Ligue 1",
+            "country": {
+              "code": "FR",
+              "name": "France"
+            },
+            "flashScoreId": "KIShoMk3"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.2
+              },
+              {
+                "name": "Away",
+                "value": 3.25
+              },
+              {
+                "name": "Draw",
+                "value": 3.4
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.57
+              },
+              {
+                "name": "Away",
+                "value": 2.25
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.33
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.3
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.62
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.44
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-69e3ab42df9d97d8f61716fd06918785-3a2fc5e4ca36de35-02"
+  }
+}

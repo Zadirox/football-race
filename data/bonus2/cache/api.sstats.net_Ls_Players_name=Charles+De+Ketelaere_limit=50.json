@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Charles+De+Ketelaere&limit=50",
+    "fetchedAt": "2026-12-20T01:27:02.144Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "2eOa3r1T",
+        "slug": "de-ketelaere-charles",
+        "name": "Charles De Ketelaere",
+        "shortName": "De Ketelaere C.",
+        "countryId": 32,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:15:31.8260918+03:00",
+        "lastUpdateAt": "2026-11-24T04:12:36.358634+03:00",
+        "currentMarketValue": "€29.8m",
+        "birthdate": "2001-03-10",
+        "photoUrl": "ATB2pSzS-MDOhtKOh.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "8C9JjMXu",
+        "profileUpdatedAt": "2026-11-24T04:12:36.358634+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1e0f2644ec72c3bf9d803039bdedbe4e-dae660e1fbd23ee5-02"
+  }
+}

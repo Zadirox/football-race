@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=cambiaghi&limit=50",
+    "fetchedAt": "2026-12-20T01:26:25.089Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "6g2p8SvF",
+        "slug": "cambiaghi-michela",
+        "name": "Michela Cambiaghi",
+        "shortName": "Cambiaghi M.",
+        "countryId": 98,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:14:49.6365794+03:00",
+        "lastUpdateAt": "2026-11-25T01:01:08.8060824+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1996-02-04",
+        "photoUrl": "EBonvbe5-QVMgpmAq.png",
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": "xQttQvNr",
+        "profileUpdatedAt": "2026-11-25T01:01:08.8060824+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "80NWC6K6",
+        "slug": "cambiaghi-nicolo",
+        "name": "Nicolo Cambiaghi",
+        "shortName": "Cambiaghi N.",
+        "countryId": 98,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:27:10.0562487+03:00",
+        "lastUpdateAt": "2026-11-25T19:10:37.069829+03:00",
+        "currentMarketValue": "€13.5m",
+        "birthdate": "2000-12-28",
+        "photoUrl": "htwc5Khl-E79nUGQD.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "0M9xNN8N",
+        "profileUpdatedAt": "2026-11-25T19:10:37.069829+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f31e30e98de091f301f7795be7d5dba1-992b11ff100afcbf-02"
+  }
+}

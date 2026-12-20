@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Ga%C3%ABtan+Perrin&limit=50",
+    "fetchedAt": "2026-12-20T01:24:13.208Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-5377a177d4318c3c158541a55f9ff789-db5e703cc7c56bdb-02"
+  }
+}

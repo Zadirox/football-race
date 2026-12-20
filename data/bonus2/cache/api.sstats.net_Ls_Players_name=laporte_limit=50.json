@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=laporte&limit=50",
+    "fetchedAt": "2026-12-20T01:28:57.168Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "KO7qJXod",
+        "slug": "delaporte-alexandre",
+        "name": "Alexandre Delaporte",
+        "shortName": "Delaporte A.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-10-09T04:43:40.3709618+03:00",
+        "lastUpdateAt": "2026-10-09T04:49:15.8690952+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1995-02-10",
+        "photoUrl": "M9OU6Eh5-C6FVD2kE.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "67GDbEtI",
+        "profileUpdatedAt": "2026-10-09T04:49:15.8690952+03:00"
+      },
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "SYnaB65s",
+        "slug": "laporte-aymeric",
+        "name": "Aymeric Laporte",
+        "shortName": "Laporte A.",
+        "countryId": 176,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:55:06.2820874+03:00",
+        "currentMarketValue": "€8.1m",
+        "birthdate": "1994-05-27",
+        "photoUrl": "tzVg0CyB-CtdZBcFm.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "IP5zl0cJ",
+        "profileUpdatedAt": "2026-11-24T21:55:06.2820874+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "WzMX4JOn",
+        "slug": "laporte-julien",
+        "name": "Julien Laporte",
+        "shortName": "Laporte J.",
+        "countryId": 77,
+        "role": "Defender",
+        "createdAt": "2026-09-27T15:19:06.0558356+03:00",
+        "lastUpdateAt": "2026-11-25T23:45:59.1652116+03:00",
+        "currentMarketValue": "€817k",
+        "birthdate": "1993-11-04",
+        "photoUrl": "bu3lrEXg-lGEa0JEA.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "Eyf00syR",
+        "profileUpdatedAt": "2026-11-25T23:45:59.1652116+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "Yq1rfeK8",
+        "slug": "delaporte-kyano",
+        "name": "Kyano Delaporte",
+        "shortName": "Delaporte K.",
+        "countryId": 32,
+        "role": null,
+        "createdAt": "2026-10-05T00:00:54.7129723+03:00",
+        "lastUpdateAt": "2026-10-14T21:20:32.5569026+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2006-02-08",
+        "photoUrl": null,
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-14T21:20:32.5569026+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-4d211356438f1bcb172e60e4f9ca94b5-02879c800b89c44e-02"
+  }
+}

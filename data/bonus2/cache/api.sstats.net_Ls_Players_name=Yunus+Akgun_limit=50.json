@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Yunus+Akgun&limit=50",
+    "fetchedAt": "2026-12-20T01:24:26.421Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "id": "GMMnzfim",
+        "slug": "akgun-yunus",
+        "name": "Yunus Akgun",
+        "shortName": "Akgun Y.",
+        "countryId": 191,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:44:04.1796519+03:00",
+        "lastUpdateAt": "2026-11-26T23:55:05.6082539+03:00",
+        "currentMarketValue": "€17.6m",
+        "birthdate": "2000-07-07",
+        "photoUrl": "8W9iKdBr-xKXaXtfs.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "riaqqurF",
+        "profileUpdatedAt": "2026-11-26T23:55:05.6082539+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-4f11ab36e336c06590bbd04c248320a8-798158adfa500ece-02"
+  }
+}

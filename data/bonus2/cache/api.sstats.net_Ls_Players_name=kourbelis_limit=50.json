@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=kourbelis&limit=50",
+    "fetchedAt": "2026-12-20T01:28:22.534Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "I1aYPouS",
+        "slug": "kourbelis-dimitrios",
+        "name": "Dimitrios Kourbelis",
+        "shortName": "Kourbelis D.",
+        "countryId": 83,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T23:04:17.877761+03:00",
+        "lastUpdateAt": "2026-11-23T00:11:38.7046861+03:00",
+        "currentMarketValue": "€868k",
+        "birthdate": "1993-11-02",
+        "photoUrl": "ObjXpCXg-hd5VGByp.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "KMRQ5buc",
+        "profileUpdatedAt": "2026-11-23T00:11:38.7046861+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-03b60a87128102015290c4f6a09111e3-e0db91601522f309-02"
+  }
+}

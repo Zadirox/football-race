@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Mat%C3%ADas+Soul%C3%A9&limit=50",
+    "fetchedAt": "2026-12-20T01:23:33.121Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-71b8ba9c5612efd73c47d6a6888ed8ea-7c075df6ec7c5af5-02"
+  }
+}

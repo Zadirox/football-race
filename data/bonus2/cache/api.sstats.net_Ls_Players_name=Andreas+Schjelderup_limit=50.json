@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Andreas+Schjelderup&limit=50",
+    "fetchedAt": "2026-12-20T01:32:29.395Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "SEp0z7ho",
+        "slug": "schjelderup-andreas",
+        "name": "Andreas Schjelderup",
+        "shortName": "Schjelderup A.",
+        "countryId": 145,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:22:01.2628315+03:00",
+        "lastUpdateAt": "2026-11-27T16:20:01.0500495+03:00",
+        "currentMarketValue": "€30.6m",
+        "birthdate": "2004-06-01",
+        "photoUrl": "Y5DbuwdM-2e8Fp3MP.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "zBkyuyRI",
+        "profileUpdatedAt": "2026-11-27T16:20:01.0500495+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-bdb912cae56774951e11d3f4bb582f21-089a1aec743b1276-02"
+  }
+}

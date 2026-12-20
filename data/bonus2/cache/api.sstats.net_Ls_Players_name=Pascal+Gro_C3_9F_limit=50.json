@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Pascal+Gro%C3%9F&limit=50",
+    "fetchedAt": "2026-12-20T01:21:14.403Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "trpxfbO3",
+        "slug": "gross-pascal",
+        "name": "Pascal Gross",
+        "shortName": "Gross P.",
+        "countryId": 81,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T19:35:27.7490166+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:31.8631002+03:00",
+        "currentMarketValue": "€2.5m",
+        "birthdate": "1991-06-15",
+        "photoUrl": "dtxkcaHG-xExMtBxE.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "2XrRecc3",
+        "profileUpdatedAt": "2026-11-23T21:53:31.8631002+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-e5aca14d54ad601c3967ec832c842652-86f5f490bb305334-02"
+  }
+}

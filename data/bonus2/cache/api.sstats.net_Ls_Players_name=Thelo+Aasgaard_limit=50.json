@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Thelo+Aasgaard&limit=50",
+    "fetchedAt": "2026-12-20T01:35:26.359Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "6VQMcEpl",
+        "slug": "aasgaard-thelo",
+        "name": "Thelo Aasgaard",
+        "shortName": "Aasgaard T.",
+        "countryId": 145,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:08:40.3673161+03:00",
+        "lastUpdateAt": "2026-11-28T03:42:07.267335+03:00",
+        "currentMarketValue": "€2.7m",
+        "birthdate": "2002-05-02",
+        "photoUrl": "jkliXWh5-2o7KK4fs.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "vslqAKNo",
+        "profileUpdatedAt": "2026-11-28T03:42:07.267335+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-4e25aec531a107eb54ae867c8f815081-8b21f4a23091a5f1-02"
+  }
+}

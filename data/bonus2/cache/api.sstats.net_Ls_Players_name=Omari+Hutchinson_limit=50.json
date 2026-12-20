@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Omari+Hutchinson&limit=50",
+    "fetchedAt": "2026-12-20T01:22:34.967Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "pQLd3K5k",
+        "slug": "giraud-hutchinson-omari",
+        "name": "Omari Hutchinson",
+        "shortName": "Hutchinson O.",
+        "countryId": 198,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:41:30.5548966+03:00",
+        "lastUpdateAt": "2026-11-28T06:32:56.9698303+03:00",
+        "currentMarketValue": "€28.9m",
+        "birthdate": "2003-10-30",
+        "photoUrl": "zJgckdGG-bRXsdhca.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "8Sa8HInO",
+        "profileUpdatedAt": "2026-11-28T06:32:56.9698303+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1fc43a2506c15c9db833694550efde32-2eec3f0e839e2ce5-02"
+  }
+}

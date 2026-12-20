@@ -1,0 +1,318 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Wales",
+    "fetchedAt": "2026-12-20T01:10:48.684Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 14,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "8410"
+          ]
+        },
+        "countryId": 30,
+        "uniqueId": "2Zhrut6g",
+        "shortName": null,
+        "abbreviation": "WEY",
+        "logoUrl": "UDrknGCr-UqwKRzRP.png",
+        "updated": "2026-12-16T03:39:09.7153118+03:00",
+        "country": {
+          "num": 30,
+          "id": "barbados",
+          "name": "Barbados",
+          "abbr2": "BB",
+          "abbr3": "BRB"
+        },
+        "uid": "18fad61d-7573-11f0-982a-3cecef730a49",
+        "id": "weymouth-wales/2Zhrut6g",
+        "slug": "weymouth-wales",
+        "name": "Weymouth Wales (BAR)"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1772"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "6BtM40Br",
+        "shortName": null,
+        "abbreviation": "WAL",
+        "logoUrl": "Eg2DRMhT-v9awiKRP.png",
+        "updated": "2026-12-06T00:12:38.7457314+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a6e58e3-1a0d-11ee-b461-bf26d837e884",
+        "id": "wales/6BtM40Br",
+        "slug": "wales",
+        "name": "Wales W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27216"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "6mGD80nd",
+        "shortName": null,
+        "abbreviation": "WAL",
+        "logoUrl": "Mgn5fkAN-v9awiKRP.png",
+        "updated": "2026-12-18T13:22:10.54793+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a0f3466-809d-11f0-982a-3cecef730a49",
+        "id": "wales/6mGD80nd",
+        "slug": "wales",
+        "name": "Wales U19 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8229"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "hUc0tz4g",
+        "shortName": null,
+        "abbreviation": "WAL",
+        "logoUrl": "Ik9mPWiT-pWJEuGxm.png",
+        "updated": "2026-10-18T23:47:44.7613407+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "a6043044-805a-11f0-982a-3cecef730a49",
+        "id": "wales/hUc0tz4g",
+        "slug": "wales",
+        "name": "Wales U21"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "hWXNQiFn",
+        "shortName": null,
+        "abbreviation": "WAL",
+        "logoUrl": "Akr2iWAr-tjkB9Yf5.png",
+        "updated": "2026-10-15T21:17:39.4445788+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "e12e864f-16a4-11f1-9833-3cecef730a49",
+        "id": "wales/hWXNQiFn",
+        "slug": "wales",
+        "name": "Wales U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "joVN2AyB",
+        "shortName": null,
+        "abbreviation": "WAL",
+        "logoUrl": "j7Xh8iXg-vko5nvzs.png",
+        "updated": "2026-10-05T08:27:36.3546554+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "76ae7f0d-80a1-11f0-982a-3cecef730a49",
+        "id": "wales/joVN2AyB",
+        "slug": "wales",
+        "name": "Wales U18"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "O8S3XqPd",
+        "shortName": null,
+        "abbreviation": "WAL",
+        "logoUrl": "hxRnAqS0-vko5nvzs.png",
+        "updated": "2026-12-18T12:36:23.6130073+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "317b2dbc-809d-11f0-982a-3cecef730a49",
+        "id": "wales/O8S3XqPd",
+        "slug": "wales",
+        "name": "Wales U17 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "pA7bybTj",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "ngeSptme-vko5nvzs.png",
+        "updated": "2025-10-19T01:43:28.0214389+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "249ac379-80b1-11f0-982a-3cecef730a49",
+        "id": "wales/pA7bybTj",
+        "slug": "wales",
+        "name": "Wales U16 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "rRUpAB6l",
+        "shortName": null,
+        "abbreviation": "WAL",
+        "logoUrl": "6gEM3e6k-tA7F80qI.png",
+        "updated": "2026-12-16T20:00:56.4977887+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "c0aab843-80a1-11f0-982a-3cecef730a49",
+        "id": "wales/rRUpAB6l",
+        "slug": "wales",
+        "name": "Wales U19"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "rwkxrt2L",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "vkBBmlRq-vko5nvzs.png",
+        "updated": "2025-10-31T09:31:56.6202988+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2abac577-80a1-11f0-982a-3cecef730a49",
+        "id": "wales/rwkxrt2L",
+        "slug": "wales",
+        "name": "Wales U16"
+      },
+      {
+        "mappings": {},
+        "countryId": 207,
+        "uniqueId": "SS2JypNq",
+        "shortName": null,
+        "abbreviation": "SOU",
+        "logoUrl": "tSlOVie5-KbDhQGo0.png",
+        "updated": "2026-10-05T06:56:11.0807945+03:00",
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "uid": "43203f4c-805b-11f0-982a-3cecef730a49",
+        "id": "south-wales/SS2JypNq",
+        "slug": "south-wales",
+        "name": "South Wales (Am)"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "17984"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "YaupxtDe",
+        "shortName": null,
+        "abbreviation": "WAL",
+        "logoUrl": "vDFg8ST0-v9awiKRP.png",
+        "updated": "2026-12-17T02:30:27.209166+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2765eb01-805b-11f0-982a-3cecef730a49",
+        "id": "wales/YaupxtDe",
+        "slug": "wales",
+        "name": "Wales U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "767"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "YcUP0Nqp",
+        "shortName": null,
+        "abbreviation": "WAL",
+        "logoUrl": "nwklexDN-YkZoQLK9.png",
+        "updated": "2026-12-07T21:36:18.22773+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "dd0930c8-023e-11ee-aee6-a0313308fc1d",
+        "id": "wales/YcUP0Nqp",
+        "slug": "wales",
+        "name": "Wales"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "YqeN8guI",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "n9acJMCr-v9awiKRP.png",
+        "updated": "2026-02-27T13:06:40.6991944+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "fccd7914-13c3-11f1-9833-3cecef730a49",
+        "id": "wales/YqeN8guI",
+        "slug": "wales",
+        "name": "Wales U23"
+      }
+    ],
+    "traceId": "00-6d700f4e4a70b1e6461e767905a2bcb5-274fca7455f66163-02"
+  }
+}

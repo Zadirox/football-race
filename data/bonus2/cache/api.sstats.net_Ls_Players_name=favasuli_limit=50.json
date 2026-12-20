@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=favasuli&limit=50",
+    "fetchedAt": "2026-12-20T01:22:26.206Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "8n3z0Fy8",
+        "slug": "favasuli-salvatore",
+        "name": "Salvatore Favasuli",
+        "shortName": "Favasuli S.",
+        "countryId": 98,
+        "role": "Midfielder",
+        "createdAt": "2026-10-10T06:06:29.8312173+03:00",
+        "lastUpdateAt": "2026-10-10T06:16:11.183205+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-06-17",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "rHoa8BES",
+        "profileUpdatedAt": "2026-10-10T06:16:11.183205+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "x4AiZlG7",
+        "slug": "favasuli-costantino",
+        "name": "Costantino Favasuli",
+        "shortName": "Favasuli C.",
+        "countryId": 98,
+        "role": "Defender",
+        "createdAt": "2026-09-27T23:55:58.9942955+03:00",
+        "lastUpdateAt": "2026-11-22T20:45:24.3064683+03:00",
+        "currentMarketValue": "€3.8m",
+        "birthdate": "2004-04-26",
+        "photoUrl": "tUca2be5-Wl1YDPq1.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "69Dxbc61",
+        "profileUpdatedAt": "2026-11-22T20:45:24.3064683+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "zLAZepWc",
+        "slug": "favasuli-francesco",
+        "name": "Francesco Favasuli",
+        "shortName": "Favasuli F.",
+        "countryId": 98,
+        "role": null,
+        "createdAt": "2026-10-10T21:41:36.4813155+03:00",
+        "lastUpdateAt": "2026-10-10T21:44:08.8501276+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1983-08-24",
+        "photoUrl": "IcR8kee5-YXyWwHPt.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-10T21:44:08.8501276+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-2179dd819a42d475c1c7a5c5b5d5366a-27d58ed63502ca8c-02"
+  }
+}

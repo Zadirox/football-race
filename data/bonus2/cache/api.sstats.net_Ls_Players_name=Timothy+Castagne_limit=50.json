@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Timothy+Castagne&limit=50",
+    "fetchedAt": "2026-12-20T01:26:30.773Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "xYfOMcA5",
+        "slug": "castagne-timothy",
+        "name": "Timothy Castagne",
+        "shortName": "Castagne T.",
+        "countryId": 32,
+        "role": "Defender",
+        "createdAt": "2026-09-27T18:15:31.8260918+03:00",
+        "lastUpdateAt": "2026-11-24T04:12:44.1257913+03:00",
+        "currentMarketValue": "€7.8m",
+        "birthdate": "1995-12-05",
+        "photoUrl": "pvlDN4Ar-plLEocZp.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "69ZiU2Om",
+        "profileUpdatedAt": "2026-11-24T04:12:44.1257913+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-bce28e402b1d1695a7d5eeca6ccea846-fcb3c06fc9f3051e-02"
+  }
+}

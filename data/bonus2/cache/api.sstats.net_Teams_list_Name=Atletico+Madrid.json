@@ -1,0 +1,51 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Atletico+Madrid",
+    "fetchedAt": "2026-12-20T01:06:46.360Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "jaarqpLQ"
+          ],
+          "pari": [
+            "474549"
+          ]
+        },
+        "id": 530,
+        "name": "Atletico Madrid",
+        "flashId": "jaarqpLQ",
+        "logoUrl": "https://sstats.net/assets/logos/530.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "M9eddp7L"
+          ],
+          "pari": [
+            "418282"
+          ]
+        },
+        "id": 1910,
+        "name": "Atletico Madrid W",
+        "flashId": "M9eddp7L",
+        "logoUrl": "https://sstats.net/assets/logos/1910.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      }
+    ],
+    "TotalCount": 2,
+    "traceId": "00-2562420cdc551ddaf56b52c6e1a267c3-51ee6a42f5fcac0b-02"
+  }
+}

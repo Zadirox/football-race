@@ -1,0 +1,356 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Como",
+    "fetchedAt": "2026-12-20T01:08:23.327Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 15,
+    "data": [
+      {
+        "mappings": {},
+        "countryId": 1,
+        "uniqueId": "8QV2darH",
+        "shortName": null,
+        "abbreviation": "COM",
+        "logoUrl": "l84cnHjT-joEPCMVR.png",
+        "updated": "2026-09-27T16:08:35.5653827+03:00",
+        "country": {
+          "num": 1,
+          "id": "africa",
+          "name": "Africa",
+          "abbr2": "ww",
+          "abbr3": "AFR"
+        },
+        "uid": "9a5cb5e1-a160-11f1-983d-3cecef730a49",
+        "id": "comoros/8QV2darH",
+        "slug": "comoros",
+        "name": "Comoros U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 1,
+        "uniqueId": "AXCxzPlo",
+        "shortName": null,
+        "abbreviation": "COM",
+        "logoUrl": "tbb5WdHG-WEY8Pi12.png",
+        "updated": "2026-10-16T21:21:01.2715615+03:00",
+        "country": {
+          "num": 1,
+          "id": "africa",
+          "name": "Africa",
+          "abbr2": "ww",
+          "abbr3": "AFR"
+        },
+        "uid": "868af05a-813b-11f0-982a-3cecef730a49",
+        "id": "comoros/AXCxzPlo",
+        "slug": "comoros",
+        "name": "Comoros U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27960"
+          ],
+          "pari": [
+            "897235"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "CYpZwTUp",
+        "shortName": null,
+        "abbreviation": "CAL",
+        "logoUrl": "zewknvB6-2kZY9Ml0.png",
+        "updated": "2026-12-14T03:43:44.2778093+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "07e2d5a4-8047-11f0-831f-d843ae15e01e",
+        "id": "como-1907/CYpZwTUp",
+        "slug": "como-1907",
+        "name": "Como 1907 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1879",
+            "19747"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "dKMcvaUJ",
+        "shortName": null,
+        "abbreviation": "COM",
+        "logoUrl": "YHgn4YlC-x2IpyNv0.png",
+        "updated": "2026-12-13T03:27:16.3979214+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "51eb2f25-0224-11ee-a159-d8cb8ac15be9",
+        "id": "como/dKMcvaUJ",
+        "slug": "como",
+        "name": "Como W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27904"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "E1QRYXSK",
+        "shortName": null,
+        "abbreviation": "COM",
+        "logoUrl": "M7qD1Dne-p8y2WfpA.png",
+        "updated": "2026-12-16T16:55:59.4138058+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "ba7bf636-748e-11f1-9839-3cecef730a49",
+        "id": "como/E1QRYXSK",
+        "slug": "como",
+        "name": "Como U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "25180"
+          ]
+        },
+        "countryId": 42,
+        "uniqueId": "fcylHJem",
+        "shortName": null,
+        "abbreviation": "USC",
+        "logoUrl": "xUMcJRVH-SvLaGB53.png",
+        "updated": "2026-12-13T01:21:26.6615755+03:00",
+        "country": {
+          "num": 42,
+          "id": "burkina-faso",
+          "name": "Burkina Faso",
+          "abbr2": "BF",
+          "abbr3": "BFA"
+        },
+        "uid": "6f68ed73-807e-11f0-982a-3cecef730a49",
+        "id": "us-comoe/fcylHJem",
+        "slug": "us-comoe",
+        "name": "US Comoe"
+      },
+      {
+        "mappings": {},
+        "countryId": 52,
+        "uniqueId": "G25flkx7",
+        "shortName": null,
+        "abbreviation": "TIA",
+        "logoUrl": "dQhsSMg5-nJIpa6rA.png",
+        "updated": "2026-10-16T23:41:17.0167443+03:00",
+        "country": {
+          "num": 52,
+          "id": "china",
+          "name": "China",
+          "abbr2": "cn",
+          "abbr3": "CHN"
+        },
+        "uid": "2e6036f2-13b3-11f1-9833-3cecef730a49",
+        "id": "tianjin-locomotive/G25flkx7",
+        "slug": "tianjin-locomotive",
+        "name": "Tianjin Locomotive"
+      },
+      {
+        "mappings": {},
+        "countryId": 130,
+        "uniqueId": "jVUHXkH2",
+        "shortName": null,
+        "abbreviation": "LOC",
+        "logoUrl": "YRxeE0wS-Y7bOefi1.png",
+        "updated": "2026-10-05T01:10:33.030712+03:00",
+        "country": {
+          "num": 130,
+          "id": "moldova",
+          "name": "Moldova",
+          "abbr2": "md",
+          "abbr3": "MDA"
+        },
+        "uid": "bb27d9a0-804f-11f0-982a-3cecef730a49",
+        "id": "locomotiva-ocnita/jVUHXkH2",
+        "slug": "locomotiva-ocnita",
+        "name": "Locomotiva Ocnita"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "16196"
+          ]
+        },
+        "countryId": 1,
+        "uniqueId": "MZyXQLf6",
+        "shortName": null,
+        "abbreviation": "COM",
+        "logoUrl": "4l51iLRq-8jf5d8m6.png",
+        "updated": "2026-10-13T03:55:45.6731037+03:00",
+        "country": {
+          "num": 1,
+          "id": "africa",
+          "name": "Africa",
+          "abbr2": "ww",
+          "abbr3": "AFR"
+        },
+        "uid": "3120a6ee-8134-11f0-982a-3cecef730a49",
+        "id": "comoros/MZyXQLf6",
+        "slug": "comoros",
+        "name": "Comoros U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 98,
+        "uniqueId": "nieBILJr",
+        "shortName": null,
+        "abbreviation": "ZET",
+        "logoUrl": "U5GLUdWH-ETCAlmdC.png",
+        "updated": "2026-11-19T05:41:57.157774+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "10c33ae7-17a1-11f1-9833-3cecef730a49",
+        "id": "zeta-como-kings-league/nieBILJr",
+        "slug": "zeta-como-kings-league",
+        "name": "Zeta Como"
+      },
+      {
+        "mappings": {},
+        "countryId": 52,
+        "uniqueId": "pOyvkgfh",
+        "shortName": null,
+        "abbreviation": "JIN",
+        "logoUrl": "IgO7K1ZA-Qmtm30D7.png",
+        "updated": "2026-10-17T13:42:16.4360949+03:00",
+        "country": {
+          "num": 52,
+          "id": "china",
+          "name": "China",
+          "abbr2": "cn",
+          "abbr3": "CHN"
+        },
+        "uid": "765c59bd-14e3-11f1-9833-3cecef730a49",
+        "id": "jingtie-locomotive/pOyvkgfh",
+        "slug": "jingtie-locomotive",
+        "name": "Jingtie Locomotive"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1524"
+          ]
+        },
+        "countryId": 1,
+        "uniqueId": "QLUC9wv3",
+        "shortName": null,
+        "abbreviation": "COM",
+        "logoUrl": "ClQfZ2oe-xlL4vXdH.png",
+        "updated": "2026-11-20T08:06:40.6548821+03:00",
+        "country": {
+          "num": 1,
+          "id": "africa",
+          "name": "Africa",
+          "abbr2": "ww",
+          "abbr3": "AFR"
+        },
+        "uid": "e526784c-1a0b-11ee-b461-bf26d837e884",
+        "id": "comoros/QLUC9wv3",
+        "slug": "comoros",
+        "name": "Comoros"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "17728"
+          ],
+          "pari": [
+            "429015"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "rcYHsxe9",
+        "shortName": null,
+        "abbreviation": "COM",
+        "logoUrl": "6aauYAle-CboHxW6q.png",
+        "updated": "2026-12-10T02:57:48.0768011+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "9765697f-0227-11ee-a159-d8cb8ac15be9",
+        "id": "como/rcYHsxe9",
+        "slug": "como",
+        "name": "Como U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "895"
+          ],
+          "pari": [
+            "409788"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "ttyLthOA",
+        "shortName": null,
+        "abbreviation": "COM",
+        "logoUrl": "Cf5pQNyS-hpmw8K1h.png",
+        "updated": "2026-12-19T22:01:08.0348957+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "1653bf6b-0226-11ee-a159-d8cb8ac15be9",
+        "id": "como/ttyLthOA",
+        "slug": "como",
+        "name": "Como"
+      },
+      {
+        "mappings": {},
+        "countryId": 1,
+        "uniqueId": "Y1cdef9T",
+        "shortName": null,
+        "abbreviation": "COM",
+        "logoUrl": "0hx1wCUH-Ia2bug8J.png",
+        "updated": "2026-10-16T05:41:16.8196858+03:00",
+        "country": {
+          "num": 1,
+          "id": "africa",
+          "name": "Africa",
+          "abbr2": "ww",
+          "abbr3": "AFR"
+        },
+        "uid": "44529daa-80b1-11f0-982a-3cecef730a49",
+        "id": "comoros/Y1cdef9T",
+        "slug": "comoros",
+        "name": "Comoros W"
+      }
+    ],
+    "traceId": "00-87c8be1ff608c39aca51d26e0cabc9f0-549a2352a5027e4c-02"
+  }
+}

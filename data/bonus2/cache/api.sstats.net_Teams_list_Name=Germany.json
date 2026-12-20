@@ -1,0 +1,218 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Germany",
+    "fetchedAt": "2026-12-20T01:09:38.645Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 15,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "ptQide1O"
+          ]
+        },
+        "id": 25,
+        "name": "Germany",
+        "flashId": "ptQide1O",
+        "logoUrl": "https://sstats.net/assets/logos/25.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "4CDRh3hH"
+          ]
+        },
+        "id": 1719,
+        "name": "Germany W",
+        "flashId": "4CDRh3hH",
+        "logoUrl": "https://sstats.net/assets/logos/1719.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "YR1xIaFa"
+          ]
+        },
+        "id": 8196,
+        "name": "Germany U21",
+        "flashId": "YR1xIaFa",
+        "logoUrl": "https://sstats.net/assets/logos/8196.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10191,
+        "name": "Germany U23",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10191.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "xA3qsZh4"
+          ],
+          "pari": [
+            "491770"
+          ]
+        },
+        "id": 10310,
+        "name": "Germany U20",
+        "flashId": "xA3qsZh4",
+        "logoUrl": "https://sstats.net/assets/logos/10310.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10336,
+        "name": "Germany U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10336.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Ovg4vnk6"
+          ]
+        },
+        "id": 17954,
+        "name": "Germany U17",
+        "flashId": "Ovg4vnk6",
+        "logoUrl": "https://sstats.net/assets/logos/17954.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "SMIBRIOa"
+          ],
+          "pari": [
+            "496338"
+          ]
+        },
+        "id": 19063,
+        "name": "Germany U19 W",
+        "flashId": "SMIBRIOa",
+        "logoUrl": "https://sstats.net/assets/logos/19063.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "jw5C2EWj"
+          ]
+        },
+        "id": 19084,
+        "name": "Germany U20 W",
+        "flashId": "jw5C2EWj",
+        "logoUrl": "https://sstats.net/assets/logos/19084.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22430,
+        "name": "Germany U16",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22430.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 23258,
+        "name": "Germany U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/23258.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27114,
+        "name": "Germany U16 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27114.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27115,
+        "name": "Germany U17 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27115.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0fUDOOQt"
+          ]
+        },
+        "id": 27116,
+        "name": "Germany U23 W",
+        "flashId": "0fUDOOQt",
+        "logoUrl": "https://sstats.net/assets/logos/27116.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27350,
+        "name": "Team Germany",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27350.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      }
+    ],
+    "TotalCount": 15,
+    "traceId": "00-a11707913a26295ece134c6443040b00-5ec428e7dbee246f-02"
+  }
+}

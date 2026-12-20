@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Myles+Lewis-Skelly&limit=50",
+    "fetchedAt": "2026-12-20T01:20:10.657Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "bDeyKrHT",
+        "slug": "lewis-skelly-myles",
+        "name": "Myles Lewis-Skelly",
+        "shortName": "Lewis-Skelly M.",
+        "countryId": 198,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:35.805878+03:00",
+        "lastUpdateAt": "2026-11-24T22:10:41.9554705+03:00",
+        "currentMarketValue": "€44.0m",
+        "birthdate": "2006-09-26",
+        "photoUrl": "dCSHl6Yg-CAiSasQ9.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "hA1Zm19f",
+        "profileUpdatedAt": "2026-11-24T22:10:41.9554705+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-056959ec8e276a7570b65f59c11befec-eaf74ae476d5cedc-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Nectarios+Triantis&limit=50",
+    "fetchedAt": "2026-12-20T01:28:24.271Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "E5PemzQj",
+        "slug": "triantis-nectarios",
+        "name": "Nectarios Triantis",
+        "shortName": "Triantis N.",
+        "countryId": 83,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T15:07:13.4684152+03:00",
+        "lastUpdateAt": "2026-11-26T07:04:11.5479874+03:00",
+        "currentMarketValue": "€3.4m",
+        "birthdate": "2003-05-11",
+        "photoUrl": "r3VQzQg5-K00a0VQq.png",
+        "contractExpires": "2029-12-31",
+        "gender": 1,
+        "currentTeamId": "zXFxsw2a",
+        "profileUpdatedAt": "2026-11-26T07:04:11.5479874+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a5471eada5577b07d3982adb9bb99ebf-c6d12fc3d07f2c28-02"
+  }
+}

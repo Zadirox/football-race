@@ -1,0 +1,467 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Portugal",
+    "fetchedAt": "2026-12-20T01:10:31.824Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 20,
+    "data": [
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "2H4Ft716",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "YgiUNvVH-OKoW7fc3.png",
+        "updated": "2026-10-08T05:55:38.5684666+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "68126c5b-84ea-11f0-982a-3cecef730a49",
+        "id": "portugal-legends/2H4Ft716",
+        "slug": "portugal-legends",
+        "name": "Portugal Legends"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "2LzIpaVi",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "hvtXxfCN-tAXHqRSP.png",
+        "updated": "2025-10-19T20:46:54.2669673+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "f2963936-80b0-11f0-982a-3cecef730a49",
+        "id": "portugal/2LzIpaVi",
+        "slug": "portugal",
+        "name": "Portugal U18 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1769"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "2wzV2vte",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "tYojc47k-CrPl0Jrc.png",
+        "updated": "2026-12-06T00:12:38.7529403+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a6e58d7-1a0d-11ee-b461-bf26d837e884",
+        "id": "portugal/2wzV2vte",
+        "slug": "portugal",
+        "name": "Portugal W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10299"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "46IGBCPJ",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "QPy3ERVH-nkBpaHJn.png",
+        "updated": "2026-11-19T05:30:28.5148683+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "b2851a7f-49a7-11ee-b462-f7d33c9444ce",
+        "id": "portugal/46IGBCPJ",
+        "slug": "portugal",
+        "name": "Portugal U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "4z23TVa4",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "S2cwvgBN-QuAlbyZh.png",
+        "updated": "2026-12-18T12:36:23.5759266+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "422f89ab-809d-11f0-982a-3cecef730a49",
+        "id": "portugal/4z23TVa4",
+        "slug": "portugal",
+        "name": "Portugal U17 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "888fViVi",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "2w7redAr-QuAlbyZh.png",
+        "updated": "2026-10-17T03:08:49.7084231+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "79942f89-1514-11f1-9833-3cecef730a49",
+        "id": "portugal/888fViVi",
+        "slug": "portugal",
+        "name": "Portugal Ol."
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "ANHlV7kb",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "MFBCde7k-QuAlbyZh.png",
+        "updated": "2025-10-18T23:43:13.0219054+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "f1e2ee5d-80a0-11f0-982a-3cecef730a49",
+        "id": "portugal/ANHlV7kb",
+        "slug": "portugal",
+        "name": "Portugal U16"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "17971"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "f3e09r3B",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "xnG3Kzne-nkBpaHJn.png",
+        "updated": "2026-12-17T02:30:27.2573844+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2765eaff-805b-11f0-982a-3cecef730a49",
+        "id": "portugal/f3e09r3B",
+        "slug": "portugal",
+        "name": "Portugal U17"
+      },
+      {
+        "mappings": {},
+        "countryId": 233,
+        "uniqueId": "hvrBvOFn",
+        "shortName": null,
+        "abbreviation": "CAS",
+        "logoUrl": "zZ1O7DBr-jw0FpBwl.png",
+        "updated": "2026-10-09T02:19:58.1374016+03:00",
+        "country": {
+          "num": 233,
+          "id": "macao",
+          "name": "Macao",
+          "abbr2": "MO",
+          "abbr3": "MAC"
+        },
+        "uid": "6aa2cf93-8712-11f0-982a-3cecef730a49",
+        "id": "casa-de-portugal/hvrBvOFn",
+        "slug": "casa-de-portugal",
+        "name": "Casa de Portugal"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "IDMqRMN3",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "QceL4tUH-nkBpaHJn.png",
+        "updated": "2026-12-16T20:00:56.4771053+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "f3bd5d4e-805a-11f0-982a-3cecef730a49",
+        "id": "portugal/IDMqRMN3",
+        "slug": "portugal",
+        "name": "Portugal U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27168"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "jadKHUdt",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "6RBsrCVH-6JH5vWhP.png",
+        "updated": "2025-11-25T22:18:09.4946181+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "4a99f248-80b1-11f0-982a-3cecef730a49",
+        "id": "portugal/jadKHUdt",
+        "slug": "portugal",
+        "name": "Portugal U23 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "26029"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "jXcaUBpb",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "Yu6JKbne-QuAlbyZh.png",
+        "updated": "2026-12-18T13:22:10.4971521+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "10259d80-809d-11f0-982a-3cecef730a49",
+        "id": "portugal/jXcaUBpb",
+        "slug": "portugal",
+        "name": "Portugal U19 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "9408"
+          ],
+          "pari": [
+            "410210"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "n7BGfiP0",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "vcph5XlC-jD4Q53dO.png",
+        "updated": "2026-12-20T03:06:18.8018707+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "4264c2e9-022c-11ee-a159-d8cb8ac15be9",
+        "id": "portugalete/n7BGfiP0",
+        "slug": "portugalete",
+        "name": "Portugalete"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27343"
+          ],
+          "pari": [
+            "847420"
+          ]
+        },
+        "countryId": 19,
+        "uniqueId": "Q7yx3NeM",
+        "shortName": null,
+        "abbreviation": "CAS",
+        "logoUrl": "Mi3BNq86-dSjQ8rRT.png",
+        "updated": "2026-12-13T01:19:57.1788806+03:00",
+        "country": {
+          "num": 19,
+          "id": "andorra",
+          "name": "Andorra",
+          "abbr2": "ad",
+          "abbr3": "AND"
+        },
+        "uid": "7a227b00-eb00-11f0-9833-3cecef730a49",
+        "id": "casa-de-portugal/Q7yx3NeM",
+        "slug": "casa-de-portugal",
+        "name": "Casa de Portugal"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27166"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "QmGlkCWl",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "QcMe6uDN-IcNZRSx7.png",
+        "updated": "2025-10-19T01:43:16.9678986+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "11b12201-80b1-11f0-982a-3cecef730a49",
+        "id": "portugal/QmGlkCWl",
+        "slug": "portugal",
+        "name": "Portugal U16 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "t22Lm5Wi",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "0fpzyJEG-d4Cam4U1.png",
+        "updated": "2026-07-19T04:53:37.5965849+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "a706941e-8314-11f1-9839-3cecef730a49",
+        "id": "portugal/t22Lm5Wi",
+        "slug": "portugal",
+        "name": "Portugal (Am)"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8216"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "WKQ6YIqa",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "E1b6cl96-tjkFB7mQ.png",
+        "updated": "2026-11-27T07:40:26.9847931+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "a6043040-805a-11f0-982a-3cecef730a49",
+        "id": "portugal/WKQ6YIqa",
+        "slug": "portugal",
+        "name": "Portugal U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27"
+          ],
+          "pari": [
+            "581657"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "WvJrjFVN",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "Grhsr8gT-vZG58BBc.png",
+        "updated": "2026-11-21T04:02:46.422074+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "8379a848-023e-11ee-aee6-a0313308fc1d",
+        "id": "portugal/WvJrjFVN",
+        "slug": "portugal",
+        "name": "Portugal"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "19073"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "xGOoeCMa",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "IJ2aZhxS-QuAlbyZh.png",
+        "updated": "2026-10-09T09:57:42.5729844+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "bc9b8aaa-49a9-11ee-b462-f7d33c9444ce",
+        "id": "portugal/xGOoeCMa",
+        "slug": "portugal",
+        "name": "Portugal U18"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "zHwnh0SP",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "G4qLiSRq-Iy4CNX9E.png",
+        "updated": "2026-10-04T03:46:16.5745371+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "9b846b4f-517e-11f1-9836-3cecef730a49",
+        "id": "portugal/zHwnh0SP",
+        "slug": "portugal",
+        "name": "Portugal U20 W"
+      }
+    ],
+    "traceId": "00-33edb50d2a2a888abd77c4c6b17d4f2f-2253e1a402f1964b-02"
+  }
+}

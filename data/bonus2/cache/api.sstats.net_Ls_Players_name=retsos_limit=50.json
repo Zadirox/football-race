@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=retsos&limit=50",
+    "fetchedAt": "2026-12-20T01:28:13.330Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "0YguX6Dl",
+        "slug": "retsos-christos",
+        "name": "Christos Retsos",
+        "shortName": "Retsos C.",
+        "countryId": 83,
+        "role": "Midfielder",
+        "createdAt": "2026-10-10T22:54:00.0531137+03:00",
+        "lastUpdateAt": "2026-10-10T22:59:37.6156331+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2001-05-02",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "0n9oUrV9",
+        "profileUpdatedAt": "2026-10-10T22:59:37.6156331+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "rLbrwABK",
+        "slug": "kapretsos-alexandros",
+        "name": "Alexandros Kapretsos",
+        "shortName": "Kapretsos A.",
+        "countryId": 83,
+        "role": null,
+        "createdAt": "2026-10-16T14:55:33.9761009+03:00",
+        "lastUpdateAt": "2026-10-16T15:01:52.0625647+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-07-31",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-16T15:01:52.0625647+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "W6dn3O5H",
+        "slug": "retsos-panagiotis",
+        "name": "Panagiotis Retsos",
+        "shortName": "Retsos P.",
+        "countryId": 83,
+        "role": "Defender",
+        "createdAt": "2026-09-27T15:32:23.9415907+03:00",
+        "lastUpdateAt": "2026-11-25T17:37:15.6039736+03:00",
+        "currentMarketValue": "€6.9m",
+        "birthdate": "1998-08-09",
+        "photoUrl": "hUEagwHG-pfnDYT7T.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "hnzvnHPS",
+        "profileUpdatedAt": "2026-11-25T17:37:15.6039736+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "xQchwaZc",
+        "slug": "retsos-dimitrios",
+        "name": "Dimitrios Retsos",
+        "shortName": "Retsos D.",
+        "countryId": 83,
+        "role": null,
+        "createdAt": "2026-10-02T09:08:23.4117731+03:00",
+        "lastUpdateAt": "2026-10-04T21:18:15.2772868+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-08-07",
+        "photoUrl": "jXhDhryS-bDK1okV1.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-04T21:18:15.2772868+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-76959b1e7786ccd4d8627a7063c06e94-cd249fcdfd506c36-02"
+  }
+}

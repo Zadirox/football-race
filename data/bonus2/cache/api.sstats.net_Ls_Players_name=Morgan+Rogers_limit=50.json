@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Morgan+Rogers&limit=50",
+    "fetchedAt": "2026-12-20T01:29:44.806Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "ClINB5qH",
+        "slug": "rogers-morgan",
+        "name": "Morgan Rogers",
+        "shortName": "Rogers M.",
+        "countryId": 207,
+        "role": null,
+        "createdAt": "2026-10-10T05:33:20.5508773+03:00",
+        "lastUpdateAt": "2026-10-10T05:39:56.0461332+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-07-16",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-10T05:39:56.0461332+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "lp4jm80n",
+        "slug": "rogers-morgan",
+        "name": "Morgan Rogers",
+        "shortName": "Rogers M.",
+        "countryId": 198,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:35.805878+03:00",
+        "lastUpdateAt": "2026-11-24T22:10:43.9802354+03:00",
+        "currentMarketValue": "€93.2m",
+        "birthdate": "2002-07-26",
+        "photoUrl": "2sVrYRYA-ve8wo02i.png",
+        "contractExpires": "2033-06-30",
+        "gender": 1,
+        "currentTeamId": "4fGZN2oK",
+        "profileUpdatedAt": "2026-11-24T22:10:43.9802354+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-4ffbfcbab4024b48573a96f2a563a7e9-9509ce3e0a198b52-02"
+  }
+}

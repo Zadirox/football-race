@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Est%C3%AAv%C3%A3o+Willian&limit=50",
+    "fetchedAt": "2026-12-20T01:25:01.959Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-5449e988b4e83df4c6ecda074f59a7df-912c95044bed6a50-02"
+  }
+}

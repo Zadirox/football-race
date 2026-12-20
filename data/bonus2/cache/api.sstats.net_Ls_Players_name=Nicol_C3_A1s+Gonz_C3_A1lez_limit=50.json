@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Nicol%C3%A1s+Gonz%C3%A1lez&limit=50",
+    "fetchedAt": "2026-12-20T01:22:48.462Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-a5c052de40fffc4ccbf2df4dfb9f1079-f4c1091133e94c9a-02"
+  }
+}

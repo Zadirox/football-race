@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Nathan+Ngoy&limit=50",
+    "fetchedAt": "2026-12-20T01:26:34.797Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 55,
+          "id": "dr-congo",
+          "name": "DR Congo",
+          "abbr2": "CD",
+          "abbr3": "DRC"
+        },
+        "id": "8YEhOTGS",
+        "slug": "ngoyi-iyeti-jonathan",
+        "name": "Jonathan Ngoyi Iyeti",
+        "shortName": "Djo Djo",
+        "countryId": 55,
+        "role": "Midfielder",
+        "createdAt": "2026-10-15T08:23:57.3385157+03:00",
+        "lastUpdateAt": "2026-10-19T05:36:30.4323249+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1994-11-03",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "OdVniLwl",
+        "profileUpdatedAt": "2026-10-19T05:36:30.4323249+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "x6Zak7to",
+        "slug": "ngoy-nathan",
+        "name": "Nathan Ngoy",
+        "shortName": "Ngoy N.",
+        "countryId": 32,
+        "role": "Defender",
+        "createdAt": "2026-09-27T18:15:31.9760651+03:00",
+        "lastUpdateAt": "2026-11-24T04:12:34.4844048+03:00",
+        "currentMarketValue": "€24.1m",
+        "birthdate": "2003-06-10",
+        "photoUrl": "Kl2AXLzB-S6Z8ugXM.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "pfDZL71o",
+        "profileUpdatedAt": "2026-11-24T04:12:34.4844048+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a1daabd6bfe28a14287fcf9997d81ece-3ba48662cf286792-02"
+  }
+}

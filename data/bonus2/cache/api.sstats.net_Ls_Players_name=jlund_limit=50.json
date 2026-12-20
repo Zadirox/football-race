@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=jlund&limit=50",
+    "fetchedAt": "2026-12-20T01:22:16.282Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "00CSnIud",
+        "slug": "hojlund-emil",
+        "name": "Emil Hojlund",
+        "shortName": "Hojlund E.",
+        "countryId": 63,
+        "role": "Forward",
+        "createdAt": "2026-09-28T02:30:22.4436245+03:00",
+        "lastUpdateAt": "2026-10-23T05:48:28.6097106+03:00",
+        "currentMarketValue": "€440k",
+        "birthdate": "2005-01-04",
+        "photoUrl": "WtVz0xDr-pQtAU4r5.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "0Ija0Ej9",
+        "profileUpdatedAt": "2026-10-23T05:48:28.6097106+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "0lk9Mt7D",
+        "slug": "hojlund-rasmus",
+        "name": "Rasmus Hojlund",
+        "shortName": "Hojlund R.",
+        "countryId": 63,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:56:21.0838208+03:00",
+        "lastUpdateAt": "2026-11-26T13:54:43.3846965+03:00",
+        "currentMarketValue": "€57.9m",
+        "birthdate": "2003-02-04",
+        "photoUrl": "fFKz9LYA-AsZxjvEF.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "69Dxbc61",
+        "profileUpdatedAt": "2026-11-26T13:54:43.3846965+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "WWSwmP1d",
+        "slug": "hojlund-oscar",
+        "name": "Oscar Hojlund",
+        "shortName": "Hojlund O.",
+        "countryId": 63,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:59:59.8777213+03:00",
+        "lastUpdateAt": "2026-11-26T11:26:09.1959527+03:00",
+        "currentMarketValue": "€14.0m",
+        "birthdate": "2005-01-04",
+        "photoUrl": "dngtPexS-fHLm0J02.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "8vndvXTk",
+        "profileUpdatedAt": "2026-11-26T11:26:09.1959527+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-21b1860ebe7bd31ddbd2598af93c9c25-f62ead25e2befef6-02"
+  }
+}

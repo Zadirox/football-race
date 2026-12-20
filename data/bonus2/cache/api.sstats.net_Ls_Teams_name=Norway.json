@@ -1,0 +1,365 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Norway",
+    "fetchedAt": "2026-12-20T01:10:43.030Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 16,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "1724"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "0pWo9t3R",
+        "shortName": null,
+        "abbreviation": "NOR",
+        "logoUrl": "robOUTAN-YDDmn15H.png",
+        "updated": "2026-12-14T12:58:15.5418698+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "10adc572-1a0d-11ee-b461-bf26d837e884",
+        "id": "norway/0pWo9t3R",
+        "slug": "norway",
+        "name": "Norway W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10296"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "2TpEidlj",
+        "shortName": null,
+        "abbreviation": "NOR",
+        "logoUrl": "fBEOPqQq-C4CioLKN.png",
+        "updated": "2026-10-15T23:02:39.7807142+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "b2851a81-49a7-11ee-b462-f7d33c9444ce",
+        "id": "norway/2TpEidlj",
+        "slug": "norway",
+        "name": "Norway U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "17969"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "4QYN94Yb",
+        "shortName": null,
+        "abbreviation": "NOR",
+        "logoUrl": "venLRn96-CWzolsQr.png",
+        "updated": "2026-12-17T02:30:27.2375818+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0783a232-805b-11f0-982a-3cecef730a49",
+        "id": "norway/4QYN94Yb",
+        "slug": "norway",
+        "name": "Norway U17"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "86oAhxZq",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "0OmJ2seM-C4CioLKN.png",
+        "updated": "2026-03-01T03:07:56.5808184+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "b29ad637-1502-11f1-9833-3cecef730a49",
+        "id": "norway/86oAhxZq",
+        "slug": "norway",
+        "name": "Norway U20 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1090"
+          ],
+          "pari": [
+            "459192"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "8rP6JO0H",
+        "shortName": null,
+        "abbreviation": "NOR",
+        "logoUrl": "vDNLLPme-8doAmYTm.png",
+        "updated": "2026-11-21T04:02:46.283332+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "5ab0d0d2-0244-11ee-aee6-a0313308fc1d",
+        "id": "norway/8rP6JO0H",
+        "slug": "norway",
+        "name": "Norway"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "8trRbvdG",
+        "shortName": null,
+        "abbreviation": "NOR",
+        "logoUrl": "zN9lsNjC-C4CioLKN.png",
+        "updated": "2026-12-18T13:22:10.5135088+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "166ffcb1-809d-11f0-982a-3cecef730a49",
+        "id": "norway/8trRbvdG",
+        "slug": "norway",
+        "name": "Norway U19 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "C27cElYT",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "ju8VeoVH-I5chyk0E.png",
+        "updated": "2025-10-18T23:43:13.4327422+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "f1e2ee6a-80a0-11f0-982a-3cecef730a49",
+        "id": "norway/C27cElYT",
+        "slug": "norway",
+        "name": "Norway U16"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8214"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "G6ZPIu0g",
+        "shortName": null,
+        "abbreviation": "NOR",
+        "logoUrl": "hYjIqzQq-pWJEuGxm.png",
+        "updated": "2026-11-27T07:40:26.9803081+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "ac2ec3f8-805a-11f0-982a-3cecef730a49",
+        "id": "norway/G6ZPIu0g",
+        "slug": "norway",
+        "name": "Norway U21"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "GQhAhdyG",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "UmxQPhil-vJrm9CfG.png",
+        "updated": "2026-03-02T16:11:19.5015185+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "4cf118dc-1639-11f1-9833-3cecef730a49",
+        "id": "norway/GQhAhdyG",
+        "slug": "norway",
+        "name": "Norway U17 B"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "23625"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "jk5wbbBM",
+        "shortName": null,
+        "abbreviation": "NOR",
+        "logoUrl": "nVzReH8k-C4CioLKN.png",
+        "updated": "2026-12-18T12:36:23.644795+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2ade68dc-809d-11f0-982a-3cecef730a49",
+        "id": "norway/jk5wbbBM",
+        "slug": "norway",
+        "name": "Norway U17 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "lficy2qC",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "C0ZiUczB-ddddz9FK.png",
+        "updated": "2026-02-27T13:05:08.0622601+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "cb013ddc-13c3-11f1-9833-3cecef730a49",
+        "id": "norway/lficy2qC",
+        "slug": "norway",
+        "name": "Norway U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "MPuLtzJL",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "llj7Mrle-jeBepuzU.png",
+        "updated": "2025-11-05T03:15:04.6380379+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "ad9bf416-80a0-11f0-982a-3cecef730a49",
+        "id": "norway/MPuLtzJL",
+        "slug": "norway",
+        "name": "Norway U18"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "p0OyTrgi",
+        "shortName": null,
+        "abbreviation": "NOR",
+        "logoUrl": "tGQSuajC-YDDmn15H.png",
+        "updated": "2026-12-16T20:00:56.4802487+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "e13b293b-805a-11f0-982a-3cecef730a49",
+        "id": "norway/p0OyTrgi",
+        "slug": "norway",
+        "name": "Norway U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27162"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "pG3KtMaP",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "OvVUuXAN-nu2c9ZBc.png",
+        "updated": "2025-12-03T23:24:34.8793724+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "44529db3-80b1-11f0-982a-3cecef730a49",
+        "id": "norway/pG3KtMaP",
+        "slug": "norway",
+        "name": "Norway U23 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "QiuSZcM1",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "GYvOJzA6-C4CioLKN.png",
+        "updated": "2025-10-19T01:43:27.8152788+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "1e1fce80-80b1-11f0-982a-3cecef730a49",
+        "id": "norway/QiuSZcM1",
+        "slug": "norway",
+        "name": "Norway U16 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "rse25jgc",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "jycFczU0-dxhkKR5A.png",
+        "updated": "2025-10-19T01:42:21.9759197+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "c06b34f4-80b0-11f0-982a-3cecef730a49",
+        "id": "norway/rse25jgc",
+        "slug": "norway",
+        "name": "Norway U18 W"
+      }
+    ],
+    "traceId": "00-4588855954901b7c5a3208fb20589964-e115c761e094c10d-02"
+  }
+}

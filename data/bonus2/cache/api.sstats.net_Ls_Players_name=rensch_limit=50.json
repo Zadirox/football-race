@@ -1,0 +1,135 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=rensch&limit=50",
+    "fetchedAt": "2026-12-20T01:23:42.418Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 5,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "8WyJ5NrU",
+        "slug": "rensch-devyne",
+        "name": "Devyne Rensch",
+        "shortName": "Rensch D.",
+        "countryId": 139,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:56:35.1175802+03:00",
+        "lastUpdateAt": "2026-11-26T13:52:44.6948113+03:00",
+        "currentMarketValue": "€8.2m",
+        "birthdate": "2003-01-18",
+        "photoUrl": "AyxYKbAr-fi8nJFkC.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "zVqqL0ma",
+        "profileUpdatedAt": "2026-11-26T13:52:44.6948113+03:00"
+      },
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "E93CFZVb",
+        "slug": "berenshot-milan",
+        "name": "Milan Berenschot",
+        "shortName": "Berenschot M.",
+        "countryId": 139,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:44:36.7342207+03:00",
+        "lastUpdateAt": "2026-10-25T12:14:40.5461908+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-11-10",
+        "photoUrl": "dzizX6h5-4UNsEAy8.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "zu2tr64Q",
+        "profileUpdatedAt": "2026-10-25T12:14:40.5461908+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "MZN0krwd",
+        "slug": "bahrenscheer-naja",
+        "name": "Naja Bahrenscheer",
+        "shortName": "Bahrenscheer N.",
+        "countryId": 63,
+        "role": null,
+        "createdAt": "2026-10-09T03:11:29.5778246+03:00",
+        "lastUpdateAt": "2026-10-09T03:22:22.7610802+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1996-09-03",
+        "photoUrl": "ry7yHxcM-YBIJLpOu.png",
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-09T03:22:22.7610802+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "pCMci2zj",
+        "slug": "frensch-jannis",
+        "name": "Jannis Frensch",
+        "shortName": "Frensch J.",
+        "countryId": 81,
+        "role": "Player",
+        "createdAt": "2026-10-04T15:04:21.8184731+03:00",
+        "lastUpdateAt": "2026-10-05T08:57:12.9450057+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": "C8rNPryS-WlZWKxVJ.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "UJfVludH",
+        "profileUpdatedAt": "2026-10-04T15:11:23.457943+03:00"
+      },
+      {
+        "country": {
+          "num": 25,
+          "id": "austria",
+          "name": "Austria",
+          "abbr2": "at",
+          "abbr3": "AUT"
+        },
+        "id": "xtiIetgT",
+        "slug": "rensch-philipp",
+        "name": "Philipp Rensch",
+        "shortName": "Rensch P.",
+        "countryId": 25,
+        "role": null,
+        "createdAt": "2026-10-15T10:59:39.7948074+03:00",
+        "lastUpdateAt": "2026-10-15T11:09:50.4020859+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1994-03-20",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-15T11:09:50.4020859+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-26caa96654cbe6b5942eb1f70d361316-f5a77d054242263f-02"
+  }
+}

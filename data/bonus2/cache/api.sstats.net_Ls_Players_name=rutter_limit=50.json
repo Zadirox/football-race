@@ -1,0 +1,183 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=rutter&limit=50",
+    "fetchedAt": "2026-12-20T01:21:22.641Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "CS2nVLV4",
+        "slug": "rutter-georginio",
+        "name": "Georginio Rutter",
+        "shortName": "Rutter G.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-28T00:35:37.8678893+03:00",
+        "lastUpdateAt": "2026-11-22T17:34:49.8288391+03:00",
+        "currentMarketValue": "€28.9m",
+        "birthdate": "2002-04-20",
+        "photoUrl": "l8fM5TCr-A7vZowle.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "2XrRecc3",
+        "profileUpdatedAt": "2026-11-22T17:34:49.8288391+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "CzqREepK",
+        "slug": "rutter-patrick",
+        "name": "Patrick Rutter",
+        "shortName": "Rutter P.",
+        "countryId": 198,
+        "role": null,
+        "createdAt": "2026-10-15T01:25:34.9715654+03:00",
+        "lastUpdateAt": "2026-10-19T20:25:28.4702346+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1997-10-04",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-19T20:25:28.4702346+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "EmL99m6p",
+        "slug": "rutter-alex",
+        "name": "Alex Rutter",
+        "shortName": "Rutter A.",
+        "countryId": 198,
+        "role": null,
+        "createdAt": "2026-10-05T12:36:00.7741018+03:00",
+        "lastUpdateAt": "2026-10-05T12:47:17.8180269+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2001-04-26",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-05T12:47:17.8180269+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "EZVfc4H5",
+        "slug": "rutter-steve",
+        "name": "Steve Rutter",
+        "shortName": "Rutter S.",
+        "countryId": 198,
+        "role": null,
+        "createdAt": "2026-10-17T23:29:41.3684301+03:00",
+        "lastUpdateAt": "2026-10-17T23:42:48.693667+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1968-07-24",
+        "photoUrl": "vsXgUCFG-SQFfip9A.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-17T23:42:48.693667+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "MVAnAtAh",
+        "slug": "rutter-james",
+        "name": "James Rutter",
+        "shortName": "Rutter J.",
+        "countryId": 198,
+        "role": null,
+        "createdAt": "2026-10-05T08:45:42.6845604+03:00",
+        "lastUpdateAt": "2026-10-14T01:02:15.0220062+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-08-29",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-14T01:02:15.0220062+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "QHatTY4S",
+        "slug": "rutterford-matthew",
+        "name": "Matthew Rutterford",
+        "shortName": "Rutterford M.",
+        "countryId": 198,
+        "role": "Midfielder",
+        "createdAt": "2026-10-15T23:29:32.5644659+03:00",
+        "lastUpdateAt": "2026-10-18T15:05:28.46128+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "2qwihEb9",
+        "profileUpdatedAt": "2026-10-18T15:05:28.46128+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "QwEc266B",
+        "slug": "rutter-william",
+        "name": "William Rutter",
+        "shortName": "Rutter W.",
+        "countryId": 198,
+        "role": "Goalkeeper",
+        "createdAt": "2026-10-02T18:24:50.9818837+03:00",
+        "lastUpdateAt": "2026-12-01T18:54:45.2735559+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2007-09-23",
+        "photoUrl": "SIV2Xcg5-dIisOwYq.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "ppXwfIx3",
+        "profileUpdatedAt": "2026-12-01T18:54:45.2735559+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f34200fb5cccd404f1bd44f4487c9b7b-2f2df8cfb952b5c7-02"
+  }
+}

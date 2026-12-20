@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Jan+Paul+van+Hecke&limit=50",
+    "fetchedAt": "2026-12-20T01:27:36.905Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "WG59HGIH",
+        "slug": "van-hecke-jan-paul",
+        "name": "Jan Paul van Hecke",
+        "shortName": "van Hecke J. P.",
+        "countryId": 139,
+        "role": "Defender",
+        "createdAt": "2026-09-27T19:35:12.7423156+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:48.0368541+03:00",
+        "currentMarketValue": "€62.1m",
+        "birthdate": "2000-06-08",
+        "photoUrl": "t2mDbDEa-QgNV8UEh.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "UDg08Ohm",
+        "profileUpdatedAt": "2026-11-23T21:53:48.0368541+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-ce33a28987bc908d025c39a9f4bb21cb-5851bb7c3dd85b1b-02"
+  }
+}

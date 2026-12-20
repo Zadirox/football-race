@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Ezri+Konsa&limit=50",
+    "fetchedAt": "2026-12-20T01:34:32.516Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "4CQLQWTa",
+        "slug": "konsa-ezri",
+        "name": "Ezri Konsa",
+        "shortName": "Konsa E.",
+        "countryId": 198,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:59.7829358+03:00",
+        "currentMarketValue": "€40.3m",
+        "birthdate": "1997-10-23",
+        "photoUrl": "xSHZLwDr-xrjdh8zU.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "hA1Zm19f",
+        "profileUpdatedAt": "2026-11-24T21:54:59.7829358+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-bb02d879da1a499086dbd15012abb5fc-caea6eb060506894-02"
+  }
+}

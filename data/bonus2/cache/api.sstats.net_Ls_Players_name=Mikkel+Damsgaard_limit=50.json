@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Mikkel+Damsgaard&limit=50",
+    "fetchedAt": "2026-12-20T01:31:53.202Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "WIxH5hxa",
+        "slug": "damsgaard-mikkel",
+        "name": "Mikkel Damsgaard",
+        "shortName": "Damsgaard M.",
+        "countryId": 63,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T20:11:47.9706089+03:00",
+        "lastUpdateAt": "2026-11-23T19:22:37.1925294+03:00",
+        "currentMarketValue": "€30.6m",
+        "birthdate": "2000-07-03",
+        "photoUrl": "2u8X9Kh5-dlKalK1H.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "xYe7DwID",
+        "profileUpdatedAt": "2026-11-23T19:22:37.1925294+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-fa8f1e2af30e12a9c1732fa39279c0dd-5d16bd86be343971-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=diaoune&limit=50",
+    "fetchedAt": "2026-12-20T01:24:18.600Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "nF3HpHqS",
+        "slug": "diaoune-soriba",
+        "name": "Soriba Diaoune",
+        "shortName": "Diaoune S.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:37:29.0505404+03:00",
+        "lastUpdateAt": "2026-11-24T13:25:26.703882+03:00",
+        "currentMarketValue": "€3.7m",
+        "birthdate": "2007-08-14",
+        "photoUrl": "KIRymZhl-4GvfLPOP.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "pfDZL71o",
+        "profileUpdatedAt": "2026-11-24T13:25:26.703882+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b95ae39881d2369c7d99c34ff27cb60c-948e7f2d80d80d95-02"
+  }
+}

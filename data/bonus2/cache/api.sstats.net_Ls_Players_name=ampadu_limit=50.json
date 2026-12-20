@@ -1,0 +1,135 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=ampadu&limit=50",
+    "fetchedAt": "2026-12-20T01:32:54.330Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 5,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "bH6VQUwF",
+        "slug": "ampadu-ethan",
+        "name": "Ethan Ampadu",
+        "shortName": "Ampadu E.",
+        "countryId": 207,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:21:10.088159+03:00",
+        "lastUpdateAt": "2026-11-27T17:15:45.834877+03:00",
+        "currentMarketValue": "€29.8m",
+        "birthdate": "2000-09-14",
+        "photoUrl": "pOPFMzeM-A7MkV2mU.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "tUxUbLR2",
+        "profileUpdatedAt": "2026-11-27T17:15:45.834877+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "dhcxC5S6",
+        "slug": "leon-ampadu-wiafe",
+        "name": "Leon Ampadu",
+        "shortName": "Ampadu L.",
+        "countryId": 81,
+        "role": "Midfielder",
+        "createdAt": "2026-10-01T15:11:03.5396315+03:00",
+        "lastUpdateAt": "2026-10-01T15:16:20.9574036+03:00",
+        "currentMarketValue": "€140k",
+        "birthdate": "2001-08-28",
+        "photoUrl": "KYmhDtDr-E9E7yx7i.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "UZxEj1R4",
+        "profileUpdatedAt": "2026-10-01T15:16:20.9574036+03:00"
+      },
+      {
+        "country": {
+          "num": 96,
+          "id": "ireland",
+          "name": "Ireland",
+          "abbr2": "ie",
+          "abbr3": "IRL"
+        },
+        "id": "Gdj78PE0",
+        "slug": "ampadu-kwame",
+        "name": "Kwame Ampadu",
+        "shortName": "Ampadu K.",
+        "countryId": 96,
+        "role": null,
+        "createdAt": "2026-10-06T03:48:47.9027767+03:00",
+        "lastUpdateAt": "2026-10-06T03:52:49.5654124+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1970-12-20",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-06T03:52:49.5654124+03:00"
+      },
+      {
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "id": "QixGokQ2",
+        "slug": "ampadu-michael",
+        "name": "Michael Ampadu",
+        "shortName": "Ampadu M.",
+        "countryId": 82,
+        "role": null,
+        "createdAt": "2026-10-02T10:40:06.2025588+03:00",
+        "lastUpdateAt": "2026-10-02T10:45:54.521701+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1997-11-15",
+        "photoUrl": "G4Ty1KwS-6g4a8CaS.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-02T10:45:54.521701+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "YXQYIkEt",
+        "slug": "ampadu-jeff",
+        "name": "Jeff Ampadu",
+        "shortName": "Ampadu J.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-10-06T05:47:33.6111791+03:00",
+        "lastUpdateAt": "2026-10-06T05:53:19.921399+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "SKbjCRd1",
+        "profileUpdatedAt": "2026-10-06T05:53:19.921399+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-e5c5002c9b827d0ee3cde85121c1dafb-cab9d1ca20dcb68e-02"
+  }
+}

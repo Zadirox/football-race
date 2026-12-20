@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=rloth&limit=50",
+    "fetchedAt": "2026-12-20T01:21:46.175Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "jJoHbPLO",
+        "slug": "jensen-nicklas",
+        "name": "Nicklas Marloth Jessen",
+        "shortName": "Jessen N. M.",
+        "countryId": 63,
+        "role": "Midfielder",
+        "createdAt": "2026-10-05T09:04:08.76776+03:00",
+        "lastUpdateAt": "2026-10-13T23:33:49.9252671+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1992-12-13",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "rwC6sySs",
+        "profileUpdatedAt": "2026-10-13T23:33:49.9252671+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "QwqgNkTP",
+        "slug": "sorloth-alexander",
+        "name": "Alexander Sorloth",
+        "shortName": "Sorloth A.",
+        "countryId": 145,
+        "role": "Forward",
+        "createdAt": "2026-09-27T12:53:51.8648043+03:00",
+        "lastUpdateAt": "2026-11-28T04:20:51.2378183+03:00",
+        "currentMarketValue": "€18.4m",
+        "birthdate": "1995-12-05",
+        "photoUrl": "0Ss20Ahl-WACzR6vq.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "jaarqpLQ",
+        "profileUpdatedAt": "2026-11-28T04:20:51.2378183+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1d3c5ed3c56a73bf4a467a1f35117c55-b3f459ff0832cb81-02"
+  }
+}

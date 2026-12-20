@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=V%C3%ADctor+Mu%C3%B1oz&limit=50",
+    "fetchedAt": "2026-12-20T01:20:32.472Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-c013b51b380823bcc3dfaf066e1a6e7f-48ee81829e7de67b-02"
+  }
+}

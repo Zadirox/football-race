@@ -1,0 +1,231 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=sahraoui&limit=50",
+    "fetchedAt": "2026-12-20T01:24:11.513Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 9,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "2qwQ26Cf",
+        "slug": "sahraoui-samira",
+        "name": "Samira Sahraoui",
+        "shortName": "Sahraoui S.",
+        "countryId": 81,
+        "role": null,
+        "createdAt": "2026-10-08T21:55:54.6196513+03:00",
+        "lastUpdateAt": "2026-10-08T22:00:40.8155717+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-06-11",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-08T22:00:40.8155717+03:00"
+      },
+      {
+        "country": {
+          "num": 18,
+          "id": "algeria",
+          "name": "Algeria",
+          "abbr2": "dz",
+          "abbr3": "ALG"
+        },
+        "id": "A1uYM3qQ",
+        "slug": "sahraoui-salah",
+        "name": "Salah Sahraoui",
+        "shortName": "Sahraoui S.",
+        "countryId": 18,
+        "role": null,
+        "createdAt": "2026-10-11T03:12:50.2073119+03:00",
+        "lastUpdateAt": "2026-10-11T03:15:23.667982+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1984-03-28",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-11T03:15:23.667982+03:00"
+      },
+      {
+        "country": {
+          "num": 190,
+          "id": "tunisia",
+          "name": "Tunisia",
+          "abbr2": "tn",
+          "abbr3": "TUN"
+        },
+        "id": "fwsdM2Mg",
+        "slug": "sahraoui-marouane",
+        "name": "Marouane Sahraoui",
+        "shortName": "Sahraoui M.",
+        "countryId": 190,
+        "role": "Defender",
+        "createdAt": "2026-09-28T04:02:03.1831128+03:00",
+        "lastUpdateAt": "2026-10-22T21:12:14.0653278+03:00",
+        "currentMarketValue": "€655k",
+        "birthdate": "1996-01-09",
+        "photoUrl": "tbJvKiYg-nw7fHMhB.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "bVINpDMl",
+        "profileUpdatedAt": "2026-10-22T21:12:14.0653278+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "ITbXLqv9",
+        "slug": "sahraoui-elias",
+        "name": "Elias Sahraoui",
+        "shortName": "Sahraoui E.",
+        "countryId": 77,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:16:44.3991765+03:00",
+        "lastUpdateAt": "2026-10-28T20:26:30.5393887+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2009-07-01",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "YagoQJpq",
+        "profileUpdatedAt": "2026-10-28T20:26:30.5393887+03:00"
+      },
+      {
+        "country": {
+          "num": 134,
+          "id": "morocco",
+          "name": "Morocco",
+          "abbr2": "ma",
+          "abbr3": "MAR"
+        },
+        "id": "KjBOZTeI",
+        "slug": "sahraoui-osame",
+        "name": "Osame Sahraoui",
+        "shortName": "Sahraoui O.",
+        "countryId": 134,
+        "role": "Forward",
+        "createdAt": "2026-09-28T02:13:35.550793+03:00",
+        "lastUpdateAt": "2026-11-22T07:24:16.304682+03:00",
+        "currentMarketValue": "€8.4m",
+        "birthdate": "2001-06-11",
+        "photoUrl": "Sh4xZddM-00a5IiBf.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "pfDZL71o",
+        "profileUpdatedAt": "2026-11-22T07:24:16.304682+03:00"
+      },
+      {
+        "country": {
+          "num": 190,
+          "id": "tunisia",
+          "name": "Tunisia",
+          "abbr2": "tn",
+          "abbr3": "TUN"
+        },
+        "id": "lfitFjct",
+        "slug": "sahraoui-salah",
+        "name": "Salah Sahraoui",
+        "shortName": "Sahraoui S.",
+        "countryId": 190,
+        "role": null,
+        "createdAt": "2026-10-17T13:01:31.2955954+03:00",
+        "lastUpdateAt": "2026-10-17T13:20:33.3592356+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1985-04-04",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-17T13:20:33.3592356+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "QouEcUQL",
+        "slug": "sahraoui-santana",
+        "name": "Santana Sahraoui",
+        "shortName": "Sahraoui S.",
+        "countryId": 77,
+        "role": null,
+        "createdAt": "2026-10-10T06:33:34.8981609+03:00",
+        "lastUpdateAt": "2026-10-10T12:26:42.7009604+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-08-11",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-10T12:26:42.7009604+03:00"
+      },
+      {
+        "country": {
+          "num": 18,
+          "id": "algeria",
+          "name": "Algeria",
+          "abbr2": "dz",
+          "abbr3": "ALG"
+        },
+        "id": "S4aDkDIK",
+        "slug": "sahraoui-a",
+        "name": "Oubaid Ali Sahraoui",
+        "shortName": "Sahraoui O. A.",
+        "countryId": 18,
+        "role": null,
+        "createdAt": "2026-10-09T09:12:33.344757+03:00",
+        "lastUpdateAt": "2026-10-12T15:09:30.1414655+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2000-04-06",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-12T15:09:30.1414655+03:00"
+      },
+      {
+        "country": {
+          "num": 18,
+          "id": "algeria",
+          "name": "Algeria",
+          "abbr2": "dz",
+          "abbr3": "ALG"
+        },
+        "id": "voKrNHWD",
+        "slug": "sahraoui-jebryl",
+        "name": "Jebryl Sahraoui",
+        "shortName": "Sahraoui J.",
+        "countryId": 18,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:33.2228843+03:00",
+        "lastUpdateAt": "2026-11-24T22:11:33.9789206+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2005-02-04",
+        "photoUrl": "YetcEtZg-GzMVAe0O.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "ry31K39D",
+        "profileUpdatedAt": "2026-11-24T22:11:33.9789206+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-67131571eb113a27056962a632ec9f7d-00085dd4bd4dca23-02"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Rasmus+Nissen+Kristensen&limit=50",
+    "fetchedAt": "2026-12-20T01:31:24.291Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-a7a1613bd2b5d542e1ed3b3c6b8f9cdd-f36ae051161b4dc6-02"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=RB+Leipzig",
+    "fetchedAt": "2026-12-20T01:08:16.391Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "KbS1suSm"
+          ],
+          "pari": [
+            "449310"
+          ]
+        },
+        "id": 173,
+        "name": "RB Leipzig",
+        "flashId": "KbS1suSm",
+        "logoUrl": "https://sstats.net/assets/logos/173.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "xdRZQvCT"
+          ]
+        },
+        "id": 7924,
+        "name": "RB Leipzig U19",
+        "flashId": "xdRZQvCT",
+        "logoUrl": "https://sstats.net/assets/logos/7924.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "nkmFAG4Q"
+          ],
+          "pari": [
+            "436189"
+          ]
+        },
+        "id": 20501,
+        "name": "RB Leipzig W",
+        "flashId": "nkmFAG4Q",
+        "logoUrl": "https://sstats.net/assets/logos/20501.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 24751,
+        "name": "RB Leipzig U21",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/24751.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      }
+    ],
+    "TotalCount": 4,
+    "traceId": "00-090d4d9c568c3810de988efe34d2b31f-d53b7237337a96d6-02"
+  }
+}

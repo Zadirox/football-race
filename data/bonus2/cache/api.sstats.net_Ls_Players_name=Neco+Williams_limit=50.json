@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Neco+Williams&limit=50",
+    "fetchedAt": "2026-12-20T01:32:41.503Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "YVxu86Hs",
+        "slug": "williams-neco",
+        "name": "Neco Williams",
+        "shortName": "Williams N.",
+        "countryId": 207,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:09:16.6314455+03:00",
+        "lastUpdateAt": "2026-11-28T02:50:55.4740347+03:00",
+        "currentMarketValue": "€27.8m",
+        "birthdate": "2001-04-13",
+        "photoUrl": "SQZLSuzB-SQaxa4v8.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "UsushcZr",
+        "profileUpdatedAt": "2026-11-28T02:50:55.4740347+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-816b93e587f873ee547455e269e86521-07f257e212096592-02"
+  }
+}

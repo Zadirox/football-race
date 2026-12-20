@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Martin+Zubimendi&limit=50",
+    "fetchedAt": "2026-12-20T01:29:05.527Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "fNI6Gsdr",
+        "slug": "zubimendi-martin",
+        "name": "Martin Zubimendi",
+        "shortName": "Zubimendi M.",
+        "countryId": 176,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:52.5630097+03:00",
+        "currentMarketValue": "€74.5m",
+        "birthdate": "1999-02-02",
+        "photoUrl": "MNeXvQXg-8SLhcqMO.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "hA1Zm19f",
+        "profileUpdatedAt": "2026-11-24T21:54:52.5630097+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-0e486895927ebeb3fdea089b95e40bfa-bceffa25c28a3f95-02"
+  }
+}

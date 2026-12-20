@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Dan+James&limit=50",
+    "fetchedAt": "2026-12-20T01:33:03.356Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "j3EexUWf",
+        "slug": "james-jordan",
+        "name": "Jordan James",
+        "shortName": "James J.",
+        "countryId": 207,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T20:26:28.3823641+03:00",
+        "lastUpdateAt": "2026-11-23T18:17:53.4692879+03:00",
+        "currentMarketValue": "€11.4m",
+        "birthdate": "2004-07-02",
+        "photoUrl": "KKvxOHBr-4trHdGmQ.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "j3Azpf5d",
+        "profileUpdatedAt": "2026-11-23T18:17:53.4692879+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-32e0da202d701e1af5d66619948d4808-c529f42666f7f433-02"
+  }
+}

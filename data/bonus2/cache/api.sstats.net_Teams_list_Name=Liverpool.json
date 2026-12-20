@@ -1,0 +1,181 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Liverpool",
+    "fetchedAt": "2026-12-20T01:06:25.190Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 11,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "lId4TMwf"
+          ],
+          "pari": [
+            "420644"
+          ]
+        },
+        "id": 40,
+        "name": "Liverpool",
+        "flashId": "lId4TMwf",
+        "logoUrl": "https://sstats.net/assets/logos/40.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Ye260xTF"
+          ],
+          "pari": [
+            "419142"
+          ]
+        },
+        "id": 1847,
+        "name": "Liverpool W",
+        "flashId": "Ye260xTF",
+        "logoUrl": "https://sstats.net/assets/logos/1847.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0KuKBKxT"
+          ]
+        },
+        "id": 2358,
+        "name": "Liverpool Montevideo",
+        "flashId": "0KuKBKxT",
+        "logoUrl": "https://sstats.net/assets/logos/2358.png",
+        "country": {
+          "code": "UY",
+          "name": "Uruguay"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "vcVshSK7"
+          ],
+          "pari": [
+            "491117"
+          ]
+        },
+        "id": 7196,
+        "name": "Liverpool U21",
+        "flashId": "vcVshSK7",
+        "logoUrl": "https://sstats.net/assets/logos/7196.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "4E3DNYqk"
+          ]
+        },
+        "id": 7630,
+        "name": "City of Liverpool",
+        "flashId": "4E3DNYqk",
+        "logoUrl": "https://sstats.net/assets/logos/7630.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "QZO8ZibB"
+          ]
+        },
+        "id": 7909,
+        "name": "Liverpool U19",
+        "flashId": "QZO8ZibB",
+        "logoUrl": "https://sstats.net/assets/logos/7909.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 8669,
+        "name": "AFC Liverpool",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/8669.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "xOUvXTA3"
+          ]
+        },
+        "id": 15380,
+        "name": "Liverpool U18",
+        "flashId": "xOUvXTA3",
+        "logoUrl": "https://sstats.net/assets/logos/15380.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "tnuWPSHe"
+          ]
+        },
+        "id": 15425,
+        "name": "Liverpool Feds W",
+        "flashId": "tnuWPSHe",
+        "logoUrl": "https://sstats.net/assets/logos/15425.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "MXIyCBeI"
+          ]
+        },
+        "id": 15636,
+        "name": "Liverpool U23",
+        "flashId": "MXIyCBeI",
+        "logoUrl": "https://sstats.net/assets/logos/15636.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 24347,
+        "name": "South Liverpool",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/24347.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      }
+    ],
+    "TotalCount": 11,
+    "traceId": "00-ab77fe5cd31f617bcc9dcf22d3a35998-60506999df2da348-02"
+  }
+}

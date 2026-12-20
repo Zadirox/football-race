@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Mario+Pasalic&limit=50",
+    "fetchedAt": "2026-12-20T01:34:39.168Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "ld4iyqYa",
+        "slug": "pasalic-mario",
+        "name": "Mario Pasalic",
+        "shortName": "Pasalic M.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:29.8367596+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:39.0344298+03:00",
+        "currentMarketValue": "€5.8m",
+        "birthdate": "1995-02-09",
+        "photoUrl": "lp27gyBr-80ZMEy3E.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "8C9JjMXu",
+        "profileUpdatedAt": "2026-11-24T22:13:39.0344298+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-808ffad1b1a8561644ca1a94019e72ae-a0779116e3c32000-02"
+  }
+}

@@ -1,0 +1,679 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Arsenal",
+    "fetchedAt": "2026-12-20T01:06:15.240Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 29,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "9419"
+          ],
+          "pari": [
+            "422195"
+          ]
+        },
+        "countryId": 31,
+        "uniqueId": "2TVOKuTs",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "2oTJJ3Qq-2gDH1K0U.png",
+        "updated": "2026-12-05T23:12:29.9566137+03:00",
+        "country": {
+          "num": 31,
+          "id": "belarus",
+          "name": "Belarus",
+          "abbr2": "by",
+          "abbr3": "BLR"
+        },
+        "uid": "068bc6c0-0214-11ee-a159-d8cb8ac15be9",
+        "id": "arsenal-dzerzhinsk/2TVOKuTs",
+        "slug": "arsenal-dzerzhinsk",
+        "name": "Arsenal Dzerzhinsk"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1850"
+          ],
+          "pari": [
+            "419207"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "8CKOoQdn",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "8QWmNJR0-QmAvFdvS.png",
+        "updated": "2026-12-19T13:12:11.1486754+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "515626f9-1dbe-11ee-b461-bf26d837e884",
+        "id": "arsenal/8CKOoQdn",
+        "slug": "arsenal",
+        "name": "Arsenal W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15388"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "8OOTIGIE",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "MZCNZlQq-AoPf3VKt.png",
+        "updated": "2026-12-20T01:17:48.611514+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "cd758065-8010-11f0-982a-3cecef730a49",
+        "id": "arsenal/8OOTIGIE",
+        "slug": "arsenal",
+        "name": "Arsenal U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1077"
+          ],
+          "pari": [
+            "420404"
+          ]
+        },
+        "countryId": 158,
+        "uniqueId": "ATWL5eS9",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "OfyKnYjT-04cZ6kQB.png",
+        "updated": "2026-12-05T21:32:43.9989638+03:00",
+        "country": {
+          "num": 158,
+          "id": "russia",
+          "name": "Russia",
+          "abbr2": "ru",
+          "abbr3": "RUS"
+        },
+        "uid": "810d8395-0222-11ee-a159-d8cb8ac15be9",
+        "id": "arsenal-tula/ATWL5eS9",
+        "slug": "arsenal-tula",
+        "name": "Arsenal Tula"
+      },
+      {
+        "mappings": {},
+        "countryId": 158,
+        "uniqueId": "C6Xac0g7",
+        "shortName": null,
+        "abbreviation": "KHI",
+        "logoUrl": "G2bH9WWg-nPVlteN2.png",
+        "updated": "2026-10-11T03:57:40.3316217+03:00",
+        "country": {
+          "num": 158,
+          "id": "russia",
+          "name": "Russia",
+          "abbr2": "ru",
+          "abbr3": "RUS"
+        },
+        "uid": "014779f6-0269-11ee-aee6-a0313308fc1d",
+        "id": "khimik-arsenal/C6Xac0g7",
+        "slug": "khimik-arsenal",
+        "name": "Khimik-Arsenal"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "C6xzSCaA",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "AyCkyoxS-jcxYZTBF.png",
+        "updated": "2026-10-04T23:00:46.4903306+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "d9ea0761-8088-11f0-982a-3cecef730a49",
+        "id": "arsenal-to/C6xzSCaA",
+        "slug": "arsenal-to",
+        "name": "Arsenal"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "3742"
+          ],
+          "pari": [
+            "433685"
+          ]
+        },
+        "countryId": 133,
+        "uniqueId": "Cfn4Di6G",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "UcenlXRq-25w9qSfP.png",
+        "updated": "2026-12-11T03:57:45.1464773+03:00",
+        "country": {
+          "num": 133,
+          "id": "montenegro",
+          "name": "Montenegro",
+          "abbr2": "me",
+          "abbr3": "MNE"
+        },
+        "uid": "fd3e4a60-0222-11ee-a159-d8cb8ac15be9",
+        "id": "arsenal-tivat/Cfn4Di6G",
+        "slug": "arsenal-tivat",
+        "name": "Arsenal Tivat"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "djCa9CnA",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "IgO7K1ZA-Qmtm30D7.png",
+        "updated": "2026-10-10T11:41:28.5629581+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "bf868801-a59e-11f1-983d-3cecef730a49",
+        "id": "arsenal-am/djCa9CnA",
+        "slug": "arsenal-am",
+        "name": "Arsenal-AM U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 31,
+        "uniqueId": "GlzmTk7g",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "https://static.flashscore.com/res/image/data/OWZH5FcM-beFpGYpE.png",
+        "updated": null,
+        "country": {
+          "num": 31,
+          "id": "belarus",
+          "name": "Belarus",
+          "abbr2": "by",
+          "abbr3": "BLR"
+        },
+        "uid": "968fe43e-1db0-11ee-b461-bf26d837e884",
+        "id": "arsenal-dzyarzhynsk/GlzmTk7g",
+        "slug": "arsenal-dzyarzhynsk",
+        "name": "Arsenal Dzyarzhynsk 2"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "42"
+          ],
+          "pari": [
+            "473276"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "hA1Zm19f",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "0n1ffK6k-vcNAdtF9.png",
+        "updated": "2026-12-13T23:31:58.4265764+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "40996924-0223-11ee-a159-d8cb8ac15be9",
+        "id": "arsenal/hA1Zm19f",
+        "slug": "arsenal",
+        "name": "Arsenal"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "22371"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "hfGlpT1g",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "nTA3yg96-0KPo4rhR.png",
+        "updated": "2026-12-14T15:24:57.4624415+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "fa1afd1e-4b43-11ee-b462-f7d33c9444ce",
+        "id": "arsenal/hfGlpT1g",
+        "slug": "arsenal",
+        "name": "Arsenal U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "17720"
+          ]
+        },
+        "countryId": 158,
+        "uniqueId": "hjdla86N",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "vPj6rdBN-GWkC2zZP.png",
+        "updated": "2026-11-02T22:17:22.388162+03:00",
+        "country": {
+          "num": 158,
+          "id": "russia",
+          "name": "Russia",
+          "abbr2": "ru",
+          "abbr3": "RUS"
+        },
+        "uid": "3a4b22f1-021d-11ee-a159-d8cb8ac15be9",
+        "id": "arsenal-tula/hjdla86N",
+        "slug": "arsenal-tula",
+        "name": "Arsenal Tula 2"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "21279"
+          ]
+        },
+        "countryId": 200,
+        "uniqueId": "Ic08zDdB",
+        "shortName": null,
+        "abbreviation": "ARI",
+        "logoUrl": "8IMhFABr-Y9e5uimr.png",
+        "updated": "2026-10-05T16:09:41.2531965+03:00",
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "uid": "933f4e07-021a-11ee-a159-d8cb8ac15be9",
+        "id": "arizona-arsenal-sc/Ic08zDdB",
+        "slug": "arizona-arsenal-sc",
+        "name": "Arizona Arsenal"
+      },
+      {
+        "mappings": {},
+        "countryId": 195,
+        "uniqueId": "IVdbFKN6",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "6a3kEFeM-UJF196M9.png",
+        "updated": "2026-10-15T09:25:36.7799878+03:00",
+        "country": {
+          "num": 195,
+          "id": "ukraine",
+          "name": "Ukraine",
+          "abbr2": "ua",
+          "abbr3": "UKR"
+        },
+        "uid": "99921a5f-8f96-11f1-9839-3cecef730a49",
+        "id": "arsenal-kiev/IVdbFKN6",
+        "slug": "arsenal-kiev",
+        "name": "Arsenal Kiev U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15631"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "MDWFGZtm",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "IPp7gPBr-tQVzpvmc.png",
+        "updated": "2026-10-08T22:53:03.213762+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "37138259-1dbe-11ee-b461-bf26d837e884",
+        "id": "arsenal/MDWFGZtm",
+        "slug": "arsenal",
+        "name": "Arsenal U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 73,
+        "uniqueId": "MgkAqSU0",
+        "shortName": null,
+        "abbreviation": "JKA",
+        "logoUrl": "GfOlRFjT-CC2MZI0H.png",
+        "updated": "2026-10-02T06:48:19.4262184+03:00",
+        "country": {
+          "num": 73,
+          "id": "estonia",
+          "name": "Estonia",
+          "abbr2": "ee",
+          "abbr3": "EST"
+        },
+        "uid": "9702a20f-3a5f-11f0-b477-82547c8374a8",
+        "id": "jk-arsenal/MgkAqSU0",
+        "slug": "jk-arsenal",
+        "name": "JK Arsenal"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "n1Kbat7l",
+        "shortName": "Arsenal do Ceara",
+        "abbreviation": "ARS",
+        "logoUrl": "zam4S3Fa-lQ58YlIh.png",
+        "updated": "2026-12-18T07:05:46.4060875+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "4cb46448-fa98-11f1-9843-3cecef730a49",
+        "id": "arsenal-do-ceara/n1Kbat7l",
+        "slug": "arsenal-do-ceara",
+        "name": "Arsenal do Ceara"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7189"
+          ],
+          "pari": [
+            "493163"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "ngXZTiDH",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "ltDQhqkC-AoPf3VKt.png",
+        "updated": "2026-12-19T02:31:29.2214706+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "2a569618-023f-11ee-aee6-a0313308fc1d",
+        "id": "arsenal/ngXZTiDH",
+        "slug": "arsenal",
+        "name": "Arsenal U21"
+      },
+      {
+        "mappings": {},
+        "countryId": 201,
+        "uniqueId": "pdfO4Tfc",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "GnzYhCeM-UgdUJ7c2.png",
+        "updated": "2026-10-01T17:48:55.7544521+03:00",
+        "country": {
+          "num": 201,
+          "id": "uruguay",
+          "name": "Uruguay",
+          "abbr2": "uy",
+          "abbr3": "URU"
+        },
+        "uid": "a6c525e3-6215-11f0-982a-3cecef730a49",
+        "id": "atletico-arsenal/pdfO4Tfc",
+        "slug": "atletico-arsenal",
+        "name": "Atletico Arsenal"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "9218"
+          ]
+        },
+        "countryId": 158,
+        "uniqueId": "QXiRKk2P",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "j58GpUyS-61jWC2zC.png",
+        "updated": "2026-10-06T13:47:03.4345775+03:00",
+        "country": {
+          "num": 158,
+          "id": "russia",
+          "name": "Russia",
+          "abbr2": "ru",
+          "abbr3": "RUS"
+        },
+        "uid": "948d8160-0254-11ee-aee6-a0313308fc1d",
+        "id": "arsenal-tula/QXiRKk2P",
+        "slug": "arsenal-tula",
+        "name": "Arsenal Tula U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "18660"
+          ]
+        },
+        "countryId": 22,
+        "uniqueId": "SULbStSO",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "IgOuTYEG-buTLbsXo.png",
+        "updated": "2026-10-05T07:35:38.5954106+03:00",
+        "country": {
+          "num": 22,
+          "id": "argentina",
+          "name": "Argentina",
+          "abbr2": "ar",
+          "abbr3": "ARG"
+        },
+        "uid": "f830be5e-1da9-11ee-b461-bf26d837e884",
+        "id": "arsenal-sarandi/SULbStSO",
+        "slug": "arsenal-sarandi",
+        "name": "Arsenal Sarandi 2"
+      },
+      {
+        "mappings": {},
+        "countryId": 158,
+        "uniqueId": "ttlzJrzK",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "YwKhOJg5-MwSn15y0.png",
+        "updated": "2026-10-15T02:26:39.8483191+03:00",
+        "country": {
+          "num": 158,
+          "id": "russia",
+          "name": "Russia",
+          "abbr2": "ru",
+          "abbr3": "RUS"
+        },
+        "uid": "ae03aa37-0968-11ee-b462-879841420925",
+        "id": "arsenal-tula/ttlzJrzK",
+        "slug": "arsenal-tula",
+        "name": "Arsenal Tula U21"
+      },
+      {
+        "mappings": {},
+        "countryId": 195,
+        "uniqueId": "Uykk2bvj",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "GrupIIYA-4viGJ8UA.png",
+        "updated": "2026-10-15T03:35:55.4390189+03:00",
+        "country": {
+          "num": 195,
+          "id": "ukraine",
+          "name": "Ukraine",
+          "abbr2": "ua",
+          "abbr3": "UKR"
+        },
+        "uid": "63d354be-1453-11f1-9833-3cecef730a49",
+        "id": "arsenal-kiev/Uykk2bvj",
+        "slug": "arsenal-kiev",
+        "name": "Arsenal Kiev U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "3614"
+          ]
+        },
+        "countryId": 195,
+        "uniqueId": "WvfLqYI6",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "Y1wWSvDa-tneUjJf7.png",
+        "updated": "2026-10-15T04:22:55.1244627+03:00",
+        "country": {
+          "num": 195,
+          "id": "ukraine",
+          "name": "Ukraine",
+          "abbr2": "ua",
+          "abbr3": "UKR"
+        },
+        "uid": "9fed3c72-096c-11ee-b462-879841420925",
+        "id": "arsenal-kiev/WvfLqYI6",
+        "slug": "arsenal-kiev",
+        "name": "Arsenal Kiev"
+      },
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "Y7TDTAWB",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "QmvhuGyS-CrRgOfUf.png",
+        "updated": "2026-03-03T05:25:35.3252416+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "4206bf84-16a8-11f1-9833-3cecef730a49",
+        "id": "arsenal/Y7TDTAWB",
+        "slug": "arsenal",
+        "name": "Arsenal B"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "YLGdCHso",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "h68vH2hl-EJBSNPWr.png",
+        "updated": "2026-10-05T22:30:07.2093582+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "eda72179-8088-11f0-982a-3cecef730a49",
+        "id": "arsenal-ec/YLGdCHso",
+        "slug": "arsenal-ec",
+        "name": "Arsenal EC U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "13884"
+          ]
+        },
+        "countryId": 82,
+        "uniqueId": "zerOG1jH",
+        "shortName": null,
+        "abbreviation": "BER",
+        "logoUrl": "l8TeveZA-EegCLca3.png",
+        "updated": "2026-09-28T09:55:57.0683835+03:00",
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "uid": "accf63fd-1dc5-11ee-b461-bf26d837e884",
+        "id": "berekum-arsenal/zerOG1jH",
+        "slug": "berekum-arsenal",
+        "name": "Berekum Arsenal"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "459"
+          ],
+          "pari": [
+            "424969"
+          ]
+        },
+        "countryId": 22,
+        "uniqueId": "zoYzAZW6",
+        "shortName": null,
+        "abbreviation": "ARS",
+        "logoUrl": "tMJMyf96-v5Re95K4.png",
+        "updated": "2026-12-14T01:40:03.8285623+03:00",
+        "country": {
+          "num": 22,
+          "id": "argentina",
+          "name": "Argentina",
+          "abbr2": "ar",
+          "abbr3": "ARG"
+        },
+        "uid": "00a849a4-021a-11ee-a159-d8cb8ac15be9",
+        "id": "arsenal-sarandi/zoYzAZW6",
+        "slug": "arsenal-sarandi",
+        "name": "Arsenal Sarandi"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "zXNKK8kI",
+        "shortName": "Arsenal do Ceara W",
+        "abbreviation": "ARS",
+        "logoUrl": "6VF5XYzB-viU3nX6f.png",
+        "updated": "2026-12-19T07:47:06.6415881+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "3cbe9eb4-fb67-11f1-9843-3cecef730a49",
+        "id": "arsenal-do-ceara/zXNKK8kI",
+        "slug": "arsenal-do-ceara",
+        "name": "Arsenal do Ceara W"
+      }
+    ],
+    "traceId": "00-092a8cca9e10d37efb955ed5f28e9bd8-3d221467b6163901-02"
+  }
+}

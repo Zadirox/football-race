@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Marco+Pasalic&limit=50",
+    "fetchedAt": "2026-12-20T01:34:45.358Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "6wSPewNt",
+        "slug": "pasalic-marco",
+        "name": "Marco Pasalic",
+        "shortName": "Pasalic M.",
+        "countryId": 59,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:17:17.5670153+03:00",
+        "lastUpdateAt": "2026-11-24T23:44:19.9823771+03:00",
+        "currentMarketValue": "€6.5m",
+        "birthdate": "2000-09-14",
+        "photoUrl": "OfCbDIdM-67Jhhf43.png",
+        "contractExpires": "2027-12-31",
+        "gender": 1,
+        "currentTeamId": "rsHkUNCo",
+        "profileUpdatedAt": "2026-11-24T23:44:19.9823771+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a559876b6cc6d1a51dca4660e077ea54-20c25fe815280a0f-02"
+  }
+}

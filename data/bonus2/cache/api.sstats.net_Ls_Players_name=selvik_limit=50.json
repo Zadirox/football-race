@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=selvik&limit=50",
+    "fetchedAt": "2026-12-20T01:35:16.550Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "6XWRGqnm",
+        "slug": "selvik-egil",
+        "name": "Egil Selvik",
+        "shortName": "Selvik E.",
+        "countryId": 145,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T17:52:29.4077115+03:00",
+        "lastUpdateAt": "2026-11-28T07:09:59.9350508+03:00",
+        "currentMarketValue": "€1.4m",
+        "birthdate": "1997-07-30",
+        "photoUrl": "2ZIv26Ar-KhSNZQjA.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "Cr4VGaUl",
+        "profileUpdatedAt": "2026-11-28T07:09:59.9350508+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "QB7JDOQF",
+        "slug": "selvik-benjamin",
+        "name": "Benjamin Selvik",
+        "shortName": "Selvik B.",
+        "countryId": 145,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:25:37.1999339+03:00",
+        "lastUpdateAt": "2026-11-24T15:10:36.1455951+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2007-08-14",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "6arA0meJ",
+        "profileUpdatedAt": "2026-11-24T15:10:36.1455951+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-59382147849b2bd4320094507ba17c8b-13f483ae608af332-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Jarell+Quansah&limit=50",
+    "fetchedAt": "2026-12-20T01:29:31.002Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "KtIpCeFE",
+        "slug": "quansah-jarell",
+        "name": "Jarell Quansah",
+        "shortName": "Quansah J.",
+        "countryId": 198,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:49.9253277+03:00",
+        "currentMarketValue": "€43.4m",
+        "birthdate": "2003-01-29",
+        "photoUrl": "Iwm8x3Wg-4IDAwjgm.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "4jcj2zMd",
+        "profileUpdatedAt": "2026-11-24T21:54:49.9253277+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b1c8827e14f20689d80ad2cc75160761-6d790798366acbc0-02"
+  }
+}

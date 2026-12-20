@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=truffert&limit=50",
+    "fetchedAt": "2026-12-20T01:25:30.908Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "00h0SKPa",
+        "slug": "truffert-florian",
+        "name": "Florian Truffert",
+        "shortName": "Truffert F.",
+        "countryId": 77,
+        "role": "Midfielder",
+        "createdAt": "2026-12-10T19:36:04.3221183+03:00",
+        "lastUpdateAt": "2026-12-10T19:41:03.960976+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2006-06-05",
+        "photoUrl": null,
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "d2nnj1IE",
+        "profileUpdatedAt": "2026-12-10T19:41:03.960976+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "WQprkBYj",
+        "slug": "truffert-adrien",
+        "name": "Adrien Truffert",
+        "shortName": "Truffert A.",
+        "countryId": 77,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:25:20.3875557+03:00",
+        "lastUpdateAt": "2026-11-27T12:21:35.144493+03:00",
+        "currentMarketValue": "€29.4m",
+        "birthdate": "2001-11-20",
+        "photoUrl": "zXYvy4Br-UewRLIU2.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "OtpNdwrc",
+        "profileUpdatedAt": "2026-11-27T12:21:35.144493+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-926bfe2f6cbe50c5002bf5f290106765-2fd685e6b0528d28-02"
+  }
+}

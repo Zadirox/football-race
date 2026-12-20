@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=tzolis&limit=50",
+    "fetchedAt": "2026-12-20T01:28:34.857Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "484Acu9H",
+        "slug": "tzolis-christos",
+        "name": "Christos Tzolis",
+        "shortName": "Tzolis C.",
+        "countryId": 83,
+        "role": "Forward",
+        "createdAt": "2026-09-27T18:08:30.6795708+03:00",
+        "lastUpdateAt": "2026-11-28T07:27:08.3809136+03:00",
+        "currentMarketValue": "€43.7m",
+        "birthdate": "2002-01-30",
+        "photoUrl": "lUocGxAr-Oz8971Ij.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "hA1Zm19f",
+        "profileUpdatedAt": "2026-11-28T07:27:08.3809136+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a00887527c22ab70ea9bf144e8676dc7-82baf8c660d4fea9-02"
+  }
+}

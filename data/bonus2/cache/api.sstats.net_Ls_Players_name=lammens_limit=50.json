@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=lammens&limit=50",
+    "fetchedAt": "2026-12-20T01:26:28.950Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "UFssg7X4",
+        "slug": "lammens-senne",
+        "name": "Senne Lammens",
+        "shortName": "Lammens S.",
+        "countryId": 32,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T18:15:31.8260918+03:00",
+        "lastUpdateAt": "2026-11-24T04:12:37.8466287+03:00",
+        "currentMarketValue": "€33.8m",
+        "birthdate": "2002-07-07",
+        "photoUrl": "SQLXMIg5-rBJb8ZJb.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-24T04:12:37.8466287+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-10126b2fff9beb108b5f7cde78e5568c-586472ec89a2f002-02"
+  }
+}

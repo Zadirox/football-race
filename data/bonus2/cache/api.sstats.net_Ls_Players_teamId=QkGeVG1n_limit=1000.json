@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=QkGeVG1n&limit=1000",
+    "fetchedAt": "2026-12-20T01:09:25.941Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "b7zuQEqO",
+        "slug": "zidane-zinedine",
+        "name": "Zinedine Zidane",
+        "shortName": "Zidane Z.",
+        "countryId": 77,
+        "role": "Coach",
+        "createdAt": "2026-09-28T05:27:43.8995571+03:00",
+        "lastUpdateAt": "2026-11-21T15:52:52.4240914+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1972-06-23",
+        "photoUrl": "xrx8pCGG-pdqXo4Fp.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "QkGeVG1n",
+        "profileUpdatedAt": "2026-11-21T15:52:52.4240914+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3529d4ca3432dd0f134a07aa4a71bcdd-c6888cae1e15eff8-02"
+  }
+}

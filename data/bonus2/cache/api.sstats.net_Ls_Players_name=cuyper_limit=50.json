@@ -1,0 +1,135 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=cuyper&limit=50",
+    "fetchedAt": "2026-12-20T01:26:44.328Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 5,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "EuZGz6mD",
+        "slug": "cuypers-hugo",
+        "name": "Hugo Cuypers",
+        "shortName": "Cuypers H.",
+        "countryId": 32,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:26:47.3317585+03:00",
+        "lastUpdateAt": "2026-11-27T11:08:27.7303993+03:00",
+        "currentMarketValue": "€9.9m",
+        "birthdate": "1997-02-07",
+        "photoUrl": "pWFJApCa-OW7RSBnM.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "Ya23C2Zs",
+        "profileUpdatedAt": "2026-11-27T11:08:27.7303993+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "GGc6kPWT",
+        "slug": "de-cuyper-maxim",
+        "name": "Maxim De Cuyper",
+        "shortName": "De Cuyper M.",
+        "countryId": 32,
+        "role": "Defender",
+        "createdAt": "2026-09-27T18:15:31.8260918+03:00",
+        "lastUpdateAt": "2026-11-24T04:12:35.5738073+03:00",
+        "currentMarketValue": "€22.2m",
+        "birthdate": "2000-12-22",
+        "photoUrl": "I5FbjiyS-KIibn9LP.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "2XrRecc3",
+        "profileUpdatedAt": "2026-11-24T04:12:35.5738073+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "INWIaIA4",
+        "slug": "cuypers-arne",
+        "name": "Arne Cuypers",
+        "shortName": "Cuypers A.",
+        "countryId": 32,
+        "role": "Forward",
+        "createdAt": "2026-09-27T19:05:40.6494705+03:00",
+        "lastUpdateAt": "2026-10-25T00:14:52.8368872+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2001-05-03",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "l2KeWFvk",
+        "profileUpdatedAt": "2026-10-25T00:14:52.8368872+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "rXlkJMr0",
+        "slug": "de-cuyper-tjendo",
+        "name": "Tjendo De Cuyper",
+        "shortName": "De Cuyper T.",
+        "countryId": 32,
+        "role": "Forward",
+        "createdAt": "2026-10-16T04:28:22.4644705+03:00",
+        "lastUpdateAt": "2026-10-16T05:04:48.3179005+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1992-01-20",
+        "photoUrl": "MFm8Jqjl-IHFbdPu8.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "SfWiAIj5",
+        "profileUpdatedAt": "2026-10-16T05:04:48.3179005+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "t4otPG9E",
+        "slug": "cuypers-viktor",
+        "name": "Viktor Cuypers",
+        "shortName": "Cuypers V.",
+        "countryId": 32,
+        "role": "Forward",
+        "createdAt": "2026-10-04T02:20:15.1825896+03:00",
+        "lastUpdateAt": "2026-10-04T02:29:08.7125191+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2007-10-30",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "Gtn85nC3",
+        "profileUpdatedAt": "2026-10-04T02:29:08.7125191+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b791499254795ab395adb4a17edff440-5f079aed6fcc7081-02"
+  }
+}

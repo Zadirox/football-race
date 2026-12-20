@@ -1,0 +1,206 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Atl.+Madrid",
+    "fetchedAt": "2026-12-20T01:15:19.963Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "7884"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "0xJuU1Lu",
+        "shortName": null,
+        "abbreviation": "MAD",
+        "logoUrl": "OUV9N57k-EyZVhivb.png",
+        "updated": "2026-12-14T15:24:57.4503926+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "dfbe1fdc-0239-11ee-aee6-a0313308fc1d",
+        "id": "atl-madrid/0xJuU1Lu",
+        "slug": "atl-madrid",
+        "name": "Atl. Madrid U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "9570"
+          ],
+          "pari": [
+            "408956"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "beO74ziJ",
+        "shortName": null,
+        "abbreviation": "MAD",
+        "logoUrl": "fRDwXEUH-p2rTzb1F.png",
+        "updated": "2026-12-19T02:31:37.9818623+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "ecec0405-1dd5-11ee-b461-bf26d837e884",
+        "id": "atl-madrid/beO74ziJ",
+        "slug": "atl-madrid",
+        "name": "Atl. Madrid B"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "26543"
+          ],
+          "pari": [
+            "840468"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "f3ztucst",
+        "shortName": null,
+        "abbreviation": "MAD",
+        "logoUrl": "pSj853BN-YavRPhAB.png",
+        "updated": "2026-12-14T01:39:56.8195868+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "f599762a-6e40-11f0-982a-3cecef730a49",
+        "id": "atl-madrid/f3ztucst",
+        "slug": "atl-madrid",
+        "name": "Atl. Madrid C"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "530"
+          ],
+          "pari": [
+            "474549"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "jaarqpLQ",
+        "shortName": null,
+        "abbreviation": "ATM",
+        "logoUrl": "Kv2QSkhT-GhHiNvXF.png",
+        "updated": "2026-12-18T23:27:16.1084817+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "e65edf14-023c-11ee-aee6-a0313308fc1d",
+        "id": "atl-madrid/jaarqpLQ",
+        "slug": "atl-madrid",
+        "name": "Atl. Madrid"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1910"
+          ],
+          "pari": [
+            "418282"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "M9eddp7L",
+        "shortName": null,
+        "abbreviation": "ATM",
+        "logoUrl": "fwOqFFU0-xlcbZ5s8.png",
+        "updated": "2026-12-13T23:32:03.1603017+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "0f74855b-0226-11ee-a159-d8cb8ac15be9",
+        "id": "atl-madrid/M9eddp7L",
+        "slug": "atl-madrid",
+        "name": "Atl. Madrid W"
+      },
+      {
+        "mappings": {},
+        "countryId": 176,
+        "uniqueId": "QaQ4xoDP",
+        "shortName": null,
+        "abbreviation": "MAD",
+        "logoUrl": "hQPGifFa-vcszccy1.png",
+        "updated": "2026-10-15T16:07:11.4820851+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "687e205d-15ad-11f1-9833-3cecef730a49",
+        "id": "atl-madrid/QaQ4xoDP",
+        "slug": "atl-madrid",
+        "name": "Atl. Madrid U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 176,
+        "uniqueId": "UiaLps2L",
+        "shortName": null,
+        "abbreviation": "MAD",
+        "logoUrl": "8t4uq8A6-lvF2rbM7.png",
+        "updated": "2026-12-13T00:44:43.5800954+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "161422f2-8074-11f0-982a-3cecef730a49",
+        "id": "atl-madrid/UiaLps2L",
+        "slug": "atl-madrid",
+        "name": "Atl. Madrid B W"
+      },
+      {
+        "mappings": {},
+        "countryId": 176,
+        "uniqueId": "Ye9F81iI",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "xrZEu1ZA-rsCgBgeI.png",
+        "updated": "2026-03-03T05:47:56.6575118+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "5daf5507-16ab-11f1-9833-3cecef730a49",
+        "id": "atl-madrid/Ye9F81iI",
+        "slug": "atl-madrid",
+        "name": "Atl. Madrid U17"
+      }
+    ],
+    "traceId": "00-57aaba9f09448ab23fa80cc1dbe3b887-cea2628ba3204bc9-02"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Greece",
+    "fetchedAt": "2026-12-20T01:09:49.880Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 9,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "COuk57Ci"
+          ]
+        },
+        "id": 1117,
+        "name": "Greece",
+        "flashId": "COuk57Ci",
+        "logoUrl": "https://sstats.net/assets/logos/1117.png",
+        "country": {
+          "code": "GR",
+          "name": "Greece"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "K2biC8vl"
+          ]
+        },
+        "id": 1765,
+        "name": "Greece W",
+        "flashId": "K2biC8vl",
+        "logoUrl": "https://sstats.net/assets/logos/1765.png",
+        "country": {
+          "code": "GR",
+          "name": "Greece"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "ETmJXxa5"
+          ]
+        },
+        "id": 8198,
+        "name": "Greece U21",
+        "flashId": "ETmJXxa5",
+        "logoUrl": "https://sstats.net/assets/logos/8198.png",
+        "country": {
+          "code": "GR",
+          "name": "Greece"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "bX1fdQ9b"
+          ]
+        },
+        "id": 10364,
+        "name": "Greece U19",
+        "flashId": "bX1fdQ9b",
+        "logoUrl": "https://sstats.net/assets/logos/10364.png",
+        "country": {
+          "code": "GR",
+          "name": "Greece"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "2Vi8w64C"
+          ]
+        },
+        "id": 17956,
+        "name": "Greece U17",
+        "flashId": "2Vi8w64C",
+        "logoUrl": "https://sstats.net/assets/logos/17956.png",
+        "country": {
+          "code": "GR",
+          "name": "Greece"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 19070,
+        "name": "Greece U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/19070.png",
+        "country": {
+          "code": "GR",
+          "name": "Greece"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27118,
+        "name": "Greece U16 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27118.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27119,
+        "name": "Greece U17 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27119.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27120,
+        "name": "Greece U19 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27120.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      }
+    ],
+    "TotalCount": 9,
+    "traceId": "00-7f6798d24469653a69c2aab42c07ce23-74e7ecbc51772864-02"
+  }
+}

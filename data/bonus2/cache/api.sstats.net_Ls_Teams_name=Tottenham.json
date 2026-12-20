@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Tottenham",
+    "fetchedAt": "2026-12-20T01:08:52.942Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "61y7utrT",
+        "shortName": null,
+        "abbreviation": "TOT",
+        "logoUrl": "0d738Til-j7oFj4B7.png",
+        "updated": "2026-10-01T19:12:06.0255879+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "ee74540d-80b1-11f0-982a-3cecef730a49",
+        "id": "tottenham/61y7utrT",
+        "slug": "tottenham",
+        "name": "Tottenham U21 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7202"
+          ],
+          "pari": [
+            "599124"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "C8S3BnTK",
+        "shortName": null,
+        "abbreviation": "TOT",
+        "logoUrl": "dCIAXeme-p09Kh4ok.png",
+        "updated": "2026-12-01T10:08:23.1889491+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "2e2a9351-0242-11ee-aee6-a0313308fc1d",
+        "id": "tottenham/C8S3BnTK",
+        "slug": "tottenham",
+        "name": "Tottenham U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7937"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "dQvp6PIi",
+        "shortName": null,
+        "abbreviation": "TOT",
+        "logoUrl": "SvHBWdjl-x0qutR1q.png",
+        "updated": "2026-09-29T19:44:10.513383+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "bf3a1e98-0240-11ee-aee6-a0313308fc1d",
+        "id": "tottenham/dQvp6PIi",
+        "slug": "tottenham",
+        "name": "Tottenham U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15638"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "rRDASWua",
+        "shortName": null,
+        "abbreviation": "TOT",
+        "logoUrl": "rZX7jFFG-ALi452nh.png",
+        "updated": "2026-10-05T14:56:10.3958328+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "508c5d24-8174-11f0-982a-3cecef730a49",
+        "id": "tottenham/rRDASWua",
+        "slug": "tottenham",
+        "name": "Tottenham U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "tEQb9eQq",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "hlqeSXDa-nsH7RRnj.png",
+        "updated": "2026-03-03T05:19:34.6746586+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "65ddbfb8-16a7-11f1-9833-3cecef730a49",
+        "id": "tottenham/tEQb9eQq",
+        "slug": "tottenham",
+        "name": "Tottenham B"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "47"
+          ],
+          "pari": [
+            "474305"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "UDg08Ohm",
+        "shortName": null,
+        "abbreviation": "TOT",
+        "logoUrl": "ARC62UAr-Ig5FKJZ5.png",
+        "updated": "2026-12-19T22:26:10.9639662+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "46f2922b-0223-11ee-a159-d8cb8ac15be9",
+        "id": "tottenham/UDg08Ohm",
+        "slug": "tottenham",
+        "name": "Tottenham"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15398"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "Y9nvA1or",
+        "shortName": null,
+        "abbreviation": "TOT",
+        "logoUrl": "r1OkHwVH-IXkWD8Ij.png",
+        "updated": "2026-12-20T01:17:48.6064639+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "d3b3b1f6-8010-11f0-982a-3cecef730a49",
+        "id": "tottenham/Y9nvA1or",
+        "slug": "tottenham",
+        "name": "Tottenham U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "4899"
+          ],
+          "pari": [
+            "419208"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "zJscgDii",
+        "shortName": null,
+        "abbreviation": "TOT",
+        "logoUrl": "AgoRyLPq-vqvV7zig.png",
+        "updated": "2026-12-17T12:28:55.2791039+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "515626fb-1dbe-11ee-b461-bf26d837e884",
+        "id": "tottenham/zJscgDii",
+        "slug": "tottenham",
+        "name": "Tottenham W"
+      }
+    ],
+    "traceId": "00-f8ed05e8ba48a9befc7b4f8e5d4ad9c8-90bbea1d5975a077-02"
+  }
+}

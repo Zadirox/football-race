@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Micky+van+de+Ven&limit=50",
+    "fetchedAt": "2026-12-20T01:27:41.711Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "rotN6HH8",
+        "slug": "van-de-ven-micky",
+        "name": "Micky van de Ven",
+        "shortName": "van de Ven M.",
+        "countryId": 139,
+        "role": "Defender",
+        "createdAt": "2026-09-27T19:35:12.5685172+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:52.7871703+03:00",
+        "currentMarketValue": "€47.5m",
+        "birthdate": "2001-04-19",
+        "photoUrl": "ELdJ16xS-vX98pETo.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "UDg08Ohm",
+        "profileUpdatedAt": "2026-11-23T21:53:52.7871703+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a588e5025425484f1cdd2d80f4d9f0f0-98e4db7be6d3f6a9-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Yankuba+Minteh&limit=50",
+    "fetchedAt": "2026-12-20T01:21:17.732Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 79,
+          "id": "gambia",
+          "name": "Gambia",
+          "abbr2": "GM",
+          "abbr3": "GAM"
+        },
+        "id": "0Kp8MqA5",
+        "slug": "minteh-yankuba",
+        "name": "Yankuba Minteh",
+        "shortName": "Minteh Y.",
+        "countryId": 79,
+        "role": "Forward",
+        "createdAt": "2026-09-28T00:35:37.8678893+03:00",
+        "lastUpdateAt": "2026-11-22T17:34:54.5493194+03:00",
+        "currentMarketValue": "€43.4m",
+        "birthdate": "2004-07-22",
+        "photoUrl": "E7qxDJzB-URDj871t.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "2XrRecc3",
+        "profileUpdatedAt": "2026-11-22T17:34:54.5493194+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-64f97f456c71358ccb32c611b0326ba0-aea1e232c091622a-02"
+  }
+}

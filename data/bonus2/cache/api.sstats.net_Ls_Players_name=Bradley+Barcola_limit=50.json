@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Bradley+Barcola&limit=50",
+    "fetchedAt": "2026-12-20T01:25:42.174Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "lhGD3RgS",
+        "slug": "barcola-bradley",
+        "name": "Bradley Barcola",
+        "shortName": "Barcola B.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-27T12:53:50.7636135+03:00",
+        "lastUpdateAt": "2026-11-28T04:37:42.4959989+03:00",
+        "currentMarketValue": "€88.1m",
+        "birthdate": "2002-09-02",
+        "photoUrl": "QZMlx7ZA-KKbZ0Wrd.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "lId4TMwf",
+        "profileUpdatedAt": "2026-11-28T04:37:42.4959989+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-034d0b184e9f0c3fb6e0eb2980e1eb71-cba789985cd5198f-02"
+  }
+}

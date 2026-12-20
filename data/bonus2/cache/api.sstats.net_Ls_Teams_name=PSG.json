@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=PSG",
+    "fetchedAt": "2026-12-20T01:15:26.980Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "mappings": {},
+        "countryId": 77,
+        "uniqueId": "0rPmyVfo",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "https://static.flashscore.com/res/image/data/nNzjCAEa-f9y882aB.png",
+        "updated": "2026-01-09T11:27:08.4363379+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "a36673a8-ecc9-11f0-9833-3cecef730a49",
+        "id": "psg/0rPmyVfo",
+        "slug": "psg",
+        "name": "PSG U23"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1667"
+          ],
+          "pari": [
+            "423050"
+          ]
+        },
+        "countryId": 77,
+        "uniqueId": "8U7ZUNF2",
+        "shortName": null,
+        "abbreviation": "PSG",
+        "logoUrl": "d6rQbbU0-hjAZZSzd.png",
+        "updated": "2026-12-20T01:02:17.6156164+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "d6cae461-0223-11ee-a159-d8cb8ac15be9",
+        "id": "psg/8U7ZUNF2",
+        "slug": "psg",
+        "name": "PSG W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "85"
+          ],
+          "pari": [
+            "473404"
+          ]
+        },
+        "countryId": 77,
+        "uniqueId": "CjhkPw0k",
+        "shortName": null,
+        "abbreviation": "PSG",
+        "logoUrl": "fJgGn26k-A7UDDuOO.png",
+        "updated": "2026-12-20T01:02:19.3261969+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "1427a6a3-0222-11ee-a159-d8cb8ac15be9",
+        "id": "psg/CjhkPw0k",
+        "slug": "psg",
+        "name": "PSG"
+      },
+      {
+        "mappings": {},
+        "countryId": 77,
+        "uniqueId": "dGGKQU50",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "WINUBele-pIdOKBmr.png",
+        "updated": "2026-01-26T22:47:16.6564885+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "339327a1-fab6-11f0-9833-3cecef730a49",
+        "id": "psg/dGGKQU50",
+        "slug": "psg",
+        "name": "PSG U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "26595"
+          ]
+        },
+        "countryId": 77,
+        "uniqueId": "h8oolhB3",
+        "shortName": null,
+        "abbreviation": "PSG",
+        "logoUrl": "tdKqE296-CpGCa7Gt.png",
+        "updated": "2026-11-14T07:41:07.7659901+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "ee2217f1-809b-11f0-982a-3cecef730a49",
+        "id": "psg/h8oolhB3",
+        "slug": "psg",
+        "name": "PSG U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "9250"
+          ]
+        },
+        "countryId": 77,
+        "uniqueId": "KG32Wn1K",
+        "shortName": null,
+        "abbreviation": "PSG",
+        "logoUrl": "AyBWXeZA-6aojOVyp.png",
+        "updated": "2026-09-30T01:35:55.6597928+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "f142d804-1dc2-11ee-b461-bf26d837e884",
+        "id": "psg/KG32Wn1K",
+        "slug": "psg",
+        "name": "PSG II"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "4234"
+          ],
+          "pari": [
+            "523276"
+          ]
+        },
+        "countryId": 228,
+        "uniqueId": "lGABxoQP",
+        "shortName": null,
+        "abbreviation": "PSC",
+        "logoUrl": "IgpctpAN-rysBE05l.png",
+        "updated": "2026-12-19T00:43:31.0848341+03:00",
+        "country": {
+          "num": 228,
+          "id": "indonesia",
+          "name": "Indonesia",
+          "abbr2": "id",
+          "abbr3": "INA"
+        },
+        "uid": "795637cc-1dc8-11ee-b461-bf26d837e884",
+        "id": "psgc-ciamis/lGABxoQP",
+        "slug": "psgc-ciamis",
+        "name": "PSGC Ciamis"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7921"
+          ]
+        },
+        "countryId": 77,
+        "uniqueId": "Qk7iyETb",
+        "shortName": null,
+        "abbreviation": "PSG",
+        "logoUrl": "beUddjjC-EyL49TRE.png",
+        "updated": "2026-12-14T15:24:57.484099+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "f764acce-023a-11ee-aee6-a0313308fc1d",
+        "id": "psg/Qk7iyETb",
+        "slug": "psg",
+        "name": "PSG U19"
+      }
+    ],
+    "traceId": "00-d2545a6faacad6382c861d7d5cd04a4f-851b29780d31ffd7-02"
+  }
+}

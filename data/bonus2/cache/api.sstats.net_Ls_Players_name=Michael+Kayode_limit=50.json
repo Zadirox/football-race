@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Michael+Kayode&limit=50",
+    "fetchedAt": "2026-12-20T01:25:49.612Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "CrxJQ1Q8",
+        "slug": "kayode-michael",
+        "name": "Michael Kayode",
+        "shortName": "Kayode M.",
+        "countryId": 98,
+        "role": "Defender",
+        "createdAt": "2026-09-28T00:37:06.0407356+03:00",
+        "lastUpdateAt": "2026-11-22T16:57:12.1232751+03:00",
+        "currentMarketValue": "€39.1m",
+        "birthdate": "2004-07-10",
+        "photoUrl": "0p3txeg5-zsl2X3v9.png",
+        "contractExpires": "2032-06-30",
+        "gender": 1,
+        "currentTeamId": "xYe7DwID",
+        "profileUpdatedAt": "2026-11-22T16:57:12.1232751+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-e9acfbb45b15685efdaa628419c12f4f-5db0e377af3e0f10-02"
+  }
+}

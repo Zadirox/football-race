@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Serge+Gnabry&limit=50",
+    "fetchedAt": "2026-12-20T01:21:51.902Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "6iZjDNFC",
+        "slug": "gnabry-serge",
+        "name": "Serge Gnabry",
+        "shortName": "Gnabry S.",
+        "countryId": 81,
+        "role": "Forward",
+        "createdAt": "2026-09-27T23:22:07.6271569+03:00",
+        "lastUpdateAt": "2026-11-28T09:40:40.5014165+03:00",
+        "currentMarketValue": "€17.9m",
+        "birthdate": "1995-07-14",
+        "photoUrl": "hrt6LSwS-E3iUHmFT.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "nVp0wiqd",
+        "profileUpdatedAt": "2026-11-28T09:40:40.5014165+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a9616929e44ff2d5fafc163a800218b3-f83beb35b643e833-02"
+  }
+}

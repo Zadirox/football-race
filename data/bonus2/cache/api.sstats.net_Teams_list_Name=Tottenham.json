@@ -1,0 +1,114 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Tottenham",
+    "fetchedAt": "2026-12-20T01:08:51.574Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 6,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "UDg08Ohm"
+          ],
+          "pari": [
+            "474305"
+          ]
+        },
+        "id": 47,
+        "name": "Tottenham",
+        "flashId": "UDg08Ohm",
+        "logoUrl": "https://sstats.net/assets/logos/47.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "zJscgDii"
+          ],
+          "pari": [
+            "419208"
+          ]
+        },
+        "id": 4899,
+        "name": "Tottenham Hotspur W",
+        "flashId": "zJscgDii",
+        "logoUrl": "https://sstats.net/assets/logos/4899.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "C8S3BnTK"
+          ],
+          "pari": [
+            "599124"
+          ]
+        },
+        "id": 7202,
+        "name": "Tottenham Hotspur U21",
+        "flashId": "C8S3BnTK",
+        "logoUrl": "https://sstats.net/assets/logos/7202.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "dQvp6PIi"
+          ]
+        },
+        "id": 7937,
+        "name": "Tottenham Hotspur U19",
+        "flashId": "dQvp6PIi",
+        "logoUrl": "https://sstats.net/assets/logos/7937.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Y9nvA1or"
+          ]
+        },
+        "id": 15398,
+        "name": "Tottenham Hotspur U18",
+        "flashId": "Y9nvA1or",
+        "logoUrl": "https://sstats.net/assets/logos/15398.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "rRDASWua"
+          ]
+        },
+        "id": 15638,
+        "name": "Tottenham Hotspur U23",
+        "flashId": "rRDASWua",
+        "logoUrl": "https://sstats.net/assets/logos/15638.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      }
+    ],
+    "TotalCount": 6,
+    "traceId": "00-d99a863c8d81284d0bacc485f2561c32-469b5c552ece5b83-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Francesco+Pio+Esposito&limit=50",
+    "fetchedAt": "2026-12-20T01:26:20.418Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "dKXxEOKj",
+        "slug": "esposito-francesco",
+        "name": "Francesco Pio Esposito",
+        "shortName": "Esposito F.",
+        "countryId": 98,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:58:59.3012035+03:00",
+        "lastUpdateAt": "2026-11-26T12:21:45.1623844+03:00",
+        "currentMarketValue": "€46.0m",
+        "birthdate": "2005-06-28",
+        "photoUrl": "EeTCESwS-C8zuw4Hi.png",
+        "contractExpires": "2032-06-30",
+        "gender": 1,
+        "currentTeamId": "Iw7eKK25",
+        "profileUpdatedAt": "2026-11-26T12:21:45.1623844+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b444d0a4f1654d302a1c849369213a5e-6e38db75870cdcb3-02"
+  }
+}

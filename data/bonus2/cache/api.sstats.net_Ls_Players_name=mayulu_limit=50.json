@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=mayulu&limit=50",
+    "fetchedAt": "2026-12-20T01:23:16.654Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "2RJYRZQ1",
+        "slug": "mayulu-christopher",
+        "name": "Christopher Mayulu",
+        "shortName": "Mayulu C.",
+        "countryId": 77,
+        "role": null,
+        "createdAt": "2026-10-16T04:19:03.5170922+03:00",
+        "lastUpdateAt": "2026-10-16T04:29:35.5774051+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1986-08-16",
+        "photoUrl": "Aaf6wDh5-2aUpSwSm.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-16T04:29:35.5774051+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "rHXkk2wp",
+        "slug": "mayulu-fally",
+        "name": "Fally Mayulu",
+        "shortName": "Mayulu F.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-28T02:55:30.6704342+03:00",
+        "lastUpdateAt": "2026-11-22T03:35:36.3242849+03:00",
+        "currentMarketValue": "€1.4m",
+        "birthdate": "2002-07-15",
+        "photoUrl": "x6UOxhyB-MDtelLTs.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "fJqfm7CG",
+        "profileUpdatedAt": "2026-11-22T03:35:36.3242849+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "za4zLeYc",
+        "slug": "mayulu-senny",
+        "name": "Senny Mayulu",
+        "shortName": "Mayulu S.",
+        "countryId": 77,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T12:59:53.7461926+03:00",
+        "lastUpdateAt": "2026-11-28T04:19:54.2023548+03:00",
+        "currentMarketValue": "€39.1m",
+        "birthdate": "2006-05-17",
+        "photoUrl": "fgX9FZDa-4jsaWARp.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "CjhkPw0k",
+        "profileUpdatedAt": "2026-11-28T04:19:54.2023548+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-59aefc004f83ce2c95569741d85f3d2d-d973a86fa780230c-02"
+  }
+}

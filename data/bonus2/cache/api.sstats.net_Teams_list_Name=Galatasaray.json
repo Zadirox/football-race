@@ -1,0 +1,80 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Galatasaray",
+    "fetchedAt": "2026-12-20T01:08:40.328Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "riaqqurF"
+          ],
+          "pari": [
+            "430092"
+          ]
+        },
+        "id": 645,
+        "name": "Galatasaray",
+        "flashId": "riaqqurF",
+        "logoUrl": "https://sstats.net/assets/logos/645.png",
+        "country": {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "SYRDOckH"
+          ],
+          "pari": [
+            "457499"
+          ]
+        },
+        "id": 7900,
+        "name": "Galatasaray U19",
+        "flashId": "SYRDOckH",
+        "logoUrl": "https://sstats.net/assets/logos/7900.png",
+        "country": {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 23031,
+        "name": "Galatasaray U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/23031.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "4S3y1OW3"
+          ],
+          "pari": [
+            "524156"
+          ]
+        },
+        "id": 24209,
+        "name": "Galatasaray W",
+        "flashId": "4S3y1OW3",
+        "logoUrl": "https://sstats.net/assets/logos/24209.png",
+        "country": {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      }
+    ],
+    "TotalCount": 4,
+    "traceId": "00-6dd01caa0837c94c38bba180e7d499d0-1adc6d11dbb9f625-02"
+  }
+}

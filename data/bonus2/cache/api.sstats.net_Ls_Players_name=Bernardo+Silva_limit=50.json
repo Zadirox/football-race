@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Bernardo+Silva&limit=50",
+    "fetchedAt": "2026-12-20T01:34:53.703Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "Kd7LqtY2",
+        "slug": "silva-bernardo",
+        "name": "Bernardo Silva",
+        "shortName": "Silva B.",
+        "countryId": 39,
+        "role": "Defender",
+        "createdAt": "2026-10-04T09:06:03.4806376+03:00",
+        "lastUpdateAt": "2026-10-04T09:18:49.5658406+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2005-02-25",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "CEayNvnb",
+        "profileUpdatedAt": "2026-10-04T09:18:49.5658406+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "lUg03qcR",
+        "slug": "silva-bernardo",
+        "name": "Bernardo Silva",
+        "shortName": "Silva B.",
+        "countryId": 155,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:38:24.5429929+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:15.274201+03:00",
+        "currentMarketValue": "€22.5m",
+        "birthdate": "1994-08-10",
+        "photoUrl": "Ec2A4yEa-xvQN7iHt.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "W8mj7MDD",
+        "profileUpdatedAt": "2026-11-24T02:37:15.274201+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "UTJo7uA3",
+        "slug": "silva-bernardo",
+        "name": "Bernardo Silva",
+        "shortName": "Silva B.",
+        "countryId": 155,
+        "role": null,
+        "createdAt": "2026-10-05T00:13:37.2207122+03:00",
+        "lastUpdateAt": "2026-10-14T20:48:44.6541368+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2006-03-20",
+        "photoUrl": "r5OYCWg5-4A9ijTCn.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-14T20:48:44.6541368+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3895b66259ce214a092996f0c257f57a-3431502af8a8a704-02"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=AS+Roma",
+    "fetchedAt": "2026-12-20T01:08:29.190Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "zVqqL0ma"
+          ],
+          "pari": [
+            "443109"
+          ]
+        },
+        "id": 497,
+        "name": "AS Roma",
+        "flashId": "zVqqL0ma",
+        "logoUrl": "https://sstats.net/assets/logos/497.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      }
+    ],
+    "TotalCount": 1,
+    "traceId": "00-44b60cf0e5dd1689704c191449e961bd-a676709eef2a4e98-02"
+  }
+}

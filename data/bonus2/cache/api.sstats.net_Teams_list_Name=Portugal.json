@@ -1,0 +1,266 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Portugal",
+    "fetchedAt": "2026-12-20T01:10:30.583Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 18,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "WvJrjFVN"
+          ],
+          "pari": [
+            "581657"
+          ]
+        },
+        "id": 27,
+        "name": "Portugal",
+        "flashId": "WvJrjFVN",
+        "logoUrl": "https://sstats.net/assets/logos/27.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "2wzV2vte"
+          ]
+        },
+        "id": 1769,
+        "name": "Portugal W",
+        "flashId": "2wzV2vte",
+        "logoUrl": "https://sstats.net/assets/logos/1769.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "WKQ6YIqa"
+          ]
+        },
+        "id": 8216,
+        "name": "Portugal U21",
+        "flashId": "WKQ6YIqa",
+        "logoUrl": "https://sstats.net/assets/logos/8216.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "n7BGfiP0"
+          ],
+          "pari": [
+            "410210"
+          ]
+        },
+        "id": 9408,
+        "name": "Portugalete",
+        "flashId": "n7BGfiP0",
+        "logoUrl": "https://sstats.net/assets/logos/9408.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10194,
+        "name": "Portugal U23",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10194.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "46IGBCPJ"
+          ]
+        },
+        "id": 10299,
+        "name": "Portugal U20",
+        "flashId": "46IGBCPJ",
+        "logoUrl": "https://sstats.net/assets/logos/10299.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10343,
+        "name": "Portugal U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10343.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "f3e09r3B"
+          ]
+        },
+        "id": 17971,
+        "name": "Portugal U17",
+        "flashId": "f3e09r3B",
+        "logoUrl": "https://sstats.net/assets/logos/17971.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "xGOoeCMa"
+          ]
+        },
+        "id": 19073,
+        "name": "Portugal U18",
+        "flashId": "xGOoeCMa",
+        "logoUrl": "https://sstats.net/assets/logos/19073.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22499,
+        "name": "Portugal U16",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22499.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 23624,
+        "name": "Portugal U17 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/23624.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "jXcaUBpb"
+          ]
+        },
+        "id": 26029,
+        "name": "Portugal U19 W",
+        "flashId": "jXcaUBpb",
+        "logoUrl": "https://sstats.net/assets/logos/26029.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "QmGlkCWl"
+          ]
+        },
+        "id": 27166,
+        "name": "Portugal U16 W",
+        "flashId": "QmGlkCWl",
+        "logoUrl": "https://sstats.net/assets/logos/27166.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27167,
+        "name": "Portugal U18 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27167.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "jadKHUdt"
+          ]
+        },
+        "id": 27168,
+        "name": "Portugal U23 W",
+        "flashId": "jadKHUdt",
+        "logoUrl": "https://sstats.net/assets/logos/27168.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27342,
+        "name": "CE Casa de Portugal",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27342.png",
+        "country": {
+          "code": "AD",
+          "name": "Andorra"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Q7yx3NeM"
+          ],
+          "pari": [
+            "847420"
+          ]
+        },
+        "id": 27343,
+        "name": "Casa de Portugal",
+        "flashId": "Q7yx3NeM",
+        "logoUrl": "https://sstats.net/assets/logos/27343.png",
+        "country": {
+          "code": "AD",
+          "name": "Andorra"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 28368,
+        "name": "Portugal U20 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/28368.png",
+        "country": {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      }
+    ],
+    "TotalCount": 18,
+    "traceId": "00-aab5d73d53de1a6148a68e02b4a6da8c-b4a60fe540159ec6-02"
+  }
+}

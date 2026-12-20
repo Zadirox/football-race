@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=j9N9ZNFA&limit=1000",
+    "fetchedAt": "2026-12-20T01:10:23.358Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "CQTUFgPk",
+        "slug": "tuchel-thomas",
+        "name": "Thomas Tuchel",
+        "shortName": "Tuchel T.",
+        "countryId": 81,
+        "role": "Coach",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:55:04.2463589+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1973-08-29",
+        "photoUrl": "EXngKrgl-CS6KEQpd.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "j9N9ZNFA",
+        "profileUpdatedAt": "2026-11-24T21:55:04.2463589+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a39c847f829620e2e2b5eabdc383d344-9e023cf6d9a4771b-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Harry+Kane&limit=50",
+    "fetchedAt": "2026-12-20T01:29:58.040Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "v5HSlEAa",
+        "slug": "kane-harry",
+        "name": "Harry Kane",
+        "shortName": "Kane H.",
+        "countryId": 198,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:18:35.805878+03:00",
+        "lastUpdateAt": "2026-11-24T21:55:11.8921298+03:00",
+        "currentMarketValue": "€64.7m",
+        "birthdate": "1993-07-28",
+        "photoUrl": "vXwPHlh5-CKU4CQXE.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "nVp0wiqd",
+        "profileUpdatedAt": "2026-11-24T21:55:11.8921298+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-7222ec8fac4ce1f552877941eab6d2d6-b53e3b9c9f921523-02"
+  }
+}

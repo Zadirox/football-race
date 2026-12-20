@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=schjelderup&limit=50",
+    "fetchedAt": "2026-12-20T01:32:31.529Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "2oTO3ujf",
+        "slug": "schjelderup-helene",
+        "name": "Helene Schjelderup",
+        "shortName": "Schjelderup H.",
+        "countryId": 145,
+        "role": null,
+        "createdAt": "2026-10-06T01:45:33.7767595+03:00",
+        "lastUpdateAt": "2026-10-17T00:57:47.6525402+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-04-29",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-08T00:13:19.9754385+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "IZxrtOJC",
+        "slug": "schjelderup-hans-anders",
+        "name": "Hans Anders Schjelderup",
+        "shortName": "Schjelderup H. A.",
+        "countryId": 145,
+        "role": null,
+        "createdAt": "2026-10-18T07:18:45.0774813+03:00",
+        "lastUpdateAt": "2026-10-18T07:36:44.8332607+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1988-09-15",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-18T07:36:44.8332607+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "KbyRGLKB",
+        "slug": "schjelderup-ingrid",
+        "name": "Ingrid Schjelderup",
+        "shortName": "Schjelderup I.",
+        "countryId": 145,
+        "role": null,
+        "createdAt": "2026-10-11T12:14:34.7445112+03:00",
+        "lastUpdateAt": "2026-10-11T12:22:27.0603009+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1987-12-21",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-11T12:22:27.0603009+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "SEp0z7ho",
+        "slug": "schjelderup-andreas",
+        "name": "Andreas Schjelderup",
+        "shortName": "Schjelderup A.",
+        "countryId": 145,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:22:01.2628315+03:00",
+        "lastUpdateAt": "2026-11-27T16:20:01.0500495+03:00",
+        "currentMarketValue": "€30.6m",
+        "birthdate": "2004-06-01",
+        "photoUrl": "Y5DbuwdM-2e8Fp3MP.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "zBkyuyRI",
+        "profileUpdatedAt": "2026-11-27T16:20:01.0500495+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-2bcd17c7721119e7a1dcd9ff59f6a668-7e16643d68bd517d-02"
+  }
+}

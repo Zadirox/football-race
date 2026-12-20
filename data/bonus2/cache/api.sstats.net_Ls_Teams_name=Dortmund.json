@@ -1,0 +1,177 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Dortmund",
+    "fetchedAt": "2026-12-20T01:15:22.757Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "20873"
+          ]
+        },
+        "countryId": 81,
+        "uniqueId": "0nkpeeFd",
+        "shortName": null,
+        "abbreviation": "TUR",
+        "logoUrl": "GtLXVDg5-8hDXiv6s.png",
+        "updated": "2026-09-27T23:15:09.4173222+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "e753f841-20aa-11ee-b461-bf26d837e884",
+        "id": "turkspor-dortmund/0nkpeeFd",
+        "slug": "turkspor-dortmund",
+        "name": "Turkspor Dortmund"
+      },
+      {
+        "mappings": {},
+        "countryId": 81,
+        "uniqueId": "84E0zdFj",
+        "shortName": null,
+        "abbreviation": "DOR",
+        "logoUrl": "MoC3IigT-lnaH0YdG.png",
+        "updated": "2026-10-09T13:42:51.0228984+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "a895fa35-52d8-11f0-9829-3cecef730a49",
+        "id": "dortmund/84E0zdFj",
+        "slug": "dortmund",
+        "name": "Dortmund W"
+      },
+      {
+        "mappings": {},
+        "countryId": 81,
+        "uniqueId": "jTCZgS2e",
+        "shortName": null,
+        "abbreviation": "DOR",
+        "logoUrl": "dCHUjYhl-2Ho1iGOl.png",
+        "updated": "2026-10-06T07:31:53.1587953+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "0f38aa25-817a-11f0-982a-3cecef730a49",
+        "id": "dortmund/jTCZgS2e",
+        "slug": "dortmund",
+        "name": "Dortmund U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12726"
+          ]
+        },
+        "countryId": 81,
+        "uniqueId": "nHdgGMsC",
+        "shortName": null,
+        "abbreviation": "ASC",
+        "logoUrl": "pGxoRVWH-AR8X9fJg.png",
+        "updated": "2026-12-14T01:04:15.4990196+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "807cfc1b-0224-11ee-a159-d8cb8ac15be9",
+        "id": "asc-09-dortmund/nHdgGMsC",
+        "slug": "asc-09-dortmund",
+        "name": "ASC 09 Dortmund"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "165"
+          ],
+          "pari": [
+            "422431"
+          ]
+        },
+        "countryId": 81,
+        "uniqueId": "nP1i5US1",
+        "shortName": null,
+        "abbreviation": "DOR",
+        "logoUrl": "xSfDCO76-WrjrBuU2.png",
+        "updated": "2026-12-19T22:28:43.0753436+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "05b762fa-0224-11ee-a159-d8cb8ac15be9",
+        "id": "dortmund/nP1i5US1",
+        "slug": "dortmund",
+        "name": "Dortmund"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7890"
+          ]
+        },
+        "countryId": 81,
+        "uniqueId": "OYLEdbKG",
+        "shortName": null,
+        "abbreviation": "DOR",
+        "logoUrl": "Y5fULbiT-YgNtuekj.png",
+        "updated": "2026-12-10T02:57:48.0639659+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "9c8d2544-0238-11ee-a159-d8cb8ac15be9",
+        "id": "dortmund/OYLEdbKG",
+        "slug": "dortmund",
+        "name": "Dortmund U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "9367"
+          ]
+        },
+        "countryId": 81,
+        "uniqueId": "vVcwNP6f",
+        "shortName": null,
+        "abbreviation": "DOR",
+        "logoUrl": "UoXC1PWH-zcb1Gz6r.png",
+        "updated": "2026-12-19T03:23:28.1001306+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "38d5d0ec-0224-11ee-a159-d8cb8ac15be9",
+        "id": "dortmund/vVcwNP6f",
+        "slug": "dortmund",
+        "name": "Dortmund II"
+      }
+    ],
+    "traceId": "00-6ef3c8d20dcbe233b49f64adae6f0df2-0d640c8a9da409bd-02"
+  }
+}

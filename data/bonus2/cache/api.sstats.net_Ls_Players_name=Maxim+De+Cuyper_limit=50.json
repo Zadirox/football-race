@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Maxim+De+Cuyper&limit=50",
+    "fetchedAt": "2026-12-20T01:26:41.741Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "GGc6kPWT",
+        "slug": "de-cuyper-maxim",
+        "name": "Maxim De Cuyper",
+        "shortName": "De Cuyper M.",
+        "countryId": 32,
+        "role": "Defender",
+        "createdAt": "2026-09-27T18:15:31.8260918+03:00",
+        "lastUpdateAt": "2026-11-24T04:12:35.5738073+03:00",
+        "currentMarketValue": "€22.2m",
+        "birthdate": "2000-12-22",
+        "photoUrl": "I5FbjiyS-KIibn9LP.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "2XrRecc3",
+        "profileUpdatedAt": "2026-11-24T04:12:35.5738073+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-afa2e0449cd359dbfcb0e0baf7d58de3-cd5c7a43c767f1d2-02"
+  }
+}

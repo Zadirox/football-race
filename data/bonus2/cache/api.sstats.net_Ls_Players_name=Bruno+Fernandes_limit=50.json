@@ -1,0 +1,183 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Bruno+Fernandes&limit=50",
+    "fetchedAt": "2026-12-20T01:31:03.543Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "country": {
+          "num": 87,
+          "id": "guinea-bissau",
+          "name": "Guinea-Bissau",
+          "abbr2": null,
+          "abbr3": null
+        },
+        "id": "0hfOV3P3",
+        "slug": "fernandes-bruno",
+        "name": "Bruno Fernandes",
+        "shortName": "Fernandes B.",
+        "countryId": 87,
+        "role": null,
+        "createdAt": "2026-10-18T14:46:18.5533148+03:00",
+        "lastUpdateAt": "2026-10-18T15:04:35.4305019+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1978-11-06",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-18T15:04:35.4305019+03:00"
+      },
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "8j5a2t2Q",
+        "slug": "bruno-fernandes",
+        "name": "Bruno Fernandes",
+        "shortName": "Bruno Fernandes",
+        "countryId": 39,
+        "role": "Defender",
+        "createdAt": "2026-10-08T15:08:48.665779+03:00",
+        "lastUpdateAt": "2026-10-08T15:22:18.455261+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1991-08-16",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "EDeI477B",
+        "profileUpdatedAt": "2026-10-08T15:22:18.455261+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "CWXxDKno",
+        "slug": "fernandes-bruno",
+        "name": "Bruno Fernandes",
+        "shortName": "Fernandes B.",
+        "countryId": 155,
+        "role": "Forward",
+        "createdAt": "2026-10-08T11:29:40.7946495+03:00",
+        "lastUpdateAt": "2026-10-08T11:33:01.8531329+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1997-06-30",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "0MhjMyFb",
+        "profileUpdatedAt": "2026-10-08T11:33:01.8531329+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "GYvAMDm2",
+        "slug": "fernandes-bruno",
+        "name": "Bruno Fernandes",
+        "shortName": "Fernandes B.",
+        "countryId": 155,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:38:24.7177133+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:03.4508873+03:00",
+        "currentMarketValue": "€37.7m",
+        "birthdate": "1994-09-08",
+        "photoUrl": "MJDpRYyS-Sz1xlivk.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-24T02:37:03.4508873+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "MHm9CRGO",
+        "slug": "fernandes-bruno",
+        "name": "Bruno Fernandes",
+        "shortName": "Fernandes B.",
+        "countryId": 155,
+        "role": null,
+        "createdAt": "2026-09-29T14:47:09.7692236+03:00",
+        "lastUpdateAt": "2026-10-21T09:53:21.3671511+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2009-05-20",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-21T09:53:21.3671511+03:00"
+      },
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "MTwvyJig",
+        "slug": "fernandes-bruno",
+        "name": "Bruno Fernandes",
+        "shortName": "Fernandes B.",
+        "countryId": 39,
+        "role": "Midfielder",
+        "createdAt": "2026-10-19T00:13:26.4651695+03:00",
+        "lastUpdateAt": "2026-12-18T00:39:48.9436472+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1994-06-21",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "APBHEgRK",
+        "profileUpdatedAt": "2026-12-18T00:39:48.9436472+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "tvENlZsF",
+        "slug": "fernandes-bruno",
+        "name": "Bruno Fernandes",
+        "shortName": "Fernandes B.",
+        "countryId": 155,
+        "role": "Forward",
+        "createdAt": "2026-09-29T16:14:39.9175203+03:00",
+        "lastUpdateAt": "2026-09-29T17:08:57.7067875+03:00",
+        "currentMarketValue": "€81k",
+        "birthdate": "2006-01-09",
+        "photoUrl": "Uwvsj2Yg-Yog4hGAK.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "llcCvIcG",
+        "profileUpdatedAt": "2026-09-29T16:21:22.3155155+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f169726cbaa9709864e482027e876b0b-a2fc5b74fb6ffcf3-02"
+  }
+}

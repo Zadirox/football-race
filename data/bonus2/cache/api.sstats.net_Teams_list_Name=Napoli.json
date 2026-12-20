@@ -1,0 +1,179 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Napoli",
+    "fetchedAt": "2026-12-20T01:07:37.883Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 10,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "69Dxbc61"
+          ],
+          "pari": [
+            "428797"
+          ]
+        },
+        "id": 492,
+        "name": "Napoli",
+        "flashId": "69Dxbc61",
+        "logoUrl": "https://sstats.net/assets/logos/492.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "2sr5GDKl"
+          ],
+          "pari": [
+            "502461"
+          ]
+        },
+        "id": 7820,
+        "name": "Anapolina",
+        "flashId": "2sr5GDKl",
+        "logoUrl": "https://sstats.net/assets/logos/7820.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "rXJBep44"
+          ],
+          "pari": [
+            "423141"
+          ]
+        },
+        "id": 7917,
+        "name": "Napoli U19",
+        "flashId": "rXJBep44",
+        "logoUrl": "https://sstats.net/assets/logos/7917.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "UFe3wHyG"
+          ],
+          "pari": [
+            "423735"
+          ]
+        },
+        "id": 14432,
+        "name": "Napoli W",
+        "flashId": "UFe3wHyG",
+        "logoUrl": "https://sstats.net/assets/logos/14432.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "nZKEXuLK"
+          ]
+        },
+        "id": 16499,
+        "name": "Napoli W",
+        "flashId": "nZKEXuLK",
+        "logoUrl": "https://sstats.net/assets/logos/16499.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "v9YwGX5s"
+          ],
+          "pari": [
+            "683831"
+          ]
+        },
+        "id": 23971,
+        "name": "Annapolis Blues",
+        "flashId": "v9YwGX5s",
+        "logoUrl": "https://sstats.net/assets/logos/23971.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "rqzArD2B"
+          ]
+        },
+        "id": 25730,
+        "name": "Gremio Anapolis U20",
+        "flashId": "rqzArD2B",
+        "logoUrl": "https://sstats.net/assets/logos/25730.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 25858,
+        "name": "Annapolis Blues W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/25858.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "l0jeuzXc"
+          ],
+          "pari": [
+            "831047"
+          ]
+        },
+        "id": 26436,
+        "name": "Napoli U20",
+        "flashId": "l0jeuzXc",
+        "logoUrl": "https://sstats.net/assets/logos/26436.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "SMOUrcg4"
+          ]
+        },
+        "id": 27626,
+        "name": "Anapolis U20",
+        "flashId": "SMOUrcg4",
+        "logoUrl": "https://sstats.net/assets/logos/27626.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      }
+    ],
+    "TotalCount": 10,
+    "traceId": "00-e736bfd8cfb1a268592349d47a132875-2bfa33e432084c2b-02"
+  }
+}

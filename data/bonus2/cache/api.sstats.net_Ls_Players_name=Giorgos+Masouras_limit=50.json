@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Giorgos+Masouras&limit=50",
+    "fetchedAt": "2026-12-20T01:34:02.573Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-6c1f57f9290fd2e1490bebff8b1c8ec5-b799a731b3897054-02"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Francisco+Trincao&limit=50",
+    "fetchedAt": "2026-12-20T01:34:56.710Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-e9aeb150364b5333b7b40f7f5da7ae15-38b22e7ff414ca9f-02"
+  }
+}

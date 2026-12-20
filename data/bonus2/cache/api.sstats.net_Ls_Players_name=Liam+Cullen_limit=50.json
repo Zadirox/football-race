@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Liam+Cullen&limit=50",
+    "fetchedAt": "2026-12-20T01:33:13.095Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "2wZOKugF",
+        "slug": "cullen-liam",
+        "name": "Liam Cullen",
+        "shortName": "Cullen L.",
+        "countryId": 207,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:53:37.9836762+03:00",
+        "lastUpdateAt": "2026-11-25T07:30:13.9520108+03:00",
+        "currentMarketValue": "€3.0m",
+        "birthdate": "1999-04-23",
+        "photoUrl": "SfaeODHG-S8prDtY4.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "KrrdAMyI",
+        "profileUpdatedAt": "2026-11-25T07:30:13.9520108+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b4ed4262415c192ddbe24e41579c9f91-5090a5130b465ab7-02"
+  }
+}

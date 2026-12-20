@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=garnacho&limit=50",
+    "fetchedAt": "2026-12-20T01:20:15.872Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 22,
+          "id": "argentina",
+          "name": "Argentina",
+          "abbr2": "ar",
+          "abbr3": "ARG"
+        },
+        "id": "jqrfFKsi",
+        "slug": "garnacho-alejandro",
+        "name": "Alejandro Garnacho",
+        "shortName": "Garnacho A.",
+        "countryId": 22,
+        "role": "Forward",
+        "createdAt": "2026-09-28T00:36:22.2668705+03:00",
+        "lastUpdateAt": "2026-11-22T17:15:51.8088834+03:00",
+        "currentMarketValue": "€29.0m",
+        "birthdate": "2004-07-01",
+        "photoUrl": "WM4inCxS-r10XtG09.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "W00wmLO0",
+        "profileUpdatedAt": "2026-11-22T17:15:51.8088834+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-ba0b8857594e196b427969995e784dee-544b07999934d218-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=bakwa&limit=50",
+    "fetchedAt": "2026-12-20T01:23:55.449Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "x4JfNzq1",
+        "slug": "bakwa-dilane",
+        "name": "Dilane Bakwa",
+        "shortName": "Bakwa D.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:09:16.6314455+03:00",
+        "lastUpdateAt": "2026-11-28T02:50:45.5736177+03:00",
+        "currentMarketValue": "€28.6m",
+        "birthdate": "2002-08-26",
+        "photoUrl": "hE0H80Da-OQjfPdgj.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "pfDZL71o",
+        "profileUpdatedAt": "2026-11-28T02:50:45.5736177+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3995e741ca32a2b20c637224f45f8973-1035339cbbbcd332-02"
+  }
+}

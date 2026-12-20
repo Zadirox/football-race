@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=akturkoglu&limit=50",
+    "fetchedAt": "2026-12-20T01:24:38.461Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "id": "UDQZylXj",
+        "slug": "akturkoglu-muhammed-kerem",
+        "name": "Kerem Akturkoglu",
+        "shortName": "Akturkoglu K.",
+        "countryId": 191,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:29:40.1044814+03:00",
+        "lastUpdateAt": "2026-11-27T08:46:31.6442884+03:00",
+        "currentMarketValue": "€19.3m",
+        "birthdate": "1998-10-21",
+        "photoUrl": "Mmg5t6FG-xMhkjpO1.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "MsbmracL",
+        "profileUpdatedAt": "2026-11-27T08:46:31.6442884+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-c13f2f50218db19d154e81abf647b6c6-e985f0b98d798902-02"
+  }
+}

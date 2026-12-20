@@ -1,0 +1,160 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Wales",
+    "fetchedAt": "2026-12-20T01:10:47.430Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 11,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "YcUP0Nqp"
+          ]
+        },
+        "id": 767,
+        "name": "Wales",
+        "flashId": "YcUP0Nqp",
+        "logoUrl": "https://sstats.net/assets/logos/767.png",
+        "country": {
+          "code": "GB-WLS",
+          "name": "Wales"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "6BtM40Br"
+          ]
+        },
+        "id": 1772,
+        "name": "Wales W",
+        "flashId": "6BtM40Br",
+        "logoUrl": "https://sstats.net/assets/logos/1772.png",
+        "country": {
+          "code": "GB-WLS",
+          "name": "Wales"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "hUc0tz4g"
+          ]
+        },
+        "id": 8229,
+        "name": "Wales U21",
+        "flashId": "hUc0tz4g",
+        "logoUrl": "https://sstats.net/assets/logos/8229.png",
+        "country": {
+          "code": "GB-WLS",
+          "name": "Wales"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "2Zhrut6g"
+          ]
+        },
+        "id": 8410,
+        "name": "Weymouth Wales",
+        "flashId": "2Zhrut6g",
+        "logoUrl": "https://sstats.net/assets/logos/8410.png",
+        "country": {
+          "code": "BB",
+          "name": "Barbados"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10353,
+        "name": "Wales U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10353.png",
+        "country": {
+          "code": "GB-WLS",
+          "name": "Wales"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "YaupxtDe"
+          ]
+        },
+        "id": 17984,
+        "name": "Wales U17",
+        "flashId": "YaupxtDe",
+        "logoUrl": "https://sstats.net/assets/logos/17984.png",
+        "country": {
+          "code": "GB-WLS",
+          "name": "Wales"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 21481,
+        "name": "Wales U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/21481.png",
+        "country": {
+          "code": "GB-WLS",
+          "name": "Wales"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 25283,
+        "name": "Wales U16",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/25283.png",
+        "country": {
+          "code": "GB-WLS",
+          "name": "Wales"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27214,
+        "name": "Wales U16 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27214.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27215,
+        "name": "Wales U17 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27215.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "6mGD80nd"
+          ]
+        },
+        "id": 27216,
+        "name": "Wales U19 W",
+        "flashId": "6mGD80nd",
+        "logoUrl": "https://sstats.net/assets/logos/27216.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      }
+    ],
+    "TotalCount": 11,
+    "traceId": "00-aa5d7e34eb90f7d2280ef07b9beba0c6-daa3550c8c1fc9b2-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Samuel+Chukwueze&limit=50",
+    "fetchedAt": "2026-12-20T01:22:37.875Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 143,
+          "id": "nigeria",
+          "name": "Nigeria",
+          "abbr2": "ng",
+          "abbr3": "NGA"
+        },
+        "id": "niW1cP0k",
+        "slug": "chukwueze-samuel",
+        "name": "Samuel Chukwueze",
+        "shortName": "Chukwueze S.",
+        "countryId": 143,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:24:35.0307437+03:00",
+        "lastUpdateAt": "2026-11-25T20:41:51.8982806+03:00",
+        "currentMarketValue": "€17.6m",
+        "birthdate": "1999-05-22",
+        "photoUrl": "xKye9qg5-nPsr1vud.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "8Sa8HInO",
+        "profileUpdatedAt": "2026-11-25T20:41:51.8982806+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-8a6cdd9107d9d919c83cca89f16cd85d-478014e66077f69e-02"
+  }
+}

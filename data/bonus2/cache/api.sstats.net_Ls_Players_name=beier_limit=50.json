@@ -1,0 +1,231 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=beier&limit=50",
+    "fetchedAt": "2026-12-20T01:21:57.350Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 9,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "4G2mT31S",
+        "slug": "beierkuhnlein-peter",
+        "name": "Peter Beierkuhnlein",
+        "shortName": "Beierkuhnlein P.",
+        "countryId": 81,
+        "role": null,
+        "createdAt": "2026-10-16T14:31:40.8818787+03:00",
+        "lastUpdateAt": "2026-10-16T14:43:47.3361799+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1988-01-21",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-16T14:43:47.3361799+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "6PhlgcmU",
+        "slug": "beier-maximilian",
+        "name": "Maximilian Beier",
+        "shortName": "Beier M.",
+        "countryId": 81,
+        "role": "Forward",
+        "createdAt": "2026-09-27T19:35:27.7490166+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:28.6774412+03:00",
+        "currentMarketValue": "€38.0m",
+        "birthdate": "2002-10-17",
+        "photoUrl": "jBoNzSwS-KQF0mH0q.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "nP1i5US1",
+        "profileUpdatedAt": "2026-11-23T21:53:28.6774412+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "dxC9eFFF",
+        "slug": "beiersdorf-felix",
+        "name": "Felix Beiersdorf",
+        "shortName": "Beiersdorf F.",
+        "countryId": 81,
+        "role": "Midfielder",
+        "createdAt": "2026-10-06T08:44:55.2693689+03:00",
+        "lastUpdateAt": "2026-10-07T17:25:14.827047+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-08-01",
+        "photoUrl": null,
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "UycvBh3g",
+        "profileUpdatedAt": "2026-10-07T17:25:14.827047+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "MZANJSj9",
+        "slug": "beierholm-villads",
+        "name": "Villads Beierholm",
+        "shortName": "Beierholm V.",
+        "countryId": 63,
+        "role": "Defender",
+        "createdAt": "2026-10-09T03:01:47.2557309+03:00",
+        "lastUpdateAt": "2026-10-09T03:03:00.7201098+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1994-07-24",
+        "photoUrl": "0SyQnmCr-jyocHRRO.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "tIevlXTQ",
+        "profileUpdatedAt": "2026-10-09T03:03:00.7201098+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "OtIEhZtd",
+        "slug": "beier-nicholas",
+        "name": "Nicholas Beier",
+        "shortName": "Beier N.",
+        "countryId": 81,
+        "role": "Player",
+        "createdAt": "2026-10-01T23:28:49.4184414+03:00",
+        "lastUpdateAt": "2026-10-01T23:37:10.7764194+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": "2027-06-30",
+        "gender": null,
+        "currentTeamId": "6RGni9Pu",
+        "profileUpdatedAt": "2026-10-01T23:37:10.7764194+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "rVzxcPOO",
+        "slug": "beier-casper",
+        "name": "Casper Beier",
+        "shortName": "Beier C.",
+        "countryId": 63,
+        "role": "Player",
+        "createdAt": "2026-10-01T09:39:33.4576439+03:00",
+        "lastUpdateAt": "2026-10-01T10:42:54.5499378+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "hzo8MACb",
+        "profileUpdatedAt": "2026-10-01T10:42:54.5499378+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "vVpIzuOK",
+        "slug": "beierlorzer-achim",
+        "name": "Achim Beierlorzer",
+        "shortName": "Beierlorzer A.",
+        "countryId": 81,
+        "role": "Coach",
+        "createdAt": "2026-10-08T23:50:40.7029001+03:00",
+        "lastUpdateAt": "2026-12-12T04:01:53.6672542+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1967-11-20",
+        "photoUrl": "hWqxGNzS-vifu3bhO.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "ne5QkLtB",
+        "profileUpdatedAt": "2026-12-12T04:01:53.6672542+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "WIz9CnFL",
+        "slug": "kohlert-nicolaj",
+        "name": "Nicolaj Beier Kohlert",
+        "shortName": "Kohlert N.",
+        "countryId": 63,
+        "role": null,
+        "createdAt": "2026-10-15T21:21:01.1086174+03:00",
+        "lastUpdateAt": "2026-10-15T21:34:39.4370949+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1993-01-21",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-15T21:34:39.4370949+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "WtFZoMMS",
+        "slug": "beier-marco",
+        "name": "Marco Beier",
+        "shortName": "Beier M.",
+        "countryId": 81,
+        "role": null,
+        "createdAt": "2026-10-16T21:06:09.7367522+03:00",
+        "lastUpdateAt": "2026-10-17T19:32:28.1732327+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1995-05-23",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-17T19:32:28.1732327+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f05bbec2475a0644641af014ff27e69e-677725f1146b9ed9-02"
+  }
+}

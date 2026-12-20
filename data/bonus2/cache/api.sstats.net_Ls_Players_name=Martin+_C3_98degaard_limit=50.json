@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Martin+%C3%98degaard&limit=50",
+    "fetchedAt": "2026-12-20T01:20:07.339Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-8d7cd64a455749badf28f8b7117603cc-3e99848bcf044de7-02"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=hjulmand&limit=50",
+    "fetchedAt": "2026-12-20T01:31:43.043Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "nVqx50tP",
+        "slug": "hjulmand-nicolaj",
+        "name": "Nicolaj Hjulmand",
+        "shortName": "Hjulmand N.",
+        "countryId": 63,
+        "role": null,
+        "createdAt": "2026-09-27T23:14:10.129469+03:00",
+        "lastUpdateAt": "2026-10-23T23:29:22.0731476+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2008-08-15",
+        "photoUrl": null,
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-23T23:29:22.0731476+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "pjC6hC8U",
+        "slug": "hjulmand-morten",
+        "name": "Morten Hjulmand",
+        "shortName": "Hjulmand M.",
+        "countryId": 63,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T12:53:50.7636135+03:00",
+        "lastUpdateAt": "2026-11-28T04:37:41.6698466+03:00",
+        "currentMarketValue": "€44.0m",
+        "birthdate": "1999-06-25",
+        "photoUrl": "WbnEBrzB-GM0tnM3K.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "jaarqpLQ",
+        "profileUpdatedAt": "2026-11-28T04:37:41.6698466+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "rDQP1g6j",
+        "slug": "hjulmand-kasper",
+        "name": "Kasper Hjulmand",
+        "shortName": "Hjulmand K.",
+        "countryId": 63,
+        "role": null,
+        "createdAt": "2026-09-28T03:13:12.2588972+03:00",
+        "lastUpdateAt": "2026-10-23T02:17:37.5932345+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1972-04-09",
+        "photoUrl": "2HiYSsAr-0UprwHBt.png",
+        "contractExpires": "2027-06-30",
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-23T02:17:37.5932345+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "U1uQrI91",
+        "slug": "hjulmand-peter",
+        "name": "Peter Hjulmand",
+        "shortName": "Hjulmand P.",
+        "countryId": 63,
+        "role": "Midfielder",
+        "createdAt": "2026-10-09T03:08:35.6806715+03:00",
+        "lastUpdateAt": "2026-10-12T23:21:34.0164857+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1995-11-11",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "IoYZu86A",
+        "profileUpdatedAt": "2026-10-12T23:21:34.0164857+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-78209f58dfd81e365bda9af56c4f4ec5-16ab230eddf14c0c-02"
+  }
+}

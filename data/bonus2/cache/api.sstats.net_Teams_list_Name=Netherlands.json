@@ -1,0 +1,175 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Netherlands",
+    "fetchedAt": "2026-12-20T01:09:44.367Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 12,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "WYintcWb"
+          ]
+        },
+        "id": 1118,
+        "name": "Netherlands",
+        "flashId": "WYintcWb",
+        "logoUrl": "https://sstats.net/assets/logos/1118.png",
+        "country": {
+          "code": "NL",
+          "name": "Netherlands"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Gb7JYPgA"
+          ]
+        },
+        "id": 1733,
+        "name": "Netherlands W",
+        "flashId": "Gb7JYPgA",
+        "logoUrl": "https://sstats.net/assets/logos/1733.png",
+        "country": {
+          "code": "NL",
+          "name": "Netherlands"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "MqzMJLpm"
+          ]
+        },
+        "id": 8211,
+        "name": "Netherlands U21",
+        "flashId": "MqzMJLpm",
+        "logoUrl": "https://sstats.net/assets/logos/8211.png",
+        "country": {
+          "code": "NL",
+          "name": "Netherlands"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10340,
+        "name": "Netherlands U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10340.png",
+        "country": {
+          "code": "NL",
+          "name": "Netherlands"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "rBpFBQ3n"
+          ]
+        },
+        "id": 12514,
+        "name": "Netherlands U17",
+        "flashId": "rBpFBQ3n",
+        "logoUrl": "https://sstats.net/assets/logos/12514.png",
+        "country": {
+          "code": "NL",
+          "name": "Netherlands"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "U9fGDkRk"
+          ]
+        },
+        "id": 19077,
+        "name": "Netherlands U20 W",
+        "flashId": "U9fGDkRk",
+        "logoUrl": "https://sstats.net/assets/logos/19077.png",
+        "country": {
+          "code": "NL",
+          "name": "Netherlands"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "IBBOOG8I"
+          ]
+        },
+        "id": 21273,
+        "name": "Netherlands U19 W",
+        "flashId": "IBBOOG8I",
+        "logoUrl": "https://sstats.net/assets/logos/21273.png",
+        "country": {
+          "code": "NL",
+          "name": "Netherlands"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22435,
+        "name": "Netherlands U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22435.png",
+        "country": {
+          "code": "NL",
+          "name": "Netherlands"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 25907,
+        "name": "Netherlands U17 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/25907.png",
+        "country": {
+          "code": "NL",
+          "name": "Netherlands"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27154,
+        "name": "Netherlands U16 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27154.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "bNZGau3k"
+          ]
+        },
+        "id": 27155,
+        "name": "Netherlands U23 W",
+        "flashId": "bNZGau3k",
+        "logoUrl": "https://sstats.net/assets/logos/27155.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27357,
+        "name": "Team Netherlands",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27357.png",
+        "country": {
+          "code": "NL",
+          "name": "Netherlands"
+        }
+      }
+    ],
+    "TotalCount": 12,
+    "traceId": "00-698c9ee298d0cc5fde1abf98f1c18101-775a5cb390b3e372-02"
+  }
+}

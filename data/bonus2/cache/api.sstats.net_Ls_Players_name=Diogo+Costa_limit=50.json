@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Diogo+Costa&limit=50",
+    "fetchedAt": "2026-12-20T01:30:47.486Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "EB4ovemo",
+        "slug": "costa-diogo",
+        "name": "Diogo Costa",
+        "shortName": "Costa D.",
+        "countryId": 155,
+        "role": "Forward",
+        "createdAt": "2026-09-29T01:08:01.3280568+03:00",
+        "lastUpdateAt": "2026-11-28T22:51:44.8359567+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-06-28",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "SrBii3nG",
+        "profileUpdatedAt": "2026-11-28T22:51:44.8359567+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "fsZ7VzQ6",
+        "slug": "costa-diogo",
+        "name": "Diogo Costa",
+        "shortName": "Costa D.",
+        "countryId": 155,
+        "role": "Midfielder",
+        "createdAt": "2026-10-05T03:33:52.4758944+03:00",
+        "lastUpdateAt": "2026-10-05T03:38:49.0530377+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1994-11-25",
+        "photoUrl": "AVMeEhYg-WQtZhJMj.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "0SY69rdH",
+        "profileUpdatedAt": "2026-10-05T03:38:49.0530377+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "fXYtxmsB",
+        "slug": "costa-diogo",
+        "name": "Diogo Costa",
+        "shortName": "Costa D.",
+        "countryId": 155,
+        "role": "Defender",
+        "createdAt": "2026-09-28T07:06:01.0276767+03:00",
+        "lastUpdateAt": "2026-11-28T15:50:49.5670277+03:00",
+        "currentMarketValue": "€252k",
+        "birthdate": "2003-07-27",
+        "photoUrl": "x6UXQhYA-Ay0yl0eS.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "OnKeiOGI",
+        "profileUpdatedAt": "2026-11-28T15:50:49.5670277+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "GdvgYyDL",
+        "slug": "costa-diogo",
+        "name": "Diogo Costa",
+        "shortName": "Costa D.",
+        "countryId": 155,
+        "role": "Defender",
+        "createdAt": "2026-10-03T19:54:37.9793868+03:00",
+        "lastUpdateAt": "2026-10-04T05:20:55.6108107+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2001-01-27",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "0GahYsvh",
+        "profileUpdatedAt": "2026-10-04T05:20:55.6108107+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "hC31Ab0c",
+        "slug": "diogo-costa",
+        "name": "Diogo Costa",
+        "shortName": "Costa D.",
+        "countryId": 155,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T18:38:24.7177133+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:08.7897559+03:00",
+        "currentMarketValue": "€39.1m",
+        "birthdate": "1999-09-19",
+        "photoUrl": "fcLtUqCa-GOoo4fsJ.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "S2NmScGp",
+        "profileUpdatedAt": "2026-11-24T02:37:08.7897559+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "OO8HNhXl",
+        "slug": "costa-diogo",
+        "name": "Diogo Costa",
+        "shortName": "Costa D.",
+        "countryId": 155,
+        "role": null,
+        "createdAt": "2026-10-10T05:05:34.2803127+03:00",
+        "lastUpdateAt": "2026-10-10T05:41:52.7191075+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-06-08",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-10T05:41:52.7191075+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "SMwqRZlA",
+        "slug": "costa-diogo",
+        "name": "Diogo Costa",
+        "shortName": "Costa D.",
+        "countryId": 155,
+        "role": null,
+        "createdAt": "2026-10-05T09:27:28.1661658+03:00",
+        "lastUpdateAt": "2026-10-05T09:38:46.1730915+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1992-04-22",
+        "photoUrl": "b56FlFEa-2y40txw3.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-05T09:38:46.1730915+03:00"
+      },
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "vX0EYoJO",
+        "slug": "costa-diogo",
+        "name": "Diogo Costa",
+        "shortName": "Costa D.",
+        "countryId": 39,
+        "role": null,
+        "createdAt": "2026-10-18T00:49:53.8743709+03:00",
+        "lastUpdateAt": "2026-10-18T00:53:57.4662663+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1988-01-04",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-18T00:53:57.4662663+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-ec05ace8c61a1e91f3c935ed7662be05-a5aaa5f94d1f8f68-02"
+  }
+}

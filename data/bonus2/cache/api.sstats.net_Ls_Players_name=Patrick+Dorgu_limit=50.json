@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Patrick+Dorgu&limit=50",
+    "fetchedAt": "2026-12-20T01:20:55.494Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "Sf4eaXAH",
+        "slug": "dorgu-patrick",
+        "name": "Patrick Dorgu",
+        "shortName": "Dorgu P.",
+        "countryId": 63,
+        "role": "Defender",
+        "createdAt": "2026-09-27T15:50:48.0715853+03:00",
+        "lastUpdateAt": "2026-11-25T08:40:03.1198752+03:00",
+        "currentMarketValue": "€34.7m",
+        "birthdate": "2004-10-26",
+        "photoUrl": "zDUrIIFG-2JSYbKKF.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-25T08:40:03.1198752+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-905d6d7e6d1a8fd772e6a9c3eef9236a-fe96b9a4d6f64682-02"
+  }
+}

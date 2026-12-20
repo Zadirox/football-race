@@ -1,0 +1,189 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Norway",
+    "fetchedAt": "2026-12-20T01:10:41.760Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 13,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "8rP6JO0H"
+          ],
+          "pari": [
+            "459192"
+          ]
+        },
+        "id": 1090,
+        "name": "Norway",
+        "flashId": "8rP6JO0H",
+        "logoUrl": "https://sstats.net/assets/logos/1090.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0pWo9t3R"
+          ]
+        },
+        "id": 1724,
+        "name": "Norway W",
+        "flashId": "0pWo9t3R",
+        "logoUrl": "https://sstats.net/assets/logos/1724.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "G6ZPIu0g"
+          ]
+        },
+        "id": 8214,
+        "name": "Norway U21",
+        "flashId": "G6ZPIu0g",
+        "logoUrl": "https://sstats.net/assets/logos/8214.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "2TpEidlj"
+          ]
+        },
+        "id": 10296,
+        "name": "Norway U20",
+        "flashId": "2TpEidlj",
+        "logoUrl": "https://sstats.net/assets/logos/10296.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10342,
+        "name": "Norway U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10342.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "4QYN94Yb"
+          ]
+        },
+        "id": 17969,
+        "name": "Norway U17",
+        "flashId": "4QYN94Yb",
+        "logoUrl": "https://sstats.net/assets/logos/17969.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 19065,
+        "name": "Norway U19 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/19065.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 21473,
+        "name": "Norway U16",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/21473.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 21474,
+        "name": "Norway U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/21474.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "jk5wbbBM"
+          ]
+        },
+        "id": 23625,
+        "name": "Norway U17 W",
+        "flashId": "jk5wbbBM",
+        "logoUrl": "https://sstats.net/assets/logos/23625.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27160,
+        "name": "Norway U16 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27160.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27161,
+        "name": "Norway U18 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27161.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "pG3KtMaP"
+          ]
+        },
+        "id": 27162,
+        "name": "Norway U23 W",
+        "flashId": "pG3KtMaP",
+        "logoUrl": "https://sstats.net/assets/logos/27162.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      }
+    ],
+    "TotalCount": 13,
+    "traceId": "00-b0bf06fd13765ac26be96aec3ed4644e-bb57d7335c302a07-02"
+  }
+}

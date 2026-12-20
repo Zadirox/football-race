@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Joao+Cancelo&limit=50",
+    "fetchedAt": "2026-12-20T01:35:03.077Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "dAyeWYpm",
+        "slug": "cancelo-joao",
+        "name": "Joao Cancelo",
+        "shortName": "Cancelo J.",
+        "countryId": 155,
+        "role": "Defender",
+        "createdAt": "2026-09-27T18:38:24.5429929+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:12.8380132+03:00",
+        "currentMarketValue": "€8.3m",
+        "birthdate": "1994-05-27",
+        "photoUrl": "pQOq9uBr-WrdPEii4.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "SKbpVP5K",
+        "profileUpdatedAt": "2026-11-24T02:37:12.8380132+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-50c303483df90875ab17ba8b426c9a0a-ced690f3aa22b364-02"
+  }
+}

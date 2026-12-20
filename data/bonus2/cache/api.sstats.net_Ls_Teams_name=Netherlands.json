@@ -1,0 +1,336 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Netherlands",
+    "fetchedAt": "2026-12-20T01:09:45.542Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 15,
+    "data": [
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "23WlwzWo",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "jwZ62oAN-vFGnzEvs.png",
+        "updated": "2025-10-18T23:43:54.3002864+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2abac567-80a1-11f0-982a-3cecef730a49",
+        "id": "netherlands/23WlwzWo",
+        "slug": "netherlands",
+        "name": "Netherlands U16"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27155"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "bNZGau3k",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "27pRBfSq-OvnwFRH0.png",
+        "updated": "2025-10-28T10:57:45.4543624+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "44529da8-80b1-11f0-982a-3cecef730a49",
+        "id": "netherlands/bNZGau3k",
+        "slug": "netherlands",
+        "name": "Netherlands U23 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "fyZi7lwo",
+        "shortName": null,
+        "abbreviation": "NET",
+        "logoUrl": "r9WIfVVH-6ZVOxU6F.png",
+        "updated": "2026-12-18T12:36:23.6247661+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "24afb42b-809d-11f0-982a-3cecef730a49",
+        "id": "netherlands/fyZi7lwo",
+        "slug": "netherlands",
+        "name": "Netherlands U17 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1733"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "Gb7JYPgA",
+        "shortName": null,
+        "abbreviation": "NET",
+        "logoUrl": "bq9ryD6k-SrXKwAi9.png",
+        "updated": "2026-12-14T12:58:15.532409+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a6e58eb-1a0d-11ee-b461-bf26d837e884",
+        "id": "netherlands/Gb7JYPgA",
+        "slug": "netherlands",
+        "name": "Netherlands W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "21273"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "IBBOOG8I",
+        "shortName": null,
+        "abbreviation": "NET",
+        "logoUrl": "YFvayy7k-6ZVOxU6F.png",
+        "updated": "2026-12-18T13:22:10.5089819+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "10259d7c-809d-11f0-982a-3cecef730a49",
+        "id": "netherlands/IBBOOG8I",
+        "slug": "netherlands",
+        "name": "Netherlands U19 W"
+      },
+      {
+        "mappings": {},
+        "countryId": null,
+        "uniqueId": "M51YmPyB",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "https://static.flashscore.com/res/image/data/j5GM5PEa-6ZVOxU6F.png",
+        "updated": null,
+        "country": null,
+        "uid": "1309ca62-1da5-11ee-b461-bf26d837e884",
+        "id": "netherlands/M51YmPyB",
+        "slug": "netherlands",
+        "name": "Netherlands"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8211"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "MqzMJLpm",
+        "shortName": null,
+        "abbreviation": "NET",
+        "logoUrl": "4r9GlDle-GfWd3qe6.png",
+        "updated": "2026-11-27T07:40:26.9535131+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "a6043046-805a-11f0-982a-3cecef730a49",
+        "id": "netherlands/MqzMJLpm",
+        "slug": "netherlands",
+        "name": "Netherlands U21"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "nm7IybOD",
+        "shortName": null,
+        "abbreviation": "NET",
+        "logoUrl": "lpUug8YA-SrXKwAi9.png",
+        "updated": "2026-10-11T04:32:19.458914+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "b1d78c99-813b-11f0-982a-3cecef730a49",
+        "id": "netherlands/nm7IybOD",
+        "slug": "netherlands",
+        "name": "Netherlands U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "nuNK3u1p",
+        "shortName": null,
+        "abbreviation": "NET",
+        "logoUrl": "xpmR10Pq-lhYGvjx3.png",
+        "updated": "2026-12-16T20:00:56.5109808+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "e7571f7c-805a-11f0-982a-3cecef730a49",
+        "id": "netherlands/nuNK3u1p",
+        "slug": "netherlands",
+        "name": "Netherlands U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12514"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "rBpFBQ3n",
+        "shortName": null,
+        "abbreviation": "NET",
+        "logoUrl": "MZHhLflC-lhYGvjx3.png",
+        "updated": "2026-12-17T02:30:27.2344181+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2166bc6a-805b-11f0-982a-3cecef730a49",
+        "id": "netherlands/rBpFBQ3n",
+        "slug": "netherlands",
+        "name": "Netherlands U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "19077"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "U9fGDkRk",
+        "shortName": null,
+        "abbreviation": "NET",
+        "logoUrl": "UmybTTEa-G4a79wxg.png",
+        "updated": "2026-10-05T06:20:34.8779901+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "308c7461-80b0-11f0-982a-3cecef730a49",
+        "id": "netherlands/U9fGDkRk",
+        "slug": "netherlands",
+        "name": "Netherlands U20 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "WUuOzv7e",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "ImWvwTPq-tWhhL1yr.png",
+        "updated": "2025-10-19T01:43:33.7493679+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2b3c41b0-80b1-11f0-982a-3cecef730a49",
+        "id": "netherlands/WUuOzv7e",
+        "slug": "netherlands",
+        "name": "Netherlands U16 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "WxOkfWy6",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "f5utoM8k-tWhhL1yr.png",
+        "updated": "2025-11-14T01:48:55.7542387+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "705f5113-80a1-11f0-982a-3cecef730a49",
+        "id": "netherlands/WxOkfWy6",
+        "slug": "netherlands",
+        "name": "Netherlands U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1118"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "WYintcWb",
+        "shortName": null,
+        "abbreviation": "NET",
+        "logoUrl": "MkxaoTAN-fazrR153.png",
+        "updated": "2026-11-21T04:02:46.4595029+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "a52fd20f-021c-11ee-a159-d8cb8ac15be9",
+        "id": "netherlands/WYintcWb",
+        "slug": "netherlands",
+        "name": "Netherlands"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "zZUPksBD",
+        "shortName": null,
+        "abbreviation": "NET",
+        "logoUrl": "fgRTv9S0-AswpmvGB.png",
+        "updated": "2026-10-01T18:19:05.5461671+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "544249fb-f55a-11f0-9833-3cecef730a49",
+        "id": "team-netherlands/zZUPksBD",
+        "slug": "team-netherlands",
+        "name": "Team Netherlands"
+      }
+    ],
+    "traceId": "00-0e3d75bf1e42b8a7789bbf868d60b990-bf9978d03ad83127-02"
+  }
+}

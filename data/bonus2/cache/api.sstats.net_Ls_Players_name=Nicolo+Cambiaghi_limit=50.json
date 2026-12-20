@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Nicolo+Cambiaghi&limit=50",
+    "fetchedAt": "2026-12-20T01:26:23.526Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "80NWC6K6",
+        "slug": "cambiaghi-nicolo",
+        "name": "Nicolo Cambiaghi",
+        "shortName": "Cambiaghi N.",
+        "countryId": 98,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:27:10.0562487+03:00",
+        "lastUpdateAt": "2026-11-25T19:10:37.069829+03:00",
+        "currentMarketValue": "€13.5m",
+        "birthdate": "2000-12-28",
+        "photoUrl": "htwc5Khl-E79nUGQD.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "0M9xNN8N",
+        "profileUpdatedAt": "2026-11-25T19:10:37.069829+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-26bc9eb1659a06d72747b03bd82b0b2b-9c47820d542bdba2-02"
+  }
+}

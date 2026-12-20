@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Dejan+Kulusevski&limit=50",
+    "fetchedAt": "2026-12-20T01:24:51.722Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 181,
+          "id": "sweden",
+          "name": "Sweden",
+          "abbr2": "se",
+          "abbr3": "SWE"
+        },
+        "id": "fXLqHCYi",
+        "slug": "kulusevski-dejan",
+        "name": "Dejan Kulusevski",
+        "shortName": "Kulusevski D.",
+        "countryId": 181,
+        "role": "Forward",
+        "createdAt": "2026-09-28T00:38:36.45625+03:00",
+        "lastUpdateAt": "2026-11-22T16:38:23.1751298+03:00",
+        "currentMarketValue": "€16.9m",
+        "birthdate": "2000-04-25",
+        "photoUrl": "vTgANGZA-2kT42yOh.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "UDg08Ohm",
+        "profileUpdatedAt": "2026-11-22T16:38:23.1751298+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-353bd499f0c575654a0c7c29d00e85e5-f3796e921b3b340b-02"
+  }
+}

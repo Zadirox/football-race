@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Goncalo+Ramos&limit=50",
+    "fetchedAt": "2026-12-20T01:31:16.936Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "xfW2M1Tt",
+        "slug": "ramos-goncalo",
+        "name": "Goncalo Ramos",
+        "shortName": "Ramos G.",
+        "countryId": 155,
+        "role": "Forward",
+        "createdAt": "2026-09-27T18:38:24.7177133+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:00.6622895+03:00",
+        "currentMarketValue": "€29.4m",
+        "birthdate": "2001-06-20",
+        "photoUrl": "xt7pjqgl-AmKBvcJ4.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "8Sa8HInO",
+        "profileUpdatedAt": "2026-11-24T02:37:00.6622895+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-d2d92ae4e5ff7eff800b16ebe1c3bdac-d3085d15ef99038f-02"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Nathaniel+Brown&limit=50",
+    "fetchedAt": "2026-12-20T01:27:23.904Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "Kh5pWVDr",
+        "slug": "brown-nathaniel",
+        "name": "Nathaniel Brown",
+        "shortName": "Brown N.",
+        "countryId": 198,
+        "role": "Forward",
+        "createdAt": "2026-09-28T03:46:14.3693+03:00",
+        "lastUpdateAt": "2026-11-21T23:03:32.0309762+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2008-12-18",
+        "photoUrl": "v5i14zvS-OKmYSAjP.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-21T23:03:32.0309762+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "nwlyAsLt",
+        "slug": "brown-nathaniel",
+        "name": "Nathaniel Brown",
+        "shortName": "Brown N.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:24:45.1201082+03:00",
+        "lastUpdateAt": "2026-11-27T12:56:21.7512156+03:00",
+        "currentMarketValue": "€39.7m",
+        "birthdate": "2003-06-16",
+        "photoUrl": "nPJIH0ZA-lQDoLZYs.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "nVp0wiqd",
+        "profileUpdatedAt": "2026-11-27T12:56:21.7512156+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-6dce5d3efb980439b55473878fdd514f-442718722c4050c1-02"
+  }
+}

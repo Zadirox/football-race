@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=vlasic&limit=50",
+    "fetchedAt": "2026-12-20T01:30:36.991Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "4ryWOtME",
+        "slug": "vlasic-nikola",
+        "name": "Nikola Vlasic",
+        "shortName": "Vlasic N.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:29.8367596+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:35.055369+03:00",
+        "currentMarketValue": "€9.5m",
+        "birthdate": "1997-10-04",
+        "photoUrl": "nalYQPyS-YwNd6Blq.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "MZFZnvX4",
+        "profileUpdatedAt": "2026-11-24T22:13:35.055369+03:00"
+      },
+      {
+        "country": {
+          "num": 171,
+          "id": "slovakia",
+          "name": "Slovakia",
+          "abbr2": "sk",
+          "abbr3": "SVK"
+        },
+        "id": "8dzn2mlR",
+        "slug": "vlasic-karol",
+        "name": "Karol Vlasic",
+        "shortName": "Vlasic K.",
+        "countryId": 171,
+        "role": "Goalkeeper",
+        "createdAt": "2026-10-05T07:01:31.3145298+03:00",
+        "lastUpdateAt": "2026-10-05T07:03:47.3321833+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-02-19",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "b3HL5uyU",
+        "profileUpdatedAt": "2026-10-05T07:03:47.3321833+03:00"
+      },
+      {
+        "country": {
+          "num": 171,
+          "id": "slovakia",
+          "name": "Slovakia",
+          "abbr2": "sk",
+          "abbr3": "SVK"
+        },
+        "id": "f56dem2K",
+        "slug": "vlasic-karol",
+        "name": "Karol Vlasic",
+        "shortName": "Vlasic K.",
+        "countryId": 171,
+        "role": "Goalkeeper",
+        "createdAt": "2026-10-05T10:57:00.467052+03:00",
+        "lastUpdateAt": "2026-10-13T20:14:55.443284+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-02-19",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "b3HL5uyU",
+        "profileUpdatedAt": "2026-10-13T20:14:55.443284+03:00"
+      },
+      {
+        "country": {
+          "num": 171,
+          "id": "slovakia",
+          "name": "Slovakia",
+          "abbr2": "sk",
+          "abbr3": "SVK"
+        },
+        "id": "GKp4P8Wo",
+        "slug": "vlasic-jozef",
+        "name": "Jozef Vlasic",
+        "shortName": "Vlasic J.",
+        "countryId": 171,
+        "role": "Midfielder",
+        "createdAt": "2026-10-05T07:01:31.2233417+03:00",
+        "lastUpdateAt": "2026-10-05T07:03:51.3921374+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2001-07-10",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "b3HL5uyU",
+        "profileUpdatedAt": "2026-10-05T07:03:51.3921374+03:00"
+      },
+      {
+        "country": {
+          "num": 91,
+          "id": "hungary",
+          "name": "Hungary",
+          "abbr2": "hu",
+          "abbr3": "HUN"
+        },
+        "id": "jV8ZSMWI",
+        "slug": "vlasics-daniel",
+        "name": "Daniel Vlasics",
+        "shortName": "Vlasics D.",
+        "countryId": 91,
+        "role": "Forward",
+        "createdAt": "2026-10-05T20:12:11.4940479+03:00",
+        "lastUpdateAt": "2026-10-09T09:03:40.6310823+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1995-07-26",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "QJo6u6Wf",
+        "profileUpdatedAt": "2026-10-05T20:21:06.5554118+03:00"
+      },
+      {
+        "country": {
+          "num": 171,
+          "id": "slovakia",
+          "name": "Slovakia",
+          "abbr2": "sk",
+          "abbr3": "SVK"
+        },
+        "id": "OplCNn1b",
+        "slug": "vlasic-marek",
+        "name": "Marek Vlasic",
+        "shortName": "Vlasic M.",
+        "countryId": 171,
+        "role": "Defender",
+        "createdAt": "2026-10-05T07:01:31.2233417+03:00",
+        "lastUpdateAt": "2026-10-05T07:03:56.9052167+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1995-09-21",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "b3HL5uyU",
+        "profileUpdatedAt": "2026-10-05T07:03:56.9052167+03:00"
+      },
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "UVK29Ppj",
+        "slug": "vlasic-frano",
+        "name": "Frano Vlasic",
+        "shortName": "Vlasic F.",
+        "countryId": 59,
+        "role": "Forward",
+        "createdAt": "2026-10-02T07:16:19.2642655+03:00",
+        "lastUpdateAt": "2026-10-04T23:17:02.6587267+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2006-02-25",
+        "photoUrl": "UaBQXpg5-z18H8zBB.png",
+        "contractExpires": "2028-05-31",
+        "gender": 1,
+        "currentTeamId": "xzkscjkf",
+        "profileUpdatedAt": "2026-10-02T07:20:25.0140078+03:00"
+      },
+      {
+        "country": {
+          "num": 108,
+          "id": "kyrgyzstan",
+          "name": "Kyrgyzstan",
+          "abbr2": "KG",
+          "abbr3": "KGZ"
+        },
+        "id": "zZyR6QSd",
+        "slug": "vlasichev-anatolij",
+        "name": "Anatolij Vlasichev",
+        "shortName": "Vlasichev A.",
+        "countryId": 108,
+        "role": null,
+        "createdAt": "2026-10-05T23:30:54.8666604+03:00",
+        "lastUpdateAt": "2026-10-15T04:59:48.3427764+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1988-06-14",
+        "photoUrl": "UuV7xL9r-IBSi1ftB.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-05T23:37:45.4604991+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-81b9c96240dc4b3c74d632d75af37e4d-4d6dc48520defae6-02"
+  }
+}

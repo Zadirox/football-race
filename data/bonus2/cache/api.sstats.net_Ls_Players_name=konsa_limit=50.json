@@ -1,0 +1,231 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=konsa&limit=50",
+    "fetchedAt": "2026-12-20T01:34:34.082Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 9,
+    "data": [
+      {
+        "country": {
+          "num": 186,
+          "id": "thailand",
+          "name": "Thailand",
+          "abbr2": "th",
+          "abbr3": "THA"
+        },
+        "id": "0nw3NfM0",
+        "slug": "konsanthia-ranyapakorn",
+        "name": "Ranyapakorn Konsanthia",
+        "shortName": "Konsanthia R.",
+        "countryId": 186,
+        "role": null,
+        "createdAt": "2026-12-08T16:40:25.4487807+03:00",
+        "lastUpdateAt": "2026-12-08T16:41:47.8805463+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-03-25",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-12-08T16:41:47.8805463+03:00"
+      },
+      {
+        "country": {
+          "num": 93,
+          "id": "india",
+          "name": "India",
+          "abbr2": "in",
+          "abbr3": "IND"
+        },
+        "id": "2wWelATF",
+        "slug": "sanathoi-singh-konsam",
+        "name": "Konsam Sanathoi Singh",
+        "shortName": "Sanathoi Singh K.",
+        "countryId": 93,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:03:11.6605194+03:00",
+        "lastUpdateAt": "2026-11-25T05:30:36.3212771+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2006-12-02",
+        "photoUrl": null,
+        "contractExpires": "2029-05-31",
+        "gender": 1,
+        "currentTeamId": "IVnnqpTS",
+        "profileUpdatedAt": "2026-11-25T05:30:36.3212771+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "4CQLQWTa",
+        "slug": "konsa-ezri",
+        "name": "Ezri Konsa",
+        "shortName": "Konsa E.",
+        "countryId": 198,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:59.7829358+03:00",
+        "currentMarketValue": "€40.3m",
+        "birthdate": "1997-10-23",
+        "photoUrl": "xSHZLwDr-xrjdh8zU.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "hA1Zm19f",
+        "profileUpdatedAt": "2026-11-24T21:54:59.7829358+03:00"
+      },
+      {
+        "country": {
+          "num": 76,
+          "id": "finland",
+          "name": "Finland",
+          "abbr2": "fi",
+          "abbr3": "FIN"
+        },
+        "id": "4IcLc8vO",
+        "slug": "jaakonsaari-tia-maria",
+        "name": "Tia-Maria Jaakonsaari",
+        "shortName": "Jaakonsaari T.",
+        "countryId": 76,
+        "role": null,
+        "createdAt": "2026-10-09T03:38:48.4524511+03:00",
+        "lastUpdateAt": "2026-10-12T23:00:55.7620516+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1994-08-29",
+        "photoUrl": "8YfoiCXg-WEGYTsDs.png",
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-12T23:00:55.7620516+03:00"
+      },
+      {
+        "country": {
+          "num": 93,
+          "id": "india",
+          "name": "India",
+          "abbr2": "in",
+          "abbr3": "IND"
+        },
+        "id": "ABmpCSMU",
+        "slug": "singh-konsam",
+        "name": "Konsam Akash Singh",
+        "shortName": "Akash Singh K.",
+        "countryId": 93,
+        "role": "Defender",
+        "createdAt": "2026-10-04T07:28:12.955484+03:00",
+        "lastUpdateAt": "2026-12-03T08:05:06.7415971+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2005-03-06",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "bmsNPY6c",
+        "profileUpdatedAt": "2026-12-03T08:05:06.7415971+03:00"
+      },
+      {
+        "country": {
+          "num": 76,
+          "id": "finland",
+          "name": "Finland",
+          "abbr2": "fi",
+          "abbr3": "FIN"
+        },
+        "id": "AHPwWvdh",
+        "slug": "jaakonsaari-pasi",
+        "name": "Pasi Jaakonsaari",
+        "shortName": "Jaakonsaari P.",
+        "countryId": 76,
+        "role": null,
+        "createdAt": "2026-10-15T04:37:25.8603417+03:00",
+        "lastUpdateAt": "2026-10-19T12:52:03.1504047+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1959-03-27",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-19T12:52:03.1504047+03:00"
+      },
+      {
+        "country": {
+          "num": 93,
+          "id": "india",
+          "name": "India",
+          "abbr2": "in",
+          "abbr3": "IND"
+        },
+        "id": "hlVpIMpC",
+        "slug": "singh-konsam",
+        "name": "Konsam Phalguni Singh",
+        "shortName": "Singh K. P.",
+        "countryId": 93,
+        "role": "Midfielder",
+        "createdAt": "2026-09-29T09:26:41.1759812+03:00",
+        "lastUpdateAt": "2026-09-29T09:28:23.5242306+03:00",
+        "currentMarketValue": "€46k",
+        "birthdate": "1995-03-01",
+        "photoUrl": "CS6A1edM-4Wj1dcnp.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "xb1pAU0F",
+        "profileUpdatedAt": "2026-09-29T09:28:23.5242306+03:00"
+      },
+      {
+        "country": {
+          "num": 73,
+          "id": "estonia",
+          "name": "Estonia",
+          "abbr2": "ee",
+          "abbr3": "EST"
+        },
+        "id": "OtlPXYvD",
+        "slug": "konsa-aivo",
+        "name": "Aivo Konsa",
+        "shortName": "Konsa A.",
+        "countryId": 73,
+        "role": null,
+        "createdAt": "2026-10-11T17:03:23.3578744+03:00",
+        "lastUpdateAt": "2026-10-11T17:19:26.9985483+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1983-11-15",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-11T17:19:26.9985483+03:00"
+      },
+      {
+        "country": {
+          "num": 73,
+          "id": "estonia",
+          "name": "Estonia",
+          "abbr2": "ee",
+          "abbr3": "EST"
+        },
+        "id": "YF1ww77P",
+        "slug": "konsa-oliver",
+        "name": "Oliver Konsa",
+        "shortName": "Konsa O.",
+        "countryId": 73,
+        "role": null,
+        "createdAt": "2026-10-18T19:23:46.8049976+03:00",
+        "lastUpdateAt": "2026-10-18T19:38:57.249575+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1985-03-04",
+        "photoUrl": "pvMVaCzB-2cyKCtjl.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-18T19:38:57.249575+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-210b5a2f9c574d444d054dfd4529f163-68fbbb01d9e3e8ef-02"
+  }
+}

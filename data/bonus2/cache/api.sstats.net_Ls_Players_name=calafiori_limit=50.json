@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=calafiori&limit=50",
+    "fetchedAt": "2026-12-20T01:26:01.583Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "CEwq7x7l",
+        "slug": "calafiori-riccardo",
+        "name": "Riccardo Calafiori",
+        "shortName": "Calafiori R.",
+        "countryId": 98,
+        "role": "Defender",
+        "createdAt": "2026-09-27T23:30:02.1308633+03:00",
+        "lastUpdateAt": "2026-11-22T22:37:00.2778522+03:00",
+        "currentMarketValue": "€54.6m",
+        "birthdate": "2002-05-19",
+        "photoUrl": "0zYFHpzB-za5LJom0.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "hA1Zm19f",
+        "profileUpdatedAt": "2026-11-22T22:37:00.2778522+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3f6b976320d7ef67332401e443e42c37-66dfff9ede6d8f92-02"
+  }
+}

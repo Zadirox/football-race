@@ -1,0 +1,411 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Spain",
+    "fetchedAt": "2026-12-20T01:09:56.871Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 18,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "8224"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "8htN2to0",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "0CsMbx8k-v57MjCA7.png",
+        "updated": "2026-11-27T07:40:26.9756036+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "9ff37568-805a-11f0-982a-3cecef730a49",
+        "id": "spain/8htN2to0",
+        "slug": "spain",
+        "name": "Spain U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "19066"
+          ],
+          "pari": [
+            "507609"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "bc17SkFA",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "E1zzmgUH-Ctxn7Xfl.png",
+        "updated": "2026-12-18T13:22:10.5495379+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "166ffcb4-809d-11f0-982a-3cecef730a49",
+        "id": "spain/bc17SkFA",
+        "slug": "spain",
+        "name": "Spain U19 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "9"
+          ],
+          "pari": [
+            "459212"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "bLyo6mco",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "6eDtOume-0E8Iihe1.png",
+        "updated": "2026-11-21T04:02:46.7945631+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "9d7bd7c6-021c-11ee-a159-d8cb8ac15be9",
+        "id": "spain/bLyo6mco",
+        "slug": "spain",
+        "name": "Spain"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "d2OqVLxc",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "6PKJS4Pq-xxe4Fem8.png",
+        "updated": "2026-12-16T20:00:56.495331+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "cc379524-80a0-11f0-982a-3cecef730a49",
+        "id": "spain/d2OqVLxc",
+        "slug": "spain",
+        "name": "Spain U19"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "dp7QBlxJ",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "f1TuAFWH-YkJFuI5b.png",
+        "updated": "2025-10-19T01:43:02.4001211+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "f9026162-80b0-11f0-982a-3cecef730a49",
+        "id": "spain/dp7QBlxJ",
+        "slug": "spain",
+        "name": "Spain U23 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12520"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "GQiWr45F",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "SQwG0g6k-xxe4Fem8.png",
+        "updated": "2026-12-16T14:37:54.072349+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "13a5442b-805b-11f0-982a-3cecef730a49",
+        "id": "spain/GQiWr45F",
+        "slug": "spain",
+        "name": "Spain U17"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "GSClRmaT",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "fDsLzvjC-pxLqSYWD.png",
+        "updated": "2026-10-12T01:07:33.7781273+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "03b169f5-80a0-11f0-982a-3cecef730a49",
+        "id": "spain/GSClRmaT",
+        "slug": "spain",
+        "name": "Spain Ol."
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "hdj8fn34",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "x8kkrUiT-Ctxn7Xfl.png",
+        "updated": "2026-10-23T01:35:15.1850112+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "3c68ca72-80a0-11f0-982a-3cecef730a49",
+        "id": "spain/hdj8fn34",
+        "slug": "spain",
+        "name": "Spain U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "hrf7ctP1",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "69iqM1kC-IcXogKgd.png",
+        "updated": "2025-10-19T01:43:16.9696289+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "11b12202-80b1-11f0-982a-3cecef730a49",
+        "id": "spain/hrf7ctP1",
+        "slug": "spain",
+        "name": "Spain U16 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12560"
+          ],
+          "pari": [
+            "555161"
+          ]
+        },
+        "countryId": 189,
+        "uniqueId": "Kh1eAsuT",
+        "shortName": null,
+        "abbreviation": "POR",
+        "logoUrl": "E5xKcM8k-KWjlqiUN.png",
+        "updated": "2026-12-02T11:13:37.6903022+03:00",
+        "country": {
+          "num": 189,
+          "id": "trinidad-and-tobago",
+          "name": "Trinidad and Tobago",
+          "abbr2": "TT",
+          "abbr3": "TTO"
+        },
+        "uid": "5fe01c5a-8094-11f0-982a-3cecef730a49",
+        "id": "ac-port-of-spain/Kh1eAsuT",
+        "slug": "ac-port-of-spain",
+        "name": "Port Of Spain"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "lxea4tQ6",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "CGrQbRiT-W4iq6sbN.png",
+        "updated": "2026-10-01T18:19:05.5034277+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "4dae95b2-f55a-11f0-9833-3cecef730a49",
+        "id": "team-spain/lxea4tQ6",
+        "slug": "team-spain",
+        "name": "Team Spain"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "19078"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "OdLk7zNS",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "4AQveeDN-MayHMmvd.png",
+        "updated": "2026-10-17T21:03:20.5340002+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "308c749b-80b0-11f0-982a-3cecef730a49",
+        "id": "spain/OdLk7zNS",
+        "slug": "spain",
+        "name": "Spain U20 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 175,
+        "uniqueId": "OWSsI1Ss",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "IgO7K1ZA-Qmtm30D7.png",
+        "updated": "2026-10-06T11:49:49.8998946+03:00",
+        "country": {
+          "num": 175,
+          "id": "south-africa",
+          "name": "South Africa",
+          "abbr2": "za",
+          "abbr3": "RSA"
+        },
+        "uid": "730da957-8190-11f0-982a-3cecef730a49",
+        "id": "spain/OWSsI1Ss",
+        "slug": "spain",
+        "name": "Spain"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1736"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "t6OJR9UG",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "jDO41mne-jXzj6iAf.png",
+        "updated": "2026-12-14T12:58:15.6364045+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a6e58e7-1a0d-11ee-b461-bf26d837e884",
+        "id": "spain/t6OJR9UG",
+        "slug": "spain",
+        "name": "Spain W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "tnLy2ms9",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "Usc06LBr-QV018gR3.png",
+        "updated": "2025-09-01T12:20:32.6105309+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "e75223d0-8714-11f0-982a-3cecef730a49",
+        "id": "spain/tnLy2ms9",
+        "slug": "spain",
+        "name": "Spain U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "xxEpSTqN",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "jZV7NkkC-jXzj6iAf.png",
+        "updated": "2026-12-18T12:36:23.577405+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "422f89ac-809d-11f0-982a-3cecef730a49",
+        "id": "spain/xxEpSTqN",
+        "slug": "spain",
+        "name": "Spain U17 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "YadWHRw4",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "A5pPleCr-6aBy1vHg.png",
+        "updated": "2026-10-09T09:57:10.9014189+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "bc9b8aa7-49a9-11ee-b462-f7d33c9444ce",
+        "id": "spain/YadWHRw4",
+        "slug": "spain",
+        "name": "Spain U18"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "z7IJAefF",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "8AG0BzB6-pxLqSYWD.png",
+        "updated": "2025-10-18T23:43:53.911992+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2abac564-80a1-11f0-982a-3cecef730a49",
+        "id": "spain/z7IJAefF",
+        "slug": "spain",
+        "name": "Spain U16"
+      }
+    ],
+    "traceId": "00-4321dab4d017632c41261d0818212419-0d345866fae4e2d3-02"
+  }
+}

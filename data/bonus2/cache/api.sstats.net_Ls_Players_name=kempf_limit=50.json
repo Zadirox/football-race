@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=kempf&limit=50",
+    "fetchedAt": "2026-12-20T01:23:20.422Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "822HIsfH",
+        "slug": "kempf-angelo",
+        "name": "Angelo Kempf",
+        "shortName": "Kempf A.",
+        "countryId": 81,
+        "role": "Goalkeeper",
+        "createdAt": "2026-10-17T02:34:42.6532955+03:00",
+        "lastUpdateAt": "2026-10-17T02:45:41.4196721+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1996-03-16",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "4virwQm2",
+        "profileUpdatedAt": "2026-10-17T02:45:41.4196721+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "AR2PqO6h",
+        "slug": "kempf-marc-oliver",
+        "name": "Marc Oliver Kempf",
+        "shortName": "Kempf M. O.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:15:39.8433764+03:00",
+        "lastUpdateAt": "2026-11-27T21:50:52.7397998+03:00",
+        "currentMarketValue": "€3.4m",
+        "birthdate": "1995-01-28",
+        "photoUrl": "U9AU1uvS-jXxh76HD.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "ttyLthOA",
+        "profileUpdatedAt": "2026-11-27T21:50:52.7397998+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "Kz0ZGd8A",
+        "slug": "kempf-karl",
+        "name": "Karl Kempf",
+        "shortName": "Kempf K.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-09-30T04:41:55.1652205+03:00",
+        "lastUpdateAt": "2026-10-03T04:55:34.5993666+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2007-01-14",
+        "photoUrl": "KrJlDnZg-6a9A4t13.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "AVH3EEmS",
+        "profileUpdatedAt": "2026-09-30T04:54:02.3900742+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "YFBoZ22d",
+        "slug": "kempf-sandro",
+        "name": "Sandro Kempf",
+        "shortName": "Kempf S.",
+        "countryId": 81,
+        "role": "Midfielder",
+        "createdAt": "2026-10-05T10:12:12.9228897+03:00",
+        "lastUpdateAt": "2026-10-13T20:57:19.1467473+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-02-05",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "vg6xSQbo",
+        "profileUpdatedAt": "2026-10-13T20:57:19.1467473+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-de1f3b52de0e7c3ded83853bcc3de838-d9feb1a99124f0a0-02"
+  }
+}

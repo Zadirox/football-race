@@ -1,0 +1,13 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Manchester+United",
+    "fetchedAt": "2026-12-20T01:06:37.755Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "traceId": "00-a3cdfb7c2b8ce84eb63e3cbdc09dae30-3de1885a7b0c2a62-02"
+  }
+}

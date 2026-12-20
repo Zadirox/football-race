@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Philipp+Treu&limit=50",
+    "fetchedAt": "2026-12-20T01:27:10.295Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "zXOjivLH",
+        "slug": "treu-philipp",
+        "name": "Philipp Treu",
+        "shortName": "Treu P.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:18:58.9049817+03:00",
+        "lastUpdateAt": "2026-11-27T18:49:19.8160489+03:00",
+        "currentMarketValue": "€14.3m",
+        "birthdate": "2000-12-03",
+        "photoUrl": "zJVQ8nyS-A9Xq8stB.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "fiEQZ7C7",
+        "profileUpdatedAt": "2026-11-27T18:49:19.8160489+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-9a865cee91273c82fa5bbddcb88b8505-207e28b763fd1b7a-02"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Bayern+Munich",
+    "fetchedAt": "2026-12-20T01:07:23.686Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "157"
+          ],
+          "pari": [
+            "424862"
+          ]
+        },
+        "countryId": 81,
+        "uniqueId": "nVp0wiqd",
+        "shortName": null,
+        "abbreviation": "BAY",
+        "logoUrl": "lWGBVoA6-SvLFaVNH.png",
+        "updated": "2026-12-19T02:48:50.5767143+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "0bcd1f34-0224-11ee-a159-d8cb8ac15be9",
+        "id": "bayern-munich/nVp0wiqd",
+        "slug": "bayern-munich",
+        "name": "Bayern Munich"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "22295"
+          ]
+        },
+        "countryId": 81,
+        "uniqueId": "pMOwrKVk",
+        "shortName": null,
+        "abbreviation": "BAY",
+        "logoUrl": "pUjGttgl-fLHsyzT2.png",
+        "updated": "2026-09-28T02:37:03.2293056+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "86dfbbcf-805f-11f0-982a-3cecef730a49",
+        "id": "bayern-munich/pMOwrKVk",
+        "slug": "bayern-munich",
+        "name": "Bayern Munich II W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1860"
+          ],
+          "pari": [
+            "413869"
+          ]
+        },
+        "countryId": 81,
+        "uniqueId": "vkjy3nF9",
+        "shortName": null,
+        "abbreviation": "BAY",
+        "logoUrl": "jFLuYgle-GvWQ6nVp.png",
+        "updated": "2026-12-17T10:56:42.4006181+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "7ce11497-0223-11ee-a159-d8cb8ac15be9",
+        "id": "bayern-munich/vkjy3nF9",
+        "slug": "bayern-munich",
+        "name": "Bayern Munich W"
+      }
+    ],
+    "traceId": "00-561a93facd4c509feb128bfe692790dd-b605d556fd6ba5eb-02"
+  }
+}

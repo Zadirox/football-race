@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Erling+Haaland&limit=50",
+    "fetchedAt": "2026-12-20T01:32:33.844Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "UmV9iQmE",
+        "slug": "haaland-erling",
+        "name": "Erling Haaland",
+        "shortName": "Haaland E.",
+        "countryId": 145,
+        "role": "Forward",
+        "createdAt": "2026-09-27T17:52:29.2820005+03:00",
+        "lastUpdateAt": "2026-11-28T07:10:03.5539928+03:00",
+        "currentMarketValue": "€207.1m",
+        "birthdate": "2000-07-21",
+        "photoUrl": "2TPtAZFG-G41UWlHn.png",
+        "contractExpires": "2034-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-28T07:10:03.5539928+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-2af506e2a219df4dc1777a99f8beb702-efb284ad721ae974-02"
+  }
+}

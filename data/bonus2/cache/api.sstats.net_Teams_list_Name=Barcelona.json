@@ -1,0 +1,216 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Barcelona",
+    "fetchedAt": "2026-12-20T01:06:50.547Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 13,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "SKbpVP5K"
+          ],
+          "pari": [
+            "420062"
+          ]
+        },
+        "id": 529,
+        "name": "Barcelona",
+        "flashId": "SKbpVP5K",
+        "logoUrl": "https://sstats.net/assets/logos/529.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "K4P35GyD"
+          ],
+          "pari": [
+            "408751"
+          ]
+        },
+        "id": 712,
+        "name": "Barcelona B",
+        "flashId": "K4P35GyD",
+        "logoUrl": "https://sstats.net/assets/logos/712.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "pCMG6CNp"
+          ],
+          "pari": [
+            "425689"
+          ]
+        },
+        "id": 1152,
+        "name": "Barcelona SC",
+        "flashId": "pCMG6CNp",
+        "logoUrl": "https://sstats.net/assets/logos/1152.png",
+        "country": {
+          "code": "EC",
+          "name": "Ecuador"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "YFBOvfnB"
+          ],
+          "pari": [
+            "418281"
+          ]
+        },
+        "id": 1918,
+        "name": "Barcelona W",
+        "flashId": "YFBOvfnB",
+        "logoUrl": "https://sstats.net/assets/logos/1918.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Ox3a1fGU"
+          ]
+        },
+        "id": 7823,
+        "name": "Barcelona RO",
+        "flashId": "Ox3a1fGU",
+        "logoUrl": "https://sstats.net/assets/logos/7823.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "xYDyBxfd"
+          ],
+          "pari": [
+            "486139"
+          ]
+        },
+        "id": 7885,
+        "name": "Barcelona U19",
+        "flashId": "xYDyBxfd",
+        "logoUrl": "https://sstats.net/assets/logos/7885.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "WGt8En5I"
+          ],
+          "pari": [
+            "469931"
+          ]
+        },
+        "id": 15103,
+        "name": "Barcelona BA",
+        "flashId": "WGt8En5I",
+        "logoUrl": "https://sstats.net/assets/logos/15103.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22579,
+        "name": "Barcelona SC W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22579.png",
+        "country": {
+          "code": "EC",
+          "name": "Ecuador"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "fuBQOHQa"
+          ]
+        },
+        "id": 23276,
+        "name": "Barcelona BA U20",
+        "flashId": "fuBQOHQa",
+        "logoUrl": "https://sstats.net/assets/logos/23276.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "KSmugyX9"
+          ]
+        },
+        "id": 23571,
+        "name": "Barcelona EC",
+        "flashId": "KSmugyX9",
+        "logoUrl": "https://sstats.net/assets/logos/23571.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 23585,
+        "name": "Barcelona Copiapó",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/23585.png",
+        "country": {
+          "code": "CL",
+          "name": "Chile"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 25555,
+        "name": "Barcelona Atlético",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/25555.png",
+        "country": {
+          "code": "DO",
+          "name": "Dominican-Republic"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "GlR4VY35"
+          ]
+        },
+        "id": 25961,
+        "name": "Barcelona RJ",
+        "flashId": "GlR4VY35",
+        "logoUrl": "https://sstats.net/assets/logos/25961.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      }
+    ],
+    "TotalCount": 13,
+    "traceId": "00-025f73356f51c6a5e3fc93b8c33bb9ad-fd771bf5a1c6d07b-02"
+  }
+}

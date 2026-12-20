@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=minteh&limit=50",
+    "fetchedAt": "2026-12-20T01:21:19.426Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 79,
+          "id": "gambia",
+          "name": "Gambia",
+          "abbr2": "GM",
+          "abbr3": "GAM"
+        },
+        "id": "0Kp8MqA5",
+        "slug": "minteh-yankuba",
+        "name": "Yankuba Minteh",
+        "shortName": "Minteh Y.",
+        "countryId": 79,
+        "role": "Forward",
+        "createdAt": "2026-09-28T00:35:37.8678893+03:00",
+        "lastUpdateAt": "2026-11-22T17:34:54.5493194+03:00",
+        "currentMarketValue": "€43.4m",
+        "birthdate": "2004-07-22",
+        "photoUrl": "E7qxDJzB-URDj871t.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "2XrRecc3",
+        "profileUpdatedAt": "2026-11-22T17:34:54.5493194+03:00"
+      },
+      {
+        "country": {
+          "num": 182,
+          "id": "switzerland",
+          "name": "Switzerland",
+          "abbr2": "ch",
+          "abbr3": "SUI"
+        },
+        "id": "pGnVTOti",
+        "slug": "minteh-modou",
+        "name": "Modou Minteh",
+        "shortName": "Minteh M.",
+        "countryId": 182,
+        "role": null,
+        "createdAt": "2026-10-05T14:35:51.410647+03:00",
+        "lastUpdateAt": "2026-10-13T15:14:58.5939228+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2006-11-04",
+        "photoUrl": "SdYvmNBr-KCvEoZGF.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-13T15:14:58.5939228+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3de767d649f93ca077a7648b562d35d4-459ea39f72423ea0-02"
+  }
+}

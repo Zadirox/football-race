@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=dorgu&limit=50",
+    "fetchedAt": "2026-12-20T01:21:09.965Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "GdlCXF65",
+        "slug": "dorgu-ifenna",
+        "name": "Ifenna Dorgu",
+        "shortName": "Dorgu I.",
+        "countryId": 63,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:21:43.8797119+03:00",
+        "lastUpdateAt": "2026-11-24T18:30:41.9956267+03:00",
+        "currentMarketValue": "€246k",
+        "birthdate": "2006-08-23",
+        "photoUrl": "UDl37jDa-hAKSZNBh.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "AB8XRSBQ",
+        "profileUpdatedAt": "2026-11-24T18:30:41.9956267+03:00"
+      },
+      {
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "id": "p4WPSMoC",
+        "slug": "kodorgu-seymen",
+        "name": "Seymen Kodorgu",
+        "shortName": "Kodorgu S.",
+        "countryId": 191,
+        "role": "Player",
+        "createdAt": "2026-10-04T11:50:47.4961224+03:00",
+        "lastUpdateAt": "2026-10-04T11:54:27.7400934+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": "2027-06-30",
+        "gender": null,
+        "currentTeamId": "IsHutMKl",
+        "profileUpdatedAt": "2026-10-04T11:54:27.7400934+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "Sf4eaXAH",
+        "slug": "dorgu-patrick",
+        "name": "Patrick Dorgu",
+        "shortName": "Dorgu P.",
+        "countryId": 63,
+        "role": "Defender",
+        "createdAt": "2026-09-27T15:50:48.0715853+03:00",
+        "lastUpdateAt": "2026-11-25T08:40:03.1198752+03:00",
+        "currentMarketValue": "€34.7m",
+        "birthdate": "2004-10-26",
+        "photoUrl": "zDUrIIFG-2JSYbKKF.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-25T08:40:03.1198752+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-9741855cb521f6d42e3d22faecf731c2-450bbad36ed387b5-02"
+  }
+}

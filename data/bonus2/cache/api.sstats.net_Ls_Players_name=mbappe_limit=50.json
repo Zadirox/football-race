@@ -1,0 +1,183 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=mbappe&limit=50",
+    "fetchedAt": "2026-12-20T01:23:59.084Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "country": {
+          "num": 46,
+          "id": "cameroon",
+          "name": "Cameroon",
+          "abbr2": "cm",
+          "abbr3": "CMR"
+        },
+        "id": "0ENJNA87",
+        "slug": "mbappe-yves",
+        "name": "Yves Mbappe",
+        "shortName": "Mbappe Y.",
+        "countryId": 46,
+        "role": "Player",
+        "createdAt": "2026-09-28T07:02:07.1231128+03:00",
+        "lastUpdateAt": "2026-10-22T07:13:36.808782+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "xzuSCh18",
+        "profileUpdatedAt": "2026-10-22T07:13:36.808782+03:00"
+      },
+      {
+        "country": {
+          "num": 46,
+          "id": "cameroon",
+          "name": "Cameroon",
+          "abbr2": "cm",
+          "abbr3": "CMR"
+        },
+        "id": "613Hom1N",
+        "slug": "mbappe-kouam-dylan",
+        "name": "Dylan Mbappe Kouam",
+        "shortName": "Mbappe Kouam D.",
+        "countryId": 46,
+        "role": "Player",
+        "createdAt": "2026-09-28T07:19:46.9865835+03:00",
+        "lastUpdateAt": "2026-09-28T07:27:55.7080882+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "Y1bbY8ip",
+        "profileUpdatedAt": "2026-09-28T07:27:55.7080882+03:00"
+      },
+      {
+        "country": {
+          "num": 46,
+          "id": "cameroon",
+          "name": "Cameroon",
+          "abbr2": "cm",
+          "abbr3": "CMR"
+        },
+        "id": "6gPMLhtA",
+        "slug": "djemba-mbappe-yvan",
+        "name": "Yvan Djemba Mbappe",
+        "shortName": "Djemba Mbappe Y.",
+        "countryId": 46,
+        "role": null,
+        "createdAt": "2026-10-05T12:54:19.9288879+03:00",
+        "lastUpdateAt": "2026-10-13T17:54:56.1997129+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2005-04-14",
+        "photoUrl": "U1rzFuEa-vVfHcBCL.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-13T17:54:56.1997129+03:00"
+      },
+      {
+        "country": {
+          "num": 46,
+          "id": "cameroon",
+          "name": "Cameroon",
+          "abbr2": "cm",
+          "abbr3": "CMR"
+        },
+        "id": "EgcCTNrH",
+        "slug": "mbappe-raissa",
+        "name": "Raissa Nelly Mbappe Etoundi",
+        "shortName": "Mbappe Etoundi R. N.",
+        "countryId": 46,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:28:12.7829241+03:00",
+        "lastUpdateAt": "2026-11-27T09:57:17.961403+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1993-10-04",
+        "photoUrl": "vFAWxAxS-nahXZN8d.png",
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": "lORPcDNb",
+        "profileUpdatedAt": "2026-11-27T09:57:17.961403+03:00"
+      },
+      {
+        "country": {
+          "num": 46,
+          "id": "cameroon",
+          "name": "Cameroon",
+          "abbr2": "cm",
+          "abbr3": "CMR"
+        },
+        "id": "f7PoZjm4",
+        "slug": "mbappe-muller",
+        "name": "Muller Mbappe",
+        "shortName": "Mbappe M.",
+        "countryId": 46,
+        "role": "Forward",
+        "createdAt": "2026-10-08T10:04:19.6246476+03:00",
+        "lastUpdateAt": "2026-10-08T10:04:23.6300987+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2000-04-30",
+        "photoUrl": "vTLmQbYg-jDALkSWj.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "ERjLSiWD",
+        "profileUpdatedAt": "2026-10-08T10:04:23.6300987+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "OADlCrGQ",
+        "slug": "mbappe-ethan",
+        "name": "Ethan Mbappe",
+        "shortName": "Mbappe E.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:22:34.7965396+03:00",
+        "lastUpdateAt": "2026-11-25T21:37:57.1277305+03:00",
+        "currentMarketValue": "€7.6m",
+        "birthdate": "2006-12-29",
+        "photoUrl": "ImKqRXCr-fL5yo96q.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "pfDZL71o",
+        "profileUpdatedAt": "2026-11-25T21:37:57.1277305+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "Wn6E2SED",
+        "slug": "mbappe-kylian",
+        "name": "Kylian Mbappe",
+        "shortName": "Mbappe K.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:30:21.0371837+03:00",
+        "lastUpdateAt": "2026-11-24T14:17:26.729689+03:00",
+        "currentMarketValue": "€218.4m",
+        "birthdate": "1998-12-20",
+        "photoUrl": "W6bb7hg5-f99eqBWC.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "W8mj7MDD",
+        "profileUpdatedAt": "2026-11-24T14:17:26.729689+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3093f289866d2108452f71a84ff20ba0-69b51a860f374bbb-02"
+  }
+}

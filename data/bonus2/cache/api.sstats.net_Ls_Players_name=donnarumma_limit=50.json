@@ -1,0 +1,183 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=donnarumma&limit=50",
+    "fetchedAt": "2026-12-20T01:25:47.767Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "2TPvugBU",
+        "slug": "donnarumma-alessio",
+        "name": "Alessio Donnarumma",
+        "shortName": "Donnarumma A.",
+        "countryId": 98,
+        "role": "Midfielder",
+        "createdAt": "2026-10-04T17:11:45.5446067+03:00",
+        "lastUpdateAt": "2026-10-10T22:51:11.5744253+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-02-16",
+        "photoUrl": "02dRvkil-zV1H0IC4.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "2BEpbOvL",
+        "profileUpdatedAt": "2026-10-04T17:15:22.5536395+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "OWtrCxbd",
+        "slug": "donnarumma-mario",
+        "name": "Mario Donnarumma",
+        "shortName": "Donnarumma M.",
+        "countryId": 98,
+        "role": "Forward",
+        "createdAt": "2026-10-06T01:11:04.8203749+03:00",
+        "lastUpdateAt": "2026-10-06T01:20:03.4046623+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2006-04-10",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "p0HbUOCH",
+        "profileUpdatedAt": "2026-10-06T01:20:03.4046623+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "rB9W6QrM",
+        "slug": "donnarumma-alfredo",
+        "name": "Alfredo Donnarumma",
+        "shortName": "Donnarumma A.",
+        "countryId": 98,
+        "role": "Forward",
+        "createdAt": "2026-09-29T22:53:47.956784+03:00",
+        "lastUpdateAt": "2026-09-29T23:28:54.5662465+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1990-11-30",
+        "photoUrl": "C8vgacAr-drLo9p88.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "zVUNUKkf",
+        "profileUpdatedAt": "2026-09-29T23:28:54.5662465+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "tnsZtqGu",
+        "slug": "donnarumma-daniele",
+        "name": "Daniele Donnarumma",
+        "shortName": "Donnarumma D.",
+        "countryId": 98,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:15:16.3446644+03:00",
+        "lastUpdateAt": "2026-11-25T00:59:15.0778207+03:00",
+        "currentMarketValue": "€304k",
+        "birthdate": "1992-04-12",
+        "photoUrl": "rN3r7Lil-A1VwdKIu.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "4rwnnbnB",
+        "profileUpdatedAt": "2026-11-25T00:59:15.0778207+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "trLsHZEl",
+        "slug": "donnarumma-gennaro",
+        "name": "Gennaro Donnarumma",
+        "shortName": "Donnarumma G.",
+        "countryId": 98,
+        "role": "Defender",
+        "createdAt": "2026-09-28T14:23:06.9764295+03:00",
+        "lastUpdateAt": "2026-10-15T02:34:52.9822161+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-07-01",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "6TXIOAh2",
+        "profileUpdatedAt": "2026-09-28T21:28:02.2050858+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "WScbdXmL",
+        "slug": "donnarumma-gianluigi",
+        "name": "Gianluigi Donnarumma",
+        "shortName": "Donnarumma G.",
+        "countryId": 98,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-28T02:01:50.2928545+03:00",
+        "lastUpdateAt": "2026-11-22T08:58:57.7225114+03:00",
+        "currentMarketValue": "€44.0m",
+        "birthdate": "1999-02-25",
+        "photoUrl": "dhfT04Wg-fNSoLjEn.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-22T08:58:57.7225114+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "zZcNEj5Q",
+        "slug": "donnarumma-antonio",
+        "name": "Antonio Donnarumma",
+        "shortName": "Donnarumma A.",
+        "countryId": 98,
+        "role": null,
+        "createdAt": "2026-09-28T00:10:37.3306528+03:00",
+        "lastUpdateAt": "2026-10-23T19:00:57.5864121+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1990-07-07",
+        "photoUrl": "S03hVEyB-IifCUhv3.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-23T19:00:57.5864121+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-523770d4ae99b3cf269caed5ae951107-e93038082f8fc947-02"
+  }
+}

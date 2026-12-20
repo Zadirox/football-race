@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=gakpo&limit=50",
+    "fetchedAt": "2026-12-20T01:20:21.522Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "pWyuBud0",
+        "slug": "gakpo-cody",
+        "name": "Cody Gakpo",
+        "shortName": "Gakpo C.",
+        "countryId": 139,
+        "role": "Forward",
+        "createdAt": "2026-09-27T12:53:51.8648043+03:00",
+        "lastUpdateAt": "2026-11-28T04:20:52.1825589+03:00",
+        "currentMarketValue": "€60.4m",
+        "birthdate": "1999-05-07",
+        "photoUrl": "WpHDXCDa-UV1kxwr7.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "lId4TMwf",
+        "profileUpdatedAt": "2026-11-28T04:20:52.1825589+03:00"
+      },
+      {
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "id": "URCQyZ2t",
+        "slug": "gakpo-joel",
+        "name": "Joel Gakpo",
+        "shortName": "Gakpo J.",
+        "countryId": 82,
+        "role": "Forward",
+        "createdAt": "2026-10-02T06:59:39.3893493+03:00",
+        "lastUpdateAt": "2026-12-11T00:58:37.0228611+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2006-07-25",
+        "photoUrl": null,
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "0ziZIiO5",
+        "profileUpdatedAt": "2026-12-11T00:58:37.0228611+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-9d4058f7dea82f0cbeb29a98ef8d33c0-c7c360da8d17c41b-02"
+  }
+}

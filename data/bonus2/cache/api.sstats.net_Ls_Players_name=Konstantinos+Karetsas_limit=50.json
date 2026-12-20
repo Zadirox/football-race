@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Konstantinos+Karetsas&limit=50",
+    "fetchedAt": "2026-12-20T01:28:27.434Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "EBMZbxBK",
+        "slug": "karetsas-konstantinos",
+        "name": "Konstantinos Karetsas",
+        "shortName": "Karetsas K.",
+        "countryId": 83,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:05:57.3805288+03:00",
+        "lastUpdateAt": "2026-11-25T04:55:15.3667178+03:00",
+        "currentMarketValue": "€34.7m",
+        "birthdate": "2007-11-19",
+        "photoUrl": "pItnfrGG-QmMCAtJa.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "nP1i5US1",
+        "profileUpdatedAt": "2026-11-25T04:55:15.3667178+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-44bfcb615875a46e0ea6fbefc7073ef4-f81f21d488bc8d0e-02"
+  }
+}

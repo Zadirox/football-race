@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Josko+Gvardiol&limit=50",
+    "fetchedAt": "2026-12-20T01:30:16.563Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "86K1f1fd",
+        "slug": "gvardiol-josko",
+        "name": "Josko Gvardiol",
+        "shortName": "Gvardiol J.",
+        "countryId": 59,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:29.9508578+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:27.5581373+03:00",
+        "currentMarketValue": "€69.5m",
+        "birthdate": "2002-01-23",
+        "photoUrl": "feW9cJjl-KnTRQEAS.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-24T22:13:27.5581373+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-389a2a0c987333320183b2434bd3f201-9710d68d79bd12b6-02"
+  }
+}

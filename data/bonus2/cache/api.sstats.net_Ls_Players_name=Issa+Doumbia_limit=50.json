@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Issa+Doumbia&limit=50",
+    "fetchedAt": "2026-12-20T01:33:26.327Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 58,
+          "id": "ivory-coast",
+          "name": "Ivory Coast",
+          "abbr2": "ci",
+          "abbr3": "IVO"
+        },
+        "id": "0vWUtgVS",
+        "slug": "doumbia-idrissa",
+        "name": "Idrissa Doumbia",
+        "shortName": "Doumbia I.",
+        "countryId": 58,
+        "role": "Midfielder",
+        "createdAt": "2026-09-28T03:59:52.4729979+03:00",
+        "lastUpdateAt": "2026-09-28T04:03:06.556885+03:00",
+        "currentMarketValue": "€1.4m",
+        "birthdate": "1998-04-14",
+        "photoUrl": "d0A53dg5-4CQh5TNS.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "SvESL5I7",
+        "profileUpdatedAt": "2026-09-28T04:03:06.556885+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "dfIWSyf9",
+        "slug": "doumbia-issa",
+        "name": "Issa Doumbia",
+        "shortName": "Doumbia I.",
+        "countryId": 98,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:09:16.5312893+03:00",
+        "lastUpdateAt": "2026-11-28T02:51:19.8437885+03:00",
+        "currentMarketValue": "€19.3m",
+        "birthdate": "2003-10-16",
+        "photoUrl": "nutxvxf5-QF0s4neT.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "tljXuHBC",
+        "profileUpdatedAt": "2026-11-28T02:51:19.8437885+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a6af22ad0b7f45541c9218da6ecc3868-9735b24c0aeaa0b2-02"
+  }
+}

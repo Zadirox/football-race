@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=WvJrjFVN&limit=1000",
+    "fetchedAt": "2026-12-20T01:10:34.635Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "UTpJOOhf",
+        "slug": "jesus-jorge",
+        "name": "Jorge Jesus",
+        "shortName": "Jesus J.",
+        "countryId": 155,
+        "role": "Coach",
+        "createdAt": "2026-09-27T22:08:32.7492922+03:00",
+        "lastUpdateAt": "2026-11-23T11:01:39.1033415+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1954-07-24",
+        "photoUrl": "MghyQle5-v70rioDH.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "WvJrjFVN",
+        "profileUpdatedAt": "2026-11-23T11:01:39.1033415+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-33a8776a5da93ec3eb81552a0ef3c342-54b8118c5a3c196e-02"
+  }
+}

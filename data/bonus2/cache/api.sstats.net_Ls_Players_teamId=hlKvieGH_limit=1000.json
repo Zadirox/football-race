@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=hlKvieGH&limit=1000",
+    "fetchedAt": "2026-12-20T01:09:31.594Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "phNfFF8I",
+        "slug": "mancini-roberto",
+        "name": "Roberto Mancini",
+        "shortName": "Mancini R.",
+        "countryId": 98,
+        "role": "Coach",
+        "createdAt": "2026-09-28T05:20:52.5657748+03:00",
+        "lastUpdateAt": "2026-11-21T18:00:56.1091291+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1964-11-27",
+        "photoUrl": "YwuGNOBr-K6V1ljpg.png",
+        "contractExpires": "2028-06-30",
+        "gender": null,
+        "currentTeamId": "hlKvieGH",
+        "profileUpdatedAt": "2026-11-21T18:00:56.1091291+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f15e469ef8a483876528253f139ccc15-f7c4218d2bc6a7ef-02"
+  }
+}

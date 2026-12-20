@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Oscar+Bobb&limit=50",
+    "fetchedAt": "2026-12-20T01:35:23.340Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "GzxuaXeQ",
+        "slug": "bobb-oscar",
+        "name": "Oscar Bobb",
+        "shortName": "Bobb O.",
+        "countryId": 145,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T17:52:29.2820005+03:00",
+        "lastUpdateAt": "2026-11-28T07:10:10.8830787+03:00",
+        "currentMarketValue": "€27.8m",
+        "birthdate": "2003-07-12",
+        "photoUrl": "Gb42S8ZA-hxZupcUi.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "69ZiU2Om",
+        "profileUpdatedAt": "2026-11-28T07:10:10.8830787+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b818db93f12f8210b37731699264db38-2e7ef1f15850654d-02"
+  }
+}

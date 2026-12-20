@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Petar+Sucic&limit=50",
+    "fetchedAt": "2026-12-20T01:30:27.787Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "dMS6iFY2",
+        "slug": "sucic-petar",
+        "name": "Petar Sucic",
+        "shortName": "Sucic P.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:29.8367596+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:34.20501+03:00",
+        "currentMarketValue": "€39.1m",
+        "birthdate": "2003-10-25",
+        "photoUrl": "AmbrrKzB-YTBmUCSq.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "Iw7eKK25",
+        "profileUpdatedAt": "2026-11-24T22:13:34.20501+03:00"
+      },
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "x4fCRABM",
+        "slug": "sucic-petar",
+        "name": "Petar Sucic",
+        "shortName": "Sucic P.",
+        "countryId": 59,
+        "role": null,
+        "createdAt": "2026-10-07T20:43:59.7588122+03:00",
+        "lastUpdateAt": "2026-10-07T20:45:50.0925587+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-11-10",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-07T20:45:50.0925587+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-96b13c9fc2b1574b78cc78c0acd3fd20-e6d04fff6494f592-02"
+  }
+}

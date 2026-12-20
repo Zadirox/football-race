@@ -1,0 +1,206 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Lille",
+    "fetchedAt": "2026-12-20T01:08:34.764Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 13,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "pfDZL71o"
+          ],
+          "pari": [
+            "471749"
+          ]
+        },
+        "id": 79,
+        "name": "Lille",
+        "flashId": "pfDZL71o",
+        "logoUrl": "https://sstats.net/assets/logos/79.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "xYWBZlwN"
+          ],
+          "pari": [
+            "444189"
+          ]
+        },
+        "id": 321,
+        "name": "Lillestrom",
+        "flashId": "xYWBZlwN",
+        "logoUrl": "https://sstats.net/assets/logos/321.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "4IXiwNca"
+          ],
+          "pari": [
+            "493108"
+          ]
+        },
+        "id": 1678,
+        "name": "Lille W",
+        "flashId": "4IXiwNca",
+        "logoUrl": "https://sstats.net/assets/logos/1678.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "nFX2h8vD"
+          ]
+        },
+        "id": 5734,
+        "name": "Lille",
+        "flashId": "nFX2h8vD",
+        "logoUrl": "https://sstats.net/assets/logos/5734.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "WQ08VNKd"
+          ]
+        },
+        "id": 7908,
+        "name": "Lille U19",
+        "flashId": "WQ08VNKd",
+        "logoUrl": "https://sstats.net/assets/logos/7908.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "xllbgSfe"
+          ]
+        },
+        "id": 9234,
+        "name": "Lille II",
+        "flashId": "xllbgSfe",
+        "logoUrl": "https://sstats.net/assets/logos/9234.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 13652,
+        "name": "Lille Sud",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/13652.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 13653,
+        "name": "Lillebonne",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/13653.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 14306,
+        "name": "Lilleküla Retro",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/14306.png",
+        "country": {
+          "code": "EE",
+          "name": "Estonia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "fFgtNr7f"
+          ],
+          "pari": [
+            "484573"
+          ]
+        },
+        "id": 16207,
+        "name": "Lillestrøm II",
+        "flashId": "fFgtNr7f",
+        "logoUrl": "https://sstats.net/assets/logos/16207.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "rNUNgbJC"
+          ]
+        },
+        "id": 16559,
+        "name": "Lillestrøm U19",
+        "flashId": "rNUNgbJC",
+        "logoUrl": "https://sstats.net/assets/logos/16559.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "O6uozxpI"
+          ]
+        },
+        "id": 18437,
+        "name": "Lillehammer",
+        "flashId": "O6uozxpI",
+        "logoUrl": "https://sstats.net/assets/logos/18437.png",
+        "country": {
+          "code": "NO",
+          "name": "Norway"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 19535,
+        "name": "Sparta Lille",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/19535.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      }
+    ],
+    "TotalCount": 13,
+    "traceId": "00-b52b109915008ceda113d466d1e618e8-07282dddbe38311c-02"
+  }
+}

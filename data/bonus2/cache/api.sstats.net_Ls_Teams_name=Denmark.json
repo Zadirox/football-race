@@ -1,0 +1,318 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Denmark",
+    "fetchedAt": "2026-12-20T01:10:37.437Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 14,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "21"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "0KUdxQVi",
+        "shortName": null,
+        "abbreviation": "DEN",
+        "logoUrl": "Kr5J1L96-2kmuAQ93.png",
+        "updated": "2026-12-07T21:36:18.2125772+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "dd0930c6-023e-11ee-aee6-a0313308fc1d",
+        "id": "denmark/0KUdxQVi",
+        "slug": "denmark",
+        "name": "Denmark"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "8dpAe06B",
+        "shortName": null,
+        "abbreviation": "DEN",
+        "logoUrl": "O6MH1aWH-zclHTua1.png",
+        "updated": "2026-12-18T12:36:23.5619899+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2ade68df-809d-11f0-982a-3cecef730a49",
+        "id": "denmark/8dpAe06B",
+        "slug": "denmark",
+        "name": "Denmark U17 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "8xF3M9fi",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "AJTh6S76-6DlpVm3I.png",
+        "updated": "2025-10-18T23:44:13.1410617+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "43b7e36a-80a1-11f0-982a-3cecef730a49",
+        "id": "denmark/8xF3M9fi",
+        "slug": "denmark",
+        "name": "Denmark U16"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "17948"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "b1yXMnzD",
+        "shortName": null,
+        "abbreviation": "DEN",
+        "logoUrl": "YLX4wIU0-bNkQa7vS.png",
+        "updated": "2026-12-16T14:37:54.1555626+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0da6dded-805b-11f0-982a-3cecef730a49",
+        "id": "denmark/b1yXMnzD",
+        "slug": "denmark",
+        "name": "Denmark U17"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "EZp6dti5",
+        "shortName": null,
+        "abbreviation": "DEN",
+        "logoUrl": "lQZcr57k-AFQTIOpq.png",
+        "updated": "2026-12-18T13:22:10.6210671+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "10259d77-809d-11f0-982a-3cecef730a49",
+        "id": "denmark/EZp6dti5",
+        "slug": "denmark",
+        "name": "Denmark U19 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27098"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "fyIPjTo3",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "6c5D4PVH-Gv4YpPqr.png",
+        "updated": "2025-10-19T01:43:52.4003369+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "44529dd5-80b1-11f0-982a-3cecef730a49",
+        "id": "denmark/fyIPjTo3",
+        "slug": "denmark",
+        "name": "Denmark U23 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8189"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "IFJp32Gm",
+        "shortName": null,
+        "abbreviation": "DEN",
+        "logoUrl": "SAL24Tme-nNjPuXU5.png",
+        "updated": "2026-11-20T07:50:43.9371487+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "a6043045-805a-11f0-982a-3cecef730a49",
+        "id": "denmark/IFJp32Gm",
+        "slug": "denmark",
+        "name": "Denmark U21"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "MalEfKLH",
+        "shortName": null,
+        "abbreviation": "DEN",
+        "logoUrl": "Y3WwcacM-fHPysfqn.png",
+        "updated": "2026-10-17T03:06:17.5315714+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "79942f88-1514-11f1-9833-3cecef730a49",
+        "id": "denmark/MalEfKLH",
+        "slug": "denmark",
+        "name": "Denmark Ol."
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "QVV4GL57",
+        "shortName": null,
+        "abbreviation": "DEN",
+        "logoUrl": "K4dMCgFa-6shff4J2.png",
+        "updated": "2026-10-02T02:08:13.0719742+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "99e473e3-80af-11f0-982a-3cecef730a49",
+        "id": "denmark/QVV4GL57",
+        "slug": "denmark",
+        "name": "Denmark U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "rwvf9GX5",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "zTRrsuyB-xAKDhGoi.png",
+        "updated": "2026-03-01T05:28:22.4364435+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "50ce5f25-1516-11f1-9833-3cecef730a49",
+        "id": "denmark/rwvf9GX5",
+        "slug": "denmark",
+        "name": "Denmark U23"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1779"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "W0rDArJ8",
+        "shortName": null,
+        "abbreviation": "DEN",
+        "logoUrl": "Y9oxss7k-8Q45Qxt1.png",
+        "updated": "2026-12-14T12:58:15.6603934+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "10adc588-1a0d-11ee-b461-bf26d837e884",
+        "id": "denmark/W0rDArJ8",
+        "slug": "denmark",
+        "name": "Denmark W"
+      },
+      {
+        "mappings": {
+          "pari": [
+            "503464"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "xC8VvRf5",
+        "shortName": null,
+        "abbreviation": "DEN",
+        "logoUrl": "zNcNNNCN-04cDYUuT.png",
+        "updated": "2026-12-16T20:00:56.5149537+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "e7571f7f-805a-11f0-982a-3cecef730a49",
+        "id": "denmark/xC8VvRf5",
+        "slug": "denmark",
+        "name": "Denmark U19"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "YqyBulgB",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "WMjY7Wne-KMP0Jj46.png",
+        "updated": "2025-11-05T03:15:07.2001783+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "17e0d046-80a1-11f0-982a-3cecef730a49",
+        "id": "denmark/YqyBulgB",
+        "slug": "denmark",
+        "name": "Denmark U18"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "zZgYVwFU",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "2ozr1MWH-MV7WWIik.png",
+        "updated": "2025-10-19T01:43:27.8141691+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "1e1fce7f-80b1-11f0-982a-3cecef730a49",
+        "id": "denmark/zZgYVwFU",
+        "slug": "denmark",
+        "name": "Denmark U16 W"
+      }
+    ],
+    "traceId": "00-1177c90e8b5d59646ab73c0d15053ef7-ad955af8026a7330-02"
+  }
+}

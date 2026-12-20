@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Lee+Kang-in&limit=50",
+    "fetchedAt": "2026-12-20T01:21:40.712Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-c30c7a9b071aa25e5b5442b59d0a1cd2-776dd56b27f7cbc0-02"
+  }
+}

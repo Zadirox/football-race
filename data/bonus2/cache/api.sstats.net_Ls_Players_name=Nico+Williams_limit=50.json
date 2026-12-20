@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Nico+Williams&limit=50",
+    "fetchedAt": "2026-12-20T01:29:16.797Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "Cp7lcVjJ",
+        "slug": "williams-nico",
+        "name": "Nico Williams",
+        "shortName": "Williams N.",
+        "countryId": 176,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:18:35.805878+03:00",
+        "lastUpdateAt": "2026-11-24T21:55:10.6642949+03:00",
+        "currentMarketValue": "€40.3m",
+        "birthdate": "2002-07-12",
+        "photoUrl": "jLEssnCr-x8J6LGji.png",
+        "contractExpires": "2035-06-30",
+        "gender": 1,
+        "currentTeamId": "IP5zl0cJ",
+        "profileUpdatedAt": "2026-11-24T21:55:10.6642949+03:00"
+      },
+      {
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "id": "vmLWGw6f",
+        "slug": "williams-nico",
+        "name": "Nico Williams",
+        "shortName": "Williams N.",
+        "countryId": 200,
+        "role": "Midfielder",
+        "createdAt": "2026-10-07T06:58:20.4358576+03:00",
+        "lastUpdateAt": "2026-10-07T07:01:57.5683292+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-07-28",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "0pUUkekP",
+        "profileUpdatedAt": "2026-10-07T07:01:57.5683292+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f723a6b2158074c2d95048869fdaba06-f0593759765303ed-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Anthony+Gordon&limit=50",
+    "fetchedAt": "2026-12-20T01:29:54.898Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "EFo95m2P",
+        "slug": "gordon-anthony",
+        "name": "Anthony Gordon",
+        "shortName": "Gordon A.",
+        "countryId": 198,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:18:35.805878+03:00",
+        "lastUpdateAt": "2026-11-24T21:55:07.5751464+03:00",
+        "currentMarketValue": "€79.4m",
+        "birthdate": "2001-02-24",
+        "photoUrl": "2ebQOYcM-tnqy73gQ.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "SKbpVP5K",
+        "profileUpdatedAt": "2026-11-24T21:55:07.5751464+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-827e71cc3f02e2b503339fc4cae96ffa-05edb54a082fdf06-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Yeremy+Pino&limit=50",
+    "fetchedAt": "2026-12-20T01:34:22.972Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "8fnHDvMe",
+        "slug": "santos-yeremi",
+        "name": "Yeremy Pino",
+        "shortName": "Pino Y.",
+        "countryId": 176,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:54.0759786+03:00",
+        "currentMarketValue": "€29.8m",
+        "birthdate": "2002-10-20",
+        "photoUrl": "MiBlYog5-8nKxKa2G.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "AovF1Mia",
+        "profileUpdatedAt": "2026-11-24T21:54:54.0759786+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-2f8ceae8dea618eeef1fec06f7814ba4-773952829e5b843c-02"
+  }
+}

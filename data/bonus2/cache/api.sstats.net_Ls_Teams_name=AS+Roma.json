@@ -1,0 +1,116 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=AS+Roma",
+    "fetchedAt": "2026-12-20T01:08:30.376Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "1892"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "fVWuplx1",
+        "shortName": null,
+        "abbreviation": "ROM",
+        "logoUrl": "zF99BVme-WfK67WWe.png",
+        "updated": "2026-12-19T15:19:01.6985997+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "17dabfba-0224-11ee-a159-d8cb8ac15be9",
+        "id": "as-roma/fVWuplx1",
+        "slug": "as-roma",
+        "name": "AS Roma W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "24739"
+          ],
+          "pari": [
+            "422345"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "YF6nYqJ7",
+        "shortName": null,
+        "abbreviation": "ROM",
+        "logoUrl": "fDsvLvBN-fXL28CHk.png",
+        "updated": "2026-12-17T17:12:22.7532381+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "9c1f0e08-5b3c-11ef-b46c-e4ebe9c41ab3",
+        "id": "as-roma/YF6nYqJ7",
+        "slug": "as-roma",
+        "name": "AS Roma U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7966"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "YsqSnb1K",
+        "shortName": null,
+        "abbreviation": "ROM",
+        "logoUrl": "W6Ayws7k-fXL28CHk.png",
+        "updated": "2026-12-14T15:24:57.4897733+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "5dc90291-0222-11ee-a159-d8cb8ac15be9",
+        "id": "as-roma/YsqSnb1K",
+        "slug": "as-roma",
+        "name": "AS Roma U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "497"
+          ],
+          "pari": [
+            "443109"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "zVqqL0ma",
+        "shortName": null,
+        "abbreviation": "ROM",
+        "logoUrl": "QPgsexZA-GtNb9h2q.png",
+        "updated": "2026-12-20T00:43:03.1053416+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "a92eedda-0221-11ee-a159-d8cb8ac15be9",
+        "id": "as-roma/zVqqL0ma",
+        "slug": "as-roma",
+        "name": "AS Roma"
+      }
+    ],
+    "traceId": "00-8bc8d5d9610508d07b1fb535665ddd23-a4f183dace155930-02"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Kostas+Tsimikas&limit=50",
+    "fetchedAt": "2026-12-20T01:20:26.607Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-a198f71fa9e539362ac933ba94929bd2-c7d88354f3fa855d-02"
+  }
+}

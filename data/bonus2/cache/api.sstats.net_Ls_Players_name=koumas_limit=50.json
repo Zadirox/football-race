@@ -1,0 +1,135 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=koumas&limit=50",
+    "fetchedAt": "2026-12-20T01:33:18.073Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 5,
+    "data": [
+      {
+        "country": {
+          "num": 61,
+          "id": "cyprus",
+          "name": "Cyprus",
+          "abbr2": "cy",
+          "abbr3": "CYP"
+        },
+        "id": "2BUO2gr7",
+        "slug": "koukoumas-chrysostomos",
+        "name": "Chrysostomos Koukoumas",
+        "shortName": "Koukoumas C.",
+        "countryId": 61,
+        "role": null,
+        "createdAt": "2026-10-15T02:48:44.8627059+03:00",
+        "lastUpdateAt": "2026-10-15T02:51:38.9911246+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-02-09",
+        "photoUrl": null,
+        "contractExpires": "2027-05-31",
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-15T02:51:38.9911246+03:00"
+      },
+      {
+        "country": {
+          "num": 74,
+          "id": "ethiopia",
+          "name": "Ethiopia",
+          "abbr2": "ET",
+          "abbr3": "ETH"
+        },
+        "id": "A5KblMb5",
+        "slug": "skoumas-christos",
+        "name": "Christos Skoumas",
+        "shortName": "Skoumas C.",
+        "countryId": 74,
+        "role": "Player",
+        "createdAt": "2026-09-28T08:12:18.6060022+03:00",
+        "lastUpdateAt": "2026-09-28T08:19:46.2121053+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "zqa9ZINp",
+        "profileUpdatedAt": "2026-09-28T08:19:46.2121053+03:00"
+      },
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "MDHKl4LO",
+        "slug": "koumas-lewis",
+        "name": "Lewis Koumas",
+        "shortName": "Koumas L.",
+        "countryId": 207,
+        "role": "Forward",
+        "createdAt": "2026-09-27T12:53:50.7636135+03:00",
+        "lastUpdateAt": "2026-11-28T04:37:44.719467+03:00",
+        "currentMarketValue": "€3.7m",
+        "birthdate": "2005-09-19",
+        "photoUrl": "W8BCVkAr-hx7EBBjF.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "lId4TMwf",
+        "profileUpdatedAt": "2026-11-28T04:37:44.719467+03:00"
+      },
+      {
+        "country": {
+          "num": 61,
+          "id": "cyprus",
+          "name": "Cyprus",
+          "abbr2": "cy",
+          "abbr3": "CYP"
+        },
+        "id": "remxGMbi",
+        "slug": "koumasis-zanettos",
+        "name": "Zanettos Koumasis",
+        "shortName": "Koumasis Z.",
+        "countryId": 61,
+        "role": "Midfielder",
+        "createdAt": "2026-10-09T19:40:31.3380635+03:00",
+        "lastUpdateAt": "2026-10-09T19:53:48.8030659+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1992-11-21",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "EP6Bnk18",
+        "profileUpdatedAt": "2026-10-09T19:53:48.8030659+03:00"
+      },
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "rkNyrULe",
+        "slug": "koumas-jason",
+        "name": "Jason Koumas",
+        "shortName": "Koumas J.",
+        "countryId": 207,
+        "role": null,
+        "createdAt": "2026-10-18T14:10:33.1042355+03:00",
+        "lastUpdateAt": "2026-10-18T14:28:06.4065521+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1979-09-25",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-18T14:28:06.4065521+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-657fd17218cd19c8c51a4c8bdb799c3b-39cbd0d78ebdaabf-02"
+  }
+}

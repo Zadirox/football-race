@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=bisseck&limit=50",
+    "fetchedAt": "2026-12-20T01:22:10.057Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "b3kUQZ4h",
+        "slug": "bisseck-yann-aurel",
+        "name": "Yann Bisseck",
+        "shortName": "Bisseck Y.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:58:59.3012035+03:00",
+        "lastUpdateAt": "2026-11-26T12:21:31.945153+03:00",
+        "currentMarketValue": "€47.5m",
+        "birthdate": "2000-11-29",
+        "photoUrl": "0EjSJWFG-MZT59ZED.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "Iw7eKK25",
+        "profileUpdatedAt": "2026-11-26T12:21:31.945153+03:00"
+      },
+      {
+        "country": {
+          "num": 46,
+          "id": "cameroon",
+          "name": "Cameroon",
+          "abbr2": "cm",
+          "abbr3": "CMR"
+        },
+        "id": "bHq3YtpK",
+        "slug": "bisseck-jean-baptiste",
+        "name": "Jean-Baptiste Bisseck",
+        "shortName": "Bisseck J.",
+        "countryId": 46,
+        "role": "Coach",
+        "createdAt": "2026-09-27T14:28:12.7829241+03:00",
+        "lastUpdateAt": "2026-10-28T09:41:03.2201833+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "GjLfzCAQ",
+        "profileUpdatedAt": "2026-10-28T09:41:03.2201833+03:00"
+      },
+      {
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "id": "trKD2cnA",
+        "slug": "bisseck-tyler",
+        "name": "Tyler Bisseck",
+        "shortName": "Bisseck T.",
+        "countryId": 200,
+        "role": null,
+        "createdAt": "2026-10-11T00:07:04.5964987+03:00",
+        "lastUpdateAt": "2026-10-12T08:04:49.252168+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2005-03-18",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-12T08:04:49.252168+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-52d89241547aee7ab6e4f4b0c7ed618c-ae3bbd7855e84cc4-02"
+  }
+}

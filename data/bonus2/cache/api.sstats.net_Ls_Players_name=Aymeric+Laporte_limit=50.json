@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Aymeric+Laporte&limit=50",
+    "fetchedAt": "2026-12-20T01:28:55.297Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "SYnaB65s",
+        "slug": "laporte-aymeric",
+        "name": "Aymeric Laporte",
+        "shortName": "Laporte A.",
+        "countryId": 176,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:55:06.2820874+03:00",
+        "currentMarketValue": "€8.1m",
+        "birthdate": "1994-05-27",
+        "photoUrl": "tzVg0CyB-CtdZBcFm.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "IP5zl0cJ",
+        "profileUpdatedAt": "2026-11-24T21:55:06.2820874+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-cbfae76238145b4e11cf9006e55b7804-5ace05e8f44d2754-02"
+  }
+}

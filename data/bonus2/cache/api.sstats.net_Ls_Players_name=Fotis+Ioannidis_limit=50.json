@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Fotis+Ioannidis&limit=50",
+    "fetchedAt": "2026-12-20T01:28:36.409Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "b1pVKpjM",
+        "slug": "ioannidis-fotis",
+        "name": "Fotis Ioannidis",
+        "shortName": "Ioannidis F.",
+        "countryId": 83,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:09:16.5312893+03:00",
+        "lastUpdateAt": "2026-11-28T02:52:27.0170344+03:00",
+        "currentMarketValue": "€15.7m",
+        "birthdate": "2000-01-10",
+        "photoUrl": "plTM8QeM-O2jh7WA4.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "tljXuHBC",
+        "profileUpdatedAt": "2026-11-28T02:52:27.0170344+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-12ee7e8fae11fa7a97c39dda98b8544a-343eb6224235579e-02"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Bayern+Munich",
+    "fetchedAt": "2026-12-20T01:07:22.455Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "vkjy3nF9"
+          ],
+          "pari": [
+            "413869"
+          ]
+        },
+        "id": 1860,
+        "name": "Bayern Munich W",
+        "flashId": "vkjy3nF9",
+        "logoUrl": "https://sstats.net/assets/logos/1860.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      }
+    ],
+    "TotalCount": 1,
+    "traceId": "00-a530e730fb91313c31992598158c8a57-ad3895162fbbeecd-02"
+  }
+}

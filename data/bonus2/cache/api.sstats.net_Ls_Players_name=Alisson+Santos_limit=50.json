@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Alisson+Santos&limit=50",
+    "fetchedAt": "2026-12-20T01:22:21.752Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "tYb4OysQ",
+        "slug": "alisson-santos",
+        "name": "Alisson Santos",
+        "shortName": "Alisson Santos",
+        "countryId": 39,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:06:15.6303364+03:00",
+        "lastUpdateAt": "2026-11-25T04:54:53.7744459+03:00",
+        "currentMarketValue": "€27.0m",
+        "birthdate": "2002-09-27",
+        "photoUrl": "fN4gnHh5-UgOqPei9.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "69Dxbc61",
+        "profileUpdatedAt": "2026-11-25T04:54:53.7744459+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-18cc4bb5afca3f5af068783c98532cc5-0d90cf4fa58756f3-02"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Belgium",
+    "fetchedAt": "2026-12-20T01:09:33.077Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 10,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "GbB957na"
+          ],
+          "pari": [
+            "459200"
+          ]
+        },
+        "id": 1,
+        "name": "Belgium",
+        "flashId": "GbB957na",
+        "logoUrl": "https://sstats.net/assets/logos/1.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "SvSUBuuf"
+          ]
+        },
+        "id": 1777,
+        "name": "Belgium W",
+        "flashId": "SvSUBuuf",
+        "logoUrl": "https://sstats.net/assets/logos/1777.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "U7UV0KFC"
+          ]
+        },
+        "id": 8183,
+        "name": "Belgium U21",
+        "flashId": "U7UV0KFC",
+        "logoUrl": "https://sstats.net/assets/logos/8183.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10327,
+        "name": "Belgium U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10327.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "4lNMUjDQ"
+          ]
+        },
+        "id": 17942,
+        "name": "Belgium U17",
+        "flashId": "4lNMUjDQ",
+        "logoUrl": "https://sstats.net/assets/logos/17942.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 21271,
+        "name": "Belgium U19 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/21271.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22425,
+        "name": "Belgium U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22425.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 23623,
+        "name": "Belgium U17 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/23623.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27081,
+        "name": "Belgium U16 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27081.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0jSNgOLT"
+          ]
+        },
+        "id": 27082,
+        "name": "Belgium U23 W",
+        "flashId": "0jSNgOLT",
+        "logoUrl": "https://sstats.net/assets/logos/27082.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      }
+    ],
+    "TotalCount": 10,
+    "traceId": "00-05602ba295954e4fb06fcd294981c9a8-645f883fc81b9c93-02"
+  }
+}

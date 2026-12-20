@@ -1,0 +1,413 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Italy",
+    "fetchedAt": "2026-12-20T01:09:28.716Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 18,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "12510"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "4nvad7Zn",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "O47rq8Qq-nZlXitYn.png",
+        "updated": "2026-12-16T14:37:54.0743262+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0783a22c-805b-11f0-982a-3cecef730a49",
+        "id": "italy/4nvad7Zn",
+        "slug": "italy",
+        "name": "Italy U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8201"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "8jmNWdEB",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "Y5U4m6A6-KfXjzrxU.png",
+        "updated": "2026-11-27T07:40:26.99395+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "9ff37562-805a-11f0-982a-3cecef730a49",
+        "id": "italy/8jmNWdEB",
+        "slug": "italy",
+        "name": "Italy U21"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "EHrZnytC",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "SdsCMHkC-rJgMwZSF.png",
+        "updated": "2025-10-19T01:43:08.967619+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "056b3f96-80b1-11f0-982a-3cecef730a49",
+        "id": "italy/EHrZnytC",
+        "slug": "italy",
+        "name": "Italy U16 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "ET7wrUKo",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "pzv0twU0-My5qjuKd.png",
+        "updated": "2025-10-18T23:43:13.0239514+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "f1e2ee5e-80a0-11f0-982a-3cecef730a49",
+        "id": "italy/ET7wrUKo",
+        "slug": "italy",
+        "name": "Italy U16"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1748"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "fiD8utDF",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "Cnc0iWUH-xCsenx2O.png",
+        "updated": "2026-12-14T12:58:15.5216668+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "10adc570-1a0d-11ee-b461-bf26d837e884",
+        "id": "italy/fiD8utDF",
+        "slug": "italy",
+        "name": "Italy W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "19071"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "fsImvQXO",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "ny4IQrCN-My5qjuKd.png",
+        "updated": "2026-10-19T13:13:37.2870463+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "bc9b8a92-49a9-11ee-b462-f7d33c9444ce",
+        "id": "italy/fsImvQXO",
+        "slug": "italy",
+        "name": "Italy U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "768"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "hlKvieGH",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "fyLyobWH-KfXjzrxU.png",
+        "updated": "2026-12-07T21:36:18.2565082+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "9d7bd7c7-021c-11ee-a159-d8cb8ac15be9",
+        "id": "italy/hlKvieGH",
+        "slug": "italy",
+        "name": "Italy"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "hpYNTHAF",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "MF3STHle-Mi39lamt.png",
+        "updated": "2026-10-01T18:19:05.5196392+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "4dae95e3-f55a-11f0-9833-3cecef730a49",
+        "id": "team-italy/hpYNTHAF",
+        "slug": "team-italy",
+        "name": "Team Italy"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "IqjUmXBO",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "Y3MjZ0VH-6D6ntXDF.png",
+        "updated": "2026-10-19T06:44:15.9234038+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "9333d2af-80b2-11f0-982a-3cecef730a49",
+        "id": "italy/IqjUmXBO",
+        "slug": "italy",
+        "name": "Italy Univ. W"
+      },
+      {
+        "mappings": {
+          "pari": [
+            "493310"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "jyUxg2OT",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "jgS0TD86-nZlXitYn.png",
+        "updated": "2026-12-16T20:00:56.5012261+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "ed938cd4-805a-11f0-982a-3cecef730a49",
+        "id": "italy/jyUxg2OT",
+        "slug": "italy",
+        "name": "Italy U19"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "lr6YRvfm",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "hbSZTqlC-My5qjuKd.png",
+        "updated": "2026-12-18T13:22:10.5394812+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "10259d7a-809d-11f0-982a-3cecef730a49",
+        "id": "italy/lr6YRvfm",
+        "slug": "italy",
+        "name": "Italy U19 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "pEeaSb9g",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "QDwJWiS0-My5qjuKd.png",
+        "updated": "2026-12-18T12:36:23.6477661+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "317b2db4-809d-11f0-982a-3cecef730a49",
+        "id": "italy/pEeaSb9g",
+        "slug": "italy",
+        "name": "Italy U17 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "28365"
+          ],
+          "pari": [
+            "897544"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "pj4ftHyp",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "dndD0n86-vRtmaklj.png",
+        "updated": "2026-10-04T03:46:15.7758132+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "aa91d632-1502-11f1-9833-3cecef730a49",
+        "id": "italy/pj4ftHyp",
+        "slug": "italy",
+        "name": "Italy U20 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "r5rO34ld",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "zXqzRO96-tjZ6EhE5.png",
+        "updated": "2026-10-19T06:44:05.9989846+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "a6452806-80af-11f0-982a-3cecef730a49",
+        "id": "italy/r5rO34ld",
+        "slug": "italy",
+        "name": "Italy Univ."
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10289"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "vgn4eSmb",
+        "shortName": null,
+        "abbreviation": "ITA",
+        "logoUrl": "Yq0j7Qne-xhH46umt.png",
+        "updated": "2026-11-19T05:30:28.5223373+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "b2851a7d-49a7-11ee-b462-f7d33c9444ce",
+        "id": "italy/vgn4eSmb",
+        "slug": "italy",
+        "name": "Italy U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 98,
+        "uniqueId": "vipZO3zC",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "",
+        "updated": "2026-03-01T05:55:18.4882797+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "13870f50-151a-11f1-9833-3cecef730a49",
+        "id": "italy-lega-pro/vipZO3zC",
+        "slug": "italy-lega-pro",
+        "name": "Italy Lega Pro U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27132"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "WzQUexOm",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "ENoKkqBN-IqGe7NUC.png",
+        "updated": "2025-11-25T07:44:00.3359238+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "df57f552-80b0-11f0-982a-3cecef730a49",
+        "id": "italy/WzQUexOm",
+        "slug": "italy",
+        "name": "Italy U23 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "xOLIXTvQ",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "bPT0vqYg-fFdeYxi3.png",
+        "updated": "2026-02-27T13:04:42.5313606+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "bb7179ef-13c3-11f1-9833-3cecef730a49",
+        "id": "italy/xOLIXTvQ",
+        "slug": "italy",
+        "name": "Italy U23"
+      }
+    ],
+    "traceId": "00-77ad9bfd861b9925ddde8952e7fb667b-7559dc9ede0cb209-02"
+  }
+}

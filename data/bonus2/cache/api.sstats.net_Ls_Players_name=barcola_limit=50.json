@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=barcola&limit=50",
+    "fetchedAt": "2026-12-20T01:25:44.013Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 187,
+          "id": "togo",
+          "name": "Togo",
+          "abbr2": "TG",
+          "abbr3": "TOG"
+        },
+        "id": "bJsQ5t1c",
+        "slug": "barcola-malcolm",
+        "name": "Malcolm Barcola",
+        "shortName": "Barcola M.",
+        "countryId": 187,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T18:42:55.4680466+03:00",
+        "lastUpdateAt": "2026-11-24T01:58:41.7325898+03:00",
+        "currentMarketValue": "€48k",
+        "birthdate": "1999-05-14",
+        "photoUrl": "zkYoebZg-p0R5LilK.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "xUZ5xVki",
+        "profileUpdatedAt": "2026-11-24T01:58:41.7325898+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "lhGD3RgS",
+        "slug": "barcola-bradley",
+        "name": "Bradley Barcola",
+        "shortName": "Barcola B.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-27T12:53:50.7636135+03:00",
+        "lastUpdateAt": "2026-11-28T04:37:42.4959989+03:00",
+        "currentMarketValue": "€88.1m",
+        "birthdate": "2002-09-02",
+        "photoUrl": "QZMlx7ZA-KKbZ0Wrd.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "lId4TMwf",
+        "profileUpdatedAt": "2026-11-28T04:37:42.4959989+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-21f3635c7c4438459294f188325390e6-a8982c0543e4d239-02"
+  }
+}

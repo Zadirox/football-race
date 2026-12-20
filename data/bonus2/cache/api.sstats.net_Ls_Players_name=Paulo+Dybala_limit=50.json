@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Paulo+Dybala&limit=50",
+    "fetchedAt": "2026-12-20T01:23:36.627Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 22,
+          "id": "argentina",
+          "name": "Argentina",
+          "abbr2": "ar",
+          "abbr3": "ARG"
+        },
+        "id": "W4myUVXR",
+        "slug": "dybala-paulo",
+        "name": "Paulo Dybala",
+        "shortName": "Dybala P.",
+        "countryId": 22,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:56:35.1175802+03:00",
+        "lastUpdateAt": "2026-11-26T13:53:11.970091+03:00",
+        "currentMarketValue": "€5.2m",
+        "birthdate": "1993-11-15",
+        "photoUrl": "hhD683yB-jVa03unD.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "zVqqL0ma",
+        "profileUpdatedAt": "2026-11-26T13:53:11.970091+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1394b16f814deb6a9dfbd6c889384443-659b7e8552d80a42-02"
+  }
+}

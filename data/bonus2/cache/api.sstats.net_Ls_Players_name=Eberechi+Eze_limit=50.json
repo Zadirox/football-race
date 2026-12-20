@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Eberechi+Eze&limit=50",
+    "fetchedAt": "2026-12-20T01:34:29.381Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "Stf4BYFn",
+        "slug": "eze-eberechi",
+        "name": "Eberechi Eze",
+        "shortName": "Eze E.",
+        "countryId": 198,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:40.4869012+03:00",
+        "currentMarketValue": "€61.8m",
+        "birthdate": "1998-06-29",
+        "photoUrl": "virbouil-ABIWDfut.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "hA1Zm19f",
+        "profileUpdatedAt": "2026-11-24T21:54:40.4869012+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-311d01f799cfa2b4de42b6fb5b48e708-e9a16fb9bfc4278b-02"
+  }
+}

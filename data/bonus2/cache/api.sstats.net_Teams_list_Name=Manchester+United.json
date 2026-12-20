@@ -1,0 +1,99 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Manchester+United",
+    "fetchedAt": "2026-12-20T01:06:36.519Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 5,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "ppjDR086"
+          ],
+          "pari": [
+            "420645"
+          ]
+        },
+        "id": 33,
+        "name": "Manchester United",
+        "flashId": "ppjDR086",
+        "logoUrl": "https://sstats.net/assets/logos/33.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "4EeCFcxJ"
+          ],
+          "pari": [
+            "417779"
+          ]
+        },
+        "id": 4898,
+        "name": "Manchester United W",
+        "flashId": "4EeCFcxJ",
+        "logoUrl": "https://sstats.net/assets/logos/4898.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "jwfmsugc"
+          ],
+          "pari": [
+            "488996"
+          ]
+        },
+        "id": 7198,
+        "name": "Manchester United U21",
+        "flashId": "jwfmsugc",
+        "logoUrl": "https://sstats.net/assets/logos/7198.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "4Cxrpa8R"
+          ]
+        },
+        "id": 7960,
+        "name": "Manchester United U19",
+        "flashId": "4Cxrpa8R",
+        "logoUrl": "https://sstats.net/assets/logos/7960.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "ALp4ToAS"
+          ]
+        },
+        "id": 15382,
+        "name": "Manchester United U18",
+        "flashId": "ALp4ToAS",
+        "logoUrl": "https://sstats.net/assets/logos/15382.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      }
+    ],
+    "TotalCount": 5,
+    "traceId": "00-f2c39d8797100ae7aad1483328468ca4-6ff78dadbe342bd5-02"
+  }
+}

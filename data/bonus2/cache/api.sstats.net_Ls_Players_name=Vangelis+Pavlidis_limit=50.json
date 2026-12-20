@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Vangelis+Pavlidis&limit=50",
+    "fetchedAt": "2026-12-20T01:28:39.248Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "fTsS9nkc",
+        "slug": "pavlidis-vangelis",
+        "name": "Vangelis Pavlidis",
+        "shortName": "Pavlidis V.",
+        "countryId": 83,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:22:01.2628315+03:00",
+        "lastUpdateAt": "2026-11-27T16:20:15.4531032+03:00",
+        "currentMarketValue": "€27.8m",
+        "birthdate": "1998-11-21",
+        "photoUrl": "WMzWtljl-t6eqImYn.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "zBkyuyRI",
+        "profileUpdatedAt": "2026-11-27T16:20:15.4531032+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-face5a2fe5066aae635811aef6b7ff81-a6f2057f31572c20-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Joey+Veerman&limit=50",
+    "fetchedAt": "2026-12-20T01:27:45.711Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "AgXeAAQR",
+        "slug": "veerman-joey",
+        "name": "Joey Veerman",
+        "shortName": "Veerman J.",
+        "countryId": 139,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T15:19:48.8965994+03:00",
+        "lastUpdateAt": "2026-11-25T23:25:44.7429662+03:00",
+        "currentMarketValue": "€25.9m",
+        "birthdate": "1998-11-19",
+        "photoUrl": "KEHLxkYg-zPjQis66.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "nP1i5US1",
+        "profileUpdatedAt": "2026-11-25T23:25:44.7429662+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-abbc9eaaaed76dc3b1420091405701cf-492d4d114b5088e4-02"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=dybala&limit=50",
+    "fetchedAt": "2026-12-20T01:23:38.256Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 171,
+          "id": "slovakia",
+          "name": "Slovakia",
+          "abbr2": "sk",
+          "abbr3": "SVK"
+        },
+        "id": "nwwQF40S",
+        "slug": "dybala-matej",
+        "name": "Matej Dybala",
+        "shortName": "Dybala M.",
+        "countryId": 171,
+        "role": "Defender",
+        "createdAt": "2026-10-10T09:43:48.9712534+03:00",
+        "lastUpdateAt": "2026-10-10T09:44:25.1837165+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-07-16",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "UVWxuH7N",
+        "profileUpdatedAt": "2026-10-10T09:44:25.1837165+03:00"
+      },
+      {
+        "country": {
+          "num": 22,
+          "id": "argentina",
+          "name": "Argentina",
+          "abbr2": "ar",
+          "abbr3": "ARG"
+        },
+        "id": "W4myUVXR",
+        "slug": "dybala-paulo",
+        "name": "Paulo Dybala",
+        "shortName": "Dybala P.",
+        "countryId": 22,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:56:35.1175802+03:00",
+        "lastUpdateAt": "2026-11-26T13:53:11.970091+03:00",
+        "currentMarketValue": "€5.2m",
+        "birthdate": "1993-11-15",
+        "photoUrl": "hhD683yB-jVa03unD.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "zVqqL0ma",
+        "profileUpdatedAt": "2026-11-26T13:53:11.970091+03:00"
+      },
+      {
+        "country": {
+          "num": 70,
+          "id": "el-salvador",
+          "name": "El Salvador",
+          "abbr2": "sv",
+          "abbr3": "SAL"
+        },
+        "id": "zwcrr6z2",
+        "slug": "dybala-jasmine",
+        "name": "Jasmine Dybala",
+        "shortName": "Dybala J.",
+        "countryId": 70,
+        "role": null,
+        "createdAt": "2026-09-29T12:28:46.0645102+03:00",
+        "lastUpdateAt": "2026-11-28T03:57:43.5952672+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2005-05-19",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-11-28T03:57:43.5952672+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-153d6172b1151e743e8ae6fe3b74414d-06ef589c40d22104-02"
+  }
+}

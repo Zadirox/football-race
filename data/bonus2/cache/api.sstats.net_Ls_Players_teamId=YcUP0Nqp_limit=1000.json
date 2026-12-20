@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=YcUP0Nqp&limit=1000",
+    "fetchedAt": "2026-12-20T01:10:51.540Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "6HLBNw1o",
+        "slug": "bellamy-craig",
+        "name": "Craig Bellamy",
+        "shortName": "Bellamy C.",
+        "countryId": 207,
+        "role": "Coach",
+        "createdAt": "2026-09-27T22:53:38.0218912+03:00",
+        "lastUpdateAt": "2026-11-23T05:34:39.1590868+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1979-07-13",
+        "photoUrl": "CQQ1dhwS-lABSYBCp.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "YcUP0Nqp",
+        "profileUpdatedAt": "2026-11-23T05:34:39.1590868+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3bc0a50b0c0a36194e3837c8379bea4d-b8761ed676497d16-02"
+  }
+}

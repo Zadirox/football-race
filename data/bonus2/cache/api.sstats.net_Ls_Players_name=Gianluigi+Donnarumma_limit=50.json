@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Gianluigi+Donnarumma&limit=50",
+    "fetchedAt": "2026-12-20T01:25:46.127Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "WScbdXmL",
+        "slug": "donnarumma-gianluigi",
+        "name": "Gianluigi Donnarumma",
+        "shortName": "Donnarumma G.",
+        "countryId": 98,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-28T02:01:50.2928545+03:00",
+        "lastUpdateAt": "2026-11-22T08:58:57.7225114+03:00",
+        "currentMarketValue": "€44.0m",
+        "birthdate": "1999-02-25",
+        "photoUrl": "dhfT04Wg-fNSoLjEn.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-22T08:58:57.7225114+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-8c841a598c79b5fd4f1dfc076133536a-3f4354287fec5e36-02"
+  }
+}

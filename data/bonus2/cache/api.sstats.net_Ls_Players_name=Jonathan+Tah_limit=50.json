@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Jonathan+Tah&limit=50",
+    "fetchedAt": "2026-12-20T01:27:13.817Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "2yf8EcuE",
+        "slug": "tah-jonathan",
+        "name": "Jonathan Tah",
+        "shortName": "Tah J.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:24:45.1201082+03:00",
+        "lastUpdateAt": "2026-11-27T12:56:19.8227169+03:00",
+        "currentMarketValue": "€27.4m",
+        "birthdate": "1996-02-11",
+        "photoUrl": "MayKGlAr-zRc7sSfE.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "nVp0wiqd",
+        "profileUpdatedAt": "2026-11-27T12:56:19.8227169+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-e8ec50f6b857fea43a1159935e7cb4e2-12766bb01f955ba6-02"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Matheus+Cunha&limit=50",
+    "fetchedAt": "2026-12-20T01:20:51.865Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "bq5QzRdb",
+        "slug": "matheus-cunha",
+        "name": "Matheus Cunha",
+        "shortName": "Cunha M.",
+        "countryId": 39,
+        "role": "Forward",
+        "createdAt": "2026-09-27T18:40:47.9796563+03:00",
+        "lastUpdateAt": "2026-11-24T02:19:04.6578271+03:00",
+        "currentMarketValue": "€73.4m",
+        "birthdate": "1999-05-27",
+        "photoUrl": "QJYeiOzB-pf0JVg71.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-24T02:19:04.6578271+03:00"
+      },
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "tvMPwhSh",
+        "slug": "matheus-cunha",
+        "name": "Matheus Cunha",
+        "shortName": "Matheus Cunha",
+        "countryId": 39,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T14:27:32.18862+03:00",
+        "lastUpdateAt": "2026-11-27T10:32:35.9916547+03:00",
+        "currentMarketValue": "€2.9m",
+        "birthdate": "2001-05-24",
+        "photoUrl": "vNYRQnCr-00XTF5OJ.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "tSCiHj0I",
+        "profileUpdatedAt": "2026-11-27T10:32:35.9916547+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-cb86cc948e6129ba8cb7d6e1f0c14033-cdb1ded60ba09ccc-02"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=yamal&limit=50",
+    "fetchedAt": "2026-12-20T01:29:15.323Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 6,
+    "data": [
+      {
+        "country": {
+          "num": 26,
+          "id": "azerbaijan",
+          "name": "Azerbaijan",
+          "abbr2": "az",
+          "abbr3": "AZE"
+        },
+        "id": "CMzlIFIJ",
+        "slug": "dunyamaliyev-elgun",
+        "name": "Elgun Dunyamaliyev",
+        "shortName": "Dunyamaliyev E.",
+        "countryId": 26,
+        "role": "Midfielder",
+        "createdAt": "2026-09-28T05:29:58.4755404+03:00",
+        "lastUpdateAt": "2026-11-21T15:12:59.7087959+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2006-03-26",
+        "photoUrl": "I74lQQil-pM0us3aI.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "dbGwvn3I",
+        "profileUpdatedAt": "2026-11-21T15:12:59.7087959+03:00"
+      },
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "lAt3vEub",
+        "slug": "lamine-yamal",
+        "name": "Lamine Yamal",
+        "shortName": "Lamine Yamal",
+        "countryId": 176,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:18:35.805878+03:00",
+        "lastUpdateAt": "2026-11-24T22:10:44.7841928+03:00",
+        "currentMarketValue": "€226.9m",
+        "birthdate": "2007-07-13",
+        "photoUrl": "KKCp9peM-WjfXK9Nj.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "SKbpVP5K",
+        "profileUpdatedAt": "2026-11-24T22:10:44.7841928+03:00"
+      },
+      {
+        "country": {
+          "num": 93,
+          "id": "india",
+          "name": "India",
+          "abbr2": "in",
+          "abbr3": "IND"
+        },
+        "id": "M5D8JDxM",
+        "slug": "besra-surjya",
+        "name": "Shyamal Besra",
+        "shortName": "Besra S.",
+        "countryId": 93,
+        "role": "Midfielder",
+        "createdAt": "2026-10-01T03:30:37.0624412+03:00",
+        "lastUpdateAt": "2026-10-03T17:38:41.7975812+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-09-25",
+        "photoUrl": "6NXxJTDa-zq9rmFWj.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "juJZspWp",
+        "profileUpdatedAt": "2026-10-01T03:34:00.2158564+03:00"
+      },
+      {
+        "country": {
+          "num": 69,
+          "id": "egypt",
+          "name": "Egypt",
+          "abbr2": "eg",
+          "abbr3": "EGY"
+        },
+        "id": "OjN3178r",
+        "slug": "yamal-cream",
+        "name": "Cream Yamal",
+        "shortName": "Yamal C.",
+        "countryId": 69,
+        "role": "Player",
+        "createdAt": "2026-10-05T01:13:15.4395624+03:00",
+        "lastUpdateAt": "2026-10-14T16:44:10.9994696+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "bih8ssHt",
+        "profileUpdatedAt": "2026-10-14T16:44:10.9994696+03:00"
+      },
+      {
+        "country": {
+          "num": 158,
+          "id": "russia",
+          "name": "Russia",
+          "abbr2": "ru",
+          "abbr3": "RUS"
+        },
+        "id": "SfxuNoPi",
+        "slug": "yamalavov-imamutdin",
+        "name": "Imamutdin Yamalavov",
+        "shortName": "Yamalavov I.",
+        "countryId": 158,
+        "role": "Defender",
+        "createdAt": "2026-09-27T18:59:36.7950828+03:00",
+        "lastUpdateAt": "2026-09-30T09:54:04.033797+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-09-21",
+        "photoUrl": null,
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "SIEr7LZd",
+        "profileUpdatedAt": "2026-09-27T19:06:15.823417+03:00"
+      },
+      {
+        "country": {
+          "num": 245,
+          "id": "new-caledonia",
+          "name": "New Caledonia",
+          "abbr2": "NC",
+          "abbr3": "NCA"
+        },
+        "id": "zZiEkm2p",
+        "slug": "wahnyamalla-jean",
+        "name": "Jean Wahnyamalla",
+        "shortName": "Wahnyamalla J.",
+        "countryId": 245,
+        "role": "Defender",
+        "createdAt": "2026-10-17T11:39:20.8947496+03:00",
+        "lastUpdateAt": "2026-10-17T11:50:21.0725956+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1992-01-06",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "xjMEAVoK",
+        "profileUpdatedAt": "2026-10-17T11:50:21.0725956+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-85275ffbc5be1c013bb249dee22a0e25-bde1853a9b61bebb-02"
+  }
+}

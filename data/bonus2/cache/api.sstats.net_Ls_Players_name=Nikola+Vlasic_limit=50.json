@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Nikola+Vlasic&limit=50",
+    "fetchedAt": "2026-12-20T01:30:35.178Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "4ryWOtME",
+        "slug": "vlasic-nikola",
+        "name": "Nikola Vlasic",
+        "shortName": "Vlasic N.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:29.8367596+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:35.055369+03:00",
+        "currentMarketValue": "€9.5m",
+        "birthdate": "1997-10-04",
+        "photoUrl": "nalYQPyS-YwNd6Blq.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "MZFZnvX4",
+        "profileUpdatedAt": "2026-11-24T22:13:35.055369+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-45cb4cf8eb33c85445d367875ae82429-ebca35ceac54bcd8-02"
+  }
+}

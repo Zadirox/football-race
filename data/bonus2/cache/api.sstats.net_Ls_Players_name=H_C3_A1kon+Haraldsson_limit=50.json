@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=H%C3%A1kon+Haraldsson&limit=50",
+    "fetchedAt": "2026-12-20T01:23:49.976Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-49825405aa520c43e9e53fc8d2367cee-7e93e00d158bcbfa-02"
+  }
+}

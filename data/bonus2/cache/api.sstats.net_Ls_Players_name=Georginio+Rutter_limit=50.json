@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Georginio+Rutter&limit=50",
+    "fetchedAt": "2026-12-20T01:21:21.054Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "CS2nVLV4",
+        "slug": "rutter-georginio",
+        "name": "Georginio Rutter",
+        "shortName": "Rutter G.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-28T00:35:37.8678893+03:00",
+        "lastUpdateAt": "2026-11-22T17:34:49.8288391+03:00",
+        "currentMarketValue": "€28.9m",
+        "birthdate": "2002-04-20",
+        "photoUrl": "l8fM5TCr-A7vZowle.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "2XrRecc3",
+        "profileUpdatedAt": "2026-11-22T17:34:49.8288391+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3069b3d64afc6b241ee32ce4b0062956-6426699531be0033-02"
+  }
+}

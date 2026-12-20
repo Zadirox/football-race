@@ -1,0 +1,210 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Spain",
+    "fetchedAt": "2026-12-20T01:09:55.624Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 15,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "bLyo6mco"
+          ],
+          "pari": [
+            "459212"
+          ]
+        },
+        "id": 9,
+        "name": "Spain",
+        "flashId": "bLyo6mco",
+        "logoUrl": "https://sstats.net/assets/logos/9.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "t6OJR9UG"
+          ]
+        },
+        "id": 1736,
+        "name": "Spain W",
+        "flashId": "t6OJR9UG",
+        "logoUrl": "https://sstats.net/assets/logos/1736.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "8htN2to0"
+          ]
+        },
+        "id": 8224,
+        "name": "Spain U21",
+        "flashId": "8htN2to0",
+        "logoUrl": "https://sstats.net/assets/logos/8224.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10182,
+        "name": "Spain U23",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10182.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10349,
+        "name": "Spain U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10349.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "GQiWr45F"
+          ]
+        },
+        "id": 12520,
+        "name": "Spain U17",
+        "flashId": "GQiWr45F",
+        "logoUrl": "https://sstats.net/assets/logos/12520.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "bc17SkFA"
+          ],
+          "pari": [
+            "507609"
+          ]
+        },
+        "id": 19066,
+        "name": "Spain U19 W",
+        "flashId": "bc17SkFA",
+        "logoUrl": "https://sstats.net/assets/logos/19066.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 19074,
+        "name": "Spain U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/19074.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "OdLk7zNS"
+          ]
+        },
+        "id": 19078,
+        "name": "Spain U20 W",
+        "flashId": "OdLk7zNS",
+        "logoUrl": "https://sstats.net/assets/logos/19078.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 23064,
+        "name": "Spain FC",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/23064.png",
+        "country": {
+          "code": "ZA",
+          "name": "South-Africa"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 25233,
+        "name": "Spain U17 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/25233.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 26086,
+        "name": "Spain U20",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/26086.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27189,
+        "name": "Spain U16 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27189.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27190,
+        "name": "Spain U23 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27190.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27362,
+        "name": "Team Spain",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27362.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      }
+    ],
+    "TotalCount": 15,
+    "traceId": "00-18a2f68e5ab576d243b3f974e2d4bf4d-0b7ec8b427bf9627-02"
+  }
+}

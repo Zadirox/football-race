@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=smolcic&limit=50",
+    "fetchedAt": "2026-12-20T01:30:22.786Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "KWKPJoFF",
+        "slug": "smolcic-hrvoje",
+        "name": "Hrvoje Smolcic",
+        "shortName": "Smolcic H.",
+        "countryId": 59,
+        "role": "Defender",
+        "createdAt": "2026-09-28T02:18:28.0920472+03:00",
+        "lastUpdateAt": "2026-11-22T07:04:42.0197508+03:00",
+        "currentMarketValue": "€2.0m",
+        "birthdate": "2000-08-17",
+        "photoUrl": "2kDHi1Wg-SOOeG60T.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "0vne21BK",
+        "profileUpdatedAt": "2026-11-22T07:04:42.0197508+03:00"
+      },
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "lERs93ft",
+        "slug": "smolcic-ivan",
+        "name": "Ivan Smolcic",
+        "shortName": "Smolcic I.",
+        "countryId": 59,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:15:39.8433764+03:00",
+        "lastUpdateAt": "2026-11-27T21:50:55.3908345+03:00",
+        "currentMarketValue": "€3.3m",
+        "birthdate": "2000-08-17",
+        "photoUrl": "QwenkjYA-tGOHXdfp.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "ttyLthOA",
+        "profileUpdatedAt": "2026-11-27T21:50:55.3908345+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-46b892355ab3edebda50fde75b0c4400-63728de414cb9d6e-02"
+  }
+}

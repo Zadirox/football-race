@@ -1,0 +1,135 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=gittens&limit=50",
+    "fetchedAt": "2026-12-20T01:25:13.451Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 5,
+    "data": [
+      {
+        "country": {
+          "num": 149,
+          "id": "panama",
+          "name": "Panama",
+          "abbr2": "pa",
+          "abbr3": "PAN"
+        },
+        "id": "fwsRU25R",
+        "slug": "gittens-david",
+        "name": "David Gittens",
+        "shortName": "Gittens D.",
+        "countryId": 149,
+        "role": null,
+        "createdAt": "2026-10-18T13:39:21.7389535+03:00",
+        "lastUpdateAt": "2026-10-18T13:52:08.891869+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1988-02-02",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-18T13:52:08.891869+03:00"
+      },
+      {
+        "country": {
+          "num": 84,
+          "id": "grenada",
+          "name": "Grenada",
+          "abbr2": "GD",
+          "abbr3": "GRE"
+        },
+        "id": "nqJYDo5e",
+        "slug": "gittens-jamal",
+        "name": "Jamal Gittens",
+        "shortName": "Gittens J.",
+        "countryId": 84,
+        "role": "Forward",
+        "createdAt": "2026-09-28T05:27:20.9921716+03:00",
+        "lastUpdateAt": "2026-11-21T15:55:18.1368293+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2000-11-05",
+        "photoUrl": "zovtMmgl-CYN7hKah.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "UFxG4Yjg",
+        "profileUpdatedAt": "2026-11-21T15:55:18.1368293+03:00"
+      },
+      {
+        "country": {
+          "num": 189,
+          "id": "trinidad-and-tobago",
+          "name": "Trinidad and Tobago",
+          "abbr2": "TT",
+          "abbr3": "TTO"
+        },
+        "id": "OhddSABm",
+        "slug": "gittens-rori",
+        "name": "Rori Gittens",
+        "shortName": "Gittens R.",
+        "countryId": 189,
+        "role": null,
+        "createdAt": "2026-10-03T13:37:30.5218626+03:00",
+        "lastUpdateAt": "2026-10-03T13:39:21.5148114+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2010-06-24",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-03T13:39:21.5148114+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "zmDkHahi",
+        "slug": "gittens-jamie",
+        "name": "Jamie Gittens",
+        "shortName": "Gittens J.",
+        "countryId": 198,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:42:16.6758182+03:00",
+        "lastUpdateAt": "2026-11-27T01:28:20.7439004+03:00",
+        "currentMarketValue": "€28.1m",
+        "birthdate": "2004-08-08",
+        "photoUrl": "KWtb66hl-Y38pOdM3.png",
+        "contractExpires": "2032-06-30",
+        "gender": 1,
+        "currentTeamId": "4fGZN2oK",
+        "profileUpdatedAt": "2026-11-27T01:28:20.7439004+03:00"
+      },
+      {
+        "country": {
+          "num": 30,
+          "id": "barbados",
+          "name": "Barbados",
+          "abbr2": "BB",
+          "abbr3": "BRB"
+        },
+        "id": "zR6CmWh7",
+        "slug": "gittens-roshon",
+        "name": "Roshon Gittens",
+        "shortName": "Gittens R.",
+        "countryId": 30,
+        "role": null,
+        "createdAt": "2026-10-09T11:10:37.4060603+03:00",
+        "lastUpdateAt": "2026-10-09T11:13:18.2337204+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-02-05",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-09T11:13:18.2337204+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-02f25c7701312f8e2051c77f2b5456e1-be4a5e8501e2f9b5-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Leroy+Sane&limit=50",
+    "fetchedAt": "2026-12-20T01:24:23.517Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "GlTyfr8U",
+        "slug": "sane-leroy",
+        "name": "Leroy Sane",
+        "shortName": "Sane L.",
+        "countryId": 81,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:44:04.1796519+03:00",
+        "lastUpdateAt": "2026-11-26T23:55:02.5111522+03:00",
+        "currentMarketValue": "€20.1m",
+        "birthdate": "1996-01-11",
+        "photoUrl": "2yK5qBAr-EqRwxi0o.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "riaqqurF",
+        "profileUpdatedAt": "2026-11-26T23:55:02.5111522+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-6b9aa5c8c211026bc9b3aefffdd71c4c-4a5934e4e7223bb6-02"
+  }
+}

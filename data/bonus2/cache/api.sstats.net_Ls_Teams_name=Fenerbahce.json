@@ -1,0 +1,92 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Fenerbahce",
+    "fetchedAt": "2026-12-20T01:08:47.187Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "28245"
+          ],
+          "pari": [
+            "462035"
+          ]
+        },
+        "countryId": 191,
+        "uniqueId": "l6gMWq4r",
+        "shortName": null,
+        "abbreviation": "FEN",
+        "logoUrl": "hKuOgTS0-dnBfJZYG.png",
+        "updated": "2026-12-19T03:38:42.768039+03:00",
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "uid": "0f923d01-8782-11f0-982a-3cecef730a49",
+        "id": "fenerbahce/l6gMWq4r",
+        "slug": "fenerbahce",
+        "name": "Fenerbahce U19"
+      },
+      {
+        "mappings": {
+          "pari": [
+            "524155"
+          ]
+        },
+        "countryId": 191,
+        "uniqueId": "M3EW14Hc",
+        "shortName": null,
+        "abbreviation": "FEN",
+        "logoUrl": "jgOmfnAN-CCQtmQAB.png",
+        "updated": "2026-12-19T17:37:13.6958984+03:00",
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "uid": "a4158e51-8095-11f0-982a-3cecef730a49",
+        "id": "fenerbahce/M3EW14Hc",
+        "slug": "fenerbahce",
+        "name": "Fenerbahce W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "611"
+          ],
+          "pari": [
+            "488292"
+          ]
+        },
+        "countryId": 191,
+        "uniqueId": "MsbmracL",
+        "shortName": null,
+        "abbreviation": "FEN",
+        "logoUrl": "drRgiLlC-llnQ8REs.png",
+        "updated": "2026-12-18T23:27:16.1034055+03:00",
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "uid": "cb8919d7-021c-11ee-a159-d8cb8ac15be9",
+        "id": "fenerbahce/MsbmracL",
+        "slug": "fenerbahce",
+        "name": "Fenerbahce"
+      }
+    ],
+    "traceId": "00-17c37c8f2c59b986a85a3853eff038cb-8dcef873c27d9b1b-02"
+  }
+}

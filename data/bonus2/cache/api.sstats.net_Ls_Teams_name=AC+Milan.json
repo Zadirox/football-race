@@ -1,0 +1,143 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=AC+Milan",
+    "fetchedAt": "2026-12-20T01:07:44.842Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 5,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "15670"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "4tL7dQlb",
+        "shortName": null,
+        "abbreviation": "ACM",
+        "logoUrl": "vRSEEgg5-I1iA6MIh.png",
+        "updated": "2026-10-04T10:47:18.89846+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "458db9b3-0224-11ee-a159-d8cb8ac15be9",
+        "id": "ac-milan/4tL7dQlb",
+        "slug": "ac-milan",
+        "name": "AC Milan U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "489"
+          ],
+          "pari": [
+            "428804"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "8Sa8HInO",
+        "shortName": null,
+        "abbreviation": "ACM",
+        "logoUrl": "WOOHTbSq-KtCfnbWp.png",
+        "updated": "2026-12-19T22:13:24.9890977+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "a92eeddc-0221-11ee-a159-d8cb8ac15be9",
+        "id": "ac-milan/8Sa8HInO",
+        "slug": "ac-milan",
+        "name": "AC Milan"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1893"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "MHYXoA7l",
+        "shortName": null,
+        "abbreviation": "ACM",
+        "logoUrl": "nPLSW36k-WfMBNFL3.png",
+        "updated": "2026-12-13T03:27:16.4023336+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "17dabfbc-0224-11ee-a159-d8cb8ac15be9",
+        "id": "ac-milan/MHYXoA7l",
+        "slug": "ac-milan",
+        "name": "AC Milan W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "24205"
+          ],
+          "pari": [
+            "770940"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "rFdOAiKG",
+        "shortName": null,
+        "abbreviation": "ACM",
+        "logoUrl": "4bqxPiT0-OfdWAxxb.png",
+        "updated": "2026-12-14T01:56:55.6740976+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "b49b7c2c-42af-11ef-b46b-86241d1037fe",
+        "id": "ac-milan/rFdOAiKG",
+        "slug": "ac-milan",
+        "name": "AC Milan U23"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "24737"
+          ],
+          "pari": [
+            "422342"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "UTnkO11b",
+        "shortName": null,
+        "abbreviation": "MIL",
+        "logoUrl": "fNlvfjme-vibwuxhU.png",
+        "updated": "2026-12-19T17:52:40.1743548+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "95d1c764-5b3c-11ef-b46c-e4ebe9c41ab3",
+        "id": "ac-milan/UTnkO11b",
+        "slug": "ac-milan",
+        "name": "AC Milan U20"
+      }
+    ],
+    "traceId": "00-6ac16afbb12a73609b03617e25f04fbb-a93c89e07311f940-02"
+  }
+}

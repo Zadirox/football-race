@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=schlotterbeck&limit=50",
+    "fetchedAt": "2026-12-20T01:27:22.058Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "Ak21nAon",
+        "slug": "schlotterbeck-matino",
+        "name": "Matino Schlotterbeck",
+        "shortName": "Schlotterbeck M.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-10-05T11:54:22.0306811+03:00",
+        "lastUpdateAt": "2026-10-13T19:16:31.4996555+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-04-25",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "Oh2C15j0",
+        "profileUpdatedAt": "2026-10-13T19:16:31.4996555+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "GWq0av19",
+        "slug": "schlotterbeck-keven",
+        "name": "Keven Schlotterbeck",
+        "shortName": "Schlotterbeck K.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:25:20.3875557+03:00",
+        "lastUpdateAt": "2026-11-27T12:21:23.1557433+03:00",
+        "currentMarketValue": "€6.1m",
+        "birthdate": "1997-04-28",
+        "photoUrl": "bwlT4uBr-z3LPZypT.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "WdKOwxDM",
+        "profileUpdatedAt": "2026-11-27T12:21:23.1557433+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "hKLN8mA7",
+        "slug": "schlotterbeck-nico",
+        "name": "Nico Schlotterbeck",
+        "shortName": "Schlotterbeck N.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-09-27T19:35:27.7490166+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:27.4881937+03:00",
+        "currentMarketValue": "€57.7m",
+        "birthdate": "1999-12-01",
+        "photoUrl": "0hPDK4wS-69CqJIqb.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "nP1i5US1",
+        "profileUpdatedAt": "2026-11-23T21:53:27.4881937+03:00"
+      },
+      {
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "id": "UmKp91dE",
+        "slug": "schlotterbeck-ryan",
+        "name": "Ryan Schlotterbeck",
+        "shortName": "Schlotterbeck R.",
+        "countryId": 200,
+        "role": "Forward",
+        "createdAt": "2026-09-28T03:53:22.2524412+03:00",
+        "lastUpdateAt": "2026-10-22T21:46:44.6699201+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2011-03-31",
+        "photoUrl": "YHXWeaZg-foic5aYI.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "A1FHvBH9",
+        "profileUpdatedAt": "2026-10-22T21:46:44.6699201+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-e6dee4cd7a03432c6c6980ab6aaf17b1-1a9015be663635f1-02"
+  }
+}

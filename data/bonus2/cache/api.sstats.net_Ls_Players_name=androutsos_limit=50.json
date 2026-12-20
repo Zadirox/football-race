@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=androutsos&limit=50",
+    "fetchedAt": "2026-12-20T01:28:16.868Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "j3Za8jY7",
+        "slug": "androutsos-athanasios-thanasis",
+        "name": "Athanasios Androutsos",
+        "shortName": "Androutsos A.",
+        "countryId": 83,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:40:06.6346853+03:00",
+        "lastUpdateAt": "2026-11-27T02:42:36.296025+03:00",
+        "currentMarketValue": "€655k",
+        "birthdate": "1997-05-06",
+        "photoUrl": "d0g73fyB-KEqxKMls.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "bTObIPJB",
+        "profileUpdatedAt": "2026-11-27T02:42:36.296025+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "SKj3smA2",
+        "slug": "androutsos-apostolos",
+        "name": "Apostolos Androutsos",
+        "shortName": "Androutsos A.",
+        "countryId": 83,
+        "role": "Goalkeeper",
+        "createdAt": "2026-10-11T01:06:23.9335945+03:00",
+        "lastUpdateAt": "2026-10-11T01:13:02.3984234+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1989-07-26",
+        "photoUrl": "jXxaBuWg-40CiIFGA.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "40arM9cq",
+        "profileUpdatedAt": "2026-10-11T01:13:02.3984234+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-ce421e7e89c24dd907ae64d8fe6ed47b-fafaf02631f77948-02"
+  }
+}

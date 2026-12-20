@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Diogo+Dalot&limit=50",
+    "fetchedAt": "2026-12-20T01:30:51.870Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "rZZKJVOS",
+        "slug": "dalot-diogo",
+        "name": "Diogo Dalot",
+        "shortName": "Dalot D.",
+        "countryId": 155,
+        "role": "Defender",
+        "createdAt": "2026-09-27T18:38:24.5429929+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:09.6292951+03:00",
+        "currentMarketValue": "€29.4m",
+        "birthdate": "1999-03-18",
+        "photoUrl": "pWDRvCe5-YBMZ4k1a.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-24T02:37:09.6292951+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-8932784e0ca4f8d0270f12697eec325f-a521482031b6f74d-02"
+  }
+}

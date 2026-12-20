@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Joakim+Maehle&limit=50",
+    "fetchedAt": "2026-12-20T01:31:34.710Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "QscOyy8Q",
+        "slug": "maehle-joakim",
+        "name": "Joakim Maehle",
+        "shortName": "Maehle J.",
+        "countryId": 63,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:17:25.6508401+03:00",
+        "lastUpdateAt": "2026-11-27T19:42:39.2416879+03:00",
+        "currentMarketValue": "€6.9m",
+        "birthdate": "1997-05-20",
+        "photoUrl": "OOkrpgDa-bcbfx0x7.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "nwkTahLL",
+        "profileUpdatedAt": "2026-11-27T19:42:39.2416879+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-2ae1cd86c461074bb57f529f55674ef7-cc94268c9a7f987b-02"
+  }
+}

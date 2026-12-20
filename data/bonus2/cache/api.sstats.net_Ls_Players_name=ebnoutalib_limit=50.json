@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=ebnoutalib&limit=50",
+    "fetchedAt": "2026-12-20T01:33:45.747Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "tOybwNhU",
+        "slug": "ebnoutalib-ilias",
+        "name": "Ilias Ebnoutalib",
+        "shortName": "Ebnoutalib I.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-09-30T22:02:23.752373+03:00",
+        "lastUpdateAt": "2026-09-30T22:27:35.0682097+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2005-09-06",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "6gRhBZvI",
+        "profileUpdatedAt": "2026-09-30T22:07:42.9223244+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "Wl8Wn9HU",
+        "slug": "ebnoutalib-younes",
+        "name": "Younes Ebnoutalib",
+        "shortName": "Ebnoutalib Y.",
+        "countryId": 81,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:59:59.8777213+03:00",
+        "lastUpdateAt": "2026-11-26T11:26:22.5816252+03:00",
+        "currentMarketValue": "€7.9m",
+        "birthdate": "2003-09-13",
+        "photoUrl": "6Dv8vEDa-CKvkf2cK.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "8vndvXTk",
+        "profileUpdatedAt": "2026-11-26T11:26:22.5816252+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3cb513d560e3d9b327cbe51678cb4590-2e1df93dab649606-02"
+  }
+}

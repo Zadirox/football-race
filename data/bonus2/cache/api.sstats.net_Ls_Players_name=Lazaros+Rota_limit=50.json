@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Lazaros+Rota&limit=50",
+    "fetchedAt": "2026-12-20T01:28:04.808Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "82l5eIuO",
+        "slug": "rota-lazaros",
+        "name": "Lazaros Rota",
+        "shortName": "Rota L.",
+        "countryId": 83,
+        "role": "Defender",
+        "createdAt": "2026-09-27T15:00:38.5784501+03:00",
+        "lastUpdateAt": "2026-11-26T11:09:25.3064129+03:00",
+        "currentMarketValue": "€4.3m",
+        "birthdate": "1997-08-23",
+        "photoUrl": "bLvSwEfM-Ugnm9Qzg.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "ANpZncAM",
+        "profileUpdatedAt": "2026-11-26T11:09:25.3064129+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-9b101b74016c8dc485534075995358c1-87034de757e78ef6-02"
+  }
+}

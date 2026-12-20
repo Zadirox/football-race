@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=lukebakio&limit=50",
+    "fetchedAt": "2026-12-20T01:33:38.720Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "08a9jhm9",
+        "slug": "lukebakio-dodi",
+        "name": "Dodi Lukebakio",
+        "shortName": "Lukebakio D.",
+        "countryId": 32,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:22:01.2628315+03:00",
+        "lastUpdateAt": "2026-11-27T16:20:13.2763487+03:00",
+        "currentMarketValue": "€15.1m",
+        "birthdate": "1997-09-24",
+        "photoUrl": "6TdqgneM-lKxrWhhU.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "zBkyuyRI",
+        "profileUpdatedAt": "2026-11-27T16:20:13.2763487+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-6e62d23f3869160647c16a8607395211-e7f57850a55ff31c-02"
+  }
+}

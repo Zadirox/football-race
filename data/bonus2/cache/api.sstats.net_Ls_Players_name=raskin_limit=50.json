@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=raskin&limit=50",
+    "fetchedAt": "2026-12-20T01:26:57.277Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 110,
+          "id": "latvia",
+          "name": "Latvia",
+          "abbr2": "lv",
+          "abbr3": "LAT"
+        },
+        "id": "xG62xbzk",
+        "slug": "geraskins-viktors",
+        "name": "Viktors Geraskins",
+        "shortName": "Geraskins V.",
+        "countryId": 110,
+        "role": null,
+        "createdAt": "2026-10-09T09:48:56.4755062+03:00",
+        "lastUpdateAt": "2026-10-12T14:13:57.9724938+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2000-05-02",
+        "photoUrl": null,
+        "contractExpires": "2027-06-30",
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-12T14:13:57.9724938+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "xxLZVXdU",
+        "slug": "raskin-nicolas",
+        "name": "Nicolas Raskin",
+        "shortName": "Raskin N.",
+        "countryId": 32,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:08:40.598683+03:00",
+        "lastUpdateAt": "2026-11-28T03:41:51.5416683+03:00",
+        "currentMarketValue": "€12.1m",
+        "birthdate": "2001-02-23",
+        "photoUrl": "b14bLNf5-UZBsrJe5.png",
+        "contractExpires": "2028-05-31",
+        "gender": 1,
+        "currentTeamId": "8vAWQXNS",
+        "profileUpdatedAt": "2026-11-28T03:41:51.5416683+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-26d88f95d66b1b00bdbeafe019f419ed-7bc8e5cd079ee9f9-02"
+  }
+}

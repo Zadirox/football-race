@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=David+Moller+Wolfe&limit=50",
+    "fetchedAt": "2026-12-20T01:32:13.221Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-8a8d58c61b938da680c38a8f5f85a6fb-e352b87d56a14032-02"
+  }
+}

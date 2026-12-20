@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=mechele&limit=50",
+    "fetchedAt": "2026-12-20T01:26:39.599Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "6k4GFuni",
+        "slug": "mechele-brandon",
+        "name": "Brandon Mechele",
+        "shortName": "Mechele B.",
+        "countryId": 32,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:10:07.3209743+03:00",
+        "lastUpdateAt": "2026-11-28T00:27:14.9397692+03:00",
+        "currentMarketValue": "€2.8m",
+        "birthdate": "1993-01-28",
+        "photoUrl": "v9cMaWCa-ILVqw2B8.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "rgTHIK74",
+        "profileUpdatedAt": "2026-11-28T00:27:14.9397692+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "zZ3IFNIP",
+        "slug": "vanmechelen-davinia",
+        "name": "Davinia Vanmechelen",
+        "shortName": "Vanmechelen D.",
+        "countryId": 32,
+        "role": "Midfielder",
+        "createdAt": "2026-09-29T23:05:57.6974963+03:00",
+        "lastUpdateAt": "2026-09-29T23:09:49.5178667+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-08-30",
+        "photoUrl": "A5eL35Fa-SxEWD7mA.png",
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": "UFe3wHyG",
+        "profileUpdatedAt": "2026-09-29T23:09:49.5178667+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-22f5fa024da8e1f45ce9da34dd9e1bf6-2f8fc7b145215f4d-02"
+  }
+}

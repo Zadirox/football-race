@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Youri+Tielemans&limit=50",
+    "fetchedAt": "2026-12-20T01:26:45.970Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "GtkTQyib",
+        "slug": "tielemans-youri",
+        "name": "Youri Tielemans",
+        "shortName": "Tielemans Y.",
+        "countryId": 32,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:15:31.9760651+03:00",
+        "lastUpdateAt": "2026-11-24T04:12:31.8924007+03:00",
+        "currentMarketValue": "€30.6m",
+        "birthdate": "1997-05-07",
+        "photoUrl": "bZcscvXg-pAn1Kji9.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-24T04:12:31.8924007+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b5ce52970f55d2f62fe0da2dcfcddf54-dd032700720e7144-02"
+  }
+}

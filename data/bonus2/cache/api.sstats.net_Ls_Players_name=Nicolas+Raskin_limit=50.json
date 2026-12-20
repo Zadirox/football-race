@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Nicolas+Raskin&limit=50",
+    "fetchedAt": "2026-12-20T01:26:54.798Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "xxLZVXdU",
+        "slug": "raskin-nicolas",
+        "name": "Nicolas Raskin",
+        "shortName": "Raskin N.",
+        "countryId": 32,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:08:40.598683+03:00",
+        "lastUpdateAt": "2026-11-28T03:41:51.5416683+03:00",
+        "currentMarketValue": "€12.1m",
+        "birthdate": "2001-02-23",
+        "photoUrl": "b14bLNf5-UZBsrJe5.png",
+        "contractExpires": "2028-05-31",
+        "gender": 1,
+        "currentTeamId": "8vAWQXNS",
+        "profileUpdatedAt": "2026-11-28T03:41:51.5416683+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-196db64f0e565e544de51a0fc52e8dd7-eac88a753318a7cb-02"
+  }
+}

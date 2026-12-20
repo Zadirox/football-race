@@ -1,0 +1,163 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Brighton",
+    "fetchedAt": "2026-12-20T01:06:42.005Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 6,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "15390"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "2qs7XDHQ",
+        "shortName": null,
+        "abbreviation": "BRI",
+        "logoUrl": "OSzoV4Qq-SITP7XmC.png",
+        "updated": "2026-12-20T01:17:48.5706638+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "e98ee3bd-8008-11f0-982a-3cecef730a49",
+        "id": "brighton/2qs7XDHQ",
+        "slug": "brighton",
+        "name": "Brighton U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "51"
+          ],
+          "pari": [
+            "474539"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "2XrRecc3",
+        "shortName": null,
+        "abbreviation": "BHA",
+        "logoUrl": "G0q9xjRq-b92lfEJC.png",
+        "updated": "2026-12-18T04:00:19.2741218+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "40996927-0223-11ee-a159-d8cb8ac15be9",
+        "id": "brighton/2XrRecc3",
+        "slug": "brighton",
+        "name": "Brighton"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1857"
+          ],
+          "pari": [
+            "417771"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "KxpSSJgi",
+        "shortName": null,
+        "abbreviation": "BRI",
+        "logoUrl": "6qvcigT0-d6uIEu1d.png",
+        "updated": "2026-12-20T01:17:32.8884732+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "515626f0-1dbe-11ee-b461-bf26d837e884",
+        "id": "brighton/KxpSSJgi",
+        "slug": "brighton",
+        "name": "Brighton W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "11917"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "M1UVPUPH",
+        "shortName": null,
+        "abbreviation": "BRI",
+        "logoUrl": "lx1iFbZA-2wguj2N2.png",
+        "updated": "2026-10-08T22:22:17.4477484+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "654cf077-1db8-11ee-b461-bf26d837e884",
+        "id": "brighton/M1UVPUPH",
+        "slug": "brighton",
+        "name": "Brighton U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 207,
+        "uniqueId": "rJTLDN17",
+        "shortName": null,
+        "abbreviation": "NEW",
+        "logoUrl": "fXoKmHwS-2wgdeIyA.png",
+        "updated": "2026-10-16T09:31:45.3064384+03:00",
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "uid": "4da77121-0a27-11ee-b462-879841420925",
+        "id": "new-brighton-villa/rJTLDN17",
+        "slug": "new-brighton-villa",
+        "name": "New Brighton Villa"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7191"
+          ],
+          "pari": [
+            "495593"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "ziNI2AsU",
+        "shortName": null,
+        "abbreviation": "BRI",
+        "logoUrl": "zLZy9k7k-hhXb9pPG.png",
+        "updated": "2026-12-18T02:09:25.540965+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "a4bfff89-0240-11ee-aee6-a0313308fc1d",
+        "id": "brighton/ziNI2AsU",
+        "slug": "brighton",
+        "name": "Brighton U21"
+      }
+    ],
+    "traceId": "00-ce29ee43693df3d85fd6493ba00c7b3e-06bc8d0a8f07ea3c-02"
+  }
+}

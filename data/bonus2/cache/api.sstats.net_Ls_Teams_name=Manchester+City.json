@@ -1,0 +1,187 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Manchester+City",
+    "fetchedAt": "2026-12-20T01:06:32.202Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "15637"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "0OHuBVAO",
+        "shortName": null,
+        "abbreviation": "MCI",
+        "logoUrl": "84KVGrDa-KGUvqb23.png",
+        "updated": "2026-10-08T22:22:17.4464394+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "a4fac681-8775-11f0-982a-3cecef730a49",
+        "id": "manchester-city/0OHuBVAO",
+        "slug": "manchester-city",
+        "name": "Manchester City U23"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7914"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "AVQqo9nm",
+        "shortName": null,
+        "abbreviation": "MCI",
+        "logoUrl": "AkCTopkC-UPQNw1Wp.png",
+        "updated": "2026-12-14T15:24:57.504364+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "f764acd0-023a-11ee-aee6-a0313308fc1d",
+        "id": "manchester-city/AVQqo9nm",
+        "slug": "manchester-city",
+        "name": "Manchester City U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1854"
+          ],
+          "pari": [
+            "419243"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "bcOx8Zz6",
+        "shortName": null,
+        "abbreviation": "MCI",
+        "logoUrl": "z3fbKYVH-UPQNw1Wp.png",
+        "updated": "2026-12-19T13:12:11.1439342+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "515626f1-1dbe-11ee-b461-bf26d837e884",
+        "id": "manchester-city/bcOx8Zz6",
+        "slug": "manchester-city",
+        "name": "Manchester City W"
+      },
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "ClaYrAw4",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "2wlc0uAr-SGvdrsOT.png",
+        "updated": "2026-02-27T08:36:32.7635475+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "458a10d5-139e-11f1-9833-3cecef730a49",
+        "id": "manchester-city/ClaYrAw4",
+        "slug": "manchester-city",
+        "name": "Manchester City B"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7197"
+          ],
+          "pari": [
+            "488997"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "CneqrLwi",
+        "shortName": null,
+        "abbreviation": "MCI",
+        "logoUrl": "zR4f1v7k-UPQNw1Wp.png",
+        "updated": "2026-12-19T02:31:29.2230368+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "2a841f9f-0240-11ee-aee6-a0313308fc1d",
+        "id": "manchester-city/CneqrLwi",
+        "slug": "manchester-city",
+        "name": "Manchester City U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15381"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "SdeaURfM",
+        "shortName": null,
+        "abbreviation": "MCI",
+        "logoUrl": "Mm4d8ujT-SGvdrsOT.png",
+        "updated": "2026-12-20T01:17:48.5866233+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "7219ec02-7f3f-11f0-982a-3cecef730a49",
+        "id": "manchester-city/SdeaURfM",
+        "slug": "manchester-city",
+        "name": "Manchester City U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "50"
+          ],
+          "pari": [
+            "420450"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "Wtn9Stg0",
+        "shortName": null,
+        "abbreviation": "MCI",
+        "logoUrl": "UXcqj7HG-lQuhqN8N.png",
+        "updated": "2026-12-19T20:01:55.7524236+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "09ac10c8-021d-11ee-a159-d8cb8ac15be9",
+        "id": "manchester-city/Wtn9Stg0",
+        "slug": "manchester-city",
+        "name": "Manchester City"
+      }
+    ],
+    "traceId": "00-990dca0d486517256f8c2014a004a183-a3d522198ba48a20-02"
+  }
+}

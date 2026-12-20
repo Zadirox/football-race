@@ -1,0 +1,183 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=modric&limit=50",
+    "fetchedAt": "2026-12-20T01:30:33.523Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "bZWyoJnA",
+        "slug": "modric-luka",
+        "name": "Luka Modric",
+        "shortName": "Modric L.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:29.8367596+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:40.3654378+03:00",
+        "currentMarketValue": "€3.5m",
+        "birthdate": "1985-09-09",
+        "photoUrl": "MDAVrXCr-YsJeAcz0.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "8Sa8HInO",
+        "profileUpdatedAt": "2026-11-24T22:13:40.3654378+03:00"
+      },
+      {
+        "country": {
+          "num": 172,
+          "id": "slovenia",
+          "name": "Slovenia",
+          "abbr2": "si",
+          "abbr3": "SLO"
+        },
+        "id": "dtXNqV8b",
+        "slug": "modric-timotej",
+        "name": "Timotej Modric",
+        "shortName": "Modric T.",
+        "countryId": 172,
+        "role": "Defender",
+        "createdAt": "2026-10-06T10:03:25.7373078+03:00",
+        "lastUpdateAt": "2026-10-06T10:09:23.1229839+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-05-31",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "SGYR5Oc0",
+        "profileUpdatedAt": "2026-10-06T10:09:23.1229839+03:00"
+      },
+      {
+        "country": {
+          "num": 172,
+          "id": "slovenia",
+          "name": "Slovenia",
+          "abbr2": "si",
+          "abbr3": "SLO"
+        },
+        "id": "EuG29M0B",
+        "slug": "modric-tai",
+        "name": "Tai Modric",
+        "shortName": "Modric T.",
+        "countryId": 172,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:22:03.336572+03:00",
+        "lastUpdateAt": "2026-11-27T16:19:29.2097431+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "KU49TRgF",
+        "profileUpdatedAt": "2026-11-27T16:19:29.2097431+03:00"
+      },
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "fsQWkchC",
+        "slug": "modric-bruno",
+        "name": "Bruno Modric",
+        "shortName": "Modric B.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:24:22.6904445+03:00",
+        "lastUpdateAt": "2026-11-24T15:28:55.2536995+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-12-25",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "niq8m4JB",
+        "profileUpdatedAt": "2026-11-24T15:28:55.2536995+03:00"
+      },
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "p0p6cdpF",
+        "slug": "molina-pablo",
+        "name": "Modric",
+        "shortName": "Modric",
+        "countryId": 176,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T17:33:52.926809+03:00",
+        "lastUpdateAt": "2026-11-28T07:08:48.969621+03:00",
+        "currentMarketValue": "€173k",
+        "birthdate": "2002-10-30",
+        "photoUrl": "v7GoOECa-x2pqkBD8.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "4CambolL",
+        "profileUpdatedAt": "2026-11-28T07:08:48.969621+03:00"
+      },
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "xhldJnaC",
+        "slug": "modric-marin",
+        "name": "Marin Modric",
+        "shortName": "Modric M.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T23:17:34.1026999+03:00",
+        "lastUpdateAt": "2026-11-22T23:32:09.8873983+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2009-08-05",
+        "photoUrl": "dj3lRkgl-zuD8hSGE.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "hUnbaRJ8",
+        "profileUpdatedAt": "2026-11-22T23:32:09.8873983+03:00"
+      },
+      {
+        "country": {
+          "num": 172,
+          "id": "slovenia",
+          "name": "Slovenia",
+          "abbr2": "si",
+          "abbr3": "SLO"
+        },
+        "id": "xhpFAOy8",
+        "slug": "modric-mai",
+        "name": "Mai Modric",
+        "shortName": "Modric M.",
+        "countryId": 172,
+        "role": "Player",
+        "createdAt": "2026-10-04T00:39:28.540722+03:00",
+        "lastUpdateAt": "2026-10-04T00:46:40.7621714+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "SGYR5Oc0",
+        "profileUpdatedAt": "2026-10-04T00:46:40.7621714+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-7ff321c749ec638ddb135f866b528794-f5714d62b7a172ef-02"
+  }
+}

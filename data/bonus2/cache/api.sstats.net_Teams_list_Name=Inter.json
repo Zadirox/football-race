@@ -1,0 +1,1452 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Inter",
+    "fetchedAt": "2026-12-20T01:07:32.401Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 100,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "tSCiHj0I"
+          ],
+          "pari": [
+            "426729"
+          ]
+        },
+        "id": 119,
+        "name": "Internacional",
+        "flashId": "tSCiHj0I",
+        "logoUrl": "https://sstats.net/assets/logos/119.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Iw7eKK25"
+          ],
+          "pari": [
+            "471012"
+          ]
+        },
+        "id": 505,
+        "name": "Inter",
+        "flashId": "Iw7eKK25",
+        "logoUrl": "https://sstats.net/assets/logos/505.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "zJX3Z3Da"
+          ],
+          "pari": [
+            "700146"
+          ]
+        },
+        "id": 1020,
+        "name": "Inter Zapresic",
+        "flashId": "zJX3Z3Da",
+        "logoUrl": "https://sstats.net/assets/logos/1020.png",
+        "country": {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "KK2QOIY7"
+          ]
+        },
+        "id": 1134,
+        "name": "Internacional de Bogota",
+        "flashId": "KK2QOIY7",
+        "logoUrl": "https://sstats.net/assets/logos/1134.png",
+        "country": {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "QwkNUoNH"
+          ],
+          "pari": [
+            "422899"
+          ]
+        },
+        "id": 1164,
+        "name": "Inter Turku",
+        "flashId": "QwkNUoNH",
+        "logoUrl": "https://sstats.net/assets/logos/1164.png",
+        "country": {
+          "code": "FI",
+          "name": "Finland"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "M50amPSA"
+          ],
+          "pari": [
+            "429625"
+          ]
+        },
+        "id": 1201,
+        "name": "Inter De Limeira",
+        "flashId": "M50amPSA",
+        "logoUrl": "https://sstats.net/assets/logos/1201.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "vRvKpKGc"
+          ],
+          "pari": [
+            "421982"
+          ]
+        },
+        "id": 2180,
+        "name": "FC Winterthur",
+        "flashId": "vRvKpKGc",
+        "logoUrl": "https://sstats.net/assets/logos/2180.png",
+        "country": {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "4CambolL"
+          ],
+          "pari": [
+            "419624"
+          ]
+        },
+        "id": 3342,
+        "name": "Inter Club d'Escaldes",
+        "flashId": "4CambolL",
+        "logoUrl": "https://sstats.net/assets/logos/3342.png",
+        "country": {
+          "code": "AD",
+          "name": "Andorra"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 3349,
+        "name": "Inter Club d'Escaldes II",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/3349.png",
+        "country": {
+          "code": "AD",
+          "name": "Andorra"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "fHiUlG3I"
+          ],
+          "pari": [
+            "497675"
+          ]
+        },
+        "id": 3826,
+        "name": "Internacional RS W",
+        "flashId": "fHiUlG3I",
+        "logoUrl": "https://sstats.net/assets/logos/3826.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "SGUUj41C"
+          ]
+        },
+        "id": 4203,
+        "name": "Geylang International",
+        "flashId": "SGUUj41C",
+        "logoUrl": "https://sstats.net/assets/logos/4203.png",
+        "country": {
+          "code": "SG",
+          "name": "Singapore"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 4448,
+        "name": "Inter de Grand-Goâve",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/4448.png",
+        "country": {
+          "code": "HT",
+          "name": "Haiti"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "j3jel3sN"
+          ]
+        },
+        "id": 4920,
+        "name": "Interclube",
+        "flashId": "j3jel3sN",
+        "logoUrl": "https://sstats.net/assets/logos/4920.png",
+        "country": {
+          "code": "AO",
+          "name": "Angola"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "lhjgcU2O"
+          ]
+        },
+        "id": 6800,
+        "name": "Inter Cherkessk",
+        "flashId": "lhjgcU2O",
+        "logoUrl": "https://sstats.net/assets/logos/6800.png",
+        "country": {
+          "code": "RU",
+          "name": "Russia"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 6873,
+        "name": "Internaţional Băleşti",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/6873.png",
+        "country": {
+          "code": "RO",
+          "name": "Romania"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 7474,
+        "name": "Inter Petrila",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/7474.png",
+        "country": {
+          "code": "RO",
+          "name": "Romania"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "xQttQvNr"
+          ]
+        },
+        "id": 7533,
+        "name": "Inter Milano W",
+        "flashId": "xQttQvNr",
+        "logoUrl": "https://sstats.net/assets/logos/7533.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "WUK4kAAj"
+          ]
+        },
+        "id": 7777,
+        "name": "Interporto",
+        "flashId": "WUK4kAAj",
+        "logoUrl": "https://sstats.net/assets/logos/7777.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "ITqbC964"
+          ]
+        },
+        "id": 7844,
+        "name": "Internacional SC",
+        "flashId": "ITqbC964",
+        "logoUrl": "https://sstats.net/assets/logos/7844.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "t2xoBNmA"
+          ]
+        },
+        "id": 7903,
+        "name": "Internazionale U19",
+        "flashId": "t2xoBNmA",
+        "logoUrl": "https://sstats.net/assets/logos/7903.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "MPdmNGmn"
+          ],
+          "pari": [
+            "409538"
+          ]
+        },
+        "id": 8160,
+        "name": "Intercity",
+        "flashId": "MPdmNGmn",
+        "logoUrl": "https://sstats.net/assets/logos/8160.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 9005,
+        "name": "Winterton Rangers",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/9005.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 9048,
+        "name": "Inter Nashville",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/9048.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "nsuujxKF"
+          ]
+        },
+        "id": 9206,
+        "name": "Legirus Inter",
+        "flashId": "nsuujxKF",
+        "logoUrl": "https://sstats.net/assets/logos/9206.png",
+        "country": {
+          "code": "FI",
+          "name": "Finland"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0AheRyBg"
+          ],
+          "pari": [
+            "441801"
+          ]
+        },
+        "id": 9568,
+        "name": "Inter Miami",
+        "flashId": "0AheRyBg",
+        "logoUrl": "https://sstats.net/assets/logos/9568.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "bqmuLjx8"
+          ]
+        },
+        "id": 9573,
+        "name": "Internacional de Madrid",
+        "flashId": "bqmuLjx8",
+        "logoUrl": "https://sstats.net/assets/logos/9573.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "I1OH1uf2"
+          ]
+        },
+        "id": 10051,
+        "name": "Inter Santa Maria",
+        "flashId": "I1OH1uf2",
+        "logoUrl": "https://sstats.net/assets/logos/10051.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10143,
+        "name": "Internacional",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10143.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "8zXZPGTE"
+          ],
+          "pari": [
+            "554686"
+          ]
+        },
+        "id": 10280,
+        "name": "Inter Miami II",
+        "flashId": "8zXZPGTE",
+        "logoUrl": "https://sstats.net/assets/logos/10280.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "WKAu7QHk"
+          ],
+          "pari": [
+            "458513"
+          ]
+        },
+        "id": 10547,
+        "name": "Inter Bratislava",
+        "flashId": "WKAu7QHk",
+        "logoUrl": "https://sstats.net/assets/logos/10547.png",
+        "country": {
+          "code": "SK",
+          "name": "Slovakia"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10716,
+        "name": "Internacional Tirana",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10716.png",
+        "country": {
+          "code": "AL",
+          "name": "Albania"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "lO4qHnak"
+          ],
+          "pari": [
+            "454586"
+          ]
+        },
+        "id": 10966,
+        "name": "Inter Moengotapoe",
+        "flashId": "lO4qHnak",
+        "logoUrl": "https://sstats.net/assets/logos/10966.png",
+        "country": {
+          "code": "SR",
+          "name": "Surinam"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10973,
+        "name": "Scholars International",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10973.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 11730,
+        "name": "Inter CDF",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/11730.png",
+        "country": {
+          "code": "HU",
+          "name": "Hungary"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 12045,
+        "name": "Winterbourne United",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/12045.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "MNOXupIc"
+          ],
+          "pari": [
+            "418824"
+          ]
+        },
+        "id": 12180,
+        "name": "Inter Star",
+        "flashId": "MNOXupIc",
+        "logoUrl": "https://sstats.net/assets/logos/12180.png",
+        "country": {
+          "code": "BI",
+          "name": "Burundi"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "vBeSXM5J"
+          ],
+          "pari": [
+            "801595"
+          ]
+        },
+        "id": 12214,
+        "name": "FC Inter Wanica",
+        "flashId": "vBeSXM5J",
+        "logoUrl": "https://sstats.net/assets/logos/12214.png",
+        "country": {
+          "code": "SR",
+          "name": "Surinam"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "8W51a99F"
+          ]
+        },
+        "id": 12250,
+        "name": "Inter Allies",
+        "flashId": "8W51a99F",
+        "logoUrl": "https://sstats.net/assets/logos/12250.png",
+        "country": {
+          "code": "GH",
+          "name": "Ghana"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "IJOgMVV3"
+          ],
+          "pari": [
+            "460592"
+          ]
+        },
+        "id": 12585,
+        "name": "Stockholm Internazionale",
+        "flashId": "IJOgMVV3",
+        "logoUrl": "https://sstats.net/assets/logos/12585.png",
+        "country": {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "C6OyDDun"
+          ],
+          "pari": [
+            "467894"
+          ]
+        },
+        "id": 12721,
+        "name": "Winterthur II",
+        "flashId": "C6OyDDun",
+        "logoUrl": "https://sstats.net/assets/logos/12721.png",
+        "country": {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "StGtx733"
+          ],
+          "pari": [
+            "422849"
+          ]
+        },
+        "id": 12793,
+        "name": "Inter Playa del Carmen",
+        "flashId": "StGtx733",
+        "logoUrl": "https://sstats.net/assets/logos/12793.png",
+        "country": {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "6VRrMPgf"
+          ]
+        },
+        "id": 12794,
+        "name": "Inter Türkspor Kiel",
+        "flashId": "6VRrMPgf",
+        "logoUrl": "https://sstats.net/assets/logos/12794.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "nJd7vP57"
+          ]
+        },
+        "id": 12795,
+        "name": "International Leipzig",
+        "flashId": "nJd7vP57",
+        "logoUrl": "https://sstats.net/assets/logos/12795.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "KfH6VBlg"
+          ]
+        },
+        "id": 12962,
+        "name": "Internacional U20",
+        "flashId": "KfH6VBlg",
+        "logoUrl": "https://sstats.net/assets/logos/12962.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "nRKeihLN"
+          ]
+        },
+        "id": 13014,
+        "name": "Inter Limeira U20",
+        "flashId": "nRKeihLN",
+        "logoUrl": "https://sstats.net/assets/logos/13014.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0bGNDJts"
+          ]
+        },
+        "id": 14020,
+        "name": "Inter Willemstad",
+        "flashId": "0bGNDJts",
+        "logoUrl": "https://sstats.net/assets/logos/14020.png",
+        "country": {
+          "code": "CW",
+          "name": "Curacao"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "UiYUuyzF"
+          ]
+        },
+        "id": 14221,
+        "name": "Inter Dobrich",
+        "flashId": "UiYUuyzF",
+        "logoUrl": "https://sstats.net/assets/logos/14221.png",
+        "country": {
+          "code": "BG",
+          "name": "Bulgaria"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 15158,
+        "name": "Houtem-Oplinter",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/15158.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 15214,
+        "name": "EV Internacional",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/15214.png",
+        "country": {
+          "code": "JP",
+          "name": "Japan"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "ELL2F65t"
+          ],
+          "pari": [
+            "422522"
+          ]
+        },
+        "id": 16167,
+        "name": "Inter Nouakchott",
+        "flashId": "ELL2F65t",
+        "logoUrl": "https://sstats.net/assets/logos/16167.png",
+        "country": {
+          "code": "MR",
+          "name": "Mauritania"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 16590,
+        "name": "Hope International",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/16590.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "6quhZ3m0"
+          ]
+        },
+        "id": 16791,
+        "name": "Inter Club",
+        "flashId": "6quhZ3m0",
+        "logoUrl": "https://sstats.net/assets/logos/16791.png",
+        "country": {
+          "code": "CD",
+          "name": "Congo"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 17051,
+        "name": "Internationale",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/17051.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 17094,
+        "name": "Saalbach-Hinterglemm",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/17094.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 17216,
+        "name": "Inter Aninoasa",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/17216.png",
+        "country": {
+          "code": "RO",
+          "name": "Romania"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "00b4lgmk"
+          ]
+        },
+        "id": 17594,
+        "name": "Intergym",
+        "flashId": "00b4lgmk",
+        "logoUrl": "https://sstats.net/assets/logos/17594.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "O4zZALz4"
+          ],
+          "pari": [
+            "492763"
+          ]
+        },
+        "id": 17598,
+        "name": "Inter Ibiza",
+        "flashId": "O4zZALz4",
+        "logoUrl": "https://sstats.net/assets/logos/17598.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "SAjsAnh9"
+          ]
+        },
+        "id": 17785,
+        "name": "Inter de Querétaro",
+        "flashId": "SAjsAnh9",
+        "logoUrl": "https://sstats.net/assets/logos/17785.png",
+        "country": {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "CINoyHZ8"
+          ]
+        },
+        "id": 17853,
+        "name": "Cittanova Interpiana",
+        "flashId": "CINoyHZ8",
+        "logoUrl": "https://sstats.net/assets/logos/17853.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 18517,
+        "name": "Inter Jyväskylä",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/18517.png",
+        "country": {
+          "code": "FI",
+          "name": "Finland"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "l0MGhMjn"
+          ]
+        },
+        "id": 18518,
+        "name": "Inter Turku II",
+        "flashId": "l0MGhMjn",
+        "logoUrl": "https://sstats.net/assets/logos/18518.png",
+        "country": {
+          "code": "FI",
+          "name": "Finland"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 18519,
+        "name": "Inter Turku O35",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/18519.png",
+        "country": {
+          "code": "FI",
+          "name": "Finland"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 18778,
+        "name": "Quintero Unido",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/18778.png",
+        "country": {
+          "code": "CL",
+          "name": "Chile"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 19177,
+        "name": "Inter Câmpulung",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/19177.png",
+        "country": {
+          "code": "RO",
+          "name": "Romania"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 19700,
+        "name": "Oberwinter",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/19700.png",
+        "country": {
+          "code": "AT",
+          "name": "Austria"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 19870,
+        "name": "Inter Litoral",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/19870.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 20062,
+        "name": "Inter Bangkok",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/20062.png",
+        "country": {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "tbldJO50"
+          ]
+        },
+        "id": 20270,
+        "name": "RSC Internacional",
+        "flashId": "tbldJO50",
+        "logoUrl": "https://sstats.net/assets/logos/20270.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "SORr1QDG"
+          ]
+        },
+        "id": 20274,
+        "name": "Inter Manacor",
+        "flashId": "SORr1QDG",
+        "logoUrl": "https://sstats.net/assets/logos/20274.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Ay9FF5FJ"
+          ]
+        },
+        "id": 20758,
+        "name": "Inter de Minas U20",
+        "flashId": "Ay9FF5FJ",
+        "logoUrl": "https://sstats.net/assets/logos/20758.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "OW9O6d1j"
+          ],
+          "pari": [
+            "446161"
+          ]
+        },
+        "id": 20795,
+        "name": "Inter Lions",
+        "flashId": "OW9O6d1j",
+        "logoUrl": "https://sstats.net/assets/logos/20795.png",
+        "country": {
+          "code": "AU",
+          "name": "Australia"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 20910,
+        "name": "Inter Vuosaari",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/20910.png",
+        "country": {
+          "code": "FI",
+          "name": "Finland"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 20965,
+        "name": "Inter San Francisco",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/20965.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "CvlMU4Xp"
+          ],
+          "pari": [
+            "698813"
+          ]
+        },
+        "id": 21530,
+        "name": "Internacional Podgorica",
+        "flashId": "CvlMU4Xp",
+        "logoUrl": "https://sstats.net/assets/logos/21530.png",
+        "country": {
+          "code": "ME",
+          "name": "Montenegro"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 21574,
+        "name": "Inter Manila",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/21574.png",
+        "country": {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 21820,
+        "name": "Stormvogels Drieslinter",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/21820.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22016,
+        "name": "Inter Soroca",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22016.png",
+        "country": {
+          "code": "MD",
+          "name": "Moldova"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22337,
+        "name": "Inter Aly'aa Tel Aviv",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22337.png",
+        "country": {
+          "code": "IL",
+          "name": "Israel"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22478,
+        "name": "Inter Manantay",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22478.png",
+        "country": {
+          "code": "PE",
+          "name": "Peru"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "K2ADKy2f"
+          ],
+          "pari": [
+            "718253"
+          ]
+        },
+        "id": 22595,
+        "name": "Inter Kashi",
+        "flashId": "K2ADKy2f",
+        "logoUrl": "https://sstats.net/assets/logos/22595.png",
+        "country": {
+          "code": "IN",
+          "name": "India"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "j7R6p6Th"
+          ]
+        },
+        "id": 22836,
+        "name": "Inter de Bebedouro U20",
+        "flashId": "j7R6p6Th",
+        "logoUrl": "https://sstats.net/assets/logos/22836.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "IqOwC2N8"
+          ],
+          "pari": [
+            "737925"
+          ]
+        },
+        "id": 22940,
+        "name": "Internacional Palmira W",
+        "flashId": "IqOwC2N8",
+        "logoUrl": "https://sstats.net/assets/logos/22940.png",
+        "country": {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22982,
+        "name": "Inter Turku III",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22982.png",
+        "country": {
+          "code": "FI",
+          "name": "Finland"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0varIrLq"
+          ]
+        },
+        "id": 23119,
+        "name": "Inter Gainesville",
+        "flashId": "0varIrLq",
+        "logoUrl": "https://sstats.net/assets/logos/23119.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "WAe0lmKS"
+          ]
+        },
+        "id": 23240,
+        "name": "Hope Internacional U20",
+        "flashId": "WAe0lmKS",
+        "logoUrl": "https://sstats.net/assets/logos/23240.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "OlWAdnam"
+          ]
+        },
+        "id": 23323,
+        "name": "Internacional SC U20",
+        "flashId": "OlWAdnam",
+        "logoUrl": "https://sstats.net/assets/logos/23323.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "8tIHbqDh"
+          ],
+          "pari": [
+            "735114"
+          ]
+        },
+        "id": 23326,
+        "name": "Internacional Palmira",
+        "flashId": "8tIHbqDh",
+        "logoUrl": "https://sstats.net/assets/logos/23326.png",
+        "country": {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "nJMA1mLp"
+          ]
+        },
+        "id": 23576,
+        "name": "Inter de Bebedouro",
+        "flashId": "nJMA1mLp",
+        "logoUrl": "https://sstats.net/assets/logos/23576.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 23714,
+        "name": "Inter Tartu",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/23714.png",
+        "country": {
+          "code": "EE",
+          "name": "Estonia"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 24042,
+        "name": "Internacional PB U20",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/24042.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "rTyUsWlH"
+          ],
+          "pari": [
+            "769141"
+          ]
+        },
+        "id": 24391,
+        "name": "Inter San Carlos",
+        "flashId": "rTyUsWlH",
+        "logoUrl": "https://sstats.net/assets/logos/24391.png",
+        "country": {
+          "code": "CR",
+          "name": "Costa-Rica"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "vNjRdbqb"
+          ]
+        },
+        "id": 24460,
+        "name": "LAC-Inter",
+        "flashId": "vNjRdbqb",
+        "logoUrl": "https://sstats.net/assets/logos/24460.png",
+        "country": {
+          "code": "AT",
+          "name": "Austria"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Od30wFVl"
+          ]
+        },
+        "id": 24483,
+        "name": "Internacional U17",
+        "flashId": "Od30wFVl",
+        "logoUrl": "https://sstats.net/assets/logos/24483.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 24499,
+        "name": "Inter 04",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/24499.png",
+        "country": {
+          "code": "HU",
+          "name": "Hungary"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 24636,
+        "name": "Winterswijk",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/24636.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "tnmMpaCE"
+          ],
+          "pari": [
+            "422347"
+          ]
+        },
+        "id": 24734,
+        "name": "Internazionale U20",
+        "flashId": "tnmMpaCE",
+        "logoUrl": "https://sstats.net/assets/logos/24734.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Q1rCX3tf"
+          ]
+        },
+        "id": 24825,
+        "name": "Hope Internacional",
+        "flashId": "Q1rCX3tf",
+        "logoUrl": "https://sstats.net/assets/logos/24825.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "06ROhr86"
+          ]
+        },
+        "id": 24920,
+        "name": "Inter de Minas",
+        "flashId": "06ROhr86",
+        "logoUrl": "https://sstats.net/assets/logos/24920.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "fcBkSSWa"
+          ]
+        },
+        "id": 25179,
+        "name": "Inter Sevilla",
+        "flashId": "fcBkSSWa",
+        "logoUrl": "https://sstats.net/assets/logos/25179.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "bBFZNVEf"
+          ]
+        },
+        "id": 25224,
+        "name": "Internacional 2",
+        "flashId": "bBFZNVEf",
+        "logoUrl": "https://sstats.net/assets/logos/25224.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      }
+    ],
+    "TotalCount": 116,
+    "traceId": "00-4c7fe8bc4a5a50590d8480b932400b6a-dbee4e788de115d5-02"
+  }
+}

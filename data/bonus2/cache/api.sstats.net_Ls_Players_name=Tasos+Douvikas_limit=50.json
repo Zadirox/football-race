@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Tasos+Douvikas&limit=50",
+    "fetchedAt": "2026-12-20T01:23:22.346Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-4db741b12c39d65bc5369ed7d7be5918-41549ac2c3c7bfec-02"
+  }
+}

@@ -1,0 +1,731 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Juventus",
+    "fetchedAt": "2026-12-20T01:07:50.454Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 31,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "4643"
+          ]
+        },
+        "countryId": 141,
+        "uniqueId": "02KSp5Z7",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "MJuIMkyB-6y3mftLP.png",
+        "updated": "2026-10-05T19:24:29.7977889+03:00",
+        "country": {
+          "num": 141,
+          "id": "nicaragua",
+          "name": "Nicaragua",
+          "abbr2": "NI",
+          "abbr3": "NIC"
+        },
+        "uid": "9a692844-8146-11f0-982a-3cecef730a49",
+        "id": "juventus-fc/02KSp5Z7",
+        "slug": "juventus-fc",
+        "name": "Juventus Managua"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7904"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "0dyAiB9J",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "n1J7ZZVg-GtNb9h2q.png",
+        "updated": "2026-09-30T05:29:25.3287917+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "a7266c02-0222-11ee-a159-d8cb8ac15be9",
+        "id": "juventus/0dyAiB9J",
+        "slug": "juventus",
+        "name": "Juventus U19"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "0jPoggzn",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "r9UDfGFG-C0UKeQsN.png",
+        "updated": "2026-10-06T03:16:25.318521+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "3f5a7ceb-a787-11f1-983d-3cecef730a49",
+        "id": "juventus-sp/0jPoggzn",
+        "slug": "juventus-sp",
+        "name": "Juventus-SP U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "4446"
+          ]
+        },
+        "countryId": 89,
+        "uniqueId": "0Oc9zjVk",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "Kdkyvs7k-CrTzmp8m.png",
+        "updated": "2026-10-23T01:30:14.0180225+03:00",
+        "country": {
+          "num": 89,
+          "id": "haiti",
+          "name": "Haiti",
+          "abbr2": "HT",
+          "abbr3": "HAI"
+        },
+        "uid": "ffb7af32-7eeb-11f0-982a-3cecef730a49",
+        "id": "juventus/0Oc9zjVk",
+        "slug": "juventus",
+        "name": "Juventus"
+      },
+      {
+        "mappings": {},
+        "countryId": 77,
+        "uniqueId": "2m8iG6ie",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "zasGD5UH-GtyBPwv4.png",
+        "updated": "2026-11-18T03:26:51.4891103+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "d127600b-1dc1-11ee-b461-bf26d837e884",
+        "id": "juventus-papus/2m8iG6ie",
+        "slug": "juventus-papus",
+        "name": "Juventus Papus"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12168"
+          ]
+        },
+        "countryId": 141,
+        "uniqueId": "2s6tY33B",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "M9j7P2xS-fyEb1cSh.png",
+        "updated": "2025-09-02T00:07:15.1795311+03:00",
+        "country": {
+          "num": 141,
+          "id": "nicaragua",
+          "name": "Nicaragua",
+          "abbr2": "NI",
+          "abbr3": "NIC"
+        },
+        "uid": "9eb596e3-8777-11f0-982a-3cecef730a49",
+        "id": "juventus-fc/2s6tY33B",
+        "slug": "juventus-fc",
+        "name": "Juventus Managua U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "4Shgtzua",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "tfd9ns6k-4zuZJ0rk.png",
+        "updated": "2025-12-17T06:45:20.5613201+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "66e52692-da8c-11f0-982f-3cecef730a49",
+        "id": "juventus-s-p/4Shgtzua",
+        "slug": "juventus-s-p",
+        "name": "Juventus S. P. U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 157,
+        "uniqueId": "69w1O3pJ",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "KWbq6DYA-Wt1Ybasg.png",
+        "updated": "2026-03-01T18:09:16.0359778+03:00",
+        "country": {
+          "num": 157,
+          "id": "romania",
+          "name": "Romania",
+          "abbr2": "ro",
+          "abbr3": "ROU"
+        },
+        "uid": "9bb4dabc-1580-11f1-9833-3cecef730a49",
+        "id": "juventus-pischia/69w1O3pJ",
+        "slug": "juventus-pischia",
+        "name": "Juventus Pischia"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "AJBgoUx1",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "IgO7K1ZA-Qmtm30D7.png",
+        "updated": "2026-10-08T09:48:58.3950041+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "1184b860-8c0a-11f1-9839-3cecef730a49",
+        "id": "juventus-sc/AJBgoUx1",
+        "slug": "juventus-sc",
+        "name": "Juventus SC W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10019"
+          ],
+          "pari": [
+            "429245"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "b5EIzft1",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "fqDqAclC-0xuEkbXt.png",
+        "updated": "2026-11-27T14:35:58.1938758+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "4809e378-0218-11ee-a159-d8cb8ac15be9",
+        "id": "juventus-sp/b5EIzft1",
+        "slug": "juventus-sp",
+        "name": "Juventus-SP"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "496"
+          ],
+          "pari": [
+            "455588"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "C06aJvIB",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "GKF3dlf5-0nz5yHcE.png",
+        "updated": "2026-12-20T00:43:03.1075899+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "a92eedd5-0221-11ee-a159-d8cb8ac15be9",
+        "id": "juventus/C06aJvIB",
+        "slug": "juventus",
+        "name": "Juventus"
+      },
+      {
+        "mappings": {},
+        "countryId": 98,
+        "uniqueId": "CKCZ4MYl",
+        "shortName": null,
+        "abbreviation": "FOR",
+        "logoUrl": "fNVyyDyB-0MYY9x4i.png",
+        "updated": "2026-10-17T09:00:13.4792333+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "6cbda7da-13bc-11f1-9833-3cecef730a49",
+        "id": "fortis-juventus/CKCZ4MYl",
+        "slug": "fortis-juventus",
+        "name": "Fortis Juventus"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "CzQxBmBk",
+        "shortName": "Gremio Juventus U20",
+        "abbreviation": "GRE",
+        "logoUrl": "tfPEKxeM-dbymYwDI.png",
+        "updated": "2026-11-14T14:33:00.1633307+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "24d329ea-e01f-11f1-9841-3cecef730a49",
+        "id": "gremio-juventus/CzQxBmBk",
+        "slug": "gremio-juventus",
+        "name": "Gremio Juventus U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 98,
+        "uniqueId": "dWVnMFO1",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "MFDxxrAr-GtNb9h2q.png",
+        "updated": "2026-02-27T13:11:14.0692603+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "a414eb6c-13c4-11f1-9833-3cecef730a49",
+        "id": "juventus/dWVnMFO1",
+        "slug": "juventus",
+        "name": "Juventus U15"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "EctHkaO7",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "zaHVKgDa-SIuy9kJg.png",
+        "updated": "2026-10-11T11:04:20.1043597+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "853dd667-13ab-11f1-9833-3cecef730a49",
+        "id": "ca-juventus/EctHkaO7",
+        "slug": "ca-juventus",
+        "name": "Juventus W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "25964"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "GM7EkOXq",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "ryyKTjwS-0CwcUlxD.png",
+        "updated": "2026-10-01T16:16:00.1727858+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "52160d23-7574-11f0-982a-3cecef730a49",
+        "id": "juventus-rj/GM7EkOXq",
+        "slug": "juventus-rj",
+        "name": "Juventus RJ"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8520"
+          ]
+        },
+        "countryId": 41,
+        "uniqueId": "jP4Bhlna",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "4SKiDxVH-COb8Gd1q.png",
+        "updated": "2026-10-17T07:36:25.9211175+03:00",
+        "country": {
+          "num": 41,
+          "id": "bulgaria",
+          "name": "Bulgaria",
+          "abbr2": "bg",
+          "abbr3": "BUL"
+        },
+        "uid": "9c1f9915-1db4-11ee-b461-bf26d837e884",
+        "id": "juventus-malchika/jP4Bhlna",
+        "slug": "juventus-malchika",
+        "name": "Juventus Malchika"
+      },
+      {
+        "mappings": {},
+        "countryId": 152,
+        "uniqueId": "lvnO5rCC",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "YPNDetEa-SjJShrJp.png",
+        "updated": "2026-10-03T20:20:02.2027007+03:00",
+        "country": {
+          "num": 152,
+          "id": "peru",
+          "name": "Peru",
+          "abbr2": "pe",
+          "abbr3": "PER"
+        },
+        "uid": "116b6a4f-accc-11ef-b474-853942e5a41a",
+        "id": "juventus-huamachuco/lvnO5rCC",
+        "slug": "juventus-huamachuco",
+        "name": "Juventus Huamachuco"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "6652"
+          ]
+        },
+        "countryId": 182,
+        "uniqueId": "pbmA6yfd",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "46Od0iUH-Ya0cpVgR.png",
+        "updated": "2026-11-29T09:27:07.5839001+03:00",
+        "country": {
+          "num": 182,
+          "id": "switzerland",
+          "name": "Switzerland",
+          "abbr2": "ch",
+          "abbr3": "SUI"
+        },
+        "uid": "f0cddfc9-0223-11ee-a159-d8cb8ac15be9",
+        "id": "young-fellows-juventus/pbmA6yfd",
+        "slug": "young-fellows-juventus",
+        "name": "YF Juventus"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1715"
+          ],
+          "pari": [
+            "408743"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "pW9laeGO",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "IgZqxJ6k-EXzXDYgS.png",
+        "updated": "2026-12-19T18:39:20.2852303+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "5771260d-022e-11ee-a159-d8cb8ac15be9",
+        "id": "juventus/pW9laeGO",
+        "slug": "juventus",
+        "name": "Juventus U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "QoQsG1hI",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "CK4vyUYA-UT0YSc0t.png",
+        "updated": "2026-09-30T21:32:36.351385+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "1ae93dd0-8087-11f0-982a-3cecef730a49",
+        "id": "juventus-minasnovense/QoQsG1hI",
+        "slug": "juventus-minasnovense",
+        "name": "Juventus Minasnovense"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "16786",
+            "27510"
+          ],
+          "pari": [
+            "662756"
+          ]
+        },
+        "countryId": 24,
+        "uniqueId": "tzpsqjFn",
+        "shortName": null,
+        "abbreviation": "BRU",
+        "logoUrl": "4QOYvK6k-bH6s7IOl.png",
+        "updated": "2026-12-13T08:02:13.8924658+03:00",
+        "country": {
+          "num": 24,
+          "id": "australia",
+          "name": "Australia",
+          "abbr2": "au",
+          "abbr3": "AUS"
+        },
+        "uid": "a01fa018-0955-11ee-b462-879841420925",
+        "id": "brunswick-juventus/tzpsqjFn",
+        "slug": "brunswick-juventus",
+        "name": "Brunswick Juventus"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "vgfbZ7c4",
+        "shortName": "Juventus CE W",
+        "abbreviation": "JUV",
+        "logoUrl": "bHCppODa-xGqcA1iK.png",
+        "updated": "2026-12-19T07:47:05.4528267+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "3cbe9eb3-fb67-11f1-9843-3cecef730a49",
+        "id": "juventus-ce/vgfbZ7c4",
+        "slug": "juventus-ce",
+        "name": "Juventus CE W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "23517"
+          ],
+          "pari": [
+            "666273"
+          ]
+        },
+        "countryId": 24,
+        "uniqueId": "viNeCDn3",
+        "shortName": null,
+        "abbreviation": "CAN",
+        "logoUrl": "hnGFcvkC-CSMEhQ4I.png",
+        "updated": "2026-10-05T12:01:00.0477835+03:00",
+        "country": {
+          "num": 24,
+          "id": "australia",
+          "name": "Australia",
+          "abbr2": "au",
+          "abbr3": "AUS"
+        },
+        "uid": "6d8d8eed-7b27-11f0-982a-3cecef730a49",
+        "id": "canberra-juventus/viNeCDn3",
+        "slug": "canberra-juventus",
+        "name": "Canberra Juventus"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1886"
+          ],
+          "pari": [
+            "417763"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "vNUKeXyQ",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "tpKleDVH-EXzXDYgS.png",
+        "updated": "2026-12-19T15:19:01.6883025+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "17dabfb9-0224-11ee-a159-d8cb8ac15be9",
+        "id": "juventus/vNUKeXyQ",
+        "slug": "juventus",
+        "name": "Juventus W"
+      },
+      {
+        "mappings": {},
+        "countryId": 157,
+        "uniqueId": "vPgmEFBl",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "lOjw2AyS-SdOSDBph.png",
+        "updated": "2026-10-09T15:05:28.6420221+03:00",
+        "country": {
+          "num": 157,
+          "id": "romania",
+          "name": "Romania",
+          "abbr2": "ro",
+          "abbr3": "ROU"
+        },
+        "uid": "d366a283-876f-11f0-982a-3cecef730a49",
+        "id": "juventus-timisoara/vPgmEFBl",
+        "slug": "juventus-timisoara",
+        "name": "Juventus Timisoara W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "13021"
+          ],
+          "pari": [
+            "483556"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "vqvG7lgb",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "U7wO0APq-MN1ETII2.png",
+        "updated": "2026-12-18T01:07:15.7105019+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "4d59770e-807c-11f0-982a-3cecef730a49",
+        "id": "ca-juventus/vqvG7lgb",
+        "slug": "ca-juventus",
+        "name": "CA Juventus U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12912"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "WQwKth4m",
+        "shortName": null,
+        "abbreviation": "GRE",
+        "logoUrl": "W2jYLET0-hfOuVPMA.png",
+        "updated": "2026-10-18T23:51:35.4743757+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "cfe742f1-024a-11ee-aee6-a0313308fc1d",
+        "id": "gremio-juventus/WQwKth4m",
+        "slug": "gremio-juventus",
+        "name": "Gremio Juventus"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "23732"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "WvLbLLio",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "Mu5d2Lf5-ERJrHl34.png",
+        "updated": "2026-10-05T06:58:45.9441254+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "0fa0cbf0-8147-11f0-982a-3cecef730a49",
+        "id": "juventus-ce/WvLbLLio",
+        "slug": "juventus-ce",
+        "name": "Juventus CE U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "24744"
+          ],
+          "pari": [
+            "495727"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "x6Gk5894",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "IPsLYHU0-GtNb9h2q.png",
+        "updated": "2026-12-17T05:03:59.3696211+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "95d1c766-5b3c-11ef-b46c-e4ebe9c41ab3",
+        "id": "juventus/x6Gk5894",
+        "slug": "juventus",
+        "name": "Juventus U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "26593"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "xzZqgGKj",
+        "shortName": null,
+        "abbreviation": "JUV",
+        "logoUrl": "2X7QQNle-xrA052fO.png",
+        "updated": "2026-12-03T11:07:17.7243441+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "e7dfdc1f-809b-11f0-982a-3cecef730a49",
+        "id": "juventus/xzZqgGKj",
+        "slug": "juventus",
+        "name": "Juventus U21"
+      }
+    ],
+    "traceId": "00-24b8b7a954c8faba6576fd221deb240f-e59b32b94b8cd1d0-02"
+  }
+}

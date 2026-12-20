@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=nmecha&limit=50",
+    "fetchedAt": "2026-12-20T01:33:42.672Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "6D2Vm8M8",
+        "slug": "nmecha-lukas",
+        "name": "Lukas Nmecha",
+        "shortName": "Nmecha L.",
+        "countryId": 81,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:21:10.088159+03:00",
+        "lastUpdateAt": "2026-11-27T17:15:15.6172197+03:00",
+        "currentMarketValue": "€9.4m",
+        "birthdate": "1998-12-14",
+        "photoUrl": "GdBCy1FG-OxFfLyvC.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "tUxUbLR2",
+        "profileUpdatedAt": "2026-11-27T17:15:15.6172197+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "80RErj9O",
+        "slug": "nmecha-felix",
+        "name": "Felix Nmecha",
+        "shortName": "Nmecha F.",
+        "countryId": 81,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T19:35:27.5878932+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:38.2033242+03:00",
+        "currentMarketValue": "€53.8m",
+        "birthdate": "2000-10-10",
+        "photoUrl": "ED6rZhyS-YmEqyQ16.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "nP1i5US1",
+        "profileUpdatedAt": "2026-11-23T21:53:38.2033242+03:00"
+      },
+      {
+        "country": {
+          "num": 143,
+          "id": "nigeria",
+          "name": "Nigeria",
+          "abbr2": "ng",
+          "abbr3": "NGA"
+        },
+        "id": "KrWDtMlH",
+        "slug": "nmecha-j",
+        "name": "Johnson Nmecha",
+        "shortName": "Nmecha J.",
+        "countryId": 143,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T22:54:23.0042642+03:00",
+        "lastUpdateAt": "2026-11-23T05:13:08.905171+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-12-22",
+        "photoUrl": null,
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "OlLhCm2D",
+        "profileUpdatedAt": "2026-11-23T05:13:08.905171+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1b486d0a04b49c536fe07a8e93c8c41e-eab095ddb8cf440f-02"
+  }
+}

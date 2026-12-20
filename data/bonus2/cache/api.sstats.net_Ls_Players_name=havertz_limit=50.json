@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=havertz&limit=50",
+    "fetchedAt": "2026-12-20T01:27:32.609Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "rH8BZWiI",
+        "slug": "havertz-kai",
+        "name": "Kai Havertz",
+        "shortName": "Havertz K.",
+        "countryId": 81,
+        "role": "Forward",
+        "createdAt": "2026-09-27T19:35:27.5878932+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:40.7937964+03:00",
+        "currentMarketValue": "€56.9m",
+        "birthdate": "1999-06-11",
+        "photoUrl": "AuSWedBr-2oXyFEI1.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "hA1Zm19f",
+        "profileUpdatedAt": "2026-11-23T21:53:40.7937964+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b5cc3f4b196236a5a14b87bd8a19b189-cd148f742603e1bc-02"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Paris+Saint+Germain",
+    "fetchedAt": "2026-12-20T01:07:56.085Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "traceId": "00-f6ef22b94928f65ddcbc3a888e9416bc-490eda9e51b77810-02"
+  }
+}

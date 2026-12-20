@@ -1,0 +1,317 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Belgium",
+    "fetchedAt": "2026-12-20T01:09:34.322Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 14,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "27082"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "0jSNgOLT",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "QFVO6E5k-jJLs1iun.png",
+        "updated": "2025-12-03T23:24:34.8872707+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "4a99f243-80b1-11f0-982a-3cecef730a49",
+        "id": "belgium/0jSNgOLT",
+        "slug": "belgium",
+        "name": "Belgium U23 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "17942"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "4lNMUjDQ",
+        "shortName": null,
+        "abbreviation": "BEL",
+        "logoUrl": "EqDLFziC-YwmRHSUk.png",
+        "updated": "2026-12-16T14:37:54.1059804+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0783a233-805b-11f0-982a-3cecef730a49",
+        "id": "belgium/4lNMUjDQ",
+        "slug": "belgium",
+        "name": "Belgium U17"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "8S9hmAcJ",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "OI56ppDr-I5chyk0E.png",
+        "updated": "2026-03-01T09:12:51.8484757+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "ad3385fe-1535-11f1-9833-3cecef730a49",
+        "id": "belgium/8S9hmAcJ",
+        "slug": "belgium",
+        "name": "Belgium U20 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "AJaICLPm",
+        "shortName": null,
+        "abbreviation": "BEL",
+        "logoUrl": "AiQksJUH-CUoVGnpd.png",
+        "updated": "2026-12-18T13:22:10.525061+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a0f345f-809d-11f0-982a-3cecef730a49",
+        "id": "belgium/AJaICLPm",
+        "slug": "belgium",
+        "name": "Belgium U19 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "bcaPRnRn",
+        "shortName": null,
+        "abbreviation": "BEL",
+        "logoUrl": "zBwWNO5k-CUoVGnpd.png",
+        "updated": "2026-12-18T12:36:23.5735421+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "317b2db3-809d-11f0-982a-3cecef730a49",
+        "id": "belgium/bcaPRnRn",
+        "slug": "belgium",
+        "name": "Belgium U17 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "d8b4AOLK",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "j3ePJWmC-A1ZCuWMd.png",
+        "updated": "2025-10-18T23:40:28.680655+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "6a4ace36-80a1-11f0-982a-3cecef730a49",
+        "id": "belgium/d8b4AOLK",
+        "slug": "belgium",
+        "name": "Belgium U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1"
+          ],
+          "pari": [
+            "459200"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "GbB957na",
+        "shortName": null,
+        "abbreviation": "BEL",
+        "logoUrl": "AqUnTDAN-dtrVaP64.png",
+        "updated": "2026-11-21T04:02:46.6633635+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "d69cb39f-023e-11ee-aee6-a0313308fc1d",
+        "id": "belgium/GbB957na",
+        "slug": "belgium",
+        "name": "Belgium"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "h8fvyhlD",
+        "shortName": null,
+        "abbreviation": "BEL",
+        "logoUrl": "4YH6u7kC-raJr9r28.png",
+        "updated": "2026-12-16T20:00:56.4744437+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "f3bd5d4d-805a-11f0-982a-3cecef730a49",
+        "id": "belgium/h8fvyhlD",
+        "slug": "belgium",
+        "name": "Belgium U19"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "Kfoqwna2",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "WpzfBVkC-h8Nyy4FI.png",
+        "updated": "2025-10-19T01:43:07.1574383+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "ff3353f4-80b0-11f0-982a-3cecef730a49",
+        "id": "belgium/Kfoqwna2",
+        "slug": "belgium",
+        "name": "Belgium U16 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "lfGwAJ96",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "GSPLB7xS-A1ZCuWMd.png",
+        "updated": "2025-08-25T01:32:21.3578194+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "327c41d9-813a-11f0-982a-3cecef730a49",
+        "id": "belgium/lfGwAJ96",
+        "slug": "belgium",
+        "name": "Belgium U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "nTD7LT9c",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "Czvxw0jC-v5aYTK66.png",
+        "updated": "2025-10-18T23:43:53.9104858+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2abac563-80a1-11f0-982a-3cecef730a49",
+        "id": "belgium/nTD7LT9c",
+        "slug": "belgium",
+        "name": "Belgium U16"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "OKHEY9PJ",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "UV6RUcWg-GOciZIyc.png",
+        "updated": "2026-02-27T13:04:41.9524626+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "bb7179ee-13c3-11f1-9833-3cecef730a49",
+        "id": "belgium/OKHEY9PJ",
+        "slug": "belgium",
+        "name": "Belgium U23"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1777"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "SvSUBuuf",
+        "shortName": null,
+        "abbreviation": "BEL",
+        "logoUrl": "WlTucDne-CUoVGnpd.png",
+        "updated": "2026-11-04T13:29:18.4936433+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a6e58e6-1a0d-11ee-b461-bf26d837e884",
+        "id": "belgium/SvSUBuuf",
+        "slug": "belgium",
+        "name": "Belgium W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8183"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "U7UV0KFC",
+        "shortName": null,
+        "abbreviation": "BEL",
+        "logoUrl": "z9KcFNPq-rays7Res.png",
+        "updated": "2026-11-27T07:40:26.9836625+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "936f4e13-805a-11f0-982a-3cecef730a49",
+        "id": "belgium/U7UV0KFC",
+        "slug": "belgium",
+        "name": "Belgium U21"
+      }
+    ],
+    "traceId": "00-e01deeb100ca0d36b03831779cbeaa84-70c31eb231c7cdf2-02"
+  }
+}

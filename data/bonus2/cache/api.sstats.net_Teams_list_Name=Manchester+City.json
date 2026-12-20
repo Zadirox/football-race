@@ -1,0 +1,114 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Manchester+City",
+    "fetchedAt": "2026-12-20T01:06:30.798Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 6,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "Wtn9Stg0"
+          ],
+          "pari": [
+            "420450"
+          ]
+        },
+        "id": 50,
+        "name": "Manchester City",
+        "flashId": "Wtn9Stg0",
+        "logoUrl": "https://sstats.net/assets/logos/50.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "bcOx8Zz6"
+          ],
+          "pari": [
+            "419243"
+          ]
+        },
+        "id": 1854,
+        "name": "Manchester City W",
+        "flashId": "bcOx8Zz6",
+        "logoUrl": "https://sstats.net/assets/logos/1854.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "CneqrLwi"
+          ],
+          "pari": [
+            "488997"
+          ]
+        },
+        "id": 7197,
+        "name": "Manchester City U21",
+        "flashId": "CneqrLwi",
+        "logoUrl": "https://sstats.net/assets/logos/7197.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "AVQqo9nm"
+          ]
+        },
+        "id": 7914,
+        "name": "Manchester City U19",
+        "flashId": "AVQqo9nm",
+        "logoUrl": "https://sstats.net/assets/logos/7914.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "SdeaURfM"
+          ]
+        },
+        "id": 15381,
+        "name": "Manchester City U18",
+        "flashId": "SdeaURfM",
+        "logoUrl": "https://sstats.net/assets/logos/15381.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0OHuBVAO"
+          ]
+        },
+        "id": 15637,
+        "name": "Manchester City U23",
+        "flashId": "0OHuBVAO",
+        "logoUrl": "https://sstats.net/assets/logos/15637.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      }
+    ],
+    "TotalCount": 6,
+    "traceId": "00-366e557f415719ef231df802fae06f50-43008d906e76b12f-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=zhegrova&limit=50",
+    "fetchedAt": "2026-12-20T01:22:56.283Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 212,
+          "id": "kosovo",
+          "name": "Kosovo",
+          "abbr2": "xk",
+          "abbr3": "KOS"
+        },
+        "id": "vqK5oQ8e",
+        "slug": "zhegrova-edon",
+        "name": "Edon Zhegrova",
+        "shortName": "Zhegrova E.",
+        "countryId": 212,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:16:44.3991765+03:00",
+        "lastUpdateAt": "2026-11-27T20:35:53.2101313+03:00",
+        "currentMarketValue": "€9.9m",
+        "birthdate": "1999-03-31",
+        "photoUrl": "2q47obwS-xzvTsuB7.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "C06aJvIB",
+        "profileUpdatedAt": "2026-11-27T20:35:53.2101313+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b36b1b1ce941523b2a093f7686eedb22-48676ae66fc1b78a-02"
+  }
+}

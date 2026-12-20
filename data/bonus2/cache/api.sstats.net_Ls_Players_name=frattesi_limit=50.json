@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=frattesi&limit=50",
+    "fetchedAt": "2026-12-20T01:26:14.842Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "WlVuvCqU",
+        "slug": "frattesi-davide",
+        "name": "Davide Frattesi",
+        "shortName": "Frattesi D.",
+        "countryId": 98,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:58:59.3012035+03:00",
+        "lastUpdateAt": "2026-11-26T12:21:57.4995527+03:00",
+        "currentMarketValue": "€20.9m",
+        "birthdate": "1999-09-22",
+        "photoUrl": "AVYeLwCa-ARfQTsXc.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "URcSl02h",
+        "profileUpdatedAt": "2026-11-26T12:21:57.4995527+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-70a7bc90721c90ae92c2be0c3d716142-4268bd5abcf99710-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=trincao&limit=50",
+    "fetchedAt": "2026-12-20T01:34:58.368Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "vmYemyQS",
+        "slug": "trincao",
+        "name": "Trincao",
+        "shortName": "Trincao",
+        "countryId": 155,
+        "role": "Forward",
+        "createdAt": "2026-09-27T18:38:24.7177133+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:01.470784+03:00",
+        "currentMarketValue": "€40.3m",
+        "birthdate": "1999-12-29",
+        "photoUrl": "8p74FIHG-A17cusoe.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "0MHmoCY0",
+        "profileUpdatedAt": "2026-11-24T02:37:01.470784+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-94f778f693e350d133db0be2c2ca9cee-75ecd7e9a756b213-02"
+  }
+}

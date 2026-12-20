@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Gianluca+Scamacca&limit=50",
+    "fetchedAt": "2026-12-20T01:33:29.652Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "vDgQxOYl",
+        "slug": "scamacca-gianluca",
+        "name": "Gianluca Scamacca",
+        "shortName": "Scamacca G.",
+        "countryId": 98,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:53:27.6330248+03:00",
+        "lastUpdateAt": "2026-11-26T15:54:57.3668676+03:00",
+        "currentMarketValue": "€24.1m",
+        "birthdate": "1999-01-01",
+        "photoUrl": "MotGVlgl-2edrIJSk.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "8C9JjMXu",
+        "profileUpdatedAt": "2026-11-26T15:54:57.3668676+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-5bd6a8e69f0b6c891f99ccb02fa955c0-8c30a9c2c874b63a-02"
+  }
+}

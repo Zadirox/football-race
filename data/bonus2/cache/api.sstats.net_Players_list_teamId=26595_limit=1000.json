@@ -1,0 +1,15 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Players/list?teamId=26595&limit=1000",
+    "fetchedAt": "2026-12-20T01:07:57.379Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "TotalCount": 0,
+    "traceId": "00-e5a43a4b974a9f12ba9ffff6d34e5da3-65f201f286cbb216-02"
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=France",
+    "fetchedAt": "2026-12-20T01:09:23.054Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 20,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "27109"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "0Im1F71i",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "jZBNz3U0-219XShwi.png",
+        "updated": "2025-10-19T01:43:16.6243446+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "11b121fd-80b1-11f0-982a-3cecef730a49",
+        "id": "france/0Im1F71i",
+        "slug": "france",
+        "name": "France U16 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 77,
+        "uniqueId": "0phYfpw0",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "",
+        "updated": "2026-03-03T05:48:07.0282166+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "66acd825-16ab-11f1-9833-3cecef730a49",
+        "id": "france-98/0phYfpw0",
+        "slug": "france-98",
+        "name": "France 98"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "19083"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "8bH2Rc9i",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "xnO1ZvU0-W2tf7Z7q.png",
+        "updated": "2026-10-17T21:03:20.571543+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "308c74c7-80b0-11f0-982a-3cecef730a49",
+        "id": "france/8bH2Rc9i",
+        "slug": "france",
+        "name": "France U20 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "d8emJpro",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "6gb0pCiT-219XShwi.png",
+        "updated": "2025-10-18T23:44:00.651744+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "30cccc27-80a1-11f0-982a-3cecef730a49",
+        "id": "france/d8emJpro",
+        "slug": "france",
+        "name": "France U16"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "19062"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "dOF3AwPC",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "ra1a37oe-Eg47naWG.png",
+        "updated": "2026-12-18T13:22:10.5269181+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a0f3467-809d-11f0-982a-3cecef730a49",
+        "id": "france/dOF3AwPC",
+        "slug": "france",
+        "name": "France U19 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27110"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "Eqmsedwf",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "EL4m5wT0-IqGe7NUC.png",
+        "updated": "2025-10-26T06:17:50.8840712+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "d3143eae-80b0-11f0-982a-3cecef730a49",
+        "id": "france/Eqmsedwf",
+        "slug": "france",
+        "name": "France U23 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "fVHLQcLa",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "Gl7pW2e5-8d1bFf5R.png",
+        "updated": "2026-10-06T14:42:00.2916464+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "bc9b8a91-49a9-11ee-b462-f7d33c9444ce",
+        "id": "france/fVHLQcLa",
+        "slug": "france",
+        "name": "France U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1725"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "G0E4tMc9",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "IPscdfUH-f1ssR6MT.png",
+        "updated": "2026-12-14T12:58:15.6330258+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a6e58e9-1a0d-11ee-b461-bf26d837e884",
+        "id": "france/G0E4tMc9",
+        "slug": "france",
+        "name": "France W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "IZSo58KJ",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "x2VImfBr-vFd3Qll9.png",
+        "updated": "2026-10-18T09:53:32.9659374+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "d66c26e8-15ca-11f1-9833-3cecef730a49",
+        "id": "france/IZSo58KJ",
+        "slug": "france",
+        "name": "France Univ. W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "jg6e8Jur",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "rkolVmne-0C7VKhxq.png",
+        "updated": "2026-10-19T06:44:05.9939786+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "a64527f2-80af-11f0-982a-3cecef730a49",
+        "id": "france/jg6e8Jur",
+        "slug": "france",
+        "name": "France Univ."
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10287"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "no6QnTnJ",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "zqBoAXme-hdLkHVh5.png",
+        "updated": "2026-10-17T13:52:45.9244827+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "3c68ca73-80a0-11f0-982a-3cecef730a49",
+        "id": "france/no6QnTnJ",
+        "slug": "france",
+        "name": "France U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12507"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "p0tRv8Kg",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "6sCXmyUH-lCjW2ZYm.png",
+        "updated": "2026-12-16T14:37:54.0770909+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0da6dde6-805b-11f0-982a-3cecef730a49",
+        "id": "france/p0tRv8Kg",
+        "slug": "france",
+        "name": "France U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "2"
+          ],
+          "pari": [
+            "489182"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "QkGeVG1n",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "04V6zbA6-0bvH5S2D.png",
+        "updated": "2026-11-21T04:02:46.744161+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "40e5ce39-023e-11ee-aee6-a0313308fc1d",
+        "id": "france/QkGeVG1n",
+        "slug": "france",
+        "name": "France"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8194"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "ShmZavVI",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "b35ljhSq-4AglZ3Ej.png",
+        "updated": "2026-11-27T07:40:26.9677092+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "9ff37566-805a-11f0-982a-3cecef730a49",
+        "id": "france/ShmZavVI",
+        "slug": "france",
+        "name": "France U21"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "txHbYtHJ",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "vHecO9lC-2gFIgGwp.png",
+        "updated": "2026-10-12T01:07:33.776854+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "03b169f4-80a0-11f0-982a-3cecef730a49",
+        "id": "france/txHbYtHJ",
+        "slug": "france",
+        "name": "France Ol."
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "UwtCiKYH",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "z7KHCde5-vDB6j63E.png",
+        "updated": "2026-02-28T05:35:26.0028674+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "22dbbb9f-144e-11f1-9833-3cecef730a49",
+        "id": "france/UwtCiKYH",
+        "slug": "france",
+        "name": "France B W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "WjLkrHP8",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "d6yqYtRq-UXOzul32.png",
+        "updated": "2026-10-01T18:19:05.5238981+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "4dae95f6-f55a-11f0-9833-3cecef730a49",
+        "id": "team-france/WjLkrHP8",
+        "slug": "team-france",
+        "name": "Team France"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "YL4McSPu",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "0CuWJtBN-pbrDcvc8.png",
+        "updated": "2026-12-16T20:00:56.4789437+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "ed938cce-805a-11f0-982a-3cecef730a49",
+        "id": "france/YL4McSPu",
+        "slug": "france",
+        "name": "France U19"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "Ym2SWsO1",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "WzPtfdGG-MayHMmvd.png",
+        "updated": "2025-08-25T06:37:52.2314189+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "de6284d0-8164-11f0-982a-3cecef730a49",
+        "id": "france/Ym2SWsO1",
+        "slug": "france",
+        "name": "France U23"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "26053"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "zFE79cvJ",
+        "shortName": null,
+        "abbreviation": "FRA",
+        "logoUrl": "GYIx5FPq-AT1UoSu6.png",
+        "updated": "2026-12-18T12:36:23.6260194+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2ade68e2-809d-11f0-982a-3cecef730a49",
+        "id": "france/zFE79cvJ",
+        "slug": "france",
+        "name": "France U17 W"
+      }
+    ],
+    "traceId": "00-5f8b71428d156a526e29c3ee0bcfeca7-fd566a4ef7005033-02"
+  }
+}

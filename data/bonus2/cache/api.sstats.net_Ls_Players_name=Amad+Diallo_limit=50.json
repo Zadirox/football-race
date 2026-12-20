@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Amad+Diallo&limit=50",
+    "fetchedAt": "2026-12-20T01:20:45.377Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 58,
+          "id": "ivory-coast",
+          "name": "Ivory Coast",
+          "abbr2": "ci",
+          "abbr3": "IVO"
+        },
+        "id": "I5Rhq1WL",
+        "slug": "traore-amad",
+        "name": "Amad Diallo",
+        "shortName": "Diallo A.",
+        "countryId": 58,
+        "role": "Forward",
+        "createdAt": "2026-09-27T19:33:16.3688589+03:00",
+        "lastUpdateAt": "2026-11-23T22:31:07.2867049+03:00",
+        "currentMarketValue": "€44.7m",
+        "birthdate": "2002-07-11",
+        "photoUrl": "8Y02pUg5-xp5ORzz0.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-23T22:31:07.2867049+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-99fbca41a9d115bf191c7e850be9c9bd-9222969d3f9ca32f-02"
+  }
+}

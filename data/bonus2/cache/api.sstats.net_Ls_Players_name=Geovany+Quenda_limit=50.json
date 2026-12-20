@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Geovany+Quenda&limit=50",
+    "fetchedAt": "2026-12-20T01:25:15.007Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "StyGYS8e",
+        "slug": "quenda-geovany",
+        "name": "Geovany Quenda",
+        "shortName": "Quenda G.",
+        "countryId": 155,
+        "role": "Forward",
+        "createdAt": "2026-09-28T00:33:53.2840559+03:00",
+        "lastUpdateAt": "2026-11-28T10:04:55.6559741+03:00",
+        "currentMarketValue": "€41.1m",
+        "birthdate": "2007-04-30",
+        "photoUrl": "t2impLEa-A9cfGmRH.png",
+        "contractExpires": "2034-06-30",
+        "gender": 1,
+        "currentTeamId": "4fGZN2oK",
+        "profileUpdatedAt": "2026-11-28T10:04:55.6559741+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-d87bd59b2f9c3b961a4e51e89619a6da-d447aa388d211ab0-02"
+  }
+}

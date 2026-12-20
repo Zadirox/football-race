@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Jeremy+Jacquet&limit=50",
+    "fetchedAt": "2026-12-20T01:25:24.990Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "h0WK6DL4",
+        "slug": "jacquet-jeremy",
+        "name": "Jeremy Jacquet",
+        "shortName": "Jacquet J.",
+        "countryId": 77,
+        "role": "Defender",
+        "createdAt": "2026-09-27T12:53:51.8648043+03:00",
+        "lastUpdateAt": "2026-11-28T04:21:10.1425155+03:00",
+        "currentMarketValue": "€55.4m",
+        "birthdate": "2005-07-13",
+        "photoUrl": "vB2Oc9xS-hUlKfeMM.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "lId4TMwf",
+        "profileUpdatedAt": "2026-11-28T04:21:10.1425155+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f2a45ef12e1fbb87368915f8263cbcd5-282789d1079a62ce-02"
+  }
+}

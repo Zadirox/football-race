@@ -1,0 +1,191 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Aston+Villa",
+    "fetchedAt": "2026-12-20T01:06:20.851Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "7190"
+          ],
+          "pari": [
+            "491118"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "0dyvTBSN",
+        "shortName": null,
+        "abbreviation": "AST",
+        "logoUrl": "l6RXfn7k-hh1UGvKP.png",
+        "updated": "2026-12-20T00:01:15.8104388+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "1975d636-0242-11ee-aee6-a0313308fc1d",
+        "id": "aston-villa/0dyvTBSN",
+        "slug": "aston-villa",
+        "name": "Aston Villa U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "24970"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "8dEhhGq0",
+        "shortName": null,
+        "abbreviation": "AST",
+        "logoUrl": "StI3hvT0-Onz6Q9yG.png",
+        "updated": "2026-12-09T02:43:59.7714832+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "f187204f-69ed-11ef-b46d-c6632fdc4797",
+        "id": "aston-villa/8dEhhGq0",
+        "slug": "aston-villa",
+        "name": "Aston Villa U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "14219"
+          ],
+          "pari": [
+            "418538"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "AaUYwhYM",
+        "shortName": null,
+        "abbreviation": "AST",
+        "logoUrl": "SQV5Tzle-6ZZSYCuB.png",
+        "updated": "2026-12-20T01:17:32.8268271+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "515626ef-1dbe-11ee-b461-bf26d837e884",
+        "id": "aston-villa/AaUYwhYM",
+        "slug": "aston-villa",
+        "name": "Aston Villa W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15389"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "jmEYHzYK",
+        "shortName": null,
+        "abbreviation": "AST",
+        "logoUrl": "lMDVJkne-86CREIyB.png",
+        "updated": "2026-12-20T01:17:48.6022798+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "94fa4986-8053-11f0-982a-3cecef730a49",
+        "id": "aston-villa/jmEYHzYK",
+        "slug": "aston-villa",
+        "name": "Aston Villa U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15632"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "QZzNRje5",
+        "shortName": null,
+        "abbreviation": "AST",
+        "logoUrl": "xGXsPzFa-6DKqS1Oe.png",
+        "updated": "2026-10-08T23:54:44.2677374+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "ce6c9735-874c-11f0-982a-3cecef730a49",
+        "id": "aston-villa/QZzNRje5",
+        "slug": "aston-villa",
+        "name": "Aston Villa U23"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "66"
+          ],
+          "pari": [
+            "474536"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "W00wmLO0",
+        "shortName": null,
+        "abbreviation": "AST",
+        "logoUrl": "UHchCEVH-jwz95gs0.png",
+        "updated": "2026-12-13T23:31:58.42212+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "40996926-0223-11ee-a159-d8cb8ac15be9",
+        "id": "aston-villa/W00wmLO0",
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "22805"
+          ]
+        },
+        "countryId": 21,
+        "uniqueId": "zigaEjYs",
+        "shortName": null,
+        "abbreviation": "AST",
+        "logoUrl": "fc7TbGVH-C0jLU3Ms.png",
+        "updated": "2026-12-12T11:14:18.8065258+03:00",
+        "country": {
+          "num": 21,
+          "id": "antigua-barbuda",
+          "name": "Antigua & Barbuda",
+          "abbr2": "AG",
+          "abbr3": "ATG"
+        },
+        "uid": "ca30ea88-8074-11f0-982a-3cecef730a49",
+        "id": "aston-villa/zigaEjYs",
+        "slug": "aston-villa",
+        "name": "Aston Villa"
+      }
+    ],
+    "traceId": "00-14a9907b6e48c8226b20e6b6c3cc8c98-79b7f51889f9211b-02"
+  }
+}

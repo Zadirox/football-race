@@ -1,0 +1,135 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=tielemans&limit=50",
+    "fetchedAt": "2026-12-20T01:26:49.209Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 5,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "88gVI8cf",
+        "slug": "tielemans-nick",
+        "name": "Nick Tielemans",
+        "shortName": "Tielemans N.",
+        "countryId": 139,
+        "role": "Forward",
+        "createdAt": "2026-10-05T07:33:57.1503858+03:00",
+        "lastUpdateAt": "2026-10-05T09:06:10.6583825+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1992-07-02",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "xYfgpxuf",
+        "profileUpdatedAt": "2026-10-05T07:38:05.0813937+03:00"
+      },
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "dM1gF8Ve",
+        "slug": "tielemans-stefan",
+        "name": "Stefan Tielemans",
+        "shortName": "Tielemans S.",
+        "countryId": 139,
+        "role": null,
+        "createdAt": "2026-10-08T22:38:04.8086984+03:00",
+        "lastUpdateAt": "2026-10-13T05:35:14.7815612+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1997-03-12",
+        "photoUrl": "Mq341rf5-Opu1NVSS.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-13T05:35:14.7815612+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "GtkTQyib",
+        "slug": "tielemans-youri",
+        "name": "Youri Tielemans",
+        "shortName": "Tielemans Y.",
+        "countryId": 32,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:15:31.9760651+03:00",
+        "lastUpdateAt": "2026-11-24T04:12:31.8924007+03:00",
+        "currentMarketValue": "€30.6m",
+        "birthdate": "1997-05-07",
+        "photoUrl": "bZcscvXg-pAn1Kji9.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-24T04:12:31.8924007+03:00"
+      },
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "OdEKK8Hu",
+        "slug": "tielemans-jesper",
+        "name": "Jesper Tielemans",
+        "shortName": "Tielemans J.",
+        "countryId": 139,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:53:23.9061775+03:00",
+        "lastUpdateAt": "2026-11-25T07:30:51.7924326+03:00",
+        "currentMarketValue": "€45k",
+        "birthdate": "2006-05-17",
+        "photoUrl": "OA2g95FG-IipwvD2i.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "6VbkuOqa",
+        "profileUpdatedAt": "2026-11-25T07:30:51.7924326+03:00"
+      },
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "v3QH8eBT",
+        "slug": "tielemans-mathijs",
+        "name": "Mathijs Tielemans",
+        "shortName": "Tielemans M.",
+        "countryId": 139,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:04:11.4846678+03:00",
+        "lastUpdateAt": "2026-11-24T04:49:50.8551694+03:00",
+        "currentMarketValue": "€333k",
+        "birthdate": "2002-04-26",
+        "photoUrl": "4vc8y9yB-MHC5nCUB.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "U1YrLdqI",
+        "profileUpdatedAt": "2026-11-24T04:49:50.8551694+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f48fad722b806914b8e25d975e08a2c6-e0e732a6162c0748-02"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=haaland&limit=50",
+    "fetchedAt": "2026-12-20T01:32:36.153Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "25KZ1AZj",
+        "slug": "haaland-sebastian",
+        "name": "Sebastian Lie Haaland",
+        "shortName": "Haaland S. L.",
+        "countryId": 145,
+        "role": "Midfielder",
+        "createdAt": "2026-09-28T10:20:16.0254079+03:00",
+        "lastUpdateAt": "2026-10-22T00:29:58.0700657+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2001-11-05",
+        "photoUrl": "ML4NixeM-tl6hDtDH.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "hrRqxQH8",
+        "profileUpdatedAt": "2026-10-22T00:29:58.0700657+03:00"
+      },
+      {
+        "country": {
+          "num": 103,
+          "id": "kenya",
+          "name": "Kenya",
+          "abbr2": "ke",
+          "abbr3": "KEN"
+        },
+        "id": "GtWIsCYI",
+        "slug": "haaland",
+        "name": "Haaland",
+        "shortName": "Haaland",
+        "countryId": 103,
+        "role": "Player",
+        "createdAt": "2026-10-02T08:50:31.1939916+03:00",
+        "lastUpdateAt": "2026-10-04T21:36:37.0547555+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "8dpoZukn",
+        "profileUpdatedAt": "2026-10-04T21:36:37.0547555+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "hjZMHW6j",
+        "slug": "haaland-markus",
+        "name": "Markus Haaland",
+        "shortName": "Haaland M.",
+        "countryId": 145,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:24:05.9383179+03:00",
+        "lastUpdateAt": "2026-11-27T13:51:45.3858927+03:00",
+        "currentMarketValue": "€804k",
+        "birthdate": "2005-03-08",
+        "photoUrl": "0xVjkMEG-xQGyC29n.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "W6u0d7B3",
+        "profileUpdatedAt": "2026-11-27T13:51:45.3858927+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "OG9C0pYM",
+        "slug": "haaland-susanne",
+        "name": "Susanne Haaland",
+        "shortName": "Haaland S.",
+        "countryId": 145,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:00:50.3173845+03:00",
+        "lastUpdateAt": "2026-11-25T05:49:03.1346155+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-01-15",
+        "photoUrl": "U9CHSYZA-QwgfeB8q.png",
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": "ILGzjZeJ",
+        "profileUpdatedAt": "2026-11-25T05:49:03.1346155+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "OnLhkjP6",
+        "slug": "haaland-sarah",
+        "name": "Sarah Haaland",
+        "shortName": "Haaland S.",
+        "countryId": 145,
+        "role": "Forward",
+        "createdAt": "2026-09-29T02:06:47.7836208+03:00",
+        "lastUpdateAt": "2026-09-30T10:13:10.9219248+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2007-02-17",
+        "photoUrl": "pQdFShXg-SImV7DJi.png",
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": "IRKAadd2",
+        "profileUpdatedAt": "2026-09-29T02:19:59.4945342+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "UmV9iQmE",
+        "slug": "haaland-erling",
+        "name": "Erling Haaland",
+        "shortName": "Haaland E.",
+        "countryId": 145,
+        "role": "Forward",
+        "createdAt": "2026-09-27T17:52:29.2820005+03:00",
+        "lastUpdateAt": "2026-11-28T07:10:03.5539928+03:00",
+        "currentMarketValue": "€207.1m",
+        "birthdate": "2000-07-21",
+        "photoUrl": "2TPtAZFG-G41UWlHn.png",
+        "contractExpires": "2034-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-28T07:10:03.5539928+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "UTmDkHt0",
+        "slug": "haaland-mari",
+        "name": "Mari Haaland",
+        "shortName": "Haaland M.",
+        "countryId": 145,
+        "role": "Midfielder",
+        "createdAt": "2026-09-30T09:11:54.8000588+03:00",
+        "lastUpdateAt": "2026-10-20T23:24:08.4128818+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2001-12-07",
+        "photoUrl": "bewHklf5-h0ubAZSB.png",
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": "6crjgymq",
+        "profileUpdatedAt": "2026-10-20T23:24:08.4128818+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-9b263002080dd00959054758cfbc4fb4-0fca5bce8e01cb37-02"
+  }
+}

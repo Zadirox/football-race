@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Noa+Lang&limit=50",
+    "fetchedAt": "2026-12-20T01:22:18.063Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "4YZobWel",
+        "slug": "lang-noa",
+        "name": "Noa Lang",
+        "shortName": "Lang N.",
+        "countryId": 139,
+        "role": "Forward",
+        "createdAt": "2026-09-27T19:35:12.7423156+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:45.6244062+03:00",
+        "currentMarketValue": "€21.8m",
+        "birthdate": "1999-06-17",
+        "photoUrl": "As9wz7f5-SjBPAEkr.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "69Dxbc61",
+        "profileUpdatedAt": "2026-11-23T21:53:45.6244062+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "lWP6eVpA",
+        "slug": "lango-noa",
+        "name": "Noa Lango",
+        "shortName": "Lango N.",
+        "countryId": 77,
+        "role": "Defender",
+        "createdAt": "2026-10-04T08:15:12.2471631+03:00",
+        "lastUpdateAt": "2026-12-19T19:13:52.7014002+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2009-01-02",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "0Ah6L1gT",
+        "profileUpdatedAt": "2026-12-19T19:13:52.7014002+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-e7a47673940c51e6ef4426e3fd163c34-65120508cd9b9349-02"
+  }
+}

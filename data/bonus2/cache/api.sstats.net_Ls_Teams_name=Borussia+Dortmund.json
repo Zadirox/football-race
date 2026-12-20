@@ -1,0 +1,13 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Borussia+Dortmund",
+    "fetchedAt": "2026-12-20T01:07:29.345Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "traceId": "00-5df28a6f3235839298002815eefac692-d1eb7613c45e5e10-02"
+  }
+}

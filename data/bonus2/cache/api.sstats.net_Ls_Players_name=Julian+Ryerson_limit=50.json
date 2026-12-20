@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Julian+Ryerson&limit=50",
+    "fetchedAt": "2026-12-20T01:32:00.519Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "8nv0ZZYK",
+        "slug": "ryerson-julian",
+        "name": "Julian Ryerson",
+        "shortName": "Ryerson J.",
+        "countryId": 145,
+        "role": "Defender",
+        "createdAt": "2026-09-27T17:52:29.2820005+03:00",
+        "lastUpdateAt": "2026-11-28T07:10:06.0292924+03:00",
+        "currentMarketValue": "€24.5m",
+        "birthdate": "1997-11-17",
+        "photoUrl": "Gl7Kexgl-CSUycYR2.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "nP1i5US1",
+        "profileUpdatedAt": "2026-11-28T07:10:06.0292924+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-fcc47b00a37beb0d1326124d4381ff58-dd1d33ba92fe3a52-02"
+  }
+}

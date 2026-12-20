@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Crysencio+Summerville&limit=50",
+    "fetchedAt": "2026-12-20T01:27:55.347Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "EaRET7t6",
+        "slug": "summerville-crysencio",
+        "name": "Crysencio Summerville",
+        "shortName": "Summerville C.",
+        "countryId": 139,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:31:28.7925292+03:00",
+        "lastUpdateAt": "2026-11-27T07:13:06.496298+03:00",
+        "currentMarketValue": "€34.7m",
+        "birthdate": "2001-10-30",
+        "photoUrl": "GC18BBWg-Qoe2xj4s.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "hxxcePl9",
+        "profileUpdatedAt": "2026-11-27T07:13:06.496298+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1c3bd769dffe48ef03a5f57b2ffa5862-50ef473905c59b2c-02"
+  }
+}

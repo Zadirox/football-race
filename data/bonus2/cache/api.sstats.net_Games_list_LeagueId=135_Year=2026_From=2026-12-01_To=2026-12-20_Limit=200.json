@@ -1,0 +1,4240 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Games/list?LeagueId=135&Year=2026&From=2026-12-01&To=2026-12-20&Limit=200",
+    "fetchedAt": "2026-12-20T01:36:01.262Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 25,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": "6JLye6uf",
+          "pari": "70186527"
+        },
+        "id": 1550218,
+        "flashId": "6JLye6uf",
+        "date": "2026-12-04T22:45:00+03:00",
+        "dateUtc": 1796413500,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 0,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "0M9xNN8N"
+            ],
+            "pari": [
+              "474742"
+            ]
+          },
+          "id": 500,
+          "name": "Bologna",
+          "flashId": "0M9xNN8N",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "zVqqL0ma"
+            ],
+            "pari": [
+              "443109"
+            ]
+          },
+          "id": 497,
+          "name": "AS Roma",
+          "flashId": "zVqqL0ma",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 4.5
+              },
+              {
+                "name": "Away",
+                "value": 1.8
+              },
+              {
+                "name": "Draw",
+                "value": 3.6
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.75
+              },
+              {
+                "name": "Away",
+                "value": 1.25
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 2.05
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.18
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.5
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.5
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "z10X31OO",
+          "pari": "70186519"
+        },
+        "id": 1550224,
+        "flashId": "z10X31OO",
+        "date": "2026-12-05T17:00:00+03:00",
+        "dateUtc": 1796479200,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 0,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 2,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "4YSMlwj7"
+            ],
+            "pari": [
+              "422781"
+            ]
+          },
+          "id": 1579,
+          "name": "Monza",
+          "flashId": "4YSMlwj7",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "ttyLthOA"
+            ],
+            "pari": [
+              "409788"
+            ]
+          },
+          "id": 895,
+          "name": "Como",
+          "flashId": "ttyLthOA",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 6.5
+              },
+              {
+                "name": "Away",
+                "value": 1.48
+              },
+              {
+                "name": "Draw",
+                "value": 4.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 5.5
+              },
+              {
+                "name": "Away",
+                "value": 1.14
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 2.62
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.18
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.11
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.5
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.5
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.25
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.57
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "QmIiiOvJ",
+          "pari": "70186531"
+        },
+        "id": 1550220,
+        "flashId": "QmIiiOvJ",
+        "date": "2026-12-05T20:00:00+03:00",
+        "dateUtc": 1796490000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 4,
+        "awayResult": 4,
+        "homeHTResult": 4,
+        "awayHTResult": 1,
+        "homeFTResult": 4,
+        "awayFTResult": 4,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "pfo9H1Wp"
+            ],
+            "pari": [
+              "422779"
+            ]
+          },
+          "id": 512,
+          "name": "Frosinone",
+          "flashId": "pfo9H1Wp",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "Iw7eKK25"
+            ],
+            "pari": [
+              "471012"
+            ]
+          },
+          "id": 505,
+          "name": "Inter",
+          "flashId": "Iw7eKK25",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 5.5
+              },
+              {
+                "name": "Away",
+                "value": 1.48
+              },
+              {
+                "name": "Draw",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 4
+              },
+              {
+                "name": "Away",
+                "value": 1.22
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 2.38
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.18
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.17
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.25
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.57
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "QPusO49t",
+          "pari": "70186535"
+        },
+        "id": 1550225,
+        "flashId": "QPusO49t",
+        "date": "2026-12-05T22:45:00+03:00",
+        "dateUtc": 1796499900,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 0,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "69Dxbc61"
+            ],
+            "pari": [
+              "428797"
+            ]
+          },
+          "id": 492,
+          "name": "Napoli",
+          "flashId": "69Dxbc61",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "G8lYsMgU"
+            ],
+            "pari": [
+              "422771"
+            ]
+          },
+          "id": 867,
+          "name": "Lecce",
+          "flashId": "G8lYsMgU",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.33
+              },
+              {
+                "name": "Away",
+                "value": 8.5
+              },
+              {
+                "name": "Draw",
+                "value": 5.25
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.11
+              },
+              {
+                "name": "Away",
+                "value": 6.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.08
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.17
+              },
+              {
+                "name": "Draw/Away",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "hfAwFRWP",
+          "pari": "70186543"
+        },
+        "id": 1550221,
+        "flashId": "hfAwFRWP",
+        "date": "2026-12-06T14:30:00+03:00",
+        "dateUtc": 1796556600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 2,
+        "homeHTResult": 1,
+        "awayHTResult": 1,
+        "homeFTResult": 2,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "d0PJxeie"
+            ],
+            "pari": [
+              "474360"
+            ]
+          },
+          "id": 495,
+          "name": "Genoa",
+          "flashId": "d0PJxeie",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "MZFZnvX4"
+            ],
+            "pari": [
+              "476362"
+            ]
+          },
+          "id": 503,
+          "name": "Torino",
+          "flashId": "MZFZnvX4",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.25
+              },
+              {
+                "name": "Away",
+                "value": 3.5
+              },
+              {
+                "name": "Draw",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.53
+              },
+              {
+                "name": "Away",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.28
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.36
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.57
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.5
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.5
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "djaH7qPa",
+          "pari": "70186539"
+        },
+        "id": 1550223,
+        "flashId": "djaH7qPa",
+        "date": "2026-12-06T17:00:00+03:00",
+        "dateUtc": 1796565600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 2,
+        "homeHTResult": 1,
+        "awayHTResult": 2,
+        "homeFTResult": 2,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "URcSl02h"
+            ],
+            "pari": [
+              "420066"
+            ]
+          },
+          "id": 487,
+          "name": "Lazio",
+          "flashId": "URcSl02h",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "8C9JjMXu"
+            ],
+            "pari": [
+              "424656"
+            ]
+          },
+          "id": 499,
+          "name": "Atalanta",
+          "flashId": "8C9JjMXu",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.85
+              },
+              {
+                "name": "Away",
+                "value": 3.8
+              },
+              {
+                "name": "Draw",
+                "value": 3.9
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.4
+              },
+              {
+                "name": "Away",
+                "value": 2.75
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.25
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.57
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.25
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.25
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.57
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "lQe995fm",
+          "pari": "70186523"
+        },
+        "id": 1550222,
+        "flashId": "lQe995fm",
+        "date": "2026-12-06T20:00:00+03:00",
+        "dateUtc": 1796576400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 4,
+        "awayResult": 0,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 4,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "C06aJvIB"
+            ],
+            "pari": [
+              "455588"
+            ]
+          },
+          "id": 496,
+          "name": "Juventus",
+          "flashId": "C06aJvIB",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "rXw8YKDE"
+            ],
+            "pari": [
+              "474514"
+            ]
+          },
+          "id": 494,
+          "name": "Udinese",
+          "flashId": "rXw8YKDE",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.48
+              },
+              {
+                "name": "Away",
+                "value": 7
+              },
+              {
+                "name": "Draw",
+                "value": 4.1
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.17
+              },
+              {
+                "name": "Away",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.11
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.5
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 0.5",
+                "value": 1.83
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "2m2P5NgC",
+          "pari": "70186555"
+        },
+        "id": 1550217,
+        "flashId": "2m2P5NgC",
+        "date": "2026-12-06T22:45:00+03:00",
+        "dateUtc": 1796586300,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 0,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "8Sa8HInO"
+            ],
+            "pari": [
+              "428804"
+            ]
+          },
+          "id": 489,
+          "name": "AC Milan",
+          "flashId": "8Sa8HInO",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "6DxlaxHN"
+            ],
+            "pari": [
+              "420065"
+            ]
+          },
+          "id": 523,
+          "name": "Parma",
+          "flashId": "6DxlaxHN",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.27
+              },
+              {
+                "name": "Away",
+                "value": 10
+              },
+              {
+                "name": "Draw",
+                "value": 5.75
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.08
+              },
+              {
+                "name": "Away",
+                "value": 8
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.08
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.14
+              },
+              {
+                "name": "Draw/Away",
+                "value": 3.4
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.3
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 0.5",
+                "value": 1.83
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "YkqkMrvg",
+          "pari": "70186551"
+        },
+        "id": 1550226,
+        "flashId": "YkqkMrvg",
+        "date": "2026-12-07T20:30:00+03:00",
+        "dateUtc": 1796664600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 2,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "MkPmVv50"
+            ],
+            "pari": [
+              "422778"
+            ]
+          },
+          "id": 517,
+          "name": "Venezia",
+          "flashId": "MkPmVv50",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "QDdvI0zl"
+            ],
+            "pari": [
+              "476365"
+            ]
+          },
+          "id": 488,
+          "name": "Sassuolo",
+          "flashId": "QDdvI0zl",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.35
+              },
+              {
+                "name": "Away",
+                "value": 3.1
+              },
+              {
+                "name": "Draw",
+                "value": 3.25
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.62
+              },
+              {
+                "name": "Away",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.36
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.33
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.57
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.75
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "vXJqgpA6",
+          "pari": "70186547"
+        },
+        "id": 1550219,
+        "flashId": "vXJqgpA6",
+        "date": "2026-12-07T22:45:00+03:00",
+        "dateUtc": 1796672700,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 3,
+        "awayResult": 1,
+        "homeHTResult": 2,
+        "awayHTResult": 1,
+        "homeFTResult": 3,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "Q3A3IbXH"
+            ],
+            "pari": [
+              "475294"
+            ]
+          },
+          "id": 502,
+          "name": "Fiorentina",
+          "flashId": "Q3A3IbXH",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "SCGVmKHb"
+            ],
+            "pari": [
+              "476364"
+            ]
+          },
+          "id": 490,
+          "name": "Cagliari",
+          "flashId": "SCGVmKHb",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.67
+              },
+              {
+                "name": "Away",
+                "value": 5
+              },
+              {
+                "name": "Draw",
+                "value": 3.8
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.25
+              },
+              {
+                "name": "Away",
+                "value": 3.75
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.18
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.5
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "f1eBYCTF",
+          "pari": "70395422"
+        },
+        "id": 1550236,
+        "flashId": "f1eBYCTF",
+        "date": "2026-12-11T22:45:00+03:00",
+        "dateUtc": 1797018300,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 3,
+        "homeHTResult": 1,
+        "awayHTResult": 2,
+        "homeFTResult": 2,
+        "awayFTResult": 3,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "rXw8YKDE"
+            ],
+            "pari": [
+              "474514"
+            ]
+          },
+          "id": 494,
+          "name": "Udinese",
+          "flashId": "rXw8YKDE",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "pfo9H1Wp"
+            ],
+            "pari": [
+              "422779"
+            ]
+          },
+          "id": 512,
+          "name": "Frosinone",
+          "flashId": "pfo9H1Wp",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 15",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.9
+              },
+              {
+                "name": "Away",
+                "value": 2.25
+              },
+              {
+                "name": "Draw",
+                "value": 3.7
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.1
+              },
+              {
+                "name": "Away",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.62
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.4
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.3
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "vVf4I0wI",
+          "pari": "70395442"
+        },
+        "id": 1550228,
+        "flashId": "vVf4I0wI",
+        "date": "2026-12-12T17:00:00+03:00",
+        "dateUtc": 1797084000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 0,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 0,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "SCGVmKHb"
+            ],
+            "pari": [
+              "476364"
+            ]
+          },
+          "id": 490,
+          "name": "Cagliari",
+          "flashId": "SCGVmKHb",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "MkPmVv50"
+            ],
+            "pari": [
+              "422778"
+            ]
+          },
+          "id": 517,
+          "name": "Venezia",
+          "flashId": "MkPmVv50",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 15",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.1
+              },
+              {
+                "name": "Away",
+                "value": 2.45
+              },
+              {
+                "name": "Draw",
+                "value": 3.2
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2
+              },
+              {
+                "name": "Away",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.5
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.36
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.36
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.62
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.44
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "nH19Eixp",
+          "pari": "70395438"
+        },
+        "id": 1550233,
+        "flashId": "nH19Eixp",
+        "date": "2026-12-12T20:00:00+03:00",
+        "dateUtc": 1797094800,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 0,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "G8lYsMgU"
+            ],
+            "pari": [
+              "422771"
+            ]
+          },
+          "id": 867,
+          "name": "Lecce",
+          "flashId": "G8lYsMgU",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "QDdvI0zl"
+            ],
+            "pari": [
+              "476365"
+            ]
+          },
+          "id": 488,
+          "name": "Sassuolo",
+          "flashId": "QDdvI0zl",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 15",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.75
+              },
+              {
+                "name": "Away",
+                "value": 2.7
+              },
+              {
+                "name": "Draw",
+                "value": 3.25
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2
+              },
+              {
+                "name": "Away",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.5
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.33
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.4
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.53
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "nebCGv8U",
+          "pari": "70395434"
+        },
+        "id": 1550229,
+        "flashId": "nebCGv8U",
+        "date": "2026-12-12T22:45:00+03:00",
+        "dateUtc": 1797104700,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 2,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "ttyLthOA"
+            ],
+            "pari": [
+              "409788"
+            ]
+          },
+          "id": 895,
+          "name": "Como",
+          "flashId": "ttyLthOA",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "0M9xNN8N"
+            ],
+            "pari": [
+              "474742"
+            ]
+          },
+          "id": 500,
+          "name": "Bologna",
+          "flashId": "0M9xNN8N",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 15",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.57
+              },
+              {
+                "name": "Away",
+                "value": 6
+              },
+              {
+                "name": "Draw",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.2
+              },
+              {
+                "name": "Away",
+                "value": 4.33
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.12
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.53
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.38
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "GUvxXahB",
+          "pari": "70395454"
+        },
+        "id": 1550232,
+        "flashId": "GUvxXahB",
+        "date": "2026-12-13T14:30:00+03:00",
+        "dateUtc": 1797161400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 1,
+        "homeFTResult": 2,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "URcSl02h"
+            ],
+            "pari": [
+              "420066"
+            ]
+          },
+          "id": 487,
+          "name": "Lazio",
+          "flashId": "URcSl02h",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "zVqqL0ma"
+            ],
+            "pari": [
+              "443109"
+            ]
+          },
+          "id": 497,
+          "name": "AS Roma",
+          "flashId": "zVqqL0ma",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 15",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.1
+              },
+              {
+                "name": "Away",
+                "value": 2.2
+              },
+              {
+                "name": "Draw",
+                "value": 3.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.5
+              },
+              {
+                "name": "Away",
+                "value": 1.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.73
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.28
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.3
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.53
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.91
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "27YLzrgn",
+          "pari": "70395430"
+        },
+        "id": 1550230,
+        "flashId": "27YLzrgn",
+        "date": "2026-12-13T17:00:00+03:00",
+        "dateUtc": 1797170400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 3,
+        "awayResult": 3,
+        "homeHTResult": 1,
+        "awayHTResult": 2,
+        "homeFTResult": 3,
+        "awayFTResult": 3,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "Iw7eKK25"
+            ],
+            "pari": [
+              "471012"
+            ]
+          },
+          "id": 505,
+          "name": "Inter",
+          "flashId": "Iw7eKK25",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "MZFZnvX4"
+            ],
+            "pari": [
+              "476362"
+            ]
+          },
+          "id": 503,
+          "name": "Torino",
+          "flashId": "MZFZnvX4",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 15",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.28
+              },
+              {
+                "name": "Away",
+                "value": 8
+              },
+              {
+                "name": "Draw",
+                "value": 6.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.11
+              },
+              {
+                "name": "Away",
+                "value": 6.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.05
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.1
+              },
+              {
+                "name": "Draw/Away",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "Mmc3zZb3",
+          "pari": "70395446"
+        },
+        "id": 1550235,
+        "flashId": "Mmc3zZb3",
+        "date": "2026-12-13T20:00:00+03:00",
+        "dateUtc": 1797181200,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 0,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "6DxlaxHN"
+            ],
+            "pari": [
+              "420065"
+            ]
+          },
+          "id": 523,
+          "name": "Parma",
+          "flashId": "6DxlaxHN",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "Q3A3IbXH"
+            ],
+            "pari": [
+              "475294"
+            ]
+          },
+          "id": 502,
+          "name": "Fiorentina",
+          "flashId": "Q3A3IbXH",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 15",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 4.75
+              },
+              {
+                "name": "Away",
+                "value": 1.75
+              },
+              {
+                "name": "Draw",
+                "value": 3.7
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.75
+              },
+              {
+                "name": "Away",
+                "value": 1.25
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 2.05
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.18
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.53
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "fs5HCV6d",
+          "pari": "70395450"
+        },
+        "id": 1550234,
+        "flashId": "fs5HCV6d",
+        "date": "2026-12-13T22:45:00+03:00",
+        "dateUtc": 1797191100,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "69Dxbc61"
+            ],
+            "pari": [
+              "428797"
+            ]
+          },
+          "id": 492,
+          "name": "Napoli",
+          "flashId": "69Dxbc61",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "8Sa8HInO"
+            ],
+            "pari": [
+              "428804"
+            ]
+          },
+          "id": 489,
+          "name": "AC Milan",
+          "flashId": "8Sa8HInO",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 15",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.2
+              },
+              {
+                "name": "Away",
+                "value": 3.2
+              },
+              {
+                "name": "Draw",
+                "value": 3.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.53
+              },
+              {
+                "name": "Away",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.36
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "63scKM85",
+          "pari": "70395418"
+        },
+        "id": 1550227,
+        "flashId": "63scKM85",
+        "date": "2026-12-14T20:30:00+03:00",
+        "dateUtc": 1797269400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 3,
+        "awayResult": 0,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 3,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "8C9JjMXu"
+            ],
+            "pari": [
+              "424656"
+            ]
+          },
+          "id": 499,
+          "name": "Atalanta",
+          "flashId": "8C9JjMXu",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "d0PJxeie"
+            ],
+            "pari": [
+              "474360"
+            ]
+          },
+          "id": 495,
+          "name": "Genoa",
+          "flashId": "d0PJxeie",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 15",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.8
+              },
+              {
+                "name": "Away",
+                "value": 4.2
+              },
+              {
+                "name": "Draw",
+                "value": 3.75
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.36
+              },
+              {
+                "name": "Away",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.22
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.95
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.75
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "AXyUYLNb",
+          "pari": "70395426"
+        },
+        "id": 1550231,
+        "flashId": "AXyUYLNb",
+        "date": "2026-12-14T22:45:00+03:00",
+        "dateUtc": 1797277500,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 2,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "C06aJvIB"
+            ],
+            "pari": [
+              "455588"
+            ]
+          },
+          "id": 496,
+          "name": "Juventus",
+          "flashId": "C06aJvIB",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "4YSMlwj7"
+            ],
+            "pari": [
+              "422781"
+            ]
+          },
+          "id": 1579,
+          "name": "Monza",
+          "flashId": "4YSMlwj7",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 15",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.38
+              },
+              {
+                "name": "Away",
+                "value": 7
+              },
+              {
+                "name": "Draw",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.12
+              },
+              {
+                "name": "Away",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.1
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.17
+              },
+              {
+                "name": "Draw/Away",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.5
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "pErcP8j2",
+          "pari": "70618226"
+        },
+        "id": 1550241,
+        "flashId": "pErcP8j2",
+        "date": "2026-12-18T20:30:00+03:00",
+        "dateUtc": 1797615000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 6,
+        "homeHTResult": 0,
+        "awayHTResult": 2,
+        "homeFTResult": 2,
+        "awayFTResult": 6,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "pfo9H1Wp"
+            ],
+            "pari": [
+              "422779"
+            ]
+          },
+          "id": 512,
+          "name": "Frosinone",
+          "flashId": "pfo9H1Wp",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "URcSl02h"
+            ],
+            "pari": [
+              "420066"
+            ]
+          },
+          "id": 487,
+          "name": "Lazio",
+          "flashId": "URcSl02h",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 16",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.1
+              },
+              {
+                "name": "Away",
+                "value": 2.1
+              },
+              {
+                "name": "Draw",
+                "value": 3.9
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.5
+              },
+              {
+                "name": "Away",
+                "value": 1.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.8
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.33
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.53
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.38
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "4ShjojDL",
+          "pari": "70618234"
+        },
+        "id": 1550243,
+        "flashId": "4ShjojDL",
+        "date": "2026-12-18T22:45:00+03:00",
+        "dateUtc": 1797623100,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 5,
+        "homeHTResult": 0,
+        "awayHTResult": 3,
+        "homeFTResult": 1,
+        "awayFTResult": 5,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "G8lYsMgU"
+            ],
+            "pari": [
+              "422771"
+            ]
+          },
+          "id": 867,
+          "name": "Lecce",
+          "flashId": "G8lYsMgU",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "Iw7eKK25"
+            ],
+            "pari": [
+              "471012"
+            ]
+          },
+          "id": 505,
+          "name": "Inter",
+          "flashId": "Iw7eKK25",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 16",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 9.5
+              },
+              {
+                "name": "Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 8
+              },
+              {
+                "name": "Away",
+                "value": 1.08
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 3.5
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.12
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.07
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "Gloxxnz8",
+          "pari": "70618242"
+        },
+        "id": 1550244,
+        "flashId": "Gloxxnz8",
+        "date": "2026-12-19T17:00:00+03:00",
+        "dateUtc": 1797688800,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 4,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 4,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "QDdvI0zl"
+            ],
+            "pari": [
+              "476365"
+            ]
+          },
+          "id": 488,
+          "name": "Sassuolo",
+          "flashId": "QDdvI0zl",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "6DxlaxHN"
+            ],
+            "pari": [
+              "420065"
+            ]
+          },
+          "id": 523,
+          "name": "Parma",
+          "flashId": "6DxlaxHN",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 16",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.8
+              },
+              {
+                "name": "Away",
+                "value": 4.33
+              },
+              {
+                "name": "Draw",
+                "value": 3.7
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.33
+              },
+              {
+                "name": "Away",
+                "value": 3.25
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.18
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.95
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.5
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "0bvMuUzq",
+          "pari": "70618254"
+        },
+        "id": 1550237,
+        "flashId": "0bvMuUzq",
+        "date": "2026-12-19T20:00:00+03:00",
+        "dateUtc": 1797699600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "8Sa8HInO"
+            ],
+            "pari": [
+              "428804"
+            ]
+          },
+          "id": 489,
+          "name": "AC Milan",
+          "flashId": "8Sa8HInO",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "ttyLthOA"
+            ],
+            "pari": [
+              "409788"
+            ]
+          },
+          "id": 895,
+          "name": "Como",
+          "flashId": "ttyLthOA",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 16",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.6
+              },
+              {
+                "name": "Away",
+                "value": 2.62
+              },
+              {
+                "name": "Draw",
+                "value": 3.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.83
+              },
+              {
+                "name": "Away",
+                "value": 1.83
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.44
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.44
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "8OsUw85e",
+          "pari": "70618246"
+        },
+        "id": 1550238,
+        "flashId": "8OsUw85e",
+        "date": "2026-12-19T22:45:00+03:00",
+        "dateUtc": 1797709500,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 3,
+        "homeHTResult": 0,
+        "awayHTResult": 2,
+        "homeFTResult": 0,
+        "awayFTResult": 3,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "zVqqL0ma"
+            ],
+            "pari": [
+              "443109"
+            ]
+          },
+          "id": 497,
+          "name": "AS Roma",
+          "flashId": "zVqqL0ma",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "C06aJvIB"
+            ],
+            "pari": [
+              "455588"
+            ]
+          },
+          "id": 496,
+          "name": "Juventus",
+          "flashId": "C06aJvIB",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "4e548735-61ba-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "COuk57Ci"
+              ],
+              "pari": [
+                "11924"
+              ]
+            },
+            "id": 135,
+            "name": "Serie A",
+            "country": {
+              "code": "IT",
+              "name": "Italy"
+            },
+            "flashScoreId": "COuk57Ci"
+          }
+        },
+        "roundName": "Regular Season - 16",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.1
+              },
+              {
+                "name": "Away",
+                "value": 3.4
+              },
+              {
+                "name": "Draw",
+                "value": 3.6
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.5
+              },
+              {
+                "name": "Away",
+                "value": 2.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.3
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.7
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-7ed55faeea0865aae5c744938224f235-bdfda9cbae006286-02"
+  }
+}

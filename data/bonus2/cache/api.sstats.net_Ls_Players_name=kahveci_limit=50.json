@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=kahveci&limit=50",
+    "fetchedAt": "2026-12-20T01:24:41.792Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "0rksOsWc",
+        "slug": "kahveci-alp",
+        "name": "Alp Kahveci",
+        "shortName": "Kahveci A.",
+        "countryId": 81,
+        "role": "Forward",
+        "createdAt": "2026-10-05T09:00:13.0795891+03:00",
+        "lastUpdateAt": "2026-10-13T23:36:03.4463691+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-08-15",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "8KHoGmXe",
+        "profileUpdatedAt": "2026-10-13T23:36:03.4463691+03:00"
+      },
+      {
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "id": "868GJoU8",
+        "slug": "kahveci-irfan",
+        "name": "Irfan Kahveci",
+        "shortName": "Kahveci I.",
+        "countryId": 191,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:29:40.1044814+03:00",
+        "lastUpdateAt": "2026-11-27T08:46:33.8539581+03:00",
+        "currentMarketValue": "€2.9m",
+        "birthdate": "1995-07-15",
+        "photoUrl": "0nIBndxS-O8FFryjj.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "MsbmracL",
+        "profileUpdatedAt": "2026-11-27T08:46:33.8539581+03:00"
+      },
+      {
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "id": "Isg7KLHF",
+        "slug": "kahvecioglu-mehmet",
+        "name": "Mehmet Kahvecioglu",
+        "shortName": "Kahvecioglu M.",
+        "countryId": 191,
+        "role": null,
+        "createdAt": "2026-10-15T02:13:58.5042882+03:00",
+        "lastUpdateAt": "2026-10-15T02:17:38.8782363+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1990-06-22",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-15T02:17:38.8782363+03:00"
+      },
+      {
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "id": "OllDeRhj",
+        "slug": "kahveci-omer",
+        "name": "Omer Kahveci",
+        "shortName": "Kahveci O.",
+        "countryId": 191,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-28T12:01:50.4515422+03:00",
+        "lastUpdateAt": "2026-11-20T19:54:56.7568874+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1992-02-15",
+        "photoUrl": "zNLKjueM-0SVJvR0i.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "v7Q0MP8s",
+        "profileUpdatedAt": "2026-11-20T19:54:56.7568874+03:00"
+      },
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "QH4so5jN",
+        "slug": "kahvecioglu-cem",
+        "name": "Cem Kahvecioglu",
+        "shortName": "Kahvecioglu C.",
+        "countryId": 81,
+        "role": null,
+        "createdAt": "2026-10-06T14:23:46.0378942+03:00",
+        "lastUpdateAt": "2026-10-06T14:26:05.5378634+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-06T14:26:05.5378634+03:00"
+      },
+      {
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "id": "QNM6Lv8r",
+        "slug": "kahvecioglu-kadir",
+        "name": "Kadir Kahvecioglu",
+        "shortName": "Kahvecioglu K.",
+        "countryId": 191,
+        "role": "Goalkeeper",
+        "createdAt": "2026-10-16T03:32:02.4888054+03:00",
+        "lastUpdateAt": "2026-10-16T03:36:54.8471572+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1996-02-15",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "APq8mpLs",
+        "profileUpdatedAt": "2026-10-16T03:36:54.8471572+03:00"
+      },
+      {
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "id": "UgLVs3YT",
+        "slug": "kahveci-muhammed",
+        "name": "Arda Kahveci",
+        "shortName": "Kahveci A.",
+        "countryId": 191,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-29T19:18:29.9868052+03:00",
+        "lastUpdateAt": "2026-10-01T04:26:37.8348593+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2006-03-24",
+        "photoUrl": "tQFPGrHG-dWnqCOdA.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "rPvKSntq",
+        "profileUpdatedAt": "2026-09-29T19:36:56.9438275+03:00"
+      },
+      {
+        "country": {
+          "num": 76,
+          "id": "finland",
+          "name": "Finland",
+          "abbr2": "fi",
+          "abbr3": "FIN"
+        },
+        "id": "xfxDStFG",
+        "slug": "ozkahveci-firat",
+        "name": "Firat Ozkahveci",
+        "shortName": "Ozkahveci F.",
+        "countryId": 76,
+        "role": null,
+        "createdAt": "2026-10-15T09:49:52.8168928+03:00",
+        "lastUpdateAt": "2026-10-15T09:55:12.316995+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-05-11",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-15T09:55:12.316995+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-0700388b973a5ff9f2a3f80c7ae643f4-75ba8b88dfa6abe8-02"
+  }
+}

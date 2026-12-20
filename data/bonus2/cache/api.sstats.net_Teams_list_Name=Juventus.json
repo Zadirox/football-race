@@ -1,0 +1,368 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Juventus",
+    "fetchedAt": "2026-12-20T01:07:49.151Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 23,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "C06aJvIB"
+          ],
+          "pari": [
+            "455588"
+          ]
+        },
+        "id": 496,
+        "name": "Juventus",
+        "flashId": "C06aJvIB",
+        "logoUrl": "https://sstats.net/assets/logos/496.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "pW9laeGO"
+          ],
+          "pari": [
+            "408743"
+          ]
+        },
+        "id": 1715,
+        "name": "Juventus U23",
+        "flashId": "pW9laeGO",
+        "logoUrl": "https://sstats.net/assets/logos/1715.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "vNUKeXyQ"
+          ],
+          "pari": [
+            "417763"
+          ]
+        },
+        "id": 1886,
+        "name": "Juventus W",
+        "flashId": "vNUKeXyQ",
+        "logoUrl": "https://sstats.net/assets/logos/1886.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "OYeyvikt"
+          ]
+        },
+        "id": 2587,
+        "name": "Juventus Bucuresti",
+        "flashId": "OYeyvikt",
+        "logoUrl": "https://sstats.net/assets/logos/2587.png",
+        "country": {
+          "code": "RO",
+          "name": "Romania"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 4406,
+        "name": "Juventus Sainte-Anne",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/4406.png",
+        "country": {
+          "code": "GP",
+          "name": "Guadeloupe"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0Oc9zjVk"
+          ]
+        },
+        "id": 4446,
+        "name": "Juventus",
+        "flashId": "0Oc9zjVk",
+        "logoUrl": "https://sstats.net/assets/logos/4446.png",
+        "country": {
+          "code": "HT",
+          "name": "Haiti"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "02KSp5Z7"
+          ]
+        },
+        "id": 4643,
+        "name": "Juventus Managua",
+        "flashId": "02KSp5Z7",
+        "logoUrl": "https://sstats.net/assets/logos/4643.png",
+        "country": {
+          "code": "NI",
+          "name": "Nicaragua"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "pbmA6yfd"
+          ]
+        },
+        "id": 6652,
+        "name": "YF Juventus",
+        "flashId": "pbmA6yfd",
+        "logoUrl": "https://sstats.net/assets/logos/6652.png",
+        "country": {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0dyAiB9J"
+          ]
+        },
+        "id": 7904,
+        "name": "Juventus U19",
+        "flashId": "0dyAiB9J",
+        "logoUrl": "https://sstats.net/assets/logos/7904.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "jP4Bhlna"
+          ]
+        },
+        "id": 8520,
+        "name": "Juventus Malchika",
+        "flashId": "jP4Bhlna",
+        "logoUrl": "https://sstats.net/assets/logos/8520.png",
+        "country": {
+          "code": "BG",
+          "name": "Bulgaria"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "b5EIzft1"
+          ],
+          "pari": [
+            "429245"
+          ]
+        },
+        "id": 10019,
+        "name": "Juventus",
+        "flashId": "b5EIzft1",
+        "logoUrl": "https://sstats.net/assets/logos/10019.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "2s6tY33B"
+          ]
+        },
+        "id": 12168,
+        "name": "Juventus Managua U20",
+        "flashId": "2s6tY33B",
+        "logoUrl": "https://sstats.net/assets/logos/12168.png",
+        "country": {
+          "code": "NI",
+          "name": "Nicaragua"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "WQwKth4m"
+          ]
+        },
+        "id": 12912,
+        "name": "Juventus SC",
+        "flashId": "WQwKth4m",
+        "logoUrl": "https://sstats.net/assets/logos/12912.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "vqvG7lgb"
+          ],
+          "pari": [
+            "483556"
+          ]
+        },
+        "id": 13021,
+        "name": "Juventus U20",
+        "flashId": "vqvG7lgb",
+        "logoUrl": "https://sstats.net/assets/logos/13021.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 13688,
+        "name": "Juventus Papus",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/13688.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "viNeCDn3"
+          ],
+          "pari": [
+            "666273"
+          ]
+        },
+        "id": 23517,
+        "name": "Canberra Juventus",
+        "flashId": "viNeCDn3",
+        "logoUrl": "https://sstats.net/assets/logos/23517.png",
+        "country": {
+          "code": "AU",
+          "name": "Australia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "WvLbLLio"
+          ]
+        },
+        "id": 23732,
+        "name": "Juventus CE U20",
+        "flashId": "WvLbLLio",
+        "logoUrl": "https://sstats.net/assets/logos/23732.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "x6Gk5894"
+          ],
+          "pari": [
+            "495727"
+          ]
+        },
+        "id": 24744,
+        "name": "Juventus U20",
+        "flashId": "x6Gk5894",
+        "logoUrl": "https://sstats.net/assets/logos/24744.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 25251,
+        "name": "Juventus Huamachuco",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/25251.png",
+        "country": {
+          "code": "PE",
+          "name": "Peru"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "GM7EkOXq"
+          ]
+        },
+        "id": 25964,
+        "name": "Juventus RJ",
+        "flashId": "GM7EkOXq",
+        "logoUrl": "https://sstats.net/assets/logos/25964.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 26488,
+        "name": "Juventus FC Minas Novas",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/26488.png",
+        "country": {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "xzZqgGKj"
+          ]
+        },
+        "id": 26593,
+        "name": "Juventus U21",
+        "flashId": "xzZqgGKj",
+        "logoUrl": "https://sstats.net/assets/logos/26593.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "tzpsqjFn"
+          ],
+          "pari": [
+            "662756"
+          ]
+        },
+        "id": 27510,
+        "name": "Brunswick Juventus FC",
+        "flashId": "tzpsqjFn",
+        "logoUrl": "https://sstats.net/assets/logos/27510.png",
+        "country": {
+          "code": "AU",
+          "name": "Australia"
+        }
+      }
+    ],
+    "TotalCount": 23,
+    "traceId": "00-293a84d697555dc956fea404f4ae540e-a329fdf19ee38a0d-02"
+  }
+}

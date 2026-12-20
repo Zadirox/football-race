@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=James+Garner&limit=50",
+    "fetchedAt": "2026-12-20T01:34:26.079Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "zctP50uI",
+        "slug": "garner-james",
+        "name": "James Garner",
+        "shortName": "Garner J.",
+        "countryId": 198,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:35.805878+03:00",
+        "lastUpdateAt": "2026-11-24T22:10:46.963554+03:00",
+        "currentMarketValue": "€46.0m",
+        "birthdate": "2001-03-13",
+        "photoUrl": "hG74UYYA-C2Lw49G5.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "KluSTr9s",
+        "profileUpdatedAt": "2026-11-24T22:10:46.963554+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-dd4a7ce68c6eb761ae5eb37fb8f25729-3db99fd7d4109b9e-02"
+  }
+}

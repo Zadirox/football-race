@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=dalot&limit=50",
+    "fetchedAt": "2026-12-20T01:30:53.493Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "2qp3MpI6",
+        "slug": "badalotti",
+        "name": "Badalotti",
+        "shortName": "Badalotti",
+        "countryId": 39,
+        "role": null,
+        "createdAt": "2026-10-17T08:30:12.9224829+03:00",
+        "lastUpdateAt": "2026-10-17T08:33:34.0855099+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1994-03-16",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-17T08:33:34.0855099+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "rZZKJVOS",
+        "slug": "dalot-diogo",
+        "name": "Diogo Dalot",
+        "shortName": "Dalot D.",
+        "countryId": 155,
+        "role": "Defender",
+        "createdAt": "2026-09-27T18:38:24.5429929+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:09.6292951+03:00",
+        "currentMarketValue": "€29.4m",
+        "birthdate": "1999-03-18",
+        "photoUrl": "pWDRvCe5-YBMZ4k1a.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "ppjDR086",
+        "profileUpdatedAt": "2026-11-24T02:37:09.6292951+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-4609c018bc8968fd1d361c31639e6dbb-2216889e47c75013-02"
+  }
+}

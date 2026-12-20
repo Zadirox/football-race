@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Joao+Felix&limit=50",
+    "fetchedAt": "2026-12-20T01:31:13.285Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "0t0aB9oT",
+        "slug": "joao-felix",
+        "name": "Joao Felix",
+        "shortName": "Joao Felix",
+        "countryId": 39,
+        "role": "Defender",
+        "createdAt": "2026-09-29T13:06:46.7675102+03:00",
+        "lastUpdateAt": "2026-11-29T00:38:10.3848056+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-01-02",
+        "photoUrl": null,
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "tA7VEKwU",
+        "profileUpdatedAt": "2026-11-29T00:38:10.3848056+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "KI3YXMhi",
+        "slug": "joao-felix",
+        "name": "Joao Felix",
+        "shortName": "Joao Felix",
+        "countryId": 155,
+        "role": "Forward",
+        "createdAt": "2026-09-27T18:38:24.5429929+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:10.7905541+03:00",
+        "currentMarketValue": "€29.8m",
+        "birthdate": "1999-11-10",
+        "photoUrl": "4zuySQYg-voaeNYkM.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "h4I89ZuE",
+        "profileUpdatedAt": "2026-11-24T02:37:10.7905541+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "KIxqYgYG",
+        "slug": "felix-joao",
+        "name": "Joao Felix",
+        "shortName": "Felix J.",
+        "countryId": 155,
+        "role": "Goalkeeper",
+        "createdAt": "2026-10-05T01:22:43.2655899+03:00",
+        "lastUpdateAt": "2026-12-13T16:31:24.6793728+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-01-23",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "APBHEgRK",
+        "profileUpdatedAt": "2026-12-13T16:31:24.6793728+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-281dae529be91ccebc6a8ded407143ea-5b6520697e0cca25-02"
+  }
+}

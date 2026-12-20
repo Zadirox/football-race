@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Rasmus+H%C3%B8jlund&limit=50",
+    "fetchedAt": "2026-12-20T01:22:14.691Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-6e0d9cd3887b3ee96ebb9b7e05e688b0-c3c5b44f0425059a-02"
+  }
+}

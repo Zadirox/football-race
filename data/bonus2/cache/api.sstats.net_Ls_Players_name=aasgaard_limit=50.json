@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=aasgaard&limit=50",
+    "fetchedAt": "2026-12-20T01:35:28.211Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "6VQMcEpl",
+        "slug": "aasgaard-thelo",
+        "name": "Thelo Aasgaard",
+        "shortName": "Aasgaard T.",
+        "countryId": 145,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:08:40.3673161+03:00",
+        "lastUpdateAt": "2026-11-28T03:42:07.267335+03:00",
+        "currentMarketValue": "€2.7m",
+        "birthdate": "2002-05-02",
+        "photoUrl": "jkliXWh5-2o7KK4fs.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "vslqAKNo",
+        "profileUpdatedAt": "2026-11-28T03:42:07.267335+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "OU0hTQlU",
+        "slug": "aasgaard-mads",
+        "name": "Mads Aasgaard",
+        "shortName": "Aasgaard M.",
+        "countryId": 63,
+        "role": "Midfielder",
+        "createdAt": "2026-10-07T13:30:29.7286583+03:00",
+        "lastUpdateAt": "2026-10-16T11:33:16.9300073+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1994-03-10",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "djShTNLF",
+        "profileUpdatedAt": "2026-10-07T13:35:50.7907704+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-c22cce7ab7e9a1a930e551fea2dfe9cd-2e35534ba95b0fb2-02"
+  }
+}

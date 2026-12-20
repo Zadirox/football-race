@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=dasilva&limit=50",
+    "fetchedAt": "2026-12-20T01:32:48.922Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "country": {
+          "num": 47,
+          "id": "canada",
+          "name": "Canada",
+          "abbr2": "ca",
+          "abbr3": "CAN"
+        },
+        "id": "4ndpw20U",
+        "slug": "dasilva-cameron",
+        "name": "Cameron DaSilva",
+        "shortName": "DaSilva C.",
+        "countryId": 47,
+        "role": null,
+        "createdAt": "2026-09-30T16:22:24.7812661+03:00",
+        "lastUpdateAt": "2026-09-30T16:34:45.013295+03:00",
+        "currentMarketValue": "€22k",
+        "birthdate": "2002-12-19",
+        "photoUrl": "ENijlaxS-UeNcnk0t.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-09-30T16:34:45.013295+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "6qin1IFT",
+        "slug": "da-silva-joshua",
+        "name": "Josh Dasilva",
+        "shortName": "Dasilva J.",
+        "countryId": 198,
+        "role": "Midfielder",
+        "createdAt": "2026-09-28T00:37:06.0407356+03:00",
+        "lastUpdateAt": "2026-11-22T16:57:15.280941+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-10-23",
+        "photoUrl": "C8zGYCyB-KfeqYWMN.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "xYe7DwID",
+        "profileUpdatedAt": "2026-11-22T16:57:15.280941+03:00"
+      },
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "A7OgcjMg",
+        "slug": "dasilva-cole",
+        "name": "Cole Dasilva",
+        "shortName": "Dasilva C.",
+        "countryId": 207,
+        "role": "Defender",
+        "createdAt": "2026-09-29T13:18:07.3533471+03:00",
+        "lastUpdateAt": "2026-10-08T22:17:48.0531708+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-05-11",
+        "photoUrl": "z3ovneFG-W0ysWwAc.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "CE0TnKwE",
+        "profileUpdatedAt": "2026-09-29T13:29:38.9749085+03:00"
+      },
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "IwVjF8o7",
+        "slug": "dasilva-jay",
+        "name": "Jay Dasilva",
+        "shortName": "Dasilva J.",
+        "countryId": 207,
+        "role": "Defender",
+        "createdAt": "2026-09-27T22:53:38.0218912+03:00",
+        "lastUpdateAt": "2026-11-23T05:34:40.6158312+03:00",
+        "currentMarketValue": "€8.7m",
+        "birthdate": "1998-04-22",
+        "photoUrl": "Q5yFW2YA-QaKdaKVa.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "GOvB22xg",
+        "profileUpdatedAt": "2026-11-23T05:34:40.6158312+03:00"
+      },
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "neZ3KVJA",
+        "slug": "dasilva-lulo",
+        "name": "Luis Dasilva",
+        "shortName": "Dasilva L.",
+        "countryId": 176,
+        "role": "Midfielder",
+        "createdAt": "2026-09-28T01:00:46.2123846+03:00",
+        "lastUpdateAt": "2026-11-22T14:41:52.612665+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-10-04",
+        "photoUrl": "ryiOHvwS-rw8bR87q.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "WKZPjAgg",
+        "profileUpdatedAt": "2026-11-22T14:41:52.612665+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "OSOdzGgC",
+        "slug": "dasilva-rio",
+        "name": "Rio Dasilva",
+        "shortName": "Dasilva R.",
+        "countryId": 198,
+        "role": "Player",
+        "createdAt": "2026-10-09T04:10:12.4106392+03:00",
+        "lastUpdateAt": "2026-10-09T04:13:36.7928139+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-05-11",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "W6s3U8KA",
+        "profileUpdatedAt": "2026-10-09T04:13:36.7928139+03:00"
+      },
+      {
+        "country": {
+          "num": 47,
+          "id": "canada",
+          "name": "Canada",
+          "abbr2": "ca",
+          "abbr3": "CAN"
+        },
+        "id": "pExtwoO3",
+        "slug": "dasilva-daniel",
+        "name": "Daniel DaSilva",
+        "shortName": "DaSilva D.",
+        "countryId": 47,
+        "role": null,
+        "createdAt": "2026-10-17T06:29:46.2117738+03:00",
+        "lastUpdateAt": "2026-10-17T06:30:51.2032219+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-03-28",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-17T06:30:51.2032219+03:00"
+      },
+      {
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "id": "UkBG0aYb",
+        "slug": "dasilva-kaio",
+        "name": "Kaio DaSilva",
+        "shortName": "DaSilva K.",
+        "countryId": 200,
+        "role": null,
+        "createdAt": "2026-10-08T16:40:14.1373155+03:00",
+        "lastUpdateAt": "2026-10-08T16:49:26.6067431+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-06-14",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-08T16:49:26.6067431+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1808bc7b4be3919410c4d235a375bc61-fc935a46f3b83724-02"
+  }
+}

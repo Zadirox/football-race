@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Lucas+Beraldo&limit=50",
+    "fetchedAt": "2026-12-20T01:23:11.147Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "Y1UU1rz7",
+        "slug": "lucas-beraldo",
+        "name": "Lucas Beraldo",
+        "shortName": "Beraldo L.",
+        "countryId": 39,
+        "role": "Defender",
+        "createdAt": "2026-09-27T12:59:53.7461926+03:00",
+        "lastUpdateAt": "2026-11-28T04:20:06.6473739+03:00",
+        "currentMarketValue": "€20.9m",
+        "birthdate": "2003-11-24",
+        "photoUrl": "nytLEgZg-xl39NRba.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "CjhkPw0k",
+        "profileUpdatedAt": "2026-11-28T04:20:06.6473739+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3ff1d7e758a7a30482bc2ac0041d82e9-339ae335b978536e-02"
+  }
+}

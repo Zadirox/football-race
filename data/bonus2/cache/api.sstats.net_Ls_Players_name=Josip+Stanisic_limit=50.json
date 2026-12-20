@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Josip+Stanisic&limit=50",
+    "fetchedAt": "2026-12-20T01:30:05.269Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "SfawK0Y3",
+        "slug": "stanisic-josip",
+        "name": "Josip Stanisic",
+        "shortName": "Stanisic J.",
+        "countryId": 59,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:29.9508578+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:24.4577705+03:00",
+        "currentMarketValue": "€39.7m",
+        "birthdate": "2000-04-02",
+        "photoUrl": "8v2WqZfM-bqZ1vkNu.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "nVp0wiqd",
+        "profileUpdatedAt": "2026-11-24T22:13:24.4577705+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-56167629b8cb6cd964e5fab8df806823-b0c91415fedd7732-02"
+  }
+}

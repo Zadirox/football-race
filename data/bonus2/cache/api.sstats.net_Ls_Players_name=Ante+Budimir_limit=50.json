@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Ante+Budimir&limit=50",
+    "fetchedAt": "2026-12-20T01:34:35.954Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "IeVXGQOi",
+        "slug": "budimir-ante",
+        "name": "Ante Budimir",
+        "shortName": "Budimir A.",
+        "countryId": 59,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:18:29.8367596+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:36.1902754+03:00",
+        "currentMarketValue": "€2.7m",
+        "birthdate": "1991-07-22",
+        "photoUrl": "f7WT3HxS-6HGhioDD.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "ETdxjU8a",
+        "profileUpdatedAt": "2026-11-24T22:13:36.1902754+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-e7caf175cfafcda476ec864ef1622833-8396eb2129a52937-02"
+  }
+}

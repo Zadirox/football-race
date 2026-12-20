@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Michael+Olise&limit=50",
+    "fetchedAt": "2026-12-20T01:21:48.302Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "E5pvwqkK",
+        "slug": "olise-michael",
+        "name": "Michael Olise",
+        "shortName": "Olise M.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:30:21.0371837+03:00",
+        "lastUpdateAt": "2026-11-24T14:17:20.0363333+03:00",
+        "currentMarketValue": "€172.3m",
+        "birthdate": "2001-12-12",
+        "photoUrl": "2FGtySf5-OIt6kDoI.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "nVp0wiqd",
+        "profileUpdatedAt": "2026-11-24T14:17:20.0363333+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f4aad29c62abff7ef188ddce0d1fa61a-58603c4235a2e676-02"
+  }
+}

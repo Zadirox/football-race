@@ -1,0 +1,204 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Italy",
+    "fetchedAt": "2026-12-20T01:09:27.406Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 14,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "hlKvieGH"
+          ]
+        },
+        "id": 768,
+        "name": "Italy",
+        "flashId": "hlKvieGH",
+        "logoUrl": "https://sstats.net/assets/logos/768.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "fiD8utDF"
+          ]
+        },
+        "id": 1748,
+        "name": "Italy W",
+        "flashId": "fiD8utDF",
+        "logoUrl": "https://sstats.net/assets/logos/1748.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "8jmNWdEB"
+          ]
+        },
+        "id": 8201,
+        "name": "Italy U21",
+        "flashId": "8jmNWdEB",
+        "logoUrl": "https://sstats.net/assets/logos/8201.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "vgn4eSmb"
+          ]
+        },
+        "id": 10289,
+        "name": "Italy U20",
+        "flashId": "vgn4eSmb",
+        "logoUrl": "https://sstats.net/assets/logos/10289.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10338,
+        "name": "Italy U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10338.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "4nvad7Zn"
+          ]
+        },
+        "id": 12510,
+        "name": "Italy U17",
+        "flashId": "4nvad7Zn",
+        "logoUrl": "https://sstats.net/assets/logos/12510.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 19064,
+        "name": "Italy U19 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/19064.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "fsImvQXO"
+          ]
+        },
+        "id": 19071,
+        "name": "Italy U18",
+        "flashId": "fsImvQXO",
+        "logoUrl": "https://sstats.net/assets/logos/19071.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22255,
+        "name": "Italy U16",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22255.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 25906,
+        "name": "Italy U17 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/25906.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27131,
+        "name": "Italy U16 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27131.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "WzQUexOm"
+          ]
+        },
+        "id": 27132,
+        "name": "Italy U23 W",
+        "flashId": "WzQUexOm",
+        "logoUrl": "https://sstats.net/assets/logos/27132.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27353,
+        "name": "Team Italy",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27353.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "pj4ftHyp"
+          ],
+          "pari": [
+            "897544"
+          ]
+        },
+        "id": 28365,
+        "name": "Italy U20 W",
+        "flashId": "pj4ftHyp",
+        "logoUrl": "https://sstats.net/assets/logos/28365.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      }
+    ],
+    "TotalCount": 14,
+    "traceId": "00-56b4dd417a898665b18534e972ce9445-0ab03ff6523fa218-02"
+  }
+}

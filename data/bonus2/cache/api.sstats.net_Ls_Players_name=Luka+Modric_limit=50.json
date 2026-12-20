@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Luka+Modric&limit=50",
+    "fetchedAt": "2026-12-20T01:30:31.496Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "bZWyoJnA",
+        "slug": "modric-luka",
+        "name": "Luka Modric",
+        "shortName": "Modric L.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:29.8367596+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:40.3654378+03:00",
+        "currentMarketValue": "€3.5m",
+        "birthdate": "1985-09-09",
+        "photoUrl": "MDAVrXCr-YsJeAcz0.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "8Sa8HInO",
+        "profileUpdatedAt": "2026-11-24T22:13:40.3654378+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-9770ad8d7f3b8de0d14277236e09b636-777728a96be90969-02"
+  }
+}

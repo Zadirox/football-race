@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Marc-Oliver+Kempf&limit=50",
+    "fetchedAt": "2026-12-20T01:23:18.454Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-fa45fcb2ef38c8a8a6abb596edceedcb-4b2cebf033f60689-02"
+  }
+}

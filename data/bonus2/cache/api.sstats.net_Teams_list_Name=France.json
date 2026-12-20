@@ -1,0 +1,223 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=France",
+    "fetchedAt": "2026-12-20T01:09:21.837Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 15,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "QkGeVG1n"
+          ],
+          "pari": [
+            "489182"
+          ]
+        },
+        "id": 2,
+        "name": "France",
+        "flashId": "QkGeVG1n",
+        "logoUrl": "https://sstats.net/assets/logos/2.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "G0E4tMc9"
+          ]
+        },
+        "id": 1725,
+        "name": "France W",
+        "flashId": "G0E4tMc9",
+        "logoUrl": "https://sstats.net/assets/logos/1725.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "ShmZavVI"
+          ]
+        },
+        "id": 8194,
+        "name": "France U21",
+        "flashId": "ShmZavVI",
+        "logoUrl": "https://sstats.net/assets/logos/8194.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "no6QnTnJ"
+          ]
+        },
+        "id": 10287,
+        "name": "France U20",
+        "flashId": "no6QnTnJ",
+        "logoUrl": "https://sstats.net/assets/logos/10287.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10334,
+        "name": "France U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10334.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "p0tRv8Kg"
+          ]
+        },
+        "id": 12507,
+        "name": "France U17",
+        "flashId": "p0tRv8Kg",
+        "logoUrl": "https://sstats.net/assets/logos/12507.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 16621,
+        "name": "France U23",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/16621.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "dOF3AwPC"
+          ]
+        },
+        "id": 19062,
+        "name": "France U19 W",
+        "flashId": "dOF3AwPC",
+        "logoUrl": "https://sstats.net/assets/logos/19062.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 19069,
+        "name": "France U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/19069.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "8bH2Rc9i"
+          ]
+        },
+        "id": 19083,
+        "name": "France U20 W",
+        "flashId": "8bH2Rc9i",
+        "logoUrl": "https://sstats.net/assets/logos/19083.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22735,
+        "name": "France Aizenay",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22735.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "zFE79cvJ"
+          ]
+        },
+        "id": 26053,
+        "name": "France U17\tW",
+        "flashId": "zFE79cvJ",
+        "logoUrl": "https://sstats.net/assets/logos/26053.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0Im1F71i"
+          ]
+        },
+        "id": 27109,
+        "name": "France U16 W",
+        "flashId": "0Im1F71i",
+        "logoUrl": "https://sstats.net/assets/logos/27109.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Eqmsedwf"
+          ]
+        },
+        "id": 27110,
+        "name": "France U23 W",
+        "flashId": "Eqmsedwf",
+        "logoUrl": "https://sstats.net/assets/logos/27110.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27349,
+        "name": "Team France",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27349.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      }
+    ],
+    "TotalCount": 15,
+    "traceId": "00-9afd013d8feab500821daf42544f5335-47b9e9f28927295b-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Brennan+Johnson&limit=50",
+    "fetchedAt": "2026-12-20T01:33:00.179Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "6XhWIWPP",
+        "slug": "johnson-brennan",
+        "name": "Brennan Johnson",
+        "shortName": "Johnson B.",
+        "countryId": 207,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:40:16.8677588+03:00",
+        "lastUpdateAt": "2026-11-27T02:24:25.5064635+03:00",
+        "currentMarketValue": "€28.9m",
+        "birthdate": "2001-05-23",
+        "photoUrl": "0lgzCyeM-4v7XNP8e.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "KluSTr9s",
+        "profileUpdatedAt": "2026-11-27T02:24:25.5064635+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-73aea1f39d615b446531884f48b8bb97-bea8f57d26410f6e-02"
+  }
+}

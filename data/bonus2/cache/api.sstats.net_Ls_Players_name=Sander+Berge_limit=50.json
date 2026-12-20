@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Sander+Berge&limit=50",
+    "fetchedAt": "2026-12-20T01:32:21.779Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "GWPIv3ME",
+        "slug": "bergersen-aleksander",
+        "name": "Aleksander Bergersen",
+        "shortName": "Bergersen A.",
+        "countryId": 145,
+        "role": null,
+        "createdAt": "2026-09-29T09:05:35.9332712+03:00",
+        "lastUpdateAt": "2026-09-29T09:11:40.971896+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1995-03-16",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-09-29T09:11:40.971896+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "KCY13JFl",
+        "slug": "berge-sander",
+        "name": "Sander Berge",
+        "shortName": "Berge S.",
+        "countryId": 145,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T17:52:29.4077115+03:00",
+        "lastUpdateAt": "2026-11-28T07:09:57.3351459+03:00",
+        "currentMarketValue": "€24.5m",
+        "birthdate": "1998-02-14",
+        "photoUrl": "CEXJDmwS-x8Hr42Yf.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "69ZiU2Om",
+        "profileUpdatedAt": "2026-11-28T07:09:57.3351459+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "nsbdiIX7",
+        "slug": "berge-sander",
+        "name": "Sander Berge",
+        "shortName": "Berge S.",
+        "countryId": 145,
+        "role": "Midfielder",
+        "createdAt": "2026-10-01T23:33:26.028944+03:00",
+        "lastUpdateAt": "2026-10-09T10:01:09.1039779+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-01-25",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "nFZW7Pxe",
+        "profileUpdatedAt": "2026-10-01T23:36:33.4993551+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f4a11d7c6b81a16fbbad755459b51dd2-f2e7f5297d0dcaf9-02"
+  }
+}

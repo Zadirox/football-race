@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Jude+Bellingham&limit=50",
+    "fetchedAt": "2026-12-20T01:29:51.150Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "QNvlPm7s",
+        "slug": "bellingham-jude",
+        "name": "Jude Bellingham",
+        "shortName": "Bellingham J.",
+        "countryId": 198,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:35.805878+03:00",
+        "lastUpdateAt": "2026-11-24T21:55:09.9041117+03:00",
+        "currentMarketValue": "€165.7m",
+        "birthdate": "2003-06-29",
+        "photoUrl": "2Ntf6Ril-GWsV1GQd.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "W8mj7MDD",
+        "profileUpdatedAt": "2026-11-24T21:55:09.9041117+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b3d286d900a65fc65810d3f2a27a45f3-ea9ec2e0e90d234f-02"
+  }
+}

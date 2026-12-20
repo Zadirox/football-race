@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=ptQide1O&limit=1000",
+    "fetchedAt": "2026-12-20T01:09:42.857Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "x6CvOHH9",
+        "slug": "klopp-jurgen",
+        "name": "Jurgen Klopp",
+        "shortName": "Klopp J.",
+        "countryId": 81,
+        "role": "Coach",
+        "createdAt": "2026-09-28T05:23:04.359569+03:00",
+        "lastUpdateAt": "2026-11-21T17:39:04.8695687+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1967-06-16",
+        "photoUrl": "KYijodyS-vJvogUFC.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "ptQide1O",
+        "profileUpdatedAt": "2026-11-21T17:39:04.8695687+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-11add6f79581a7555e19fa3cf1a5b2e0-8bb130794bbf19a3-02"
+  }
+}

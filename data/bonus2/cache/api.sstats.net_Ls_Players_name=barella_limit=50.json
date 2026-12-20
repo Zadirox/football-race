@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=barella&limit=50",
+    "fetchedAt": "2026-12-20T01:26:05.239Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "IgGWAHBc",
+        "slug": "barella-mario",
+        "name": "Mario Barella",
+        "shortName": "Barella M.",
+        "countryId": 176,
+        "role": "Midfielder",
+        "createdAt": "2026-12-08T12:55:42.4999786+03:00",
+        "lastUpdateAt": "2026-12-08T13:08:16.7956842+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2009-03-02",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "YVWZeOwd",
+        "profileUpdatedAt": "2026-12-08T13:08:16.7956842+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "O8utkU6q",
+        "slug": "barella-mirco",
+        "name": "Mirco Barella",
+        "shortName": "Barella M.",
+        "countryId": 98,
+        "role": null,
+        "createdAt": "2026-10-18T06:15:37.622202+03:00",
+        "lastUpdateAt": "2026-10-18T06:25:33.2166648+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1997-05-17",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-18T06:25:33.2166648+03:00"
+      },
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "SKwogKkn",
+        "slug": "barellas-alejandro",
+        "name": "Alejandro Barellas",
+        "shortName": "Barellas A.",
+        "countryId": 176,
+        "role": "Midfielder",
+        "createdAt": "2026-10-01T08:45:28.8431968+03:00",
+        "lastUpdateAt": "2026-10-01T08:59:34.1096939+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-01-01",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "INFtzsvH",
+        "profileUpdatedAt": "2026-10-01T08:59:34.1096939+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "W0yrjzz2",
+        "slug": "barella-nicolo",
+        "name": "Nicolo Barella",
+        "shortName": "Barella N.",
+        "countryId": 98,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:58:59.3012035+03:00",
+        "lastUpdateAt": "2026-11-26T12:21:28.1584931+03:00",
+        "currentMarketValue": "€49.6m",
+        "birthdate": "1997-02-07",
+        "photoUrl": "SUwogejl-beTlviJB.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "Iw7eKK25",
+        "profileUpdatedAt": "2026-11-26T12:21:28.1584931+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-fbf88851e02a2d71d893ae839c226f35-872a07bd08bfa5a2-02"
+  }
+}

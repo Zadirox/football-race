@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Sandro+Tonali&limit=50",
+    "fetchedAt": "2026-12-20T01:26:10.419Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "fmQVO5TQ",
+        "slug": "tonali-sandro",
+        "name": "Sandro Tonali",
+        "shortName": "Tonali S.",
+        "countryId": 98,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:34:47.9858158+03:00",
+        "lastUpdateAt": "2026-11-27T06:11:32.744513+03:00",
+        "currentMarketValue": "€80.6m",
+        "birthdate": "2000-05-08",
+        "photoUrl": "pEvgl0Fa-YsVKntOo.png",
+        "contractExpires": "2032-06-30",
+        "gender": 1,
+        "currentTeamId": "UDg08Ohm",
+        "profileUpdatedAt": "2026-11-27T06:11:32.744513+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-53dcef2e54166cdeb8da2282d5cea16e-0fd0041927cc8103-02"
+  }
+}

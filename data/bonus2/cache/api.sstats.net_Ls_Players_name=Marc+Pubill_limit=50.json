@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Marc+Pubill&limit=50",
+    "fetchedAt": "2026-12-20T01:28:46.303Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "8EZ7QILP",
+        "slug": "pubill-pages-marc",
+        "name": "Marc Pubill",
+        "shortName": "Pubill M.",
+        "countryId": 176,
+        "role": "Defender",
+        "createdAt": "2026-09-27T12:53:50.7636135+03:00",
+        "lastUpdateAt": "2026-11-28T04:21:51.1984204+03:00",
+        "currentMarketValue": "€34.3m",
+        "birthdate": "2003-06-20",
+        "photoUrl": "00HXHZEG-Sp0oarXr.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "jaarqpLQ",
+        "profileUpdatedAt": "2026-11-28T04:21:51.1984204+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1753a486430fc0174a05482ce774f820-c58e9581b878142c-02"
+  }
+}

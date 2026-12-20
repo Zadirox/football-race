@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=8rP6JO0H&limit=1000",
+    "fetchedAt": "2026-12-20T01:10:45.897Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "pxok8eTM",
+        "slug": "solbakken-stale",
+        "name": "Stale Solbakken",
+        "shortName": "Solbakken S.",
+        "countryId": 145,
+        "role": "Coach",
+        "createdAt": "2026-09-27T17:52:29.4077115+03:00",
+        "lastUpdateAt": "2026-11-28T07:09:59.1921716+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1968-02-27",
+        "photoUrl": "jLhcLge5-0vjE7NP7.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "8rP6JO0H",
+        "profileUpdatedAt": "2026-11-28T07:09:59.1921716+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3e1f93bea706313dc00c955621d2c12f-97f3f7402ca64e66-02"
+  }
+}

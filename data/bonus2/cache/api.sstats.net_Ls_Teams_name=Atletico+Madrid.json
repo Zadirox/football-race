@@ -1,0 +1,13 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Atletico+Madrid",
+    "fetchedAt": "2026-12-20T01:06:47.578Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "traceId": "00-394c49b9ae165d9b0d78bcbe85a08954-6cfd9e61e29fc7b5-02"
+  }
+}

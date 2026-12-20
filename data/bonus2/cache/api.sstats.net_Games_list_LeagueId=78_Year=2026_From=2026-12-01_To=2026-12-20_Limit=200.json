@@ -1,0 +1,4119 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Games/list?LeagueId=78&Year=2026&From=2026-12-01&To=2026-12-20&Limit=200",
+    "fetchedAt": "2026-12-20T01:35:59.747Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 24,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": "j31hEIef",
+          "pari": "70186587"
+        },
+        "id": 1575239,
+        "flashId": "j31hEIef",
+        "date": "2026-12-04T22:30:00+03:00",
+        "dateUtc": 1796412600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 0,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "nVp0wiqd"
+            ],
+            "pari": [
+              "424862"
+            ]
+          },
+          "id": 157,
+          "name": "Bayern München",
+          "flashId": "nVp0wiqd",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "G2Op923t"
+            ],
+            "pari": [
+              "440525"
+            ]
+          },
+          "id": 185,
+          "name": "SC Paderborn 07",
+          "flashId": "G2Op923t",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 12",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.17
+              },
+              {
+                "name": "Away",
+                "value": 11
+              },
+              {
+                "name": "Draw",
+                "value": 8.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.05
+              },
+              {
+                "name": "Away",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.04
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.07
+              },
+              {
+                "name": "Draw/Away",
+                "value": 5.5
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 4.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 4.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "OGa0CdQ6",
+          "pari": "70186607"
+        },
+        "id": 1575240,
+        "flashId": "OGa0CdQ6",
+        "date": "2026-12-05T17:30:00+03:00",
+        "dateUtc": 1796481000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 3,
+        "homeHTResult": 1,
+        "awayHTResult": 1,
+        "homeFTResult": 1,
+        "awayFTResult": 3,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "KbS1suSm"
+            ],
+            "pari": [
+              "449310"
+            ]
+          },
+          "id": 173,
+          "name": "RB Leipzig",
+          "flashId": "KbS1suSm",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "EuakNmc1"
+            ],
+            "pari": [
+              "437166"
+            ]
+          },
+          "id": 164,
+          "name": "FSV Mainz 05",
+          "flashId": "EuakNmc1",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 12",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.53
+              },
+              {
+                "name": "Away",
+                "value": 5.25
+              },
+              {
+                "name": "Draw",
+                "value": 4.75
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.22
+              },
+              {
+                "name": "Away",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.17
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.18
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "Wt38AzeJ",
+          "pari": "70186611"
+        },
+        "id": 1575241,
+        "flashId": "Wt38AzeJ",
+        "date": "2026-12-05T17:30:00+03:00",
+        "dateUtc": 1796481000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 3,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 3,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "4jcj2zMd"
+            ],
+            "pari": [
+              "422392"
+            ]
+          },
+          "id": 168,
+          "name": "Bayer Leverkusen",
+          "flashId": "4jcj2zMd",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "88HSzjDr"
+            ],
+            "pari": [
+              "422703"
+            ]
+          },
+          "id": 163,
+          "name": "Borussia Mönchengladbach",
+          "flashId": "88HSzjDr",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 12",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.36
+              },
+              {
+                "name": "Away",
+                "value": 6.5
+              },
+              {
+                "name": "Draw",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.14
+              },
+              {
+                "name": "Away",
+                "value": 5.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.1
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.12
+              },
+              {
+                "name": "Draw/Away",
+                "value": 3.25
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.4
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "rV9gYwmQ",
+          "pari": "70186603"
+        },
+        "id": 1575242,
+        "flashId": "rV9gYwmQ",
+        "date": "2026-12-05T17:30:00+03:00",
+        "dateUtc": 1796481000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 1,
+        "homeFTResult": 1,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "fiEQZ7C7"
+            ],
+            "pari": [
+              "468023"
+            ]
+          },
+          "id": 160,
+          "name": "SC Freiburg",
+          "flashId": "fiEQZ7C7",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "hQAtP9Sl"
+            ],
+            "pari": [
+              "474184"
+            ]
+          },
+          "id": 167,
+          "name": "1899 Hoffenheim",
+          "flashId": "hQAtP9Sl",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 12",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.8
+              },
+              {
+                "name": "Away",
+                "value": 4.1
+              },
+              {
+                "name": "Draw",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.33
+              },
+              {
+                "name": "Away",
+                "value": 3.25
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.22
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.95
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.3
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "nRbXQeu0",
+          "pari": "70186599"
+        },
+        "id": 1575244,
+        "flashId": "nRbXQeu0",
+        "date": "2026-12-05T17:30:00+03:00",
+        "dateUtc": 1796481000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 0,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 2,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "fTVNku3I"
+            ],
+            "pari": [
+              "425829"
+            ]
+          },
+          "id": 170,
+          "name": "FC Augsburg",
+          "flashId": "fTVNku3I",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "WG9pOTse"
+            ],
+            "pari": [
+              "422705"
+            ]
+          },
+          "id": 192,
+          "name": "1. FC Köln",
+          "flashId": "WG9pOTse",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 12",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2
+              },
+              {
+                "name": "Away",
+                "value": 3.4
+              },
+              {
+                "name": "Draw",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.44
+              },
+              {
+                "name": "Away",
+                "value": 2.62
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.3
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.67
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "fi2uPZ9C",
+          "pari": "70186619"
+        },
+        "id": 1575245,
+        "flashId": "fi2uPZ9C",
+        "date": "2026-12-05T17:30:00+03:00",
+        "dateUtc": 1796481000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 2,
+        "homeHTResult": 1,
+        "awayHTResult": 1,
+        "homeFTResult": 1,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "pzHW4oaE"
+            ],
+            "pari": [
+              "472134"
+            ]
+          },
+          "id": 182,
+          "name": "Union Berlin",
+          "flashId": "pzHW4oaE",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "v9k3aY5F"
+            ],
+            "pari": [
+              "425728"
+            ]
+          },
+          "id": 175,
+          "name": "Hamburger SV",
+          "flashId": "v9k3aY5F",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 12",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.4
+              },
+              {
+                "name": "Away",
+                "value": 2.9
+              },
+              {
+                "name": "Draw",
+                "value": 3.4
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.73
+              },
+              {
+                "name": "Away",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.4
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.3
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.5
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "v1ePSHAm",
+          "pari": "70186595"
+        },
+        "id": 1575243,
+        "flashId": "v1ePSHAm",
+        "date": "2026-12-05T20:30:00+03:00",
+        "dateUtc": 1796491800,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 1,
+        "homeFTResult": 2,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "8vndvXTk"
+            ],
+            "pari": [
+              "472038"
+            ]
+          },
+          "id": 169,
+          "name": "Eintracht Frankfurt",
+          "flashId": "8vndvXTk",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "Ig1f1fy3"
+            ],
+            "pari": [
+              "440575"
+            ]
+          },
+          "id": 162,
+          "name": "Werder Bremen",
+          "flashId": "Ig1f1fy3",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 12",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2
+              },
+              {
+                "name": "Away",
+                "value": 3.4
+              },
+              {
+                "name": "Draw",
+                "value": 3.75
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.5
+              },
+              {
+                "name": "Away",
+                "value": 2.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.33
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.67
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "QLPayD23",
+          "pari": "70186615"
+        },
+        "id": 1575246,
+        "flashId": "QLPayD23",
+        "date": "2026-12-06T17:30:00+03:00",
+        "dateUtc": 1796567400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 0,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "0Ija0Ej9"
+            ],
+            "pari": [
+              "467112"
+            ]
+          },
+          "id": 174,
+          "name": "FC Schalke 04",
+          "flashId": "0Ija0Ej9",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "nP1i5US1"
+            ],
+            "pari": [
+              "422431"
+            ]
+          },
+          "id": 165,
+          "name": "Borussia Dortmund",
+          "flashId": "nP1i5US1",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 12",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 4.75
+              },
+              {
+                "name": "Away",
+                "value": 1.67
+              },
+              {
+                "name": "Draw",
+                "value": 4.1
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.5
+              },
+              {
+                "name": "Away",
+                "value": 1.28
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 2.15
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.18
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.44
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "QwPC6Rgo",
+          "pari": "70186591"
+        },
+        "id": 1575247,
+        "flashId": "QwPC6Rgo",
+        "date": "2026-12-06T19:30:00+03:00",
+        "dateUtc": 1796574600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 5,
+        "awayResult": 2,
+        "homeHTResult": 3,
+        "awayHTResult": 0,
+        "homeFTResult": 5,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "6in2Eknb"
+            ],
+            "pari": [
+              "414777"
+            ]
+          },
+          "id": 1660,
+          "name": "SV Elversberg",
+          "flashId": "6in2Eknb",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "nJQmYp1B"
+            ],
+            "pari": [
+              "422704"
+            ]
+          },
+          "id": 172,
+          "name": "VfB Stuttgart",
+          "flashId": "nJQmYp1B",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 12",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.2
+              },
+              {
+                "name": "Away",
+                "value": 2
+              },
+              {
+                "name": "Draw",
+                "value": 4.1
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.62
+              },
+              {
+                "name": "Away",
+                "value": 1.44
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.83
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.3
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.53
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.38
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "rHtxRGdc",
+          "pari": "70395759"
+        },
+        "id": 1575253,
+        "flashId": "rHtxRGdc",
+        "date": "2026-12-11T22:30:00+03:00",
+        "dateUtc": 1797017400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 3,
+        "homeHTResult": 0,
+        "awayHTResult": 3,
+        "homeFTResult": 1,
+        "awayFTResult": 3,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "v9k3aY5F"
+            ],
+            "pari": [
+              "425728"
+            ]
+          },
+          "id": 175,
+          "name": "Hamburger SV",
+          "flashId": "v9k3aY5F",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "0Ija0Ej9"
+            ],
+            "pari": [
+              "467112"
+            ]
+          },
+          "id": 174,
+          "name": "FC Schalke 04",
+          "flashId": "0Ija0Ej9",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.15
+              },
+              {
+                "name": "Away",
+                "value": 3.25
+              },
+              {
+                "name": "Draw",
+                "value": 3.6
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.57
+              },
+              {
+                "name": "Away",
+                "value": 2.25
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.36
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.53
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "Y3bdEwDi",
+          "pari": "70395739"
+        },
+        "id": 1575250,
+        "flashId": "Y3bdEwDi",
+        "date": "2026-12-12T17:30:00+03:00",
+        "dateUtc": 1797085800,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 4,
+        "awayResult": 2,
+        "homeHTResult": 4,
+        "awayHTResult": 0,
+        "homeFTResult": 4,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "nP1i5US1"
+            ],
+            "pari": [
+              "422431"
+            ]
+          },
+          "id": 165,
+          "name": "Borussia Dortmund",
+          "flashId": "nP1i5US1",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "fTVNku3I"
+            ],
+            "pari": [
+              "425829"
+            ]
+          },
+          "id": 170,
+          "name": "FC Augsburg",
+          "flashId": "fTVNku3I",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.57
+              },
+              {
+                "name": "Away",
+                "value": 5
+              },
+              {
+                "name": "Draw",
+                "value": 4.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.28
+              },
+              {
+                "name": "Away",
+                "value": 3.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.18
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.18
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.25
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.53
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "tU14CHs4",
+          "pari": "70395735"
+        },
+        "id": 1575251,
+        "flashId": "tU14CHs4",
+        "date": "2026-12-12T17:30:00+03:00",
+        "dateUtc": 1797085800,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 2,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "nJQmYp1B"
+            ],
+            "pari": [
+              "422704"
+            ]
+          },
+          "id": 172,
+          "name": "VfB Stuttgart",
+          "flashId": "nJQmYp1B",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "pzHW4oaE"
+            ],
+            "pari": [
+              "472134"
+            ]
+          },
+          "id": 182,
+          "name": "Union Berlin",
+          "flashId": "pzHW4oaE",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.45
+              },
+              {
+                "name": "Away",
+                "value": 6.25
+              },
+              {
+                "name": "Draw",
+                "value": 4.75
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.17
+              },
+              {
+                "name": "Away",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.11
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.18
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.62
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.4
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.75
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "jsppPfR9",
+          "pari": "70395731"
+        },
+        "id": 1575254,
+        "flashId": "jsppPfR9",
+        "date": "2026-12-12T17:30:00+03:00",
+        "dateUtc": 1797085800,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 4,
+        "awayResult": 1,
+        "homeHTResult": 3,
+        "awayHTResult": 1,
+        "homeFTResult": 4,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "WG9pOTse"
+            ],
+            "pari": [
+              "422705"
+            ]
+          },
+          "id": 192,
+          "name": "1. FC Köln",
+          "flashId": "WG9pOTse",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "KbS1suSm"
+            ],
+            "pari": [
+              "449310"
+            ]
+          },
+          "id": 173,
+          "name": "RB Leipzig",
+          "flashId": "KbS1suSm",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.8
+              },
+              {
+                "name": "Away",
+                "value": 1.8
+              },
+              {
+                "name": "Draw",
+                "value": 4.2
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.75
+              },
+              {
+                "name": "Away",
+                "value": 1.4
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.91
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.25
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "fwZNHCJq",
+          "pari": "70395747"
+        },
+        "id": 1575256,
+        "flashId": "fwZNHCJq",
+        "date": "2026-12-12T17:30:00+03:00",
+        "dateUtc": 1797085800,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 4,
+        "homeHTResult": 0,
+        "awayHTResult": 2,
+        "homeFTResult": 1,
+        "awayFTResult": 4,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "G2Op923t"
+            ],
+            "pari": [
+              "440525"
+            ]
+          },
+          "id": 185,
+          "name": "SC Paderborn 07",
+          "flashId": "G2Op923t",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "6in2Eknb"
+            ],
+            "pari": [
+              "414777"
+            ]
+          },
+          "id": 1660,
+          "name": "SV Elversberg",
+          "flashId": "6in2Eknb",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.35
+              },
+              {
+                "name": "Away",
+                "value": 2.8
+              },
+              {
+                "name": "Draw",
+                "value": 3.75
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.73
+              },
+              {
+                "name": "Away",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.4
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.57
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "jNgj3D4j",
+          "pari": "70395743"
+        },
+        "id": 1575249,
+        "flashId": "jNgj3D4j",
+        "date": "2026-12-12T20:30:00+03:00",
+        "dateUtc": 1797096600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 2,
+        "homeHTResult": 1,
+        "awayHTResult": 1,
+        "homeFTResult": 2,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "88HSzjDr"
+            ],
+            "pari": [
+              "422703"
+            ]
+          },
+          "id": 163,
+          "name": "Borussia Mönchengladbach",
+          "flashId": "88HSzjDr",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "8vndvXTk"
+            ],
+            "pari": [
+              "472038"
+            ]
+          },
+          "id": 169,
+          "name": "Eintracht Frankfurt",
+          "flashId": "8vndvXTk",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.88
+              },
+              {
+                "name": "Away",
+                "value": 2.2
+              },
+              {
+                "name": "Draw",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.1
+              },
+              {
+                "name": "Away",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.67
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.4
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "M73K8ZtT",
+          "pari": "70395751"
+        },
+        "id": 1575252,
+        "flashId": "M73K8ZtT",
+        "date": "2026-12-13T17:30:00+03:00",
+        "dateUtc": 1797172200,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 4,
+        "homeHTResult": 1,
+        "awayHTResult": 2,
+        "homeFTResult": 1,
+        "awayFTResult": 4,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "EuakNmc1"
+            ],
+            "pari": [
+              "437166"
+            ]
+          },
+          "id": 164,
+          "name": "FSV Mainz 05",
+          "flashId": "EuakNmc1",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "fiEQZ7C7"
+            ],
+            "pari": [
+              "468023"
+            ]
+          },
+          "id": 160,
+          "name": "SC Freiburg",
+          "flashId": "fiEQZ7C7",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.5
+              },
+              {
+                "name": "Away",
+                "value": 2.8
+              },
+              {
+                "name": "Draw",
+                "value": 3.3
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.73
+              },
+              {
+                "name": "Away",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.4
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.33
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.5
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.25
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.57
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "Es0CAeCG",
+          "pari": "70395755"
+        },
+        "id": 1575248,
+        "flashId": "Es0CAeCG",
+        "date": "2026-12-13T19:30:00+03:00",
+        "dateUtc": 1797179400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 3,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 1,
+        "homeFTResult": 3,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "hQAtP9Sl"
+            ],
+            "pari": [
+              "474184"
+            ]
+          },
+          "id": 167,
+          "name": "1899 Hoffenheim",
+          "flashId": "hQAtP9Sl",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "nVp0wiqd"
+            ],
+            "pari": [
+              "424862"
+            ]
+          },
+          "id": 157,
+          "name": "Bayern München",
+          "flashId": "nVp0wiqd",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.4
+              },
+              {
+                "name": "Away",
+                "value": 1.91
+              },
+              {
+                "name": "Draw",
+                "value": 4.2
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.62
+              },
+              {
+                "name": "Away",
+                "value": 1.44
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.83
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.3
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.53
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "b7mhNYeM",
+          "pari": "70395727"
+        },
+        "id": 1575255,
+        "flashId": "b7mhNYeM",
+        "date": "2026-12-13T21:30:00+03:00",
+        "dateUtc": 1797186600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 3,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 0,
+        "awayFTResult": 3,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "Ig1f1fy3"
+            ],
+            "pari": [
+              "440575"
+            ]
+          },
+          "id": 162,
+          "name": "Werder Bremen",
+          "flashId": "Ig1f1fy3",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "4jcj2zMd"
+            ],
+            "pari": [
+              "422392"
+            ]
+          },
+          "id": 168,
+          "name": "Bayer Leverkusen",
+          "flashId": "4jcj2zMd",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 13",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 4
+              },
+              {
+                "name": "Away",
+                "value": 1.8
+              },
+              {
+                "name": "Draw",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.62
+              },
+              {
+                "name": "Away",
+                "value": 1.44
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.91
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.25
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.5
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "S4nVFjld",
+          "pari": "70618185"
+        },
+        "id": 1575257,
+        "flashId": "S4nVFjld",
+        "date": "2026-12-18T22:30:00+03:00",
+        "dateUtc": 1797622200,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 0,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 2,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "nVp0wiqd"
+            ],
+            "pari": [
+              "424862"
+            ]
+          },
+          "id": 157,
+          "name": "Bayern München",
+          "flashId": "nVp0wiqd",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "Ig1f1fy3"
+            ],
+            "pari": [
+              "440575"
+            ]
+          },
+          "id": 162,
+          "name": "Werder Bremen",
+          "flashId": "Ig1f1fy3",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.33
+              },
+              {
+                "name": "Away",
+                "value": 7.5
+              },
+              {
+                "name": "Draw",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.12
+              },
+              {
+                "name": "Away",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.1
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.12
+              },
+              {
+                "name": "Draw/Away",
+                "value": 3.25
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.75
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "SOxPyYAF",
+          "pari": "70618193"
+        },
+        "id": 1575259,
+        "flashId": "SOxPyYAF",
+        "date": "2026-12-19T17:30:00+03:00",
+        "dateUtc": 1797690600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 4,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 4,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "4jcj2zMd"
+            ],
+            "pari": [
+              "422392"
+            ]
+          },
+          "id": 168,
+          "name": "Bayer Leverkusen",
+          "flashId": "4jcj2zMd",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "8vndvXTk"
+            ],
+            "pari": [
+              "472038"
+            ]
+          },
+          "id": 169,
+          "name": "Eintracht Frankfurt",
+          "flashId": "8vndvXTk",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.42
+              },
+              {
+                "name": "Away",
+                "value": 5.5
+              },
+              {
+                "name": "Draw",
+                "value": 5.75
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.2
+              },
+              {
+                "name": "Away",
+                "value": 4.33
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.14
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.14
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.75
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 4.5",
+                "value": 2.3
+              },
+              {
+                "name": "Under 4.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.25
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.57
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "44W2Uk3k",
+          "pari": "70618197"
+        },
+        "id": 1575261,
+        "flashId": "44W2Uk3k",
+        "date": "2026-12-19T17:30:00+03:00",
+        "dateUtc": 1797690600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 3,
+        "awayResult": 2,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 3,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "fTVNku3I"
+            ],
+            "pari": [
+              "425829"
+            ]
+          },
+          "id": 170,
+          "name": "FC Augsburg",
+          "flashId": "fTVNku3I",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "G2Op923t"
+            ],
+            "pari": [
+              "440525"
+            ]
+          },
+          "id": 185,
+          "name": "SC Paderborn 07",
+          "flashId": "G2Op923t",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.5
+              },
+              {
+                "name": "Away",
+                "value": 5.5
+              },
+              {
+                "name": "Draw",
+                "value": 4.75
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.22
+              },
+              {
+                "name": "Away",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.17
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.18
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.62
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.44
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "8KBzqkIr",
+          "pari": "70618213"
+        },
+        "id": 1575264,
+        "flashId": "8KBzqkIr",
+        "date": "2026-12-19T17:30:00+03:00",
+        "dateUtc": 1797690600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "6in2Eknb"
+            ],
+            "pari": [
+              "414777"
+            ]
+          },
+          "id": 1660,
+          "name": "SV Elversberg",
+          "flashId": "6in2Eknb",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "v9k3aY5F"
+            ],
+            "pari": [
+              "425728"
+            ]
+          },
+          "id": 175,
+          "name": "Hamburger SV",
+          "flashId": "v9k3aY5F",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.67
+              },
+              {
+                "name": "Away",
+                "value": 4.5
+              },
+              {
+                "name": "Draw",
+                "value": 4.2
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.28
+              },
+              {
+                "name": "Away",
+                "value": 3.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.2
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.3
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.53
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.75
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "xIUASTX1",
+          "pari": "70618209"
+        },
+        "id": 1575265,
+        "flashId": "xIUASTX1",
+        "date": "2026-12-19T17:30:00+03:00",
+        "dateUtc": 1797690600,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 2,
+        "homeHTResult": 2,
+        "awayHTResult": 1,
+        "homeFTResult": 2,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "EuakNmc1"
+            ],
+            "pari": [
+              "437166"
+            ]
+          },
+          "id": 164,
+          "name": "FSV Mainz 05",
+          "flashId": "EuakNmc1",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "WG9pOTse"
+            ],
+            "pari": [
+              "422705"
+            ]
+          },
+          "id": 192,
+          "name": "1. FC Köln",
+          "flashId": "WG9pOTse",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.1
+              },
+              {
+                "name": "Away",
+                "value": 3.1
+              },
+              {
+                "name": "Draw",
+                "value": 3.9
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.5
+              },
+              {
+                "name": "Away",
+                "value": 2.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.33
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "fBvHwft3",
+          "pari": "70618189"
+        },
+        "id": 1575258,
+        "flashId": "fBvHwft3",
+        "date": "2026-12-19T20:30:00+03:00",
+        "dateUtc": 1797701400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 0,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 2,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "KbS1suSm"
+            ],
+            "pari": [
+              "449310"
+            ]
+          },
+          "id": 173,
+          "name": "RB Leipzig",
+          "flashId": "KbS1suSm",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "nP1i5US1"
+            ],
+            "pari": [
+              "422431"
+            ]
+          },
+          "id": 165,
+          "name": "Borussia Dortmund",
+          "flashId": "nP1i5US1",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "24d8119e-76ad-11f1-9839-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "W6BOzpK2"
+              ],
+              "pari": [
+                "11916",
+                "15585",
+                "34986"
+              ]
+            },
+            "id": 78,
+            "name": "Bundesliga",
+            "country": {
+              "code": "DE",
+              "name": "Germany"
+            },
+            "flashScoreId": "W6BOzpK2"
+          }
+        },
+        "roundName": "Regular Season - 14",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.8
+              },
+              {
+                "name": "Away",
+                "value": 3.5
+              },
+              {
+                "name": "Draw",
+                "value": 4.33
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.4
+              },
+              {
+                "name": "Away",
+                "value": 2.75
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.28
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.2
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.95
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2.3
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.91
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-dc4c0e71407f8f08d1bae29757519f7d-f3c9e8dd7fc27fbf-02"
+  }
+}

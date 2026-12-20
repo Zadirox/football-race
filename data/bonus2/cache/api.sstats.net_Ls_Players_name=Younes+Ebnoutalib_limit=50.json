@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Younes+Ebnoutalib&limit=50",
+    "fetchedAt": "2026-12-20T01:33:44.049Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "Wl8Wn9HU",
+        "slug": "ebnoutalib-younes",
+        "name": "Younes Ebnoutalib",
+        "shortName": "Ebnoutalib Y.",
+        "countryId": 81,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:59:59.8777213+03:00",
+        "lastUpdateAt": "2026-11-26T11:26:22.5816252+03:00",
+        "currentMarketValue": "€7.9m",
+        "birthdate": "2003-09-13",
+        "photoUrl": "6Dv8vEDa-CKvkf2cK.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "8vndvXTk",
+        "profileUpdatedAt": "2026-11-26T11:26:22.5816252+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-d38c8c497731c288f85283d2990d48e5-cee90fcc9f6cad7b-02"
+  }
+}

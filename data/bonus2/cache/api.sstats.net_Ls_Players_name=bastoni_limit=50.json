@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=bastoni&limit=50",
+    "fetchedAt": "2026-12-20T01:25:58.465Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "n7piqBuG",
+        "slug": "bastoni-simone",
+        "name": "Simone Bastoni",
+        "shortName": "Bastoni S.",
+        "countryId": 98,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T23:10:16.0585987+03:00",
+        "lastUpdateAt": "2026-11-22T23:52:38.3567664+03:00",
+        "currentMarketValue": "€475k",
+        "birthdate": "1996-11-05",
+        "photoUrl": "Iob8oPzB-WESLFN0H.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "re6VD39b",
+        "profileUpdatedAt": "2026-11-22T23:52:38.3567664+03:00"
+      },
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "On4TkPTN",
+        "slug": "bastoni-alessandro",
+        "name": "Alessandro Bastoni",
+        "shortName": "Bastoni A.",
+        "countryId": 98,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:58:59.3012035+03:00",
+        "lastUpdateAt": "2026-11-26T12:21:29.2556253+03:00",
+        "currentMarketValue": "€64.5m",
+        "birthdate": "1999-04-13",
+        "photoUrl": "OQ4tQag5-YyK54mXG.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "Iw7eKK25",
+        "profileUpdatedAt": "2026-11-26T12:21:29.2556253+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-c387d3764a24798fe12e6249b702df7d-780d7584d1001bfb-02"
+  }
+}

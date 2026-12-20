@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Mikel+Merino&limit=50",
+    "fetchedAt": "2026-12-20T01:34:09.855Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "QFt86bm1",
+        "slug": "merino-mikel",
+        "name": "Mikel Merino",
+        "shortName": "Merino M.",
+        "countryId": 176,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:35.805878+03:00",
+        "lastUpdateAt": "2026-11-24T22:10:46.1579238+03:00",
+        "currentMarketValue": "€25.2m",
+        "birthdate": "1996-06-22",
+        "photoUrl": "YXP1c0xS-2q0NLcXQ.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "hA1Zm19f",
+        "profileUpdatedAt": "2026-11-24T22:10:46.1579238+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-8c8066f46b8501bc7444460ee1b13f1b-9e213abe6a4bbca5-02"
+  }
+}

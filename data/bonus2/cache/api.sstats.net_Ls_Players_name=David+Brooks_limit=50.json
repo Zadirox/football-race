@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=David+Brooks&limit=50",
+    "fetchedAt": "2026-12-20T01:35:30.129Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "Yo9UV9Mc",
+        "slug": "brooks-david",
+        "name": "David Brooks",
+        "shortName": "Brooks D.",
+        "countryId": 207,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:25:20.3875557+03:00",
+        "lastUpdateAt": "2026-11-27T12:21:13.4420457+03:00",
+        "currentMarketValue": "€11.6m",
+        "birthdate": "1997-07-08",
+        "photoUrl": "8S1iJWCr-MTpUaSv8.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "OtpNdwrc",
+        "profileUpdatedAt": "2026-11-27T12:21:13.4420457+03:00"
+      },
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "zH58FFOt",
+        "slug": "brooks-david",
+        "name": "David Brooks",
+        "shortName": "Brooks D.",
+        "countryId": 207,
+        "role": null,
+        "createdAt": "2026-10-18T08:52:54.5137336+03:00",
+        "lastUpdateAt": "2026-10-18T22:46:45.6667591+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1989-05-19",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-18T09:02:50.1535944+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-2ee8574f81651b67a74dee5ea82c22a3-9bd33f240f4fb994-02"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Kenan+Y%C4%B1ld%C4%B1z&limit=50",
+    "fetchedAt": "2026-12-20T01:22:40.753Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-b70789dfb9af018aad282d0af1d7eb4b-26530dae68626444-02"
+  }
+}

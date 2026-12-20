@@ -1,0 +1,129 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Aston+Villa",
+    "fetchedAt": "2026-12-20T01:06:19.554Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "W00wmLO0"
+          ],
+          "pari": [
+            "474536"
+          ]
+        },
+        "id": 66,
+        "name": "Aston Villa",
+        "flashId": "W00wmLO0",
+        "logoUrl": "https://sstats.net/assets/logos/66.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0dyvTBSN"
+          ],
+          "pari": [
+            "491118"
+          ]
+        },
+        "id": 7190,
+        "name": "Aston Villa U21",
+        "flashId": "0dyvTBSN",
+        "logoUrl": "https://sstats.net/assets/logos/7190.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "AaUYwhYM"
+          ],
+          "pari": [
+            "418538"
+          ]
+        },
+        "id": 14219,
+        "name": "Aston Villa W",
+        "flashId": "AaUYwhYM",
+        "logoUrl": "https://sstats.net/assets/logos/14219.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "jmEYHzYK"
+          ]
+        },
+        "id": 15389,
+        "name": "Aston Villa U18",
+        "flashId": "jmEYHzYK",
+        "logoUrl": "https://sstats.net/assets/logos/15389.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "QZzNRje5"
+          ]
+        },
+        "id": 15632,
+        "name": "Aston Villa U23",
+        "flashId": "QZzNRje5",
+        "logoUrl": "https://sstats.net/assets/logos/15632.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "zigaEjYs"
+          ]
+        },
+        "id": 22805,
+        "name": "Aston Villa",
+        "flashId": "zigaEjYs",
+        "logoUrl": "https://sstats.net/assets/logos/22805.png",
+        "country": {
+          "code": "AG",
+          "name": "Antigua-And-Barbuda"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "8dEhhGq0"
+          ]
+        },
+        "id": 24970,
+        "name": "Aston Villa U19",
+        "flashId": "8dEhhGq0",
+        "logoUrl": "https://sstats.net/assets/logos/24970.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      }
+    ],
+    "TotalCount": 7,
+    "traceId": "00-19e7dfb4a218188da5fac60a662e64b4-870e07f4218cb3f0-02"
+  }
+}

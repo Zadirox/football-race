@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=pickford&limit=50",
+    "fetchedAt": "2026-12-20T01:29:26.194Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 199,
+          "id": "scotland",
+          "name": "Scotland",
+          "abbr2": "gb-sct",
+          "abbr3": "SCO"
+        },
+        "id": "nN399CoI",
+        "slug": "pickford-tom",
+        "name": "Tom Pickford",
+        "shortName": "Pickford T.",
+        "countryId": 199,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:00:41.5718293+03:00",
+        "lastUpdateAt": "2026-11-24T05:08:30.9308878+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2007-09-29",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "KWzLBhEq",
+        "profileUpdatedAt": "2026-11-24T05:08:30.9308878+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "SKTJdUtH",
+        "slug": "pickford-jordan",
+        "name": "Jordan Pickford",
+        "shortName": "Pickford J.",
+        "countryId": 198,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T14:37:25.0138576+03:00",
+        "lastUpdateAt": "2026-11-27T03:57:31.8270558+03:00",
+        "currentMarketValue": "€12.5m",
+        "birthdate": "1994-03-07",
+        "photoUrl": "CWvpYqil-bLnunyeK.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "KluSTr9s",
+        "profileUpdatedAt": "2026-11-27T03:57:31.8270558+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "t4kl4A02",
+        "slug": "pickford-george",
+        "name": "George Pickford",
+        "shortName": "Pickford G.",
+        "countryId": 198,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-28T05:32:42.4450985+03:00",
+        "lastUpdateAt": "2026-11-21T12:17:39.236966+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2007-02-06",
+        "photoUrl": "0vMxLZYg-fwccJXn2.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "r9mZOIF0",
+        "profileUpdatedAt": "2026-11-21T12:17:39.236966+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "z19s1O22",
+        "slug": "pickford-ryan",
+        "name": "Ryan Pickford",
+        "shortName": "Pickford R.",
+        "countryId": 198,
+        "role": "Player",
+        "createdAt": "2026-10-10T12:27:54.5471004+03:00",
+        "lastUpdateAt": "2026-10-10T12:44:04.5599988+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "GSyKgwWr",
+        "profileUpdatedAt": "2026-10-10T12:44:04.5599988+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b3eca06299078ea22a847ba3e1bd7be2-11d7b04c074a213c-02"
+  }
+}

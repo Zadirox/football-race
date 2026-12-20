@@ -1,0 +1,255 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Croatia",
+    "fetchedAt": "2026-12-20T01:10:24.902Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 18,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "K8aznggo"
+          ]
+        },
+        "id": 3,
+        "name": "Croatia",
+        "flashId": "K8aznggo",
+        "logoUrl": "https://sstats.net/assets/logos/3.png",
+        "country": {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "2oM034qP"
+          ]
+        },
+        "id": 1767,
+        "name": "Croatia W",
+        "flashId": "2oM034qP",
+        "logoUrl": "https://sstats.net/assets/logos/1767.png",
+        "country": {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "GMno8hG6"
+          ],
+          "pari": [
+            "418845"
+          ]
+        },
+        "id": 6254,
+        "name": "Croatia Zmijavci",
+        "flashId": "GMno8hG6",
+        "logoUrl": "https://sstats.net/assets/logos/6254.png",
+        "country": {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "O4bTNsNP"
+          ]
+        },
+        "id": 8186,
+        "name": "Croatia U21",
+        "flashId": "O4bTNsNP",
+        "logoUrl": "https://sstats.net/assets/logos/8186.png",
+        "country": {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0fcqjKFB"
+          ],
+          "pari": [
+            "434779"
+          ]
+        },
+        "id": 8611,
+        "name": "Dakovo-Croatia",
+        "flashId": "0fcqjKFB",
+        "logoUrl": "https://sstats.net/assets/logos/8611.png",
+        "country": {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "virVnCv5"
+          ]
+        },
+        "id": 10093,
+        "name": "Gwelup Croatia",
+        "flashId": "virVnCv5",
+        "logoUrl": "https://sstats.net/assets/logos/10093.png",
+        "country": {
+          "code": "AU",
+          "name": "Australia"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 10329,
+        "name": "Croatia U19",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/10329.png",
+        "country": {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 13214,
+        "name": "Croatian Eagles",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/13214.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 17317,
+        "name": "Croatia Berlin",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/17317.png",
+        "country": {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "8CrKPljf"
+          ]
+        },
+        "id": 17945,
+        "name": "Croatia U17",
+        "flashId": "8CrKPljf",
+        "logoUrl": "https://sstats.net/assets/logos/17945.png",
+        "country": {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 21783,
+        "name": "Croatia Wandre",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/21783.png",
+        "country": {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22340,
+        "name": "Croatia U18",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22340.png",
+        "country": {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "0ter4p48"
+          ]
+        },
+        "id": 26169,
+        "name": "Croatia Berlin",
+        "flashId": "0ter4p48",
+        "logoUrl": "https://sstats.net/assets/logos/26169.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27087,
+        "name": "Croatia U16 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27087.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27088,
+        "name": "Croatia U17 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27088.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 27089,
+        "name": "Croatia U19 W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/27089.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "vyw0GTMF"
+          ]
+        },
+        "id": 27618,
+        "name": "Newcastle Croatia FC",
+        "flashId": "vyw0GTMF",
+        "logoUrl": "https://sstats.net/assets/logos/27618.png",
+        "country": {
+          "code": "AU",
+          "name": "Australia"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 28572,
+        "name": "Croatia Malmo",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/28572.png",
+        "country": {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      }
+    ],
+    "TotalCount": 18,
+    "traceId": "00-138fb881dd20f63d39a927132c73db40-efbcea4b55b02e50-02"
+  }
+}

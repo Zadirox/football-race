@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=K8aznggo&limit=1000",
+    "fetchedAt": "2026-12-20T01:10:28.971Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "ttxiu0fC",
+        "slug": "bilic-slaven",
+        "name": "Slaven Bilic",
+        "shortName": "Bilic S.",
+        "countryId": 59,
+        "role": "Coach",
+        "createdAt": "2026-09-27T16:18:29.9508578+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:30.4712139+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1968-09-11",
+        "photoUrl": "6TSx3FeM-4C6R6GaF.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "K8aznggo",
+        "profileUpdatedAt": "2026-11-24T22:13:30.4712139+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-243b34b4cb69b6f34dff9ff28b6cd6d3-c5e214d408b7ab63-02"
+  }
+}

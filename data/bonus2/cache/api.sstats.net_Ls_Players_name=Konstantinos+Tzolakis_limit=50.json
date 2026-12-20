@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Konstantinos+Tzolakis&limit=50",
+    "fetchedAt": "2026-12-20T01:27:58.605Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "G0ZL7CGI",
+        "slug": "tzolakis-konstantinos",
+        "name": "Konstantinos Tzolakis",
+        "shortName": "Tzolakis K.",
+        "countryId": 83,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T16:43:37.2346879+03:00",
+        "lastUpdateAt": "2026-11-24T12:33:54.6055164+03:00",
+        "currentMarketValue": "€17.4m",
+        "birthdate": "2002-11-08",
+        "photoUrl": "fcRH7ojl-EFRa5TkI.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "S66R0t75",
+        "profileUpdatedAt": "2026-11-24T12:33:54.6055164+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-90050ad33e0b8efc0a359d313c3b7744-ed4bead0a3be3f64-02"
+  }
+}

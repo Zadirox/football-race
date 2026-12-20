@@ -1,0 +1,386 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Arsenal",
+    "fetchedAt": "2026-12-20T01:06:14.244Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 25,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "hA1Zm19f"
+          ],
+          "pari": [
+            "473276"
+          ]
+        },
+        "id": 42,
+        "name": "Arsenal",
+        "flashId": "hA1Zm19f",
+        "logoUrl": "https://sstats.net/assets/logos/42.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "zoYzAZW6"
+          ],
+          "pari": [
+            "424969"
+          ]
+        },
+        "id": 459,
+        "name": "Arsenal Sarandi",
+        "flashId": "zoYzAZW6",
+        "logoUrl": "https://sstats.net/assets/logos/459.png",
+        "country": {
+          "code": "AR",
+          "name": "Argentina"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "ATWL5eS9"
+          ],
+          "pari": [
+            "420404"
+          ]
+        },
+        "id": 1077,
+        "name": "Arsenal Tula",
+        "flashId": "ATWL5eS9",
+        "logoUrl": "https://sstats.net/assets/logos/1077.png",
+        "country": {
+          "code": "RU",
+          "name": "Russia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "8CKOoQdn"
+          ],
+          "pari": [
+            "419207"
+          ]
+        },
+        "id": 1850,
+        "name": "Arsenal W",
+        "flashId": "8CKOoQdn",
+        "logoUrl": "https://sstats.net/assets/logos/1850.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "WvfLqYI6"
+          ]
+        },
+        "id": 3614,
+        "name": "Arsenal Kyiv",
+        "flashId": "WvfLqYI6",
+        "logoUrl": "https://sstats.net/assets/logos/3614.png",
+        "country": {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Cfn4Di6G"
+          ],
+          "pari": [
+            "433685"
+          ]
+        },
+        "id": 3742,
+        "name": "Arsenal Tivat",
+        "flashId": "Cfn4Di6G",
+        "logoUrl": "https://sstats.net/assets/logos/3742.png",
+        "country": {
+          "code": "ME",
+          "name": "Montenegro"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 4403,
+        "name": "Arsenal",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/4403.png",
+        "country": {
+          "code": "GP",
+          "name": "Guadeloupe"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "ngXZTiDH"
+          ],
+          "pari": [
+            "493163"
+          ]
+        },
+        "id": 7189,
+        "name": "Arsenal U21",
+        "flashId": "ngXZTiDH",
+        "logoUrl": "https://sstats.net/assets/logos/7189.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "hER2FTE0"
+          ],
+          "pari": [
+            "480160"
+          ]
+        },
+        "id": 7270,
+        "name": "Arsenal Česká Lípa",
+        "flashId": "hER2FTE0",
+        "logoUrl": "https://sstats.net/assets/logos/7270.png",
+        "country": {
+          "code": "CZ",
+          "name": "Czech-Republic"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "QFcZ9RII"
+          ]
+        },
+        "id": 9155,
+        "name": "Arsenal Bila Tserkva",
+        "flashId": "QFcZ9RII",
+        "logoUrl": "https://sstats.net/assets/logos/9155.png",
+        "country": {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "QXiRKk2P"
+          ]
+        },
+        "id": 9218,
+        "name": "Arsenal Tula U20",
+        "flashId": "QXiRKk2P",
+        "logoUrl": "https://sstats.net/assets/logos/9218.png",
+        "country": {
+          "code": "RU",
+          "name": "Russia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "2TVOKuTs"
+          ],
+          "pari": [
+            "422195"
+          ]
+        },
+        "id": 9419,
+        "name": "Arsenal",
+        "flashId": "2TVOKuTs",
+        "logoUrl": "https://sstats.net/assets/logos/9419.png",
+        "country": {
+          "code": "BY",
+          "name": "Belarus"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 12803,
+        "name": "Khimik-Arsenal",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/12803.png",
+        "country": {
+          "code": "RU",
+          "name": "Russia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "zerOG1jH"
+          ]
+        },
+        "id": 13884,
+        "name": "Berekum Arsenal",
+        "flashId": "zerOG1jH",
+        "logoUrl": "https://sstats.net/assets/logos/13884.png",
+        "country": {
+          "code": "GH",
+          "name": "Ghana"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "8OOTIGIE"
+          ]
+        },
+        "id": 15388,
+        "name": "Arsenal U18",
+        "flashId": "8OOTIGIE",
+        "logoUrl": "https://sstats.net/assets/logos/15388.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "MDWFGZtm"
+          ]
+        },
+        "id": 15631,
+        "name": "Arsenal U23",
+        "flashId": "MDWFGZtm",
+        "logoUrl": "https://sstats.net/assets/logos/15631.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "hjdla86N"
+          ]
+        },
+        "id": 17720,
+        "name": "Arsenal Tula II",
+        "flashId": "hjdla86N",
+        "logoUrl": "https://sstats.net/assets/logos/17720.png",
+        "country": {
+          "code": "RU",
+          "name": "Russia"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "SULbStSO"
+          ]
+        },
+        "id": 18660,
+        "name": "Arsenal Res.",
+        "flashId": "SULbStSO",
+        "logoUrl": "https://sstats.net/assets/logos/18660.png",
+        "country": {
+          "code": "AR",
+          "name": "Argentina"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Ic08zDdB"
+          ]
+        },
+        "id": 21279,
+        "name": "Arizona Arsenal",
+        "flashId": "Ic08zDdB",
+        "logoUrl": "https://sstats.net/assets/logos/21279.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "hfGlpT1g"
+          ]
+        },
+        "id": 22371,
+        "name": "Arsenal U19",
+        "flashId": "hfGlpT1g",
+        "logoUrl": "https://sstats.net/assets/logos/22371.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 23153,
+        "name": "Arsenal Res.",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/23153.png",
+        "country": {
+          "code": "BY",
+          "name": "Belarus"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 23432,
+        "name": "Arsenal II",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/23432.png",
+        "country": {
+          "code": "BY",
+          "name": "Belarus"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 23874,
+        "name": "Arizona Arsenal W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/23874.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 24669,
+        "name": "Atlético Arsenal",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/24669.png",
+        "country": {
+          "code": "UY",
+          "name": "Uruguay"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 26077,
+        "name": "Volta II / Arsenal",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/26077.png",
+        "country": {
+          "code": "EE",
+          "name": "Estonia"
+        }
+      }
+    ],
+    "TotalCount": 25,
+    "traceId": "00-d5fa2b6e245b4e83bc55f01b62bb8481-48c3694e8df7465c-02"
+  }
+}

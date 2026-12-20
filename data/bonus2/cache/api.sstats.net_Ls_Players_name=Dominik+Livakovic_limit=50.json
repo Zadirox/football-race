@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Dominik+Livakovic&limit=50",
+    "fetchedAt": "2026-12-20T01:30:02.334Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "OOasPX9j",
+        "slug": "livakovic-dominik",
+        "name": "Dominik Livakovic",
+        "shortName": "Livakovic D.",
+        "countryId": 59,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T16:18:29.9508578+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:21.7941179+03:00",
+        "currentMarketValue": "€3.9m",
+        "birthdate": "1995-01-09",
+        "photoUrl": "vabsixzB-rXtPyOPR.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "SKbpVP5K",
+        "profileUpdatedAt": "2026-11-24T22:13:21.7941179+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-9f67f34beea28ac13ad375740db2305b-b814bc48794f14f2-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=COuk57Ci&limit=1000",
+    "fetchedAt": "2026-12-20T01:09:54.065Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 167,
+          "id": "serbia",
+          "name": "Serbia",
+          "abbr2": "rs",
+          "abbr3": "SRB"
+        },
+        "id": "KxCMCAx7",
+        "slug": "jovanovic-ivan",
+        "name": "Ivan Jovanovic",
+        "shortName": "Jovanovic I.",
+        "countryId": 167,
+        "role": "Coach",
+        "createdAt": "2026-09-28T05:23:04.359569+03:00",
+        "lastUpdateAt": "2026-11-21T17:39:06.1184547+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1962-07-08",
+        "photoUrl": "jamBh6dM-0lZiGNXD.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "COuk57Ci",
+        "profileUpdatedAt": "2026-11-21T17:39:06.1184547+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a408d580ad6cc58a0e289cc1f3b0c7c5-aa262c492a3694de-02"
+  }
+}

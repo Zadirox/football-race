@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Mateo+Kovacic&limit=50",
+    "fetchedAt": "2026-12-20T01:30:24.484Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "4f084TL7",
+        "slug": "kovacic-mateo",
+        "name": "Mateo Kovacic",
+        "shortName": "Kovacic M.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:29.9508578+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:23.6747151+03:00",
+        "currentMarketValue": "€10.1m",
+        "birthdate": "1994-05-06",
+        "photoUrl": "SMsW7WBr-beBc8WaR.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-24T22:13:23.6747151+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-38d7028c75165b3d09ad6beff9c5e56a-4e5804fb1f701d9e-02"
+  }
+}

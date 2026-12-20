@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Joshua+Kimmich&limit=50",
+    "fetchedAt": "2026-12-20T01:27:27.421Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "MkMrkZLc",
+        "slug": "kimmich-joshua",
+        "name": "Joshua Kimmich",
+        "shortName": "Kimmich J.",
+        "countryId": 81,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:24:45.1201082+03:00",
+        "lastUpdateAt": "2026-11-27T12:56:22.5847103+03:00",
+        "currentMarketValue": "€37.7m",
+        "birthdate": "1995-02-08",
+        "photoUrl": "jgrH6cil-nDDTUI9g.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "nVp0wiqd",
+        "profileUpdatedAt": "2026-11-27T12:56:22.5847103+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-ab2b12c0f0469d8c4947a9fda6954e00-f861ae660c229e1c-02"
+  }
+}

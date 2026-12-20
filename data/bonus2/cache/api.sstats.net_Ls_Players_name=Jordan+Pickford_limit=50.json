@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Jordan+Pickford&limit=50",
+    "fetchedAt": "2026-12-20T01:29:24.693Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "SKTJdUtH",
+        "slug": "pickford-jordan",
+        "name": "Jordan Pickford",
+        "shortName": "Pickford J.",
+        "countryId": 198,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T14:37:25.0138576+03:00",
+        "lastUpdateAt": "2026-11-27T03:57:31.8270558+03:00",
+        "currentMarketValue": "€12.5m",
+        "birthdate": "1994-03-07",
+        "photoUrl": "CWvpYqil-bLnunyeK.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "KluSTr9s",
+        "profileUpdatedAt": "2026-11-27T03:57:31.8270558+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f1c31d8a078ba2e03c96034a00c45396-9bb564888fb80abb-02"
+  }
+}

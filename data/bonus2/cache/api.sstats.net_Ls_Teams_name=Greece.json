@@ -1,0 +1,254 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Greece",
+    "fetchedAt": "2026-12-20T01:09:51.204Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 11,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "17956"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "2Vi8w64C",
+        "shortName": null,
+        "abbreviation": "GRE",
+        "logoUrl": "0WyWVJPq-z7L3x1Ya.png",
+        "updated": "2026-12-16T14:37:54.0939995+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "1b304176-805b-11f0-982a-3cecef730a49",
+        "id": "greece/2Vi8w64C",
+        "slug": "greece",
+        "name": "Greece U17"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "8CNgA5sM",
+        "shortName": null,
+        "abbreviation": "GRE",
+        "logoUrl": "tr8ibine-4KC2ERh1.png",
+        "updated": "2026-10-17T01:14:43.726196+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "bc9b8aab-49a9-11ee-b462-f7d33c9444ce",
+        "id": "greece/8CNgA5sM",
+        "slug": "greece",
+        "name": "Greece U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10364"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "bX1fdQ9b",
+        "shortName": null,
+        "abbreviation": "GRE",
+        "logoUrl": "2gc0UBoe-z7L3x1Ya.png",
+        "updated": "2026-11-20T01:17:36.283229+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "e13b293f-805a-11f0-982a-3cecef730a49",
+        "id": "greece/bX1fdQ9b",
+        "slug": "greece",
+        "name": "Greece U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1117"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "COuk57Ci",
+        "shortName": null,
+        "abbreviation": "GRE",
+        "logoUrl": "KGte0qU0-IPNevN3m.png",
+        "updated": "2026-12-07T21:36:18.2370814+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "5ab0d0ce-0244-11ee-aee6-a0313308fc1d",
+        "id": "greece/COuk57Ci",
+        "slug": "greece",
+        "name": "Greece"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8198"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "ETmJXxa5",
+        "shortName": null,
+        "abbreviation": "GRE",
+        "logoUrl": "CCdv3i8k-z7L3x1Ya.png",
+        "updated": "2026-11-27T07:40:26.9573251+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "ac2ec3fb-805a-11f0-982a-3cecef730a49",
+        "id": "greece/ETmJXxa5",
+        "slug": "greece",
+        "name": "Greece U21"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "hCmecm7o",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "d2Hq9aAN-E5QZKFh7.png",
+        "updated": "2025-10-18T23:43:46.6090125+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "1e0afee0-80a1-11f0-982a-3cecef730a49",
+        "id": "greece/hCmecm7o",
+        "slug": "greece",
+        "name": "Greece U16"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1765"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "K2biC8vl",
+        "shortName": null,
+        "abbreviation": "GRE",
+        "logoUrl": "UBsoTk86-82GJYIXO.png",
+        "updated": "2026-11-04T13:29:18.576682+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "0a6e58ea-1a0d-11ee-b461-bf26d837e884",
+        "id": "greece/K2biC8vl",
+        "slug": "greece",
+        "name": "Greece W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "nT8kASgf",
+        "shortName": null,
+        "abbreviation": "GRE",
+        "logoUrl": "2RhUVcne-82GJYIXO.png",
+        "updated": "2026-12-18T13:22:10.5412009+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "fdb4056d-809c-11f0-982a-3cecef730a49",
+        "id": "greece/nT8kASgf",
+        "slug": "greece",
+        "name": "Greece U19 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "OAA9GlZ0",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "dMhvKJme-K6LEadYT.png",
+        "updated": "2025-10-19T01:43:22.1565618+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "1822f623-80b1-11f0-982a-3cecef730a49",
+        "id": "greece/OAA9GlZ0",
+        "slug": "greece",
+        "name": "Greece U16 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "Uibf9n90",
+        "shortName": null,
+        "abbreviation": "GRE",
+        "logoUrl": "xSorlhBN-82GJYIXO.png",
+        "updated": "2026-12-18T12:36:23.5883312+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "24afb433-809d-11f0-982a-3cecef730a49",
+        "id": "greece/Uibf9n90",
+        "slug": "greece",
+        "name": "Greece U17 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "W2M5Gmq9",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "h489wEcM-UBsQzIMU.png",
+        "updated": "2026-02-28T00:49:26.7431785+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2f247cef-1426-11f1-9833-3cecef730a49",
+        "id": "greece/W2M5Gmq9",
+        "slug": "greece",
+        "name": "Greece U20"
+      }
+    ],
+    "traceId": "00-a5a6f1f2432c1fdd099ebd07579eeb85-e92177b7668d41ee-02"
+  }
+}

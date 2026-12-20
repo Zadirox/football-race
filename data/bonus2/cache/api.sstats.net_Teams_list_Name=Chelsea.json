@@ -1,0 +1,132 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Chelsea",
+    "fetchedAt": "2026-12-20T01:08:57.201Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "4fGZN2oK"
+          ],
+          "pari": [
+            "474535"
+          ]
+        },
+        "id": 49,
+        "name": "Chelsea",
+        "flashId": "4fGZN2oK",
+        "logoUrl": "https://sstats.net/assets/logos/49.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "Q7Hu2UDD"
+          ],
+          "pari": [
+            "417773"
+          ]
+        },
+        "id": 1853,
+        "name": "Chelsea W",
+        "flashId": "Q7Hu2UDD",
+        "logoUrl": "https://sstats.net/assets/logos/1853.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "djHKuVdN"
+          ],
+          "pari": [
+            "488998"
+          ]
+        },
+        "id": 7192,
+        "name": "Chelsea U21",
+        "flashId": "djHKuVdN",
+        "logoUrl": "https://sstats.net/assets/logos/7192.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "QiWDto1I"
+          ]
+        },
+        "id": 7892,
+        "name": "Chelsea U19",
+        "flashId": "QiWDto1I",
+        "logoUrl": "https://sstats.net/assets/logos/7892.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "lz3CFgdg"
+          ]
+        },
+        "id": 11918,
+        "name": "Chelsea U23",
+        "flashId": "lz3CFgdg",
+        "logoUrl": "https://sstats.net/assets/logos/11918.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "UBpNz1Q2"
+          ],
+          "pari": [
+            "422467"
+          ]
+        },
+        "id": 12244,
+        "name": "Berekum Chelsea",
+        "flashId": "UBpNz1Q2",
+        "logoUrl": "https://sstats.net/assets/logos/12244.png",
+        "country": {
+          "code": "GH",
+          "name": "Ghana"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "hSC5nDWJ"
+          ]
+        },
+        "id": 15391,
+        "name": "Chelsea U18",
+        "flashId": "hSC5nDWJ",
+        "logoUrl": "https://sstats.net/assets/logos/15391.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      }
+    ],
+    "TotalCount": 7,
+    "traceId": "00-790fb29098207aa018e5026c57548c1f-de8a4471e954de86-02"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=bellingham&limit=50",
+    "fetchedAt": "2026-12-20T01:29:52.806Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "QNvlPm7s",
+        "slug": "bellingham-jude",
+        "name": "Jude Bellingham",
+        "shortName": "Bellingham J.",
+        "countryId": 198,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:35.805878+03:00",
+        "lastUpdateAt": "2026-11-24T21:55:09.9041117+03:00",
+        "currentMarketValue": "€165.7m",
+        "birthdate": "2003-06-29",
+        "photoUrl": "2Ntf6Ril-GWsV1GQd.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "W8mj7MDD",
+        "profileUpdatedAt": "2026-11-24T21:55:09.9041117+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "YkfshiIm",
+        "slug": "bellingham-jobe",
+        "name": "Jobe Bellingham",
+        "shortName": "Bellingham J.",
+        "countryId": 198,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:34:26.3334138+03:00",
+        "lastUpdateAt": "2026-11-27T06:13:00.0490633+03:00",
+        "currentMarketValue": "€38.6m",
+        "birthdate": "2005-09-23",
+        "photoUrl": "C88C3dhl-SCbZSOyO.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "nP1i5US1",
+        "profileUpdatedAt": "2026-11-27T06:13:00.0490633+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-bf648736b2d942b7fc26b928b268e719-c155c88b1dbe3870-02"
+  }
+}

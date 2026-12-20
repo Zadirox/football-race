@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Ferdi+Kad%C4%B1o%C4%9Flu&limit=50",
+    "fetchedAt": "2026-12-20T01:21:11.529Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-5fe0d23d99062feb1c22aa0eb892eee4-befb5f1ea82e5c42-02"
+  }
+}

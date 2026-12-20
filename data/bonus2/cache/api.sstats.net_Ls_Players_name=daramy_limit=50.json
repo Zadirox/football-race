@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=daramy&limit=50",
+    "fetchedAt": "2026-12-20T01:31:58.815Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "63FSiIkD",
+        "slug": "daramy-mohammed",
+        "name": "Mohamed Daramy",
+        "shortName": "Daramy M.",
+        "countryId": 63,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:34:47.4895106+03:00",
+        "lastUpdateAt": "2026-11-25T16:41:42.0320143+03:00",
+        "currentMarketValue": "€2.4m",
+        "birthdate": "2002-01-07",
+        "photoUrl": "YRQR51yB-EwKKENb4.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "tItR6sEf",
+        "profileUpdatedAt": "2026-11-25T16:41:42.0320143+03:00"
+      },
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "AeHJaBAJ",
+        "slug": "daramy-abdul",
+        "name": "Abdul Daramy",
+        "shortName": "Daramy A.",
+        "countryId": 63,
+        "role": "Forward",
+        "createdAt": "2026-09-30T05:31:02.8029634+03:00",
+        "lastUpdateAt": "2026-10-21T01:10:46.3071911+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2008-05-31",
+        "photoUrl": "U5bngyYg-rPnlkUX2.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "ELVAW0WQ",
+        "profileUpdatedAt": "2026-10-21T01:10:46.3071911+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "bmlY0zhM",
+        "slug": "daramy-bafode",
+        "name": "Bafode Daramy",
+        "shortName": "Daramy B.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-10-03T19:59:04.5720276+03:00",
+        "lastUpdateAt": "2026-12-19T19:29:24.5161895+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-05-01",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "n37OwEfA",
+        "profileUpdatedAt": "2026-12-19T19:29:24.5161895+03:00"
+      },
+      {
+        "country": {
+          "num": 169,
+          "id": "sierra-leone",
+          "name": "Sierra Leone",
+          "abbr2": "SL",
+          "abbr3": "SIE"
+        },
+        "id": "xWOyyw7j",
+        "slug": "daramy-noble",
+        "name": "Noble Daramy",
+        "shortName": "Daramy N.",
+        "countryId": 169,
+        "role": "Player",
+        "createdAt": "2026-10-02T00:02:08.5074887+03:00",
+        "lastUpdateAt": "2026-10-02T00:12:43.0526742+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "SfrvtC21",
+        "profileUpdatedAt": "2026-10-02T00:12:43.0526742+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b50c38465dcc715424cde07a0ed8a8be-acefb0bb28083f60-02"
+  }
+}

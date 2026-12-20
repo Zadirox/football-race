@@ -1,0 +1,30 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Paris+Saint-Germain",
+    "fetchedAt": "2026-12-20T01:07:54.767Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "h8oolhB3"
+          ]
+        },
+        "id": 26595,
+        "name": "Paris Saint-Germain U21",
+        "flashId": "h8oolhB3",
+        "logoUrl": "https://sstats.net/assets/logos/26595.png",
+        "country": {
+          "code": "FR",
+          "name": "France"
+        }
+      }
+    ],
+    "TotalCount": 1,
+    "traceId": "00-924fb6d20f74b6cc4cc7f544327e2a80-d8eabf5de6b0f306-02"
+  }
+}

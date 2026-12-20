@@ -1,0 +1,3346 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Games/list?LeagueId=2&Year=2026&From=2026-12-01&To=2026-12-20&Limit=200",
+    "fetchedAt": "2026-12-20T01:35:52.359Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 18,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": "f3UMmZHE",
+          "pari": "70295644"
+        },
+        "id": 1635744,
+        "flashId": "f3UMmZHE",
+        "date": "2026-12-08T20:45:00+03:00",
+        "dateUtc": 1796751900,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 3,
+        "awayResult": 2,
+        "homeHTResult": 2,
+        "awayHTResult": 1,
+        "homeFTResult": 3,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "bXAgOWwb"
+            ],
+            "pari": [
+              "425210"
+            ]
+          },
+          "id": 759,
+          "name": "Viking",
+          "flashId": "bXAgOWwb",
+          "country": {
+            "code": "NO",
+            "name": "Norway"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "8zjySeoN"
+            ],
+            "pari": [
+              "456480"
+            ]
+          },
+          "id": 209,
+          "name": "Feyenoord",
+          "flashId": "8zjySeoN",
+          "country": {
+            "code": "NL",
+            "name": "Netherlands"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.1
+              },
+              {
+                "name": "Away",
+                "value": 3.1
+              },
+              {
+                "name": "Draw",
+                "value": 3.9
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.57
+              },
+              {
+                "name": "Away",
+                "value": 2.25
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.36
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.7
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.53
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "65G8Zrc4",
+          "pari": "70295648"
+        },
+        "id": 1635749,
+        "flashId": "65G8Zrc4",
+        "date": "2026-12-08T20:45:00+03:00",
+        "dateUtc": 1796751900,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 4,
+        "awayResult": 2,
+        "homeHTResult": 2,
+        "awayHTResult": 1,
+        "homeFTResult": 4,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "lUatW5jE"
+            ],
+            "pari": [
+              "412491"
+            ]
+          },
+          "id": 533,
+          "name": "Villarreal",
+          "flashId": "lUatW5jE",
+          "country": {
+            "code": "ES",
+            "name": "Spain"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "fNGcxbyr"
+            ]
+          },
+          "id": 13976,
+          "name": "Sabah FA",
+          "flashId": "fNGcxbyr",
+          "country": {
+            "code": "AZ",
+            "name": "Azerbaidjan"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.18
+              },
+              {
+                "name": "Away",
+                "value": 13
+              },
+              {
+                "name": "Draw",
+                "value": 7.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.04
+              },
+              {
+                "name": "Away",
+                "value": 13
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.03
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.1
+              },
+              {
+                "name": "Draw/Away",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.25
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.57
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "baJ0tiAl",
+          "pari": "70295608"
+        },
+        "id": 1635608,
+        "flashId": "baJ0tiAl",
+        "date": "2026-12-08T23:00:00+03:00",
+        "dateUtc": 1796760000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 3,
+        "awayResult": 3,
+        "homeHTResult": 1,
+        "awayHTResult": 1,
+        "homeFTResult": 3,
+        "awayFTResult": 3,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "ANpZncAM"
+            ],
+            "pari": [
+              "422791"
+            ]
+          },
+          "id": 575,
+          "name": "AEK Athens FC",
+          "flashId": "ANpZncAM",
+          "country": {
+            "code": "GR",
+            "name": "Greece"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "riaqqurF"
+            ],
+            "pari": [
+              "430092"
+            ]
+          },
+          "id": 645,
+          "name": "Galatasaray",
+          "flashId": "riaqqurF",
+          "country": {
+            "code": "TR",
+            "name": "Turkey"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.5
+              },
+              {
+                "name": "Away",
+                "value": 2.75
+              },
+              {
+                "name": "Draw",
+                "value": 3.4
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.8
+              },
+              {
+                "name": "Away",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.4
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.3
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.5
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "0Irves6b",
+          "pari": "70295628"
+        },
+        "id": 1635615,
+        "flashId": "0Irves6b",
+        "date": "2026-12-08T23:00:00+03:00",
+        "dateUtc": 1796760000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 0,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 0,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "zVqqL0ma"
+            ],
+            "pari": [
+              "443109"
+            ]
+          },
+          "id": 497,
+          "name": "AS Roma",
+          "flashId": "zVqqL0ma",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "tljXuHBC"
+            ],
+            "pari": [
+              "473804"
+            ]
+          },
+          "id": 228,
+          "name": "Sporting CP",
+          "flashId": "tljXuHBC",
+          "country": {
+            "code": "PT",
+            "name": "Portugal"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.53
+              },
+              {
+                "name": "Away",
+                "value": 5.5
+              },
+              {
+                "name": "Draw",
+                "value": 4.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.2
+              },
+              {
+                "name": "Away",
+                "value": 4.33
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.14
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.18
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.62
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.44
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "QsgOBBUG",
+          "pari": "70295620"
+        },
+        "id": 1635618,
+        "flashId": "QsgOBBUG",
+        "date": "2026-12-08T23:00:00+03:00",
+        "dateUtc": 1796760000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "W00wmLO0"
+            ],
+            "pari": [
+              "474536"
+            ]
+          },
+          "id": 66,
+          "name": "Aston Villa",
+          "flashId": "W00wmLO0",
+          "country": {
+            "code": "GB-ENG",
+            "name": "England"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "CjhkPw0k"
+            ],
+            "pari": [
+              "473404"
+            ]
+          },
+          "id": 85,
+          "name": "Paris Saint Germain",
+          "flashId": "CjhkPw0k",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3.6
+              },
+              {
+                "name": "Away",
+                "value": 1.95
+              },
+              {
+                "name": "Draw",
+                "value": 3.8
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.62
+              },
+              {
+                "name": "Away",
+                "value": 1.44
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.8
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.28
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "Qmhi7GKs",
+          "pari": "70295624"
+        },
+        "id": 1635626,
+        "flashId": "Qmhi7GKs",
+        "date": "2026-12-08T23:00:00+03:00",
+        "dateUtc": 1796760000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 2,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "SKbpVP5K"
+            ],
+            "pari": [
+              "420062"
+            ]
+          },
+          "id": 529,
+          "name": "Barcelona",
+          "flashId": "SKbpVP5K",
+          "country": {
+            "code": "ES",
+            "name": "Spain"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "Wtn9Stg0"
+            ],
+            "pari": [
+              "420450"
+            ]
+          },
+          "id": 50,
+          "name": "Manchester City",
+          "flashId": "Wtn9Stg0",
+          "country": {
+            "code": "GB-ENG",
+            "name": "England"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2
+              },
+              {
+                "name": "Away",
+                "value": 3.1
+              },
+              {
+                "name": "Draw",
+                "value": 4.33
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.53
+              },
+              {
+                "name": "Away",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.36
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.2
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.53
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "zFs4TzdJ",
+          "pari": "70295640"
+        },
+        "id": 1635633,
+        "flashId": "zFs4TzdJ",
+        "date": "2026-12-08T23:00:00+03:00",
+        "dateUtc": 1796760000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 3,
+        "awayResult": 5,
+        "homeHTResult": 1,
+        "awayHTResult": 3,
+        "homeFTResult": 3,
+        "awayFTResult": 5,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "nVp0wiqd"
+            ],
+            "pari": [
+              "424862"
+            ]
+          },
+          "id": 157,
+          "name": "Bayern München",
+          "flashId": "nVp0wiqd",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "viXGgnyB"
+            ],
+            "pari": [
+              "426758"
+            ]
+          },
+          "id": 560,
+          "name": "Slavia Praha",
+          "flashId": "viXGgnyB",
+          "country": {
+            "code": "CZ",
+            "name": "Czech-Republic"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.18
+              },
+              {
+                "name": "Away",
+                "value": 11
+              },
+              {
+                "name": "Draw",
+                "value": 8.5
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.06
+              },
+              {
+                "name": "Away",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.05
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.08
+              },
+              {
+                "name": "Draw/Away",
+                "value": 4.5
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2.3
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.53
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.53
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.38
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "tQRcsIxh",
+          "pari": "70295636"
+        },
+        "id": 1635696,
+        "flashId": "tQRcsIxh",
+        "date": "2026-12-08T23:00:00+03:00",
+        "dateUtc": 1796760000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "ppjDR086"
+            ],
+            "pari": [
+              "420645"
+            ]
+          },
+          "id": 33,
+          "name": "Manchester United",
+          "flashId": "ppjDR086",
+          "country": {
+            "code": "GB-ENG",
+            "name": "England"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "KbS1suSm"
+            ],
+            "pari": [
+              "449310"
+            ]
+          },
+          "id": 173,
+          "name": "RB Leipzig",
+          "flashId": "KbS1suSm",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2
+              },
+              {
+                "name": "Away",
+                "value": 3.2
+              },
+              {
+                "name": "Draw",
+                "value": 4.2
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.53
+              },
+              {
+                "name": "Away",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.36
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.5
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.5
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.91
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "ld6bmj4k",
+          "pari": "70295632"
+        },
+        "id": 1635699,
+        "flashId": "ld6bmj4k",
+        "date": "2026-12-08T23:00:00+03:00",
+        "dateUtc": 1796760000,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 1,
+        "homeHTResult": 1,
+        "awayHTResult": 1,
+        "homeFTResult": 2,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "69Dxbc61"
+            ],
+            "pari": [
+              "428797"
+            ]
+          },
+          "id": 492,
+          "name": "Napoli",
+          "flashId": "69Dxbc61",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "rgTHIK74"
+            ],
+            "pari": [
+              "421998"
+            ]
+          },
+          "id": 569,
+          "name": "Club Brugge KV",
+          "flashId": "rgTHIK74",
+          "country": {
+            "code": "BE",
+            "name": "Belgium"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.9
+              },
+              {
+                "name": "Away",
+                "value": 3.4
+              },
+              {
+                "name": "Draw",
+                "value": 4.33
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.4
+              },
+              {
+                "name": "Away",
+                "value": 2.75
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.25
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.2
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.95
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 3.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.25
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.57
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.73
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "KGUbPqH6",
+          "pari": "70295612"
+        },
+        "id": 1635637,
+        "flashId": "KGUbPqH6",
+        "date": "2026-12-09T20:45:00+03:00",
+        "dateUtc": 1796838300,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 0,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 0,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "vJbTeCGP"
+            ],
+            "pari": [
+              "423000"
+            ]
+          },
+          "id": 543,
+          "name": "Real Betis",
+          "flashId": "vJbTeCGP",
+          "country": {
+            "code": "ES",
+            "name": "Spain"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "ttyLthOA"
+            ],
+            "pari": [
+              "409788"
+            ]
+          },
+          "id": 895,
+          "name": "Como",
+          "flashId": "ttyLthOA",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.6
+              },
+              {
+                "name": "Away",
+                "value": 2.5
+              },
+              {
+                "name": "Draw",
+                "value": 3.75
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.83
+              },
+              {
+                "name": "Away",
+                "value": 1.83
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.53
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.44
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "08D0y5Si",
+          "pari": "70295616"
+        },
+        "id": 1635732,
+        "flashId": "08D0y5Si",
+        "date": "2026-12-09T20:45:00+03:00",
+        "dateUtc": 1796838300,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 3,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 0,
+        "awayFTResult": 3,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "QRaWdwQf"
+            ],
+            "pari": [
+              "601639"
+            ]
+          },
+          "id": 656,
+          "name": "Slovan Bratislava",
+          "flashId": "QRaWdwQf",
+          "country": {
+            "code": "SK",
+            "name": "Slovakia"
+          }
+        },
+        "awayTeam": {
+          "mappings": {},
+          "id": 550,
+          "name": "Shakhtar Donetsk",
+          "flashId": null,
+          "country": {
+            "code": "UA",
+            "name": "Ukraine"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 5.5
+              },
+              {
+                "name": "Away",
+                "value": 1.62
+              },
+              {
+                "name": "Draw",
+                "value": 3.9
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 4
+              },
+              {
+                "name": "Away",
+                "value": 1.22
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 2.25
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.17
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.53
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "2BEZlZ4D",
+          "pari": "70295583"
+        },
+        "id": 1635610,
+        "flashId": "2BEZlZ4D",
+        "date": "2026-12-09T23:00:00+03:00",
+        "dateUtc": 1796846400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 4,
+        "homeHTResult": 2,
+        "awayHTResult": 4,
+        "homeFTResult": 2,
+        "awayFTResult": 4,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "hA1Zm19f"
+            ],
+            "pari": [
+              "473276"
+            ]
+          },
+          "id": 42,
+          "name": "Arsenal",
+          "flashId": "hA1Zm19f",
+          "country": {
+            "code": "GB-ENG",
+            "name": "England"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "W8mj7MDD"
+            ],
+            "pari": [
+              "419907"
+            ]
+          },
+          "id": 541,
+          "name": "Real Madrid",
+          "flashId": "W8mj7MDD",
+          "country": {
+            "code": "ES",
+            "name": "Spain"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.2
+              },
+              {
+                "name": "Away",
+                "value": 2.9
+              },
+              {
+                "name": "Draw",
+                "value": 3.8
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.62
+              },
+              {
+                "name": "Away",
+                "value": 2.2
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.4
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 1.62
+              },
+              {
+                "name": "Under 2.5",
+                "value": 2.3
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.25
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.57
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "ADHdWrB7",
+          "pari": "70295579"
+        },
+        "id": 1635650,
+        "flashId": "ADHdWrB7",
+        "date": "2026-12-09T23:00:00+03:00",
+        "dateUtc": 1796846400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 2,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "nP1i5US1"
+            ],
+            "pari": [
+              "422431"
+            ]
+          },
+          "id": 165,
+          "name": "Borussia Dortmund",
+          "flashId": "nP1i5US1",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "Iw7eKK25"
+            ],
+            "pari": [
+              "471012"
+            ]
+          },
+          "id": 505,
+          "name": "Inter",
+          "flashId": "Iw7eKK25",
+          "country": {
+            "code": "IT",
+            "name": "Italy"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.75
+              },
+              {
+                "name": "Away",
+                "value": 2.4
+              },
+              {
+                "name": "Draw",
+                "value": 3.7
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2
+              },
+              {
+                "name": "Away",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.53
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.28
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.4
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "zkKTRiee",
+          "pari": "70295587"
+        },
+        "id": 1635676,
+        "flashId": "zkKTRiee",
+        "date": "2026-12-09T23:00:00+03:00",
+        "dateUtc": 1796846400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 2,
+        "awayResult": 2,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 2,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "MipWYeKQ"
+            ],
+            "pari": [
+              "418458"
+            ]
+          },
+          "id": 1026,
+          "name": "Lask Linz",
+          "flashId": "MipWYeKQ",
+          "country": {
+            "code": "AT",
+            "name": "Austria"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "MsbmracL"
+            ],
+            "pari": [
+              "488292"
+            ]
+          },
+          "id": 611,
+          "name": "Fenerbahçe",
+          "flashId": "MsbmracL",
+          "country": {
+            "code": "TR",
+            "name": "Turkey"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.9
+              },
+              {
+                "name": "Away",
+                "value": 2.25
+              },
+              {
+                "name": "Draw",
+                "value": 3.8
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.1
+              },
+              {
+                "name": "Away",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.67
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.4
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.91
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.8
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.73
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "hrpdDht2",
+          "pari": "70295596"
+        },
+        "id": 1635680,
+        "flashId": "hrpdDht2",
+        "date": "2026-12-09T23:00:00+03:00",
+        "dateUtc": 1796846400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 4,
+        "awayResult": 0,
+        "homeHTResult": 2,
+        "awayHTResult": 0,
+        "homeFTResult": 4,
+        "awayFTResult": 0,
+        "homeTeam": {
+          "mappings": {},
+          "id": 116,
+          "name": "Lens",
+          "flashId": null,
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "S0WZMUNG"
+            ],
+            "pari": [
+              "429409"
+            ]
+          },
+          "id": 327,
+          "name": "Bodo/Glimt",
+          "flashId": "S0WZMUNG",
+          "country": {
+            "code": "NO",
+            "name": "Norway"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2.38
+              },
+              {
+                "name": "Away",
+                "value": 2.62
+              },
+              {
+                "name": "Draw",
+                "value": 3.9
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.8
+              },
+              {
+                "name": "Away",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.44
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.53
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.8
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.91
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.83
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.83
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "dpzlSWEc",
+          "pari": "70295604"
+        },
+        "id": 1635687,
+        "flashId": "dpzlSWEc",
+        "date": "2026-12-09T23:00:00+03:00",
+        "dateUtc": 1796846400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 2,
+        "homeHTResult": 0,
+        "awayHTResult": 0,
+        "homeFTResult": 1,
+        "awayFTResult": 2,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "lId4TMwf"
+            ],
+            "pari": [
+              "420644"
+            ]
+          },
+          "id": 40,
+          "name": "Liverpool",
+          "flashId": "lId4TMwf",
+          "country": {
+            "code": "GB-ENG",
+            "name": "England"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "S2NmScGp"
+            ],
+            "pari": [
+              "441496"
+            ]
+          },
+          "id": 212,
+          "name": "FC Porto",
+          "flashId": "S2NmScGp",
+          "country": {
+            "code": "PT",
+            "name": "Portugal"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.62
+              },
+              {
+                "name": "Away",
+                "value": 4.75
+              },
+              {
+                "name": "Draw",
+                "value": 4.2
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.2
+              },
+              {
+                "name": "Away",
+                "value": 4.33
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.14
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.2
+              },
+              {
+                "name": "Draw/Away",
+                "value": 2.38
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.67
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 2.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 2.5",
+                "value": 1.53
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 0.5",
+                "value": 1.44
+              },
+              {
+                "name": "Under 0.5",
+                "value": 2.62
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "r3cy1fGb",
+          "pari": "70295592"
+        },
+        "id": 1635706,
+        "flashId": "r3cy1fGb",
+        "date": "2026-12-09T23:00:00+03:00",
+        "dateUtc": 1796846400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 1,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 1,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "M9UEHJWi"
+            ],
+            "pari": [
+              "471952"
+            ]
+          },
+          "id": 197,
+          "name": "PSV Eindhoven",
+          "flashId": "M9UEHJWi",
+          "country": {
+            "code": "NL",
+            "name": "Netherlands"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "jaarqpLQ"
+            ],
+            "pari": [
+              "474549"
+            ]
+          },
+          "id": 530,
+          "name": "Atletico Madrid",
+          "flashId": "jaarqpLQ",
+          "country": {
+            "code": "ES",
+            "name": "Spain"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 4.1
+              },
+              {
+                "name": "Away",
+                "value": 1.75
+              },
+              {
+                "name": "Draw",
+                "value": 4.1
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 3
+              },
+              {
+                "name": "Away",
+                "value": 1.36
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.95
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.22
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.25
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.38
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.53
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.57
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.25
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mappings": {
+          "flashscore": "GIbYfjPs",
+          "pari": "70295600"
+        },
+        "id": 1635740,
+        "flashId": "GIbYfjPs",
+        "date": "2026-12-09T23:00:00+03:00",
+        "dateUtc": 1796846400,
+        "status": 8,
+        "statusName": "Finished",
+        "elapsed": 90,
+        "homeResult": 0,
+        "awayResult": 1,
+        "homeHTResult": 0,
+        "awayHTResult": 1,
+        "homeFTResult": 0,
+        "awayFTResult": 1,
+        "homeTeam": {
+          "mappings": {
+            "flashscore": [
+              "nJQmYp1B"
+            ],
+            "pari": [
+              "422704"
+            ]
+          },
+          "id": 172,
+          "name": "VfB Stuttgart",
+          "flashId": "nJQmYp1B",
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          }
+        },
+        "awayTeam": {
+          "mappings": {
+            "flashscore": [
+              "pfDZL71o"
+            ],
+            "pari": [
+              "471749"
+            ]
+          },
+          "id": 79,
+          "name": "Lille",
+          "flashId": "pfDZL71o",
+          "country": {
+            "code": "FR",
+            "name": "France"
+          }
+        },
+        "season": {
+          "uid": "a424f4b6-6ad2-11f1-9836-3cecef730a49",
+          "year": 2026,
+          "league": {
+            "mappings": {
+              "flashscore": [
+                "xGrwqq16"
+              ],
+              "pari": [
+                "113724",
+                "119726",
+                "119727",
+                "128944",
+                "128945",
+                "141754",
+                "15290",
+                "15870",
+                "16128",
+                "34195",
+                "34507",
+                "35770",
+                "35992",
+                "36429",
+                "38720",
+                "66435",
+                "67030",
+                "96085"
+              ]
+            },
+            "id": 2,
+            "name": "UEFA Champions League",
+            "country": {
+              "code": "WW",
+              "name": "World"
+            },
+            "flashScoreId": "xGrwqq16"
+          }
+        },
+        "roundName": "League Stage - 6",
+        "odds": [
+          {
+            "marketId": 1,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 2
+              },
+              {
+                "name": "Away",
+                "value": 3.25
+              },
+              {
+                "name": "Draw",
+                "value": 3.9
+              }
+            ]
+          },
+          {
+            "marketId": 2,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home",
+                "value": 1.5
+              },
+              {
+                "name": "Away",
+                "value": 2.5
+              }
+            ]
+          },
+          {
+            "marketId": 12,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Home/Draw",
+                "value": 1.33
+              },
+              {
+                "name": "Home/Away",
+                "value": 1.25
+              },
+              {
+                "name": "Draw/Away",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 5,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 3.5",
+                "value": 2.1
+              },
+              {
+                "name": "Under 3.5",
+                "value": 1.73
+              }
+            ]
+          },
+          {
+            "marketId": 16,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 1.67
+              },
+              {
+                "name": "Under 1.5",
+                "value": 2.1
+              }
+            ]
+          },
+          {
+            "marketId": 17,
+            "marketName": null,
+            "odds": [
+              {
+                "name": "Over 1.5",
+                "value": 2.2
+              },
+              {
+                "name": "Under 1.5",
+                "value": 1.62
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-e279867357035c74a8fcc7fe0df5c76d-65eab03661054d9d-02"
+  }
+}

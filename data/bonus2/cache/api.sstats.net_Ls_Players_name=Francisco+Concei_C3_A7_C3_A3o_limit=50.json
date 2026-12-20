@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Francisco+Concei%C3%A7%C3%A3o&limit=50",
+    "fetchedAt": "2026-12-20T01:22:43.767Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-a6836da1bb4a4cd534e5cdb61cab23ea-3ad06b780158dd37-02"
+  }
+}

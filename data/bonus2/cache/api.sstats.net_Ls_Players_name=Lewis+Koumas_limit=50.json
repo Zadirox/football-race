@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Lewis+Koumas&limit=50",
+    "fetchedAt": "2026-12-20T01:33:16.230Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "MDHKl4LO",
+        "slug": "koumas-lewis",
+        "name": "Lewis Koumas",
+        "shortName": "Koumas L.",
+        "countryId": 207,
+        "role": "Forward",
+        "createdAt": "2026-09-27T12:53:50.7636135+03:00",
+        "lastUpdateAt": "2026-11-28T04:37:44.719467+03:00",
+        "currentMarketValue": "€3.7m",
+        "birthdate": "2005-09-19",
+        "photoUrl": "W8BCVkAr-hx7EBBjF.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "lId4TMwf",
+        "profileUpdatedAt": "2026-11-28T04:37:44.719467+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b0fbe3de71131d2ea0a4417ddd4b8f7c-72259dca991db6a7-02"
+  }
+}

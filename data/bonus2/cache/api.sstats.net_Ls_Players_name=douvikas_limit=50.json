@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=douvikas&limit=50",
+    "fetchedAt": "2026-12-20T01:23:24.194Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "6RSDlewH",
+        "slug": "douvikas-giannis",
+        "name": "Giannis Douvikas",
+        "shortName": "Douvikas G.",
+        "countryId": 83,
+        "role": null,
+        "createdAt": "2026-10-06T22:10:20.0487453+03:00",
+        "lastUpdateAt": "2026-10-06T22:25:14.4682556+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1965-09-30",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-06T22:25:14.4682556+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "YgPGkQYi",
+        "slug": "douvikas-anastasios",
+        "name": "Anastasios Douvikas",
+        "shortName": "Douvikas A.",
+        "countryId": 83,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:15:39.8433764+03:00",
+        "lastUpdateAt": "2026-11-27T21:50:59.4659107+03:00",
+        "currentMarketValue": "€23.8m",
+        "birthdate": "1999-08-02",
+        "photoUrl": "0lBmMmeM-r7T9sJ5I.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "ttyLthOA",
+        "profileUpdatedAt": "2026-11-27T21:50:59.4659107+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b979f37a78106c05a323143ad8132607-54c9ceb7f77d02fb-02"
+  }
+}

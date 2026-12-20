@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Nico+Schlotterbeck&limit=50",
+    "fetchedAt": "2026-12-20T01:27:20.187Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "hKLN8mA7",
+        "slug": "schlotterbeck-nico",
+        "name": "Nico Schlotterbeck",
+        "shortName": "Schlotterbeck N.",
+        "countryId": 81,
+        "role": "Defender",
+        "createdAt": "2026-09-27T19:35:27.7490166+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:27.4881937+03:00",
+        "currentMarketValue": "€57.7m",
+        "birthdate": "1999-12-01",
+        "photoUrl": "0hPDK4wS-69CqJIqb.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "nP1i5US1",
+        "profileUpdatedAt": "2026-11-23T21:53:27.4881937+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-cb648cad52c334ed2f0105e4bfb4272d-43582363940158c2-02"
+  }
+}

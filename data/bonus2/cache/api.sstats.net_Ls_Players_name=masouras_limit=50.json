@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=masouras&limit=50",
+    "fetchedAt": "2026-12-20T01:34:04.297Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "C0Iyp7Lf",
+        "slug": "masouras-alexandros",
+        "name": "Alexandros Masouras",
+        "shortName": "Masouras A.",
+        "countryId": 83,
+        "role": null,
+        "createdAt": "2026-10-05T09:35:02.2029366+03:00",
+        "lastUpdateAt": "2026-10-16T01:10:23.5108177+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-03-21",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-05T09:37:05.1575203+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "hCkwGPel",
+        "slug": "masouras-nikolaos",
+        "name": "Nikolaos Masouras",
+        "shortName": "Masouras N.",
+        "countryId": 83,
+        "role": "Forward",
+        "createdAt": "2026-10-01T08:50:05.5435402+03:00",
+        "lastUpdateAt": "2026-10-01T08:59:26.1313042+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2001-06-15",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "ILONlJCI",
+        "profileUpdatedAt": "2026-10-01T08:59:26.1313042+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "Ma5qH2yn",
+        "slug": "masouras-georgios",
+        "name": "Georgios Masouras",
+        "shortName": "Masouras G.",
+        "countryId": 83,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:32:23.8364635+03:00",
+        "lastUpdateAt": "2026-11-25T17:37:33.4264718+03:00",
+        "currentMarketValue": "€1.4m",
+        "birthdate": "1994-01-01",
+        "photoUrl": "lEJpHlf5-G0uK0vZI.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "SOrkawEs",
+        "profileUpdatedAt": "2026-11-25T17:37:33.4264718+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "xYYrUvD3",
+        "slug": "masouras-giannis",
+        "name": "Giannis Masouras",
+        "shortName": "Masouras G.",
+        "countryId": 83,
+        "role": "Defender",
+        "createdAt": "2026-09-27T15:29:02.7020133+03:00",
+        "lastUpdateAt": "2026-11-25T18:34:44.8614309+03:00",
+        "currentMarketValue": "€523k",
+        "birthdate": "1996-08-24",
+        "photoUrl": "8YAp0mgl-61MJXAEA.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "6FDqshzF",
+        "profileUpdatedAt": "2026-11-25T18:34:44.8614309+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1084605ba95e3ea276429adbbfc0b6ea-e4af16d27f1a345d-02"
+  }
+}

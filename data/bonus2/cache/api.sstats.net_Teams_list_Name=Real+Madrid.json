@@ -1,0 +1,131 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Real+Madrid",
+    "fetchedAt": "2026-12-20T01:07:16.843Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 7,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "W8mj7MDD"
+          ],
+          "pari": [
+            "419907"
+          ]
+        },
+        "id": 541,
+        "name": "Real Madrid",
+        "flashId": "W8mj7MDD",
+        "logoUrl": "https://sstats.net/assets/logos/541.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "SlAdQJK4"
+          ],
+          "pari": [
+            "418436"
+          ]
+        },
+        "id": 7926,
+        "name": "Real Madrid U19",
+        "flashId": "SlAdQJK4",
+        "logoUrl": "https://sstats.net/assets/logos/7926.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "fyNss8GQ"
+          ],
+          "pari": [
+            "408969"
+          ]
+        },
+        "id": 9575,
+        "name": "Real Madrid II",
+        "flashId": "fyNss8GQ",
+        "logoUrl": "https://sstats.net/assets/logos/9575.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "4xlfVfnP"
+          ],
+          "pari": [
+            "423083"
+          ]
+        },
+        "id": 15224,
+        "name": "Real Madrid W",
+        "flashId": "4xlfVfnP",
+        "logoUrl": "https://sstats.net/assets/logos/15224.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 22013,
+        "name": "Real Madrid U20",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/22013.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "46uFRv4a"
+          ],
+          "pari": [
+            "698307"
+          ]
+        },
+        "id": 22142,
+        "name": "Real Madrid III",
+        "flashId": "46uFRv4a",
+        "logoUrl": "https://sstats.net/assets/logos/22142.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "2anA8FkF"
+          ]
+        },
+        "id": 26996,
+        "name": "Real Madrid U21",
+        "flashId": "2anA8FkF",
+        "logoUrl": "https://sstats.net/assets/logos/26996.png",
+        "country": {
+          "code": "ES",
+          "name": "Spain"
+        }
+      }
+    ],
+    "TotalCount": 7,
+    "traceId": "00-2889cea7b580bbeaa485d80a22062536-7dd706e9f74bb14a-02"
+  }
+}

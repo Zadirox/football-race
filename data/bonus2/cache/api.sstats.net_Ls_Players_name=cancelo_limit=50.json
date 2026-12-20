@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=cancelo&limit=50",
+    "fetchedAt": "2026-12-20T01:35:04.657Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "2VLGxXfD",
+        "slug": "cancelo-pedro",
+        "name": "Pedro Cancelo",
+        "shortName": "Cancelo P.",
+        "countryId": 155,
+        "role": "Defender",
+        "createdAt": "2026-09-27T22:55:44.4100022+03:00",
+        "lastUpdateAt": "2026-11-23T03:54:17.8456778+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-05-16",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "UkEeaAlL",
+        "profileUpdatedAt": "2026-11-23T03:54:17.8456778+03:00"
+      },
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "dAyeWYpm",
+        "slug": "cancelo-joao",
+        "name": "Joao Cancelo",
+        "shortName": "Cancelo J.",
+        "countryId": 155,
+        "role": "Defender",
+        "createdAt": "2026-09-27T18:38:24.5429929+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:12.8380132+03:00",
+        "currentMarketValue": "€8.3m",
+        "birthdate": "1994-05-27",
+        "photoUrl": "pQOq9uBr-WrdPEii4.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "SKbpVP5K",
+        "profileUpdatedAt": "2026-11-24T02:37:12.8380132+03:00"
+      },
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "I37CgK5T",
+        "slug": "cancelo-miguel",
+        "name": "Miguel Cancelo",
+        "shortName": "Cancelo M.",
+        "countryId": 176,
+        "role": "Defender",
+        "createdAt": "2026-10-04T23:41:42.890917+03:00",
+        "lastUpdateAt": "2026-10-14T22:58:22.7411687+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2001-08-31",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "AizHP7s7",
+        "profileUpdatedAt": "2026-10-14T22:58:22.7411687+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-8ef91515e463a3275c9ab624b2f76b32-0c3515200ca4e350-02"
+  }
+}

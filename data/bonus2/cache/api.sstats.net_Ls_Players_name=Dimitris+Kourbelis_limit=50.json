@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Dimitris+Kourbelis&limit=50",
+    "fetchedAt": "2026-12-20T01:28:20.915Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-67963c9f04d9ddba59989f09fbec1107-aef465536f53cb3a-02"
+  }
+}

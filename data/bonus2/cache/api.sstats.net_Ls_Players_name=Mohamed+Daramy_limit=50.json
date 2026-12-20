@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Mohamed+Daramy&limit=50",
+    "fetchedAt": "2026-12-20T01:31:57.253Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "63FSiIkD",
+        "slug": "daramy-mohammed",
+        "name": "Mohamed Daramy",
+        "shortName": "Daramy M.",
+        "countryId": 63,
+        "role": "Forward",
+        "createdAt": "2026-09-27T15:34:47.4895106+03:00",
+        "lastUpdateAt": "2026-11-25T16:41:42.0320143+03:00",
+        "currentMarketValue": "€2.4m",
+        "birthdate": "2002-01-07",
+        "photoUrl": "YRQR51yB-EwKKENb4.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "tItR6sEf",
+        "profileUpdatedAt": "2026-11-25T16:41:42.0320143+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-4c31645492b2aae9cd4bd6027a0ef86e-b4e8d87ff51f1794-02"
+  }
+}

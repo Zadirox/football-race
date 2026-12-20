@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Unai+Simon&limit=50",
+    "fetchedAt": "2026-12-20T01:28:43.165Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "Ao9Vw3hi",
+        "slug": "simon-unai",
+        "name": "Unai Simon",
+        "shortName": "Simon U.",
+        "countryId": 176,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:39.3953421+03:00",
+        "currentMarketValue": "€20.3m",
+        "birthdate": "1997-06-11",
+        "photoUrl": "jsElOkzB-63Ruo12A.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "IP5zl0cJ",
+        "profileUpdatedAt": "2026-11-24T21:54:39.3953421+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-39f14c6a23cf52a58fe8679f428c497d-867060e67b1d102b-02"
+  }
+}

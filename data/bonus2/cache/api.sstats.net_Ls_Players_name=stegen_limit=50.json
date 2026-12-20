@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=stegen&limit=50",
+    "fetchedAt": "2026-12-20T01:27:07.007Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "byxc46yl",
+        "slug": "ter-stegen-marc-andre",
+        "name": "Marc ter Stegen",
+        "shortName": "ter Stegen M.",
+        "countryId": 81,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-28T00:55:42.0394838+03:00",
+        "lastUpdateAt": "2026-11-22T15:40:40.0329552+03:00",
+        "currentMarketValue": "€2.9m",
+        "birthdate": "1992-04-30",
+        "photoUrl": "pGwZT4wS-Iavt7SUh.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "8UOvIwnb",
+        "profileUpdatedAt": "2026-11-22T15:40:40.0329552+03:00"
+      },
+      {
+        "country": {
+          "num": 24,
+          "id": "australia",
+          "name": "Australia",
+          "abbr2": "au",
+          "abbr3": "AUS"
+        },
+        "id": "SUEWOWfD",
+        "slug": "verstegen-cooper",
+        "name": "Cooper Verstegen",
+        "shortName": "Verstegen C.",
+        "countryId": 24,
+        "role": "Defender",
+        "createdAt": "2026-10-02T02:12:38.5552692+03:00",
+        "lastUpdateAt": "2026-10-20T12:24:46.7822308+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "65WP3ovq",
+        "profileUpdatedAt": "2026-10-20T12:24:46.7822308+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f899d31263af53ea07d2c47e7c006c99-1f251596e442d8e1-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Mason+Greenwood&limit=50",
+    "fetchedAt": "2026-12-20T01:24:32.785Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "hxe108Jl",
+        "slug": "greenwood-mason",
+        "name": "Mason Greenwood",
+        "shortName": "Greenwood M.",
+        "countryId": 198,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:29:40.1044814+03:00",
+        "lastUpdateAt": "2026-11-27T08:46:38.2328784+03:00",
+        "currentMarketValue": "€58.5m",
+        "birthdate": "2001-10-01",
+        "photoUrl": "p6Q4fcxS-SrBxy4Z5.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "MsbmracL",
+        "profileUpdatedAt": "2026-11-27T08:46:38.2328784+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-0e034839bb7514826b08843dfc7708f9-f865490f06394544-02"
+  }
+}

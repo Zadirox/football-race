@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Manchester+Utd",
+    "fetchedAt": "2026-12-20T01:15:17.267Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "7960"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "4Cxrpa8R",
+        "shortName": null,
+        "abbreviation": "MNU",
+        "logoUrl": "z7lon17k-vLLxsfbg.png",
+        "updated": "2026-12-14T15:24:57.4864366+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "8a0a6760-1dbf-11ee-b461-bf26d837e884",
+        "id": "manchester-united/4Cxrpa8R",
+        "slug": "manchester-united",
+        "name": "Manchester Utd U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "4898"
+          ],
+          "pari": [
+            "417779"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "4EeCFcxJ",
+        "shortName": null,
+        "abbreviation": "MNU",
+        "logoUrl": "6quT0ViT-pIOoEbPr.png",
+        "updated": "2026-12-17T12:28:55.272555+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "515626ee-1dbe-11ee-b461-bf26d837e884",
+        "id": "manchester-united/4EeCFcxJ",
+        "slug": "manchester-united",
+        "name": "Manchester Utd W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15382"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "ALp4ToAS",
+        "shortName": null,
+        "abbreviation": "MNU",
+        "logoUrl": "M5uldnXH-Ia22A16H.png",
+        "updated": "2026-12-20T01:17:48.6034871+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "33577a54-8011-11f0-982a-3cecef730a49",
+        "id": "manchester-united/ALp4ToAS",
+        "slug": "manchester-united",
+        "name": "Manchester Utd U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "14723"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "hdZVZEmP",
+        "shortName": null,
+        "abbreviation": "MNU",
+        "logoUrl": "zBKYZxxS-tQsUjVRH.png",
+        "updated": "2026-10-09T00:15:42.1265102+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "9effd7e2-8775-11f0-982a-3cecef730a49",
+        "id": "manchester-united/hdZVZEmP",
+        "slug": "manchester-united",
+        "name": "Manchester Utd U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "jo2iGCyk",
+        "shortName": null,
+        "abbreviation": "MNU",
+        "logoUrl": "t0BXycAr-ShOGSgcq.png",
+        "updated": "2026-10-15T13:18:46.5970932+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "85c2f90b-15dc-11f1-9833-3cecef730a49",
+        "id": "manchester-united-legends/jo2iGCyk",
+        "slug": "manchester-united-legends",
+        "name": "Manchester Utd Legends"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7198"
+          ],
+          "pari": [
+            "488996"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "jwfmsugc",
+        "shortName": null,
+        "abbreviation": "MNU",
+        "logoUrl": "EeY7eOmC-CUBNzJyK.png",
+        "updated": "2026-12-19T02:31:29.2296446+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "668d7acd-023e-11ee-aee6-a0313308fc1d",
+        "id": "manchester-united/jwfmsugc",
+        "slug": "manchester-united",
+        "name": "Manchester Utd U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "33"
+          ],
+          "pari": [
+            "420645"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "ppjDR086",
+        "shortName": null,
+        "abbreviation": "MNU",
+        "logoUrl": "GhGV3qjT-h2pPXz3k.png",
+        "updated": "2026-12-14T04:33:46.8734027+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "50621126-0222-11ee-a159-d8cb8ac15be9",
+        "id": "manchester-united/ppjDR086",
+        "slug": "manchester-united",
+        "name": "Manchester Utd"
+      },
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "WIekqQvr",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "EHUa63f5-YahNZHZS.png",
+        "updated": "2026-02-27T08:44:00.6347967+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "4f23a3aa-139f-11f1-9833-3cecef730a49",
+        "id": "manchester-united/WIekqQvr",
+        "slug": "manchester-united",
+        "name": "Manchester Utd B"
+      }
+    ],
+    "traceId": "00-33cf377a168acb0f58139f69520063a3-1bc2f923c008fd94-02"
+  }
+}

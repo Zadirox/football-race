@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Archie+Gray&limit=50",
+    "fetchedAt": "2026-12-20T01:24:46.722Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "KKqePmhD",
+        "slug": "gray-archie",
+        "name": "Archie Gray",
+        "shortName": "Gray A.",
+        "countryId": 198,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:34:47.9858158+03:00",
+        "lastUpdateAt": "2026-11-27T06:11:23.4051995+03:00",
+        "currentMarketValue": "€32.8m",
+        "birthdate": "2006-03-12",
+        "photoUrl": "QJl1LWcM-GlTC2Ny5.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "UDg08Ohm",
+        "profileUpdatedAt": "2026-11-27T06:11:23.4051995+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3714d6d5559dde75715e60457f03d5ce-81a45b221ef54db0-02"
+  }
+}

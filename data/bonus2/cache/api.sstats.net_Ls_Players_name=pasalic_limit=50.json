@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=pasalic&limit=50",
+    "fetchedAt": "2026-12-20T01:34:43.547Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "6wSPewNt",
+        "slug": "pasalic-marco",
+        "name": "Marco Pasalic",
+        "shortName": "Pasalic M.",
+        "countryId": 59,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:17:17.5670153+03:00",
+        "lastUpdateAt": "2026-11-24T23:44:19.9823771+03:00",
+        "currentMarketValue": "€6.5m",
+        "birthdate": "2000-09-14",
+        "photoUrl": "OfCbDIdM-67Jhhf43.png",
+        "contractExpires": "2027-12-31",
+        "gender": 1,
+        "currentTeamId": "rsHkUNCo",
+        "profileUpdatedAt": "2026-11-24T23:44:19.9823771+03:00"
+      },
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "ld4iyqYa",
+        "slug": "pasalic-mario",
+        "name": "Mario Pasalic",
+        "shortName": "Pasalic M.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:18:29.8367596+03:00",
+        "lastUpdateAt": "2026-11-24T22:13:39.0344298+03:00",
+        "currentMarketValue": "€5.8m",
+        "birthdate": "1995-02-09",
+        "photoUrl": "lp27gyBr-80ZMEy3E.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "8C9JjMXu",
+        "profileUpdatedAt": "2026-11-24T22:13:39.0344298+03:00"
+      },
+      {
+        "country": {
+          "num": 181,
+          "id": "sweden",
+          "name": "Sweden",
+          "abbr2": "se",
+          "abbr3": "SWE"
+        },
+        "id": "r5175ION",
+        "slug": "pasalic-kevin",
+        "name": "Kevin Pasalic",
+        "shortName": "Pasalic K.",
+        "countryId": 181,
+        "role": "Defender",
+        "createdAt": "2026-09-28T05:24:53.5214403+03:00",
+        "lastUpdateAt": "2026-11-21T17:15:50.3419724+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2007-01-23",
+        "photoUrl": "lp68rfjl-0ORVuzJo.png",
+        "contractExpires": "2028-12-31",
+        "gender": 1,
+        "currentTeamId": "6BpzXnbj",
+        "profileUpdatedAt": "2026-11-21T17:15:50.3419724+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-ff5d7bccee6b9660d75fd3b109cdb92a-374613bcbbb76ef8-02"
+  }
+}

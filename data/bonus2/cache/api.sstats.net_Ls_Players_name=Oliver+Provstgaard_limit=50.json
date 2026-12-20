@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Oliver+Provstgaard&limit=50",
+    "fetchedAt": "2026-12-20T01:31:31.640Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "ALZ9WQUK",
+        "slug": "provstgaard-oliver",
+        "name": "Oliver Provstgaard",
+        "shortName": "Provstgaard O.",
+        "countryId": 63,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:55:49.4217084+03:00",
+        "lastUpdateAt": "2026-11-26T14:28:28.6405386+03:00",
+        "currentMarketValue": "€15.2m",
+        "birthdate": "2003-06-04",
+        "photoUrl": "0xsHR2e5-EiFykVtP.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "URcSl02h",
+        "profileUpdatedAt": "2026-11-26T14:28:28.6405386+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-f4a6ec58c3c1a7b2676c2860764aec25-1527dc8fec38f1e2-02"
+  }
+}

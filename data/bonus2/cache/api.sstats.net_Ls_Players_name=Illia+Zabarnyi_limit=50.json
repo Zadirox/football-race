@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Illia+Zabarnyi&limit=50",
+    "fetchedAt": "2026-12-20T01:22:59.194Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-0773854bce28674ad4919b7140376506-f403f9a688d83d68-02"
+  }
+}

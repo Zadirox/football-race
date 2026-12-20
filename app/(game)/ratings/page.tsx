@@ -1,6 +1,6 @@
-import { Suspense } from 'react';
+﻿import { Suspense } from 'react';
 import { Panel } from '@/components/ui/Panel';
-import { RatingsClient } from './RatingsClient';
+import { RatingsClient, type CatchupPreview, type ManagerRatingView, type CollectorRatingView } from './RatingsClient';
 import { buildRatings } from '@/lib/game/scoring';
 import { loadSeasonSnapshot } from '@/lib/repo/season';
 import {
@@ -9,10 +9,50 @@ import {
   loadClosedMatchdays,
   loadMatchdayResults,
 } from '@/lib/repo/matchday-results';
+import { buildAccuracyRatingRows } from '@/lib/bonus2/ratings/accuracy';
+import { buildDailyCatchupSnapshot, selectActiveParticipants } from '@/lib/bonus2/catchup';
+import { gameDateOf } from '@/lib/time';
+
+function buildCatchupPreview(snapshot: Awaited<ReturnType<typeof loadSeasonSnapshot>>): CatchupPreview | null {
+  if (!snapshot.me?.isPlayer) return null;
+  const me = snapshot.players.find((p) => p.profileId === snapshot.me?.profileId);
+  if (!me) return null;
+  const gameDate = gameDateOf(new Date(snapshot.serverNow));
+  // Preview only: no real activity ledger in snapshot; use conservative proxy (any season activity => active).
+  const participants = snapshot.ratingsSeed.map((p) => ({
+    profileId: p.profileId,
+    points: p.points,
+    position: p.position,
+    lastActivityGameDate: (p.answered > 0 || p.points > 0 || p.position > 1) ? gameDate : null,
+  }));
+  const active = selectActiveParticipants(participants, gameDate, 14);
+  const snap = buildDailyCatchupSnapshot({
+    seasonId: snapshot.season.id,
+    profileId: me.profileId,
+    gameDate,
+    playerPoints: me.points,
+    playerPosition: me.position,
+    activeParticipants: active,
+  });
+  return {
+    gameDate,
+    pointsMultiplier: snap.points.multiplier,
+    pointsGapPercent: snap.points.gapPercent,
+    pointsBand: snap.points.band,
+    top3AveragePoints: snap.pointsAnchor.top3AveragePoints,
+    distanceGapPercent: snap.distanceGap.gapPercent,
+    distanceRewardTier: snap.distanceReward.tier,
+    distanceCubesTotal: snap.distanceReward.total,
+    activeCount: snap.pointsAnchor.activeCount,
+    preview: true,
+  };
+}
 
 async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?: string }> }) {
   const snapshot = await loadSeasonSnapshot();
   const rows = buildRatings(snapshot.ratingsSeed);
+  const accuracy2 = buildAccuracyRatingRows(snapshot.ratingsSeed.map((r) => ({ profileId: r.profileId, answered: r.answered, correct: r.correct })));
+  const accuracy2ById = Object.fromEntries(accuracy2.map((r) => [r.profileId, r]));
   const params = (await searchParams) ?? {};
   const closedDays = snapshot.demo
     ? demoClosedMatchdays(snapshot)
@@ -27,6 +67,31 @@ async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?:
       : await loadMatchdayResults(snapshot.season.id, selectedDayId)
     : [];
 
+  const avatarById = Object.fromEntries(snapshot.players.map((p) => [p.profileId, p.avatarUrl ?? null]));
+  const manager: ManagerRatingView[] = snapshot.ratingsSeed.map((p) => ({
+    profileId: p.profileId,
+    nickname: p.nickname,
+    avatarUrl: avatarById[p.profileId] ?? null,
+    status: 'calibration',
+    calibration: true,
+    finalizedSlots: 0,
+    sumFinalizedMultipliers: 0,
+    managerScore: null,
+    preliminary: true,
+  }));
+  const collector: CollectorRatingView[] = snapshot.ratingsSeed.map((p) => ({
+    profileId: p.profileId,
+    nickname: p.nickname,
+    avatarUrl: avatarById[p.profileId] ?? null,
+    status: 'preliminary',
+    calibration: false,
+    uniqueOwned: 0,
+    uniqueCatalog: 0,
+    unresolvedOwned: 0,
+    collectorScore: null,
+    preliminary: true,
+  }));
+
   return (
     <RatingsClient
       rows={rows}
@@ -35,26 +100,20 @@ async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?:
       selectedDayId={selectedDayId}
       dayResults={dayResults}
       preferDay={Boolean(params.day && params.day === selectedDayId)}
+      accuracy2ById={accuracy2ById}
+      managerRows={manager}
+      collectorRows={collector}
+      catchupPreview={buildCatchupPreview(snapshot)}
     />
   );
 }
 
-function RatingsLoading() {
+export default async function RatingsPage({ searchParams }: { searchParams?: Promise<{ day?: string }> }) {
   return (
-    <Panel title="Рейтинги" size="wide">
-      <p role="status">Загружаем рейтинги…</p>
-    </Panel>
-  );
-}
-
-export default function RatingsPage({
-  searchParams,
-}: {
-  searchParams?: Promise<{ day?: string }>;
-}) {
-  return (
-    <Suspense fallback={<RatingsLoading />}>
-      <RatingsContent searchParams={searchParams} />
-    </Suspense>
+    <div className="container page">
+      <Suspense fallback={<Panel title="Рейтинги" subtitle="Собираем таблицу...">Загрузка...</Panel>}>
+        <RatingsContent searchParams={searchParams} />
+      </Suspense>
+    </div>
   );
 }

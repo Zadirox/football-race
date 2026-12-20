@@ -1,0 +1,299 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Liverpool",
+    "fetchedAt": "2026-12-20T01:06:26.565Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 12,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "2358"
+          ]
+        },
+        "countryId": 201,
+        "uniqueId": "0KuKBKxT",
+        "shortName": null,
+        "abbreviation": "LIV",
+        "logoUrl": "vyrOK7jC-ziBT4qwJ.png",
+        "updated": "2026-12-18T21:22:36.8856889+03:00",
+        "country": {
+          "num": 201,
+          "id": "uruguay",
+          "name": "Uruguay",
+          "abbr2": "uy",
+          "abbr3": "URU"
+        },
+        "uid": "ab74190f-021c-11ee-a159-d8cb8ac15be9",
+        "id": "liverpool-m/0KuKBKxT",
+        "slug": "liverpool-m",
+        "name": "Liverpool M."
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7630"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "4E3DNYqk",
+        "shortName": null,
+        "abbreviation": "CIT",
+        "logoUrl": "xWiixVh5-0AMYpDgt.png",
+        "updated": "2026-10-01T20:34:53.4348198+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "adf23845-0246-11ee-aee6-a0313308fc1d",
+        "id": "city-of-liverpool/4E3DNYqk",
+        "slug": "city-of-liverpool",
+        "name": "City Of Liverpool"
+      },
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "GvTFMNRI",
+        "shortName": null,
+        "abbreviation": "SOU",
+        "logoUrl": "06vTKAle-jTh5QoF5.png",
+        "updated": "2026-10-04T03:30:16.3984181+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "89bf805b-a052-11f1-983d-3cecef730a49",
+        "id": "south-liverpool/GvTFMNRI",
+        "slug": "south-liverpool",
+        "name": "South Liverpool"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "40"
+          ],
+          "pari": [
+            "420644"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "lId4TMwf",
+        "shortName": null,
+        "abbreviation": "LIV",
+        "logoUrl": "Gr0cGteM-KCp4zq5F.png",
+        "updated": "2026-12-19T22:26:10.962116+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "3952283f-0223-11ee-a159-d8cb8ac15be9",
+        "id": "liverpool/lId4TMwf",
+        "slug": "liverpool",
+        "name": "Liverpool"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15636"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "MXIyCBeI",
+        "shortName": null,
+        "abbreviation": "LIV",
+        "logoUrl": "ADkIWbDa-fqhIuYsl.png",
+        "updated": "2026-10-09T00:54:22.8625776+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "dd217626-8749-11f0-982a-3cecef730a49",
+        "id": "liverpool/MXIyCBeI",
+        "slug": "liverpool",
+        "name": "Liverpool U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "nVwsbNwf",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "dpSS6XXg-Sje0tBX5.png",
+        "updated": "2026-03-03T05:23:42.1805689+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "f8db8a31-16a7-11f1-9833-3cecef730a49",
+        "id": "liverpool/nVwsbNwf",
+        "slug": "liverpool",
+        "name": "Liverpool B"
+      },
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "Qo1CcOQ6",
+        "shortName": null,
+        "abbreviation": "LIV",
+        "logoUrl": "AX6v5bh5-ITFPAEO4.png",
+        "updated": "2026-10-05T16:04:40.2823869+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "c3cac3eb-095c-11ee-b462-879841420925",
+        "id": "afc-liverpool/Qo1CcOQ6",
+        "slug": "afc-liverpool",
+        "name": "AFC Liverpool"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7909"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "QZO8ZibB",
+        "shortName": null,
+        "abbreviation": "LIV",
+        "logoUrl": "6yPR7WU0-ChhrAth3.png",
+        "updated": "2026-12-14T15:24:57.4471015+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "dfbe1fdd-0239-11ee-aee6-a0313308fc1d",
+        "id": "liverpool/QZO8ZibB",
+        "slug": "liverpool",
+        "name": "Liverpool U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15425"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "tnuWPSHe",
+        "shortName": null,
+        "abbreviation": "LIV",
+        "logoUrl": "48QCuF96-OW95LlZM.png",
+        "updated": "2026-12-06T23:14:48.8232634+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "577c82ce-1dbe-11ee-b461-bf26d837e884",
+        "id": "liverpool-feds/tnuWPSHe",
+        "slug": "liverpool-feds",
+        "name": "Liverpool Feds W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7196"
+          ],
+          "pari": [
+            "491117"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "vcVshSK7",
+        "shortName": null,
+        "abbreviation": "LIV",
+        "logoUrl": "v3ADL4UH-Shr3ZdLE.png",
+        "updated": "2026-12-20T00:01:15.7911251+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "21d54afe-0242-11ee-aee6-a0313308fc1d",
+        "id": "liverpool/vcVshSK7",
+        "slug": "liverpool",
+        "name": "Liverpool U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15380"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "xOUvXTA3",
+        "shortName": null,
+        "abbreviation": "LIV",
+        "logoUrl": "nc7NewkC-29XCVgJm.png",
+        "updated": "2026-12-20T01:17:48.5981762+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "9b2410ea-8053-11f0-982a-3cecef730a49",
+        "id": "liverpool/xOUvXTA3",
+        "slug": "liverpool",
+        "name": "Liverpool U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1847"
+          ],
+          "pari": [
+            "419142"
+          ]
+        },
+        "countryId": 198,
+        "uniqueId": "Ye260xTF",
+        "shortName": null,
+        "abbreviation": "LIV",
+        "logoUrl": "h0qhnURq-hYImiSoO.png",
+        "updated": "2026-12-17T12:28:55.2675154+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "577c82c4-1dbe-11ee-b461-bf26d837e884",
+        "id": "liverpool/Ye260xTF",
+        "slug": "liverpool",
+        "name": "Liverpool W"
+      }
+    ],
+    "traceId": "00-5330f6934820fc24ae32afa8f58dc07d-8db5a2b69ad8991c-02"
+  }
+}

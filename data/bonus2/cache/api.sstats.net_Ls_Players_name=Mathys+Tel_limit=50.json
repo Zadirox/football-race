@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Mathys+Tel&limit=50",
+    "fetchedAt": "2026-12-20T01:24:55.703Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "drANB1N8",
+        "slug": "tel-mathys",
+        "name": "Mathys Tel",
+        "shortName": "Tel M.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:34:47.9858158+03:00",
+        "lastUpdateAt": "2026-11-27T06:11:40.6789831+03:00",
+        "currentMarketValue": "€20.6m",
+        "birthdate": "2005-04-27",
+        "photoUrl": "viSG6CxS-MoWHeucK.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "UDg08Ohm",
+        "profileUpdatedAt": "2026-11-27T06:11:40.6789831+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-829f0ec91570c753087ed4f035d7cb99-803d99c49cb4b21f-02"
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Napoli",
+    "fetchedAt": "2026-12-20T01:07:39.176Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 13,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "7820"
+          ],
+          "pari": [
+            "502461"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "2sr5GDKl",
+        "shortName": null,
+        "abbreviation": "NAP",
+        "logoUrl": "tQgIOigT-2BOA2t5e.png",
+        "updated": "2026-12-17T11:27:26.6771948+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "03ce7235-0959-11ee-b462-879841420925",
+        "id": "anapolina/2sr5GDKl",
+        "slug": "anapolina",
+        "name": "Anapolina"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "492"
+          ],
+          "pari": [
+            "428797"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "69Dxbc61",
+        "shortName": null,
+        "abbreviation": "NAP",
+        "logoUrl": "tSuMfRjT-Stb48WaO.png",
+        "updated": "2026-12-17T03:01:31.7730987+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "b02b5059-0221-11ee-a159-d8cb8ac15be9",
+        "id": "napoli/69Dxbc61",
+        "slug": "napoli",
+        "name": "Napoli"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "13127"
+          ],
+          "pari": [
+            "429622"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "ABsLLXbe",
+        "shortName": null,
+        "abbreviation": "GRE",
+        "logoUrl": "IFlMjIjC-SdAG2gG9.png",
+        "updated": "2026-10-20T21:50:23.7976717+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "d01196fa-023b-11ee-aee6-a0313308fc1d",
+        "id": "gremio-anapolis/ABsLLXbe",
+        "slug": "gremio-anapolis",
+        "name": "Gremio Anapolis"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7852"
+          ],
+          "pari": [
+            "422923"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "jg6yWEFB",
+        "shortName": null,
+        "abbreviation": "ANA",
+        "logoUrl": "jyWyVXme-0EpReWJp.png",
+        "updated": "2026-11-21T04:14:00.5446775+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "4ff4bca2-021a-11ee-a159-d8cb8ac15be9",
+        "id": "anapolis/jg6yWEFB",
+        "slug": "anapolis",
+        "name": "Anapolis"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "26436"
+          ],
+          "pari": [
+            "831047"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "l0jeuzXc",
+        "shortName": null,
+        "abbreviation": "NAP",
+        "logoUrl": "fkP2T3oe-Aog9yVTA.png",
+        "updated": "2026-10-29T07:37:48.9570696+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "1982df10-52df-11f0-9829-3cecef730a49",
+        "id": "napoli/l0jeuzXc",
+        "slug": "napoli",
+        "name": "Napoli U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "16499"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "nZKEXuLK",
+        "shortName": null,
+        "abbreviation": "NAP",
+        "logoUrl": "rLlP2KdM-G8svG3to.png",
+        "updated": "2026-10-09T13:11:27.1516005+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "f5acf52d-1db1-11ee-b461-bf26d837e884",
+        "id": "napoli/nZKEXuLK",
+        "slug": "napoli",
+        "name": "Napoli W"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "pjrNnSW9",
+        "shortName": "Anapolina U20",
+        "abbreviation": "NAP",
+        "logoUrl": "SM92Jte5-8tqLrcxb.png",
+        "updated": "2026-12-19T07:48:39.6527198+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "74e4543d-fb67-11f1-9843-3cecef730a49",
+        "id": "anapolina/pjrNnSW9",
+        "slug": "anapolina",
+        "name": "Anapolina U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "25730"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "rqzArD2B",
+        "shortName": null,
+        "abbreviation": "GRE",
+        "logoUrl": "CUJda4e5-SdAG2gG9.png",
+        "updated": "2026-10-02T06:38:31.5341136+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "e5d57c5f-808b-11f0-982a-3cecef730a49",
+        "id": "gremio-anapolis/rqzArD2B",
+        "slug": "gremio-anapolis",
+        "name": "Gremio Anapolis U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7917"
+          ],
+          "pari": [
+            "423141"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "rXJBep44",
+        "shortName": null,
+        "abbreviation": "NAP",
+        "logoUrl": "fyKyk6lC-KSQyNVEH.png",
+        "updated": "2026-12-20T02:18:59.6572166+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "458db9b9-0224-11ee-a159-d8cb8ac15be9",
+        "id": "napoli/rXJBep44",
+        "slug": "napoli",
+        "name": "Napoli U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27626"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "SMOUrcg4",
+        "shortName": null,
+        "abbreviation": "ANA",
+        "logoUrl": "WOaBl6Pq-rD6npllt.png",
+        "updated": "2026-10-05T05:44:15.543208+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "3aa35895-1ed9-11f1-9833-3cecef730a49",
+        "id": "anapolis/SMOUrcg4",
+        "slug": "anapolis",
+        "name": "Anapolis U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "t4JDgS14",
+        "shortName": null,
+        "abbreviation": "NAP",
+        "logoUrl": "MFP7Jd96-IPZ0KYBO.png",
+        "updated": "2026-11-15T10:58:16.216816+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "93ef5dff-8a00-11f0-982a-3cecef730a49",
+        "id": "anapolina/t4JDgS14",
+        "slug": "anapolina",
+        "name": "Anapolina W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "14432"
+          ],
+          "pari": [
+            "423735"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "UFe3wHyG",
+        "shortName": null,
+        "abbreviation": "NAP",
+        "logoUrl": "j189IZne-CIe1FeaP.png",
+        "updated": "2026-12-14T03:43:44.2815197+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "5294a36f-1dca-11ee-b461-bf26d837e884",
+        "id": "napoli/UFe3wHyG",
+        "slug": "napoli",
+        "name": "Napoli W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "23971"
+          ],
+          "pari": [
+            "683831"
+          ]
+        },
+        "countryId": 200,
+        "uniqueId": "v9YwGX5s",
+        "shortName": null,
+        "abbreviation": "ANN",
+        "logoUrl": "h26SrmBN-jHIye381.png",
+        "updated": "2026-10-05T05:46:51.6814116+03:00",
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "uid": "68ab9e85-eece-11ef-b475-cb5b1c112323",
+        "id": "annapolis-blues/v9YwGX5s",
+        "slug": "annapolis-blues",
+        "name": "Annapolis Blues"
+      }
+    ],
+    "traceId": "00-282409a24a91855a558660f269dd010a-93bc27e1a86491e0-02"
+  }
+}

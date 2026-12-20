@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=tonali&limit=50",
+    "fetchedAt": "2026-12-20T01:26:11.864Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "fmQVO5TQ",
+        "slug": "tonali-sandro",
+        "name": "Sandro Tonali",
+        "shortName": "Tonali S.",
+        "countryId": 98,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:34:47.9858158+03:00",
+        "lastUpdateAt": "2026-11-27T06:11:32.744513+03:00",
+        "currentMarketValue": "€80.6m",
+        "birthdate": "2000-05-08",
+        "photoUrl": "pEvgl0Fa-YsVKntOo.png",
+        "contractExpires": "2032-06-30",
+        "gender": 1,
+        "currentTeamId": "UDg08Ohm",
+        "profileUpdatedAt": "2026-11-27T06:11:32.744513+03:00"
+      },
+      {
+        "country": {
+          "num": 108,
+          "id": "kyrgyzstan",
+          "name": "Kyrgyzstan",
+          "abbr2": "KG",
+          "abbr3": "KGZ"
+        },
+        "id": "fPYo1K59",
+        "slug": "nursultan-toktonaliev",
+        "name": "Nursultan Toktonaliev",
+        "shortName": "Toktonaliev N.",
+        "countryId": 108,
+        "role": "Midfielder",
+        "createdAt": "2026-09-28T09:23:54.7612297+03:00",
+        "lastUpdateAt": "2026-10-29T12:03:28.2522479+03:00",
+        "currentMarketValue": "€138k",
+        "birthdate": "2004-01-13",
+        "photoUrl": "MywdjXCr-QeYJOVmS.png",
+        "contractExpires": "2026-12-31",
+        "gender": 1,
+        "currentTeamId": "SMC8x5sI",
+        "profileUpdatedAt": "2026-10-29T12:03:28.2522479+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a3682d11c119e387ebbc545c9383d772-84b37af5484c476b-02"
+  }
+}

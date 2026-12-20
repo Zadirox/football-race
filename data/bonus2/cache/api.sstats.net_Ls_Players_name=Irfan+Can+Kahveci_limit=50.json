@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Irfan+Can+Kahveci&limit=50",
+    "fetchedAt": "2026-12-20T01:24:40.239Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-bd867b322e135740fbae1bc3dff8deec-0f2d61898efb4fbe-02"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=huijsen&limit=50",
+    "fetchedAt": "2026-12-20T01:29:00.775Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "2V3qUZAd",
+        "slug": "huijsen-dean",
+        "name": "Dean Huijsen",
+        "shortName": "Huijsen D.",
+        "countryId": 176,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:40:48.6154166+03:00",
+        "lastUpdateAt": "2026-11-28T04:40:57.111046+03:00",
+        "currentMarketValue": "€59.6m",
+        "birthdate": "2005-04-14",
+        "photoUrl": "SQw8tuDr-xAftwxII.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "W8mj7MDD",
+        "profileUpdatedAt": "2026-11-28T04:40:57.111046+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-ed752a42d49a6630c7a307c8922c4ea4-46f955e6db452b0f-02"
+  }
+}

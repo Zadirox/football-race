@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Alexander+S%C3%B8rloth&limit=50",
+    "fetchedAt": "2026-12-20T01:21:44.372Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-e342293059671d9e9a6990170306db1e-bc18e3700d1d76f1-02"
+  }
+}

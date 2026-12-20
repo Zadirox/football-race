@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Nicolo+Barella&limit=50",
+    "fetchedAt": "2026-12-20T01:26:03.492Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "id": "W0yrjzz2",
+        "slug": "barella-nicolo",
+        "name": "Nicolo Barella",
+        "shortName": "Barella N.",
+        "countryId": 98,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:58:59.3012035+03:00",
+        "lastUpdateAt": "2026-11-26T12:21:28.1584931+03:00",
+        "currentMarketValue": "€49.6m",
+        "birthdate": "1997-02-07",
+        "photoUrl": "SUwogejl-beTlviJB.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "Iw7eKK25",
+        "profileUpdatedAt": "2026-11-26T12:21:28.1584931+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-32c1758860bc4c8c7101f5c78f9152f7-d6a025b32c6e52c3-02"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=maehle&limit=50",
+    "fetchedAt": "2026-12-20T01:31:36.369Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "QscOyy8Q",
+        "slug": "maehle-joakim",
+        "name": "Joakim Maehle",
+        "shortName": "Maehle J.",
+        "countryId": 63,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:17:25.6508401+03:00",
+        "lastUpdateAt": "2026-11-27T19:42:39.2416879+03:00",
+        "currentMarketValue": "€6.9m",
+        "birthdate": "1997-05-20",
+        "photoUrl": "OOkrpgDa-bcbfx0x7.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "nwkTahLL",
+        "profileUpdatedAt": "2026-11-27T19:42:39.2416879+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "tQHM7SNu",
+        "slug": "maehle-peder",
+        "name": "Peder Maehle",
+        "shortName": "Maehle P.",
+        "countryId": 145,
+        "role": "Midfielder",
+        "createdAt": "2026-10-11T16:39:18.7638253+03:00",
+        "lastUpdateAt": "2026-10-11T16:39:45.5057672+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1995-07-08",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "lbeQmyRC",
+        "profileUpdatedAt": "2026-10-11T16:39:45.5057672+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "v9i7YfDQ",
+        "slug": "maehle-martine",
+        "name": "Martine Maehle",
+        "shortName": "Maehle M.",
+        "countryId": 145,
+        "role": "Defender",
+        "createdAt": "2026-10-15T13:50:25.7499608+03:00",
+        "lastUpdateAt": "2026-10-15T14:05:23.4174694+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1991-12-21",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "Uu6SsaqR",
+        "profileUpdatedAt": "2026-10-15T14:05:23.4174694+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-afcd5395691e1ed38a3d816219c03cc5-78b042948b6bb7ab-02"
+  }
+}

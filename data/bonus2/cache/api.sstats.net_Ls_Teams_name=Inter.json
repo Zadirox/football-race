@@ -1,0 +1,2298 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Inter",
+    "fetchedAt": "2026-12-20T01:07:33.555Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 100,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "17594"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "00b4lgmk",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "6mLqTlYg-Iu84g7lB.png",
+        "updated": "2026-10-08T23:29:23.4683091+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "f5c4e450-1dd6-11ee-b461-bf26d837e884",
+        "id": "intergym-melilla/00b4lgmk",
+        "slug": "intergym-melilla",
+        "name": "Intergym Melilla"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "24920"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "06ROhr86",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "K6u2VsDN-phkC9ifK.png",
+        "updated": "2026-10-20T08:55:10.8169423+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "1ae93dc8-8087-11f0-982a-3cecef730a49",
+        "id": "inter-de-minas/06ROhr86",
+        "slug": "inter-de-minas",
+        "name": "Inter de Minas"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "9568"
+          ],
+          "pari": [
+            "441801"
+          ]
+        },
+        "countryId": 200,
+        "uniqueId": "0AheRyBg",
+        "shortName": null,
+        "abbreviation": "MIA",
+        "logoUrl": "z94JGZTH-UwKTVGeG.png",
+        "updated": "2026-12-11T01:08:00.5049127+03:00",
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "uid": "80c31b1b-0216-11ee-a159-d8cb8ac15be9",
+        "id": "inter-miami/0AheRyBg",
+        "slug": "inter-miami",
+        "name": "Inter Miami"
+      },
+      {
+        "mappings": {},
+        "countryId": 91,
+        "uniqueId": "0hoL3sU2",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "IgO7K1ZA-Qmtm30D7.png",
+        "updated": "2026-10-16T22:54:14.95616+03:00",
+        "country": {
+          "num": 91,
+          "id": "hungary",
+          "name": "Hungary",
+          "abbr2": "hu",
+          "abbr3": "HUN"
+        },
+        "uid": "75a79dfd-1582-11f1-9833-3cecef730a49",
+        "id": "inter-cdf-se/0hoL3sU2",
+        "slug": "inter-cdf-se",
+        "name": "Inter CDF SE"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "0KG8Ss74",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "v9uLJblC-vivPIlv8.png",
+        "updated": "2026-10-06T07:30:52.9975461+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "85a9f667-6c4f-11f1-9836-3cecef730a49",
+        "id": "inter-arabia/0KG8Ss74",
+        "slug": "inter-arabia",
+        "name": "Inter Arabia U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "23119"
+          ]
+        },
+        "countryId": 200,
+        "uniqueId": "0varIrLq",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "dh8rDniC-6NiiGoaH.png",
+        "updated": "2026-10-12T07:41:04.1579744+03:00",
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "uid": "466fab91-d18d-11ee-b468-dfe2a76e2c37",
+        "id": "inter-gainesville/0varIrLq",
+        "slug": "inter-gainesville",
+        "name": "Inter Gainesville"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "23NcyC9T",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "Ygqh22gT-bRmo6ZDS.png",
+        "updated": "2026-09-30T23:14:32.7960522+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "12c2b764-4f9c-11f1-9836-3cecef730a49",
+        "id": "inter-academy/23NcyC9T",
+        "slug": "inter-academy",
+        "name": "Inter Academy U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "2wnELWnT",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "WC7eGDkC-4jcgM1W8.png",
+        "updated": "2026-10-03T08:22:00.0328511+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "7c8d5520-fec0-11f0-9833-3cecef730a49",
+        "id": "interporto/2wnELWnT",
+        "slug": "interporto",
+        "name": "Interporto U17"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "2X92NGd8",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "I3Vw4ggT-hOTP6MWL.png",
+        "updated": "2026-10-12T07:38:01.7345555+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "e6e98bf1-8088-11f0-982a-3cecef730a49",
+        "id": "interporto/2X92NGd8",
+        "slug": "interporto",
+        "name": "Interporto U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "3342"
+          ],
+          "pari": [
+            "419624"
+          ]
+        },
+        "countryId": 19,
+        "uniqueId": "4CambolL",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "8MfXV6R0-8nCMN5pD.png",
+        "updated": "2026-12-18T08:33:13.8073858+03:00",
+        "country": {
+          "num": 19,
+          "id": "andorra",
+          "name": "Andorra",
+          "abbr2": "ad",
+          "abbr3": "AND"
+        },
+        "uid": "5438d42b-0223-11ee-a159-d8cb8ac15be9",
+        "id": "inter-escaldes/4CambolL",
+        "slug": "inter-escaldes",
+        "name": "Inter Escaldes"
+      },
+      {
+        "mappings": {},
+        "countryId": 71,
+        "uniqueId": "4vSTGWvf",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "https://static.flashscore.com/res/image/data/pxH4Zeg5-vg9HwgDM.png",
+        "updated": null,
+        "country": {
+          "num": 71,
+          "id": "equatorial-guinea",
+          "name": "Equatorial Guinea",
+          "abbr2": "gq",
+          "abbr3": "GNQ"
+        },
+        "uid": "088fb793-1a0c-11ee-b461-bf26d837e884",
+        "id": "inter-litoral/4vSTGWvf",
+        "slug": "inter-litoral",
+        "name": "Inter Litoral"
+      },
+      {
+        "mappings": {},
+        "countryId": 130,
+        "uniqueId": "6kNOmrFS",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "dr6KjoyS-fm2mZQfT.png",
+        "updated": "2026-10-15T21:50:07.2771717+03:00",
+        "country": {
+          "num": 130,
+          "id": "moldova",
+          "name": "Moldova",
+          "abbr2": "md",
+          "abbr3": "MDA"
+        },
+        "uid": "ce8fbb3b-13e6-11f1-9833-3cecef730a49",
+        "id": "intersport/6kNOmrFS",
+        "slug": "intersport",
+        "name": "Intersport"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "16791"
+          ]
+        },
+        "countryId": 56,
+        "uniqueId": "6quhZ3m0",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "dSR9LzCN-bRie35we.png",
+        "updated": "2026-12-13T01:02:05.6266598+03:00",
+        "country": {
+          "num": 56,
+          "id": "republic-of-the-congo",
+          "name": "Republic of the Congo",
+          "abbr2": "CG",
+          "abbr3": "CON"
+        },
+        "uid": "bb927b5d-806b-11f0-982a-3cecef730a49",
+        "id": "inter-club/6quhZ3m0",
+        "slug": "inter-club",
+        "name": "Inter Club"
+      },
+      {
+        "mappings": {},
+        "countryId": 161,
+        "uniqueId": "6RdIW1xk",
+        "shortName": null,
+        "abbreviation": "HOP",
+        "logoUrl": "ryFRDKg5-4ABPm27t.png",
+        "updated": "2026-10-10T17:29:35.3606034+03:00",
+        "country": {
+          "num": 161,
+          "id": "saint-vincent-and-the-grenadines",
+          "name": "Saint Vincent and the Grenadines",
+          "abbr2": "VC",
+          "abbr3": "SVG"
+        },
+        "uid": "f6674b7e-8710-11f0-982a-3cecef730a49",
+        "id": "hope-international/6RdIW1xk",
+        "slug": "hope-international",
+        "name": "Hope International"
+      },
+      {
+        "mappings": {},
+        "countryId": 139,
+        "uniqueId": "6sItXtDL",
+        "shortName": null,
+        "abbreviation": "WIN",
+        "logoUrl": "I1ZG5ZzS-r5bdQYYe.png",
+        "updated": "2026-10-04T23:39:23.5103191+03:00",
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "uid": "63d70741-45f9-11ef-b46b-86241d1037fe",
+        "id": "winterswijk/6sItXtDL",
+        "slug": "winterswijk",
+        "name": "Winterswijk"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12794"
+          ]
+        },
+        "countryId": 81,
+        "uniqueId": "6VRrMPgf",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "vD7YHqAr-nVWT3Qwm.png",
+        "updated": "2026-09-28T03:19:16.1726776+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "24c94dad-1dc5-11ee-b461-bf26d837e884",
+        "id": "inter-turkspor-kiel/6VRrMPgf",
+        "slug": "inter-turkspor-kiel",
+        "name": "Inter Turkspor Kiel"
+      },
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "84nFAXQB",
+        "shortName": null,
+        "abbreviation": "WIN",
+        "logoUrl": "zZEzg8g5-KdUnPRh5.png",
+        "updated": "2026-10-05T16:05:02.1780481+03:00",
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "aec69f59-0264-11ee-aee6-a0313308fc1d",
+        "id": "winterton-rangers/84nFAXQB",
+        "slug": "winterton-rangers",
+        "name": "Winterton"
+      },
+      {
+        "mappings": {},
+        "countryId": 19,
+        "uniqueId": "8GdStPJD",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "z5IIf2Br-hbvtU1Oq.png",
+        "updated": "2026-10-01T00:45:02.0659949+03:00",
+        "country": {
+          "num": 19,
+          "id": "andorra",
+          "name": "Andorra",
+          "abbr2": "ad",
+          "abbr3": "AND"
+        },
+        "uid": "5c4774a4-876a-11f0-982a-3cecef730a49",
+        "id": "inter-escaldes/8GdStPJD",
+        "slug": "inter-escaldes",
+        "name": "Inter Escaldes U19"
+      },
+      {
+        "mappings": {},
+        "countryId": 255,
+        "uniqueId": "8r1FnMIj",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "6Dfu98Ea-tGIJrt6j.png",
+        "updated": "2026-12-20T01:49:11.2778017+03:00",
+        "country": {
+          "num": 255,
+          "id": "martinique",
+          "name": "Martinique",
+          "abbr2": "MQ",
+          "abbr3": "MTQ"
+        },
+        "uid": "9a492a7e-804e-11f0-982a-3cecef730a49",
+        "id": "inter-de-sainte-anne/8r1FnMIj",
+        "slug": "inter-de-sainte-anne",
+        "name": "Inter de Sainte-Anne"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1146",
+            "23326"
+          ],
+          "pari": [
+            "735114"
+          ]
+        },
+        "countryId": 53,
+        "uniqueId": "8tIHbqDh",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "ANrC2alC-GGXLQEpI.png",
+        "updated": "2026-10-27T09:33:09.3772746+03:00",
+        "country": {
+          "num": 53,
+          "id": "colombia",
+          "name": "Colombia",
+          "abbr2": "co",
+          "abbr3": "COL"
+        },
+        "uid": "03280a04-021d-11ee-a159-d8cb8ac15be9",
+        "id": "inter-palmira/8tIHbqDh",
+        "slug": "inter-palmira",
+        "name": "Inter Palmira"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12250"
+          ]
+        },
+        "countryId": 82,
+        "uniqueId": "8W51a99F",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "QL85qI96-Qe0jFAlg.png",
+        "updated": "2026-12-18T21:07:02.633579+03:00",
+        "country": {
+          "num": 82,
+          "id": "ghana",
+          "name": "Ghana",
+          "abbr2": "gh",
+          "abbr3": "GHA"
+        },
+        "uid": "a5434d77-1dc5-11ee-b461-bf26d837e884",
+        "id": "international-allies/8W51a99F",
+        "slug": "international-allies",
+        "name": "Inter Allies"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10280"
+          ],
+          "pari": [
+            "554686"
+          ]
+        },
+        "countryId": 200,
+        "uniqueId": "8zXZPGTE",
+        "shortName": null,
+        "abbreviation": "MIA",
+        "logoUrl": "4QN1598k-fNpKsBo6.png",
+        "updated": "2026-10-10T02:31:49.7007327+03:00",
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "uid": "323b1146-1eb9-11ee-b461-bf26d837e884",
+        "id": "inter-miami/8zXZPGTE",
+        "slug": "inter-miami",
+        "name": "Inter Miami II"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "A5RwbQmH",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "ppd8jmyS-0vrnXUSo.png",
+        "updated": "2026-10-11T11:33:19.9247054+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "7f02f756-9957-11f1-983d-3cecef730a49",
+        "id": "internacional/A5RwbQmH",
+        "slug": "internacional",
+        "name": "Internacional U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "ALOi9ZBD",
+        "shortName": null,
+        "abbreviation": "HOP",
+        "logoUrl": "QyKJm0FG-SCKAMtsI.png",
+        "updated": "2026-10-03T03:01:03.8717164+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "24c91845-8089-11f0-982a-3cecef730a49",
+        "id": "hope-internacional/ALOi9ZBD",
+        "slug": "hope-internacional",
+        "name": "Hope Internacional U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "26154"
+          ],
+          "pari": [
+            "830407"
+          ]
+        },
+        "countryId": 70,
+        "uniqueId": "AsldQUtA",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "8pVblS86-bTElU5x4.png",
+        "updated": "2026-12-17T04:33:09.4287289+03:00",
+        "country": {
+          "num": 70,
+          "id": "el-salvador",
+          "name": "El Salvador",
+          "abbr2": "sv",
+          "abbr3": "SAL"
+        },
+        "uid": "7fa22ec6-7b09-11f0-982a-3cecef730a49",
+        "id": "inter-santa-tecla/AsldQUtA",
+        "slug": "inter-santa-tecla",
+        "name": "Inter Santa Tecla"
+      },
+      {
+        "mappings": {},
+        "countryId": 157,
+        "uniqueId": "AwdpO03p",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "UBxA0UwS-nkqD4Ahj.png",
+        "updated": "2026-10-18T09:45:40.1344886+03:00",
+        "country": {
+          "num": 157,
+          "id": "romania",
+          "name": "Romania",
+          "abbr2": "ro",
+          "abbr3": "ROU"
+        },
+        "uid": "c0e9dcc4-0a25-11ee-b462-879841420925",
+        "id": "inter-clinceni/AwdpO03p",
+        "slug": "inter-clinceni",
+        "name": "Inter Clinceni"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "20758"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "Ay9FF5FJ",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "rucjJDzS-SOrhHRfK.png",
+        "updated": "2026-12-18T07:04:43.8608098+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "73814a15-807c-11f0-982a-3cecef730a49",
+        "id": "inter-de-minas/Ay9FF5FJ",
+        "slug": "inter-de-minas",
+        "name": "Inter de Minas U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 198,
+        "uniqueId": "b7cbDxqJ",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "https://static.flashscore.com/res/image/data/QDC4LpGG-zsC187MF.png",
+        "updated": null,
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "uid": "5252d787-1db9-11ee-b461-bf26d837e884",
+        "id": "winterbourne/b7cbDxqJ",
+        "slug": "winterbourne",
+        "name": "Winterbourne"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "25224"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "bBFZNVEf",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "6FtwFaEa-pEteknvO.png",
+        "updated": "2026-09-30T13:32:57.5793868+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "69085c30-8089-11f0-982a-3cecef730a49",
+        "id": "internacional/bBFZNVEf",
+        "slug": "internacional",
+        "name": "Internacional 2"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "9573"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "bqmuLjx8",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "CMiOXOCa-S8tGctos.png",
+        "updated": "2026-10-08T22:04:50.5157575+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "67e8714d-025d-11ee-aee6-a0313308fc1d",
+        "id": "dux-internacional-de-madrid/bqmuLjx8",
+        "slug": "dux-internacional-de-madrid",
+        "name": "Internacional de Madrid"
+      },
+      {
+        "mappings": {},
+        "countryId": 100,
+        "uniqueId": "buy7G276",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "Ey96E6ne-4E1DHrVE.png",
+        "updated": "2026-10-09T13:24:49.7961015+03:00",
+        "country": {
+          "num": 100,
+          "id": "japan",
+          "name": "Japan",
+          "abbr2": "jp",
+          "abbr3": "JPN"
+        },
+        "uid": "d8230aff-0253-11ee-aee6-a0313308fc1d",
+        "id": "international-pacific-univesity/buy7G276",
+        "slug": "international-pacific-univesity",
+        "name": "International Pacific Univesity"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12721"
+          ],
+          "pari": [
+            "467894"
+          ]
+        },
+        "countryId": 182,
+        "uniqueId": "C6OyDDun",
+        "shortName": null,
+        "abbreviation": "WIN",
+        "logoUrl": "2HrVG9CN-jF5yTdXD.png",
+        "updated": "2026-11-29T21:22:15.2309807+03:00",
+        "country": {
+          "num": 182,
+          "id": "switzerland",
+          "name": "Switzerland",
+          "abbr2": "ch",
+          "abbr3": "SUI"
+        },
+        "uid": "80985d5c-1dd7-11ee-b461-bf26d837e884",
+        "id": "winterthur/C6OyDDun",
+        "slug": "winterthur",
+        "name": "Winterthur II"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "21530"
+          ],
+          "pari": [
+            "698813"
+          ]
+        },
+        "countryId": 133,
+        "uniqueId": "CvlMU4Xp",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "d8peQ6Wg-OpyYid9I.png",
+        "updated": "2026-09-28T00:34:52.7699287+03:00",
+        "country": {
+          "num": 133,
+          "id": "montenegro",
+          "name": "Montenegro",
+          "abbr2": "me",
+          "abbr3": "MNE"
+        },
+        "uid": "622154b4-19d5-11ee-b461-bf26d837e884",
+        "id": "internacional-podgorica/CvlMU4Xp",
+        "slug": "internacional-podgorica",
+        "name": "Internacional"
+      },
+      {
+        "mappings": {},
+        "countryId": 130,
+        "uniqueId": "dCpiKZ6t",
+        "shortName": null,
+        "abbreviation": "CSI",
+        "logoUrl": "pl5pBY9r-QudlM9rf.png",
+        "updated": "2026-10-15T11:08:17.0965361+03:00",
+        "country": {
+          "num": 130,
+          "id": "moldova",
+          "name": "Moldova",
+          "abbr2": "md",
+          "abbr3": "MDA"
+        },
+        "uid": "ba65f423-13cc-11f1-9833-3cecef730a49",
+        "id": "intersport-sanatauca/dCpiKZ6t",
+        "slug": "intersport-sanatauca",
+        "name": "Intersport Sanatauca"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "E5sCSH0k",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "raFWlKcM-KQsrnaMG.png",
+        "updated": "2026-10-15T08:28:12.1481256+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "4210bcaa-16b5-11f1-9833-3cecef730a49",
+        "id": "inter-de-franca/E5sCSH0k",
+        "slug": "inter-de-franca",
+        "name": "Inter de Franca W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "28168"
+          ],
+          "pari": [
+            "727243"
+          ]
+        },
+        "countryId": 143,
+        "uniqueId": "Eijh6dYJ",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "2TaK1ZT0-A59BTFZI.png",
+        "updated": "2026-12-15T01:39:28.9913848+03:00",
+        "country": {
+          "num": 143,
+          "id": "nigeria",
+          "name": "Nigeria",
+          "abbr2": "ng",
+          "abbr3": "NGA"
+        },
+        "uid": "f042bfd1-8066-11f0-982a-3cecef730a49",
+        "id": "inter-lagos/Eijh6dYJ",
+        "slug": "inter-lagos",
+        "name": "Inter Lagos"
+      },
+      {
+        "mappings": {},
+        "countryId": 171,
+        "uniqueId": "EkdUraAE",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "GhJ3Ehe5-S27FbC0t.png",
+        "updated": "2026-10-16T21:22:52.2734936+03:00",
+        "country": {
+          "num": 171,
+          "id": "slovakia",
+          "name": "Slovakia",
+          "abbr2": "sk",
+          "abbr3": "SVK"
+        },
+        "uid": "59a0bee0-160c-11f1-9833-3cecef730a49",
+        "id": "inter-bratislava/EkdUraAE",
+        "slug": "inter-bratislava",
+        "name": "Inter Bratislava B"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "16167"
+          ],
+          "pari": [
+            "422522"
+          ]
+        },
+        "countryId": 126,
+        "uniqueId": "ELL2F65t",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "bDr3q7Ca-6e7UEwBm.png",
+        "updated": "2026-10-02T04:50:55.1735532+03:00",
+        "country": {
+          "num": 126,
+          "id": "mauritania",
+          "name": "Mauritania",
+          "abbr2": "MR",
+          "abbr3": "MRT"
+        },
+        "uid": "ca15fa80-804e-11f0-982a-3cecef730a49",
+        "id": "inter-nouakchott/ELL2F65t",
+        "slug": "inter-nouakchott",
+        "name": "Inter Nouakchott"
+      },
+      {
+        "mappings": {},
+        "countryId": 218,
+        "uniqueId": "ERnQbYHg",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "Uu5yRcZg-QJ037q9o.png",
+        "updated": "2026-10-03T20:09:54.0855696+03:00",
+        "country": {
+          "num": 218,
+          "id": "taiwan",
+          "name": "Taiwan",
+          "abbr2": "TW",
+          "abbr3": "TPE"
+        },
+        "uid": "c36ef583-814d-11f0-982a-3cecef730a49",
+        "id": "inter-taoyuan/ERnQbYHg",
+        "slug": "inter-taoyuan",
+        "name": "Inter Taoyuan"
+      },
+      {
+        "mappings": {},
+        "countryId": 176,
+        "uniqueId": "EwJ7aStn",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "fq0bvrwS-WQWbFgg1.png",
+        "updated": "2026-09-30T16:06:57.5202568+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "a891789c-9324-11f0-982a-3cecef730a49",
+        "id": "inter-de-valdemoro/EwJ7aStn",
+        "slug": "inter-de-valdemoro",
+        "name": "Inter de Valdemoro"
+      },
+      {
+        "mappings": {},
+        "countryId": 66,
+        "uniqueId": "EXhq7L7S",
+        "shortName": null,
+        "abbreviation": "FC",
+        "logoUrl": "SOYBm7hl-dSdBiwoB.png",
+        "updated": "2026-10-16T16:57:57.3560478+03:00",
+        "country": {
+          "num": 66,
+          "id": "dominican-republic",
+          "name": "Dominican Republic",
+          "abbr2": "DO",
+          "abbr3": "DOM"
+        },
+        "uid": "065309c7-1437-11f1-9833-3cecef730a49",
+        "id": "inter-rd/EXhq7L7S",
+        "slug": "inter-rd",
+        "name": "Inter"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "25179",
+            "9760"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "fcBkSSWa",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "WYAZz3yB-rXhURfUR.png",
+        "updated": "2026-10-02T08:58:00.3067993+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "143a9f00-0229-11ee-a159-d8cb8ac15be9",
+        "id": "inter-sevilla/fcBkSSWa",
+        "slug": "inter-sevilla",
+        "name": "Inter Sevilla"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "26845"
+          ]
+        },
+        "countryId": 157,
+        "uniqueId": "fFNhA6Da",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "OKH4ziXH-IwaK7dcf.png",
+        "updated": "2026-12-12T12:32:51.9589217+03:00",
+        "country": {
+          "num": 157,
+          "id": "romania",
+          "name": "Romania",
+          "abbr2": "ro",
+          "abbr3": "ROU"
+        },
+        "uid": "6d36ba6b-7e81-11f0-982a-3cecef730a49",
+        "id": "inter-sibiu/fFNhA6Da",
+        "slug": "inter-sibiu",
+        "name": "Inter Sibiu"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "3826"
+          ],
+          "pari": [
+            "497675"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "fHiUlG3I",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "ttKXyuT0-ljo0gt4o.png",
+        "updated": "2026-12-14T01:56:26.544554+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "b273bb95-021c-11ee-a159-d8cb8ac15be9",
+        "id": "internacional/fHiUlG3I",
+        "slug": "internacional",
+        "name": "Internacional W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "15727"
+          ],
+          "pari": [
+            "869801"
+          ]
+        },
+        "countryId": 53,
+        "uniqueId": "fmMHrWmJ",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "2TDb28Pq-rLzS8sxI.png",
+        "updated": "2026-10-19T06:40:09.4221134+03:00",
+        "country": {
+          "num": 53,
+          "id": "colombia",
+          "name": "Colombia",
+          "abbr2": "co",
+          "abbr3": "COL"
+        },
+        "uid": "90c490e6-1eb8-11ee-b461-bf26d837e884",
+        "id": "inter-bogota/fmMHrWmJ",
+        "slug": "inter-bogota",
+        "name": "Inter Bogotá W"
+      },
+      {
+        "mappings": {},
+        "countryId": 89,
+        "uniqueId": "fsq0aC6s",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "YBNYGEDa-hE6BPRI3.png",
+        "updated": "2026-10-16T13:01:53.7624949+03:00",
+        "country": {
+          "num": 89,
+          "id": "haiti",
+          "name": "Haiti",
+          "abbr2": "HT",
+          "abbr3": "HAI"
+        },
+        "uid": "699b5d1a-1487-11f1-9833-3cecef730a49",
+        "id": "inter-de-grand-goave/fsq0aC6s",
+        "slug": "inter-de-grand-goave",
+        "name": "Inter de Grand-Goave"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "28122"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "G6XJ7cDL",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "IgO7K1ZA-Qmtm30D7.png",
+        "updated": "2026-12-20T03:08:11.5503559+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "c83ce2d3-8ec0-11f1-9839-3cecef730a49",
+        "id": "internacional-huesca/G6XJ7cDL",
+        "slug": "internacional-huesca",
+        "name": "Internacional Huesca"
+      },
+      {
+        "mappings": {},
+        "countryId": 100,
+        "uniqueId": "GUzDQmS0",
+        "shortName": null,
+        "abbreviation": "TOK",
+        "logoUrl": "YJzn1IU0-zBmk5Rhb.png",
+        "updated": "2026-10-17T07:25:37.0364363+03:00",
+        "country": {
+          "num": 100,
+          "id": "japan",
+          "name": "Japan",
+          "abbr2": "jp",
+          "abbr3": "JPN"
+        },
+        "uid": "d290ae05-1dca-11ee-b461-bf26d837e884",
+        "id": "tokyo-international-university/GUzDQmS0",
+        "slug": "tokyo-international-university",
+        "name": "Tokyo International University"
+      },
+      {
+        "mappings": {},
+        "countryId": 130,
+        "uniqueId": "hz3iHUWL",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "0ASRXKfM-fBhvPlaa.png",
+        "updated": "2026-10-06T01:51:23.0640377+03:00",
+        "country": {
+          "num": 130,
+          "id": "moldova",
+          "name": "Moldova",
+          "abbr2": "md",
+          "abbr3": "MDA"
+        },
+        "uid": "391e2f1f-8189-11f0-982a-3cecef730a49",
+        "id": "inter-soroca/hz3iHUWL",
+        "slug": "inter-soroca",
+        "name": "Inter Soroca"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10051"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "I1OH1uf2",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "Gr6UVPA6-2qdiXwNG.png",
+        "updated": "2026-10-23T01:31:21.7427198+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "a9fbd5fd-1db2-11ee-b461-bf26d837e884",
+        "id": "inter-santa-maria/I1OH1uf2",
+        "slug": "inter-santa-maria",
+        "name": "Inter Santa Maria"
+      },
+      {
+        "mappings": {},
+        "countryId": 182,
+        "uniqueId": "I3XQ6iv3",
+        "shortName": "Winterthur W",
+        "abbreviation": "WIN",
+        "logoUrl": "8EEEMPRq-dj5fMW6b.png",
+        "updated": "2026-10-27T09:34:42.1115393+03:00",
+        "country": {
+          "num": 182,
+          "id": "switzerland",
+          "name": "Switzerland",
+          "abbr2": "ch",
+          "abbr3": "SUI"
+        },
+        "uid": "6845f4ff-d19a-11f1-983d-3cecef730a49",
+        "id": "winterthur/I3XQ6iv3",
+        "slug": "winterthur",
+        "name": "Winterthur W"
+      },
+      {
+        "mappings": {},
+        "countryId": 98,
+        "uniqueId": "I9aN0qND",
+        "shortName": null,
+        "abbreviation": "HIN",
+        "logoUrl": "K0FL9uEa-hGJ86d48.png",
+        "updated": "2026-10-18T13:13:04.4707972+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "2f72dfc6-14dd-11f1-9833-3cecef730a49",
+        "id": "hinterreggio-calcio/I9aN0qND",
+        "slug": "hinterreggio-calcio",
+        "name": "HinterReggio"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12585"
+          ],
+          "pari": [
+            "460592"
+          ]
+        },
+        "countryId": 181,
+        "uniqueId": "IJOgMVV3",
+        "shortName": null,
+        "abbreviation": "STO",
+        "logoUrl": "SUHDqLQq-4QN1alfP.png",
+        "updated": "2026-11-11T00:28:05.2125642+03:00",
+        "country": {
+          "num": 181,
+          "id": "sweden",
+          "name": "Sweden",
+          "abbr2": "se",
+          "abbr3": "SWE"
+        },
+        "uid": "2bd6d3ce-0214-11ee-a159-d8cb8ac15be9",
+        "id": "fc-stockholm-internazionale/IJOgMVV3",
+        "slug": "fc-stockholm-internazionale",
+        "name": "Stockholm Internazionale"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "18429",
+            "22940"
+          ],
+          "pari": [
+            "737925"
+          ]
+        },
+        "countryId": 53,
+        "uniqueId": "IqOwC2N8",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "WvMwkqUH-bLCJbBOc.png",
+        "updated": "2026-10-19T06:40:09.4201037+03:00",
+        "country": {
+          "num": 53,
+          "id": "colombia",
+          "name": "Colombia",
+          "abbr2": "co",
+          "abbr3": "COL"
+        },
+        "uid": "90c490e8-1eb8-11ee-b461-bf26d837e884",
+        "id": "inter-palmira/IqOwC2N8",
+        "slug": "inter-palmira",
+        "name": "Inter Palmira W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7844"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "ITqbC964",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "AsQ78MWH-OK1qIdz8.png",
+        "updated": "2026-11-11T06:46:10.5377708+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "ddb4e156-0958-11ee-b462-879841420925",
+        "id": "inter-de-lages/ITqbC964",
+        "slug": "inter-de-lages",
+        "name": "Inter de Lages"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "505"
+          ],
+          "pari": [
+            "471012"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "Iw7eKK25",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "fLNbBiQq-O8c8nWOb.png",
+        "updated": "2026-12-19T05:56:08.8230365+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "09ac10c9-021d-11ee-a159-d8cb8ac15be9",
+        "id": "inter/Iw7eKK25",
+        "slug": "inter",
+        "name": "Inter"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "4920"
+          ]
+        },
+        "countryId": 20,
+        "uniqueId": "j3jel3sN",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "CKGpnDQq-UJPxlm8p.png",
+        "updated": "2026-12-17T02:12:09.6448805+03:00",
+        "country": {
+          "num": 20,
+          "id": "angola",
+          "name": "Angola",
+          "abbr2": "ao",
+          "abbr3": "ANG"
+        },
+        "uid": "30c45ff7-0225-11ee-a159-d8cb8ac15be9",
+        "id": "interclube/j3jel3sN",
+        "slug": "interclube",
+        "name": "Interclube"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "22836"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "j7R6p6Th",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "jLvpzFFG-GzKVojsH.png",
+        "updated": "2026-10-05T18:31:30.0691985+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "b16fdf77-812a-11f0-982a-3cecef730a49",
+        "id": "inter-de-bebedouro/j7R6p6Th",
+        "slug": "inter-de-bebedouro",
+        "name": "Inter de Bebedouro U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 51,
+        "uniqueId": "jsLLyw3s",
+        "shortName": null,
+        "abbreviation": "QUI",
+        "logoUrl": "pbjvyNEa-0xoyZPmE.png",
+        "updated": "2026-10-07T07:36:25.3941616+03:00",
+        "country": {
+          "num": 51,
+          "id": "chile",
+          "name": "Chile",
+          "abbr2": "cl",
+          "abbr3": "CHI"
+        },
+        "uid": "bec7eb6f-022e-11ee-a159-d8cb8ac15be9",
+        "id": "quintero-unido/jsLLyw3s",
+        "slug": "quintero-unido",
+        "name": "Quintero Unido"
+      },
+      {
+        "mappings": {},
+        "countryId": 24,
+        "uniqueId": "juFkqBos",
+        "shortName": null,
+        "abbreviation": "SAL",
+        "logoUrl": "IJEvtFg5-t2ovsp9g.png",
+        "updated": "2026-10-10T01:27:33.6549355+03:00",
+        "country": {
+          "num": 24,
+          "id": "australia",
+          "name": "Australia",
+          "abbr2": "au",
+          "abbr3": "AUS"
+        },
+        "uid": "ce511856-870e-11f0-982a-3cecef730a49",
+        "id": "salisbury-inter/juFkqBos",
+        "slug": "salisbury-inter",
+        "name": "Salisbury Inter W"
+      },
+      {
+        "mappings": {},
+        "countryId": 157,
+        "uniqueId": "K0ZXdQEU",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "IgO7K1ZA-Qmtm30D7.png",
+        "updated": "2026-10-17T22:36:06.7852872+03:00",
+        "country": {
+          "num": 157,
+          "id": "romania",
+          "name": "Romania",
+          "abbr2": "ro",
+          "abbr3": "ROU"
+        },
+        "uid": "c3a1a2c3-22e2-11f1-9833-3cecef730a49",
+        "id": "inter-olt/K0ZXdQEU",
+        "slug": "inter-olt",
+        "name": "Inter Olt"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "22595"
+          ],
+          "pari": [
+            "718253"
+          ]
+        },
+        "countryId": 93,
+        "uniqueId": "K2ADKy2f",
+        "shortName": null,
+        "abbreviation": "KAS",
+        "logoUrl": "SnmlTEPq-zcWylGn4.png",
+        "updated": "2026-12-17T02:29:44.2734305+03:00",
+        "country": {
+          "num": 93,
+          "id": "india",
+          "name": "India",
+          "abbr2": "in",
+          "abbr3": "IND"
+        },
+        "uid": "e0c34da6-64e2-11ee-b463-fa4ef3f87b5d",
+        "id": "inter-kashi/K2ADKy2f",
+        "slug": "inter-kashi",
+        "name": "Inter Kashi"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12962"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "KfH6VBlg",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "YTzLtyRq-ITXtcCo1.png",
+        "updated": "2026-12-18T01:07:08.3158769+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "b7eb7d08-1db3-11ee-b461-bf26d837e884",
+        "id": "internacional/KfH6VBlg",
+        "slug": "internacional",
+        "name": "Internacional U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1134"
+          ]
+        },
+        "countryId": 53,
+        "uniqueId": "KK2QOIY7",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "WWZlhzXH-nouesssi.png",
+        "updated": "2026-11-20T14:30:48.643159+03:00",
+        "country": {
+          "num": 53,
+          "id": "colombia",
+          "name": "Colombia",
+          "abbr2": "co",
+          "abbr3": "COL"
+        },
+        "uid": "69b2b08b-0214-11ee-a159-d8cb8ac15be9",
+        "id": "inter-bogota/KK2QOIY7",
+        "slug": "inter-bogota",
+        "name": "Inter Bogotá"
+      },
+      {
+        "mappings": {},
+        "countryId": 181,
+        "uniqueId": "KUFlJmAr",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "zZ0ficWg-fu2Gr5hq.png",
+        "updated": "2026-10-16T17:30:52.8161665+03:00",
+        "country": {
+          "num": 181,
+          "id": "sweden",
+          "name": "Sweden",
+          "abbr2": "se",
+          "abbr3": "SWE"
+        },
+        "uid": "2a3cf24a-1dd7-11ee-b461-bf26d837e884",
+        "id": "inter-stockholm/KUFlJmAr",
+        "slug": "inter-stockholm",
+        "name": "Inter Stockholm"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "18518"
+          ]
+        },
+        "countryId": 76,
+        "uniqueId": "l0MGhMjn",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "rcxIia86-fqrXZDnK.png",
+        "updated": "2026-10-20T21:38:38.2657405+03:00",
+        "country": {
+          "num": 76,
+          "id": "finland",
+          "name": "Finland",
+          "abbr2": "fi",
+          "abbr3": "FIN"
+        },
+        "uid": "ef40dc75-0222-11ee-a159-d8cb8ac15be9",
+        "id": "fc-inter-turku/l0MGhMjn",
+        "slug": "fc-inter-turku",
+        "name": "Inter Turku 2"
+      },
+      {
+        "mappings": {},
+        "countryId": 81,
+        "uniqueId": "l6DoFYiN",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "x0LTWjCr-ned8wU3S.png",
+        "updated": "2026-02-28T07:47:46.7053652+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "9fe2c68c-1460-11f1-9833-3cecef730a49",
+        "id": "oberwinter/l6DoFYiN",
+        "slug": "oberwinter",
+        "name": "Oberwinter"
+      },
+      {
+        "mappings": {},
+        "countryId": 79,
+        "uniqueId": "l6Hlc4F2",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "0dzaLmEa-WS7RUCJt.png",
+        "updated": "2026-10-18T11:29:35.9090414+03:00",
+        "country": {
+          "num": 79,
+          "id": "gambia",
+          "name": "Gambia",
+          "abbr2": "GM",
+          "abbr3": "GAM"
+        },
+        "uid": "21fcbce7-139a-11f1-9833-3cecef730a49",
+        "id": "interior/l6Hlc4F2",
+        "slug": "interior",
+        "name": "Interior"
+      },
+      {
+        "mappings": {},
+        "countryId": 164,
+        "uniqueId": "lGNywC00",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "rBcFbvRq-UZ9Grf2e.png",
+        "updated": "2025-09-11T15:33:08.4320679+03:00",
+        "country": {
+          "num": 164,
+          "id": "sao-tome-and-principe",
+          "name": "São Tomé and Príncipe",
+          "abbr2": "st",
+          "abbr3": "STP"
+        },
+        "uid": "7b62a485-806e-11f0-982a-3cecef730a49",
+        "id": "inter-bom-bom/lGNywC00",
+        "slug": "inter-bom-bom",
+        "name": "Inter Bom-Bom"
+      },
+      {
+        "mappings": {},
+        "countryId": 139,
+        "uniqueId": "lGrg0gXG",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "rTAmw4g5-2uxa1CwG.png",
+        "updated": "2026-02-28T23:55:35.7738548+03:00",
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "uid": "d1185039-14e7-11f1-9833-3cecef730a49",
+        "id": "internos/lGrg0gXG",
+        "slug": "internos",
+        "name": "Internos"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "6800"
+          ]
+        },
+        "countryId": 158,
+        "uniqueId": "lhjgcU2O",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "As3GDLHG-QgmbSS2m.png",
+        "updated": "2026-10-11T05:55:22.8562896+03:00",
+        "country": {
+          "num": 158,
+          "id": "russia",
+          "name": "Russia",
+          "abbr2": "ru",
+          "abbr3": "RUS"
+        },
+        "uid": "50ba602b-0269-11ee-aee6-a0313308fc1d",
+        "id": "inter-cherkessk/lhjgcU2O",
+        "slug": "inter-cherkessk",
+        "name": "Inter Cherkessk"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10966"
+          ],
+          "pari": [
+            "454586"
+          ]
+        },
+        "countryId": 179,
+        "uniqueId": "lO4qHnak",
+        "shortName": null,
+        "abbreviation": "MOE",
+        "logoUrl": "INCRiqQq-fFpDb1SH.png",
+        "updated": "2026-12-16T13:47:02.0404474+03:00",
+        "country": {
+          "num": 179,
+          "id": "suriname",
+          "name": "Suriname",
+          "abbr2": "SR",
+          "abbr3": "SUR"
+        },
+        "uid": "f66e2164-49a8-11ee-b462-f7d33c9444ce",
+        "id": "inter-moengotapoe/lO4qHnak",
+        "slug": "inter-moengotapoe",
+        "name": "Inter Moengotapoe"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "lpRdhyd5",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "MLveZP5k-j9OvBxHn.png",
+        "updated": "2026-10-05T05:44:14.7256453+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "01cbb9db-19f9-11f1-9833-3cecef730a49",
+        "id": "inter-santa-maria/lpRdhyd5",
+        "slug": "inter-santa-maria",
+        "name": "Inter Santa Maria U20"
+      },
+      {
+        "mappings": {},
+        "countryId": 157,
+        "uniqueId": "lYDVhsgR",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "0Gblbggl-nwiBmXp2.png",
+        "updated": "2026-10-17T07:22:58.6428119+03:00",
+        "country": {
+          "num": 157,
+          "id": "romania",
+          "name": "Romania",
+          "abbr2": "ro",
+          "abbr3": "ROU"
+        },
+        "uid": "badc0dd6-0a25-11ee-b462-879841420925",
+        "id": "inter-dorohoi/lYDVhsgR",
+        "slug": "inter-dorohoi",
+        "name": "Inter Dorohoi"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "2623"
+          ],
+          "pari": [
+            "871213"
+          ]
+        },
+        "countryId": 47,
+        "uniqueId": "lzoqHf7F",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "IidpSfUH-EXlX9pp1.png",
+        "updated": "2026-10-28T05:53:21.0938695+03:00",
+        "country": {
+          "num": 47,
+          "id": "canada",
+          "name": "Canada",
+          "abbr2": "ca",
+          "abbr3": "CAN"
+        },
+        "uid": "358322d8-0217-11ee-a159-d8cb8ac15be9",
+        "id": "inter-toronto/lzoqHf7F",
+        "slug": "inter-toronto",
+        "name": "Inter Toronto"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1201"
+          ],
+          "pari": [
+            "429625"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "M50amPSA",
+        "shortName": null,
+        "abbreviation": "IDL",
+        "logoUrl": "06M0MBWH-Wf6mEDzH.png",
+        "updated": "2026-12-06T14:30:34.9469307+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "43d6703a-021a-11ee-a159-d8cb8ac15be9",
+        "id": "internacional-de-limeira/M50amPSA",
+        "slug": "internacional-de-limeira",
+        "name": "Inter de Limeira"
+      },
+      {
+        "mappings": {},
+        "countryId": 157,
+        "uniqueId": "MaThk30r",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "Qadw9ZZA-4KAyreGE.png",
+        "updated": "2026-10-15T02:59:48.6964207+03:00",
+        "country": {
+          "num": 157,
+          "id": "romania",
+          "name": "Romania",
+          "abbr2": "ro",
+          "abbr3": "ROU"
+        },
+        "uid": "d5948353-0a28-11ee-b462-879841420925",
+        "id": "international-balesti/MaThk30r",
+        "slug": "international-balesti",
+        "name": "International Balesti"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12180"
+          ],
+          "pari": [
+            "418824"
+          ]
+        },
+        "countryId": 44,
+        "uniqueId": "MNOXupIc",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "fHKvMy8k-bBkwe4NP.png",
+        "updated": "2026-12-20T03:07:32.8795958+03:00",
+        "country": {
+          "num": 44,
+          "id": "burundi",
+          "name": "Burundi",
+          "abbr2": "BI",
+          "abbr3": "BUR"
+        },
+        "uid": "d97dfd1b-807e-11f0-982a-3cecef730a49",
+        "id": "inter-star/MNOXupIc",
+        "slug": "inter-star",
+        "name": "Inter Star"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8160"
+          ],
+          "pari": [
+            "409538"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "MPdmNGmn",
+        "shortName": null,
+        "abbreviation": "CFI",
+        "logoUrl": "EZaG3686-IyYA45Kl.png",
+        "updated": "2026-12-13T01:19:36.7566841+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "ddcb33fd-023d-11ee-aee6-a0313308fc1d",
+        "id": "cf-intercity/MPdmNGmn",
+        "slug": "cf-intercity",
+        "name": "CF Intercity"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "12795"
+          ]
+        },
+        "countryId": 81,
+        "uniqueId": "nJd7vP57",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "vNNRI4dM-nZMCDQhI.png",
+        "updated": "2026-10-09T04:59:56.9009977+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "fe46f0a9-8746-11f0-982a-3cecef730a49",
+        "id": "inter-leipzig/nJd7vP57",
+        "slug": "inter-leipzig",
+        "name": "Inter Leipzig"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "23576"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "nJMA1mLp",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "OzIpAnVH-29L6AV87.png",
+        "updated": "2026-12-16T10:04:38.710156+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "efd7042f-8087-11f0-982a-3cecef730a49",
+        "id": "inter-de-bebedouro/nJMA1mLp",
+        "slug": "inter-de-bebedouro",
+        "name": "Inter de Bebedouro"
+      },
+      {
+        "mappings": {},
+        "countryId": 182,
+        "uniqueId": "nkjW2lUF",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "team",
+        "updated": "2026-10-04T10:05:28.3726533+03:00",
+        "country": {
+          "num": 182,
+          "id": "switzerland",
+          "name": "Switzerland",
+          "abbr2": "ch",
+          "abbr3": "SUI"
+        },
+        "uid": "298f3298-7564-11f1-9839-3cecef730a49",
+        "id": "fc-interlaken/nkjW2lUF",
+        "slug": "fc-interlaken",
+        "name": "Interlaken"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "13014"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "nRKeihLN",
+        "shortName": null,
+        "abbreviation": "IDL",
+        "logoUrl": "MsnR09T0-h47qFgLA.png",
+        "updated": "2026-10-22T06:09:05.3291208+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "7fca8144-807c-11f0-982a-3cecef730a49",
+        "id": "internacional-de-limeira/nRKeihLN",
+        "slug": "internacional-de-limeira",
+        "name": "Inter de Limeira U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "9206"
+          ]
+        },
+        "countryId": 76,
+        "uniqueId": "nsuujxKF",
+        "shortName": null,
+        "abbreviation": "LEG",
+        "logoUrl": "nRRI8N9r-MHlDlNqI.png",
+        "updated": "2026-10-15T09:49:52.8066666+03:00",
+        "country": {
+          "num": 76,
+          "id": "finland",
+          "name": "Finland",
+          "abbr2": "fi",
+          "abbr3": "FIN"
+        },
+        "uid": "8cb14e2b-1dc0-11ee-b461-bf26d837e884",
+        "id": "legirus-inter/nsuujxKF",
+        "slug": "legirus-inter",
+        "name": "Legirus Inter"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "nuFKrfEs",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "WOTtRgWH-KSjDcqFI.png",
+        "updated": "2026-12-10T14:31:56.1331766+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "c4bdfb2b-807c-11f0-982a-3cecef730a49",
+        "id": "internacional/nuFKrfEs",
+        "slug": "internacional",
+        "name": "Internacional U20 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 200,
+        "uniqueId": "nug4u5XS",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "8dRDrKEG-6uZlEwZR.png",
+        "updated": "2026-10-03T00:56:17.3333884+03:00",
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "uid": "aa624d1e-0231-11ee-a159-d8cb8ac15be9",
+        "id": "international-san-francisco/nug4u5XS",
+        "slug": "international-san-francisco",
+        "name": "International SF"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "17598"
+          ],
+          "pari": [
+            "492763"
+          ]
+        },
+        "countryId": 176,
+        "uniqueId": "O4zZALz4",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "fJf244kC-QH7GPWdQ.png",
+        "updated": "2026-12-20T03:08:42.1889853+03:00",
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "uid": "22fd15b3-1dd6-11ee-b461-bf26d837e884",
+        "id": "inter-ibiza/O4zZALz4",
+        "slug": "inter-ibiza",
+        "name": "Inter Ibiza"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "24483"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "Od30wFVl",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "jkqGczU0-dQecUsVf.png",
+        "updated": "2026-12-16T19:14:34.4043613+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "17df9490-8089-11f0-982a-3cecef730a49",
+        "id": "internacional/Od30wFVl",
+        "slug": "internacional",
+        "name": "Internacional U17"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "23323"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "OlWAdnam",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "Cl4dh4f5-Eeg3Or2m.png",
+        "updated": "2026-10-05T15:30:49.1140197+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "fd451b46-80e4-11f0-982a-3cecef730a49",
+        "id": "inter-de-lages/OlWAdnam",
+        "slug": "inter-de-lages",
+        "name": "Inter de Lages U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "20795"
+          ],
+          "pari": [
+            "446161"
+          ]
+        },
+        "countryId": 24,
+        "uniqueId": "OW9O6d1j",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "Sz7djXoe-bNep5M6n.png",
+        "updated": "2026-12-12T18:20:10.8407738+03:00",
+        "country": {
+          "num": 24,
+          "id": "australia",
+          "name": "Australia",
+          "abbr2": "au",
+          "abbr3": "AUS"
+        },
+        "uid": "1493d6ba-19d4-11ee-b461-bf26d837e884",
+        "id": "inter-lions/OW9O6d1j",
+        "slug": "inter-lions",
+        "name": "Inter Lions"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "plLnwCgi",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "G8ZHeYfM-lQBVyXXJ.png",
+        "updated": "2026-10-05T06:58:38.4216454+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "4b1e3e4e-8199-11f0-982a-3cecef730a49",
+        "id": "internacional-pb/plLnwCgi",
+        "slug": "internacional-pb",
+        "name": "Internacional PB"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "24825"
+          ]
+        },
+        "countryId": 39,
+        "uniqueId": "Q1rCX3tf",
+        "shortName": null,
+        "abbreviation": "HOP",
+        "logoUrl": "f9LIlaCN-Gd9LxElD.png",
+        "updated": "2026-10-05T12:02:51.5796568+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "7c952c30-8087-11f0-982a-3cecef730a49",
+        "id": "hope-internacional/Q1rCX3tf",
+        "slug": "hope-internacional",
+        "name": "Hope Internacional"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "23382",
+            "2603"
+          ]
+        },
+        "countryId": 157,
+        "uniqueId": "Q7PNEIgJ",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "dSn0U3Sq-MVmofM5p.png",
+        "updated": "2026-12-12T12:32:54.5306668+03:00",
+        "country": {
+          "num": 157,
+          "id": "romania",
+          "name": "Romania",
+          "abbr2": "ro",
+          "abbr3": "ROU"
+        },
+        "uid": "a9b11ce7-0254-11ee-aee6-a0313308fc1d",
+        "id": "lps-hd-clinceni/Q7PNEIgJ",
+        "slug": "lps-hd-clinceni",
+        "name": "Inter Ilfov"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1164"
+          ],
+          "pari": [
+            "422899"
+          ]
+        },
+        "countryId": 76,
+        "uniqueId": "QwkNUoNH",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "Chr0TR76-xpBmN8u1.png",
+        "updated": "2026-12-16T08:03:04.8773228+03:00",
+        "country": {
+          "num": 76,
+          "id": "finland",
+          "name": "Finland",
+          "abbr2": "fi",
+          "abbr3": "FIN"
+        },
+        "uid": "4e381812-0218-11ee-a159-d8cb8ac15be9",
+        "id": "inter-turku/QwkNUoNH",
+        "slug": "inter-turku",
+        "name": "Inter Turku"
+      },
+      {
+        "mappings": {},
+        "countryId": 186,
+        "uniqueId": "QywlfbgG",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "dK8GCoe5-jJuOOq9U.png",
+        "updated": "2026-10-04T22:57:44.0911943+03:00",
+        "country": {
+          "num": 186,
+          "id": "thailand",
+          "name": "Thailand",
+          "abbr2": "th",
+          "abbr3": "THA"
+        },
+        "uid": "f4494b47-8a20-11ee-b464-a9cd825cdce7",
+        "id": "inter-bangkok/QywlfbgG",
+        "slug": "inter-bangkok",
+        "name": "Inter Bangkok"
+      },
+      {
+        "mappings": {},
+        "countryId": 39,
+        "uniqueId": "r10NivSr",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "S0mB3WwS-2J4d76Kq.png",
+        "updated": "2026-10-03T00:49:10.6833595+03:00",
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "uid": "cb825e83-80af-11f0-982a-3cecef730a49",
+        "id": "internacional/r10NivSr",
+        "slug": "internacional",
+        "name": "Internacional U18"
+      },
+      {
+        "mappings": {},
+        "countryId": 182,
+        "uniqueId": "r5j6wDFP",
+        "shortName": null,
+        "abbreviation": "ING",
+        "logoUrl": "KKMUpFf5-Od1bf0gp.png",
+        "updated": "2026-10-15T15:49:54.4752688+03:00",
+        "country": {
+          "num": 182,
+          "id": "switzerland",
+          "name": "Switzerland",
+          "abbr2": "ch",
+          "abbr3": "SUI"
+        },
+        "uid": "b50e254c-0a33-11ee-b462-879841420925",
+        "id": "interstar-geneve/r5j6wDFP",
+        "slug": "interstar-geneve",
+        "name": "Interstar Geneve"
+      },
+      {
+        "mappings": {},
+        "countryId": 53,
+        "uniqueId": "rLAqypjp",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "82xUWAe5-bLCJbBOc.png",
+        "updated": "2026-10-16T06:05:54.6802215+03:00",
+        "country": {
+          "num": 53,
+          "id": "colombia",
+          "name": "Colombia",
+          "abbr2": "co",
+          "abbr3": "COL"
+        },
+        "uid": "d943f554-1550-11f1-9833-3cecef730a49",
+        "id": "inter-palmira/rLAqypjp",
+        "slug": "inter-palmira",
+        "name": "Inter Palmira U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "26355"
+          ],
+          "pari": [
+            "835148"
+          ]
+        },
+        "countryId": 98,
+        "uniqueId": "rqn271Ga",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "fLNbBiQq-O8c8nWOb.png",
+        "updated": "2026-12-13T03:57:56.0812587+03:00",
+        "country": {
+          "num": 98,
+          "id": "italy",
+          "name": "Italy",
+          "abbr2": "it",
+          "abbr3": "ITA"
+        },
+        "uid": "86ea0f26-6a4e-11f0-982a-3cecef730a49",
+        "id": "inter/rqn271Ga",
+        "slug": "inter",
+        "name": "Inter U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 91,
+        "uniqueId": "rs97Uuad",
+        "shortName": null,
+        "abbreviation": "INT",
+        "logoUrl": "t2ZUZhe5-U5AzrZOO.png",
+        "updated": "2026-10-05T13:28:25.3909294+03:00",
+        "country": {
+          "num": 91,
+          "id": "hungary",
+          "name": "Hungary",
+          "abbr2": "hu",
+          "abbr3": "HUN"
+        },
+        "uid": "3ac5fbca-8140-11f0-982a-3cecef730a49",
+        "id": "inter-04/rs97Uuad",
+        "slug": "inter-04",
+        "name": "Inter 04"
+      }
+    ],
+    "traceId": "00-9d1e1abe52eef9de9f3d9c451851dd57-03f5f1194f22691e-02"
+  }
+}

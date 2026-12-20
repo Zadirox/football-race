@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Matheus+Nunes&limit=50",
+    "fetchedAt": "2026-12-20T01:20:42.463Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "bXbvxFWS",
+        "slug": "matheus-nunes",
+        "name": "Matheus Nunes",
+        "shortName": "Nunes M.",
+        "countryId": 155,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:38:24.7177133+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:06.7625433+03:00",
+        "currentMarketValue": "€48.9m",
+        "birthdate": "1998-08-27",
+        "photoUrl": "CGE5X4Wg-KMBB47a9.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-24T02:37:06.7625433+03:00"
+      },
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "KC5IHolc",
+        "slug": "matheus-nunes",
+        "name": "Matheus Nunes",
+        "shortName": "Matheus Nunes",
+        "countryId": 39,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:48:50.361149+03:00",
+        "lastUpdateAt": "2026-10-27T20:43:34.451492+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-05-05",
+        "photoUrl": "UF3qOccM-l6XS3ctD.png",
+        "contractExpires": "2027-03-31",
+        "gender": 1,
+        "currentTeamId": "lW2Ya3Lu",
+        "profileUpdatedAt": "2026-10-27T20:43:34.451492+03:00"
+      },
+      {
+        "country": {
+          "num": 39,
+          "id": "brazil",
+          "name": "Brazil",
+          "abbr2": "br",
+          "abbr3": "BRA"
+        },
+        "id": "Sz27wAym",
+        "slug": "nunes-matheus",
+        "name": "Matheus Nunes Oliveira",
+        "shortName": "Nunes Oliveira M.",
+        "countryId": 39,
+        "role": "Defender",
+        "createdAt": "2026-09-29T13:06:41.0010308+03:00",
+        "lastUpdateAt": "2026-09-29T13:12:53.2607886+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2000-01-19",
+        "photoUrl": "zcjLTrzB-I7OHtzJD.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "G8jhxPQj",
+        "profileUpdatedAt": "2026-09-29T13:12:53.2607886+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b05fff7054a37da95cab0604d0701a8c-220518d0161035d3-02"
+  }
+}

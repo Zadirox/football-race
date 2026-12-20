@@ -1,0 +1,110 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Brighton",
+    "fetchedAt": "2026-12-20T01:06:40.654Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 6,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "2XrRecc3"
+          ],
+          "pari": [
+            "474539"
+          ]
+        },
+        "id": 51,
+        "name": "Brighton",
+        "flashId": "2XrRecc3",
+        "logoUrl": "https://sstats.net/assets/logos/51.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "KxpSSJgi"
+          ],
+          "pari": [
+            "417771"
+          ]
+        },
+        "id": 1857,
+        "name": "Brighton W",
+        "flashId": "KxpSSJgi",
+        "logoUrl": "https://sstats.net/assets/logos/1857.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 6467,
+        "name": "New Brighton Villa",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/6467.png",
+        "country": {
+          "code": "GB-WLS",
+          "name": "Wales"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "ziNI2AsU"
+          ],
+          "pari": [
+            "495593"
+          ]
+        },
+        "id": 7191,
+        "name": "Brighton U21",
+        "flashId": "ziNI2AsU",
+        "logoUrl": "https://sstats.net/assets/logos/7191.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "M1UVPUPH"
+          ]
+        },
+        "id": 11917,
+        "name": "Brighton U23",
+        "flashId": "M1UVPUPH",
+        "logoUrl": "https://sstats.net/assets/logos/11917.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "2qs7XDHQ"
+          ]
+        },
+        "id": 15390,
+        "name": "Brighton U18",
+        "flashId": "2qs7XDHQ",
+        "logoUrl": "https://sstats.net/assets/logos/15390.png",
+        "country": {
+          "code": "GB-ENG",
+          "name": "England"
+        }
+      }
+    ],
+    "TotalCount": 6,
+    "traceId": "00-3340e7658c37e4706db8976bf4266730-e23e800be8359243-02"
+  }
+}

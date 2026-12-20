@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Rayan+Cherki&limit=50",
+    "fetchedAt": "2026-12-20T01:20:36.539Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "vm0eu2V3",
+        "slug": "cherki-mathis",
+        "name": "Rayan Cherki",
+        "shortName": "Cherki R.",
+        "countryId": 77,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:30:21.0371837+03:00",
+        "lastUpdateAt": "2026-11-24T14:17:18.8939601+03:00",
+        "currentMarketValue": "€95.7m",
+        "birthdate": "2003-08-17",
+        "photoUrl": "Acu5OdWg-WA0Mhnuq.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-24T14:17:18.8939601+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a1990fa61fb7aa564eaf2b3b74a85dc7-212a2dbd267c6b3f-02"
+  }
+}

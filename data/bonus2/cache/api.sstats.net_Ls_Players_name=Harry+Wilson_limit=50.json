@@ -1,0 +1,87 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Harry+Wilson&limit=50",
+    "fetchedAt": "2026-12-20T01:33:08.671Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "country": {
+          "num": 144,
+          "id": "northern-ireland",
+          "name": "Northern Ireland",
+          "abbr2": "gb-nir",
+          "abbr3": "NIR"
+        },
+        "id": "2ReibHvK",
+        "slug": "wilson-harry",
+        "name": "Harry Wilson",
+        "shortName": "Wilson H.",
+        "countryId": 144,
+        "role": null,
+        "createdAt": "2026-09-30T10:18:59.0131871+03:00",
+        "lastUpdateAt": "2026-10-20T22:14:45.1395694+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-04-02",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-20T22:14:45.1395694+03:00"
+      },
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "KWbu7UwK",
+        "slug": "wilson-harry",
+        "name": "Harry Wilson",
+        "shortName": "Wilson H.",
+        "countryId": 207,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:21:10.088159+03:00",
+        "lastUpdateAt": "2026-11-27T17:15:44.5962034+03:00",
+        "currentMarketValue": "€25.2m",
+        "birthdate": "1997-03-22",
+        "photoUrl": "zc2aRCzB-KUmymHuE.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "tUxUbLR2",
+        "profileUpdatedAt": "2026-11-27T17:15:44.5962034+03:00"
+      },
+      {
+        "country": {
+          "num": 144,
+          "id": "northern-ireland",
+          "name": "Northern Ireland",
+          "abbr2": "gb-nir",
+          "abbr3": "NIR"
+        },
+        "id": "YaDI3Fok",
+        "slug": "wilson-harry",
+        "name": "Harry Wilson",
+        "shortName": "Wilson H.",
+        "countryId": 144,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T18:58:09.0025309+03:00",
+        "lastUpdateAt": "2026-11-24T00:43:22.1894398+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-02-16",
+        "photoUrl": "nXPqaVAr-lzuas1Dd.png",
+        "contractExpires": "2027-05-31",
+        "gender": 1,
+        "currentTeamId": "rg548Ymb",
+        "profileUpdatedAt": "2026-11-24T00:43:22.1894398+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-7a228ac1f46a0c92a3b37e66f2709d66-783e42b973601276-02"
+  }
+}

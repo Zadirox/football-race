@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=pulisic&limit=50",
+    "fetchedAt": "2026-12-20T01:22:33.397Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "id": "tMJgU3MK",
+        "slug": "pulisic-william",
+        "name": "William Pulisic",
+        "shortName": "Pulisic W.",
+        "countryId": 200,
+        "role": null,
+        "createdAt": "2026-10-05T20:48:12.0893292+03:00",
+        "lastUpdateAt": "2026-10-05T20:56:31.6887224+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1998-04-16",
+        "photoUrl": "QZlsmeCa-I3YEkdvE.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-05T20:56:31.6887224+03:00"
+      },
+      {
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "id": "vTuaEfRq",
+        "slug": "pulisic-christian",
+        "name": "Christian Pulisic",
+        "shortName": "Pulisic C.",
+        "countryId": 200,
+        "role": "Forward",
+        "createdAt": "2026-09-27T18:37:43.4723485+03:00",
+        "lastUpdateAt": "2026-11-24T02:37:40.0076164+03:00",
+        "currentMarketValue": "€39.7m",
+        "birthdate": "1998-09-18",
+        "photoUrl": "QggpCWXg-URo72rkj.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "8Sa8HInO",
+        "profileUpdatedAt": "2026-11-24T02:37:40.0076164+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b55fa8b86b045b3b18e185ef352b9afe-79d753ca5b71c832-02"
+  }
+}

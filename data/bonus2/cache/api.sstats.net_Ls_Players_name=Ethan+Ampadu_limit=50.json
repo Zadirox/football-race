@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Ethan+Ampadu&limit=50",
+    "fetchedAt": "2026-12-20T01:32:52.606Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "bH6VQUwF",
+        "slug": "ampadu-ethan",
+        "name": "Ethan Ampadu",
+        "shortName": "Ampadu E.",
+        "countryId": 207,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:21:10.088159+03:00",
+        "lastUpdateAt": "2026-11-27T17:15:45.834877+03:00",
+        "currentMarketValue": "€29.8m",
+        "birthdate": "2000-09-14",
+        "photoUrl": "pOPFMzeM-A7MkV2mU.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "tUxUbLR2",
+        "profileUpdatedAt": "2026-11-27T17:15:45.834877+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-0c2631b98cff2a9435f79941114ec7bb-5d3f189c7a92c0ce-02"
+  }
+}

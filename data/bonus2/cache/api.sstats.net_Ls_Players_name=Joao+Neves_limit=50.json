@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Joao+Neves&limit=50",
+    "fetchedAt": "2026-12-20T01:31:06.640Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 155,
+          "id": "portugal",
+          "name": "Portugal",
+          "abbr2": "pt",
+          "abbr3": "POR"
+        },
+        "id": "hCbYVsXQ",
+        "slug": "neves-joao",
+        "name": "Joao Neves",
+        "shortName": "Neves J.",
+        "countryId": 155,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T13:12:23.6177457+03:00",
+        "lastUpdateAt": "2026-11-28T04:19:49.4670518+03:00",
+        "currentMarketValue": "€141.0m",
+        "birthdate": "2004-09-27",
+        "photoUrl": "Mob5FdFa-Y1RdTmJH.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "CjhkPw0k",
+        "profileUpdatedAt": "2026-11-28T04:19:49.4670518+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-170682ec9750ce9627de9b885fddfa78-00185f025552e152-02"
+  }
+}

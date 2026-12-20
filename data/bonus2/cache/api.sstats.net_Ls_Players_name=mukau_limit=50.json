@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=mukau&limit=50",
+    "fetchedAt": "2026-12-20T01:23:45.378Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 55,
+          "id": "dr-congo",
+          "name": "DR Congo",
+          "abbr2": "CD",
+          "abbr3": "DRC"
+        },
+        "id": "2Nyle1h2",
+        "slug": "mukau-ngal-ayel",
+        "name": "Ngalayel Mukau",
+        "shortName": "Mukau N.",
+        "countryId": 55,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T19:28:49.9997854+03:00",
+        "lastUpdateAt": "2026-11-23T22:49:56.4776896+03:00",
+        "currentMarketValue": "€14.0m",
+        "birthdate": "2004-11-03",
+        "photoUrl": "vurL72ZA-xnG5kQOG.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "pfDZL71o",
+        "profileUpdatedAt": "2026-11-23T22:49:56.4776896+03:00"
+      },
+      {
+        "country": {
+          "num": 116,
+          "id": "lithuania",
+          "name": "Lithuania",
+          "abbr2": "lt",
+          "abbr3": "LTU"
+        },
+        "id": "G4EBcMAq",
+        "slug": "mukauskas-aivaras",
+        "name": "Aivaras Mukauskas",
+        "shortName": "Mukauskas A.",
+        "countryId": 116,
+        "role": null,
+        "createdAt": "2026-10-08T13:51:57.3554197+03:00",
+        "lastUpdateAt": "2026-10-08T13:53:03.2812269+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2004-05-08",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-08T13:53:03.2812269+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-b52c74379b97928af2eb50b17db39671-d71ed1accefe1611-02"
+  }
+}

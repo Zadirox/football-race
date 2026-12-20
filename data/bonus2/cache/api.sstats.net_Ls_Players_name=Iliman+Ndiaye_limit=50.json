@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Iliman+Ndiaye&limit=50",
+    "fetchedAt": "2026-12-20T01:20:39.531Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 166,
+          "id": "senegal",
+          "name": "Senegal",
+          "abbr2": "sn",
+          "abbr3": "SEN"
+        },
+        "id": "Im0c6Oy7",
+        "slug": "ndiaye-iliman",
+        "name": "Iliman Ndiaye",
+        "shortName": "Ndiaye I.",
+        "countryId": 166,
+        "role": "Forward",
+        "createdAt": "2026-09-27T19:26:27.5806757+03:00",
+        "lastUpdateAt": "2026-11-23T22:51:05.1576674+03:00",
+        "currentMarketValue": "€53.8m",
+        "birthdate": "2000-03-06",
+        "photoUrl": "jD67iICa-KQHODqc1.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-23T22:51:05.1576674+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-50a36e81186387b5e408f17ad0d2ea66-7b96492db82d3e22-02"
+  }
+}

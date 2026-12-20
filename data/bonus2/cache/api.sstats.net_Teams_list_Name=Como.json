@@ -1,0 +1,210 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Como",
+    "fetchedAt": "2026-12-20T01:08:21.975Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 13,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "ttyLthOA"
+          ],
+          "pari": [
+            "409788"
+          ]
+        },
+        "id": 895,
+        "name": "Como",
+        "flashId": "ttyLthOA",
+        "logoUrl": "https://sstats.net/assets/logos/895.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "QLUC9wv3"
+          ]
+        },
+        "id": 1524,
+        "name": "Comoros",
+        "flashId": "QLUC9wv3",
+        "logoUrl": "https://sstats.net/assets/logos/1524.png",
+        "country": {
+          "code": "KM",
+          "name": "Comoros"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "dKMcvaUJ"
+          ]
+        },
+        "id": 1879,
+        "name": "Como 2000 W",
+        "flashId": "dKMcvaUJ",
+        "logoUrl": "https://sstats.net/assets/logos/1879.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 3973,
+        "name": "Huracán de Comodoro",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/3973.png",
+        "country": {
+          "code": "AR",
+          "name": "Argentina"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "MRumD0sn"
+          ],
+          "pari": [
+            "451878"
+          ]
+        },
+        "id": 3993,
+        "name": "El Paso Locomotive",
+        "flashId": "MRumD0sn",
+        "logoUrl": "https://sstats.net/assets/logos/3993.png",
+        "country": {
+          "code": "US",
+          "name": "USA"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "MZyXQLf6"
+          ]
+        },
+        "id": 16196,
+        "name": "Comoros U20",
+        "flashId": "MZyXQLf6",
+        "logoUrl": "https://sstats.net/assets/logos/16196.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "rcYHsxe9"
+          ],
+          "pari": [
+            "429015"
+          ]
+        },
+        "id": 17728,
+        "name": "Como U19",
+        "flashId": "rcYHsxe9",
+        "logoUrl": "https://sstats.net/assets/logos/17728.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "dKMcvaUJ"
+          ]
+        },
+        "id": 19747,
+        "name": "Como W",
+        "flashId": "dKMcvaUJ",
+        "logoUrl": "https://sstats.net/assets/logos/19747.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 20805,
+        "name": "Comoros W",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/20805.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "fcylHJem"
+          ]
+        },
+        "id": 25180,
+        "name": "Comoé",
+        "flashId": "fcylHJem",
+        "logoUrl": "https://sstats.net/assets/logos/25180.png",
+        "country": {
+          "code": "WW",
+          "name": "World"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "E1QRYXSK"
+          ]
+        },
+        "id": 27904,
+        "name": "Como U20",
+        "flashId": "E1QRYXSK",
+        "logoUrl": "https://sstats.net/assets/logos/27904.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "CYpZwTUp"
+          ],
+          "pari": [
+            "897235"
+          ]
+        },
+        "id": 27960,
+        "name": "Como 1907 W",
+        "flashId": "CYpZwTUp",
+        "logoUrl": "https://sstats.net/assets/logos/27960.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {},
+        "id": 28453,
+        "name": "Comoros U23",
+        "flashId": null,
+        "logoUrl": "https://sstats.net/assets/logos/28453.png",
+        "country": {
+          "code": "KM",
+          "name": "Comoros"
+        }
+      }
+    ],
+    "TotalCount": 13,
+    "traceId": "00-db49f45bb3739f88d536dc6b14d304da-38cf569fd34f0ada-02"
+  }
+}

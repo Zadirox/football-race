@@ -1,0 +1,610 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Croatia",
+    "fetchedAt": "2026-12-20T01:10:26.134Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 27,
+    "data": [
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "0ASFUASI",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "x4Ae5y8k-bFBUslZ1.png",
+        "updated": "2025-10-19T01:43:20.5949849+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "11b12239-80b1-11f0-982a-3cecef730a49",
+        "id": "croatia/0ASFUASI",
+        "slug": "croatia",
+        "name": "Croatia U16 W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8611"
+          ],
+          "pari": [
+            "434779"
+          ]
+        },
+        "countryId": 59,
+        "uniqueId": "0fcqjKFB",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "WxqqbfFa-2adB09O7.png",
+        "updated": "2026-09-27T23:34:52.5968823+03:00",
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "uid": "7bbcc932-095a-11ee-b462-879841420925",
+        "id": "croatia-dakovo/0fcqjKFB",
+        "slug": "croatia-dakovo",
+        "name": "Croatia Dakovo"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "26169"
+          ]
+        },
+        "countryId": 81,
+        "uniqueId": "0ter4p48",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "8bfV3Fhl-UZiVSZ6i.png",
+        "updated": "2026-09-27T23:44:20.1629053+03:00",
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "uid": "631e37e4-805d-11f0-982a-3cecef730a49",
+        "id": "croatia-berlin/0ter4p48",
+        "slug": "croatia-berlin",
+        "name": "Croatia Berlin"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1767"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "2oM034qP",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "UaBgSxB6-r1UieAO8.png",
+        "updated": "2026-11-04T13:29:18.5548245+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "10adc57e-1a0d-11ee-b461-bf26d837e884",
+        "id": "croatia/2oM034qP",
+        "slug": "croatia",
+        "name": "Croatia W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "17945"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "8CrKPljf",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "bVoBCrgT-Ei3Gsif9.png",
+        "updated": "2026-12-16T14:37:54.1026288+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2765eafb-805b-11f0-982a-3cecef730a49",
+        "id": "croatia/8CrKPljf",
+        "slug": "croatia",
+        "name": "Croatia U17"
+      },
+      {
+        "mappings": {},
+        "countryId": 157,
+        "uniqueId": "AkiUe730",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "8OVIFKjl-zLb5DzYE.png",
+        "updated": "2026-10-16T18:34:18.760562+03:00",
+        "country": {
+          "num": 157,
+          "id": "romania",
+          "name": "Romania",
+          "abbr2": "ro",
+          "abbr3": "ROU"
+        },
+        "uid": "db7bee1f-0a25-11ee-b462-879841420925",
+        "id": "croatia-clocotici/AkiUe730",
+        "slug": "croatia-clocotici",
+        "name": "Croatia Clocotici"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "bVHpSjVr",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "E75LEgGG-tYDuLFqf.png",
+        "updated": "2025-09-02T00:48:26.7952885+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "5e4de589-877d-11f0-982a-3cecef730a49",
+        "id": "croatia/bVHpSjVr",
+        "slug": "croatia",
+        "name": "Croatia U23"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "CKBzc2Mh",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "t82GtBAN-df9SqyMO.png",
+        "updated": "2026-12-18T12:36:23.5895463+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "2ade68e0-809d-11f0-982a-3cecef730a49",
+        "id": "croatia/CKBzc2Mh",
+        "slug": "croatia",
+        "name": "Croatia U17 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "CYdWSKv6",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "xKTUgWzB-ziZm6hwE.png",
+        "updated": "2025-08-25T01:40:31.3565041+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "54698210-813b-11f0-982a-3cecef730a49",
+        "id": "croatia/CYdWSKv6",
+        "slug": "croatia",
+        "name": "Croatia B"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "dOzawfu5",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "j3pB67me-bu9p01b3.png",
+        "updated": "2025-10-18T23:39:41.825388+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "b9a19e4c-80a0-11f0-982a-3cecef730a49",
+        "id": "croatia/dOzawfu5",
+        "slug": "croatia",
+        "name": "Croatia U18"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "6254"
+          ],
+          "pari": [
+            "418845"
+          ]
+        },
+        "countryId": 59,
+        "uniqueId": "GMno8hG6",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "pMIlM4ne-zHQMQAtd.png",
+        "updated": "2026-12-05T23:52:09.8854661+03:00",
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "uid": "433609ee-0222-11ee-a159-d8cb8ac15be9",
+        "id": "croatia-zmijavci/GMno8hG6",
+        "slug": "croatia-zmijavci",
+        "name": "Croatia Zmijavci"
+      },
+      {
+        "mappings": {},
+        "countryId": 59,
+        "uniqueId": "Gvl6GZRp",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "hCje6Bjl-jH2uzzy7.png",
+        "updated": "2026-02-28T02:16:21.5214841+03:00",
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "uid": "53648523-1432-11f1-9833-3cecef730a49",
+        "id": "croatia-sesvete/Gvl6GZRp",
+        "slug": "croatia-sesvete",
+        "name": "Croatia Sesvete"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "IHF2uc16",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "UoqnFDfM-dr1Rx2yJ.png",
+        "updated": "2025-08-25T01:41:10.7439197+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "6d1013c5-813b-11f0-982a-3cecef730a49",
+        "id": "croatia/IHF2uc16",
+        "slug": "croatia",
+        "name": "Croatia U16"
+      },
+      {
+        "mappings": {},
+        "countryId": 181,
+        "uniqueId": "jBco85to",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "xjY17I7k-biRKAJ7n.png",
+        "updated": "2026-11-02T09:23:14.0110338+03:00",
+        "country": {
+          "num": 181,
+          "id": "sweden",
+          "name": "Sweden",
+          "abbr2": "se",
+          "abbr3": "SWE"
+        },
+        "uid": "5f834cb3-fbd6-11f0-9833-3cecef730a49",
+        "id": "croatia-malmo/jBco85to",
+        "slug": "croatia-malmo",
+        "name": "Croatia Malmo"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "3"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "K8aznggo",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "GAQDu7jC-Gff8fOAh.png",
+        "updated": "2026-12-07T21:36:18.257736+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "a52fd210-021c-11ee-a159-d8cb8ac15be9",
+        "id": "croatia/K8aznggo",
+        "slug": "croatia",
+        "name": "Croatia"
+      },
+      {
+        "mappings": {},
+        "countryId": 47,
+        "uniqueId": "KMtgGgtL",
+        "shortName": null,
+        "abbreviation": "TOR",
+        "logoUrl": "z350yZEa-hGioZB6s.png",
+        "updated": "2026-10-18T00:40:31.1713412+03:00",
+        "country": {
+          "num": 47,
+          "id": "canada",
+          "name": "Canada",
+          "abbr2": "ca",
+          "abbr3": "CAN"
+        },
+        "uid": "712adc60-0959-11ee-b462-879841420925",
+        "id": "toronto-croatia/KMtgGgtL",
+        "slug": "toronto-croatia",
+        "name": "Toronto Croatia"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "3788"
+          ],
+          "pari": [
+            "426801"
+          ]
+        },
+        "countryId": 24,
+        "uniqueId": "MFGJNZEh",
+        "shortName": null,
+        "abbreviation": "ADE",
+        "logoUrl": "MDvLLM7k-4M7E4LVg.png",
+        "updated": "2026-12-19T18:23:58.6236669+03:00",
+        "country": {
+          "num": 24,
+          "id": "australia",
+          "name": "Australia",
+          "abbr2": "au",
+          "abbr3": "AUS"
+        },
+        "uid": "f17ffbbb-1daa-11ee-b461-bf26d837e884",
+        "id": "adelaide-croatia-raiders/MFGJNZEh",
+        "slug": "adelaide-croatia-raiders",
+        "name": "Adelaide Croatia Raiders"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "nwrBsTAn",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "WltgOagT-prxuUXP9.png",
+        "updated": "2026-12-16T20:00:56.5120933+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "ed938cd1-805a-11f0-982a-3cecef730a49",
+        "id": "croatia/nwrBsTAn",
+        "slug": "croatia",
+        "name": "Croatia U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "8186"
+          ]
+        },
+        "countryId": 6,
+        "uniqueId": "O4bTNsNP",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "rDKq4jS0-hd97FYAG.png",
+        "updated": "2026-11-27T07:40:26.9729632+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "ac2ec3fd-805a-11f0-982a-3cecef730a49",
+        "id": "croatia/O4bTNsNP",
+        "slug": "croatia",
+        "name": "Croatia U21"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "10093"
+          ]
+        },
+        "countryId": 24,
+        "uniqueId": "virVnCv5",
+        "shortName": null,
+        "abbreviation": "GWE",
+        "logoUrl": "jBNjGqkC-8YCOfplf.png",
+        "updated": "2026-10-18T04:05:59.2689498+03:00",
+        "country": {
+          "num": 24,
+          "id": "australia",
+          "name": "Australia",
+          "abbr2": "au",
+          "abbr3": "AUS"
+        },
+        "uid": "8ae1d1e3-0247-11ee-aee6-a0313308fc1d",
+        "id": "gwelup-croatia-sc/virVnCv5",
+        "slug": "gwelup-croatia-sc",
+        "name": "Gwelup Croatia"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "27618"
+          ]
+        },
+        "countryId": 24,
+        "uniqueId": "vyw0GTMF",
+        "shortName": null,
+        "abbreviation": "NEW",
+        "logoUrl": "rHjDTBS0-hWR1QbT4.png",
+        "updated": "2026-10-05T05:41:54.5200227+03:00",
+        "country": {
+          "num": 24,
+          "id": "australia",
+          "name": "Australia",
+          "abbr2": "au",
+          "abbr3": "AUS"
+        },
+        "uid": "0b1a5779-dc58-11f0-982f-3cecef730a49",
+        "id": "newcastle-croatia/vyw0GTMF",
+        "slug": "newcastle-croatia",
+        "name": "Newcastle Croatia"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "W00ovJiR",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "INYdOscM-O8RNhHfG.png",
+        "updated": "2026-07-19T23:46:16.0845984+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "e26461e1-83b2-11f1-9839-3cecef730a49",
+        "id": "croatia/W00ovJiR",
+        "slug": "croatia",
+        "name": "Croatia (Am)"
+      },
+      {
+        "mappings": {},
+        "countryId": 59,
+        "uniqueId": "Wp5xXlJo",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "AVKrMCcM-OznNuEQ2.png",
+        "updated": "2026-10-18T10:21:08.7242588+03:00",
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "uid": "897b3e7a-1388-11f1-9833-3cecef730a49",
+        "id": "croatia-stuttgart/Wp5xXlJo",
+        "slug": "croatia-stuttgart",
+        "name": "Croatia Stuttgart"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "WQNgcMya",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "IJjoe5S0-YFjRc4j9.png",
+        "updated": "2025-10-18T23:43:20.8052028+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "fe76f971-80a0-11f0-982a-3cecef730a49",
+        "id": "croatia/WQNgcMya",
+        "slug": "croatia",
+        "name": "Croatia U20"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "1448"
+          ],
+          "pari": [
+            "437693"
+          ]
+        },
+        "countryId": 24,
+        "uniqueId": "xfRgxB6e",
+        "shortName": null,
+        "abbreviation": "CAN",
+        "logoUrl": "dY8HNY9N-QenIMbKj.png",
+        "updated": "2026-11-28T09:32:26.5467932+03:00",
+        "country": {
+          "num": 24,
+          "id": "australia",
+          "name": "Australia",
+          "abbr2": "au",
+          "abbr3": "AUS"
+        },
+        "uid": "e3fe8100-0266-11ee-aee6-a0313308fc1d",
+        "id": "canberra-croatia/xfRgxB6e",
+        "slug": "canberra-croatia",
+        "name": "Canberra Croatia"
+      },
+      {
+        "mappings": {},
+        "countryId": 6,
+        "uniqueId": "YTCWcr7n",
+        "shortName": null,
+        "abbreviation": "CRO",
+        "logoUrl": "M1dmz3Pq-nRWUesFJ.png",
+        "updated": "2026-12-18T13:22:10.5228576+03:00",
+        "country": {
+          "num": 6,
+          "id": "europe",
+          "name": "Europe",
+          "abbr2": "ww",
+          "abbr3": "EUR"
+        },
+        "uid": "10259d7d-809d-11f0-982a-3cecef730a49",
+        "id": "croatia/YTCWcr7n",
+        "slug": "croatia",
+        "name": "Croatia U19 W"
+      },
+      {
+        "mappings": {},
+        "countryId": 200,
+        "uniqueId": "zuZjeK1a",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "https://static.flashscore.com/res/image/data/IgO7K1ZA-Qmtm30D7.png",
+        "updated": null,
+        "country": {
+          "num": 200,
+          "id": "usa",
+          "name": "USA",
+          "abbr2": "us",
+          "abbr3": "USA"
+        },
+        "uid": "b99bffaa-1ddb-11ee-b461-bf26d837e884",
+        "id": "croatian-eagles/zuZjeK1a",
+        "slug": "croatian-eagles",
+        "name": "Croatian Eagles"
+      }
+    ],
+    "traceId": "00-5442ef2ed562a41517b73007d25dbae4-93b80377dedf5e04-02"
+  }
+}

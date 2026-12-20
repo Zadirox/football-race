@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Tijjani+Reijnders&limit=50",
+    "fetchedAt": "2026-12-20T01:27:51.120Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "f17EnPl3",
+        "slug": "reijnders-tijani",
+        "name": "Tijjani Reijnders",
+        "shortName": "Reijnders T.",
+        "countryId": 139,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T19:35:12.7423156+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:46.4539764+03:00",
+        "currentMarketValue": "€50.3m",
+        "birthdate": "1998-07-29",
+        "photoUrl": "AeEX9uXg-tnyBzFG3.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "tvQZtrTd",
+        "profileUpdatedAt": "2026-11-23T21:53:46.4539764+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-434f36ca5028646ffcf32edd73c90134-f31d1e191812e7da-02"
+  }
+}

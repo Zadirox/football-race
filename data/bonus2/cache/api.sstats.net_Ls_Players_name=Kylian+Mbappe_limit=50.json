@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Kylian+Mbappe&limit=50",
+    "fetchedAt": "2026-12-20T01:33:24.510Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "Wn6E2SED",
+        "slug": "mbappe-kylian",
+        "name": "Kylian Mbappe",
+        "shortName": "Mbappe K.",
+        "countryId": 77,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:30:21.0371837+03:00",
+        "lastUpdateAt": "2026-11-24T14:17:26.729689+03:00",
+        "currentMarketValue": "€218.4m",
+        "birthdate": "1998-12-20",
+        "photoUrl": "W6bb7hg5-f99eqBWC.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "W8mj7MDD",
+        "profileUpdatedAt": "2026-11-24T14:17:26.729689+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-c5657fc94bb5cc6b3f24c1141475574e-8f5900132a0f507d-02"
+  }
+}

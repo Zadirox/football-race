@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=heggem&limit=50",
+    "fetchedAt": "2026-12-20T01:32:11.850Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "8di4FI7n",
+        "slug": "heggem-torbjorn",
+        "name": "Torbjorn Lysaker Heggem",
+        "shortName": "Heggem T.",
+        "countryId": 145,
+        "role": "Defender",
+        "createdAt": "2026-09-27T17:52:29.2820005+03:00",
+        "lastUpdateAt": "2026-11-28T07:10:09.2352238+03:00",
+        "currentMarketValue": "€12.2m",
+        "birthdate": "1999-01-12",
+        "photoUrl": "0jYiFBwS-IVv8exVA.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "0M9xNN8N",
+        "profileUpdatedAt": "2026-11-28T07:10:09.2352238+03:00"
+      },
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "lvqKv3SM",
+        "slug": "heggem-tobias-aarseth",
+        "name": "Tobias Aarseth Heggem",
+        "shortName": "Heggem T. A.",
+        "countryId": 145,
+        "role": null,
+        "createdAt": "2026-10-17T00:17:58.954954+03:00",
+        "lastUpdateAt": "2026-10-17T00:25:09.7663185+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-08-02",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-17T00:25:09.7663185+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-98fc307291d01a115dd767c7abfcf3e6-5f3dc32e241bc3f6-02"
+  }
+}

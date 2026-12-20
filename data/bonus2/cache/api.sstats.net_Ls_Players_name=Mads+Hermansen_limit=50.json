@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Mads+Hermansen&limit=50",
+    "fetchedAt": "2026-12-20T01:31:21.279Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 63,
+          "id": "denmark",
+          "name": "Denmark",
+          "abbr2": "dk",
+          "abbr3": "DEN"
+        },
+        "id": "fq8hQjAg",
+        "slug": "hermansen-mads",
+        "name": "Mads Hermansen",
+        "shortName": "Hermansen M.",
+        "countryId": 63,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T14:58:39.3702412+03:00",
+        "lastUpdateAt": "2026-11-26T12:39:23.3140539+03:00",
+        "currentMarketValue": "€13.8m",
+        "birthdate": "2000-07-11",
+        "photoUrl": "lQ31XHXg-6oUCaYil.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "Cxq57r8g",
+        "profileUpdatedAt": "2026-11-26T12:39:23.3140539+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-d485dfa85c8a892b3e3982b1a3f28645-d460094bf0bf55e6-02"
+  }
+}

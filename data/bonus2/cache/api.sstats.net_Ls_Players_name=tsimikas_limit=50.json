@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=tsimikas&limit=50",
+    "fetchedAt": "2026-12-20T01:20:28.165Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "dnBLU1O5",
+        "slug": "tsimikas-stergios",
+        "name": "Stergios Tsimikas",
+        "shortName": "Tsimikas S.",
+        "countryId": 83,
+        "role": "Midfielder",
+        "createdAt": "2026-10-08T10:27:46.0450598+03:00",
+        "lastUpdateAt": "2026-10-08T10:41:17.502986+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1994-02-16",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "fP7lbm9N",
+        "profileUpdatedAt": "2026-10-08T10:41:17.502986+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "SEyNdMro",
+        "slug": "tsimikas-konstantinos",
+        "name": "Konstantinos Tsimikas",
+        "shortName": "Tsimikas K.",
+        "countryId": 83,
+        "role": "Defender",
+        "createdAt": "2026-09-27T12:53:50.7636135+03:00",
+        "lastUpdateAt": "2026-11-28T04:22:06.2269922+03:00",
+        "currentMarketValue": "€4.5m",
+        "birthdate": "1996-05-12",
+        "photoUrl": "A7WorxwS-QBdfhCHg.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "lId4TMwf",
+        "profileUpdatedAt": "2026-11-28T04:22:06.2269922+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-6ab292e440e6e7c6699d4adccc2c75dd-5174efdaf4bf911c-02"
+  }
+}

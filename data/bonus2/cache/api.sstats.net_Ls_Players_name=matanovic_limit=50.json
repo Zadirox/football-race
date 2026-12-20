@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=matanovic&limit=50",
+    "fetchedAt": "2026-12-20T01:30:45.860Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "country": {
+          "num": 133,
+          "id": "montenegro",
+          "name": "Montenegro",
+          "abbr2": "me",
+          "abbr3": "MNE"
+        },
+        "id": "8jPVyXfo",
+        "slug": "matanovic-bojan",
+        "name": "Bojan Matanovic",
+        "shortName": "Matanovic B.",
+        "countryId": 133,
+        "role": "Player",
+        "createdAt": "2026-09-27T22:53:37.7494692+03:00",
+        "lastUpdateAt": "2026-10-24T05:05:46.6432312+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "rydoOBX3",
+        "profileUpdatedAt": "2026-10-24T05:05:46.6432312+03:00"
+      },
+      {
+        "country": {
+          "num": 167,
+          "id": "serbia",
+          "name": "Serbia",
+          "abbr2": "rs",
+          "abbr3": "SRB"
+        },
+        "id": "A73IrX24",
+        "slug": "matanovic-ognjen",
+        "name": "Ognjen Matanovic",
+        "shortName": "Matanovic O.",
+        "countryId": 167,
+        "role": "Midfielder",
+        "createdAt": "2026-09-28T01:32:54.8476447+03:00",
+        "lastUpdateAt": "2026-11-22T11:14:38.6207304+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2010-01-14",
+        "photoUrl": "0O5XifwS-K256yMTK.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "tdjrAZR4",
+        "profileUpdatedAt": "2026-11-22T11:14:38.6207304+03:00"
+      },
+      {
+        "country": {
+          "num": 133,
+          "id": "montenegro",
+          "name": "Montenegro",
+          "abbr2": "me",
+          "abbr3": "MNE"
+        },
+        "id": "b30TwTkR",
+        "slug": "matanovic-nikola",
+        "name": "Nikola Matanovic",
+        "shortName": "Matanovic N.",
+        "countryId": 133,
+        "role": "Player",
+        "createdAt": "2026-10-08T22:25:29.4681277+03:00",
+        "lastUpdateAt": "2026-10-13T05:52:46.3047831+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "rydoOBX3",
+        "profileUpdatedAt": "2026-10-13T05:52:46.3047831+03:00"
+      },
+      {
+        "country": {
+          "num": 133,
+          "id": "montenegro",
+          "name": "Montenegro",
+          "abbr2": "me",
+          "abbr3": "MNE"
+        },
+        "id": "CdQ02nND",
+        "slug": "matanovic-marko",
+        "name": "Marko Matanovic",
+        "shortName": "Matanovic M.",
+        "countryId": 133,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T14:10:44.5064017+03:00",
+        "lastUpdateAt": "2026-11-28T00:06:15.3980878+03:00",
+        "currentMarketValue": "€281k",
+        "birthdate": "2000-07-17",
+        "photoUrl": "WIMJmiXg-S8z7UwFf.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "W8WY1Eze",
+        "profileUpdatedAt": "2026-11-28T00:06:15.3980878+03:00"
+      },
+      {
+        "country": {
+          "num": 133,
+          "id": "montenegro",
+          "name": "Montenegro",
+          "abbr2": "me",
+          "abbr3": "MNE"
+        },
+        "id": "f1p0j8n2",
+        "slug": "matanovic-brajan",
+        "name": "Brajan Matanovic",
+        "shortName": "Matanovic B.",
+        "countryId": 133,
+        "role": "Midfielder",
+        "createdAt": "2026-10-11T05:22:27.0102636+03:00",
+        "lastUpdateAt": "2026-10-11T05:36:57.0912572+03:00",
+        "currentMarketValue": null,
+        "birthdate": null,
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "Y7Hm9nTN",
+        "profileUpdatedAt": "2026-10-11T05:36:57.0912572+03:00"
+      },
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "j5PxPTVi",
+        "slug": "matanovic-igor",
+        "name": "Igor Matanovic",
+        "shortName": "Matanovic I.",
+        "countryId": 59,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:18:58.9049817+03:00",
+        "lastUpdateAt": "2026-11-27T18:49:09.3394576+03:00",
+        "currentMarketValue": "€21.5m",
+        "birthdate": "2003-03-31",
+        "photoUrl": "SfVP1twS-A9L9mUTe.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "fiEQZ7C7",
+        "profileUpdatedAt": "2026-11-27T18:49:09.3394576+03:00"
+      },
+      {
+        "country": {
+          "num": 181,
+          "id": "sweden",
+          "name": "Sweden",
+          "abbr2": "se",
+          "abbr3": "SWE"
+        },
+        "id": "lSgmyN36",
+        "slug": "matanovic-gabrijel",
+        "name": "Gabrijel Matanovic",
+        "shortName": "Matanovic G.",
+        "countryId": 181,
+        "role": "Midfielder",
+        "createdAt": "2026-10-02T16:16:27.9528199+03:00",
+        "lastUpdateAt": "2026-10-04T09:19:50.0468123+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1991-09-03",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "bwAg3vqc",
+        "profileUpdatedAt": "2026-10-04T09:19:50.0468123+03:00"
+      },
+      {
+        "country": {
+          "num": 59,
+          "id": "croatia",
+          "name": "Croatia",
+          "abbr2": "hr",
+          "abbr3": "CRO"
+        },
+        "id": "YVe4yqKl",
+        "slug": "matanovic-luka",
+        "name": "Luka Matanovic",
+        "shortName": "Matanovic L.",
+        "countryId": 59,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:23:19.9180043+03:00",
+        "lastUpdateAt": "2026-11-24T16:39:51.1339058+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2001-09-11",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "QcDw584G",
+        "profileUpdatedAt": "2026-11-24T16:39:51.1339058+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-4eeee39a285381181f20f82983407ed5-cebb6f66c0d95287-02"
+  }
+}

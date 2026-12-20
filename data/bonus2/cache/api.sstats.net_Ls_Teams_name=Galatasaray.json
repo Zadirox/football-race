@@ -1,0 +1,95 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Galatasaray",
+    "fetchedAt": "2026-12-20T01:08:41.581Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "24209"
+          ],
+          "pari": [
+            "524156"
+          ]
+        },
+        "countryId": 191,
+        "uniqueId": "4S3y1OW3",
+        "shortName": null,
+        "abbreviation": "GAL",
+        "logoUrl": "QqnYWH96-Ayf8HTfc.png",
+        "updated": "2026-12-19T17:37:13.6914379+03:00",
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "uid": "a4158e69-8095-11f0-982a-3cecef730a49",
+        "id": "galatasaray/4S3y1OW3",
+        "slug": "galatasaray",
+        "name": "Galatasaray W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "645"
+          ],
+          "pari": [
+            "430092"
+          ]
+        },
+        "countryId": 191,
+        "uniqueId": "riaqqurF",
+        "shortName": null,
+        "abbreviation": "GAL",
+        "logoUrl": "SpvcRk96-dEXkR0Wq.png",
+        "updated": "2026-12-20T02:50:13.5979815+03:00",
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "uid": "b68a0b74-0221-11ee-a159-d8cb8ac15be9",
+        "id": "galatasaray/riaqqurF",
+        "slug": "galatasaray",
+        "name": "Galatasaray"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7900"
+          ],
+          "pari": [
+            "457499"
+          ]
+        },
+        "countryId": 191,
+        "uniqueId": "SYRDOckH",
+        "shortName": null,
+        "abbreviation": "GAL",
+        "logoUrl": "MkhRxRPq-WpLO9Hyi.png",
+        "updated": "2026-12-19T15:50:26.2880807+03:00",
+        "country": {
+          "num": 191,
+          "id": "turkey",
+          "name": "Turkey",
+          "abbr2": "tr",
+          "abbr3": "TUR"
+        },
+        "uid": "b199bce4-0240-11ee-aee6-a0313308fc1d",
+        "id": "galatasaray/SYRDOckH",
+        "slug": "galatasaray",
+        "name": "Galatasaray U19"
+      }
+    ],
+    "traceId": "00-cbb72718e8d6eb41ec4cbf796e0cdaa2-07c5070d55035358-02"
+  }
+}

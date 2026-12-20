@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Jeremie+Frimpong&limit=50",
+    "fetchedAt": "2026-12-20T01:20:23.189Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "SjJ6pCvC",
+        "slug": "frimpong-jeremie",
+        "name": "Jeremie Frimpong",
+        "shortName": "Frimpong J.",
+        "countryId": 139,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T12:53:50.7636135+03:00",
+        "lastUpdateAt": "2026-11-28T04:22:05.4506732+03:00",
+        "currentMarketValue": "€33.3m",
+        "birthdate": "2000-12-10",
+        "photoUrl": "neUHOvvS-xnCLeQvD.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "lId4TMwf",
+        "profileUpdatedAt": "2026-11-28T04:22:05.4506732+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-1062d5b2b0edcc38fc2c7a163172395b-2e2c4afb6f3baf3c-02"
+  }
+}

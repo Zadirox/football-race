@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Danny+Ward&limit=50",
+    "fetchedAt": "2026-12-20T01:32:37.746Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 207,
+          "id": "wales",
+          "name": "Wales",
+          "abbr2": "gb-wls",
+          "abbr3": "WAL"
+        },
+        "id": "48S9d2N4",
+        "slug": "ward-danny",
+        "name": "Danny Ward",
+        "shortName": "Ward D.",
+        "countryId": 207,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T14:27:09.1445595+03:00",
+        "lastUpdateAt": "2026-11-27T10:49:57.9957872+03:00",
+        "currentMarketValue": "€562k",
+        "birthdate": "1993-06-22",
+        "photoUrl": "6R1Ppiil-SGIo2moI.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "IgO7K1ZA",
+        "profileUpdatedAt": "2026-11-27T10:49:57.9957872+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "hhMWPRj8",
+        "slug": "ward-danny",
+        "name": "Danny Ward",
+        "shortName": "Ward D.",
+        "countryId": 198,
+        "role": null,
+        "createdAt": "2026-10-02T11:27:36.6171073+03:00",
+        "lastUpdateAt": "2026-10-03T18:53:51.6993254+03:00",
+        "currentMarketValue": "€96k",
+        "birthdate": "1990-12-09",
+        "photoUrl": "vkFJ1lEa-GM0uy3CH.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-02T11:38:50.852058+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-c1f7efceb1d874ad465f9ec058e089e8-d6c032a5207a3a38-02"
+  }
+}

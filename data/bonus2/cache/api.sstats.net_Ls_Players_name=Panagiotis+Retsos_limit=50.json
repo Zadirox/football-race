@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Panagiotis+Retsos&limit=50",
+    "fetchedAt": "2026-12-20T01:28:11.883Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "W6dn3O5H",
+        "slug": "retsos-panagiotis",
+        "name": "Panagiotis Retsos",
+        "shortName": "Retsos P.",
+        "countryId": 83,
+        "role": "Defender",
+        "createdAt": "2026-09-27T15:32:23.9415907+03:00",
+        "lastUpdateAt": "2026-11-25T17:37:15.6039736+03:00",
+        "currentMarketValue": "€6.9m",
+        "birthdate": "1998-08-09",
+        "photoUrl": "hUEagwHG-pfnDYT7T.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "hnzvnHPS",
+        "profileUpdatedAt": "2026-11-25T17:37:15.6039736+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-931564fbfcaf00b1bd0ad0a33ec8910a-b83bc3e911b5fb95-02"
+  }
+}

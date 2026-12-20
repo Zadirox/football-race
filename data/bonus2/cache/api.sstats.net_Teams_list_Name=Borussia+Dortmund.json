@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=Borussia+Dortmund",
+    "fetchedAt": "2026-12-20T01:07:28.046Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 3,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "nP1i5US1"
+          ],
+          "pari": [
+            "422431"
+          ]
+        },
+        "id": 165,
+        "name": "Borussia Dortmund",
+        "flashId": "nP1i5US1",
+        "logoUrl": "https://sstats.net/assets/logos/165.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "OYLEdbKG"
+          ]
+        },
+        "id": 7890,
+        "name": "Borussia Dortmund U19",
+        "flashId": "OYLEdbKG",
+        "logoUrl": "https://sstats.net/assets/logos/7890.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "vVcwNP6f"
+          ]
+        },
+        "id": 9367,
+        "name": "Borussia Dortmund II",
+        "flashId": "vVcwNP6f",
+        "logoUrl": "https://sstats.net/assets/logos/9367.png",
+        "country": {
+          "code": "DE",
+          "name": "Germany"
+        }
+      }
+    ],
+    "TotalCount": 3,
+    "traceId": "00-ccc157a3d81466daae6b38c0fed4b638-314db72b39206487-02"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Ngal%E2%80%99Ayel+Mukau&limit=50",
+    "fetchedAt": "2026-12-20T01:23:43.953Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-23b72e2c69274bca5ac4f8e48610565a-eec0e48214cf4428-02"
+  }
+}

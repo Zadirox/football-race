@@ -1,0 +1,207 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=pavlidis&limit=50",
+    "fetchedAt": "2026-12-20T01:28:41.318Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 8,
+    "data": [
+      {
+        "country": {
+          "num": 81,
+          "id": "germany",
+          "name": "Germany",
+          "abbr2": "de",
+          "abbr3": "GER"
+        },
+        "id": "AcByUyJb",
+        "slug": "pavlidis-angelos",
+        "name": "Angelos Pavlidis",
+        "shortName": "Pavlidis A.",
+        "countryId": 81,
+        "role": null,
+        "createdAt": "2026-10-10T06:10:20.0859853+03:00",
+        "lastUpdateAt": "2026-10-10T06:15:14.5279601+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1999-11-24",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-10T06:15:14.5279601+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "fTsS9nkc",
+        "slug": "pavlidis-vangelis",
+        "name": "Vangelis Pavlidis",
+        "shortName": "Pavlidis V.",
+        "countryId": 83,
+        "role": "Forward",
+        "createdAt": "2026-09-27T14:22:01.2628315+03:00",
+        "lastUpdateAt": "2026-11-27T16:20:15.4531032+03:00",
+        "currentMarketValue": "€27.8m",
+        "birthdate": "1998-11-21",
+        "photoUrl": "WMzWtljl-t6eqImYn.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "zBkyuyRI",
+        "profileUpdatedAt": "2026-11-27T16:20:15.4531032+03:00"
+      },
+      {
+        "country": {
+          "num": 61,
+          "id": "cyprus",
+          "name": "Cyprus",
+          "abbr2": "cy",
+          "abbr3": "CYP"
+        },
+        "id": "Gh4fQ7PP",
+        "slug": "pavlidis-giorgos",
+        "name": "Giorgos Pavlidis",
+        "shortName": "Pavlidis G.",
+        "countryId": 61,
+        "role": "Midfielder",
+        "createdAt": "2026-09-29T11:22:01.8600275+03:00",
+        "lastUpdateAt": "2026-09-29T11:29:30.8207966+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2003-01-08",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "AsjajEEj",
+        "profileUpdatedAt": "2026-09-29T11:29:30.8207966+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "Me3tCBjt",
+        "slug": "pavlidis-vasilios",
+        "name": "Vasilios Pavlidis",
+        "shortName": "Pavlidis V.",
+        "countryId": 83,
+        "role": null,
+        "createdAt": "2026-09-27T23:42:46.2264732+03:00",
+        "lastUpdateAt": "2026-09-27T23:44:33.3668303+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-09-04",
+        "photoUrl": "joALC6Ar-On2c4evh.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-09-27T23:44:33.3668303+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "pQ0fMPLb",
+        "slug": "pavlidis-georgios",
+        "name": "Georgios Pavlidis",
+        "shortName": "Pavlidis G.",
+        "countryId": 83,
+        "role": null,
+        "createdAt": "2026-10-06T20:39:18.1954458+03:00",
+        "lastUpdateAt": "2026-10-06T20:54:34.9368326+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1997-09-02",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-06T20:54:34.9368326+03:00"
+      },
+      {
+        "country": {
+          "num": 24,
+          "id": "australia",
+          "name": "Australia",
+          "abbr2": "au",
+          "abbr3": "AUS"
+        },
+        "id": "Sb7ZtBWr",
+        "slug": "pavlidis-christian",
+        "name": "Christian Pavlidis",
+        "shortName": "Pavlidis C.",
+        "countryId": 24,
+        "role": "Goalkeeper",
+        "createdAt": "2026-10-01T16:37:01.1264527+03:00",
+        "lastUpdateAt": "2026-10-01T16:42:39.9822069+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1996-11-05",
+        "photoUrl": "fqrorhDa-Au8Nf9kA.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "4ShAvJ10",
+        "profileUpdatedAt": "2026-10-01T16:42:39.9822069+03:00"
+      },
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "t8KgG70Q",
+        "slug": "pavlidis-charalampos",
+        "name": "Charalampos Pavlidis",
+        "shortName": "Pavlidis Ch.",
+        "countryId": 83,
+        "role": "Midfielder",
+        "createdAt": "2026-09-30T04:14:02.3523783+03:00",
+        "lastUpdateAt": "2026-12-20T02:45:25.778243+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1991-05-06",
+        "photoUrl": "KtMFafEa-04Vd1Fa0.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "2oIoLTCk",
+        "profileUpdatedAt": "2026-12-20T02:45:25.778243+03:00"
+      },
+      {
+        "country": {
+          "num": 24,
+          "id": "australia",
+          "name": "Australia",
+          "abbr2": "au",
+          "abbr3": "AUS"
+        },
+        "id": "WElaJzGG",
+        "slug": "pavlidis-alex",
+        "name": "Alex Pavlidis",
+        "shortName": "Pavlidis A.",
+        "countryId": 24,
+        "role": "Goalkeeper",
+        "createdAt": "2026-10-17T03:24:52.7312205+03:00",
+        "lastUpdateAt": "2026-10-18T00:28:59.5476741+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1993-03-11",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "dYCZxMVa",
+        "profileUpdatedAt": "2026-10-17T03:38:40.6432768+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-5ddd87038ab27d7636da9ae6fa769243-398538a8cb6374c7-02"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=timber&limit=50",
+    "fetchedAt": "2026-12-20T01:34:01.045Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 4,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "Ag97KtSd",
+        "slug": "timber-quinten",
+        "name": "Quinten Timber",
+        "shortName": "Timber Q.",
+        "countryId": 139,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T19:35:12.5685172+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:51.2435813+03:00",
+        "currentMarketValue": "€23.4m",
+        "birthdate": "2001-06-17",
+        "photoUrl": "Sx2t23GG-GCNP7AO9.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "AovF1Mia",
+        "profileUpdatedAt": "2026-11-23T21:53:51.2435813+03:00"
+      },
+      {
+        "country": {
+          "num": 198,
+          "id": "england",
+          "name": "England",
+          "abbr2": "gb-eng",
+          "abbr3": "ENG"
+        },
+        "id": "CvM4tprl",
+        "slug": "timberlake-jake",
+        "name": "Jake Timberlake",
+        "shortName": "Timberlake J.",
+        "countryId": 198,
+        "role": "Forward",
+        "createdAt": "2026-09-27T16:11:44.5485118+03:00",
+        "lastUpdateAt": "2026-10-26T02:39:17.7810257+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2005-10-22",
+        "photoUrl": "AD9IsNdM-bwfe9Cfe.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "2q5RapvF",
+        "profileUpdatedAt": "2026-10-26T02:39:17.7810257+03:00"
+      },
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "hSaoLOM4",
+        "slug": "timber-jurrien",
+        "name": "Jurrien Timber",
+        "shortName": "Timber J.",
+        "countryId": 139,
+        "role": "Defender",
+        "createdAt": "2026-09-27T19:35:12.7423156+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:48.9083204+03:00",
+        "currentMarketValue": "€67.5m",
+        "birthdate": "2001-06-17",
+        "photoUrl": "nLcxFjzB-xx7N2A6m.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "hA1Zm19f",
+        "profileUpdatedAt": "2026-11-23T21:53:48.9083204+03:00"
+      },
+      {
+        "country": {
+          "num": 300,
+          "id": "curacao",
+          "name": "Curaçao",
+          "abbr2": "CW",
+          "abbr3": "CUW"
+        },
+        "id": "MHVfzV9D",
+        "slug": "timber-dylan",
+        "name": "Dylan Timber",
+        "shortName": "Timber D.",
+        "countryId": 300,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:19:13.7468475+03:00",
+        "lastUpdateAt": "2026-11-24T21:15:01.650032+03:00",
+        "currentMarketValue": "€92k",
+        "birthdate": "2000-04-15",
+        "photoUrl": "jyPKElyB-K8p4QvdE.png",
+        "contractExpires": "2027-06-30",
+        "gender": 1,
+        "currentTeamId": "YPQnAtpC",
+        "profileUpdatedAt": "2026-11-24T21:15:01.650032+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-3e5fb4fb8c053805306a832372c32096-5a1639ee1a6e99b5-02"
+  }
+}

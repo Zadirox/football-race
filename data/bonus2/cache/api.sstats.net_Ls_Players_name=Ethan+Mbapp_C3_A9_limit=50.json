@@ -1,0 +1,14 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Ethan+Mbapp%C3%A9&limit=50",
+    "fetchedAt": "2026-12-20T01:23:57.204Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 0,
+    "data": [],
+    "offset": 0,
+    "traceId": "00-9d23d541a057d94080040f659879d04a-556d7074becb4126-02"
+  }
+}

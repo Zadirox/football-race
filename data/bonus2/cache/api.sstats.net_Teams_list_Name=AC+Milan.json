@@ -1,0 +1,48 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Teams/list?Name=AC+Milan",
+    "fetchedAt": "2026-12-20T01:07:43.579Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "mappings": {
+          "flashscore": [
+            "8Sa8HInO"
+          ],
+          "pari": [
+            "428804"
+          ]
+        },
+        "id": 489,
+        "name": "AC Milan",
+        "flashId": "8Sa8HInO",
+        "logoUrl": "https://sstats.net/assets/logos/489.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      },
+      {
+        "mappings": {
+          "flashscore": [
+            "MHYXoA7l"
+          ]
+        },
+        "id": 1893,
+        "name": "AC Milan W",
+        "flashId": "MHYXoA7l",
+        "logoUrl": "https://sstats.net/assets/logos/1893.png",
+        "country": {
+          "code": "IT",
+          "name": "Italy"
+        }
+      }
+    ],
+    "TotalCount": 2,
+    "traceId": "00-8c4af6c245f260a1907041f3dbd5a7ed-01e37e7d99e8a713-02"
+  }
+}

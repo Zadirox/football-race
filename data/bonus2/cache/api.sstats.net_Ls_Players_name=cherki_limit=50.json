@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=cherki&limit=50",
+    "fetchedAt": "2026-12-20T01:20:38.052Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 134,
+          "id": "morocco",
+          "name": "Morocco",
+          "abbr2": "ma",
+          "abbr3": "MAR"
+        },
+        "id": "jyOCDgvK",
+        "slug": "cherki-nizar",
+        "name": "Nizar Cherki",
+        "shortName": "Cherki N.",
+        "countryId": 134,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:18:05.5104105+03:00",
+        "lastUpdateAt": "2026-11-24T22:50:05.2868851+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2000-11-03",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "hbO5F4bD",
+        "profileUpdatedAt": "2026-11-24T22:50:05.2868851+03:00"
+      },
+      {
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "id": "vm0eu2V3",
+        "slug": "cherki-mathis",
+        "name": "Rayan Cherki",
+        "shortName": "Cherki R.",
+        "countryId": 77,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T16:30:21.0371837+03:00",
+        "lastUpdateAt": "2026-11-24T14:17:18.8939601+03:00",
+        "currentMarketValue": "€95.7m",
+        "birthdate": "2003-08-17",
+        "photoUrl": "Acu5OdWg-WA0Mhnuq.png",
+        "contractExpires": "2030-06-30",
+        "gender": 1,
+        "currentTeamId": "Wtn9Stg0",
+        "profileUpdatedAt": "2026-11-24T14:17:18.8939601+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-23b52a3426fb97f158da93dd787007b9-9955497f9f95e654-02"
+  }
+}

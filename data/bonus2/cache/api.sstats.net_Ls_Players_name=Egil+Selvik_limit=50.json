@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=Egil+Selvik&limit=50",
+    "fetchedAt": "2026-12-20T01:35:14.768Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "id": "6XWRGqnm",
+        "slug": "selvik-egil",
+        "name": "Egil Selvik",
+        "shortName": "Selvik E.",
+        "countryId": 145,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T17:52:29.4077115+03:00",
+        "lastUpdateAt": "2026-11-28T07:09:59.9350508+03:00",
+        "currentMarketValue": "€1.4m",
+        "birthdate": "1997-07-30",
+        "photoUrl": "2ZIv26Ar-KhSNZQjA.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "Cr4VGaUl",
+        "profileUpdatedAt": "2026-11-28T07:09:59.9350508+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-584a5e0e45dc74b6be5c7e9165fb10b2-f61e882d79c78f49-02"
+  }
+}

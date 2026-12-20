@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=WYintcWb&limit=1000",
+    "fetchedAt": "2026-12-20T01:09:48.381Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "bs5KnIiT",
+        "slug": "xavi",
+        "name": "Xavi",
+        "shortName": "Xavi",
+        "countryId": 176,
+        "role": "Coach",
+        "createdAt": "2026-09-27T22:53:30.5763977+03:00",
+        "lastUpdateAt": "2026-11-23T05:35:17.3855211+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1980-01-25",
+        "photoUrl": "lhgIviBr-Yuvov5nC.png",
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "WYintcWb",
+        "profileUpdatedAt": "2026-11-23T05:35:17.3855211+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-68f101ac05eb09aa106a7c1cc2a43c3a-70ca3edf9ae439bc-02"
+  }
+}

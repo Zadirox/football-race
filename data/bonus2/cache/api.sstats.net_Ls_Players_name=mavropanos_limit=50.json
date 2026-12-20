@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=mavropanos&limit=50",
+    "fetchedAt": "2026-12-20T01:28:10.416Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 83,
+          "id": "greece",
+          "name": "Greece",
+          "abbr2": "gr",
+          "abbr3": "GRE"
+        },
+        "id": "zBXgM0Xa",
+        "slug": "mavropanos-konstantinos",
+        "name": "Konstantinos Mavropanos",
+        "shortName": "Mavropanos K.",
+        "countryId": 83,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:58:39.265749+03:00",
+        "lastUpdateAt": "2026-11-26T12:39:58.0995599+03:00",
+        "currentMarketValue": "€17.6m",
+        "birthdate": "1997-12-11",
+        "photoUrl": "f3Un3Tjl-6ottbUTp.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "Cxq57r8g",
+        "profileUpdatedAt": "2026-11-26T12:39:58.0995599+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-8d3446d154f8830de853addf440fb78b-25f2b26e0890f4be-02"
+  }
+}

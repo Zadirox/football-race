@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=wieffer&limit=50",
+    "fetchedAt": "2026-12-20T01:21:25.680Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "0vAgcUq8",
+        "slug": "wieffer-mats",
+        "name": "Mats Wieffer",
+        "shortName": "Wieffer M.",
+        "countryId": 139,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T19:35:12.7423156+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:47.2107795+03:00",
+        "currentMarketValue": "€24.8m",
+        "birthdate": "1999-11-16",
+        "photoUrl": "0W32iHXg-8UObgw8o.png",
+        "contractExpires": "2029-06-30",
+        "gender": 1,
+        "currentTeamId": "2XrRecc3",
+        "profileUpdatedAt": "2026-11-23T21:53:47.2107795+03:00"
+      },
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "UJdHtz04",
+        "slug": "wiefferink-jette",
+        "name": "Jette Wiefferink",
+        "shortName": "Wiefferink J.",
+        "countryId": 139,
+        "role": "Defender",
+        "createdAt": "2026-09-27T16:15:19.1371356+03:00",
+        "lastUpdateAt": "2026-11-25T00:58:45.1723182+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2007-12-09",
+        "photoUrl": "viQj2wFG-4Ug7SvAH.png",
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": "8Wb4V5AR",
+        "profileUpdatedAt": "2026-11-25T00:58:45.1723182+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-d17ddf19819fc7cddc1e80a2e95c9bc1-9f918fb2046952df-02"
+  }
+}

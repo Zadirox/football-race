@@ -1,0 +1,135 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=verbruggen&limit=50",
+    "fetchedAt": "2026-12-20T01:27:35.409Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 5,
+    "data": [
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "6PChQYLj",
+        "slug": "verbruggen-bart",
+        "name": "Bart Verbruggen",
+        "shortName": "Verbruggen B.",
+        "countryId": 139,
+        "role": "Goalkeeper",
+        "createdAt": "2026-09-27T19:35:12.7423156+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:43.2618784+03:00",
+        "currentMarketValue": "€38.0m",
+        "birthdate": "2002-08-18",
+        "photoUrl": "hvnDPTzB-vgTfpFmL.png",
+        "contractExpires": "2028-06-30",
+        "gender": 1,
+        "currentTeamId": "2XrRecc3",
+        "profileUpdatedAt": "2026-11-23T21:53:43.2618784+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "KnDKIcN0",
+        "slug": "verbruggen-pieter",
+        "name": "Pieter Verbruggen",
+        "shortName": "Verbruggen P.",
+        "countryId": 32,
+        "role": "Forward",
+        "createdAt": "2026-10-15T19:42:43.270976+03:00",
+        "lastUpdateAt": "2026-10-15T19:52:04.7724634+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1989-09-12",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "zqAAc4Bq",
+        "profileUpdatedAt": "2026-10-15T19:52:04.7724634+03:00"
+      },
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "lhP6KI7g",
+        "slug": "verbruggen-nick",
+        "name": "Nick Verbruggen",
+        "shortName": "Verbruggen N.",
+        "countryId": 139,
+        "role": "Goalkeeper",
+        "createdAt": "2026-10-05T19:47:45.4513125+03:00",
+        "lastUpdateAt": "2026-10-08T18:56:21.3649076+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2002-04-03",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": "2FHOujjJ",
+        "profileUpdatedAt": "2026-10-08T18:56:21.3649076+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "lxVrupW1",
+        "slug": "verbruggen-manu",
+        "name": "Manu Verbruggen",
+        "shortName": "Verbruggen M.",
+        "countryId": 32,
+        "role": null,
+        "createdAt": "2026-09-27T15:33:30.1090542+03:00",
+        "lastUpdateAt": "2026-10-26T16:42:21.6220485+03:00",
+        "currentMarketValue": null,
+        "birthdate": "2008-08-14",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 1,
+        "currentTeamId": null,
+        "profileUpdatedAt": "2026-10-26T16:42:21.6220485+03:00"
+      },
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "S6qWbqxf",
+        "slug": "verbruggen-jasmine",
+        "name": "Jasmine Verbruggen",
+        "shortName": "Verbruggen J.",
+        "countryId": 32,
+        "role": "Forward",
+        "createdAt": "2026-10-17T01:32:32.1875713+03:00",
+        "lastUpdateAt": "2026-10-17T01:35:21.7612719+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1996-06-30",
+        "photoUrl": null,
+        "contractExpires": null,
+        "gender": 2,
+        "currentTeamId": "C4PI58Ep",
+        "profileUpdatedAt": "2026-10-17T01:35:21.7612719+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-c5aabb65d6614f9fd1f002dca24444a5-91da52e2d7a9cd0c-02"
+  }
+}

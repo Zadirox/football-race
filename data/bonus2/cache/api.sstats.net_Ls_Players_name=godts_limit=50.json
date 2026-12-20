@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=godts&limit=50",
+    "fetchedAt": "2026-12-20T01:33:35.014Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "id": "CIrbY1Ml",
+        "slug": "godts-mika",
+        "name": "Mika Godts",
+        "shortName": "Godts M.",
+        "countryId": 32,
+        "role": "Forward",
+        "createdAt": "2026-09-27T12:59:53.7461926+03:00",
+        "lastUpdateAt": "2026-11-28T04:20:00.1503587+03:00",
+        "currentMarketValue": "€36.7m",
+        "birthdate": "2005-06-07",
+        "photoUrl": "l2DQnxEa-4xG0kSNA.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "CjhkPw0k",
+        "profileUpdatedAt": "2026-11-28T04:20:00.1503587+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-a7aae9cfe10767c735dc2fe7ff7af2e0-3d4b2a661b2992df-02"
+  }
+}

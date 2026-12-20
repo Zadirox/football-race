@@ -1,0 +1,63 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?name=reijnders&limit=50",
+    "fetchedAt": "2026-12-20T01:27:52.998Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 2,
+    "data": [
+      {
+        "country": {
+          "num": 228,
+          "id": "indonesia",
+          "name": "Indonesia",
+          "abbr2": "id",
+          "abbr3": "INA"
+        },
+        "id": "dl2Afh4b",
+        "slug": "reijnders-eliano",
+        "name": "Eliano Reijnders",
+        "shortName": "Reijnders E.",
+        "countryId": 228,
+        "role": "Defender",
+        "createdAt": "2026-09-27T14:19:43.6107297+03:00",
+        "lastUpdateAt": "2026-11-27T18:30:00.9091812+03:00",
+        "currentMarketValue": "€570k",
+        "birthdate": "2000-10-23",
+        "photoUrl": "EgCrHYEG-S0fPU1La.png",
+        "contractExpires": "2027-05-31",
+        "gender": 1,
+        "currentTeamId": "KpBjbPK1",
+        "profileUpdatedAt": "2026-11-27T18:30:00.9091812+03:00"
+      },
+      {
+        "country": {
+          "num": 139,
+          "id": "netherlands",
+          "name": "Netherlands",
+          "abbr2": "nl",
+          "abbr3": "NED"
+        },
+        "id": "f17EnPl3",
+        "slug": "reijnders-tijani",
+        "name": "Tijjani Reijnders",
+        "shortName": "Reijnders T.",
+        "countryId": 139,
+        "role": "Midfielder",
+        "createdAt": "2026-09-27T19:35:12.7423156+03:00",
+        "lastUpdateAt": "2026-11-23T21:53:46.4539764+03:00",
+        "currentMarketValue": "€50.3m",
+        "birthdate": "1998-07-29",
+        "photoUrl": "AeEX9uXg-tnyBzFG3.png",
+        "contractExpires": "2031-06-30",
+        "gender": 1,
+        "currentTeamId": "tvQZtrTd",
+        "profileUpdatedAt": "2026-11-23T21:53:46.4539764+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-942df2294e3b06fbaac3351925da2cd5-4319dba061817ab0-02"
+  }
+}

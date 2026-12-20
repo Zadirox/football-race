@@ -1,0 +1,382 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Teams?name=Lille",
+    "fetchedAt": "2026-12-20T01:08:35.998Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 16,
+    "data": [
+      {
+        "mappings": {
+          "sstats": [
+            "1678"
+          ],
+          "pari": [
+            "493108"
+          ]
+        },
+        "countryId": 77,
+        "uniqueId": "4IXiwNca",
+        "shortName": null,
+        "abbreviation": "LIL",
+        "logoUrl": "fgQVn9Rq-jBB8RKYN.png",
+        "updated": "2026-12-16T06:46:44.3988027+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "8206df27-1dc2-11ee-b461-bf26d837e884",
+        "id": "lille/4IXiwNca",
+        "slug": "lille",
+        "name": "Lille W"
+      },
+      {
+        "mappings": {},
+        "countryId": 77,
+        "uniqueId": "4MazrZdh",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "https://static.flashscore.com/res/image/data/QoIx8oCr-6a76J15c.png",
+        "updated": null,
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "a5257f75-1dc1-11ee-b461-bf26d837e884",
+        "id": "lillebonne/4MazrZdh",
+        "slug": "lillebonne",
+        "name": "Lillebonne"
+      },
+      {
+        "mappings": {},
+        "countryId": 77,
+        "uniqueId": "Ai8Typa6",
+        "shortName": null,
+        "abbreviation": "LIL",
+        "logoUrl": "EuDH9ce5-6H2iGfDe.png",
+        "updated": "2026-10-17T07:43:20.1267831+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "1c04ed7d-151d-11f1-9833-3cecef730a49",
+        "id": "lillers/Ai8Typa6",
+        "slug": "lillers",
+        "name": "Lillers W"
+      },
+      {
+        "mappings": {},
+        "countryId": 77,
+        "uniqueId": "dUe4S2il",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "https://static.flashscore.com/res/image/data/zgBuXlil-6a76J15c.png",
+        "updated": null,
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "a5257f6e-1dc1-11ee-b461-bf26d837e884",
+        "id": "lille-sud/dUe4S2il",
+        "slug": "lille-sud",
+        "name": "Lille Sud"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "16207"
+          ],
+          "pari": [
+            "484573"
+          ]
+        },
+        "countryId": 145,
+        "uniqueId": "fFgtNr7f",
+        "shortName": null,
+        "abbreviation": "LIL",
+        "logoUrl": "M58JdwkC-6TtIyZch.png",
+        "updated": "2026-11-04T00:21:19.0829275+03:00",
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "uid": "7671ade2-1eb3-11ee-b461-bf26d837e884",
+        "id": "lillestrom/fFgtNr7f",
+        "slug": "lillestrom",
+        "name": "Lillestrom 2"
+      },
+      {
+        "mappings": {},
+        "countryId": 145,
+        "uniqueId": "GzkhzFSr",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "4QBvjzXg-O8yaNcoL.png",
+        "updated": "2026-03-01T03:58:27.2335371+03:00",
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "uid": "be8a4007-1509-11f1-9833-3cecef730a49",
+        "id": "lille-toyen/GzkhzFSr",
+        "slug": "lille-toyen",
+        "name": "Lille Toyen"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "5734"
+          ]
+        },
+        "countryId": 32,
+        "uniqueId": "nFX2h8vD",
+        "shortName": null,
+        "abbreviation": "LIL",
+        "logoUrl": "rTMKAwvS-pGJ4FpyA.png",
+        "updated": "2026-10-01T19:23:30.7140747+03:00",
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "uid": "0f2987b5-0248-11ee-aee6-a0313308fc1d",
+        "id": "lille-united/nFX2h8vD",
+        "slug": "lille-united",
+        "name": "Lille United"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "18437"
+          ]
+        },
+        "countryId": 145,
+        "uniqueId": "O6uozxpI",
+        "shortName": null,
+        "abbreviation": "LIL",
+        "logoUrl": "U574uCoe-S4CWuWRm.png",
+        "updated": "2026-11-04T00:21:20.5457882+03:00",
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "uid": "4bcf6c95-0a2f-11ee-b462-879841420925",
+        "id": "lillehammer/O6uozxpI",
+        "slug": "lillehammer",
+        "name": "Lillehammer"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "79"
+          ],
+          "pari": [
+            "471749"
+          ]
+        },
+        "countryId": 77,
+        "uniqueId": "pfDZL71o",
+        "shortName": null,
+        "abbreviation": "LIL",
+        "logoUrl": "Q34pXImC-UDticXKP.png",
+        "updated": "2026-12-14T01:04:24.7181189+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "1427a6ac-0222-11ee-a159-d8cb8ac15be9",
+        "id": "lille/pfDZL71o",
+        "slug": "lille",
+        "name": "Lille"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "16559"
+          ]
+        },
+        "countryId": 145,
+        "uniqueId": "rNUNgbJC",
+        "shortName": null,
+        "abbreviation": "LIL",
+        "logoUrl": "8EtnCX6k-vBUpaTeG.png",
+        "updated": "2026-11-01T13:34:34.0899875+03:00",
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "uid": "a995280d-1eb3-11ee-b461-bf26d837e884",
+        "id": "lillestrom/rNUNgbJC",
+        "slug": "lillestrom",
+        "name": "Lillestrom U19"
+      },
+      {
+        "mappings": {},
+        "countryId": 145,
+        "uniqueId": "SvGCsxMs",
+        "shortName": null,
+        "abbreviation": null,
+        "logoUrl": "xzc26CYg-pAEFNAU3.png",
+        "updated": "2026-03-01T11:52:28.9497683+03:00",
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "uid": "f9993bd4-154b-11f1-9833-3cecef730a49",
+        "id": "lillehammer/SvGCsxMs",
+        "slug": "lillehammer",
+        "name": "Lillehammer W"
+      },
+      {
+        "mappings": {},
+        "countryId": 32,
+        "uniqueId": "tSmUfRc1",
+        "shortName": null,
+        "abbreviation": "SPA",
+        "logoUrl": "tG6eblh5-IkT5GXmt.png",
+        "updated": "2026-10-09T07:04:28.4192117+03:00",
+        "country": {
+          "num": 32,
+          "id": "belgium",
+          "name": "Belgium",
+          "abbr2": "be",
+          "abbr3": "BEL"
+        },
+        "uid": "edfb3528-0249-11ee-aee6-a0313308fc1d",
+        "id": "sparta-lille/tSmUfRc1",
+        "slug": "sparta-lille",
+        "name": "Sparta Lille"
+      },
+      {
+        "mappings": {},
+        "countryId": 145,
+        "uniqueId": "vV7kAaeo",
+        "shortName": null,
+        "abbreviation": "LIL",
+        "logoUrl": "vRlTLTlC-4G6pxggm.png",
+        "updated": "2026-10-04T03:34:43.4808452+03:00",
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "uid": "1a4dcba8-8069-11f0-982a-3cecef730a49",
+        "id": "lillestrom/vV7kAaeo",
+        "slug": "lillestrom",
+        "name": "Lillestrom W"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "7908"
+          ]
+        },
+        "countryId": 77,
+        "uniqueId": "WQ08VNKd",
+        "shortName": null,
+        "abbreviation": "LIL",
+        "logoUrl": "2eTeJDhT-tz1Pxdhb.png",
+        "updated": "2026-12-14T15:24:57.4608619+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "75e3fef2-1dbf-11ee-b461-bf26d837e884",
+        "id": "lille/WQ08VNKd",
+        "slug": "lille",
+        "name": "Lille U19"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "9234"
+          ]
+        },
+        "countryId": 77,
+        "uniqueId": "xllbgSfe",
+        "shortName": null,
+        "abbreviation": "LIL",
+        "logoUrl": "AaLSE1Ar-GISnXIsa.png",
+        "updated": "2026-10-10T22:15:20.3250376+03:00",
+        "country": {
+          "num": 77,
+          "id": "france",
+          "name": "France",
+          "abbr2": "fr",
+          "abbr3": "FRA"
+        },
+        "uid": "f88fa067-1dc2-11ee-b461-bf26d837e884",
+        "id": "lille/xllbgSfe",
+        "slug": "lille",
+        "name": "Lille II"
+      },
+      {
+        "mappings": {
+          "sstats": [
+            "321"
+          ],
+          "pari": [
+            "444189"
+          ]
+        },
+        "countryId": 145,
+        "uniqueId": "xYWBZlwN",
+        "shortName": null,
+        "abbreviation": "LIL",
+        "logoUrl": "rqNEwqQq-zTAC7Vhk.png",
+        "updated": "2026-12-13T21:42:30.6322278+03:00",
+        "country": {
+          "num": 145,
+          "id": "norway",
+          "name": "Norway",
+          "abbr2": "no",
+          "abbr3": "NOR"
+        },
+        "uid": "e0135613-0213-11ee-a159-d8cb8ac15be9",
+        "id": "lillestrom/xYWBZlwN",
+        "slug": "lillestrom",
+        "name": "Lillestrom"
+      }
+    ],
+    "traceId": "00-1d48e460d0843e1fff120edd6daa6084-7c3cf9881d5472b5-02"
+  }
+}

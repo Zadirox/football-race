@@ -1,0 +1,39 @@
+{
+  "__cache": {
+    "url": "https://api.sstats.net/Ls/Players?teamId=bLyo6mco&limit=1000",
+    "fetchedAt": "2026-12-20T01:09:59.641Z",
+    "status": 200
+  },
+  "data": {
+    "status": "OK",
+    "count": 1,
+    "data": [
+      {
+        "country": {
+          "num": 176,
+          "id": "spain",
+          "name": "Spain",
+          "abbr2": "es",
+          "abbr3": "ESP"
+        },
+        "id": "OdRnqAIc",
+        "slug": "de-la-fuente-luis",
+        "name": "Luis de la Fuente",
+        "shortName": "de la Fuente L.",
+        "countryId": 176,
+        "role": "Coach",
+        "createdAt": "2026-09-27T16:18:35.9484566+03:00",
+        "lastUpdateAt": "2026-11-24T21:54:53.2790613+03:00",
+        "currentMarketValue": null,
+        "birthdate": "1961-06-21",
+        "photoUrl": "KOf21kyS-AurXM6Vl.png",
+        "contractExpires": null,
+        "gender": null,
+        "currentTeamId": "bLyo6mco",
+        "profileUpdatedAt": "2026-11-24T21:54:53.2790613+03:00"
+      }
+    ],
+    "offset": 0,
+    "traceId": "00-693c1b95aeb7f0e158f55c151b9d75c3-b61f5f749c101571-02"
+  }
+}

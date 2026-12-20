@@ -24,14 +24,16 @@ jobs:
       - run: npm ci
 
       - name: Sync fixtures
+        id: sync_fixtures
         run: npx tsx scripts/cron-sync.ts fixtures
 
       - name: Sync live
+        id: sync_live
         if: always()
         run: npx tsx scripts/cron-sync.ts live
 
       - name: Close/advance matchdays
-        if: always()
+        if: ${{ steps.sync_fixtures.outcome == 'success' && steps.sync_live.outcome == 'success' }}
         run: npx tsx scripts/cron-sync.ts close
 
       - name: Expire pending

@@ -8,7 +8,8 @@
 - Решение владельца: исторические награды сохранить; SQL-ремедиацию НЕ выполнять; пересчёт/списание/отзыв/смена позиций запрещены.
 - Проверки: tsc PASS; vitest match-identity 17/17 PASS; vitest unit 841 PASS / 2 FAIL pre-existing (`triumph-cinema-static-assets` hash); `npm run build` PASS.
 - Публикация: разрешён fast-forward push в `frontend-finish` (force push запрещён). Auto-Deploy Render OFF, ручной deploy владельцем.
-- После deploy: проверить live SHA, GitHub Actions URL нового Render, отсутствие второго cron-контура. Первый smoke — контролируемый sync fixtures/live БЕЗ auto-close matchdays. Проверить заголовки/вопросы/варианты/порядок/live-статистику/сохранность ответов/отсутствие cross-match повреждений. Затем восстановить штатный Sync cron (включая close-matchday).
+- **ВАЖНО:** e843362 задеплоен владельцем, но содержит P0 (`sql.begin is not a function` на postgres.js 3.4.9 reserved connection) => sync на Render может падать. Нужен срочный фикс-коммит + redeploy.
+- После deploy фикса: проверить live SHA, GitHub Actions URL нового Render, отсутствие второго cron-контура. Первый smoke — контролируемый sync fixtures/live БЕЗ auto-close matchdays. Проверить заголовки/вопросы/варианты/порядок/live-статистику/сохранность ответов/отсутствие cross-match повреждений. Затем восстановить штатный Sync cron (включая close-matchday).
 
 # HANDOFF
 

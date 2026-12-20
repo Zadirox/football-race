@@ -177,44 +177,16 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
   const hasFootballData = Boolean(env.footballDataToken);
   let fdQuotaExhausted = false;
 
-  const dbPool = db();
+  const sql = db();
 
   const SYNC_LOCK_KEY_SHARED = 918273645;
   // HOTFIX 047.3: fixtures and live must not run in parallel (both mutate matches/questions).
-  // Use one reserved physical connection so session-level advisory lock protects the whole sync.
+  // Lock is taken inside the mutation transaction (pg_try_advisory_xact_lock) on the tx connection:
+  // one physical DB session for the protected section, auto-release on commit/rollback, pooler-safe.
   const syncLockKey = SYNC_LOCK_KEY_SHARED;
-  let lockAcquired = false;
+  let syncLockSkipped = false;
   const errors: string[] = [];
-  let reservedSql: Awaited<ReturnType<typeof dbPool.reserve>> | null = null;
-  let sql: typeof dbPool | Awaited<ReturnType<typeof dbPool.reserve>> = dbPool;
-  try {
-    reservedSql = await dbPool.reserve();
-    sql = reservedSql;
-    const [lockRow] = await sql<{ locked: boolean }[]>`
-      select pg_try_advisory_lock(${syncLockKey}) as locked
-    `;
-    lockAcquired = lockRow?.locked === true;
-  } catch (error) {
-    errors.push(`sync-lock: ${error instanceof Error ? error.message : String(error)}`);
-  }
-  if (!lockAcquired) {
-    if (reservedSql) {
-      try { reservedSql.release(); } catch {}
-      reservedSql = null;
-    }
-    await logSyncRun({
-      endpoint,
-      status: 'skipped',
-      httpStatus: null,
-      durationMs: Date.now() - startedAt,
-      requestsUsed: 0,
-      error: errors.join('; ') || 'Sync already running',
-      provider: 'multi',
-    });
-    return finish('SYNC_ALREADY_RUNNING', { error: errors.join('; ') || 'Sync already running' });
-  }
 
-  try {
   const [season] = await sql<{ id: string }[]>`
     select id from seasons where status = 'active' order by starts_on desc limit 1
   `;
@@ -1401,6 +1373,13 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
 
   tDbStartMs = Date.now();
   await sql.begin(async (tx) => {
+    const [lockRow] = await tx<{ locked: boolean }[]>`
+      select pg_try_advisory_xact_lock(${syncLockKey}) as locked
+    `;
+    if (!lockRow?.locked) {
+      syncLockSkipped = true;
+      return;
+    }
     const hasQuestionsCache = new Map<string, boolean>();
     const questionExists = async (matchdayId: string, matchId: string): Promise<boolean> => {
       const key = `${matchdayId}:${matchId}`;
@@ -1948,6 +1927,20 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
 
   const timingInfo = `[timing:list=${tListMs}ms,enrich=${tEnrichMs}ms,db=${tDbStartMs ? Date.now() - tDbStartMs : 0}ms,clubFetched=${clubFetched},clubKept=${clubKept}]`;
   const errorText = (errors.length ? `${errors.join('; ')} ${timingInfo}` : timingInfo).slice(0, 500);
+
+  if (syncLockSkipped) {
+    await logSyncRun({
+      endpoint,
+      status: 'skipped',
+      httpStatus: null,
+      durationMs: Date.now() - startedAt,
+      requestsUsed,
+      error: errors.join('; ') || 'Sync already running',
+      provider: 'multi',
+    });
+    return finish('SYNC_ALREADY_RUNNING', { error: errors.join('; ') || 'Sync already running' });
+  }
+
   await logSyncRun({
     endpoint,
     status: 'ok',
@@ -1970,14 +1963,6 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
     httpStatus,
     error: errorText,
   };
-  } finally {
-    if (lockAcquired) {
-      await sql`select pg_advisory_unlock(${syncLockKey})`.catch(() => {});
-    }
-    if (reservedSql) {
-      try { reservedSql.release(); } catch {}
-    }
-  }
 }
 
 function hashString(value: string): number {

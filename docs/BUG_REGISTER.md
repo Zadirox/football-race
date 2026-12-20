@@ -5,6 +5,14 @@ Worktree/branch: `C:/Users/shahm/.codex/worktrees/winter-final/football` (`codex
 Baseline HEAD before fixes: `b257e598d7b723756dde787b71c79994e25926e1`
 Control commit (integrated immersive delivery): `ac02e8f`
 
+## HOTFIX 047.3 (2026-12-20) — P0: e843362 advisory lock ломал sync (обнаружено при smoke)
+
+- **Статус:** обнаружено и исправлено локально; production на `e843362` потенциально не может выполнять sync (ошибка `sql.begin is not a function` на postgres.js 3.4.9 reserved connection).
+- **Причина:** финальный hardening-коммит использовал `reserve()` и вызывал `begin()` на reservedSql, но в postgres.js 3.4.9 reserved sql не имеет `begin()`.
+- **Фикс:** lock перенесён внутрь `sql.begin(async (tx) => { pg_try_advisory_xact_lock(...) })` — одна физическая DB-сессия (tx), авто-release при commit/rollback, совместимо с pooler. Убран reserve/begin misuse.
+- **Проверка фикса:** локальный контролируемый запуск (prod DB env, без close-matchday): `fixtures` ok (fetched=107 kept=33 matchdays=3 questions=10 duration=57469ms); `live` ok (fetched=64 kept=5 matchdays=1 questions=0 duration=14578ms). Ошибок corruption/name-mismatch нет.
+- **Требуется:** опубликовать фикс-коммит и ручной redeploy Render.
+
 ## HOTFIX 047.3 (2026-12-20) — P0 FootballRace: рассинхрон матч/вопрос/прогноз
 
 - **Статус:** корневая причина подтверждена и исправлена в коде; исторические данные сохранены; SQL-ремедиация не выполнялась.

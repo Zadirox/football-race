@@ -15,7 +15,10 @@
 5. [x] Минимальный hotfix усилен: fuzzy только exact/substring по ОБЕИМ сторонам; squad-marker guard (B/II/U21/Castilla/Jong/2 и т.п.); общий advisory lock fixtures/live на одной зарезервированной DB-сессии с гарантированным unlock+release в `finally`; безопасный refresh/generate вопросов; tie-breaker kickoff,id.
 6. [x] Проверки: tsc PASS; vitest match-identity 17/17 PASS; vitest unit 841 PASS / 2 FAIL pre-existing (triumph-cinema-static-assets hash mismatch); `npm run build` PASS на финальном коде.
 7. [x] Доки обновлены; исторические 3 кейса зафиксированы как инцидент с сохранением наград (решение владельца). SQL-ремедиация запрещена/не выполнялась.
-8. [ ] Публикация: fast-forward push в `frontend-finish` (после финальной проверки чистоты/дивергенции).
+8. [x] Push/деплой владельцем выполнен для `e8433627edca1864d18ba9eaeeb25bd8395c47e2` (по сообщению владельца).
+9. [!] Smoke обнаружил P0: на e843362 `sql.begin is not a function` (postgres.js v3.4.9 reserved connection). Фикс сделан локально (xact lock внутри tx). Нужен срочный push+redeploy фикса.
+10. [x] Контролируемый локальный запуск (prod DB env, без close-matchday, фиксированный код): fixtures PASS, live PASS.
+11. [x] Read-only post-run аудит: новых cross-match повреждений не найдено; 3 исторических кейса без изменений; ответы сохранены.
 
 ### Результат
 - Первопричина: fuzzy dedup в `lib/repo/sync.ts` связывал входящий матч с чужим canonical по одному общему токену/substring при близком kickoff; затем sync мог перезаписать canonical `matches` и/или обновить `questions.prompt/options`. Дополнительно fixtures/live имели разные advisory lock keys.

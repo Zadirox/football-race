@@ -1,0 +1,256 @@
+﻿review_decision(blank=confirm/reject/defer),review_note,finalStatus,kind,teamName,playerName,roleGroup,internalKey,provider_player_id_candidate,provider_player_name_candidate,provider_team_name_candidate,match_confidence,reason,positions
+,,unmatched,national,Англия,Dan Burn,DEF,nation:angliya:dan-burn,,,,,no_reliable_match,CB
+,,unmatched,national,Бельгия,Jeremy Doku,FWD,nation:belgiya:jeremy-doku,,,,,no_reliable_match,RW
+,,unmatched,national,Бельгия,Leandro Trossard,FWD,nation:belgiya:leandro-trossard,,,,,no_reliable_match,LW
+,,unmatched,national,Бельгия,Romeo Lavia,MID,nation:belgiya:romeo-lavia,,,,,no_reliable_match,DM
+,,unmatched,national,Германия,Aleksandar Pavlovic,MID,nation:germaniya:aleksandar-pavlovic,,,,,no_reliable_match,DM
+,,unmatched,national,Германия,Derry Scherhant,FWD,nation:germaniya:derry-scherhant,,,,,no_reliable_match,LW
+,,unmatched,national,Германия,Florian Wirtz,MID,nation:germaniya:florian-wirtz,,,,,no_reliable_match,AM
+,,unmatched,national,Германия,Lennart Karl,FWD,nation:germaniya:lennart-karl,,,,,no_reliable_match,RW
+,,unmatched,national,Германия,Niclas Fullkrug,FWD,nation:germaniya:niclas-fullkrug,,,,,no_reliable_match,CF
+,,unmatched,national,Германия,Said El Mala,FWD,nation:germaniya:said-el-mala,,,,,no_reliable_match,LW
+,,unmatched,national,Германия,Tom Bischof,MID,nation:germaniya:tom-bischof,,,,,no_reliable_match,CM
+,,unmatched,national,Греция,Tasos Bakasetas,MID,nation:gretsiya:tasos-bakasetas,,,,,no_reliable_match,AM
+,,unmatched,national,Дания,Jesper Lindstrom,FWD,nation:daniya:jesper-lindstrom,,,,,no_reliable_match,RW
+,,unmatched,national,Дания,Pierre-Emile Hojbjerg,MID,nation:daniya:pierre-emile-hojbjerg,,,,,no_reliable_match,DM
+,,unmatched,national,Испания,Alex Baena,MID,nation:ispaniya:alex-baena,,,,,no_reliable_match,AM
+,,unmatched,national,Италия,Antonio Vergara,MID,nation:italiya:antonio-vergara,,,,,no_reliable_match,AM
+,,unmatched,national,Италия,Federico Dimarco,DEF,nation:italiya:federico-dimarco,,,,,no_reliable_match,LWB
+,,unmatched,national,Италия,Sebastiano Esposito,FWD,nation:italiya:sebastiano-esposito,,,,,no_reliable_match,CF
+,,unmatched,national,Нидерланды,Donyell Malen,FWD,nation:niderlandy:donyell-malen,,,,,no_reliable_match,CF
+,,unmatched,national,Нидерланды,Frenkie de Jong,MID,nation:niderlandy:frenkie-de-jong,,,,,no_reliable_match,CM
+,,unmatched,national,Нидерланды,Ian Maatsen,DEF,nation:niderlandy:ian-maatsen,,,,,no_reliable_match,LB
+,,unmatched,national,Нидерланды,Jurrien Timber,DEF,nation:niderlandy:jurrien-timber,,,,,no_reliable_match,RB
+,,unmatched,national,Норвегия,Alexander Sorloth,FWD,nation:norvegiya:alexander-sorloth,,,,,no_reliable_match,CF
+,,unmatched,national,Норвегия,Leo Ostigard,DEF,nation:norvegiya:leo-ostigard,,,,,no_reliable_match,CB
+,,unmatched,national,Португалия,Flavio Nazinho,DEF,nation:portugaliya:flavio-nazinho,,,,,no_reliable_match,LB
+,,unmatched,national,Уэльс,Joe Rodon,DEF,nation:uels:joe-rodon,,,,,no_reliable_match,CB
+,,unmatched,national,Франция,Ibrahima Konate,DEF,nation:frantsiya:ibrahima-konate,,,,,no_reliable_match,CB
+,,unmatched,national,Франция,Malo Gusto,DEF,nation:frantsiya:malo-gusto,,,,,no_reliable_match,RB
+,,unmatched,national,Франция,Warren Zaire-Emery,MID,nation:frantsiya:warren-zaire-emery,,,,,no_reliable_match,CM
+,,unmatched,national,Хорватия,Martin Baturina,MID,nation:khorvatiya:martin-baturina,,,,,no_reliable_match,AM
+,,candidate,club,Арсенал,Myles Lewis-Skelly,MID,club:arsenal:myles-lewis-skelly,,,,,candidate_only,ЦОП|ЛЗ|ЦП|ЗАП
+,,candidate,club,Астон Вилла,Amadou Onana,MID,club:aston-villa:amadou-onana,,,,,ls_confirmed_sa_unmatched,ЦОП|ЦП|РЕЗ
+,,candidate,club,Атлетико Мадрид,Álex Baena,MID,club:atletico-madrid:alex-baena,,,,,candidate_only,ЛП|ЦП|ЦАП|ЛВ|ЛП
+,,candidate,club,Бавария,Luis Díaz,MID,club:bayern-munich:luis-diaz,,,,,candidate_only,ЛП|ЛВ|ФРВ|ЛП
+,,candidate,club,Бавария,Michael Olise,MID,club:bayern-munich:michael-olise,,,,,candidate_only,ПП|ПВ|ЦАП|ПП
+,,candidate,club,Бавария,Serge Gnabry,MID,club:bayern-munich:serge-gnabry,,,,,candidate_only,ЦАП|ЛП|ФРВ|ЛВ|ЗАП
+,,candidate,club,Барселона,Xavi Espart,DEF,club:barcelona:xavi-espart,,,,,ls_confirmed_sa_candidate,ПЗ|ЛЗ|ЦП|ЗАП
+,,candidate,club,Боруссия Дортмунд,Emre Can,DEF,club:borussia-dortmund:emre-can,,,,,ls_confirmed_sa_unmatched,ЦЗ|ЦОП|РЕЗ
+,,candidate,club,Брайтон,Chema Andrés,MID,club:brighton:chema-andres,,,,,ls_confirmed_sa_unmatched,ЦОП|ЦП|ЛОП
+,,candidate,club,Брайтон,Evan Ferguson,FWD,club:brighton:evan-ferguson,,,,,ls_confirmed_sa_unmatched,ФРВ|ЦАП|РЕЗ
+,,candidate,club,Брайтон,Ferdi Kadıoğlu,DEF,club:brighton:ferdi-kadioglu,,,,,candidate_only,ЛЗ|ПЗ|ЛП|ПЗ
+,,candidate,club,Брайтон,Kaoru Mitoma,MID,club:brighton:kaoru-mitoma,,,,,candidate_only,ЛП|ЛВ|РЕЗ
+,,candidate,club,Брайтон,Matt O’Riley,MID,club:brighton:matt-oriley,,,,,candidate_only,ЦАП|ЦП|ЦОП|ЗАП
+,,candidate,club,Галатасарай,Abdulkerim Bardakci,DEF,club:galatasaray:abdulkerim-bardakci,,,,,ls_confirmed_sa_candidate,ЦЗ|ЗАП
+,,candidate,club,Галатасарай,Baris Alper Yilmaz,MID,club:galatasaray:baris-alper-yilmaz,,,,,candidate_only,ЛП|ПП|ФРВ|ЛВ|ПВ|ЦАП|ЗАП
+,,candidate,club,Галатасарай,Eren Elmali,DEF,club:galatasaray:eren-elmali,,,,,ls_confirmed_sa_candidate,ЛЗ|ЛП|ЛЗ
+,,candidate,club,Галатасарай,Leroy Sane,MID,club:galatasaray:leroy-sane,,,,,candidate_only,ПП|ЛП|ПВ|ЛВ|ЗАП
+,,candidate,club,Галатасарай,Ugurcan Cakir,GK,club:galatasaray:ugurcan-cakir,,,,,ls_confirmed_sa_candidate,ВРТ|ВРТ
+,,candidate,club,Интер,Yann-Aurel Bisseck,DEF,club:inter:yann-aurel-bisseck,,,,,candidate_only,ЦЗ|ПЦЗ
+,,candidate,club,Комо,Marc-Oliver Kempf,DEF,club:como:marc-oliver-kempf,,,,,candidate_only,ЦЗ|ПЦЗ
+,,candidate,club,Комо,Tasos Douvikas,FWD,club:como:tasos-douvikas,,,,,candidate_only,ФРВ|ФРВ
+,,candidate,club,Ливерпуль,Cody Gakpo,MID,club:liverpool:cody-gakpo,,,,,candidate_only,ЛП|ФРВ|ЛВ|ЗАП
+,,candidate,club,Ливерпуль,Conor Bradley,DEF,club:liverpool:conor-bradley,,,,,ls_confirmed_sa_unmatched,ПЗ|ПП|РЕЗ
+,,candidate,club,Ливерпуль,Hugo Ekitike,FWD,club:liverpool:hugo-ekitike,,,,,ls_confirmed_sa_unmatched,ФРВ|ЦАП|РЕЗ
+,,candidate,club,Ливерпуль,Jeremie Frimpong,DEF,club:liverpool:jeremie-frimpong,,,,,candidate_only,ПЗ|ПП|ПВ|ЗАП
+,,candidate,club,Ливерпуль,Kostas Tsimikas,DEF,club:liverpool:kostas-tsimikas,,,,,candidate_only,ЛЗ|ЛП|ЗАП
+,,candidate,club,Лилль,Hákon Haraldsson,MID,club:lille:hakon-haraldsson,,,,,candidate_only,ЦАП|ФРВ|ЦП|ФРВ
+,,candidate,club,Лилль,Maurits Kjærgaard,MID,club:lille:maurits-kjaergaard,,,,,sa_confirmed_ls_candidate,ЦП|ЦАП|ЦОП|ЗАП
+,,candidate,club,Лилль,Ngal’Ayel Mukau,MID,club:lille:ngalayel-mukau,,,,,candidate_only,ЦОП|ЦП|ПП|ПЗ|ПЦП
+,,candidate,club,Манчестер Сити,Iliman Ndiaye,MID,club:manchester-city:iliman-ndiaye,,,,,candidate_only,ЛП|ПП|ЛВ|ПВ|ПП
+,,candidate,club,Манчестер Сити,Nico O’Reilly,DEF,club:manchester-city:nico-oreilly,,,,,candidate_only,ЛЗ|ЦП|ЛП|ЦОП|ЗАП
+,,candidate,club,Манчестер Юнайтед,Bryan Mbeumo,MID,club:manchester-united:bryan-mbeumo,,,,,candidate_only,ПП|ПВ|ФРВ|ПП
+,,candidate,club,Манчестер Юнайтед,Manuel Ugarte,MID,club:manchester-united:manuel-ugarte,,,,,ls_confirmed_sa_unmatched,ЦОП|ЦП|РЕЗ
+,,candidate,club,Манчестер Юнайтед,Patrick Dorgu,MID,club:manchester-united:patrick-dorgu,,,,,candidate_only,ЛП|ЛЗ|ЗАП
+,,candidate,club,Милан,Alexis Saelemaekers,DEF,club:ac-milan:alexis-saelemaekers,,,,,candidate_only,ПЗ|ПП|РЕЗ
+,,candidate,club,Милан,Christian Pulisic,MID,club:ac-milan:christian-pulisic,,,,,candidate_only,ЦАП|ПВ|ПП|ФРВ|ЛАП
+,,candidate,club,Милан,Omari Hutchinson,MID,club:ac-milan:omari-hutchinson,,,,,candidate_only,ПП|ЦАП|ПВ|ЗАП
+,,candidate,club,Милан,Samuel Chukwueze,MID,club:ac-milan:samuel-chukwueze,,,,,candidate_only,ПП|ЛП|ПВ|ЛВ|ЗАП
+,,candidate,club,Наполи,Alessandro Buongiorno,DEF,club:napoli:alessandro-buongiorno,,,,,ls_confirmed_sa_unmatched,ЦЗ|ЗАП
+,,candidate,club,Реал Мадрид,Rodrygo,FWD,club:real-madrid:rodrygo,,,,,ls_confirmed_sa_unmatched,ЛВ|ПВ|ФРВ|ЛП|ПП|ЦАП|РЕЗ
+,,candidate,club,Реал Мадрид,Álvaro Carreras,DEF,club:real-madrid:alvaro-carreras,,,,,ls_confirmed_sa_candidate,ЛЗ|ЦЗ|ЛП|ЗАП
+,,candidate,club,Рома,Devyne Rensch,MID,club:roma:devyne-rensch,,,,,candidate_only,ПП|ЛП|ЦЗ|ПЗ|ЛЗ|РЕЗ
+,,candidate,club,Рома,Paulo Dybala,MID,club:roma:paulo-dybala,,,,,candidate_only,ЦАП|ФРВ|ПАП
+,,candidate,club,Тоттенхэм,Archie Gray,MID,club:tottenham:archie-gray,,,,,candidate_only,ЦОП|ЦЗ|ПЗ|ЦП|ПП|ЗАП
+,,candidate,club,Тоттенхэм,Mathys Tel,MID,club:tottenham:mathys-tel,,,,,candidate_only,ЛП|ЛВ|ФРВ|ЦАП|ЛП
+,,candidate,club,Тоттенхэм,Xavi Simons,MID,club:tottenham:xavi-simons,,,,,ls_confirmed_sa_unmatched,ЦАП|ЛП|ЛВ|ФРВ|РЕЗ
+,,candidate,club,Фенербахче,Dorgeles Nene,MID,club:fenerbahce:dorgeles-nene,,,,,sa_confirmed_ls_candidate,ПП|ЛП|ПВ|ЛВ|ЗАП
+,,candidate,club,Фенербахче,Mason Greenwood,MID,club:fenerbahce:mason-greenwood,,,,,candidate_only,ПП|ЦАП|ПВ|ФРВ|ПП
+,,candidate,club,Фенербахче,NGolo Kante,MID,club:fenerbahce:ngolo-kante,,,,,candidate_only,ЦОП|ЦП|ЗАП
+,,candidate,club,Фенербахче,Oguz Aydin,MID,club:fenerbahce:oguz-aydin,,,,,candidate_only,ЛП|ПП|ЛВ|ПВ|ЛП
+,,candidate,club,Челси,Geovany Quenda,MID,club:chelsea:geovany-quenda,,,,,candidate_only,ПП|ЛП|ЦАП|ПВ|ЛВ|ЦП|ЗАП
+,,candidate,club,Челси,Jamie Gittens,MID,club:chelsea:jamie-gittens,,,,,candidate_only,ЛП|ЛВ|ЗАП
+,,candidate,club,Челси,Pedro Neto,MID,club:chelsea:pedro-neto,,,,,candidate_only,ПП|ЛП|ПВ|ЛВ|ПП
+,,candidate,club,Ювентус,Kenan Yıldız,MID,club:juventus:kenan-yildiz,,,,,sa_confirmed_ls_unmatched,ЦАП|ЛП|ФРВ|ЛВ|РЕЗ
+,,candidate,club,Ювентус,Kerim Alajbegović,MID,club:juventus:kerim-alajbegovic,,,,,candidate_only,ЦАП|ЛП|ЛВ|ФРВ|ЛП
+,,candidate,club,Ювентус,Nicolás González,MID,club:juventus:nicolas-gonzalez,,,,,candidate_only,ЛП|ПП|ЦАП|ЛВ|ПВ|ФРВ|ЗАП
+,,candidate,national,Англия,Anthony Gordon,FWD,nation:angliya:anthony-gordon,,,,,candidate_only,LW
+,,candidate,national,Англия,Declan Rice,MID,nation:angliya:declan-rice,,,,,sa_confirmed_ls_unmatched,DM
+,,candidate,national,Англия,Eberechi Eze,MID,nation:angliya:eberechi-eze,,,,,candidate_only,AM
+,,candidate,national,Англия,Elliot Anderson,MID,nation:angliya:elliot-anderson,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Англия,Ezri Konsa,DEF,nation:angliya:ezri-konsa,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Англия,Harry Kane,FWD,nation:angliya:harry-kane,,,,,candidate_only,CF
+,,candidate,national,Англия,James Garner,MID,nation:angliya:james-garner,,,,,candidate_only,CM
+,,candidate,national,Англия,Jarell Quansah,DEF,nation:angliya:jarell-quansah,,,,,candidate_only,CB
+,,candidate,national,Англия,Jordan Pickford,GK,nation:angliya:jordan-pickford,,,,,candidate_only,GK
+,,candidate,national,Англия,Jude Bellingham,MID,nation:angliya:jude-bellingham,,,,,candidate_only,AM
+,,candidate,national,Англия,Lewis Hall,DEF,nation:angliya:lewis-hall,,,,,candidate_only,LB
+,,candidate,national,Англия,Morgan Rogers,MID,nation:angliya:morgan-rogers,,,,,candidate_only,AM
+,,candidate,national,Англия,Myles Lewis-Skelly,DEF,nation:angliya:myles-lewis-skelly,,,,,candidate_only,LB
+,,candidate,national,Англия,Rio Ngumoha,FWD,nation:angliya:rio-ngumoha,,,,,sa_confirmed_ls_unmatched,LW
+,,candidate,national,Англия,Trent Alexander-Arnold,DEF,nation:angliya:trent-alexander-arnold,,,,,candidate_only,RB
+,,candidate,national,Бельгия,Brandon Mechele,DEF,nation:belgiya:brandon-mechele,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Бельгия,Charles De Ketelaere,MID,nation:belgiya:charles-de-ketelaere,,,,,candidate_only,AM
+,,candidate,national,Бельгия,Diego Moreira,FWD,nation:belgiya:diego-moreira,,,,,sa_confirmed_ls_unmatched,LW
+,,candidate,national,Бельгия,Dodi Lukebakio,FWD,nation:belgiya:dodi-lukebakio,,,,,sa_confirmed_ls_unmatched,RW
+,,candidate,national,Бельгия,Kevin De Bruyne,MID,nation:belgiya:kevin-de-bruyne,,,,,sa_confirmed_ls_unmatched,AM
+,,candidate,national,Бельгия,Maxim De Cuyper,DEF,nation:belgiya:maxim-de-cuyper,,,,,sa_confirmed_ls_unmatched,LB
+,,candidate,national,Бельгия,Mika Godts,FWD,nation:belgiya:mika-godts,,,,,sa_confirmed_ls_unmatched,LW
+,,candidate,national,Бельгия,Nathan Ngoy,DEF,nation:belgiya:nathan-ngoy,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Бельгия,Nicolas Raskin,MID,nation:belgiya:nicolas-raskin,,,,,sa_confirmed_ls_unmatched,DM
+,,candidate,national,Бельгия,Senne Lammens,GK,nation:belgiya:senne-lammens,,,,,sa_confirmed_ls_unmatched,GK
+,,candidate,national,Бельгия,Timothy Castagne,DEF,nation:belgiya:timothy-castagne,,,,,sa_confirmed_ls_unmatched,RB
+,,candidate,national,Бельгия,Youri Tielemans,MID,nation:belgiya:youri-tielemans,,,,,candidate_only,CM
+,,candidate,national,Германия,Felix Nmecha,MID,nation:germaniya:felix-nmecha,,,,,candidate_only,CM
+,,candidate,national,Германия,Jonathan Tah,DEF,nation:germaniya:jonathan-tah,,,,,candidate_only,CB
+,,candidate,national,Германия,Joshua Kimmich,MID,nation:germaniya:joshua-kimmich,,,,,candidate_only,DM
+,,candidate,national,Германия,Kai Havertz,FWD,nation:germaniya:kai-havertz,,,,,candidate_only,CF
+,,candidate,national,Германия,Marc-Andre ter Stegen,GK,nation:germaniya:marc-andre-ter-stegen,,,,,sa_confirmed_ls_unmatched,GK
+,,candidate,national,Германия,Nathaniel Brown,DEF,nation:germaniya:nathaniel-brown,,,,,sa_confirmed_ls_unmatched,LB
+,,candidate,national,Германия,Nico Schlotterbeck,DEF,nation:germaniya:nico-schlotterbeck,,,,,candidate_only,CB
+,,candidate,national,Германия,Philipp Treu,DEF,nation:germaniya:philipp-treu,,,,,sa_confirmed_ls_unmatched,RB
+,,candidate,national,Германия,Younes Ebnoutalib,FWD,nation:germaniya:younes-ebnoutalib,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Греция,Athanasios Androutsos,MID,nation:gretsiya:athanasios-androutsos,,,,,candidate_only,CM
+,,candidate,national,Греция,Christos Tzolis,FWD,nation:gretsiya:christos-tzolis,,,,,sa_confirmed_ls_unmatched,LW
+,,candidate,national,Греция,Dimitris Kourbelis,MID,nation:gretsiya:dimitris-kourbelis,,,,,candidate_only,DM
+,,candidate,national,Греция,Fotis Ioannidis,FWD,nation:gretsiya:fotis-ioannidis,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Греция,Giorgos Masouras,FWD,nation:gretsiya:giorgos-masouras,,,,,sa_confirmed_ls_unmatched,RW
+,,candidate,national,Греция,Konstantinos Karetsas,MID,nation:gretsiya:konstantinos-karetsas,,,,,sa_confirmed_ls_unmatched,AM
+,,candidate,national,Греция,Konstantinos Mavropanos,DEF,nation:gretsiya:konstantinos-mavropanos,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Греция,Konstantinos Tzolakis,GK,nation:gretsiya:konstantinos-tzolakis,,,,,sa_confirmed_ls_unmatched,GK
+,,candidate,national,Греция,Kostas Tsimikas,DEF,nation:gretsiya:kostas-tsimikas,,,,,candidate_only,LB
+,,candidate,national,Греция,Lazaros Rota,DEF,nation:gretsiya:lazaros-rota,,,,,sa_confirmed_ls_unmatched,RB
+,,candidate,national,Греция,Nectarios Triantis,MID,nation:gretsiya:nectarios-triantis,,,,,sa_confirmed_ls_unmatched,DM
+,,candidate,national,Греция,Panagiotis Retsos,DEF,nation:gretsiya:panagiotis-retsos,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Греция,Tasos Douvikas,FWD,nation:gretsiya:tasos-douvikas,,,,,candidate_only,CF
+,,candidate,national,Греция,Vangelis Pavlidis,FWD,nation:gretsiya:vangelis-pavlidis,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Дания,Andreas Skov Olsen,FWD,nation:daniya:andreas-skov-olsen,,,,,sa_confirmed_ls_unmatched,RW
+,,candidate,national,Дания,Gustav Isaksen,FWD,nation:daniya:gustav-isaksen,,,,,candidate_only,RW
+,,candidate,national,Дания,Joachim Andersen,DEF,nation:daniya:joachim-andersen,,,,,candidate_only,CB
+,,candidate,national,Дания,Joakim Maehle,DEF,nation:daniya:joakim-maehle,,,,,candidate_only,LB
+,,candidate,national,Дания,Mads Hermansen,GK,nation:daniya:mads-hermansen,,,,,sa_confirmed_ls_unmatched,GK
+,,candidate,national,Дания,Mathias Jensen,MID,nation:daniya:mathias-jensen,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Дания,Mikkel Damsgaard,MID,nation:daniya:mikkel-damsgaard,,,,,candidate_only,AM
+,,candidate,national,Дания,Mohamed Daramy,FWD,nation:daniya:mohamed-daramy,,,,,candidate_only,LW
+,,candidate,national,Дания,Morten Hjulmand,MID,nation:daniya:morten-hjulmand,,,,,sa_confirmed_ls_unmatched,DM
+,,candidate,national,Дания,Oliver Provstgaard,DEF,nation:daniya:oliver-provstgaard,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Дания,Rasmus Hojlund,FWD,nation:daniya:rasmus-hojlund,,,,,candidate_only,CF
+,,candidate,national,Дания,Rasmus Nissen Kristensen,DEF,nation:daniya:rasmus-nissen-kristensen,,,,,sa_confirmed_ls_unmatched,RB
+,,candidate,national,Дания,Victor Froholdt,MID,nation:daniya:victor-froholdt,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Испания,Aymeric Laporte,DEF,nation:ispaniya:aymeric-laporte,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Испания,Dean Huijsen,DEF,nation:ispaniya:dean-huijsen,,,,,candidate_only,CB
+,,candidate,national,Испания,Fabian Ruiz,MID,nation:ispaniya:fabian-ruiz,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Испания,Fermin Lopez,MID,nation:ispaniya:fermin-lopez,,,,,sa_confirmed_ls_unmatched,AM
+,,candidate,national,Испания,Ferran Torres,FWD,nation:ispaniya:ferran-torres,,,,,sa_confirmed_ls_unmatched,RW
+,,candidate,national,Испания,Lamine Yamal,FWD,nation:ispaniya:lamine-yamal,,,,,sa_confirmed_ls_unmatched,RW
+,,candidate,national,Испания,Marc Cucurella,DEF,nation:ispaniya:marc-cucurella,,,,,sa_confirmed_ls_unmatched,LB
+,,candidate,national,Испания,Marc Pubill,DEF,nation:ispaniya:marc-pubill,,,,,sa_confirmed_ls_unmatched,RB
+,,candidate,national,Испания,Martin Zubimendi,MID,nation:ispaniya:martin-zubimendi,,,,,sa_confirmed_ls_unmatched,DM
+,,candidate,national,Испания,Mikel Merino,MID,nation:ispaniya:mikel-merino,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Испания,Mikel Oyarzabal,FWD,nation:ispaniya:mikel-oyarzabal,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Испания,Nico Williams,FWD,nation:ispaniya:nico-williams,,,,,sa_confirmed_ls_unmatched,LW
+,,candidate,national,Испания,Pau Cubarsi,DEF,nation:ispaniya:pau-cubarsi,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Испания,Pedri,MID,nation:ispaniya:pedri,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Испания,Unai Simon,GK,nation:ispaniya:unai-simon,,,,,sa_confirmed_ls_unmatched,GK
+,,candidate,national,Испания,Yeremy Pino,FWD,nation:ispaniya:yeremy-pino,,,,,sa_confirmed_ls_unmatched,RW
+,,candidate,national,Италия,Alessandro Bastoni,DEF,nation:italiya:alessandro-bastoni,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Италия,Davide Frattesi,MID,nation:italiya:davide-frattesi,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Италия,Francesco Pio Esposito,FWD,nation:italiya:francesco-pio-esposito,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Италия,Gianluca Scamacca,FWD,nation:italiya:gianluca-scamacca,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Италия,Gianluigi Donnarumma,GK,nation:italiya:gianluigi-donnarumma,,,,,sa_confirmed_ls_unmatched,GK
+,,candidate,national,Италия,Giorgio Scalvini,DEF,nation:italiya:giorgio-scalvini,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Италия,Issa Doumbia,MID,nation:italiya:issa-doumbia,,,,,sa_confirmed_ls_unmatched,MF
+,,candidate,national,Италия,Michael Kayode,DEF,nation:italiya:michael-kayode,,,,,candidate_only,RB
+,,candidate,national,Италия,Nicolo Barella,MID,nation:italiya:nicolo-barella,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Италия,Nicolo Cambiaghi,FWD,nation:italiya:nicolo-cambiaghi,,,,,sa_confirmed_ls_unmatched,LW
+,,candidate,national,Италия,Riccardo Calafiori,DEF,nation:italiya:riccardo-calafiori,,,,,sa_confirmed_ls_unmatched,LB
+,,candidate,national,Италия,Sandro Tonali,MID,nation:italiya:sandro-tonali,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Нидерланды,Bart Verbruggen,GK,nation:niderlandy:bart-verbruggen,,,,,sa_confirmed_ls_unmatched,GK
+,,candidate,national,Нидерланды,Cody Gakpo,FWD,nation:niderlandy:cody-gakpo,,,,,candidate_only,LW
+,,candidate,national,Нидерланды,Crysencio Summerville,FWD,nation:niderlandy:crysencio-summerville,,,,,candidate_only,LW
+,,candidate,national,Нидерланды,Denzel Dumfries,DEF,nation:niderlandy:denzel-dumfries,,,,,candidate_only,RWB
+,,candidate,national,Нидерланды,Jan Paul van Hecke,DEF,nation:niderlandy:jan-paul-van-hecke,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Нидерланды,Joey Veerman,MID,nation:niderlandy:joey-veerman,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Нидерланды,Mexx Meerdink,FWD,nation:niderlandy:mexx-meerdink,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Нидерланды,Micky van de Ven,DEF,nation:niderlandy:micky-van-de-ven,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Нидерланды,Noa Lang,FWD,nation:niderlandy:noa-lang,,,,,sa_confirmed_ls_unmatched,LW
+,,candidate,national,Нидерланды,Quinten Timber,MID,nation:niderlandy:quinten-timber,,,,,candidate_only,CM
+,,candidate,national,Нидерланды,Tijjani Reijnders,MID,nation:niderlandy:tijjani-reijnders,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Норвегия,Andreas Schjelderup,FWD,nation:norvegiya:andreas-schjelderup,,,,,sa_confirmed_ls_unmatched,LW
+,,candidate,national,Норвегия,Antonio Nusa,FWD,nation:norvegiya:antonio-nusa,,,,,candidate_only,LW
+,,candidate,national,Норвегия,David Moller Wolfe,DEF,nation:norvegiya:david-moller-wolfe,,,,,candidate_only,LB
+,,candidate,national,Норвегия,Egil Selvik,GK,nation:norvegiya:egil-selvik,,,,,sa_confirmed_ls_unmatched,GK
+,,candidate,national,Норвегия,Erling Haaland,FWD,nation:norvegiya:erling-haaland,,,,,candidate_only,CF
+,,candidate,national,Норвегия,Julian Ryerson,DEF,nation:norvegiya:julian-ryerson,,,,,sa_confirmed_ls_unmatched,RB
+,,candidate,national,Норвегия,Kristoffer Ajer,DEF,nation:norvegiya:kristoffer-ajer,,,,,candidate_only,CB
+,,candidate,national,Норвегия,Martin Odegaard,MID,nation:norvegiya:martin-odegaard,,,,,candidate_only,AM
+,,candidate,national,Норвегия,Orjan Nyland,GK,nation:norvegiya:orjan-nyland,,,,,sa_confirmed_ls_unmatched,GK
+,,candidate,national,Норвегия,Oscar Bobb,FWD,nation:norvegiya:oscar-bobb,,,,,sa_confirmed_ls_unmatched,RW
+,,candidate,national,Норвегия,Patrick Berg,MID,nation:norvegiya:patrick-berg,,,,,sa_confirmed_ls_unmatched,DM
+,,candidate,national,Норвегия,Sander Berge,MID,nation:norvegiya:sander-berge,,,,,candidate_only,DM
+,,candidate,national,Норвегия,Thelo Aasgaard,MID,nation:norvegiya:thelo-aasgaard,,,,,candidate_only,AM
+,,candidate,national,Норвегия,Torbjorn Heggem,DEF,nation:norvegiya:torbjorn-heggem,,,,,candidate_only,CB
+,,candidate,national,Португалия,Bernardo Silva,FWD,nation:portugaliya:bernardo-silva,,,,,sa_confirmed_ls_unmatched,RW
+,,candidate,national,Португалия,Bruno Fernandes,MID,nation:portugaliya:bruno-fernandes,,,,,sa_confirmed_ls_unmatched,AM
+,,candidate,national,Португалия,Diogo Costa,GK,nation:portugaliya:diogo-costa,,,,,candidate_only,GK
+,,candidate,national,Португалия,Diogo Dalot,DEF,nation:portugaliya:diogo-dalot,,,,,sa_confirmed_ls_unmatched,RB
+,,candidate,national,Португалия,Francisco Trincao,FWD,nation:portugaliya:francisco-trincao,,,,,sa_confirmed_ls_unmatched,RW
+,,candidate,national,Португалия,Goncalo Ramos,FWD,nation:portugaliya:goncalo-ramos,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Португалия,Joao Cancelo,DEF,nation:portugaliya:joao-cancelo,,,,,sa_confirmed_ls_unmatched,RB
+,,candidate,national,Португалия,Joao Felix,FWD,nation:portugaliya:joao-felix,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Португалия,Joao Neves,MID,nation:portugaliya:joao-neves,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Португалия,Joao Palhinha,MID,nation:portugaliya:joao-palhinha,,,,,candidate_only,DM
+,,candidate,national,Португалия,Pedro Neto,FWD,nation:portugaliya:pedro-neto,,,,,candidate_only,RW
+,,candidate,national,Португалия,Renato Veiga,DEF,nation:portugaliya:renato-veiga,,,,,candidate_only,CB
+,,candidate,national,Португалия,Ruben Dias,DEF,nation:portugaliya:ruben-dias,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Португалия,Ruben Neves,MID,nation:portugaliya:ruben-neves,,,,,candidate_only,CM
+,,candidate,national,Португалия,Vitinha,MID,nation:portugaliya:vitinha,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Уэльс,Ben Davies,DEF,nation:uels:ben-davies,,,,,candidate_only,CB
+,,candidate,national,Уэльс,Brennan Johnson,FWD,nation:uels:brennan-johnson,,,,,candidate_only,RW
+,,candidate,national,Уэльс,Dan James,FWD,nation:uels:dan-james,,,,,candidate_only,LW
+,,candidate,national,Уэльс,Danny Ward,GK,nation:uels:danny-ward,,,,,candidate_only,GK
+,,candidate,national,Уэльс,David Brooks,FWD,nation:uels:david-brooks,,,,,candidate_only,RW
+,,candidate,national,Уэльс,Ethan Ampadu,MID,nation:uels:ethan-ampadu,,,,,candidate_only,DM
+,,candidate,national,Уэльс,Harry Wilson,FWD,nation:uels:harry-wilson,,,,,sa_confirmed_ls_unmatched,RW
+,,candidate,national,Уэльс,Jay Dasilva,DEF,nation:uels:jay-dasilva,,,,,candidate_only,LB
+,,candidate,national,Уэльс,Josh Sheehan,MID,nation:uels:josh-sheehan,,,,,candidate_only,CM
+,,candidate,national,Уэльс,Lewis Koumas,FWD,nation:uels:lewis-koumas,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Уэльс,Liam Cullen,FWD,nation:uels:liam-cullen,,,,,candidate_only,CF
+,,candidate,national,Уэльс,Neco Williams,DEF,nation:uels:neco-williams,,,,,candidate_only,RB
+,,candidate,national,Франция,Adrien Rabiot,MID,nation:frantsiya:adrien-rabiot,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Франция,Adrien Truffert,DEF,nation:frantsiya:adrien-truffert,,,,,sa_confirmed_ls_unmatched,LB
+,,candidate,national,Франция,Bradley Barcola,FWD,nation:frantsiya:bradley-barcola,,,,,sa_confirmed_ls_unmatched,LW
+,,candidate,national,Франция,Desire Doue,MID,nation:frantsiya:desire-doue,,,,,sa_confirmed_ls_unmatched,AM
+,,candidate,national,Франция,Eduardo Camavinga,MID,nation:frantsiya:eduardo-camavinga,,,,,candidate_only,CM
+,,candidate,national,Франция,Jeremy Jacquet,DEF,nation:frantsiya:jeremy-jacquet,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Франция,Kylian Mbappe,FWD,nation:frantsiya:kylian-mbappe,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Франция,Lucas Da Cunha,MID,nation:frantsiya:lucas-da-cunha,,,,,sa_confirmed_ls_unmatched,AM
+,,candidate,national,Франция,Michael Olise,FWD,nation:frantsiya:michael-olise,,,,,candidate_only,RW
+,,candidate,national,Франция,Mike Maignan,GK,nation:frantsiya:mike-maignan,,,,,candidate_only,GK
+,,candidate,national,Франция,Rayan Cherki,MID,nation:frantsiya:rayan-cherki,,,,,sa_confirmed_ls_unmatched,AM
+,,candidate,national,Хорватия,Ante Budimir,FWD,nation:khorvatiya:ante-budimir,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Хорватия,Dominik Livakovic,GK,nation:khorvatiya:dominik-livakovic,,,,,sa_confirmed_ls_unmatched,GK
+,,candidate,national,Хорватия,Igor Matanovic,FWD,nation:khorvatiya:igor-matanovic,,,,,sa_confirmed_ls_unmatched,CF
+,,candidate,national,Хорватия,Ivan Perisic,FWD,nation:khorvatiya:ivan-perisic,,,,,sa_confirmed_ls_unmatched,LW
+,,candidate,national,Хорватия,Ivan Smolcic,DEF,nation:khorvatiya:ivan-smolcic,,,,,sa_confirmed_ls_unmatched,RB
+,,candidate,national,Хорватия,Josip Misic,MID,nation:khorvatiya:josip-misic,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Хорватия,Josip Stanisic,DEF,nation:khorvatiya:josip-stanisic,,,,,sa_confirmed_ls_unmatched,RB
+,,candidate,national,Хорватия,Josko Gvardiol,DEF,nation:khorvatiya:josko-gvardiol,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Хорватия,Luka Modric,MID,nation:khorvatiya:luka-modric,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Хорватия,Luka Vuskovic,DEF,nation:khorvatiya:luka-vuskovic,,,,,sa_confirmed_ls_unmatched,CB
+,,candidate,national,Хорватия,Marco Pasalic,FWD,nation:khorvatiya:marco-pasalic,,,,,sa_confirmed_ls_unmatched,RW
+,,candidate,national,Хорватия,Mario Pasalic,MID,nation:khorvatiya:mario-pasalic,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Хорватия,Mateo Kovacic,MID,nation:khorvatiya:mateo-kovacic,,,,,sa_confirmed_ls_unmatched,CM
+,,candidate,national,Хорватия,Nikola Vlasic,MID,nation:khorvatiya:nikola-vlasic,,,,,sa_confirmed_ls_unmatched,AM
+,,candidate,national,Хорватия,Petar Sucic,MID,nation:khorvatiya:petar-sucic,,,,,sa_confirmed_ls_unmatched,CM

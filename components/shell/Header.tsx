@@ -42,6 +42,7 @@ const LEFT_TABS: Tab[] = [
 const RIGHT_TABS: Tab[] = [
   { href: '/matches', label: 'Матчи', icon: '⚽' },
   { href: '/predictions', label: 'Прогнозы', icon: '✎' },
+  { href: '/analytics', label: 'Аналитика', icon: '◎' },
   { href: '/ratings', label: 'Рейтинги', icon: '▲' },
   { href: '/participants', label: 'Участники', icon: '☺' },
   { href: '/admin', label: 'Админка', icon: '⚙', adminOnly: true },
@@ -52,7 +53,7 @@ const iconLines:Record<string,string>={
  '/collection':'M7 3h12v15H7z M5 7H3v14h12v-1', '/lineups':'M3 4h18v16H3z M12 4v16 M3 9h3v6H3m18-6h-3v6h3',
  '/achievements':'M8 3h8v8a4 4 0 0 1-8 0z M8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 3v5m-4 0h8',
  '/matches':'M4 5h16v13H4z M8 9v5m4-5v5m4-5v5', '/predictions':'M5 19l3-1L19 7l-3-3L5 15z M4 21h16',
- '/ratings':'M3 20h18 M5 20v-6h4v6m1 0V5h4v15m1 0V9h4v11', '/participants':'M15 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM5 20v-2c0-3 4-5 7-5s7 2 7 5v2z',
+ '/analytics':'M3 3v18h18 M7 16l4-6 4 3 5-8', '/ratings':'M3 20h18 M5 20v-6h4v6m1 0V5h4v15m1 0V9h4v11', '/participants':'M15 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM5 20v-2c0-3 4-5 7-5s7 2 7 5v2z',
  '/admin':'M12 3 4 7v5c0 4 4 7 8 9 4-2 8-5 8-9V7z M9 12l2 2 4-4'
 };
 function LeagueNavIcon({tab}:{tab:string}){

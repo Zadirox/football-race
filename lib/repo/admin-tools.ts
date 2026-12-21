@@ -34,6 +34,7 @@ import { CLUB_PACK_ID, getActiveClubPack, getActiveNationalPack, grantNationalPa
 import { closePending, lockAnyPending, lockPlayer, logActivity, persistState } from '@/lib/repo/game-tx';
 import { applyExpiryDecision } from '@/lib/repo/pending';
 import { recordAchievementProgressSafe } from '@/lib/repo/achievements';
+import { assertAccrualPathAllowed, isBonus2UnifiedAccrualEnabled } from '@/lib/bonus2/apply/service';
 
 export type AdminPendingView = {
   id: string;
@@ -374,6 +375,21 @@ export async function awardManualLineupBonus(
 
     if (!slot) throw new AppError('NOT_FOUND', 'Слот состава не найден');
 
+    // B7.6: mutual exclusion of old/new accrual paths for one event.
+    // When unified bonus2 accrual is enabled, legacy manual lineup_bonus path is blocked.
+    // When disabled (default), legacy path remains unchanged.
+    const bonus2Enabled = isBonus2UnifiedAccrualEnabled();
+    const [b7Eval] = await (tx as any)`
+      select id from public.player_performance_evaluations
+      where lineup_slot_id = ${slot.id}::uuid and match_id = ${slot.match_id}::uuid and engine_mode = 'enabled'
+      limit 1
+    `;
+    assertAccrualPathAllowed({
+      requested: 'legacy_lineup_bonus',
+      bonus2Enabled,
+      eventHasBonus2Applied: !!b7Eval,
+    });
+
     const role = slot.role_group;
     if (role !== 'GK' && role !== 'DEF' && role !== 'MID' && role !== 'FWD') {
       throw new AppError('INVALID_INPUT', 'Ручной бонус доступен только для карточек состава (вратарь, защитник, полузащитник, нападающий)');
@@ -689,6 +705,14 @@ export async function submitManualLineupBonusBatch(
       `;
 
       if (shouldAward) {
+        // B7.6: mutual exclusion - legacy batch lineup_bonus blocked when unified bonus2 accrual is enabled.
+        const bonus2Enabled = isBonus2UnifiedAccrualEnabled();
+        const [b7Eval] = await (tx as any)`
+          select id from public.player_performance_evaluations
+          where lineup_slot_id = ${slot.id}::uuid and match_id = ${slot.match_id}::uuid and engine_mode = 'enabled'
+          limit 1
+        `;
+        assertAccrualPathAllowed({ requested: 'legacy_lineup_bonus', bonus2Enabled, eventHasBonus2Applied: !!b7Eval });
         await tx`
           insert into score_events (season_id, profile_id, kind, points, ref_table, ref_id)
           values (${slot.season_id}, ${slot.profile_id}, 'lineup_bonus', ${points}, ${refTable}, ${refId})

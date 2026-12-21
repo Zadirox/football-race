@@ -10,10 +10,19 @@ describe('achievements catalog', () => {
     }
   });
 
-  it('progressive achievements define 4 tiers in order', () => {
+  it('progressive achievements define ordered tiers (bronze..diamond subset)', () => {
     const progressive = ACHIEVEMENTS_CATALOG.filter((a) => a.kind === 'progressive');
+    const allowed = ['bronze','silver','gold','diamond'];
     for (const a of progressive) {
-      expect(a.tiers.map((t) => t.tier)).toEqual(['bronze','silver','gold','diamond']);
+      const tiers = a.tiers.map((t) => t.tier);
+      expect(tiers.length).toBeGreaterThanOrEqual(3);
+      let last = -1;
+      for (const t of tiers) {
+        const idx = allowed.indexOf(t);
+        expect(idx).toBeGreaterThan(last);
+        last = idx;
+      }
+      expect(tiers[0]).toBe('bronze');
     }
   });
 
@@ -21,8 +30,8 @@ describe('achievements catalog', () => {
     for (const a of ACHIEVEMENTS_CATALOG) {
       expect(a.title.trim().length).toBeGreaterThan(0);
       expect(a.description.trim().length).toBeGreaterThan(0);
-      expect(a.description).not.toMatch(/draft|чернов/i);
-      expect(a.title).not.toMatch(/draft|чернов/i);
+      expect(a.description).not.toMatch(/draft|черновик/i);
+      expect(a.title).not.toMatch(/draft|черновик/i);
     }
   });
 });

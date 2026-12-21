@@ -7,16 +7,26 @@ import { Panel, EmptyState, Notice } from '@/components/ui/Panel';
 import stadium from './stadium-board.module.css';
 import { formatRuDayMonth, formatRuKickoffMsk } from '@/lib/format';
 import { teamDisplay } from '@/lib/data/team-names';
-import type { MatchView } from '@/lib/types';
+import { RARITY_LABEL_RU, ROLE_LABEL_RU } from '@/lib/game/cards-ui';
+import type { LineupSlotView, MatchView } from '@/lib/types';
 
 const STATUS_LABEL: Record<MatchView['status'], string> = {
-  NS: 'не начался',
-  LIVE: 'идёт',
-  HT: 'перерыв',
-  FT: 'завершён',
-  PST: 'перенесён',
-  CANC: 'отменён',
-  ABD: 'прерван',
+  NS: 'Не начался',
+  LIVE: 'Live',
+  HT: 'Перерыв',
+  FT: 'Завершён',
+  PST: 'Перенесён',
+  CANC: 'Отменён',
+  ABD: 'Прерван',
+};
+
+const SLOT_LABEL: Record<string, string> = { GK: 'Вратарь', OF1: 'Полевой 1', OF2: 'Полевой 2' };
+
+type Props = {
+  matches: MatchView[];
+  gameDate?: string;
+  lineupsByMatch?: Record<string, LineupSlotView[]>;
+  isAuthenticated?: boolean;
 };
 
 function kickoffMsk(iso: string): string {
@@ -24,13 +34,50 @@ function kickoffMsk(iso: string): string {
 }
 
 function Crest({ name, url }: { name: string; url: string | null }) {
-  const [failed,setFailed]=useState(false);
-  return url&&!failed ? <img className={stadium.crest} src={url} alt="" loading="lazy" onError={()=>setFailed(true)}/>
-   : <span className={stadium.monogram} aria-hidden="true">{name.split(/\s+/).slice(0,2).map(x=>x[0]??'').join('').toUpperCase()||'ФК'}</span>;
+  const [failed, setFailed] = useState(false);
+  return url && !failed ? (
+    <img className={stadium.crest} src={url} alt="" loading="lazy" onError={() => setFailed(true)} />
+  ) : (
+    <span className={stadium.monogram} aria-hidden="true">
+      {name.split(/\s+/).slice(0, 2).map((x) => x[0] ?? '').join('').toUpperCase() || 'FC'}
+    </span>
+  );
 }
 
-export function MatchesClient({ matches, gameDate }: { matches: MatchView[]; gameDate?: string }) {
+function StatBar({ label, home, away, suffix = '' }: { label: string; home: number | null; away: number | null; suffix?: string }) {
+  const h = typeof home === 'number' ? home : null;
+  const a = typeof away === 'number' ? away : null;
+  const total = (h ?? 0) + (a ?? 0);
+  const hPct = total > 0 && h !== null ? (h / total) * 100 : 50;
+  const aPct = total > 0 && a !== null ? (a / total) * 100 : 50;
+  const missing = h === null && a === null;
+  return (
+    <div className={stadium.statRow}>
+      <span className={stadium.statVal}>{h === null ? '—' : `${h}${suffix}`}</span>
+      <div className={stadium.statMid}>
+        <span className={stadium.statLabel}>{label}</span>
+        <div className={stadium.statTrack} aria-hidden="true">
+          <div className={stadium.statHome} style={{ width: missing ? '50%' : `${hPct}%`, opacity: missing ? 0.25 : 1 }} />
+          <div className={stadium.statAway} style={{ width: missing ? '50%' : `${aPct}%`, opacity: missing ? 0.25 : 1 }} />
+        </div>
+        {missing && <span className={stadium.statHint}>нет подтверждённых данных</span>}
+      </div>
+      <span className={stadium.statVal}>{a === null ? '—' : `${a}${suffix}`}</span>
+    </div>
+  );
+}
+
+function preliminaryMultiplierLabel(status: MatchView['status']): string {
+  if (status === 'FT') return 'Матч завершён — итоговый множитель будет подтверждён после расчёта.';
+  if (status === 'LIVE' || status === 'HT') return 'Live: показатели предварительные. Финальный множитель считается после подтверждения статистики матча.';
+  if (status === 'NS') return 'Матч ещё не начался. Множитель появится после подтверждённой статистики.';
+  return 'Статистика недоступна или матч не сыгран в обычном режиме.';
+}
+
+export function MatchesClient({ matches, gameDate, lineupsByMatch = {}, isAuthenticated = false }: Props) {
   const router = useRouter();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
   const leagues = useMemo(() => {
     const map = new Map<string, { code: string; title: string; count: number }>();
     for (const match of matches) {
@@ -43,6 +90,8 @@ export function MatchesClient({ matches, gameDate }: { matches: MatchView[]; gam
 
   const [league, setLeague] = useState<string | null>(null);
   const visible = league ? matches.filter((m) => m.leagueCode === league) : matches;
+  const selected = visible.find((m) => m.id === selectedId) ?? matches.find((m) => m.id === selectedId) ?? null;
+  const selectedLineup = selected ? (lineupsByMatch[selected.id] ?? []) : [];
 
   useEffect(() => {
     const now = Date.now();
@@ -54,49 +103,168 @@ export function MatchesClient({ matches, gameDate }: { matches: MatchView[]; gam
       return kickoff <= now + 15 * 60_000 && kickoff >= now - 6 * 60 * 60_000;
     });
     if (!shouldPoll) return;
-    const id = setInterval(() => {
-      router.refresh();
-    }, 30000);
+    const id = setInterval(() => { router.refresh(); }, 30000);
     return () => clearInterval(id);
   }, [matches, router]);
 
-  return <Panel title="Матчи дня"
-    subtitle="Расписание допущенных турниров. Начало матчей указано по московскому времени."
-    size="wide" winterRoom="matches" actions={<Link href="/predictions" className="btn btn--primary btn--sm">К прогнозам</Link>}>
-    <section className={stadium.board} aria-label="Табло матчей">
-      <div className={stadium.ribbon}>
-        <div className={stadium.filters} role="group" aria-label="Фильтр по турниру">
-          <button type="button" aria-pressed={league===null} onClick={()=>setLeague(null)}>Все <b>{matches.length}</b></button>
-          {leagues.map(item=><button type="button" key={item.code} aria-pressed={league===item.code} onClick={()=>setLeague(item.code)}>
-            {item.title} <b>{item.count}</b>
-          </button>)}
+  return (
+    <Panel
+      title="Матч-центр"
+      subtitle="Матчи тура, составы и предварительная аналитика. Live-данные предварительные и не используются для реальных начислений."
+      size="wide"
+      winterRoom="matches"
+      actions={<Link href="/predictions" className="btn btn--primary btn--sm">К прогнозам</Link>}
+    >
+      <section className={stadium.board} aria-label="Матчи тура">
+        <div className={stadium.ribbon}>
+          <div className={stadium.filters} role="group" aria-label="Фильтр по турниру">
+            <button type="button" aria-pressed={league === null} onClick={() => setLeague(null)}>Все <b>{matches.length}</b></button>
+            {leagues.map((item) => (
+              <button type="button" key={item.code} aria-pressed={league === item.code} onClick={() => setLeague(item.code)}>
+                {item.title} <b>{item.count}</b>
+              </button>
+            ))}
+          </div>
+          {gameDate && <time dateTime={gameDate} className={stadium.date}>{formatRuDayMonth(gameDate)}</time>}
         </div>
-        {gameDate&&<time dateTime={gameDate} className={stadium.date}>{formatRuDayMonth(gameDate)}</time>}
-      </div>
-      {visible.length===0
-       ? <EmptyState title="Матчей нет" text="Расписание появится здесь, когда будет собран игровой день."/>
-       : <ul className={stadium.matches}>{visible.map(match=>{
-         const live=match.status==='LIVE'||match.status==='HT';
-         const home=teamDisplay(match.homeName),away=teamDisplay(match.awayName);
-         const haveResult=match.homeScore!==null&&match.awayScore!==null;
-         const done=match.questionCount>0&&match.myAnswered===match.questionCount;
-         return <li key={match.id} className={stadium.row} data-live={live}>
-          <div className={stadium.league}>{match.leagueTitle}</div>
-          <div className={stadium.home}><Crest key={match.homeLogo??home.name} name={home.name} url={match.homeLogo}/><span>{home.name}</span></div>
-          <div className={stadium.score}>
-           <strong>{haveResult?`${match.homeScore} : ${match.awayScore}`:'— : —'}</strong>
-           <span>{match.minute!==null?`${match.minute}′`:<time dateTime={match.kickoffUtc}>{kickoffMsk(match.kickoffUtc)}</time>}</span>
-          </div>
-          <div className={stadium.away}><Crest key={match.awayLogo??away.name} name={away.name} url={match.awayLogo}/><span>{away.name}</span></div>
-          <div className={stadium.status}><b>{STATUS_LABEL[match.status]}</b><span>{match.status==='NS'?'Приём открыт':'Приём закрыт'}</span></div>
-          <div className={stadium.answers} aria-label={`Ответов: ${match.myAnswered} из ${match.questionCount}`} data-complete={done}>
-           {done&&<span aria-hidden="true">✓ </span>}{match.myAnswered}/{match.questionCount}
-          </div>
-         </li>
-       })}</ul>}
-      <div className={stadium.touchline}>
-        <Notice tone="info">Ночные матчи после 00:00 МСК относятся к предыдущему игровому дню. Он закрывается в 08:59:59 МСК.</Notice>
-      </div>
-    </section>
-  </Panel>;
+
+        {visible.length === 0 ? (
+          <EmptyState title="Матчей нет" text="Расписание появится здесь, когда будет доступно." />
+        ) : (
+          <ul className={stadium.matches}>
+            {visible.map((match) => {
+              const live = match.status === 'LIVE' || match.status === 'HT';
+              const home = teamDisplay(match.homeName);
+              const away = teamDisplay(match.awayName);
+              const haveResult = match.homeScore !== null && match.awayScore !== null;
+              const done = match.questionCount > 0 && match.myAnswered === match.questionCount;
+              const selectedRow = selectedId === match.id;
+              const lineup = lineupsByMatch[match.id] ?? [];
+              const myLineupCount = lineup.filter((s) => s.card).length;
+              return (
+                <li key={match.id}>
+                  <button
+                    type="button"
+                    className={stadium.row}
+                    data-live={live}
+                    data-selected={selectedRow}
+                    onClick={() => setSelectedId((cur) => (cur === match.id ? null : match.id))}
+                    aria-expanded={selectedRow}
+                    aria-controls={`match-detail-${match.id}`}
+                  >
+                    <div className={stadium.league}>{match.leagueTitle}</div>
+                    <div className={stadium.home}><Crest key={match.homeLogo ?? home.name} name={home.name} url={match.homeLogo} /><span>{home.name}</span></div>
+                    <div className={stadium.score}>
+                      <strong>{haveResult ? `${match.homeScore} : ${match.awayScore}` : '— : —'}</strong>
+                      <span>{match.minute !== null ? `${match.minute}'` : <time dateTime={match.kickoffUtc}>{kickoffMsk(match.kickoffUtc)}</time>}</span>
+                    </div>
+                    <div className={stadium.away}><Crest key={match.awayLogo ?? away.name} name={away.name} url={match.awayLogo} /><span>{away.name}</span></div>
+                    <div className={stadium.status}><b>{STATUS_LABEL[match.status]}</b><span>{myLineupCount > 0 ? `В составе: ${myLineupCount}` : (match.status === 'NS' ? 'Ожидает начала' : 'Матч в обработке')}</span></div>
+                    <div className={stadium.answers} aria-label={`Ответы: ${match.myAnswered} из ${match.questionCount}`} data-complete={done}>
+                      {done && <span aria-hidden="true">✓ </span>}{match.myAnswered}/{match.questionCount}
+                    </div>
+                  </button>
+
+                  {selectedRow && selected && (
+                    <div id={`match-detail-${match.id}`} className={stadium.detail}>
+                      <div className={stadium.detailGrid}>
+                        <section className={stadium.detailCard}>
+                          <h3 className={stadium.detailTitle}>Статус и счёт</h3>
+                          <div className={stadium.detailScore}>
+                            <span>{teamDisplay(selected.homeName).name}</span>
+                            <strong>{selected.homeScore ?? '—'} : {selected.awayScore ?? '—'}</strong>
+                            <span>{teamDisplay(selected.awayName).name}</span>
+                          </div>
+                          <div className={stadium.detailMeta}>
+                            <span className={stadium.pill} data-tone={live ? 'live' : 'neutral'}>{STATUS_LABEL[selected.status]}{selected.minute !== null ? ` · ${selected.minute}'` : ''}</span>
+                            <span className={stadium.pill}>Начало: {kickoffMsk(selected.kickoffUtc)} МСК</span>
+                          </div>
+                          <p className={stadium.detailNote}>{preliminaryMultiplierLabel(selected.status)}</p>
+                        </section>
+
+                        <section className={stadium.detailCard}>
+                          <h3 className={stadium.detailTitle}>Командная статистика</h3>
+                          <div className={stadium.statsList}>
+                            <StatBar label="Владение" home={selected.stats.possessionHome} away={selected.stats.possessionAway} suffix="%" />
+                            <StatBar label="Удары в створ" home={selected.stats.shotsOnTargetHome} away={selected.stats.shotsOnTargetAway} />
+                            <StatBar label="Угловые" home={selected.stats.cornersHome} away={selected.stats.cornersAway} />
+                            <StatBar label="Жёлтые" home={selected.stats.yellowCardsHome} away={selected.stats.yellowCardsAway} />
+                            <StatBar label="Красные" home={selected.stats.redCardsHome} away={selected.stats.redCardsAway} />
+                            <StatBar label="Счёт в перерыве (дом)" home={selected.stats.htHomeScore} away={selected.stats.htAwayScore} />
+                          </div>
+                          <p className={stadium.detailNote}>Статистика показывается по доступным данным матча. Отсутствие значения означает «нет подтверждённых данных».</p>
+                        </section>
+
+                        <section className={stadium.detailCard}>
+                          <h3 className={stadium.detailTitle}>События матча</h3>
+                          <div className={stadium.emptyBlock}>
+                            <strong>Лента событий пока недоступна</strong>
+                            <p>В текущем контуре нет подтверждённого источника событий матча. Блок готов к отображению, когда данные появятся в существующем контуре синхронизации.</p>
+                          </div>
+                        </section>
+
+                        <section className={stadium.detailCard}>
+                          <h3 className={stadium.detailTitle}>Ваш состав и предварительные бонусы</h3>
+                          {!isAuthenticated && <p className={stadium.detailNote}>Войдите, чтобы увидеть свой состав для матча.</p>}
+                          {isAuthenticated && selectedLineup.filter((s) => s.card).length === 0 && (
+                            <p className={stadium.detailNote}>На этот матч у вас не выставлен состав. <Link href="/lineups" className={stadium.inlineLink}>Открыть составы</Link></p>
+                          )}
+                          <div className={stadium.lineupList}>
+                            {selectedLineup.map((slot) => (
+                              <div key={slot.slot} className={stadium.lineupItem} data-empty={!slot.card}>
+                                <div className={stadium.lineupHead}>
+                                  <span className={stadium.slotBadge}>{SLOT_LABEL[slot.slot] ?? slot.slot}</span>
+                                  {slot.card ? <span className={stadium.playerName}>{slot.card.playerName}</span> : <span className={stadium.muted}>Слот пуст</span>}
+                                </div>
+                                {slot.card && (
+                                  <>
+                                    <div className={stadium.lineupMeta}>
+                                      <span>{ROLE_LABEL_RU[slot.card.roleGroup] ?? slot.card.roleGroup}</span>
+                                      <span>{slot.card.clubName ?? slot.card.nationalTeam}</span>
+                                      <span>{RARITY_LABEL_RU[slot.card.rarity] ?? slot.card.rarity}</span>
+                                    </div>
+                                    <div className={stadium.previewGrid}>
+                                      <div><span className={stadium.k}>Предв. множитель</span><strong className={stadium.v}>{slot.bonusAwarded ? `x${((slot.bonusPoints ?? 0) / Math.max(1, (slot.card.rarity === 'legend' ? 50 : slot.card.rarity === 'epic' ? 40 : slot.card.rarity === 'rare' ? 30 : 20))).toFixed(2)}` : 'ожидает данных'}</strong></div>
+                                      <div><span className={stadium.k}>Предв. бонус</span><strong className={stadium.v}>{slot.bonusAwarded ? `${slot.bonusPoints ?? 0}` : 'ожидает расчёта'}</strong></div>
+                                      <div><span className={stadium.k}>Статус</span><strong className={stadium.v}>{slot.bonusAwarded ? 'начислено (история)' : selected.status === 'FT' ? 'ожидает подтверждения' : selected.status === 'LIVE' || selected.status === 'HT' ? 'live (предв.)' : 'ожидание матча'}</strong></div>
+                                    </div>
+                                    <p className={stadium.detailNote}>
+                                      {slot.bonusAwarded
+                                        ? 'Показан фактический результат начисления из текущей системы. Исторические начисления не пересчитывались.'
+                                        : 'Предварительная оценка: фактический множитель определяется только по подтверждённой статистике после завершения/проверки матча. Live-данные не начисляют бонусы.'}
+                                    </p>
+                                  </>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        </section>
+
+                        <section className={stadium.detailCard}>
+                          <h3 className={stadium.detailTitle}>Критерии множителя (performance_v3)</h3>
+                          <div className={stadium.criteria}>
+                            <p className={stadium.detailNote}><strong>База (x1):</strong> рейтинг ≥ 5.9 или гол, или ассист, или сейвы ≥ 3, или отборы ≥ 2 (при подтверждённых данных).</p>
+                            <p className={stadium.detailNote}><strong>x1.5 / x2:</strong> зависят от позиции (вратарь/защитник/полузащитник/нападающий) и подтверждённых показателей. Уровни не суммируются — берётся максимальный доказанный.</p>
+                            <p className={stadium.detailNote}><strong>Важно:</strong> отсутствие данных ≠ ноль. Если показатель не подтверждён, уровень по нему не считается доказанным. Финальный расчёт выполняется после подтверждения статистики.</p>
+                          </div>
+                          <div className={stadium.emptyBlock}>
+                            <strong>Индивидуальная статистика футболистов</strong>
+                            <p>Показывается при наличии подтверждённого источника статистики. Сейчас отображается состояние ожидания: новые запросы к внешнему API не выполняются до закрытия ограничений B7/O-B2-004.</p>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        <div className={stadium.touchline}>
+          <Notice tone="info">Live-статус и показатели предварительные. Реальные бонусы начисляются только подтверждённым контуром после завершения и проверки данных. Прогнозы и существующая логика матчей сохранены.</Notice>
+        </div>
+      </section>
+    </Panel>
+  );
 }

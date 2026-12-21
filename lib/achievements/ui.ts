@@ -91,7 +91,18 @@ export function formatAchievementReward(reward: Pick<AchievementRewardView, 'kin
   }
 }
 
+const B6_TIERED_IDS = new Set(['form_spark', 'match_of_life', 'hot_hand_manager', 'precise_choice', 'team_balance']);
+const ART3_TIERED_IDS = new Set([
+  'coach', 'exact_score', 'full_team', 'matchday_participant', 'pack_opener', 'predictor',
+  'present', 'rare_find', 'risk_taker', 'sniper', 'streak', 'tactician', 'traveler',
+]);
+
 export function achievementBadgeSrc(achievementId: string, tier?: AchievementTier | null): string {
   if (achievementId === SECRET_HUNTER_ID && tier) return `/art/reward/tiers/${tier}.svg`;
+  // B7.6: per-tier emblems (ART-2.1 + ART-3). Static webp only (no Blender/GLB/WebGL).
+  if (tier && B6_TIERED_IDS.has(achievementId)) return `/assets/achievements/b6/${achievementId}/${tier}.webp`;
+  if (tier && ART3_TIERED_IDS.has(achievementId)) return `/assets/achievements/tiered/${achievementId}/${tier}.webp`;
+  // Fallback for B6 without tier: show bronze emblem (no legacy png exists).
+  if (B6_TIERED_IDS.has(achievementId)) return `/assets/achievements/b6/${achievementId}/bronze.webp`;
   return `/badges/achievements/${achievementId}.png`;
 }

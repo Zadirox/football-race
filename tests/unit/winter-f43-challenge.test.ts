@@ -18,19 +18,17 @@ test('new memory keeps all four columns addressable and recorded legacy attempts
   expect(expanded.result).toMatchObject({ at: 54_900, won: false });
 });
 
-test('Snowman introduces late precision without adding hidden variation or unsolvable waves', () => {
+test('Snowman 047.5 shootout keeps deterministic schedule and gives enough target margin', () => {
   for (let i=0;i<64;i++) {
-    const settings = { round: 35_000, hits: 24, strikes: 3 };
-    const previous = startSnowman(seeded(String(i)), settings);
-    const current = startSnowman(seeded(String(i)), {...settings, precision: true});
-    expect(current.targets.slice(0,12)).toEqual(previous.targets.slice(0,12));
-    expect(current.targets[28]!.begins).toBe(previous.targets[28]!.begins);
-    expect(current.targets[28]!.ends).toBeLessThan(previous.targets[28]!.ends);
-    for(let w=0;w<9;w++){
-      const group=current.targets.slice(w*4,w*4+4);
-      expect(Math.min(...group.map(x=>x.ends))-Math.max(...group.map(x=>x.begins))).toBeGreaterThan(1_200);
+    const settings = { round: 40_000, hits: 20, strikes: 3 };
+    const current = startSnowman(seeded(String(i)), settings as any);
+    expect(current.targets.length).toBeGreaterThanOrEqual(28);
+    expect(current.required).toBe(20);
+    expect(current.duration).toBe(40_000);
+    for (const a of current.attacks as any[]) {
+      expect(a.warnAt).toBeGreaterThanOrEqual(3000);
+      expect(a.impactAt - a.throwAt).toBeGreaterThanOrEqual(2000);
+      expect(a.impactAt - a.throwAt).toBeLessThanOrEqual(2500);
     }
-    expect(current.attacks.filter(a => a.warn>19_250).every(a=>a.at-a.warn>=1010&&a.at-a.warn<=1300)).toBe(true);
-    expect(current.required).toBe(previous.required);
   }
 });

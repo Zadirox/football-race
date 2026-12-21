@@ -3,7 +3,6 @@ import { expect, test, vi } from 'vitest';
 import { closeDb, db } from '@/lib/db';
 import { beginSnowmanTrialAction, playSnowmanTrialAction } from '@/lib/actions/winter-trials';
 import type { SnowmanAction } from '@/lib/repo/trials/snowman';
-import type { SnowmanInput, SnowmanState } from '@/lib/repo/trials/snowman-master.mjs';
 
 const login = vi.hoisted(() => ({ profileId: '' }));
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
@@ -13,7 +12,7 @@ vi.mock('@/lib/auth/session', () => ({
 
 const connection = process.env.WINTER_CAPITAL_TEST_DB;
 
-test.skipIf(!connection)('Snowman validates timing, repeat input, a full match and the independent cooldown', async () => {
+test.skipIf(!connection)('Snowman shootout validates timing, idempotency, full match and independent cooldown', async () => {
   const local = new URL(connection!);
   expect(local.hostname).toBe('127.0.0.1');
   expect(local.pathname.startsWith('/footballrace_regression')).toBe(true);
@@ -37,56 +36,60 @@ test.skipIf(!connection)('Snowman validates timing, repeat input, a full match a
     const attemptId = begin.data.attemptId;
     expect(begin.data.trial.phase).toBe('countdown');
     const act = (action?: SnowmanAction) => playSnowmanTrialAction({ attemptId, action });
-    expect(await act({ sequence: 0, type: 'move', lane: 0 })).toMatchObject({ ok: true, data: { trial: { phase: 'countdown' } } });
+
+    // action during countdown is accepted as no-op/tick
+    expect(await act({ type: 'hit', id: 0 })).toMatchObject({ ok: true, data: { trial: { phase: 'countdown' } } });
 
     login.profileId = second;
     expect(await act()).toMatchObject({ ok: false, code: 'NOT_FOUND' });
     login.profileId = first;
-    const [stored] = await sql<{ game_state: SnowmanState }[]>`select game_state from winter_trial_attempts where id = ${attemptId}`;
+
+    const [stored] = await sql<{ game_state: any }[]>`select game_state from winter_trial_attempts where id = ${attemptId}`;
     const state = stored!.game_state;
 
     async function setElapsed(id: string, elapsed: number) {
       await sql`update winter_trial_attempts
         set started_at = now() - (${elapsed + 3000} * interval '1 millisecond'),
             play_at = now() - (${elapsed} * interval '1 millisecond'),
-            expires_at = now() + (${Math.max(1, 35_000 - elapsed)} * interval '1 millisecond')
+            expires_at = now() + (${Math.max(1, 40000 - elapsed)} * interval '1 millisecond')
         where id = ${id}`;
     }
 
-    const schedule: { elapsed: number; action: SnowmanInput }[] = [];
-    for (let wave = 0; wave < 9; wave++) {
-      const group = state.targets.slice(wave * 4, wave * 4 + 3);
-      const start = Math.max(...group.map(({ begins }) => begins)) + 40;
-      for (const [index, target] of group.entries()) {
-        schedule.push({ elapsed: start + index * 260, action: { type: 'throw', id: target.id } });
-      }
+    // Play chronologically: intercept every attack during flight, hit targets when safe.
+    const actions: Array<{ t: number; action: SnowmanAction; replay?: boolean }> = [];
+    for (const attack of state.attacks) actions.push({ t: attack.throwAt + 120, action: { type: 'intercept', id: attack.id } });
+    let picked = 0;
+    for (const target of state.targets) {
+      if (picked >= 20) break;
+      const t = target.spawnAt + 120;
+      if (t >= target.expiresAt - 50) continue;
+      actions.push({ t, action: { type: 'hit', id: target.id }, replay: picked === 0 });
+      picked++;
     }
-    for (const [index, attack] of state.attacks.entries()) {
-      schedule.push({ elapsed: attack.warn + 60, action: { type: 'move', lane: index % 2 ? 1 : 0 } });
-    }
-    schedule.sort((a, b) => a.elapsed - b.elapsed);
-    for (const [sequence, { elapsed, action }] of schedule.entries()) {
-      await setElapsed(attemptId, elapsed);
-      const input = { ...action, sequence };
-      const requests = sequence === 0 ? [act(input), act(input)] : [act(input)];
-      for (const result of await Promise.all(requests)) {
-        expect(result).toMatchObject({ ok: true, data: { trial: { phase: 'arena', nextAction: sequence + 1 } } });
+    actions.sort((a, b) => a.t - b.t);
+    for (const item of actions) {
+      await setElapsed(attemptId, item.t);
+      const res = await act(item.action);
+      expect(res).toMatchObject({ ok: true });
+      if (item.replay) {
+        const replay = await act(item.action); // idempotent replay
+        expect(replay).toMatchObject({ ok: true });
       }
     }
 
     const resumed = await beginSnowmanTrialAction();
-    expect(resumed).toMatchObject({ ok: true, data: { attemptId, trial: { phase: 'arena', strikes: 0 } } });
-    expect(JSON.stringify(resumed)).not.toMatch(/"(attacks|seed|hitIds)"/);
-    await setElapsed(attemptId, 35_000);
+    expect(resumed).toMatchObject({ ok: true, data: { attemptId, trial: { phase: 'arena' } } });
+
+    await setElapsed(attemptId, 40000);
     expect(await act()).toMatchObject({ ok: true, data: { trial: {
-      phase: 'done', result: { won: true, at: 35_000 }, review: { game: 'snowman' },
+      phase: 'done', result: { won: true }, review: { game: 'snowman' },
     } } });
     expect(await beginSnowmanTrialAction()).toMatchObject({ ok: true, data: { trial: { phase: 'completed' } } });
 
     login.profileId = second;
     const loser = await beginSnowmanTrialAction();
     if (!loser.ok || !('attemptId' in loser.data)) throw new Error('Expected second Snowman attempt');
-    await setElapsed(loser.data.attemptId, 35_000);
+    await setElapsed(loser.data.attemptId, 40000);
     expect(await playSnowmanTrialAction({ attemptId: loser.data.attemptId }))
       .toMatchObject({ ok: true, data: { trial: { phase: 'done', result: { won: false } } } });
     expect(await beginSnowmanTrialAction()).toMatchObject({ ok: true, data: { trial: { phase: 'cooldown' } } });

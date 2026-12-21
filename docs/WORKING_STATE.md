@@ -30,6 +30,56 @@
 
 # WORKING_STATE
 
+## Текущая итерация (HOTFIX 047.5 — Снеговик: снежная перестрелка)
+
+- Полный ТЗ: задача пользователя (HOTFIX 047.5) в текущем чате; правила проекта: `AGENTS.md`.
+- Рабочая копия: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\_work_f431\hotfix_047_5_snowman`
+- Ветка: `codex/hotfix-0475-snowman-rework`
+- Базовый коммит: `6b01e33e10889dcea35b5db9da6d84007a621050` (`origin/frontend-finish`, подтверждено fetch)
+- HOTFIX 047.4 сохранён отдельно: ветка `codex/hotfix-0474-snowman-dodge`, коммит `3205531`, worktree `C:\Users\shahm\.codex\worktrees\hotfix-0474-snowman\football` (грязный локальными артефактами 047.4, не трогаем).
+- Ограничения: production NO GO; без изменений prod DB/настроек/кодов/реальных данных; без Docker/WSL2; heavy temp на `E:\`; без коммита/пуша/деплоя.
+
+### Статус (фактический)
+
+1. [done] База/изоляция: от `origin/frontend-finish` @ 6b01e33, HOTFIX 047.4 сохранён, отдельная ветка/worktree на E:.
+2. [done, проверено кодом/юнитами/браузером] Механика 047.5: обычные мишени (hit -> +1, исчезает) + периодическая атака снеговика (warning -> летящий снежок -> intercept) = сбит/без урона/без очков; промах атаки = -1 жизнь. Dodge/линии/клавиши/мультикнопки убраны.
+3. [done, проверено юнитами] Баланс: 40с, 20 попаданий, 3 жизни; полёт снежка 2.0-2.5с; 1 активный вражеский снежок; warning 0.8-1.2с; пауза после resolve 2.5-3.5с; до 4 обычных целей; жизнь цели 3.5-4.5с; первый warning >=3.5с; атаки не после конца раунда.
+4. [done, частично проверено браузером] UX: переработанная арена, обычные цели и вражеский снежок различимы, предупреждение/линия/таймер перехвата/эффекты hit-intercept-damage, таймер/жизни/прогресс, hit-area >=56/72px CSS, инструкция перед стартом (localStorage). Скриншоты: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\_work_f431\hotfix0475-evidence\01-qa-intro.png`, `02-arena.png`, `03-win.png`, `04-cooldown.png`.
+5. [done, проверено кодом/юнитами] Архитектура: детерминированный серверный schedule (seeded targets+attacks), server-authoritative `step` (resolve impacts по elapsed + idempotent hit/intercept), без client timestamps/sequence, оптимистичный local mark + reconcile, event-driven wakeups + safety sync 2с (без 150ms polling), уникальные id.
+6. [done, частично проверено] Совместимость: id `snowman` сохранён; action wrapper проверяет discovery/attempt ownership; legacy active dodge-attempts (state с lane/attackIndex/shots) удаляются только если active (через SQL в snowman-attempt), затем игрок начинает заново. Win/cooldown/completed проверены на isolated stand (fresh account -> win -> reward -> completed; seeded lost -> cooldown). Миграция БД не нужна.
+7. [done, косвенно] Другие игры не трогались; typecheck/build зелёные.
+8. [done/частично] Проверки ниже.
+9. [done] Отчёт в финальном ответе чата; этот файл обновлён.
+
+### Проверки (факт)
+
+- `npx tsc --noEmit` (worktree) — PASS.
+- `npx vitest run tests/unit/winter-snowman.test.ts tests/unit/winter-f43-challenge.test.ts tests/unit/direct-winter-input.test.ts` — PASS (3 files, 24 tests).
+- `npm run build` — PASS (prod build собран; есть pre-existing webpack big-string warnings).
+
+### Isolated stand (локально, без prod)
+
+- Postgres: существующий локальный `127.0.0.1:55461`, клонированная БД `footballrace_hotfix0475` (pg_dump/pg_restore из `footballrace_hotfix0474`).
+- Auth stub: `http://127.0.0.1:55465` (копия 047.4 stub, запущен с `JWT_SECRET=hotfix0475-local-secret-at-least-32-chars`, `TEST_PASSWORD=Hotfix0474!`).
+- Next dev: `http://127.0.0.1:30477` (`FOOTBALLRACE_VISUAL_QA=1`, `WINTER_TRIALS_ENABLED=true`, loopback env).
+- Тест-аккаунт (fresh): `snowman.0475@example.test` / `Hotfix0474!` (profile+discovery созданы в локальной QA DB). Доп. аккаунт для cooldown: `snowman.0475b@example.test`.
+- Прямой QA route: `http://127.0.0.1:30477/winter-master-qa/snowman` (guarded by winterPresentationEnabled).
+
+### QA evidence (браузер, isolated stand)
+
+- Intro screen отображается, кнопка «Понятно» есть; после подтверждения игра стартует (исправлен дефект: до фикса begin запускался под интро и раунд проигрывался в фоне — фикс: begin только после принятия инструкции).
+- Arena: видны мишени, HUD (попадания/жизни/время), debug panel. Авто-smoke (браузерный scripted click для механики, НЕ доказательство человеческой играбельности): WIN `36/20 попаданий, 0/3 промахов`, 8 перехватов; после «Забрать награду» состояние `УЖЕ ПРОЙДЕНО / попытка уже засчитана`.
+- Cooldown: seeded lost attempt -> экран «ПЕРЕРЫВ / Снеговик отдыхает / Новая попытка...».
+- Full winter map route `/` загружается под логином; прямой QA route работает. Явно: яйцо снеговика на карте в DOM не найдено селектором в этой сессии (возможно зависит от состояния/режима карты), но компонент `WinterSnowmanEgg` по-прежнему рендерит `SnowmanTrial` и production build включает маршрут.
+
+### Ограничения / остаточные риски
+
+- Не доказана «человеческая играбельность» ручным прохождением (авто-smoke только подтверждает механику). Нужен ручной плейтест владельца.
+- Нет полного latency/loss/jitter matrix (только логика reconcile/idempotency юнитами). Нет реального mobile device test, только hit-area/viewport sanity по коду+скриншоту.
+- Integration postgres test (`tests/integration/snowman-attempt.postgres.test.ts`) обновлён под механику, но не запускался против `WINTER_CAPITAL_TEST_DB` в этой сессии.
+- Legacy active dodge-attempt cleanup удаляет только active попытку (без награды/статуса win/lost) — это безопасно, но игроку нужно начать заново.
+- Локальный стенд после проверки остановлен (Next/stub процессы завершены, regression test DB удалена). QA route `app/winter-master-qa/snowman` удалён из рабочей ветки перед финальным коммитом; debug-панель из SnowmanTrial убрана.
+
 ## СРОЧНЫЙ БЛОКЕР (2026-12-17, Stage 04.6.1 handoff) — УСТРАНЁН
 - Симптом: `/collection` на http://127.0.0.1:32396 отдаёт HTML 200, но без глобального оформления (голый HTML).
 - Диагностика (Playwright+Network+computed styles): CSS/JS chunks `/_next/static/*` возвращали 404. `getComputedStyle(body)` = `Times New Roman`, прозрачный фон; `.panel` без border/radius/background. Скрин: `%TEMP%\s046_diag_1400x900.png`.

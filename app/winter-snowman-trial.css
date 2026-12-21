@@ -268,3 +268,32 @@ html[data-reduce=true] .trial-snowman .sn-flight.sn-live-flight { display:block!
   from { left: var(--sn-from); top: 84%; opacity: 1; }
   to { left: var(--sn-from); top: 84%; opacity: 0; }
 }
+
+/* HOTFIX 047.5 shootout rework */
+.trial-snowman .sn-boss{position:absolute;left:50%;top:7%;transform:translateX(-50%);width:min(18%,120px);z-index:4;pointer-events:none;filter:drop-shadow(0 6px 10px #0008);transition:transform .18s ease,filter .18s ease}
+.trial-snowman .sn-boss img{display:block;width:100%;height:auto}
+.trial-snowman .sn-boss.is-warn{transform:translateX(-50%) scale(1.06) rotate(-2deg);filter:drop-shadow(0 0 14px #ffcf6a)}
+.trial-snowman .sn-boss.is-throw{transform:translateX(-50%) scale(1.03) translateY(-2px)}
+.trial-snowman .sn-boss__warn{position:absolute;left:50%;top:-10px;transform:translateX(-50%);background:#b83d2d;color:#fff;font:800 10px/1 ui-monospace,monospace;letter-spacing:.08em;padding:5px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 0 0 2px #ffd36a}
+.trial-snowman .sn-target__body{position:relative;display:grid;place-items:center;width:100%;height:100%}
+.trial-snowman .sn-target__ring{position:absolute;inset:-8%;border:2px solid rgba(180,235,255,.35);border-radius:50%;box-shadow:0 0 0 2px rgba(20,40,60,.18)}
+.trial-snowman .sn-target{min-width:56px;min-height:56px}
+.trial-snowman .sn-enemy-snowball{position:absolute;z-index:8;width:72px;height:72px;min-width:72px;min-height:72px;border:0;background:transparent;padding:0;cursor:pointer;border-radius:50%}
+.trial-snowman .sn-enemy-snowball:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.trial-snowman .sn-enemy-snowball__core{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #ffffff,#d7eef8 55%,#8fb7cc 100%);box-shadow:0 0 0 4px #fff,0 0 0 7px #ff6a4a,0 8px 18px rgba(0,0,0,.35)}
+.trial-snowman .sn-enemy-snowball__pulse{position:absolute;inset:-2px;border-radius:50%;border:3px solid rgba(255,214,90,.9);animation:sn-pulse .45s ease-in-out infinite alternate}
+@keyframes sn-pulse{from{transform:scale(.92);opacity:.65}to{transform:scale(1.12);opacity:1}}
+.trial-snowman .sn-danger{position:absolute;width:84px;height:84px;margin-left:-42px;margin-top:-42px;border-radius:50%;border:3px dashed rgba(255,110,80,.9);background:radial-gradient(circle, rgba(255,120,90,.25), rgba(255,120,90,0) 70%);z-index:4;pointer-events:none;animation:sn-danger .35s ease-in-out infinite alternate}
+@keyframes sn-danger{from{transform:scale(.9);opacity:.55}to{transform:scale(1.08);opacity:1}}
+.trial-snowman .sn-intercept-ui__line{position:absolute;width:0;border-left:3px dashed rgba(255,230,150,.7);transform:translateX(-1px);z-index:3;pointer-events:none}
+.trial-snowman .sn-intercept-ui__timer{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:#a83a2e;color:#fff;font:900 12px/1 ui-monospace,monospace;padding:8px 12px;border-radius:999px;z-index:7;letter-spacing:.08em;box-shadow:0 0 0 2px #ffd36a}
+.trial-snowman .sn-fx-pop{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);z-index:9;padding:10px 16px;border-radius:999px;font:900 18px/1 ui-monospace,monospace;color:#fff;pointer-events:none;animation:sn-fx-pop .5s ease-out both}
+.trial-snowman .sn-fx-pop--hit{background:#2f8a57;box-shadow:0 0 0 2px #bff3d2}
+.trial-snowman .sn-fx-pop--intercept{background:#2a78a8;box-shadow:0 0 0 2px #c8edff}
+.trial-snowman .sn-fx-pop--damage{background:#b53f34;box-shadow:0 0 0 2px #ffd0c9}
+@keyframes sn-fx-pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-85%) scale(1.05)}}
+@media (max-width:540px){
+ .trial-snowman .sn-enemy-snowball{width:78px;height:78px;min-width:78px;min-height:78px}
+ .trial-snowman .sn-target{min-width:60px;min-height:60px}
+ .trial-snowman .sn-boss{width:min(24%,110px)}
+}

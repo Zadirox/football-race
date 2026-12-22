@@ -1,0 +1,26 @@
+# HANDOFF_BONUS_2_0 — B8.3.1
+
+## Текущее состояние
+- Итерация: B8.3.1 CONTINUE (не принята, продолжается).
+- Worktree: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\_work_f431\audit_bonus_2_0` (ветка `audit/bonus-2.0`).
+- Последний кодовый checkpoint: `e2195ae`.
+- Стенд: `http://127.0.0.1:32518` (prod, перезапущен), логин `b75test@local.test` / `B75-Test-12345!`. Локальная БД: `postgresql://postgres@127.0.0.1:55464/b7_5_stand`. GoTrue/PostgREST/gateway на 32591/32593/32590.
+- Эталон ART-7.5: `C:\Users\shahm\AppData\Local\Temp\opencode\ART8_EXTRACTED\04_ANALYTICS_AND_MATCH_CENTER\FOOTBALLRACE_ART-7.5_ФИНАЛ.html`.
+
+## Что сделано
+- Экран 8 (Команда недели) перенесён на ART-7.5 React-разметку (`fr-team/t-*`) с реальными данными.
+- Подключены `art75-leaders.css` и `art75-team.css` в `app/(game)/layout.tsx`.
+- Build/typecheck PASS. Smoke: ToW DOM содержит `.fr-team`.
+
+## Что осталось (обязательно)
+1. Исправить CSS-пайплайн для form/match: parse5/cheerio + PostCSS, без ручной резки; использовать `Исходники/compact` и исходники ART-8.
+2. Перенести экраны 1–7 (React-разметка ART-7.5, реальные данные, без поломки контрактов/оболочки).
+3. Подготовить идемпотентный seed-скрипт для изолированной `b7_5_stand` (активный участник, футболисты, коллекция, матчи, статистика, начисления, рейтинги, демо ToW). Строгая проверка контура перед записью. Без production/SSTATS.
+4. HTML-отчёт сравнения «эталон/факт» для 8 экранов на 1920/1366/1280/390/320.
+5. Typecheck PASS, build PASS, целевой browser smoke PASS (overflow/scroll/console/hydration).
+6. Обновить рабочие документы после каждого экрана/исправления/проверки + промежуточные git checkpoints.
+
+## Важные ограничения
+- Не менять игровой баланс/формулы/production/SSTATS/утверждённые художественные решения.
+- Обычная `/collection` остаётся самостоятельным разделом; коллекционер — внутри рейтингов.
+- Не push/merge/deploy. Не глобальный QA-аудит.

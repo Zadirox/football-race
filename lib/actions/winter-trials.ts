@@ -6,7 +6,7 @@ import { db } from '@/lib/db';
 import { serverEnv } from '@/lib/env';
 import { AppError, isAppError } from '@/lib/errors';
 import { actOnGrinchAttempt, beginGrinchAttempt } from '@/lib/repo/trials/grinch-attempt';
-import { actOnMagicAttempt, beginMagicAttempt } from '@/lib/repo/trials/magic-attempt';
+import { actOnMagicAttempt, beginMagicAttempt, voidInterruptedMagicDemoAttempt } from '@/lib/repo/trials/magic-attempt';
 import { actOnSnowmanAttempt, beginSnowmanAttempt } from '@/lib/repo/trials/snowman-attempt';
 import { actOnChimneyAttempt, beginChimneyAttempt } from '@/lib/repo/trials/chimney-santa-attempt';
 import { actOnFanAttempt, beginFanAttempt } from '@/lib/repo/trials/fan-attempt';
@@ -16,6 +16,7 @@ import { actOnPassengerAttempt, beginPassengerAttempt } from '@/lib/repo/trials/
 import { discoverWinterTrial } from '@/lib/repo/trials/discovery';
 import { readTrialCooldown } from '@/lib/repo/trials/cooldown';
 import { WINTER_TRIAL_IDS } from '@/lib/game/winter-trials';
+import { readWinterTrialProgress } from '@/lib/repo/winter-trial-progress-read';
 
 const grinchInput = z.object({
   attemptId: z.uuid(),
@@ -108,6 +109,10 @@ export async function beginMagicTrialAction() {
   }
 }
 
+const magicVoidInput = z.object({
+  attemptId: z.uuid(),
+}).strict();
+
 export async function playMagicTrialAction(input: unknown) {
   try {
     const profileId = await requireTrialPlayer();
@@ -119,6 +124,20 @@ export async function playMagicTrialAction(input: unknown) {
   } catch (error) {
     if (isAppError(error)) return error.toJSON();
     console.error('[winter-trials] Magic action failed', error);
+    return new AppError('CONFLICT_RETRY').toJSON();
+  }
+}
+
+export async function voidMagicInterruptedDemoAction(input: unknown) {
+  try {
+    const profileId = await requireTrialPlayer();
+    const parsed = magicVoidInput.safeParse(input);
+    if (!parsed.success) throw new AppError('INVALID_INPUT');
+    const data = await db().begin((tx) => voidInterruptedMagicDemoAttempt(tx, profileId, parsed.data.attemptId));
+    return { ok: true as const, data };
+  } catch (error) {
+    if (isAppError(error)) return error.toJSON();
+    console.error('[winter-trials] Magic demo void failed', error);
     return new AppError('CONFLICT_RETRY').toJSON();
   }
 }
@@ -323,6 +342,18 @@ export async function playPassengerTrialAction(input: unknown) {
   } catch (error) {
     if (isAppError(error)) return error.toJSON();
     console.error('[winter-trials] Passenger action failed', error);
+    return new AppError('CONFLICT_RETRY').toJSON();
+  }
+}
+
+export async function getMyWinterTrialProgressAction() {
+  try {
+    const profileId = await requireTrialPlayer();
+    const data = await db().begin((tx) => readWinterTrialProgress(tx, profileId));
+    return { ok: true as const, data };
+  } catch (error) {
+    if (isAppError(error)) return error.toJSON();
+    console.error('[winter-trials] progress read failed', error);
     return new AppError('CONFLICT_RETRY').toJSON();
   }
 }

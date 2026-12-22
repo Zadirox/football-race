@@ -1,5 +1,5 @@
 import type { TransactionSql } from 'postgres';
-import { actOnTrialAttempt, beginTrialAttempt } from './attempt';
+import { actOnTrialAttempt, beginTrialAttempt, voidInterruptedDemoAttempt } from './attempt';
 import { advanceMagicState, createMagicState, MAGIC_MAX_PLAY_MS, viewMagicState, type MagicAction } from './magic';
 
 const engine = {
@@ -16,4 +16,8 @@ export function beginMagicAttempt(tx: TransactionSql, profileId: string) {
 
 export function actOnMagicAttempt(tx: TransactionSql, profileId: string, attemptId: string, action?: MagicAction) {
   return actOnTrialAttempt(engine, tx, profileId, attemptId, action);
+}
+
+export function voidInterruptedMagicDemoAttempt(tx: TransactionSql, profileId: string, attemptId: string) {
+  return voidInterruptedDemoAttempt(engine, tx, profileId, attemptId);
 }

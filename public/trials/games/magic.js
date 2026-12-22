@@ -161,9 +161,14 @@ function view(host,s,api){
  m.temple.dataset.phase=s.phase;m.temple.dataset.ring=String(s.round+1);m.temple.dataset.reduced=String(!!api.reduced)
  m.wheel.style.setProperty('--beam',active===null?'var(--accent, #8eeed6)':RUNES[active].ink)
  for(let i=0;i<6;i++){
-  m.sigils[i].hidden=i!==active
+  const showSigil=i===active
+  m.sigils[i].hidden=!showSigil
+  if(showSigil && phaseChanged){
+   const art=m.sigils[i].querySelector('.mg-artifact')
+   if(art){ art.style.animation='none'; void art.offsetWidth; art.style.animation='' }
+  }
   m.runes[i].setAttribute('aria-disabled',String(!input))
-  m.runes[i].dataset.lit=String(i===active)
+  m.runes[i].dataset.lit=String(showSigil)
   m.runes[i].toggleAttribute('data-awaiting',pending>0&&i===s.pending.at(-1))
   m.runes[i].tabIndex=input?0:-1
  }

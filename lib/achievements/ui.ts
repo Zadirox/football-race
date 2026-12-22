@@ -93,7 +93,7 @@ export function formatAchievementReward(reward: Pick<AchievementRewardView, 'kin
 
 const B6_TIERED_IDS = new Set(['form_spark', 'match_of_life', 'hot_hand_manager', 'precise_choice', 'team_balance']);
 const ART3_TIERED_IDS = new Set([
-  'coach', 'exact_score', 'full_team', 'matchday_participant', 'pack_opener', 'predictor',
+  'coach', 'collector', 'exact_score', 'full_team', 'matchday_participant', 'pack_opener', 'predictor',
   'present', 'rare_find', 'risk_taker', 'sniper', 'streak', 'tactician', 'traveler',
 ]);
 

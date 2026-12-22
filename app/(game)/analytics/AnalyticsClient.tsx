@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Panel } from '@/components/ui/Panel';
 import type { FootballIntelligencePayload, PlayerFormSummary, CardAccrualHistoryItem } from '@/lib/bonus2/football-intelligence';
 import type { RealScoutingReport } from '@/lib/bonus2/football-intelligence/real-scouting';
@@ -215,7 +216,9 @@ export function AnalyticsClient({
   teamOfWeek?: TeamOfWeekPayload | null;
   ownedCollection?: Array<{ playerName: string; teamName: string; position: string | null; canonicalId: string }>;
 }) {
-  const [tab, setTab] = useState<Tab>('form');
+  const searchParams = useSearchParams();
+  const initialTab = (searchParams.get('tab') as Tab | null);
+  const [tab, setTab] = useState<Tab>(initialTab && ['form','history','reports','scouting','totw'].includes(initialTab) ? initialTab : 'form');
   const [showCinematic, setShowCinematic] = useState(false);
 
   useEffect(() => {
@@ -279,35 +282,147 @@ export function AnalyticsClient({
       </Panel>
 
       {tab === 'form' && (
-        <Panel title="Форма футболистов" subtitle="Последние 5 матчей из кэшированной выборки. Отсутствие статистики не считается плохим выступлением.">
-          <div style={{ display: 'grid', gap: 12 }}>
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Поиск по имени, команде или позиции"
-              aria-label="Поиск футболиста"
-              style={{ width: '100%', maxWidth: 420, padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(255,255,255,.12)', background: 'rgba(255,255,255,.04)', color: '#fff' }}
-            />
-            <div className={styles.grid}>
-              {forms.map((p) => <FormCard key={p.playerKey} p={p} />)}
-              {forms.length === 0 && <div className={styles.empty}>Ничего не найдено. Попробуйте другой запрос.</div>}
+        <section className="fr-analysis fra-analysis">
+          <div className="fra-heading">
+            <div>
+              <p className="fra-kicker">Футбольная разведка <span>01</span></p>
+              <h1>Пульс игры</h1>
+              <p>Форма футболиста, вклад в матч и подтверждённые очки.</p>
+            </div>
+            <label className="fra-select">Поиск
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Имя, команда, позиция" aria-label="Поиск футболиста" style={{minWidth:220,padding:'10px 12px',borderRadius:8,border:'1px solid rgba(255,255,255,.14)',background:'rgba(0,0,0,.18)',color:'#fff'}} />
+            </label>
+          </div>
+
+          <div className={styles.grid}>
+            {forms.map((p) => {
+              const last5 = p.lastMatches.slice(0, 5);
+              const avg = p.averageRating;
+              const last = last5[0];
+              return (
+                <article key={p.playerKey} className="fra-stage" style={{display:'grid',gridTemplateColumns:'1fr',gap:12,padding:14,border:'1px solid rgba(255,255,255,.08)',borderRadius:14,background:'rgba(0,0,0,.14)'}}>
+                  <div className="fra-athlete" style={{display:'grid',gap:10}}>
+                    <div className="fra-athlete-id">
+                      <span>{p.teamName || positionLabel(p.position)}</span>
+                      <h2 style={{margin:'2px 0 0',fontSize:24,lineHeight:1.05}}>{p.playerName}</h2>
+                      <div className={styles.muted}>{positionLabel(p.position)}</div>
+                    </div>
+                    <div className="fra-statline" style={{display:'flex',gap:14,flexWrap:'wrap'}}>
+                      <div className="fra-value"><span>Средняя оценка</span><strong style={{display:'block',fontSize:28,lineHeight:1}}>{avg === null ? '—' : fmtNum(avg, 2)}</strong></div>
+                      <div className="fra-value"><span>Матчей</span><strong style={{display:'block',fontSize:24,lineHeight:1}}>{p.ratingMatchesCount}</strong></div>
+                      <div className="fra-value"><span>Тренд</span><strong style={{display:'block',fontSize:18,lineHeight:1.2}}>{p.trendLabel}</strong></div>
+                    </div>
+                  </div>
+
+                  <div className="fra-form">
+                    <header className="fra-form-head" style={{display:'flex',justifyContent:'space-between',gap:12,alignItems:'flex-start',flexWrap:'wrap'}}>
+                      <div className="fra-form-caption">
+                        <p className="fra-kicker">Журнал выступлений</p>
+                        <h2 style={{margin:0,fontSize:22}}>Последние матчи</h2>
+                        <p className={styles.muted} style={{margin:'4px 0 0'}}>Последние 5 матчей. Отсутствие статистики не считается плохим выступлением.</p>
+                      </div>
+                    </header>
+                    <div className="fra-chart-own" aria-label="История выступлений">
+                      <div className="fra-plot fra-plot--interactive" style={{display:'grid',gap:8}}>
+                        <div style={{display:'flex',gap:8,alignItems:'flex-end',minHeight:88,flexWrap:'wrap'}}>
+                          {last5.length === 0 && <span className={styles.muted}>Нет данных</span>}
+                          {last5.map((m, i) => {
+                            const r = m.rating;
+                            const h = r === null ? 18 : Math.max(18, Math.min(80, (r / 10) * 80));
+                            return (
+                              <div key={i} title={`${fmtDate(m.playedAt)} · ${m.rating ?? '—'}`} style={{display:'grid',gap:4,justifyItems:'center',minWidth:46}}>
+                                <span style={{fontSize:12,color:'rgba(255,255,255,.86)'}}>{r === null ? '—' : fmtNum(r,1)}</span>
+                                <div style={{width:30,height:h,borderRadius:6,background:m.status==='confirmed'?'linear-gradient(180deg,rgba(154,225,170,.95),rgba(74,150,110,.75))':'rgba(255,255,255,.18)',border:'1px solid rgba(255,255,255,.12)'}} />
+                                <span style={{fontSize:10,color:'rgba(255,255,255,.55)'}}>{(m.playedAt||'').slice(5,10) || '—'}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                    {last && (
+                      <div data-point-detail="" aria-live="polite" style={{display:'grid',gap:10,marginTop:10}}>
+                        <section className="fra-match-brief" style={{display:'grid',gap:10,padding:'10px 0',borderTop:'1px solid rgba(255,255,255,.08)'}}>
+                          <div className="fra-match-ident">
+                            <span>{fmtDate(last.playedAt)} · Последнее выступление</span>
+                            <strong>{last.matchLabel}</strong>
+                          </div>
+                          <div className="fra-match-numbers" style={{display:'flex',gap:16,flexWrap:'wrap'}}>
+                            <div className="fra-value"><span>Оценка</span><strong>{last.rating === null ? '—' : fmtNum(last.rating,1)}</strong></div>
+                            <div className="fra-value"><span>Минуты</span><strong>{last.minutesPlayed ?? '—'}</strong></div>
+                            <div className="fra-value"><span>Множитель</span><strong>{last.performanceMultiplier === null ? '—' : `x${fmtNum(last.performanceMultiplier,2)}`}</strong></div>
+                            <div className="fra-value"><span>Статус</span><strong>{statusLabel(last.status)}</strong></div>
+                          </div>
+                        </section>
+                        <section className={`fra-reward ${last.status === 'confirmed' ? 'confirmed' : ''}`} style={{display:'flex',justifyContent:'space-between',gap:12,alignItems:'center',padding:'10px 12px',border:'1px solid rgba(255,255,255,.08)',borderRadius:10,background:'rgba(255,255,255,.03)'}}>
+                          <div>
+                            <span className={`fra-tag ${last.status === 'confirmed' ? 'confirmed' : ''}`}><i aria-hidden="true"></i>{statusLabel(last.status)}</span>
+                            <p style={{margin:'6px 0 0'}}>{last.note || p.trendLabel || 'Ожидаем подтверждения данных.'}</p>
+                          </div>
+                          <div className="fra-reward-figure" style={{textAlign:'right'}}>
+                            <strong style={{fontSize:24}}>{last.performanceMultiplier === null ? '—' : `x${fmtNum(last.performanceMultiplier,2)}`}</strong>
+                            <small style={{display:'block'}}>множитель</small>
+                          </div>
+                        </section>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+            {forms.length === 0 && <div className={styles.empty}>Ничего не найдено. Попробуйте другой запрос.</div>}
+          </div>
+        </section>
+      )}
+
+            {tab === 'history' && (
+        <section className="fr-match fr-match--history" aria-label="История выступлений и начислений">
+          <header className="mc-ledger-hero">
+            <p className="fra-kicker">Журнал подтверждений <span>02</span></p>
+            <h1 style={{margin:'6px 0 8px',fontSize:'clamp(30px,4vw,54px)',lineHeight:.98}}>История начислений</h1>
+            <p className={styles.muted}>Только подтверждённые данные. Неподтверждённые матчи не считаются ошибкой и не превращаются в начисления.</p>
+            <div style={{display:'flex',gap:16,flexWrap:'wrap',marginTop:14}}>
+              <div className="fra-value"><span>Записей</span><strong style={{fontSize:28}}>{history.length}</strong></div>
+              <div className="fra-value"><span>Источник</span><strong style={{fontSize:18}}>{fixture.sourceLabel}</strong></div>
+              <div className="fra-value"><span>Сформировано</span><strong style={{fontSize:18}}>{fmtDate(fixture.generatedAt)}</strong></div>
+            </div>
+          </header>
+
+          <div className="mc-ledger-layout" style={{display:'grid',gap:16,marginTop:16}}>
+            <div className="mc-ledger-table">
+              <div className="mc-ledger-meta" style={{display:'flex',justifyContent:'space-between',gap:12,alignItems:'center',flexWrap:'wrap',marginBottom:10}}>
+                <div>
+                  <p className="fra-kicker">Реестр</p>
+                  <h2 style={{margin:'4px 0 0'}}>Начисления по матчам</h2>
+                </div>
+                <span className={styles.muted}>{history.length} записей</span>
+              </div>
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <thead><tr><th>Дата</th><th>Футболист</th><th>Матч</th><th>Множитель</th><th>Компенсация</th><th>Очки</th><th>Статус</th></tr></thead>
+                  <tbody>
+                    {history.map((r) => (
+                      <tr key={r.id}>
+                        <td>{fmtDate(r.playedAt)}</td>
+                        <td><strong>{r.playerName}</strong><div className={styles.small}>{positionLabel(r.position)}</div></td>
+                        <td>{r.matchLabel}<div className={styles.small}>{r.performanceReason || '—'}</div></td>
+                        <td>{r.performanceMultiplier === null ? '—' : `x${fmtNum(r.performanceMultiplier, 2)}`}</td>
+                        <td>{r.compensationMultiplier === null ? '—' : `x${fmtNum(r.compensationMultiplier, 2)}`}</td>
+                        <td><strong>{r.finalPoints ?? '—'}</strong></td>
+                        <td><span className={styles.pill} data-status={r.status}>{statusLabel(r.status)}</span></td>
+                      </tr>
+                    ))}
+                    {history.length === 0 && <tr><td colSpan={7} className={styles.small}>Пока нет записей о начислениях.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
+              <p className={styles.note} style={{marginTop:10}}>Учитываются только подтверждённые данные. Ожидающие подтверждения матчи не начисляют очки.</p>
             </div>
           </div>
-        </Panel>
+        </section>
       )}
 
-      {tab === 'history' && (
-        <div style={{ display: 'grid', gap: 16 }}>
-          <Panel title="Фактическая история начислений (текущая система)" subtitle="Реальные записи из текущей системы. Старые начисления не пересчитывались.">
-            <RealHistory reports={realReports} />
-          </Panel>
-          <Panel title="Аналитическая история начислений (кэшированная тестовая выборка)" subtitle="Пример детализации B5: базовая стоимость, множитель, причина, компенсация, итог, статус. Это тестовая фикстура, не live-начисление.">
-            <HistoryTable items={history} />
-          </Panel>
-        </div>
-      )}
-
-      {tab === 'reports' && (
+{tab === 'reports' && (
         <div style={{ display: 'grid', gap: 16 }}>
           <Panel title="Сводка" subtitle={reports.factsLabel}>
             <div className={styles.kv}>
@@ -360,49 +475,72 @@ export function AnalyticsClient({
         </div>
       )}
 
-      {tab === 'scouting' && (
-        <div style={{ display: 'grid', gap: 16 }}>
-          <Panel title="Умный скаутинг (подсказки)" subtitle="Помощник по собственной коллекции. Не выставляет состав автоматически и не гарантирует результат.">
-            <div className={styles.disclaimer}>{realScouting?.disclaimer ?? scouting.disclaimer}</div>
-            <p className={styles.note} style={{ marginTop: 10 }}>
-              {realScouting
-                ? `Учтены реальные данные: ваша коллекция (${realScouting.ownedCardsConsidered} карточек) и ближайшие матчи календаря (${realScouting.upcomingMatchesConsidered}). Рекомендованы только карточки, доступные для предстоящих составов.`
-                : 'Предстоящие матчи: в кэшированной выборке нет подтверждённого расписания, поэтому показаны рекомендации по форме и объяснимости данных.'}
-            </p>
-            <div className={styles.grid} style={{ marginTop: 12 }}>
-              {(['GK', 'OF1', 'OF2'] as const).map((slot) => {
-                const items = realScouting ? realScouting.bySlot[slot] : scouting.bySlot[slot];
-                return (
-                <section key={slot} className={styles.card}>
-                  <h3 className={styles.cardTitle}>{slotLabel(slot)}</h3>
-                  <p className={styles.muted}>Кандидаты с объяснением. Автоматический выбор не выполняется.</p>
-                  <div className={styles.list}>
-                    {items.map((r: any) => (
-                      <div key={r.playerKey} className={styles.scoutCard}>
-                        <div className={styles.scoutTop}>
-                          <div>
-                            <div className={styles.scoutName}>{r.playerName}</div>
-                            <div className={styles.small}>{positionLabel(r.position)}{r.teamName ? ` · ${r.teamName}` : ''}</div>
-                          </div>
-                          <span className={styles.pill} data-status={r.hasConfirmedData ? 'confirmed' : 'missing'}>{r.confidence === 'high' ? 'высокая уверенность' : r.confidence === 'medium' ? 'средняя уверенность' : 'низкая уверенность'}</span>
-                        </div>
-                        <div className={styles.metricRow}><span className={styles.muted}>Средний множитель</span><strong>{fmtNum(r.avgMultiplier, 2)}</strong></div>
-                        <div className={styles.metricRow}><span className={styles.muted}>Динамика</span><span>{trendLabel(r.formTrend)}</span></div>
-                        {r.nextMatchLabel && <div className={styles.metricRow}><span className={styles.muted}>Ближайший матч</span><span>{r.nextMatchLabel}</span></div>}
-                        {typeof r.availableMatchCount === 'number' && <div className={styles.metricRow}><span className={styles.muted}>Доступно матчей</span><span>{r.availableMatchCount}</span></div>}
-                        <p className={styles.small}>{r.reason}</p>
-                      </div>
-                    ))}
-                    {items.length === 0 && <div className={styles.empty}>{realScouting ? 'Нет подходящих карточек из вашей коллекции для предстоящих матчей этого слота.' : 'Нет кандидатов в кэшированной выборке.'}</div>}
-                  </div>
-                </section>
-              );})}
+                        {tab === 'scouting' && (
+        <section className="fr-analysis fra-scout" aria-label="Умный скаутинг">
+          <div className="fra-heading">
+            <div>
+              <p className="fra-kicker">Умный скаутинг <span>03</span></p>
+              <h1>Поиск усиления</h1>
+              <p>Сравнение кандидатов по доступным данным. Это рекомендательный слой, а не автоматическая покупка.</p>
             </div>
-          </Panel>
-        </div>
+          </div>
+
+          {!scouting && <div className={styles.empty}>Пока недостаточно данных для скаутинга. Покупайте паки и отслеживайте статистику игроков.</div>}
+          {scouting && (
+            <div style={{display:'grid',gap:16}}>
+              <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:12}}>
+                <div className="fra-stage" style={{padding:14,border:'1px solid rgba(255,255,255,.08)',borderRadius:12,background:'rgba(0,0,0,.14)'}}>
+                  <p className="fra-kicker">Охват</p>
+                  <h2 style={{margin:'4px 0 6px',fontSize:22}}>Данные для анализа</h2>
+                  <div className={styles.muted}>Статус данных: <strong style={{color:'#fff'}}>{scouting.dataStatus}</strong></div>
+                  <div className={styles.muted} style={{marginTop:6}}>Кандидатов (upcoming): <strong style={{color:'#fff'}}>{scouting.upcoming.length}</strong></div>
+                </div>
+                <div className="fra-stage" style={{padding:14,border:'1px solid rgba(255,255,255,.08)',borderRadius:12,background:'rgba(0,0,0,.14)'}}>
+                  <p className="fra-kicker">Примечание</p>
+                  <h2 style={{margin:'4px 0 6px',fontSize:22}}>Как читать</h2>
+                  <p className={styles.small} style={{marginTop:0}}>{scouting.disclaimer}</p>
+                </div>
+              </div>
+
+              {(['GK','OF1','OF2'] as const).map((slot) => {
+                const list = scouting.bySlot[slot] || [];
+                const slotLabel = slot === 'GK' ? 'Вратарь' : slot === 'OF1' ? 'Полевой слот 1' : 'Полевой слот 2';
+                return (
+                  <div key={slot} className="fra-stage" style={{padding:14,border:'1px solid rgba(255,255,255,.08)',borderRadius:12,background:'rgba(0,0,0,.14)'}}>
+                    <div style={{display:'flex',justifyContent:'space-between',gap:12,alignItems:'flex-start',flexWrap:'wrap',marginBottom:10}}>
+                      <div>
+                        <p className="fra-kicker">Слот</p>
+                        <h2 style={{margin:'4px 0 0',fontSize:24}}>{slotLabel}</h2>
+                      </div>
+                      <span className={styles.badge} data-tone="warn">рекомендательный слой</span>
+                    </div>
+                    <div className={styles.list}>
+                      {list.map((r) => (
+                        <div key={r.playerKey + ':' + slot} className={styles.listRow}>
+                          <div>
+                            <div className={styles.cardTitle}>{r.playerName} <span className={styles.muted}>· {positionLabel(r.position)}</span></div>
+                            <div className={styles.small}>{r.teamName || 'Команда не указана'}{r.upcomingMatch ? ` · Следующий матч: ${r.upcomingMatch.label}` : ''}</div>
+                            <p className={styles.note} style={{marginTop:6}}>{r.reason}</p>
+                          </div>
+                          <div className={styles.badges}>
+                            <span className={styles.badge} data-tone="ok">уверенность {r.confidence}</span>
+                            <span className={styles.badge}>форма {r.formTrend}</span>
+                            {r.avgMultiplier !== null && <span className={styles.badge}>x{fmtNum(r.avgMultiplier, 2)}</span>}
+                            {!r.hasConfirmedData && <span className={styles.badge} data-tone="warn">нет подтверждённых данных</span>}
+                          </div>
+                        </div>
+                      ))}
+                      {list.length === 0 && <div className={styles.empty}>Нет рекомендаций для этого слота.</div>}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
       )}
 
-      {tab === 'totw' && (
+{tab === 'totw' && (
         <section className="fr-team" aria-label="Команда недели">
           <header className="t-head">
             <div className="t-title">

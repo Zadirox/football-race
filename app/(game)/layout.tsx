@@ -2,6 +2,9 @@
 import { loadVisibleGameUpdatesForViewer } from '@/lib/repo/game-updates';
 import { Header } from '@/components/shell/Header';
 import './art75-compact.css';
+import './art75-shell-compact-src.css';
+import './art75-form-compact-src.css';
+import './art75-match-compact-src.css';
 import './art75-leaders.css';
 import './art75-team.css';
 import { GameShell } from '@/components/shell/GameShell';

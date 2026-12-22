@@ -1,0 +1,33 @@
+/* ART‑7.5: только панели с восемью ART-видами. Родная шапка и другие комнаты B7.7 не затронуты. */
+.panel:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])){min-width:0}
+.panel__body:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])){overscroll-behavior-y:contain;padding:clamp(9px,1.3vw,17px) clamp(13px,1.6vw,23px) clamp(14px,1.6vw,20px)}
+.panel:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])) > .panel__head{
+  align-items:center;min-height:0;padding:clamp(8px,1vw,12px) clamp(13px,1.6vw,23px);
+}
+.panel:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])) > .panel__head .panel__title{
+  font-size:clamp(23px,2.1vw,31px);line-height:1.04;margin:0;
+}
+.panel:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])) > .panel__head .panel__subtitle{
+  margin-top:4px;line-height:1.32;font-size:clamp(12px,1vw,14px);
+}
+.panel:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])) .fr74-tabs{gap:5px;margin-bottom:6px}
+.panel:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])) .fr74-demo{margin-bottom:8px;font-size:12px}
+.fr74-content{container-type:inline-size}
+@media(min-width:761px){
+ .panel:has(.fr74-content:is([data-art-screen="analytics"],[data-art-screen="scout"],[data-art-screen="team"])){
+  width:min(1250px,100%);
+ }
+ .panel:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])) .fr74-tabs a{min-height:37px;padding-block:4px;font-size:14px}
+}
+@media (min-width:1050px){
+ .panel:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])) > .panel__head > div:first-child{
+  display:flex;align-items:center;gap:7px 17px;flex-wrap:wrap;min-width:0;
+ }
+ .panel:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])) > .panel__head .panel__subtitle{max-width:70ch;margin:0}
+ .panel[data-winter-room]:has(.fr74-content[data-art-screen]) > .panel__head .league-kicker{flex-basis:100%;margin:0}
+}
+@media(max-width:620px){
+ .panel__body:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])){padding:10px 11px 14px}
+ .panel:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])) > .panel__head{gap:5px 8px;padding:8px 11px}
+ .panel:has(.fr74-content[data-art-screen]:not([data-art-screen="reports"])) .fr74-tabs a{padding:5px 8px;font-size:13px}
+}

@@ -1,0 +1,97 @@
+/* ART‑7.5 · форма и скаутинг: только плотность, без изменения исходных данных. */
+.fr74-content .fr-analysis{container:fr75-analysis / inline-size;padding:clamp(10px,1.35vw,22px)}
+.fr74-content .fr-analysis .fra-heading{margin-bottom:clamp(12px,1vw,17px);gap:clamp(8px,1.3vw,20px)}
+.fr74-content .fr-analysis .fra-heading h1{
+ margin:.13em 0 .11em;font-size:clamp(1.6rem,min(3.65cqw,2.95vw),2.8rem);line-height:1;
+}
+.fr74-content .fr-analysis .fra-heading p:not(.fra-kicker){margin-top:.34rem}
+.fr74-content .fr-analysis .fra-heading .fra-kicker>span{display:none}
+.fr74-content .fra-analysis .fra-stage{grid-template-columns:minmax(0,.62fr) minmax(0,1.65fr)}
+.fr74-content .fra-analysis .fra-athlete{grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.fr74-content .fra-analysis .fra-fut{width:min(77%,174px);margin:.45rem auto .2rem}
+.fr74-content .fra-analysis .fra-fut .native-card{margin-inline:0}
+.fr74-content .fra-analysis .fra-athlete-id{padding:.52rem .76rem .68rem}
+.fr74-content .fra-analysis .fra-athlete-id h2{font-size:clamp(1.34rem,2.55cqw,2.2rem)}
+.fr74-content .fra-analysis .fra-form{padding:clamp(10px,1.38cqw,17px)}
+.fr74-content .fra-analysis .fra-plot-zone{height:clamp(86px,11cqw,128px);margin:7px 0 2px}
+.fr74-content .fra-analysis .fra-dates{height:1.04rem;margin-bottom:.3rem}
+.fr74-content .fra-analysis .fra-match-brief{gap:.42rem;padding:.5rem 0}
+.fr74-content .fra-analysis .fra-match-ident{gap:.2rem}
+.fr74-content .fra-analysis .fra-reward{padding:clamp(7px,.8cqw,11px)}
+.fr74-content .fra-analysis .fr74-protocol{margin-top:2px}
+.fr74-content .fr-analysis .fra-tail{margin-top:.38rem}
+.fr74-content .fra-scout .fra-heading h1{font-size:clamp(1.5rem,min(4.2cqw,3.55vw),2.9rem)}
+.fr74-content .fra-scout .fra-dual-picks,.fr74-content .fra-scout .fra-duel{gap:clamp(8px,1.1cqw,13px)}
+.fr74-content .fra-scout .fra-dual-picks{margin-bottom:.4rem}
+.fr74-content .fra-scout .fra-player-meta,
+.fr74-content .fra-scout .fra-candidate-form,
+.fr74-content .fra-scout .fra-next{padding-inline:clamp(7px,1.05cqw,13px)}
+.fr74-content .fra-scout .fra-player-meta{padding-block:.58rem}
+.fr74-content .fra-scout .fra-player-meta h2{font-size:clamp(1.22rem,2.45cqw,1.9rem);line-height:1.03}
+.fr74-content .fra-scout .fra-candidate-form{padding-block:.45rem .18rem}
+.fr74-content .fra-scout .fra-next{padding-block:.5rem;gap:.12rem}
+.fr74-content .fra-scout .fra-candidate .fra-fut{width:min(90%,150px)}
+.fr74-content .fra-scout .fra-choose{margin-block:0 .4rem}
+.fr74-content .fra-scout .fra-local{padding:.35rem 0}
+@container fr75-analysis (min-width: 700px){
+ .fr74-content .fra-scout .fra-candidate{
+  grid-template-columns:minmax(120px,.8fr) minmax(0,1.1fr);
+  grid-template-rows:auto minmax(88px,1fr) auto auto;
+ }
+ .fr74-content .fra-scout .fra-candidate .fra-spotlight{grid-column:1;grid-row:1/4;min-height:0}
+ .fr74-content .fra-scout :is(.fra-player-meta,.fra-candidate-form,.fra-next){grid-column:2}
+ .fr74-content .fra-scout .fra-player-meta{grid-row:1}
+ .fr74-content .fra-scout .fra-candidate-form{grid-row:2}
+ .fr74-content .fra-scout .fra-next{grid-row:3}
+ /* Широкого заголовка достаточно на одной строке; перенос заменён равным пробелом. */
+ .fr74-content .fra-scout .fra-heading h1 br{display:inline-block;content:"";width:.28em}
+}
+@container fr75-analysis (max-width: 699px){
+ .fr74-content .fra-analysis .fra-stage{grid-template-columns:minmax(0,1fr)}
+ .fr74-content .fra-analysis .fra-athlete{grid-template-columns:minmax(0,.92fr) minmax(0,1fr);grid-template-rows:auto;align-items:end}
+ .fr74-content .fra-analysis .fra-fut{width:min(87%,159px)}
+ .fr74-content .fra-analysis .fra-athlete-id{padding-inline:.53rem}
+ .fr74-content .fra-analysis .fra-form{border-inline-start:0;border-top:1px solid var(--fa-edge)}
+ .fr74-content .fra-scout .fra-candidate .fra-spotlight{min-height:0}
+ .fr74-content .fra-scout .fra-candidate .fra-fut{width:min(100%,94px);margin:.3rem auto}
+ .fr74-content .fra-scout .fra-player-meta h2{font-size:clamp(1.13rem,5.1cqw,1.4rem);overflow-wrap:anywhere}
+ .fr74-content .fra-scout .fra-player-meta .fra-kicker{display:block;overflow-wrap:anywhere}
+ .fr74-content .fra-scout .fra-next>strong{font-size:.87rem}
+}
+@container fr75-analysis (max-width: 300px){
+ .fr74-content .fra-analysis .fra-match-numbers{gap:2px}
+ .fr74-content .fra-analysis .fra-match-numbers>.fra-value{padding-inline-start:3px}
+ .fr74-content .fra-analysis .fra-match-numbers span{overflow-wrap:anywhere}
+ .fr74-content .fra-scout .fra-choose{width:calc(100% - .6rem);margin-inline:.3rem}
+}
+/* Скаутские мини-графики сохраняют свой масштаб, а не занимают высоту графика формы. */
+.fr74-content .fra-scout .fra-candidate-form .fra-plot-zone{height:56px;margin:5px 0 1px}
+.fr74-content .fra-scout .fra-candidate-form .fra-dates{height:.93rem;margin-bottom:0}
+@container fr75-analysis (min-width: 700px){
+ .fr74-content .fra-analysis:not(.fra-scout) .fra-chart-own .fra-plot-zone{height:clamp(83px,9.3cqw,114px)}
+ .fr74-content .fra-analysis:not(.fra-scout) .fra-match-brief{
+  grid-template-columns:minmax(128px,.55fr) minmax(0,1.45fr);align-items:center;column-gap:12px;
+ }
+ .fr74-content .fra-analysis:not(.fra-scout) [data-point-detail]{
+  display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:0 10px;
+ }
+ .fr74-content .fra-analysis:not(.fra-scout) :is(.fra-match-brief,.fra-empty){grid-column:1/-1}
+ .fr74-content .fra-analysis:not(.fra-scout) .fr74-protocol{justify-self:end;align-self:center}
+ .fr74-content .fra-scout .fra-heading>div{
+  width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.86fr);
+  grid-template-areas:"kicker note" "title note";column-gap:14px;align-items:end;
+ }
+ .fr74-content .fra-scout .fra-heading .fra-kicker{grid-area:kicker}
+ .fr74-content .fra-scout .fra-heading h1{grid-area:title;font-size:clamp(1.5rem,min(4cqw,3vw),2.85rem)}
+ .fr74-content .fra-scout .fra-heading p:not(.fra-kicker){grid-area:note;margin:.1rem 0 .25rem}
+ .fr74-content .fra-scout .fra-dual-picks .fra-select{
+  display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:9px;
+ }
+ .fr74-content .fra-scout .fra-candidate{grid-template-rows:auto minmax(0,1fr) auto auto}
+ .fr74-content .fra-scout .fra-candidate .fra-choose{grid-row:4}
+ .fr74-content .fra-scout :is(.fra-player-meta,.fra-candidate-form,.fra-next){padding-block:.34rem}
+}
+@container fr75-analysis (min-width: 700px){
+ .fr74-content .fra-analysis:not(.fra-scout) .fra-reward{padding-block:6px}
+ .fr74-content .fra-analysis:not(.fra-scout) .fra-reward p{margin-block:.18rem .12rem}
+}

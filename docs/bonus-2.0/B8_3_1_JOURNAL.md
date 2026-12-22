@@ -12,5 +12,17 @@
 - Документация B8.3.1 создана/актуализирована (WORKING_STATE/HANDOFF/EVIDENCE/DECISION/BUG/журнал) + AGENTS.md дополнен указателем.
 - Остаток: экраны 1–7 React-разметка, корректный CSS form/match, seed данных, HTML сравнение 5 брейкпоинтов, полный smoke.
 
+## 2026-04-06 — продолжение (экраны 1-7 + seed/report)
+- Исправлен `start-next-b75.ps1` (битая строка `='1'`) для штатного запуска стенда.
+- Экраны 1-3 (Analytics): ART-7.5 структура (`fr-analysis/fra-*`, `fr-match--history`, `fra-scout`) + реальные данные + чтение `tab` из URL. Commit `0e33f8f`.
+- Подключены компактные ART-8 исходники CSS: `art75-shell-compact-src.css`, `art75-form-compact-src.css`, `art75-match-compact-src.css` (PostCSS OK).
+- Экраны 4-5 (Matches): `fr-match fr-match--match` / `fr-match fr-match--archive`, tab archive, реальные данные. Commit `3c1d55b`.
+- Экраны 6-7 (Ratings/Collector): оболочка `fr-leaders/frl-stage/frl-head` + чтение `mode` из URL. Commit `3c1d55b` + `793c3e1`.
+- Typecheck PASS, build PASS (повторный после transient _not-found invariant). Стенд перезапущен штатным `start-next-b75.ps1`.
+- DOM smoke: form/history/scouting/match/archive/ratings/collector показывают ожидаемые ART-7.5 классы.
+- Seed: `scripts/b831-seed-local-stand.mjs` (идемпотентный, контур 127.0.0.1:55464/b7_5_stand проверяется; сидит players/profile/season; cards schema-specific — пропуск безопасный). Запуск PASS. Commit `360b817`.
+- HTML отчёт: `B75_STAND/B8_3_1_VISUAL_COMPARE_REPORT.html` (8 экранов, эталон/факт 1920).
+- Остаток: доводка 1:1 разметки/декора/анимаций для 4-7 (и полировка 1-3,8) под эталон; полное наполнение данными (cards/instances/stats/accruals/tow demo) по реальной схеме; проверка 1366/1280/390/320; полный overflow/console/hydration smoke.
+
 ## Следующая запись
 (добавлять после каждого завершённого экрана/исправления/проверки)

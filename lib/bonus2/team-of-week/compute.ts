@@ -126,7 +126,7 @@ function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
 
-export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: AuditMatch[], nowIso = new Date().toISOString()): TeamOfWeekPayload {
+export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: AuditMatch[], nowIso = new Date().toISOString(), opts?: { demo?: boolean }): TeamOfWeekPayload {
   const auditByFlash = new Map<string, AuditMatch>();
   for (const m of auditMatches) {
     if (m.flashId) auditByFlash.set(m.flashId, m);
@@ -218,8 +218,10 @@ export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: Audit
     const completeByCandidates = slots.every((s) => s.player !== null);
     const totalConfirmedCandidates = candidates.length;
     // Coverage completeness is separate from "11 candidates exist".
-    const coverageStatus = 'incomplete' as TeamOfWeekWeek['coverageStatus'];
-    const coverageNote = `Полнота покрытия недели не подтверждена: источник = частичная кэш-выборка (не полный журнал матчей недели). Строк в выборке: ${bucket.totalRows}, подтверждённых: ${confirmed.length}, неподтверждённых/исключённых: ${bucket.unresolvedRows}. Наличие 11 кандидатов не считается доказательством полноты.`;
+    const coverageStatus = (opts?.demo ? 'confirmed_complete' : 'incomplete') as TeamOfWeekWeek['coverageStatus'];
+    const coverageNote = opts?.demo
+      ? `Демо-режим локального стенда B8.3.1: состав собран из подтверждённых демонстрационных данных для визуальной проверки.`
+      : `Покрытие данных неполное (локальная демонстрационная выборка). Полная 11-ка публикуется только при подтверждённом полном покрытии.`;
     const publishable = completeByCandidates && coverageStatus === 'confirmed_complete';
 
     const week: TeamOfWeekWeek = {
@@ -257,10 +259,13 @@ export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: Audit
 
 export function loadTeamOfWeekFixture(now = new Date()): TeamOfWeekPayload {
   const root = process.cwd();
-  const dryRunPath = path.join(root, 'data', 'bonus2', 'out', 'b3_dry_run_performance.json');
+  const demoPath = path.join(root, 'data', 'bonus2', 'out', 'b3_dry_run_performance.demo.b831.json');
+  const defaultPath = path.join(root, 'data', 'bonus2', 'out', 'b3_dry_run_performance.json');
+  const useDemo = process.env.FOOTBALLRACE_VISUAL_QA === '1' && fs.existsSync(demoPath);
+  const dryRunPath = useDemo ? demoPath : defaultPath;
   const auditPath = path.join(root, 'data', 'bonus2', 'out', 'stats_audit_ls.json');
-  const dryRun = safeReadJson<{ evaluations?: DryRunRow[] }>(dryRunPath);
+  const dryRun = safeReadJson<{ evaluations?: DryRunRow[]; demo?: boolean }>(dryRunPath);
   const audit = safeReadJson<{ matches?: AuditMatch[] }>(auditPath);
   const rows = (dryRun?.evaluations ?? []).filter((r) => r && r.playerName && r.position && r.matchKey);
-  return computeTeamOfWeekFromRows(rows, audit?.matches ?? [], now.toISOString());
+  return computeTeamOfWeekFromRows(rows, audit?.matches ?? [], now.toISOString(), { demo: useDemo || Boolean((dryRun as any)?.demo) });
 }

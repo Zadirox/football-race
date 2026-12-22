@@ -36,3 +36,15 @@
 - `06_TEAM_OF_THE_WEEK/Компоненты_ART-7.5/team.css|team.js`
 - `04_ANALYTICS_AND_MATCH_CENTER/Исходники/compact/*`
 - `04_ANALYTICS_AND_MATCH_CENTER/Исходники/Версия_ART-7.5/docs/*`
+
+## B8.3.1 P0 hotfix (2026-12-22) — аналитика скрыта за картой
+- Проблема владельца: после `f005f94` `/analytics` открывается (URL корректный, навигация активна), но видна только карта; контент аналитики не отображается.
+- Диагностика (факт, браузер + DOM): `h1` "Футбольная аналитика" присутствовал в DOM (top=98, inView=true), но `document.elementsFromPoint(center)` возвращал `map-canvas` (`.map-stage`, `position:fixed; z-index:0`). Контент аналитики был static и рисовался под картой. Рейтинги видимы, т.к. `.frl-stage` = `position:relative; isolation:isolate`.
+- Root cause: не-позиционированный контент страницы аналитики под fixed map-stage (z-index:0). Регрессия проявилась сильнее после `f005f94`, потому что `f005f94` убрал Panel-обёртку табов (`panel-holder`, z-index:46), которая ранее была единственным видимым слоем.
+- Фикс: `app/(game)/analytics/page.tsx` — wrapper страницы стал positioned scroll container (`position:relative; z-index:46; flex:1; min-height:0; overflow-y:auto; pointer-events:auto`).
+- Коммит: `f29fe8e` (поверх `f005f94`).
+- Проверки: `npx tsc --noEmit -p tsconfig.json` PASS; `npx next build` PASS; Next start на `127.0.0.1:32518` (изолированный стенд).
+- Браузерная проверка (авторизованный B75 Tester, реальный стенд): клик «Аналитика» в шапке → `/analytics` (видимый контент, topEl не map-canvas) ✅; прямой `/analytics` без query ✅; cinematic open (1014x611, centered) + skip/закрытие + Escape ✅; 5 вкладок (Форма/История начислений/Личные отчёты/Умный скаутинг/Команда недели) переключены, контент видим ✅; закрытие (на главную) + повторное открытие через шапку ✅; F5 на `/analytics` ✅; ART-7.7 трейлер через «Что нового» → «Линия поля» (video 986x554, `footballrace-art77-trailer-web.mp4`, кнопка «Пропустить трейлер») ✅. Console errors: 0.
+- Скриншоты (видимая область): `B75_STAND/screenshots_b831/p0fix-01-click-analytics-header.png`, `p0fix-02-direct-analytics.png`, `p0fix-03-cinematic-open.png`, `p0fix-04-cinematic-closed-skip.png`, `p0fix-05-tab-form.png`, `p0fix-06-tab-history.png`, `p0fix-07-tab-personal.png`, `p0fix-08-tab-scout.png`, `p0fix-09-tab-totw.png`, `p0fix-10-totw-scrolled.png`, `p0fix-11-closed-home.png`, `p0fix-12-reopen-analytics.png`, `p0fix-13-f5-analytics.png`, `p0fix-14-trailer-art77.png`, `p0fix-15-trailer-skipped.png`.
+- Ограничения: повторная авторизация после logout не выполнена (нет logout-маршрута в UI; сессия сохранялась). Login выполнялся в этой сессии браузера успешно до проверок. Matches страница имеет тот же класс stacking-проблемы (наблюдалось), но не менялась по no-global-regression ограничению — зафиксировать отдельно.
+

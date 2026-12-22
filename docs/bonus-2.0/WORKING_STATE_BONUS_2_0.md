@@ -1,5 +1,17 @@
 # WORKING_STATE_BONUS_2_0 — B8.3.1
 
+## P0 HOTFIX 2026-12-22 (после f005f94)
+
+- Статус: **P0 (аналитика не отображалась) — исправлено локально, подтверждено браузером на стенде**.
+- Стенд: `http://127.0.0.1:32518`, worktree `_work_f431/audit_bonus_2_0`, ветка `audit/bonus-2.0`.
+- Коммиты: `f005f94` (дубль панели + cinematic overlay), `f29fe8e` (фикc видимости аналитики над картой).
+- Root cause: static контент analytics рендерился под `.map-stage` (`position:fixed; z-index:0`). До `f005f94` была видна только старая Panel-обёртка табов (z-index:46), сам контент был скрыт; `f005f94` убрал Panel и скрыл всё.
+- Фикс: `app/(game)/analytics/page.tsx` — wrapper `position:relative; z-index:46; flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; pointer-events:auto`.
+- Проверки: `npx tsc --noEmit` PASS; `npx next build` PASS. Браузер (авторизованный B75 Tester): клик «Аналитика» в шапке ✅; прямой `/analytics` ✅; cinematic open 1014x611 + skip/Escape ✅; 5 вкладок ✅; закрытие/повторное открытие ✅; F5 ✅; ART-7.7 трейлер «Что нового» → «Линия поля» (986x554, mp4) ✅. Console errors 0.
+- Скриншоты: `B75_STAND/screenshots_b831/p0fix-01..15*.png`.
+- Ограничения/остатки: повторный logout/login в одном браузерном контексте не выполнен (нет logout route; login ранее подтверждён). `/matches` имеет тот же stacking-класс (наблюдение, не фиксилось). Визуальная 1:1 полировка экранов 4–7/1-3/8 и строгие 40 покадровых пар эталон/факт остаются незакрытыми по B8.3.1.
+
+
 Дата обновления: 2026-04-06 (автономная сессия, продолжение после /compact)
 
 ## Текущая итерация

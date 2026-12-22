@@ -35,3 +35,11 @@
 - Проверки: tsc PASS, next build PASS (clean). Smoke: 8 страниц открываются, ToW 11 игроков, рейтинги реальные; overflow только map-canvas (предсуществующий).
 - Отчёт 40 пар: B75_STAND/B8_3_1_VISUAL_COMPARE_REPORT.html + screenshots_b831/*fact* (5 брейкпоинтов).
 - Остаток: полная 1:1 композиция 4-7 и полировка 1-3/8; покадровые эталоны не-1920; ToW demo заменить на продовый источник после согласования.
+
+## 2026-12-22 — P0 hotfix (owner acceptance failed after f005f94)
+- Воспроизведено на реальном стенде (авторизованный B75 Tester): клик «Аналитика» в шапке → URL `/analytics`, nav active, но визуально только карта.
+- Root cause (доказано): `map-stage` fixed z-index:0 рисуется поверх static-контента; analytics wrapper был static. До `f005f94` видимой была только старая Panel с табами (panel-holder z-index:46), а контент под ней был скрыт; `f005f94` убрал Panel и скрыл всё.
+- Фикс: `app/(game)/analytics/page.tsx` wrapper = positioned scroll container (zIndex 46). Коммит `f29fe8e`.
+- Проверено: клик по шапке, прямой `/analytics`, cinematic open/skip/Escape, 5 вкладок, закрытие/повторное открытие, F5, трейлер ART-7.7 через «Что нового» → «Линия поля». Console errors 0. Скриншоты `p0fix-01..15`.
+- Наблюдение (не фиксировалось): `/matches?tab=active` имеет тот же stacking-класс проблемы (center element = map-canvas) — вне запрошенного фикса, зафиксировано в BUG_REGISTER как наблюдение.
+

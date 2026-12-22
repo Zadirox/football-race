@@ -16,3 +16,13 @@
 - Влияние: smoke/скриншоты требуют клика; прямые ссылки на ToW не открывают вкладку.
 - Следующий шаг: аккуратно добавить чтение `tab` из `useSearchParams()` без поломки существующего поведения.
 - Дата: 2026-04-06.
+
+## B831-BUG-003 — P0 REGRESSION: аналитика не отображается (только карта), контент скрыт за map-stage
+- Статус: **исправлено (локально), подтверждено на стенде браузером**.
+- Проявление: после `f005f94` (и фактически также для не-Panel страниц) при открытии `/analytics` URL корректный, пункт навигации активен, `h1` в DOM, но визуально видна только игровая карта.
+- Доказанная первопричина: `.map-stage` в `app/globals.css` — `position: fixed; z-index: 0` внутри `.app-shell` (`position: fixed; isolation: isolate`). Контент аналитики (`<div className="container page">` + статический `fr-analysis`) не был позиционирован и не создавал stacking context выше карты; по правилам stacking map-stage (positioned z-index:0) рисуется поверх non-positioned block content. Рейтинги видимы, т.к. `.frl-stage` имеет `position: relative; isolation: isolate` и идёт позже в DOM. `Matches` также подтверждённо страдал тем же классом проблемы (center element = map-canvas).
+- Почему выглядело как регрессия после `f005f94`: до `f005f94` внутри AnalyticsClient был `<Panel title="Разделы аналитики">` (`.panel-holder` с `position:relative; z-index:46`) — видны были только табы-панель, а реальный контент вкладок был скрыт за картой. `f005f94` убрал Panel, из-за чего скрылись даже табы. Корневая причина существовала до `f005f94`.
+- Исправление: `app/(game)/analytics/page.tsx` — контейнер страницы сделан positioned scroll container (`position:relative; zIndex:46; flex:1; minHeight:0; overflowY:auto; pointerEvents:auto`). Без дублирующих окон/старой композиции.
+- Проверка (факт): клик «Аналитика» в шапке → `/analytics`, h1 в viewport, center element = контент аналитики (не map-canvas); прямой `/analytics` без query; 5 вкладок переключаются; F5; закрытие/повторное открытие; cinematic skip/Escape; ART-7.7 трейлер через «Что нового» → «Линия поля» (video 986x554, src footballrace-art77-trailer-web.mp4). Скриншоты `B75_STAND/screenshots_b831/p0fix-01..15*.png`. Console errors: 0.
+- Коммиты: код `f29fe8e` (поверх `f005f94`).
+- Дата: 2026-12-22.

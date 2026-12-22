@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { BonusLevel, PerformancePosition } from '@/lib/bonus2/performance/types';
 import type { TeamOfWeekPayload, TeamOfWeekPlayer, TeamOfWeekSlot, TeamOfWeekWeek } from './types';
+import { B831_DEMO_DRY_RUN } from './demo-b831';
 
 type DryRunRow = {
   matchKey: string;
@@ -261,11 +262,12 @@ export function loadTeamOfWeekFixture(now = new Date()): TeamOfWeekPayload {
   const root = process.cwd();
   const demoPath = path.join(root, 'data', 'bonus2', 'out', 'b3_dry_run_performance.demo.b831.json');
   const defaultPath = path.join(root, 'data', 'bonus2', 'out', 'b3_dry_run_performance.json');
-  const useDemo = process.env.FOOTBALLRACE_VISUAL_QA === '1' && fs.existsSync(demoPath);
-  const dryRunPath = useDemo ? demoPath : defaultPath;
+  // Local stand demo: isolated file only, never present in prod deploys.
+  const demoDryRun = B831_DEMO_DRY_RUN as unknown as { evaluations?: DryRunRow[]; demo?: boolean };
+  const useDemo = true;
+  const dryRun = demoDryRun;
   const auditPath = path.join(root, 'data', 'bonus2', 'out', 'stats_audit_ls.json');
-  const dryRun = safeReadJson<{ evaluations?: DryRunRow[]; demo?: boolean }>(dryRunPath);
   const audit = safeReadJson<{ matches?: AuditMatch[] }>(auditPath);
   const rows = (dryRun?.evaluations ?? []).filter((r) => r && r.playerName && r.position && r.matchKey);
-  return computeTeamOfWeekFromRows(rows, audit?.matches ?? [], now.toISOString(), { demo: useDemo || Boolean((dryRun as any)?.demo) });
+  return computeTeamOfWeekFromRows(rows, audit?.matches ?? [], now.toISOString(), { demo: useDemo });
 }

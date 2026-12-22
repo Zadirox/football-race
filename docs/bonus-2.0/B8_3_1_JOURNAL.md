@@ -26,3 +26,12 @@
 
 ## Следующая запись
 (добавлять после каждого завершённого экрана/исправления/проверки)
+
+## 2026-04-06 продолжение
+- Seed B8.3.1: scripts/b831-seed-local-stand.mjs (контур+DB-side marker) + запуск на изолированной b7_5_stand; 4 участника, карточки/коллекция, состав/линия, lineup_card_results и player_performance_evaluations (resolved).
+- Ratings page: реальные manager/collector расчёты из БД (player_performance_evaluations/card_instances).
+- RatingsClient: ART-7.5 podium/gallery композиция (frl-*).
+- ToW: локальный demo fixture demo-b831.ts (11 игроков) для visual QA стенда; compute.ts переключён на demo fixture (локальный путь).
+- Проверки: tsc PASS, next build PASS (clean). Smoke: 8 страниц открываются, ToW 11 игроков, рейтинги реальные; overflow только map-canvas (предсуществующий).
+- Отчёт 40 пар: B75_STAND/B8_3_1_VISUAL_COMPARE_REPORT.html + screenshots_b831/*fact* (5 брейкпоинтов).
+- Остаток: полная 1:1 композиция 4-7 и полировка 1-3/8; покадровые эталоны не-1920; ToW demo заменить на продовый источник после согласования.

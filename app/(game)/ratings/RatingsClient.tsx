@@ -130,19 +130,25 @@ function SeasonPlayerCell({ row, meId }: { row: RatingRow; meId: string | null }
 type Medal = { profileId: string; nickname: string; avatarUrl?: string | null; rank: number };
 function Podium({ leaders, meId }: { leaders: Medal[]; meId: string | null }) {
   if (!leaders.length) return null;
-  return <ol className={styles.podium} data-count={leaders.length} aria-label="Лидеры зачёта">
-    {leaders.map(row => <li className={styles.stand} key={row.profileId} data-place={row.rank}>
-      <Link href={`/profile/${row.profileId}`} aria-label={`Место ${row.rank}: ${row.nickname}${row.profileId === meId ? ', вы' : ''}`} className={styles.leaderLink} data-me={row.profileId === meId}>
+  const ordered = [...leaders].sort((a,b)=>a.rank-b.rank);
+  return <div className={`frl-podium ${styles.podium}`} data-count={leaders.length} aria-label="Лидеры зачёта">
+    {ordered.map(row => <article className={`frl-podium-cell frl-podium-${row.rank} ${styles.stand}`} key={row.profileId} data-place={row.rank}>
+      <div className="frl-racing-number" aria-hidden="true">{String(row.rank).padStart(2,'0')}</div>
+      <Link href={`/profile/${row.profileId}`} aria-label={`Место ${row.rank}: ${row.nickname}${row.profileId === meId ? ', вы' : ''}`} className={`${styles.leaderLink} frl-pilot`} data-me={row.profileId === meId}>
         <div className={styles.portrait}>
           {row.rank === 1 && <svg aria-hidden="true" className={styles.crown} viewBox="0 0 42 28"><path d="M5 8l8 6 8-11 8 11 8-6-4 17H9z" fill="#c88a37" stroke="#ffe0a2" strokeWidth="2" /><path d="M9 21h24m-12-9v5" stroke="#ffedc5" strokeWidth="1.6" /><circle cx="21" cy="3" r="2" fill="#fff1d0" /></svg>}
           <Avatar name={row.nickname} avatarUrl={row.avatarUrl} />
         </div>
-        <span className={styles.nameplate}>{row.nickname}</span>
-        <div className={styles.step} aria-hidden="true">{row.rank}</div>
-        <svg aria-hidden="true" className={styles.laurel} viewBox="0 0 74 40" fill="none" stroke="currentColor" strokeWidth="1.15"><path d="M32 36C16 33 8 22 5 5m37 31C58 33 66 22 69 5M15 25C8 24 6 19 4 15m15 15C11 32 7 28 5 24m21 10c-4-1-8-7-8-12m-5-3c-3-3-4-7-3-11m49 17c7-1 9-6 11-10M55 30c8 2 12-2 14-6m-21 10c4-1 8-7 8-12m5-3c3-3 4-7 3-11" /></svg>
+        <div className="frl-pilot-info">
+          <p>{row.rank === 1 ? 'Лидер' : `Место ${row.rank}`}</p>
+          <h3 className={styles.nameplate}>{row.nickname}{row.profileId === meId ? <span className="frl-you"> вы</span> : ''}</h3>
+          <div className="frl-score">#{row.rank}</div>
+        </div>
       </Link>
-    </li>)}
-  </ol>;
+      <div className={styles.step} aria-hidden="true">{row.rank}</div>
+      <svg aria-hidden="true" className={styles.laurel} viewBox="0 0 74 40" fill="none" stroke="currentColor" strokeWidth="1.15"><path d="M32 36C16 33 8 22 5 5m37 31C58 33 66 22 69 5M15 25C8 24 6 19 4 15m15 15C11 32 7 28 5 24m21 10c-4-1-8-7-8-12m-5-3c-3-3-4-7-3-11m49 17c7-1 9-6 11-10M55 30c8 2 12-2 14-6m-21 10c4-1 8-7 8-12m5-3c3-3 4-7 3-11" /></svg>
+    </article>)}
+  </div>;
 }
 
 export function RatingsClient({

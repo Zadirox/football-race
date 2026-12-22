@@ -11,6 +11,9 @@ import {
 } from '@/lib/repo/matchday-results';
 import { buildAccuracyRatingRows } from '@/lib/bonus2/ratings/accuracy';
 import { buildDailyCatchupSnapshot, selectActiveParticipants } from '@/lib/bonus2/catchup';
+import { buildManagerRatingRow, sortManagerRatingRows, type ManagerSlotInput } from '@/lib/bonus2/ratings/manager';
+import { computeCollectorRating, sortCollectorRatingRows } from '@/lib/bonus2/ratings/collector';
+import { db } from '@/lib/db';
 import { gameDateOf } from '@/lib/time';
 
 function buildCatchupPreview(snapshot: Awaited<ReturnType<typeof loadSeasonSnapshot>>): CatchupPreview | null {
@@ -68,22 +71,67 @@ async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?:
     : [];
 
   const avatarById = Object.fromEntries(snapshot.players.map((p) => [p.profileId, p.avatarUrl ?? null]));
-  const manager: ManagerRatingView[] = snapshot.ratingsSeed.map((p) => ({
+
+  // Manager rating: real finalized slots from player_performance_evaluations (existing domain table).
+  let manager: ManagerRatingView[] = snapshot.ratingsSeed.map((p) => ({
     profileId: p.profileId,
     nickname: p.nickname,
     avatarUrl: avatarById[p.profileId] ?? null,
-    status: 'calibration',
+    status: 'calibration' as const,
     calibration: true,
     finalizedSlots: 0,
     sumFinalizedMultipliers: 0,
     managerScore: null,
     preliminary: true,
   }));
-  const collector: CollectorRatingView[] = snapshot.ratingsSeed.map((p) => ({
+  try {
+    const sql = db();
+    const evalRows = await sql<Array<{ profile_id: string; status: string; proven_multiplier: number | string | null }>>`
+      select profile_id, status, proven_multiplier
+      from player_performance_evaluations
+      where season_id = ${snapshot.season.id}::uuid
+    `;
+    const byProfile = new Map<string, ManagerSlotInput[]>();
+    for (const row of evalRows) {
+      const arr = byProfile.get(row.profile_id) ?? [];
+      const status = row.status === 'resolved' ? 'finalized' : row.status === 'pending_unknown' ? 'pending' : row.status === 'manual_review' ? 'manual_review' : row.status === 'not_participated' ? 'not_participated' : 'pending';
+      const pm = row.proven_multiplier == null ? null : Number(row.proven_multiplier);
+      arr.push({ slotId: `${row.profile_id}:${arr.length}`, status: status as ManagerSlotInput['status'], finalizedMultiplier: pm });
+      byProfile.set(row.profile_id, arr);
+    }
+    const built: ManagerRatingView[] = snapshot.ratingsSeed.map((p) => {
+      const slots = byProfile.get(p.profileId) ?? [];
+      const r = buildManagerRatingRow(p.profileId, slots);
+      return {
+        profileId: p.profileId,
+        nickname: p.nickname,
+        avatarUrl: avatarById[p.profileId] ?? null,
+        status: r.status,
+        calibration: r.calibration,
+        finalizedSlots: r.finalizedSlots,
+        sumFinalizedMultipliers: r.sumFinalizedMultipliers,
+        managerScore: r.managerScore,
+        preliminary: r.calibration,
+      };
+    }).sort((a, b) => {
+      const as = a.managerScore ?? -1;
+      const bs = b.managerScore ?? -1;
+      if (bs !== as) return bs - as;
+      if (b.finalizedSlots !== a.finalizedSlots) return b.finalizedSlots - a.finalizedSlots;
+      if (b.sumFinalizedMultipliers !== a.sumFinalizedMultipliers) return b.sumFinalizedMultipliers - a.sumFinalizedMultipliers;
+      return a.nickname.localeCompare(b.nickname, 'ru');
+    });
+    manager = built;
+  } catch {
+    // keep safe placeholders
+  }
+
+  // Collector rating: real owned cards vs catalog.
+  let collector: CollectorRatingView[] = snapshot.ratingsSeed.map((p) => ({
     profileId: p.profileId,
     nickname: p.nickname,
     avatarUrl: avatarById[p.profileId] ?? null,
-    status: 'preliminary',
+    status: 'preliminary' as const,
     calibration: false,
     uniqueOwned: 0,
     uniqueCatalog: 0,
@@ -91,6 +139,44 @@ async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?:
     collectorScore: null,
     preliminary: true,
   }));
+  try {
+    const sql = db();
+    const catalogRows = await sql<Array<{ canonical: string }>>`
+      select distinct coalesce(nullif(c.player_id::text, ''), nullif(c.id::text, '')) as canonical
+      from cards c
+      where coalesce(nullif(c.player_id::text, ''), nullif(c.id::text, '')) is not null
+    `;
+    const catalog = catalogRows.map((r) => ({ canonicalPlayerKey: String(r.canonical) }));
+    const ownedRows = await sql<Array<{ owner_id: string; canonical: string | null }>>`
+      select ci.owner_id, coalesce(nullif(c.player_id::text, ''), nullif(c.id::text, '')) as canonical
+      from card_instances ci
+      join cards c on c.id = ci.card_id
+      where ci.season_id = ${snapshot.season.id}::uuid
+    `;
+    const ownedByProfile = new Map<string, Array<{ canonicalPlayerKey: string | null; owned: boolean }>>();
+    for (const row of ownedRows) {
+      const arr = ownedByProfile.get(row.owner_id) ?? [];
+      arr.push({ canonicalPlayerKey: row.canonical ? String(row.canonical) : null, owned: true });
+      ownedByProfile.set(row.owner_id, arr);
+    }
+    collector = sortCollectorRatingRows(snapshot.ratingsSeed.map((p) => {
+      const r = computeCollectorRating({ profileId: p.profileId, owned: ownedByProfile.get(p.profileId) ?? [], catalog });
+      return {
+        profileId: p.profileId,
+        nickname: p.nickname,
+        avatarUrl: avatarById[p.profileId] ?? null,
+        status: r.status,
+        calibration: false,
+        uniqueOwned: r.uniqueOwned,
+        uniqueCatalog: r.uniqueCatalog,
+        unresolvedOwned: r.unresolvedOwned,
+        collectorScore: r.collectorScore,
+        preliminary: r.preliminary,
+      } satisfies CollectorRatingView;
+    }));
+  } catch {
+    // keep safe placeholders
+  }
 
   return (
     <RatingsClient

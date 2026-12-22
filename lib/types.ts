@@ -322,6 +322,16 @@ export type LineupSlotView = {
   bonusPoints?: number | null;
   bonusAwarded?: boolean;
   bonusMethod?: 'auto' | 'manual' | null;
+  /** Stable server event id for dedupe/notifications (lineup_card_results.id or score_event id). */
+  bonusEventId?: string | null;
+  /** Confirmed performance multiplier from server evaluation (1/1.5/2). Separate from compensation. */
+  performanceMultiplier?: number | null;
+  /** Compensation coefficient from compensation award (separate from performance multiplier). */
+  compensationMultiplier?: number | null;
+  /** ISO timestamp when bonus was awarded/confirmed (if known). */
+  bonusAwardedAt?: string | null;
+  /** Source contour for display/debug. */
+  bonusSource?: 'legacy' | 'unified' | 'mixed' | null;
 };
 
 export type MatchLineupView = {

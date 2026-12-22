@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import styles from './ratings-room.module.css';
+import '../art75-compact.css';
 import Link from 'next/link';
 import { Panel, EmptyState } from '@/components/ui/Panel';
 import { avatarColor } from '@/components/map/MapBoard';

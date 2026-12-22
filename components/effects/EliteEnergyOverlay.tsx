@@ -5,9 +5,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 export type EliteEnergyLevel = 'x1' | 'x1_5' | 'x2';
 
 export type EliteEnergyEvent = {
-  key: string;          // stable dedupe key (e.g. matchId:slot:multiplier)
+  key: string;          // stable server-event dedupe key
   level: EliteEnergyLevel;
   label?: string;
+  awardedAt?: string | null; // informational; not used for replay decision
 };
 
 type Props = {
@@ -16,7 +17,8 @@ type Props = {
   demoControls?: boolean;
 };
 
-const SEEN_KEY = 'fr:b8:elite-energy:seen:v1';
+const SEEN_KEY = 'fr:b8:elite-energy:seen:v2';
+const SEEN_INIT_KEY = 'fr:b8:elite-energy:init:v2';
 
 function assetFor(level: EliteEnergyLevel) {
   // B8.2 ART-8 runtime assets. No unapproved SFX.
@@ -34,13 +36,20 @@ function labelFor(level: EliteEnergyLevel) {
 function readSeen(): Set<string> {
   if (typeof window === 'undefined') return new Set();
   try {
-    const raw = sessionStorage.getItem(SEEN_KEY);
+    const raw = localStorage.getItem(SEEN_KEY);
     const arr = raw ? (JSON.parse(raw) as unknown) : [];
     return new Set(Array.isArray(arr) ? arr.filter((x): x is string => typeof x === 'string') : []);
   } catch { return new Set(); }
 }
 function writeSeen(seen: Set<string>) {
-  try { sessionStorage.setItem(SEEN_KEY, JSON.stringify([...seen].slice(-200))); } catch { /* ignore */ }
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen].slice(-400))); } catch { /* ignore */ }
+}
+function isSeenInitialized(): boolean {
+  if (typeof window === 'undefined') return true;
+  try { return localStorage.getItem(SEEN_INIT_KEY) === '1'; } catch { return true; }
+}
+function markSeenInitialized() {
+  try { localStorage.setItem(SEEN_INIT_KEY, '1'); } catch { /* ignore */ }
 }
 
 export function EliteEnergyOverlay({ events, demoControls = false }: Props) {
@@ -53,14 +62,25 @@ export function EliteEnergyOverlay({ events, demoControls = false }: Props) {
 
   useEffect(() => { mounted.current = true; seenRef.current = readSeen(); return () => { mounted.current = false; if (timerRef.current) window.clearTimeout(timerRef.current); }; }, []);
 
-  // Enqueue unseen confirmed events (dedupe + no replay after F5 via sessionStorage).
+  // Enqueue only genuinely new confirmed events.
+  // Dedupe by stable server event id in localStorage (covers F5/reopen/new tab).
+  // First initialized load: seed existing ids as seen silently (no historical replay).
   useEffect(() => {
     if (!events.length) return;
+    const initialized = isSeenInitialized();
     const fresh: EliteEnergyEvent[] = [];
+    let changed = false;
     for (const ev of events) {
       if (!ev.key || seenRef.current.has(ev.key)) continue;
       seenRef.current.add(ev.key);
-      fresh.push(ev);
+      changed = true;
+      if (initialized) fresh.push(ev); // only after baseline: treat as new
+    }
+    if (!initialized) {
+      // Baseline seed: remember all currently known confirmed events, but do not replay them.
+      if (changed) writeSeen(seenRef.current);
+      markSeenInitialized();
+      return;
     }
     if (fresh.length) {
       writeSeen(seenRef.current);
@@ -70,6 +90,8 @@ export function EliteEnergyOverlay({ events, demoControls = false }: Props) {
         for (const ev of fresh) if (!existing.has(ev.key)) merged.push(ev);
         return merged.slice(0, 8);
       });
+    } else if (changed) {
+      writeSeen(seenRef.current);
     }
   }, [events]);
 

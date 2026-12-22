@@ -10,7 +10,7 @@ import { teamDisplay } from '@/lib/data/team-names';
 import { RARITY_LABEL_RU, ROLE_LABEL_RU } from '@/lib/game/cards-ui';
 import type { LineupSlotView, MatchView } from '@/lib/types';
 import { EliteEnergyOverlay, type EliteEnergyEvent, type EliteEnergyLevel } from '@/components/effects/EliteEnergyOverlay';
-import { BASE_POINTS } from '@/lib/bonus2/performance/types';
+
 
 const STATUS_LABEL: Record<MatchView['status'], string> = {
   NS: 'Не начался',
@@ -76,14 +76,11 @@ function preliminaryMultiplierLabel(status: MatchView['status']): string {
   return 'Статистика недоступна или матч не сыгран в обычном режиме.';
 }
 
-function levelFromBonus(points: number | null | undefined, rarity: string | undefined): EliteEnergyLevel | null {
-  if (points == null || !rarity) return null;
-  const base = (BASE_POINTS as Record<string, number>)[rarity];
-  if (!base || base <= 0) return null;
-  const ratio = points / base;
-  if (ratio >= 1.9) return 'x2';
-  if (ratio >= 1.4) return 'x1_5';
-  if (ratio >= 0.9) return 'x1';
+function levelFromPerformanceMultiplier(multiplier: number | null | undefined): EliteEnergyLevel | null {
+  if (multiplier == null || !Number.isFinite(multiplier) || multiplier <= 0) return null;
+  if (multiplier >= 1.9) return 'x2';
+  if (multiplier >= 1.4) return 'x1_5';
+  if (multiplier >= 0.9) return 'x1';
   return null;
 }
 
@@ -106,16 +103,22 @@ export function MatchesClient({ matches, gameDate, lineupsByMatch = {}, isAuthen
   const selected = visible.find((m) => m.id === selectedId) ?? matches.find((m) => m.id === selectedId) ?? null;
   const selectedLineup = selected ? (lineupsByMatch[selected.id] ?? []) : [];
 
-  // B8.2: подтверждённые события начисления (bonusAwarded). Dedupe/F5 handled in overlay (sessionStorage).
+  // B8.2: подтверждённые события начисления. Множитель берётся из подтверждённого server evaluation (performanceMultiplier), не вычисляется из суммы.
+  // Стабильный server-event id используется для дедупликации (F5/повторное открытие/новая вкладка) в overlay.
   const eliteEvents = useMemo<EliteEnergyEvent[]>(() => {
     const out: EliteEnergyEvent[] = [];
     for (const m of matches) {
       const slots = lineupsByMatch[m.id] ?? [];
       for (const slot of slots) {
-        if (!slot.bonusAwarded || slot.bonusPoints == null || slot.bonusPoints <= 0) continue;
-        const level = levelFromBonus(slot.bonusPoints, slot.card?.rarity);
+        if (!slot.bonusAwarded || !slot.bonusEventId) continue;
+        const level = levelFromPerformanceMultiplier(slot.performanceMultiplier);
         if (!level) continue;
-        out.push({ key: `bonus:${m.id}:${slot.slot}:${level}:${slot.bonusPoints}`, level, label: `${slot.card?.playerName ?? slot.slot}` });
+        out.push({
+          key: `ee:${slot.bonusEventId}:${level}`,
+          level,
+          label: `${slot.card?.playerName ?? slot.slot}`,
+          awardedAt: slot.bonusAwardedAt ?? null,
+        });
       }
     }
     return out;
@@ -253,13 +256,14 @@ export function MatchesClient({ matches, gameDate, lineupsByMatch = {}, isAuthen
                                       <span>{RARITY_LABEL_RU[slot.card.rarity] ?? slot.card.rarity}</span>
                                     </div>
                                     <div className={stadium.previewGrid}>
-                                      <div><span className={stadium.k}>Предв. множитель</span><strong className={stadium.v}>{slot.bonusAwarded ? `x${((slot.bonusPoints ?? 0) / Math.max(1, (slot.card.rarity === 'legend' ? 50 : slot.card.rarity === 'epic' ? 40 : slot.card.rarity === 'rare' ? 30 : 20))).toFixed(2)}` : 'ожидает данных'}</strong></div>
-                                      <div><span className={stadium.k}>Предв. бонус</span><strong className={stadium.v}>{slot.bonusAwarded ? `${slot.bonusPoints ?? 0}` : 'ожидает расчёта'}</strong></div>
-                                      <div><span className={stadium.k}>Статус</span><strong className={stadium.v}>{slot.bonusAwarded ? 'начислено (история)' : selected.status === 'FT' ? 'ожидает подтверждения' : selected.status === 'LIVE' || selected.status === 'HT' ? 'live (предв.)' : 'ожидание матча'}</strong></div>
+                                      <div><span className={stadium.k}>Множитель выступления</span><strong className={stadium.v}>{slot.bonusAwarded ? (slot.performanceMultiplier != null ? `x${slot.performanceMultiplier}` : 'подтверждён (деталь в истории)') : 'ожидает данных'}</strong></div>
+                                      <div><span className={stadium.k}>Коэф. компенсации</span><strong className={stadium.v}>{slot.compensationMultiplier != null ? `x${slot.compensationMultiplier}` : 'нет / не применялся'}</strong></div>
+                                      <div><span className={stadium.k}>Бонусные очки</span><strong className={stadium.v}>{slot.bonusAwarded ? `${slot.bonusPoints ?? 0}` : 'ожидает расчёта'}</strong></div>
+                                      <div><span className={stadium.k}>Статус</span><strong className={stadium.v}>{slot.bonusAwarded ? (slot.bonusSource === 'unified' ? 'начислено (unified)' : slot.bonusSource === 'mixed' ? 'начислено (legacy+unified)' : 'начислено (история)') : selected.status === 'FT' ? 'ожидает подтверждения' : selected.status === 'LIVE' || selected.status === 'HT' ? 'live (предв.)' : 'ожидание матча'}</strong></div>
                                     </div>
                                     <p className={stadium.detailNote}>
                                       {slot.bonusAwarded
-                                        ? 'Показан фактический результат начисления из текущей системы. Исторические начисления не пересчитывались.'
+                                        ? `Показан фактический результат начисления. Множитель выступления и компенсация учитываются раздельно. Исторические начисления не пересчитывались.${slot.bonusEventId ? ` ID события: ${slot.bonusEventId.slice(0, 8)}…` : ''}`
                                         : 'Предварительная оценка: фактический множитель определяется только по подтверждённой статистике после завершения/проверки матча. Live-данные не начисляют бонусы.'}
                                     </p>
                                   </>

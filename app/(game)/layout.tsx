@@ -1,6 +1,7 @@
 ﻿import { Suspense } from 'react';
 import { loadVisibleGameUpdatesForViewer } from '@/lib/repo/game-updates';
 import { Header } from '@/components/shell/Header';
+import './art75-compact.css';
 import { GameShell } from '@/components/shell/GameShell';
 import { Snowfall } from '@/components/map/Snowfall';
 import { Onboarding } from '@/components/game/Onboarding';

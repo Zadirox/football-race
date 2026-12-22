@@ -1,11 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Panel } from '@/components/ui/Panel';
 import type { FootballIntelligencePayload, PlayerFormSummary, CardAccrualHistoryItem } from '@/lib/bonus2/football-intelligence';
 import type { RealScoutingReport } from '@/lib/bonus2/football-intelligence/real-scouting';
 import type { TeamOfWeekPayload } from '@/lib/bonus2/team-of-week';
 import type { CardBonusReportView } from '@/lib/types';
+import { BonusCinematic } from '@/components/effects/BonusCinematic';
 import styles from './analytics.module.css';
 
 type Tab = 'form' | 'history' | 'reports' | 'scouting' | 'totw';
@@ -215,6 +216,18 @@ export function AnalyticsClient({
   ownedCollection?: Array<{ playerName: string; teamName: string; position: string | null; canonicalId: string }>;
 }) {
   const [tab, setTab] = useState<Tab>('form');
+  const [showCinematic, setShowCinematic] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const key = 'fr:b8:analytics-cinema-seen:v1';
+      if (!localStorage.getItem(key)) {
+        setShowCinematic(true);
+        localStorage.setItem(key, '1');
+      }
+    } catch { /* no-op */ }
+  }, []);
   const [q, setQ] = useState('');
   const [totwWeekKey, setTotwWeekKey] = useState<string>('');
 
@@ -236,11 +249,11 @@ export function AnalyticsClient({
   }, [totwWeeks, totwWeekKey]);
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} art75-root fr74-content`}>
       <section className={styles.hero}>
-        <div className={styles.kicker}>Football Intelligence · B5</div>
+        <div className={styles.kicker}>Competitive Balance 2.0</div>
         <h1 className={styles.title}>Футбольная аналитика</h1>
-        <p className={styles.sub}>Форма футболистов, история начислений, личные отчёты и умный помощник по выбору состава. {meName ? `Профиль: ${meName}. ` : ''}Сезон: {seasonTitle}.</p>
+        <p className={styles.sub}>Форма, история выступлений и начислений, умный скаутинг и команда недели. {meName ? `Профиль: ${meName}. ` : ''}Сезон: {seasonTitle}.</p>
         <div className={styles.badges}>
           <span className={styles.badge} data-tone="warn">Тестовая кэшированная выборка</span>
           <span className={styles.badge}>Без запросов к внешнему API</span>
@@ -248,7 +261,13 @@ export function AnalyticsClient({
           <span className={styles.badge} data-tone="ok">performance_v3 / формулы сохранены</span>
         </div>
         <p className={styles.note}>{fixture.sourceLabel}</p>
+        <div style={{ marginTop: 10 }}>
+          <button type="button" className="btn btn--sm btn--ghost" onClick={() => setShowCinematic(true)}>
+            Смотреть вступительную сцену бонусов
+          </button>
+        </div>
       </section>
+      {showCinematic && <BonusCinematic open={showCinematic} onClose={() => setShowCinematic(false)} title="Вступительная сцена бонусов" />}
 
       <Panel title="Разделы аналитики" subtitle="Выберите блок. Предварительные и неподтверждённые данные отмечены отдельно.">
         <div className={styles.tabs} role="tablist" aria-label="Разделы аналитики">

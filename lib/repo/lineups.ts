@@ -49,6 +49,17 @@ type SlotRow = {
   bonus_awarded: boolean | null;
   bonus_points: number | string | null;
   bonus_method: string | null;
+  bonus_result_id: string | null;
+  bonus_awarded_at: string | Date | null;
+  se_bonus_points: number | string | null;
+  se_bonus_event_id: string | null;
+  se_bonus_created_at: string | Date | null;
+  eval_id: string | null;
+  eval_proven_multiplier: number | string | null;
+  eval_awarded_points: number | string | null;
+  eval_status: string | null;
+  eval_finalized_at: string | Date | null;
+  compensation_multiplier: number | string | null;
 };
 
 type CardInstanceRow = {
@@ -363,15 +374,55 @@ export async function getMyLineup(
            c.photo_url,
            c.rarity,
            ci.created_at as obtained_at,
+           lcr.id::text as bonus_result_id,
            lcr.awarded as bonus_awarded,
            lcr.points as bonus_points,
-           lcr.method as bonus_method
+           lcr.method as bonus_method,
+           lcr.awarded_at as bonus_awarded_at,
+           se.points as se_bonus_points,
+           se.id::text as se_bonus_event_id,
+           se.created_at as se_bonus_created_at,
+           ppe.id::text as eval_id,
+           ppe.proven_multiplier as eval_proven_multiplier,
+           ppe.awarded_points as eval_awarded_points,
+           ppe.status as eval_status,
+           ppe.finalized_at as eval_finalized_at,
+           cpa.multiplier as compensation_multiplier
       from lineup_slots ls
       join card_instances ci on ci.id = ls.card_instance_id
       join cards c on c.id = ci.card_id
       join card_sets cs on cs.id = c.set_id
       left join national_teams nt on nt.id = c.national_team_id
       left join lineup_card_results lcr on lcr.lineup_slot_id = ls.id
+      left join lateral (
+        select se0.id, se0.points, se0.created_at
+          from score_events se0
+         where se0.profile_id = ls.profile_id
+           and se0.season_id = ls.season_id
+           and se0.kind = 'lineup_bonus'
+           and se0.ref_table = 'lineup_slot'
+           and se0.ref_id = ls.id::text
+         order by se0.created_at desc
+         limit 1
+      ) se on true
+      left join lateral (
+        select ppe0.id, ppe0.proven_multiplier, ppe0.awarded_points, ppe0.status, ppe0.finalized_at
+          from player_performance_evaluations ppe0
+         where ppe0.lineup_slot_id = ls.id
+           and ppe0.match_id = ls.match_id
+         order by ppe0.last_evaluated_at desc
+         limit 1
+      ) ppe on true
+      left join lateral (
+        select cpa0.multiplier
+          from catchup_points_awards cpa0
+         where cpa0.profile_id = ls.profile_id
+           and cpa0.season_id = ls.season_id
+           and cpa0.source_kind = 'lineup_slot'
+           and cpa0.source_event_key like '%' || ls.id::text || '%'
+         order by cpa0.created_at desc
+         limit 1
+      ) cpa on true
      where ls.match_id = ${matchId}
        and ls.profile_id = ${profileId}
        ${seasonId ? sql`and ls.season_id = ${seasonId}` : sql``}
@@ -383,15 +434,35 @@ export async function getMyLineup(
 
   return LINEUP_SLOTS.map((slot) => {
     const row = bySlot.get(slot);
-    if (!row) return { matchId, slot, card: null, bonusPoints: null, bonusAwarded: false, bonusMethod: null };
+    if (!row) return { matchId, slot, card: null, bonusPoints: null, bonusAwarded: false, bonusMethod: null, bonusEventId: null, performanceMultiplier: null, compensationMultiplier: null, bonusAwardedAt: null, bonusSource: null };
     const method = row.bonus_method === 'auto' || row.bonus_method === 'manual' ? row.bonus_method : null;
+    const lcrAwarded = row.bonus_awarded === true;
+    const lcrPoints = row.bonus_points == null ? null : toNumber(row.bonus_points);
+    const sePoints = row.se_bonus_points == null ? null : toNumber(row.se_bonus_points);
+    const evalPoints = row.eval_awarded_points == null ? null : toNumber(row.eval_awarded_points);
+    const perfMult = row.eval_proven_multiplier == null ? null : toNumber(row.eval_proven_multiplier);
+    const compMult = row.compensation_multiplier == null ? null : toNumber(row.compensation_multiplier);
+
+    // Unified read: prefer confirmed legacy lineup_card_results; fallback to unified score_event/evaluation.
+    const unifiedAwarded = (sePoints != null && sePoints > 0) || (evalPoints != null && evalPoints > 0);
+    const bonusAwarded = lcrAwarded || unifiedAwarded;
+    const bonusPoints = lcrAwarded ? lcrPoints : (sePoints ?? evalPoints ?? lcrPoints);
+    const bonusEventId = row.bonus_result_id ?? row.se_bonus_event_id ?? (row.eval_id ? `eval:${row.eval_id}` : null);
+    const bonusAwardedAt = row.bonus_awarded_at ? toIso(row.bonus_awarded_at) : (row.se_bonus_created_at ? toIso(row.se_bonus_created_at) : (row.eval_finalized_at ? toIso(row.eval_finalized_at) : null));
+    const bonusSource = lcrAwarded && unifiedAwarded ? 'mixed' : lcrAwarded ? 'legacy' : unifiedAwarded ? 'unified' : null;
+
     return {
       matchId,
       slot,
       card: mapOwnedCardFromSlot(row),
-      bonusAwarded: row.bonus_awarded === true,
-      bonusPoints: row.bonus_points == null ? null : toNumber(row.bonus_points),
-      bonusMethod: method,
+      bonusAwarded,
+      bonusPoints,
+      bonusMethod: method ?? (unifiedAwarded ? 'auto' : null),
+      bonusEventId,
+      performanceMultiplier: perfMult,
+      compensationMultiplier: compMult,
+      bonusAwardedAt,
+      bonusSource,
     };
   });
 }

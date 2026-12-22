@@ -16,6 +16,7 @@ import type { CardSetKind, OwnedCardView, PackGrantView, PackOpenResultView } fr
 import { RewardGalleryNavigation } from '@/components/winter-chests/RewardGalleryNavigation';
 import { asCollectionShelf, collectionShelves, collectionShelfFromHash, readShelfScroll, type CollectionShelf } from '@/lib/game/collection-shelves';
 import styles from './collection-desk.module.css';
+import '../art75-compact.css';
 
 const NATIONAL_SET_ID = '00000000-0000-0000-0000-00000000c001';
 const CLUB_SET_ID = '00000000-0000-0000-0000-00000000c002';

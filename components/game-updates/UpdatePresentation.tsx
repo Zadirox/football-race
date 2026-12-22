@@ -10,7 +10,14 @@ import styles from './update-presentation.module.css';
 const routePoints = [[23,23],[98,34],[175,19],[251,30],[329,21],[404,34],[482,20],[555,29]] as const;
 const roman = ['I','II','III','IV','V','VI','VII','VIII'];
 const artRoot = '/art/winter-journal';
-const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LINE_OF_FIELD_ID = 'line-of-field-2026-b8';
+const LINE_TRAILER_SRC = '/assets/art7/trailer/footballrace-art77-trailer-web.mp4';
+const LINE_TRAILER_POSTER = '/assets/art7/trailer/footballrace-art77-poster.webp';
+
+function isLineOfField(update: GameUpdate) {
+  return update.id === LINE_OF_FIELD_ID || update.theme === 'matchday';
+}
 
 function FrostMark({ className }: { className?: string }) {
   return <svg viewBox="0 0 56 56" className={className} aria-hidden="true">
@@ -47,12 +54,12 @@ function ModelArtwork({ media }: { media: UpdateMedia & { model: string } }) {
       <span className={styles.plinth} aria-hidden="true" />
       <img alt={media.alt} src={media.src} loading="lazy" decoding="async" />
     </div>
-    <div className={styles.exhibitControls} aria-label="РЈРїСЂР°РІР»РµРЅРёРµ СЌРєСЃРїРѕРЅР°С‚РѕРј">
-      <span>{available ? 'РџРѕС‚СЏРЅРё, С‡С‚РѕР±С‹ РїРѕРІРµСЂРЅСѓС‚СЊ' : 'РР»Р»СЋСЃС‚СЂР°С†РёСЏ'}</span>
+    <div className={styles.exhibitControls} aria-label="Управление экспонатом">
+      <span>{available ? 'Потяни, чтобы повернуть' : 'Иллюстрация'}</span>
       {available && <>
-        <button type="button" onClick={()=>control.current?.turn(-1)} aria-label="РџРѕРІРµСЂРЅСѓС‚СЊ РІР»РµРІРѕ">вЂ№</button>
-        <button type="button" onClick={()=>control.current?.turn(1)} aria-label="РџРѕРІРµСЂРЅСѓС‚СЊ РІРїСЂР°РІРѕ">вЂє</button>
-        <button type="button" onClick={()=>control.current?.reset()} aria-label="Р’РµСЂРЅСѓС‚СЊ РёСЃС…РѕРґРЅС‹Р№ СЂР°РєСѓСЂСЃ">в†є</button>
+        <button type="button" onClick={()=>control.current?.turn(-1)} aria-label="Повернуть влево">‹</button>
+        <button type="button" onClick={()=>control.current?.turn(1)} aria-label="Повернуть вправо">›</button>
+        <button type="button" onClick={()=>control.current?.reset()} aria-label="Вернуть исходный ракурс">↺</button>
       </>}
     </div>
   </div>;
@@ -138,22 +145,85 @@ function SecretLetter({ cue }: { cue: (sound: ImmersionCue) => void }) {
       </div>
     </div>
     <blockquote ref={note} id="journal-letter-note" className={styles.letterText} hidden={step !== 'read'} tabIndex={-1}>
-      <p>РџСЂРёРІРµС‚!</p>
-      <p>РЇ С‚СѓС‚ СѓР¶Рµ РЅРµСЃРєРѕР»СЊРєРѕ РґРЅРµР№ РїС‹С‚Р°СЋСЃСЊ СЂР°Р·РѕР±СЂР°С‚СЊСЃСЏ, С‡С‚Рѕ РїСЂРѕРёСЃС…РѕРґРёС‚ РІ СЌС‚РѕРј РіРѕСЂРѕРґРµ.</p>
-      <p>Р’С‡РµСЂР° СЂРµС€РёР» РїСЂРѕСЃС‚Рѕ РїСЂРѕРіСѓР»СЏС‚СЊСЃСЏ РїРµСЂРµРґ РјР°С‚С‡РµРј. Р’ РёС‚РѕРіРµ РїСЂРѕРїСѓСЃС‚РёР» РІРµСЃСЊ РїРµСЂРІС‹Р№ С‚Р°Р№Рј.</p>
-      <p>Р•СЃР»Рё РЅР°Р№РґС‘С€СЊ С‡С‚Рѕ-РЅРёР±СѓРґСЊ РёРЅС‚РµСЂРµСЃРЅРѕРµ, РѕСЃС‚Р°Р»СЊРЅС‹Рј СЃСЂР°Р·Сѓ РЅРµ СЂР°СЃСЃРєР°Р·С‹РІР°Р№. РџСѓСЃС‚СЊ С‚РѕР¶Рµ РїРѕРјСѓС‡Р°СЋС‚СЃСЏ.</p>
-      <p>РЎ РЅР°СЃС‚СѓРїР°СЋС‰РёРј!</p>
-      <cite>P. S. РЇ РґРѕ СЃРёС… РїРѕСЂ РЅРµ СѓРІРµСЂРµРЅ, С‡С‚Рѕ РЅР°С€С‘Р» РІСЃС‘.</cite>
+      <p>Привет!</p>
+      <p>Я тут уже несколько дней пытаюсь разобраться, что происходит в этом городе.</p>
+      <p>Вчера решил просто прогуляться перед матчем. В итоге пропустил весь первый тайм.</p>
+      <p>Если найдёшь что-нибудь интересное, остальным сразу не рассказывай. Пусть тоже помучаются.</p>
+      <p>С наступающим!</p>
+      <cite>P. S. Я до сих пор не уверен, что нашёл всё.</cite>
     </blockquote>
     <button ref={button} className={styles.letterControl} type="button" onClick={advance} aria-expanded={step === 'read'}
       aria-controls="journal-letter-note" aria-disabled={step === 'unfolding'}>
-      {{ sealed: 'Р’Р·СЏС‚СЊ РєРѕРЅРІРµСЂС‚', held: 'Р’СЃРєСЂС‹С‚СЊ РїРµС‡Р°С‚СЊ', unfolding: 'РџРёСЃСЊРјРѕ СЂР°СЃРєСЂС‹РІР°РµС‚СЃСЏвЂ¦', read: 'РЎР»РѕР¶РёС‚СЊ РїРёСЃСЊРјРѕ' }[step]}
-      <span aria-hidden="true"> {step === 'read' ? 'в†¶' : 'в†—'}</span>
+      {{ sealed: 'Взять конверт', held: 'Вскрыть печать', unfolding: 'Письмо раскрывается…', read: 'Сложить письмо' }[step]}
+      <span aria-hidden="true"> {step === 'read' ? '↶' : '↗'}</span>
     </button>
   </div>;
 }
 
+function TrailerIntro({ onDone }: { onDone: () => void }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [needsPlay, setNeedsPlay] = useState(false);
+  const [ended, setEnded] = useState(false);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    // Autoplay muted is allowed by browsers; user can unmute via controls.
+    v.muted = true;
+    const p = v.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => { setNeedsPlay(true); });
+    }
+  }, []);
+
+  const finish = useCallback(() => {
+    const v = videoRef.current;
+    if (v) { try { v.pause(); } catch { /* ignore */ } }
+    onDone();
+  }, [onDone]);
+
+  return <div className={styles.trailerIntro} data-trailer-intro>
+    <div className={styles.trailerIntroHead}>
+      <p className={styles.trailerIntroEyebrow}>COMPETITIVE BALANCE 2.0</p>
+      <h2 className={styles.trailerIntroTitle}>Линия поля</h2>
+      <p className={styles.trailerIntroLead}>Сначала трейлер обновления. После просмотра откроется интерактивная презентация.</p>
+    </div>
+    <div className={styles.trailerStage}>
+      <video
+        ref={videoRef}
+        className={styles.trailerVideo}
+        src={LINE_TRAILER_SRC}
+        poster={LINE_TRAILER_POSTER}
+        controls
+        playsInline
+        preload="metadata"
+        onEnded={() => { setEnded(true); finish(); }}
+      />
+    </div>
+    <div className={styles.trailerActions}>
+      {needsPlay && <button type="button" className={styles.primary} onClick={() => {
+        const v = videoRef.current;
+        if (!v) return;
+        v.muted = false;
+        void v.play().then(() => setNeedsPlay(false)).catch(() => {
+          v.muted = true;
+          void v.play().then(() => setNeedsPlay(false)).catch(() => {});
+        });
+      }}>Смотреть трейлер</button>}
+      <button type="button" className={styles.secondaryAction} onClick={finish}>{ended ? 'К презентации' : 'Пропустить трейлер'}</button>
+      <button type="button" className={styles.secondaryAction} onClick={() => {
+        const v = videoRef.current;
+        if (!v) return;
+        if (v.requestFullscreen) { void v.requestFullscreen().catch(() => {}); }
+      }}>На весь экран</button>
+    </div>
+    <p className={styles.trailerHint}>Звук включается в плеере. Если браузер блокирует автозапуск, нажмите «Смотреть трейлер».</p>
+  </div>;
+}
+
 export function UpdatePresentation({ update, onClose }: { update: GameUpdate; onClose: () => void }) {
+  const lineMode = isLineOfField(update);
+  const [phase, setPhase] = useState<'trailer' | 'presentation'>(lineMode ? 'trailer' : 'presentation');
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
@@ -183,12 +253,12 @@ export function UpdatePresentation({ update, onClose }: { update: GameUpdate; on
     const previous = document.activeElement;
     if (!node) return;
     if (!node.open) node.showModal();
-    const releaseMusic = acquireRewardCinematicAudio();
+    // Do not acquire reward cinematic/game music during line-of-field trailer-first.
+    const releaseMusic = lineMode ? () => {} : acquireRewardCinematicAudio();
     closeButton.current?.focus();
     const syncMute = () => {
       try {
         const muted = isMuted();
-        // Respect explicit mute: do not auto-start while muted, but keep the control usable.
         setSoundBlocked(muted);
         if (muted && playingRef.current) stop();
       } catch { /* No audio by default. */ }
@@ -206,7 +276,7 @@ export function UpdatePresentation({ update, onClose }: { update: GameUpdate; on
       if (node.open) node.close();
       if (previous instanceof HTMLElement && previous.isConnected) previous.focus({preventScroll:true});
     };
-  }, [stop]);
+  }, [stop, lineMode]);
   const close = () => { stop(); onClose(); };
   const measure = () => {
     if (raf.current) return;
@@ -239,6 +309,7 @@ export function UpdatePresentation({ update, onClose }: { update: GameUpdate; on
   };
   const journalOpenCued = useRef(false);
   const startSound = useCallback(async (allowUnmute = false): Promise<boolean> => {
+    if (lineMode) return false; // no background music in line-of-field presentation
     if (playingRef.current) {
       const ok = await sound.current?.loop('winter-bed');
       return Boolean(ok || sound.current?.isPlaying('winter-bed'));
@@ -255,7 +326,6 @@ export function UpdatePresentation({ update, onClose }: { update: GameUpdate; on
       sound.current = createWinterImmersionAudio();
       const bedOk = await sound.current.loop('winter-bed');
       if (!bedOk) {
-        // Autoplay can be blocked: keep engine ready; first permissible gesture will retry.
         sound.current.dispose();
         sound.current = null;
         playingRef.current = false;
@@ -278,14 +348,13 @@ export function UpdatePresentation({ update, onClose }: { update: GameUpdate; on
     } finally {
       startingRef.current = false;
     }
-  }, []);
+  }, [lineMode]);
   const toggleSound = () => {
     if (playingRef.current) { stop(); return; }
     void startSound(true);
   };
   useEffect(() => {
-    // Owner-approved: sound on by default unless user explicitly muted earlier.
-    // If autoplay is blocked, prepare and start on first permissible interaction.
+    if (lineMode) return;
     let active = true;
     const tryStart = () => {
       if (!active) return;
@@ -298,7 +367,6 @@ export function UpdatePresentation({ update, onClose }: { update: GameUpdate; on
       const target = event.target;
       if (target instanceof Element && target.closest('[data-journal-sound-toggle]')) return;
       if (playingRef.current) {
-        // Retry blocked loop playback after gesture.
         void sound.current?.loop('winter-bed');
         return;
       }
@@ -314,23 +382,25 @@ export function UpdatePresentation({ update, onClose }: { update: GameUpdate; on
       window.removeEventListener('keydown', unlock);
       window.removeEventListener('touchstart', unlock);
     };
-  }, [startSound]);
+  }, [startSound, lineMode]);
   useEffect(() => {
-    if (!playing) return;
+    if (lineMode || !playing) return;
     if (chapter === 'city') void sound.current?.loop('city-night');
     else sound.current?.stopLoop('city-night');
-  }, [chapter, playing]);
+  }, [chapter, playing, lineMode]);
+
   const currentIndex = update.sections.findIndex(section => section.id === chapter);
   const clearTarget = () => { targetChapter.current = null; };
   const stations = update.sections.slice(0, routePoints.length);
   const title = update.title;
+
   return <dialog ref={dialog} className={styles.dialog} data-update-presentation data-theme={update.theme} data-winter-edition={update.id === 'winter-capital-2026' || undefined}
-    onCancel={event => {event.preventDefault(); close();}} aria-labelledby="release-title">
+    onCancel={event => {event.preventDefault(); close();}} aria-labelledby={lineMode && phase === 'trailer' ? 'release-trailer-title' : 'release-title'}>
     <div className={styles.toolbar}>
-      <button className={styles.mark} type="button" onClick={() => go('cover')} aria-label="РћР±Р»РѕР¶РєР° Р¶СѓСЂРЅР°Р»Р°">
-        <FrostMark /><span>Р¤РЈРўР‘РћР›Р¬РќР«Р™<br />РђР›Р¬РњРђРќРђРҐ</span>
+      <button className={styles.mark} type="button" onClick={() => { if (lineMode && phase === 'trailer') return; go('cover'); }} aria-label={lineMode ? 'Обновление FootballRace' : 'Обложка журнала'}>
+        <FrostMark /><span>{lineMode ? <>FOOTBALLRACE<br />LINE OF FIELD</> : <>ФУТБОЛЬНЫЙ<br />АЛЬМАНАХ</>}</span>
       </button>
-      <nav className={styles.route} aria-label="Р—РёРјРЅРёР№ РјР°СЂС€СЂСѓС‚ С‡С‚РµРЅРёСЏ">
+      {lineMode ? <div className={styles.route} aria-hidden="true"><span className={styles.compactLabel}>Competitive Balance 2.0</span></div> : <nav className={styles.route} aria-label="Зимний маршрут чтения">
         <svg viewBox="0 0 578 46" preserveAspectRatio="none" className={styles.routeLine} aria-hidden="true">
           <path d="M23 23C51 4 71 41 98 34S145 10 175 19 220 43 251 30 302 11 329 21 372 42 404 34 454 11 482 20 528 37 555 29" />
           <path data-route-progress d="M23 23C51 4 71 41 98 34S145 10 175 19 220 43 251 30 302 11 329 21 372 42 404 34 454 11 482 20 528 37 555 29"
@@ -343,34 +413,40 @@ export function UpdatePresentation({ update, onClose }: { update: GameUpdate; on
               ><span>{roman[index]}</span></button>
           </li>)}
         </ol>
-      </nav>
-      <label className={styles.chapterPicker}><span className={styles.sr}>Р Р°Р·РґРµР» РѕР±РЅРѕРІР»РµРЅРёСЏ</span>
+      </nav>}
+      {!lineMode && <label className={styles.chapterPicker}><span className={styles.sr}>Раздел обновления</span>
         <select value={chapter} onChange={event => go(event.target.value)}>
-          <option value="cover">РћР±Р»РѕР¶РєР°</option>
+          <option value="cover">Обложка</option>
           {update.sections.map(section => <option key={section.id} value={section.id}>{section.title}</option>)}
         </select>
-      </label>
+      </label>}
       <div className={styles.actions}>
-        <button type="button" data-journal-sound-toggle="true" onClick={toggleSound} aria-pressed={playing}
-          aria-label={playing ? 'Р—РІСѓРє РІРєР»СЋС‡С‘РЅ' : 'Р—РІСѓРє РІС‹РєР»СЋС‡РµРЅ'}
-          title={soundBlocked && !playing ? 'Р—РІСѓРє РІС‹РєР»СЋС‡РµРЅ РІ РЅР°СЃС‚СЂРѕР№РєР°С… РёРіСЂС‹ вЂ” РЅР°Р¶РјРёС‚Рµ, С‡С‚РѕР±С‹ РІРєР»СЋС‡РёС‚СЊ' : 'Р—РІСѓРєРѕРІРѕРµ РѕС„РѕСЂРјР»РµРЅРёРµ Р¶СѓСЂРЅР°Р»Р°'}>
-          <span aria-hidden="true">{playing ? 'в™«' : 'в™©'}</span><b>Р—РІСѓРє</b><span className={styles.sr}>{playing ? ' РІРєР»СЋС‡С‘РЅ' : ' РІС‹РєР»СЋС‡РµРЅ'}</span>
-        </button>
-        <button ref={closeButton} type="button" onClick={close} aria-label="Р—Р°РєСЂС‹С‚СЊ Р¶СѓСЂРЅР°Р»"><b>Р—Р°РєСЂС‹С‚СЊ</b><span aria-hidden="true">Г—</span></button>
+        {!lineMode && <button type="button" data-journal-sound-toggle="true" onClick={toggleSound} aria-pressed={playing}
+          aria-label={playing ? 'Звук включён' : 'Звук выключен'}
+          title={soundBlocked && !playing ? 'Звук выключен в настройках игры — нажмите, чтобы включить' : 'Звуковое оформление журнала'}>
+          <span aria-hidden="true">{playing ? '♫' : '♩'}</span><b>Звук</b><span className={styles.sr}>{playing ? ' включён' : ' выключен'}</span>
+        </button>}
+        {lineMode && phase === 'presentation' && <button type="button" onClick={() => setPhase('trailer')}>Смотреть трейлер</button>}
+        <button ref={closeButton} type="button" onClick={close} aria-label="Закрыть"><b>Закрыть</b><span aria-hidden="true">×</span></button>
       </div>
     </div>
-    <div ref={viewport} className={styles.viewport} onScroll={measure} onWheel={clearTarget} onTouchStart={clearTarget}
+
+    {lineMode && phase === 'trailer' ? <div className={styles.viewport} tabIndex={0} aria-label="Трейлер обновления">
+      <div className={styles.trailerIntroWrap}>
+        <TrailerIntro onDone={() => setPhase('presentation')} />
+      </div>
+    </div> : <div ref={viewport} className={styles.viewport} onScroll={measure} onWheel={clearTarget} onTouchStart={clearTarget}
       onKeyDown={event => { if (['PageDown','PageUp','Home','End','ArrowDown','ArrowUp',' '].includes(event.key)) clearTarget(); }}
-      tabIndex={0} aria-label="РџСЂРµР·РµРЅС‚Р°С†РёСЏ РѕР±РЅРѕРІР»РµРЅРёСЏ">
+      tabIndex={0} aria-label="Презентация обновления">
       <header id="release-cover" className={styles.hero}>
-        <figure className={styles.heroVista}><Artwork media={cover} cover live onError={() => markMissing(update.cover.src)} />
+        <figure className={styles.heroVista}><Artwork media={cover} cover live={!lineMode} onError={() => markMissing(update.cover.src)} />
           {cover.credit && <figcaption>{cover.credit}</figcaption>}</figure>
         <div className={styles.heroTitle}>
-          <div className={styles.heroSeal}><FrostMark /><span>Р’Р«РџРЈРЎРљ в„– 02<br />Р—РРњРќРЇРЇ РЎРўРћР›РР¦Рђ</span></div>
+          <div className={styles.heroSeal}><FrostMark /><span>{lineMode ? <>COMPETITIVE BALANCE 2.0<br />ЛИНИЯ ПОЛЯ</> : <>ВЫПУСК № 02<br />ЗИМНЯЯ СТОЛИЦА</>}</span></div>
           <p>{update.label}</p>
           <h1 id="release-title">{title}</h1>
           <p className={styles.heroIntro}>{update.intro ?? ''}</p>
-          <button type="button" className={styles.primary} onClick={() => go(update.sections[0]?.id ?? '')}>РЎРјРѕС‚СЂРµС‚СЊ, С‡С‚Рѕ РЅРѕРІРѕРіРѕ <span aria-hidden="true">в†</span></button>
+          <button type="button" className={styles.primary} onClick={() => go(update.sections[0]?.id ?? '')}>Смотреть, что нового <span aria-hidden="true">↘</span></button>
         </div>
       </header>
       {update.sections.map((section, index) => <section key={section.id} id={'release-'+section.id} data-release-section={section.id}
@@ -379,25 +455,25 @@ export function UpdatePresentation({ update, onClose }: { update: GameUpdate; on
           <p className={styles.eyebrow}><span aria-hidden="true">{roman[index]}</span>{section.eyebrow.replace(/^\d+\s*\/\s*/, '')}</p>
           <h2 id={'release-heading-'+section.id}>{section.title}</h2>
           {section.paragraphs.map(line => <p key={line}>{line}</p>)}
-          {section.layout==='end' && <button type="button" className={styles.primary} onClick={close}>Р’РµСЂРЅСѓС‚СЊСЃСЏ Рє РёРіСЂРµ <span aria-hidden="true">в†—</span></button>}
+          {section.layout==='end' && <button type="button" className={styles.primary} onClick={close}>Вернуться к игре <span aria-hidden="true">↗</span></button>}
         </div>
-        {section.layout === 'locker' && <ul className={styles.categoryIndex} aria-label="РљР°С‚РµРіРѕСЂРёРё РїРµСЂСЃРѕРЅР°Р»РёР·Р°С†РёРё">
-          {['Р¤РёС€РєРё', 'РљСѓР±РёРєРё', 'РўСЂРµР№Р»С‹', 'РђСѓСЂС‹'].map((name, plate) => <li key={name}><span aria-hidden="true">{String(plate+1).padStart(2,'0')}</span>{name}</li>)}
+        {!lineMode && section.layout === 'locker' && <ul className={styles.categoryIndex} aria-label="Категории персонализации">
+          {['Фишки', 'Кубики', 'Трейлы', 'Ауры'].map((name, plate) => <li key={name}><span aria-hidden="true">{String(plate+1).padStart(2,'0')}</span>{name}</li>)}
         </ul>}
-        {section.id === 'secrets' && <SecretLetter cue={cue} />}
+        {!lineMode && section.id === 'secrets' && <SecretLetter cue={cue} />}
         {!!section.media?.length && <div className={styles.media}>
-          {section.id === 'rewards' ? <>
+          {!lineMode && section.id === 'rewards' ? <>
             <div className={styles.figureExhibits}>
               {(() => {
                 const exhibits = section.media.filter(item => item.model);
                 const item = exhibits[exhibitIndex];
                 return item && <><figure key={item.src}><Artwork media={item} />
                   {item.credit && <figcaption>{item.credit}</figcaption>}</figure>
-                  <div className={styles.exhibitSwitch} aria-label="Р’С‹Р±СЂР°С‚СЊ СЌРєСЃРїРѕРЅР°С‚">
+                  <div className={styles.exhibitSwitch} aria-label="Выбрать экспонат">
                     {exhibits.map((model, number) => <button key={model.src} type="button" aria-pressed={exhibitIndex === number} onClick={() => {
                       if (exhibitIndex !== number) cue('wood');
                       setExhibitIndex(number);
-                    }}>{number === 0 ? 'РџР°Рє РїРѕРІС‹С€РµРЅРёСЏ' : 'Р§РµРјРѕРґР°РЅ'}</button>)}
+                    }}>{number === 0 ? 'Пак повышения' : 'Чемодан'}</button>)}
                   </div></>;
               })()}
             </div>
@@ -408,12 +484,11 @@ export function UpdatePresentation({ update, onClose }: { update: GameUpdate; on
             })}
           </> : section.media.map(item => {
             const asset = effective(item);
-            return <figure key={item.src}><Artwork media={asset} live onError={item.fallback ? () => markMissing(item.src) : undefined} />
+            return <figure key={item.src}><Artwork media={asset} live={!lineMode} onError={item.fallback ? () => markMissing(item.src) : undefined} />
               {asset.credit && <figcaption>{asset.credit}</figcaption>}</figure>;
           })}
         </div>}
       </section>)}
-    </div>
+    </div>}
   </dialog>;
 }
-

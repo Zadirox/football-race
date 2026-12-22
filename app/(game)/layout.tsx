@@ -2,6 +2,8 @@
 import { loadVisibleGameUpdatesForViewer } from '@/lib/repo/game-updates';
 import { Header } from '@/components/shell/Header';
 import './art75-compact.css';
+import './art75-leaders.css';
+import './art75-team.css';
 import { GameShell } from '@/components/shell/GameShell';
 import { Snowfall } from '@/components/map/Snowfall';
 import { Onboarding } from '@/components/game/Onboarding';
@@ -69,3 +71,4 @@ export default function GameLayout({ children }: { children: React.ReactNode }) 
     </GameShell>
   );
 }
+

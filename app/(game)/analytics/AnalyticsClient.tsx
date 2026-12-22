@@ -230,6 +230,7 @@ export function AnalyticsClient({
   }, []);
   const [q, setQ] = useState('');
   const [totwWeekKey, setTotwWeekKey] = useState<string>('');
+  const [totwSlot, setTotwSlot] = useState<string>('');
 
   const forms = useMemo(() => {
     const query = q.trim().toLowerCase();
@@ -402,117 +403,103 @@ export function AnalyticsClient({
       )}
 
       {tab === 'totw' && (
-        <div style={{ display: 'grid', gap: 16 }}>
-          <Panel title="Команда недели (информационный блок)" subtitle="Только подтверждённые выступления. Без наград, без влияния на экономику, без бонусных начислений.">
-            <div className={styles.badges} style={{ marginBottom: 10 }}>
-              <span className={styles.badge} data-tone="warn">Критерии отбора: предложены, ожидают согласования владельцем</span>
-              <span className={styles.badge}>Схема 4-3-3</span>
-              <span className={styles.badge}>Обновление: еженедельно (предложение: понедельник 09:00 МСК)</span>
-              <span className={styles.badge} data-tone="ok">Только подтверждённые данные</span>
+        <section className="fr-team" aria-label="Команда недели">
+          <header className="t-head">
+            <div className="t-title">
+              <span className="t-eyebrow">Футбольная аналитика / Сборная тура</span>
+              <h1>Команда недели</h1>
+              <p>Одиннадцать игроков. Разбор каждого выступления.</p>
             </div>
-            <p className={styles.note}>{teamOfWeek?.sourceLabel ?? 'Нет данных.'}</p>
-
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', marginTop: 12 }}>
-              <label className={styles.muted} htmlFor="totw-week">Архив недель:</label>
-              <select
-                id="totw-week"
-                value={selectedTotwWeek?.weekKey ?? ''}
-                onChange={(e) => setTotwWeekKey(e.target.value)}
-                style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(255,255,255,.12)', background: 'rgba(255,255,255,.04)', color: '#fff', minWidth: 280 }}
-              >
-                {totwWeeks.map((w) => (
-                  <option key={w.weekKey} value={w.weekKey} style={{ color: '#111' }}>
-                    {w.label}{w.status === 'insufficient_data' ? ' — недостаточно данных' : ''}
-                  </option>
-                ))}
-                {totwWeeks.length === 0 && <option value="" style={{ color: '#111' }}>Нет доступных недель</option>}
-              </select>
-            </div>
-
-            {selectedTotwWeek && (
-              <div style={{ marginTop: 14, display: 'grid', gap: 14 }}>
-                <div className={styles.matchTop}>
-                  <div>
-                    <div className={styles.cardTitle} style={{ marginBottom: 4 }}>{selectedTotwWeek.label}</div>
-                    <div className={styles.muted}>Период: {selectedTotwWeek.periodStartMsk} — {selectedTotwWeek.periodEndMsk}. Предлагаемая публикация: {selectedTotwWeek.proposedPublicationMsk}.</div>
-                  </div>
-                  <span className={styles.pill} data-status={selectedTotwWeek.status === 'final' ? 'confirmed' : 'missing'}>
-                    {selectedTotwWeek.status === 'final' ? 'Полная команда (пример на кэш-выборке)' : 'Недостаточно данных'}
-                  </span>
-                </div>
-                <p className={styles.small}>{selectedTotwWeek.note}</p>
-                <p className={styles.small}><strong>Покрытие недели:</strong> {selectedTotwWeek.coverageStatus === 'confirmed_complete' ? 'подтверждено' : selectedTotwWeek.coverageStatus === 'incomplete' ? 'не подтверждено (частичная выборка)' : 'неизвестно'}. {selectedTotwWeek.coverageNote}</p>
-
-                {selectedTotwWeek.status === 'insufficient_data' ? (
-                  <div className={styles.empty}>Недостаточно подтверждённых кандидатов для полной схемы 4-3-3. Позиции не заполняются недостоверными игроками.</div>
-                ) : (
-                  <div style={{ display: 'grid', gap: 12 }}>
-                    {(['FWD', 'MID', 'DEF', 'GK'] as const).map((line) => (
-                      <div key={line}>
-                        <div className={styles.muted} style={{ marginBottom: 8 }}>{positionLabel(line)}</div>
-                        <div className={styles.grid}>
-                          {selectedTotwWeek.slots.filter((s) => s.position === line).map((slot) => {
-                            const p = slot.player;
-                            const owned = p ? ownedCanonicalSet.has(p.canonicalPlayerId) : false;
-                            return (
-                              <article key={slot.slot} className={styles.card} style={{ borderColor: owned ? 'rgba(125, 211, 154, 0.65)' : undefined, boxShadow: owned ? '0 0 0 1px rgba(125,211,154,0.25)' : undefined }}>
-                                <div className={styles.matchTop}>
-                                  <div>
-                                    <div className={styles.cardTitle}>{p?.playerName ?? '—'}</div>
-                                    <div className={styles.muted}>{slot.label}{p?.teamName ? ` · ${p.teamName}` : ''}</div>
-                                  </div>
-                                  <div style={{ display: 'grid', gap: 6, justifyItems: 'end' }}>
-                                    <span className={styles.pill} data-status="confirmed">Score {p ? fmtNum(p.score, 2) : '—'}</span>
-                                    {owned && <span className={styles.pill} data-status="final">В вашей коллекции</span>}
-                                  </div>
-                                </div>
-                                {p ? (
-                                  <>
-                                    <div className={styles.kv}>
-                                      <div className={styles.kvItem}><span className={styles.kvLabel}>Подтв. матчи</span><div className={styles.kvValue} style={{ fontSize: 18 }}>{p.confirmedMatches}</div></div>
-                                      <div className={styles.kvItem}><span className={styles.kvLabel}>Минуты</span><div className={styles.kvValue} style={{ fontSize: 18 }}>{p.totalMinutes}</div></div>
-                                      <div className={styles.kvItem}><span className={styles.kvLabel}>Ср. множитель</span><div className={styles.kvValue} style={{ fontSize: 18 }}>x{fmtNum(p.avgPerformanceMultiplier, 2)}</div></div>
-                                    </div>
-                                    <div className={styles.metricRow}><span className={styles.muted}>Вклад: качество</span><span>{fmtNum(p.scoreBreakdown.performance, 2)}</span></div>
-                                    <div className={styles.metricRow}><span className={styles.muted}>Вклад: минуты</span><span>{fmtNum(p.scoreBreakdown.minutes, 2)}</span></div>
-                                    <div className={styles.metricRow}><span className={styles.muted}>Вклад: матчи</span><span>{fmtNum(p.scoreBreakdown.matches, 2)}</span></div>
-                                    <p className={styles.small}>Матчи: {p.matchLabels.join('; ') || '—'}</p>
-                                  </>
-                                ) : <div className={styles.empty}>Нет подтверждённого кандидата.</div>}
-                              </article>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-          </Panel>
-
-          <Panel title="Объяснение отбора (предложение)" subtitle="Объективные критерии для согласования владельцем. Не влияют на экономику и не являются наградой.">
-            <div className={styles.list}>
-              <div className={styles.card}>
-                <div className={styles.cardTitle}>Формула (предложение)</div>
-                <p className={styles.small} style={{ wordBreak: 'break-word' }}>{teamOfWeek?.criteriaFormula}</p>
-                <p className={styles.small}>Статус: {teamOfWeek?.criteriaStatus === 'proposed_pending_owner_approval' ? 'предложено, ожидает согласования владельцем' : teamOfWeek?.criteriaStatus}</p>
-              </div>
-              <div className={styles.card}>
-                <div className={styles.cardTitle}>Критерии</div>
-                <div className={styles.list}>
-                  {(teamOfWeek?.criteriaSummary ?? []).map((line, i) => (
-                    <div key={i} className={styles.metricRow}><span className={styles.muted} style={{ maxWidth: 920 }}>{i + 1}. {line}</span></div>
+            <div className="t-week">
+              <label>
+                <span>Неделя</span>
+                <select data-team-week="" aria-label="Выбрать неделю" value={selectedTotwWeek?.weekKey ?? ''} onChange={(e) => { setTotwWeekKey(e.target.value); setTotwSlot(''); }}>
+                  {totwWeeks.map((w) => (
+                    <option key={w.weekKey} value={w.weekKey}>{w.label}{w.status === 'insufficient_data' ? ' — недостаточно данных' : ''}</option>
                   ))}
-                </div>
-              </div>
-              <div className={styles.disclaimer}>
-                Команда недели — информационный аналитический блок. Она не даёт наград, достижений, специальных карточек, дополнительных очков или множителей. Отбор независим от редкости карточки, владельца, компенсационных коэффициентов и количества начисленных игровых очков.
-              </div>
+                  {totwWeeks.length === 0 && <option value="">Нет доступных недель</option>}
+                </select>
+              </label>
             </div>
-          </Panel>
-        </div>
-      )}
-    </div>
+          </header>
+          <div className="t-strip">
+            <div className="t-status" data-status={selectedTotwWeek?.status === 'final' ? 'final' : 'pending'}>
+              <i aria-hidden="true"></i>{selectedTotwWeek?.status === 'final' ? 'Подтверждённая подборка' : 'Недостаточно данных'}
+            </div>
+            <span className="t-coverage">11/11 позиций · {selectedTotwWeek?.periodStartMsk ?? '—'} — {selectedTotwWeek?.periodEndMsk ?? '—'}</span>
+          </div>
+
+          {!selectedTotwWeek || selectedTotwWeek.status === 'insufficient_data' ? (
+            <div className={styles.empty}>Недостаточно подтверждённых кандидатов для полной схемы 4-3-3. Позиции не заполняются недостоверными игроками.</div>
+          ) : (() => {
+            const slots = selectedTotwWeek.slots;
+            const byLine = {
+              FWD: slots.filter((sl) => sl.position === 'FWD'),
+              MID: slots.filter((sl) => sl.position === 'MID'),
+              DEF: slots.filter((sl) => sl.position === 'DEF'),
+              GK: slots.filter((sl) => sl.position === 'GK'),
+            };
+            const active = slots.find((sl) => sl.slot === totwSlot) ?? slots.find((sl) => sl.player) ?? slots[0];
+            const ap = active?.player;
+            const owned = ap ? ownedCanonicalSet.has(ap.canonicalPlayerId) : false;
+            const shortName = (name: string | undefined) => {
+              if (!name) return '—';
+              const parts = name.trim().split(/\s+/);
+              return parts.length > 1 ? parts[parts.length - 1] : name;
+            };
+            const roleLabel = (pos: string) => pos === 'GK' ? 'Вратарь' : pos === 'DEF' ? 'Защитник' : pos === 'MID' ? 'Полузащитник' : 'Нападающий';
+            const slotMark = (slot: string) => ({LW:'ЛВ',ST:'ЦН',RW:'ПВ',LCM:'ЛЦП',CDM:'ЦП',RCM:'ПЦП',LB:'ЛЗ',LCB:'ЛЦЗ',RCB:'ПЦЗ',RB:'ПЗ',GK:'ВРТ'} as Record<string,string>)[slot] || slot;
+            return (
+              <div className="t-grid">
+                <section className="t-pitch" aria-label="Расстановка 4-3-3">
+                  <div className="t-pitchbrand"><svg aria-hidden="true" focusable="false" viewBox="0 0 36 36"><circle cx="18" cy="18" r="13" fill="none" stroke="currentColor" strokeWidth="1.2"/><circle cx="18" cy="18" r="4" fill="none" stroke="currentColor" strokeWidth="1"/></svg><strong>4–3–3</strong><span>СТАРТОВЫЙ<br/>СОСТАВ</span></div>
+                  <svg className="t-markings" viewBox="0 0 560 440" preserveAspectRatio="none" focusable="false" aria-hidden="true"><rect x="20" y="20" width="520" height="400" fill="none" stroke="currentColor" strokeWidth="1"/><line x1="20" y1="220" x2="540" y2="220" stroke="currentColor" strokeWidth="1"/><circle cx="280" cy="220" r="54" fill="none" stroke="currentColor" strokeWidth="1"/><circle cx="280" cy="220" r="2" fill="currentColor"/><rect x="170" y="20" width="220" height="86" fill="none" stroke="currentColor" strokeWidth="1"/><rect x="170" y="334" width="220" height="86" fill="none" stroke="currentColor" strokeWidth="1"/></svg>
+                  {([['FWD',0,'Нападение'],['MID',1,'Полузащита'],['DEF',2,'Защита'],['GK',3,'Вратарь']] as const).map(([line, idx, label]) => (
+                    <div className="t-formation" data-team-line={String(idx)} role="group" aria-label={label} key={line}>
+                      {(byLine[line] ?? []).map((sl) => (
+                        <button key={sl.slot} className="t-slot" type="button" aria-pressed={active?.slot === sl.slot} aria-label={`${sl.player?.playerName ?? sl.label}, ${sl.player?.teamName ?? ''}, ${roleLabel(sl.position)}`} onClick={() => setTotwSlot(sl.slot)}>
+                          <span className="t-slotpos">{slotMark(sl.slot)}</span>
+                          <span className="t-slotname">{shortName(sl.player?.playerName)}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                </section>
+
+                <aside className="t-detail" aria-label="Разбор футболиста" aria-live="polite">
+                  <div className="t-spot">
+                    <div className="t-spotbg" aria-hidden="true">{active ? slotMark(active.slot) : '—'}</div>
+                    <div className="t-spotid">
+                      <span className="t-eyebrow">{active ? roleLabel(active.position) : 'Позиция'}</span>
+                      <h3>{ap?.playerName ?? 'Нет подтверждённого кандидата'}</h3>
+                      <span className="t-club">{ap?.teamName ?? selectedTotwWeek.label}</span>
+                      {owned && <span className={styles.pill} data-status="final" style={{marginTop:8, display:'inline-flex'}}>В вашей коллекции</span>}
+                    </div>
+                  </div>
+                  <div className="t-breakdown">
+                    <h4>Выступление</h4>
+                    {ap ? (
+                      <dl>
+                        <div><dt>Score</dt><dd>{fmtNum(ap.score, 2)}</dd></div>
+                        <div><dt>Подтв. матчи</dt><dd>{ap.confirmedMatches}</dd></div>
+                        <div><dt>Минуты</dt><dd>{ap.totalMinutes}</dd></div>
+                        <div><dt>Ср. множитель</dt><dd>x{fmtNum(ap.avgPerformanceMultiplier, 2)}</dd></div>
+                        <div><dt>Качество</dt><dd>{fmtNum(ap.scoreBreakdown.performance, 2)}</dd></div>
+                        <div><dt>Минуты (вклад)</dt><dd>{fmtNum(ap.scoreBreakdown.minutes, 2)}</dd></div>
+                        <div><dt>Матчи (вклад)</dt><dd>{fmtNum(ap.scoreBreakdown.matches, 2)}</dd></div>
+                      </dl>
+                    ) : <p className={styles.small}>Нет подтверждённых данных по этой позиции.</p>}
+                    <h4>Почему в составе</h4>
+                    <p>{ap ? `Матчи: ${ap.matchLabels.join('; ') || '—'}.` : 'Позиция не заполняется недостоверными данными.'}</p>
+                    <small>{selectedTotwWeek.coverageNote || 'Информационный блок. Без наград и влияния на экономику.'}</small>
+                  </div>
+                </aside>
+              </div>
+            );
+          })()}
+
+          <footer className="t-note">Информационный состав. Карточки не выдаются и не добавляются в коллекцию. {teamOfWeek?.sourceLabel ?? ''}</footer>
+        </section>
+      )}    </div>
   );
 }

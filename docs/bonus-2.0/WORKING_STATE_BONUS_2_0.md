@@ -1,5 +1,17 @@
 # WORKING_STATE_BONUS_2_0 — B8.3.1
 
+
+## P0 HOTFIX 2026-12-22 (matches + contract)
+
+- Статус: **P0 matches/stacking исправлен локально, подтверждён браузером**.
+- Коммит: `ce09d84`.
+- Фикс: `.game-page-overlay` (globals.css) — единый контракт поверх fixed map-stage; применён к `app/(game)/matches/page.tsx` и `app/(game)/analytics/page.tsx`.
+- Проверка 1920 (B75 Tester): все 8 экранов + личные отчёты видимы, не перекрыты картой (скриншоты `final-01..08-*-1920.png`, `final-personal-reports-1920.png`).
+- Auth contour: seed идемпотентно обеспечивает grants/role; seed запуск PASS. Логин работает после перезапуска Next.
+- «Не все клетки загрузились»: 0 rows в `public.cells` при active season `route_version=legacy-v1`; предупреждение из GameHud.tsx:1202. Предсуществующее состояние данных стенда.
+- Стенд: http://127.0.0.1:32518 (работает).
+- Ограничение: 1280/390 скриншоты не сняты (Playwright browsers не установлены; установка не выполнялась). Фикс resolution-independent.
+
 ## P0 HOTFIX 2026-12-22 (после f005f94)
 
 - Статус: **P0 (аналитика не отображалась) — исправлено локально, подтверждено браузером на стенде**.

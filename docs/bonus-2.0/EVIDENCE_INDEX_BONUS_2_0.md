@@ -48,3 +48,22 @@
 - Скриншоты (видимая область): `B75_STAND/screenshots_b831/p0fix-01-click-analytics-header.png`, `p0fix-02-direct-analytics.png`, `p0fix-03-cinematic-open.png`, `p0fix-04-cinematic-closed-skip.png`, `p0fix-05-tab-form.png`, `p0fix-06-tab-history.png`, `p0fix-07-tab-personal.png`, `p0fix-08-tab-scout.png`, `p0fix-09-tab-totw.png`, `p0fix-10-totw-scrolled.png`, `p0fix-11-closed-home.png`, `p0fix-12-reopen-analytics.png`, `p0fix-13-f5-analytics.png`, `p0fix-14-trailer-art77.png`, `p0fix-15-trailer-skipped.png`.
 - Ограничения: повторная авторизация после logout не выполнена (нет logout-маршрута в UI; сессия сохранялась). Login выполнялся в этой сессии браузера успешно до проверок. Matches страница имеет тот же класс stacking-проблемы (наблюдалось), но не менялась по no-global-regression ограничению — зафиксировать отдельно.
 
+## B8.3.1 P0 systemic stacking fix (2026-12-22) — matches + единый контракт
+- Коммит: `ce09d84` (поверх `b91d2d3`).
+- Фикс: `.game-page-overlay` в `app/globals.css` (position:relative; z-index:46; flex:1; min-height:0; overflow-y:auto; pointer-events:auto). Применён к `app/(game)/matches/page.tsx` и `app/(game)/analytics/page.tsx`.
+- Seed: `scripts/b831-seed-local-stand.mjs` добавляет идемпотентный фикс auth-контура (role='authenticated' для auth.users, grants на public для anon/authenticated/service_role) только в изолированной БД с marker.
+- Проверка 8 экранов (1920, авторизованный B75 Tester, no map overlap, h1 in view):
+  1 форма `final-01-form-1920.png`
+  2 история `final-02-history-1920.png`
+  3 скаутинг `final-03-scout-1920.png`
+  4 Match Center `final-04-match-center-1920.png`
+  5 Архив матчей `final-05-archive-1920.png`
+  6 Рейтинги менеджеров `final-06-ratings-manager-1920.png`
+  7 Коллекционер `final-07-collector-1920.png`
+  8 Команда недели `final-08-totw-1920.png`
+  + Личные отчёты `final-personal-reports-1920.png`
+- 1280/390: Playwright-браузеры не установлены в окружении, установка не выполнялась (ограничение). Структурная проверка: фикс в CSS-классе, не зависит от breakpoint.
+- «Не все клетки загрузились»: причина — в локальной stand DB 0 строк в `cells` при активном сезоне `route_version=legacy-v1` (запрос к БД подтверждён). GameHud показывает предупреждение при `!showingWinter && showMapOverlay && snapshot.cells.length < LEGACY_ROUTE.lastCell` (components/map/GameHud.tsx:1202). Предсуществующее состояние данных стенда, не регрессия B8.3.1.
+- Auth contour: seed запуск подтверждён (`Auth contour grants/roles ensured`, идемпотентно). После перезапуска Next стенда логин/профиль работают (проверено браузером).
+- Стенд оставлен работающим: http://127.0.0.1:32518 (next start).
+

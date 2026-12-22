@@ -33,3 +33,11 @@
 - Фикс: `app/(game)/analytics/page.tsx` — positioned scroll container (z-index 46).
 - Проверки: tsc PASS, build PASS, браузерный сценарий PASS (клик по шапке, прямой /analytics, cinematic skip/escape, 5 вкладок, закрыть/открыть, F5, трейлер ART-7.7 через Что нового→Линия поля). Скриншоты `B75_STAND/screenshots_b831/p0fix-01..15*.png`.
 - Остатки: `/matches` тот же stacking-класс (наблюдение, не фиксилось); визуальная 1:1 полировка B8.3.1 не завершена.
+
+## P0 HOTFIX 2026-12-22 — matches stacking + единый контракт
+- `/matches` P0 (map over content) исправлен. Единый контракт: `.game-page-overlay` (globals.css) на wrappers analytics/matches. Коммит `ce09d84`.
+- 8 экранов подтверждены 1920 (скриншоты `B75_STAND/screenshots_b831/final-01..08-*-1920.png`, `final-personal-reports-1920.png`).
+- Auth contour seed воспроизводим (grants/role), seed PASS.
+- Причина «Не все клетки загрузились»: 0 строк в `cells` (legacy-v1 stand data), не регрессия B8.3.1.
+- Стенд работает: http://127.0.0.1:32518.
+

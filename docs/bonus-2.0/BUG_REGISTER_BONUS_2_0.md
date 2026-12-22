@@ -26,3 +26,13 @@
 - Проверка (факт): клик «Аналитика» в шапке → `/analytics`, h1 в viewport, center element = контент аналитики (не map-canvas); прямой `/analytics` без query; 5 вкладок переключаются; F5; закрытие/повторное открытие; cinematic skip/Escape; ART-7.7 трейлер через «Что нового» → «Линия поля» (video 986x554, src footballrace-art77-trailer-web.mp4). Скриншоты `B75_STAND/screenshots_b831/p0fix-01..15*.png`. Console errors: 0.
 - Коммиты: код `f29fe8e` (поверх `f005f94`).
 - Дата: 2026-12-22.
+
+## B831-BUG-004 — P0 системный stacking: Match Center/Архив матчей скрыты за картой
+- Статус: **исправлено (локально), подтверждено на стенде браузером**.
+- Проявление: `/matches?tab=active` и `/matches?tab=archive` рендерились, но центр viewport попадал в `map-canvas` (контент под картой). Тот же класс, что B831-BUG-003.
+- Причина: static-контент страниц без positioned stacking context под `.map-stage` (fixed z-index:0).
+- Исправление: единый контракт `.game-page-overlay` (globals.css: position:relative; z-index:46; flex:1; min-height:0; overflow-y:auto) применён к обёрткам `/matches` и `/analytics` (analytics переведена с inline-style на класс).
+- Проверка: 1920 скриншоты `final-04-match-center-1920.png`, `final-05-archive-1920.png`; top element не map-canvas; h1 в viewport. 1280/390 — проверка структурная (класс resolution-independent); скриншоты 1280/390 не сняты из-за отсутствия установленных браузеров Playwright (скачивание не выполнялось).
+- Коммит: `ce09d84`.
+- Дата: 2026-12-22.
+

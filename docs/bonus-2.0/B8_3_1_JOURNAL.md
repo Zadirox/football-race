@@ -43,3 +43,10 @@
 - Проверено: клик по шапке, прямой `/analytics`, cinematic open/skip/Escape, 5 вкладок, закрытие/повторное открытие, F5, трейлер ART-7.7 через «Что нового» → «Линия поля». Console errors 0. Скриншоты `p0fix-01..15`.
 - Наблюдение (не фиксировалось): `/matches?tab=active` имеет тот же stacking-класс проблемы (center element = map-canvas) — вне запрошенного фикса, зафиксировано в BUG_REGISTER как наблюдение.
 
+## 2026-12-22 — системный stacking /matches + контракт
+- Подтверждён P0: `/matches?tab=active|archive` центр viewport = map-canvas.
+- Фикс: единый `.game-page-overlay` класс (globals.css) применён к analytics и matches wrappers. Коммит `ce09d84`.
+- 8 экранов 1920 проверены браузером, скриншоты `final-01..08-*` + personal reports.
+- Seed усилен идемпотентным auth-contour fix (grants/role) для изолированной БД.
+- Причина «Не все клетки загрузились»: 0 rows в `cells`, legacy-v1 season; GameHud предупреждение по условию. Предсуществующее состояние стенда.
+

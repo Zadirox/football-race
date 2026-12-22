@@ -57,19 +57,7 @@ async function AnalyticsContent() {
 
 export default async function AnalyticsPage() {
     return (
-    <div
-      className="container page"
-      style={{
-        position: 'relative',
-        zIndex: 46,
-        flex: 1,
-        minHeight: 0,
-        overflowY: 'auto',
-        overflowX: 'hidden',
-        pointerEvents: 'auto',
-        WebkitOverflowScrolling: 'touch',
-      }}
-    >
+    <div className="container page game-page-overlay">
       <Suspense fallback={<Panel title="Футбольная аналитика" subtitle="Загрузка данных...">Загрузка...</Panel>}>
         <AnalyticsContent />
       </Suspense>

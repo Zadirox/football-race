@@ -40,6 +40,13 @@ try {
   }
   console.log('Contour+marker OK:', row.db, row.port);
 
+  // Reproducibility (isolated stand only): fix local auth contour so Supabase/PostgREST can read profiles.
+  await q("update auth.users set role='authenticated' where aud='authenticated' and (role is null or role='')");
+  await q("grant usage on schema public to anon, authenticated, service_role");
+  await q("grant all on all tables in schema public to anon, authenticated, service_role");
+  await q("grant all on all sequences in schema public to anon, authenticated, service_role");
+  console.log('Auth contour grants/roles ensured (local stand only).');
+
   await q('begin');
 
   const prof = await q("select id, nickname, role from profiles where id = 'b3fc39ce-7973-443a-adb6-1c0e6d43c0c6' limit 1");

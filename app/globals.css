@@ -395,6 +395,16 @@ a {
 /* ---------- панели ---------- */
 
 /* Route panels sit above the interactive map controls and below the header. */
+.game-page-overlay {
+  position: relative;
+  z-index: 46;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  pointer-events: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .panel-holder {
   position: relative;
   z-index: 46;

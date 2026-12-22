@@ -37,11 +37,13 @@ export default async function MatchesPage() {
   }
 
   return (
-    <MatchesClient
-      matches={snapshot.matches}
-      gameDate={snapshot.matchday?.gameDate}
-      lineupsByMatch={lineupsByMatch}
-      isAuthenticated={Boolean(viewer?.profileId)}
-    />
+    <div className="container page game-page-overlay">
+      <MatchesClient
+        matches={snapshot.matches}
+        gameDate={snapshot.matchday?.gameDate}
+        lineupsByMatch={lineupsByMatch}
+        isAuthenticated={Boolean(viewer?.profileId)}
+      />
+    </div>
   );
 }

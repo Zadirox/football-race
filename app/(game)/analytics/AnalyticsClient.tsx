@@ -271,15 +271,13 @@ export function AnalyticsClient({
           </button>
         </div>
       </section>
-      {showCinematic && <BonusCinematic open={showCinematic} onClose={() => setShowCinematic(false)} title="Вступительная сцена бонусов" />}
+      {showCinematic && <BonusCinematic open={showCinematic} onClose={() => setShowCinematic(false)} title="Вступление бонус-сезона" />}
 
-      <Panel title="Разделы аналитики" subtitle="Выберите блок. Предварительные и неподтверждённые данные отмечены отдельно.">
-        <div className={styles.tabs} role="tablist" aria-label="Разделы аналитики">
-          {TABS.map((t) => (
-            <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}>{t.label}</button>
-          ))}
-        </div>
-      </Panel>
+      <nav className={styles.tabs} role="tablist" aria-label="Разделы аналитики" style={{display:'flex',gap:8,flexWrap:'wrap',margin:'8px 0 16px'}}>
+        {TABS.map((t) => (
+          <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className={tab===t.key ? styles.tabActive : styles.tabBtn} onClick={() => setTab(t.key)} style={{padding:'10px 14px',borderRadius:10,border:'1px solid rgba(255,255,255,.14)',background: tab===t.key ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.18)',color:'#fff',cursor:'pointer'}}>{t.label}</button>
+        ))}
+      </nav>
 
       {tab === 'form' && (
         <section className="fr-analysis fra-analysis">

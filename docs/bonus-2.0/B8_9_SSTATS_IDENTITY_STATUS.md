@@ -8,10 +8,18 @@
 - Что сделано в B8: новых запросов нет; использованы только существующие кэшированные данные/контролируемые наборы; код/документация не меняли источник на неподтверждённый.
 - Что нужно для закрытия (вопросы владельцу/провайдеру): см. `docs/bonus-2.0/B7_1_SSTATS_O_B2_004_QUESTIONS.md`.
 
-## Идентичности (актуализация)
-- Базовый ручной пакет (150 unresolved, B4/B5): `data/bonus2/out/manual_review_pack_v2.csv` / `bonus2_manual_review.html`.
-- Расширенный пакет (255 unresolved, B7.1, из mapping_results): `docs/bonus-2.0/B7_1_IDENTITY_MANUAL_REVIEW_PACKAGE.csv/json/md`.
-- Сравнение (B7.2): 150 -> 255 (+105). Из старых 150: 55 стали auto_confirmed в B7.1 mapping, 95 остались unresolved; 160 новых unresolved появились в расширенном наборе (в основном national 0% auto_confirmed). Подробно: `docs/bonus-2.0/B7_2_IDENTITY_COMPARISON_REPORT.md`.
+## Идентичности (актуализация) — расшифровка 255 vs 160
+- Всего футболистов в B7.1 mapping: **690** (mapping_results.json).
+- Подтверждённые (auto_confirmed): **435** (club 435/491 = 88.59%, national 0/199 = 0%).
+- Текущие unresolved (требуют решения): **255** (candidate 225, unmatched 30; club 56, national 199) — это актуальный рабочий пакет B7.1.
+- Как связаны 150 и 255:
+  - Старый ручной пакет B4/B5: **150** unresolved (candidate 120, unmatched 30; club 105, national 45).
+  - Из этих 150 в B7.1: **55** стали auto_confirmed, **95** остались unresolved.
+  - Новых unresolved в расширенном наборе B7.1: **160** (95 + 160 = 255).
+- Итого для ручной проверки сейчас: **255**. Из них «новые относительно старого пакета 150» = **160**, «перешедшие из старого пакета» = **95**.
+- Базовый пакет 150: `data/bonus2/out/manual_review_pack_v2.csv` / `bonus2_manual_review.html`.
+- Актуальный пакет 255 (B7.1): `docs/bonus-2.0/B7_1_IDENTITY_MANUAL_REVIEW_PACKAGE.csv/json/md`.
+- Сравнение: `docs/bonus-2.0/B7_2_IDENTITY_COMPARISON_REPORT.md`.
 
 ## Текущее состояние (для принятия решения)
 - **Подтверждённые (auto_confirmed):** присутствуют в `data/bonus2/out/mapping_results.json` summary (auto_confirmed=435 из 690 total по тому прогону; club 435/491, national 0/199). Использовать только как существующий кэшированный результат, не как новый live-ответ.

@@ -9,6 +9,8 @@ import { formatRuDayMonth, formatRuKickoffMsk } from '@/lib/format';
 import { teamDisplay } from '@/lib/data/team-names';
 import { RARITY_LABEL_RU, ROLE_LABEL_RU } from '@/lib/game/cards-ui';
 import type { LineupSlotView, MatchView } from '@/lib/types';
+import { EliteEnergyOverlay, type EliteEnergyEvent, type EliteEnergyLevel } from '@/components/effects/EliteEnergyOverlay';
+import { BASE_POINTS } from '@/lib/bonus2/performance/types';
 
 const STATUS_LABEL: Record<MatchView['status'], string> = {
   NS: 'Не начался',
@@ -74,6 +76,17 @@ function preliminaryMultiplierLabel(status: MatchView['status']): string {
   return 'Статистика недоступна или матч не сыгран в обычном режиме.';
 }
 
+function levelFromBonus(points: number | null | undefined, rarity: string | undefined): EliteEnergyLevel | null {
+  if (points == null || !rarity) return null;
+  const base = (BASE_POINTS as Record<string, number>)[rarity];
+  if (!base || base <= 0) return null;
+  const ratio = points / base;
+  if (ratio >= 1.9) return 'x2';
+  if (ratio >= 1.4) return 'x1_5';
+  if (ratio >= 0.9) return 'x1';
+  return null;
+}
+
 export function MatchesClient({ matches, gameDate, lineupsByMatch = {}, isAuthenticated = false }: Props) {
   const router = useRouter();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -92,6 +105,21 @@ export function MatchesClient({ matches, gameDate, lineupsByMatch = {}, isAuthen
   const visible = league ? matches.filter((m) => m.leagueCode === league) : matches;
   const selected = visible.find((m) => m.id === selectedId) ?? matches.find((m) => m.id === selectedId) ?? null;
   const selectedLineup = selected ? (lineupsByMatch[selected.id] ?? []) : [];
+
+  // B8.2: подтверждённые события начисления (bonusAwarded). Dedupe/F5 handled in overlay (sessionStorage).
+  const eliteEvents = useMemo<EliteEnergyEvent[]>(() => {
+    const out: EliteEnergyEvent[] = [];
+    for (const m of matches) {
+      const slots = lineupsByMatch[m.id] ?? [];
+      for (const slot of slots) {
+        if (!slot.bonusAwarded || slot.bonusPoints == null || slot.bonusPoints <= 0) continue;
+        const level = levelFromBonus(slot.bonusPoints, slot.card?.rarity);
+        if (!level) continue;
+        out.push({ key: `bonus:${m.id}:${slot.slot}:${level}:${slot.bonusPoints}`, level, label: `${slot.card?.playerName ?? slot.slot}` });
+      }
+    }
+    return out;
+  }, [matches, lineupsByMatch]);
 
   useEffect(() => {
     const now = Date.now();
@@ -115,6 +143,7 @@ export function MatchesClient({ matches, gameDate, lineupsByMatch = {}, isAuthen
       winterRoom="matches"
       actions={<Link href="/predictions" className="btn btn--primary btn--sm">К прогнозам</Link>}
     >
+            <EliteEnergyOverlay events={eliteEvents} demoControls={false} />
       <section className={stadium.board} aria-label="Матчи тура">
         <div className={stadium.ribbon}>
           <div className={stadium.filters} role="group" aria-label="Фильтр по турниру">

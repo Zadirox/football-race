@@ -1,4 +1,4 @@
-﻿export type UpdateMedia = Readonly<{ src: string; alt: string; type?: 'image' | 'video'; model?: string; credit?: string; fallback?: Readonly<{src: string; alt: string; credit: string}> }>;
+﻿export type UpdateMedia = Readonly<{ src: string; alt: string; type?: 'image' | 'video'; poster?: string; preload?: 'none' | 'metadata' | 'auto'; model?: string; credit?: string; fallback?: Readonly<{src: string; alt: string; credit: string}> }>;
 export type UpdateSection = Readonly<{
   id: string; eyebrow: string; title: string; paragraphs: readonly string[];
   layout: 'vista' | 'detail' | 'display' | 'letter' | 'route' | 'locker' | 'score' | 'end'; media?: readonly UpdateMedia[];

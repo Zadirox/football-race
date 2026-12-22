@@ -67,3 +67,12 @@
 - Auth contour: seed запуск подтверждён (`Auth contour grants/roles ensured`, идемпотентно). После перезапуска Next стенда логин/профиль работают (проверено браузером).
 - Стенд оставлен работающим: http://127.0.0.1:32518 (next start).
 
+## B8.4 recovery (2026-12-22) — аудит интеграции ART-7.5 + структурные фиксы
+
+- Ветка/worktree: `audit/bonus-2.0` / `_work_f431/audit_bonus_2_0` (локально).
+- Аудит (факт): финальный `FOOTBALLRACE_ART-7.5_ФИНАЛ.html` содержит 2 style-блока (большая база 5MB + `art75-compact` 25KB). `compact/build.py` подтверждает модель "compact overrides поверх базы 7.4". В проекте база form/match отсутствовала, leaders/team импортировались после compact (неверный порядок), assets stadium/arena/crests/people отсутствовали. `MatchesClient.tsx` использовал `stadium-board.module.css` DOM вместо mc-*.
+- Фиксы: base CSS из финального 7.5 (`art75-form-base.css`, `art75-match-base.css`, `art75-leaders-base.css`, `art75-team-base.css`), порядок импортов base->compact в `app/(game)/layout.tsx`, копия assets в `public/assets/art5/*` и `public/assets/art6/*`, `MatchesClient.tsx` переведён на mc-* DOM (data-логика сохранена), seed патч для `matchday_matches`.
+- Проверки: `npx tsc --noEmit -p tsconfig.json` PASS; `npx next build` PASS. Стенд перезапущен на новом билде `http://127.0.0.1:32518`.
+- Smoke 1920 (B75 Tester, авторизован): все 8 экранов + личные отчёты рендерятся, h1 в viewport, контент не под картой. Скриншоты: `B75_STAND/screenshots_b831/b84-01-form-1920.png`, `b84-02-history-1920.png`, `b84-03-scout-1920.png`, `b84-04-match-center-1920.png`, `b84-05-archive-1920.png`, `b84-06-ratings-1920.png`, `b84-07-collector-1920.png`, `b84-08-totw-1920.png`, `b84-personal-reports-1920.png`.
+- Ограничения (честно): строгая 1:1 визуальная приёмка по всем 8 экранам/5 брейкпоинтам и полный side-by-side HTML-отчёт с эталонными рендерами не завершены в этом проходе; 1280/390 фактические скриншоты не сняты (Playwright browsers не установлены в окружении, установка не выполнялась); Ratings/Analytics всё ещё содержат смешение fr-* и module CSS классов и требуют следующей доводки DOM до полного соответствия ART-7.5; cinematic/trailer регрессия не проверялась повторно в этом проходе (код не менялся).
+

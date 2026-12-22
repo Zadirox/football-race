@@ -30,3 +30,10 @@
 - Решение: CSS-класс `.game-page-overlay` в `globals.css` (позиционирование/скролл над map-stage). Применён к page-wrapper'ам analytics и matches. Panel-страницы не трогаются (panel-holder уже позиционирован).
 - Почему: минимальный, изолированный, без изменения GameShell/B7.7 оболочки и без глобальной регрессии.
 
+## D-B84-001 — B8.4: база ART-7.5 берётся из финального HTML (base + compact overlay)
+- Дата: 2026-12-22
+- Контекст: B8.3.1 отклонён; визуал не соответствует ART-7.5.
+- Решение: использовать CSS из финального `FOOTBALLRACE_ART-7.5_ФИНАЛ.html` как источник истины: извлечённая база (style block 0, отфильтрованная по префиксам fr-analysis/fra/mc/frl/fr-team/t-*) + compact overrides (`art75-*-compact-src.css`). Порядок импортов: base -> compact.
+- Причина: соответствует реальной модели сборки ART-7.5 (compact/build.py) и устраняет root cause (отсутствие базы).
+- Ограничение: извлечённые base-файлы большие (form/match/leaders) — но статические и scoped по префиксам; B7.7 shell не менялся.
+

@@ -1,0 +1,123 @@
+/* ART‑7.5: только геометрия рейтингов/витрины внутри панели B7.7. */
+.fr74-content:is([data-art-screen="rankings"],[data-art-screen="collector"]){container:fr75-leaders / inline-size;}
+.fr74-content .fr-leaders {
+  padding-bottom:clamp(12px,1.45vw,19px);
+}
+.fr74-content .frl-stage {padding:clamp(9px,1.65vw,27px);}
+.fr74-content .frl-head h1 {
+  font-size:clamp(25px,3.55cqw,46px);
+  line-height:1.04;
+}
+.fr74-content .frl-index {font-size:clamp(27px,4cqw,49px);}
+.fr74-content .frl-head {align-items:center;}
+.fr74-content .frl-disciplines{
+  margin:clamp(7px,1.1cqw,15px) 0 clamp(8px,1cqw,13px);
+  gap:3px clamp(4px,.75cqw,10px);
+}
+.fr74-content .frl-disciplines button{padding-inline:7px;}
+.fr74-content .frl-disciplines button svg{width:17px;}
+.fr74-content .frl-board-title {margin-bottom:9px;gap:6px 12px;}
+.fr74-content .frl-board-title h2,
+.fr74-content .frl-sectionhead h2 {font-size:clamp(19px,2.4cqw,28px);}
+.fr74-content .frl-podium{min-height:0;gap:6px;margin-top:3px;}
+.fr74-content .frl-podium-1 {padding-top:6px;}
+.fr74-content .frl-pilot{
+  min-height:clamp(62px,7cqw,86px);
+  padding:clamp(7px,1.05cqw,11px) clamp(6px,1.5cqw,17px);
+  gap:clamp(6px,1.35cqw,13px);
+}
+.fr74-content .frl-pilot-info h3{margin:2px 0;font-size:clamp(11px,1.42cqw,16px);}
+.fr74-content .frl-podium .frl-avatar{width:clamp(34px,4.7cqw,58px);}
+.fr74-content .frl-score{font-size:clamp(19px,3.1cqw,33px);}
+.fr74-content .frl-racing-number{font-size:clamp(40px,6cqw,83px);}
+.fr74-content .frl-method summary{padding:9px 0;min-height:40px;}
+.fr74-content .frl-method p{padding-bottom:10px;}
+.fr74-content .frl-workbench{gap:clamp(10px,1.9cqw,21px);padding-top:clamp(9px,1.3cqw,15px);}
+.fr74-content .frl-sectionhead{padding-bottom:7px;}
+.fr74-content .frl-row{min-height:50px;padding:3px 4px;column-gap:clamp(5px,1.05cqw,12px);}
+.fr74-content .frl-rowlabel{min-height:28px;}
+.fr74-content .frl-user small{margin-top:2px;}
+.fr74-content .frl-result{font-size:clamp(17px,2cqw,24px);}
+.fr74-content .frl-compare{padding:0 6px 10px;}
+.fr74-content .frl-compare-area{gap:7px;padding-top:7px;}
+.fr74-content .frl-comparator{gap:4px;padding:8px;}
+.fr74-content .frl-side-note{margin-top:7px;}
+.fr74-content .frl-gallery{
+  grid-template-columns:minmax(176px,.28fr) minmax(0,1fr);
+  gap:clamp(12px,2.3cqw,33px);
+  margin-top:clamp(12px,1.45cqw,17px);
+}
+.fr74-content .frl-collection-number{font-size:clamp(39px,5.25cqw,70px);margin-top:5px;}
+.fr74-content .frl-rail{margin:10px 0 8px;}
+.fr74-content .frl-rarity-filter{gap:3px;}
+.fr74-content .frl-museum{min-height:0;padding:clamp(9px,1.45cqw,16px);}
+.fr74-content .frl-gallery-label{margin-bottom:9px;}
+.fr74-content .frl-exhibit{gap:clamp(6px,1.22cqw,14px);}
+.fr74-content .frl-cardbox .native-card.is-compact{width:min(100%,clamp(95px,10.6cqw,128px));}
+.fr74-content .frl-card-label{margin-top:4px;font-size:11px;}
+.fr74-content .frl-inscription{padding-top:7px;gap:6px 10px;}
+.fr74-content .frl-collect-foot{margin-top:14px;gap:6px 13px;}
+
+@container fr75-leaders (min-width:905px){
+  .fr74-content .frl-rankings{
+    grid-template-columns:minmax(275px,.82fr) minmax(0,1.3fr);
+    gap:0 clamp(13px,1.85cqw,22px);align-items:start;
+  }
+  .fr74-content .frl-rankings > .frl-stage{grid-column:1;grid-row:1;}
+  .fr74-content .frl-rankings>.frl-method{grid-column:1;grid-row:2;margin-bottom:8px;}
+  .fr74-content .frl-rankings .frl-workbench{display:contents;}
+  .fr74-content .frl-rankings .frl-table-wrap{grid-column:2;grid-row:1/4;}
+  .fr74-content .frl-rankings .frl-compare{grid-column:1;grid-row:3;}
+  .fr74-content .frl-rankings .frl-disciplines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+  .fr74-content .frl-rankings .frl-disciplines button{justify-content:start;padding:0 4px;gap:5px;}
+  .fr74-content .frl-rankings .frl-podium{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .fr74-content .frl-rankings .frl-podium-1{grid-column:1/-1;grid-row:1;padding-top:0;}
+  .fr74-content .frl-rankings .frl-podium-2{grid-column:1;grid-row:2;}
+  .fr74-content .frl-rankings .frl-podium-3{grid-column:2;grid-row:2;}
+  .fr74-content .frl-rankings .frl-pilot{min-height:58px;padding:5px 8px;gap:8px;}
+  .fr74-content .frl-rankings :is(.frl-podium-2,.frl-podium-3) .frl-avatar{width:clamp(29px,3.5cqw,42px);}
+  .fr74-content .frl-rankings .frl-score{font-size:clamp(20px,2.5cqw,29px);}
+  .fr74-content .frl-rankings .frl-score small {display:block;}
+  .fr74-content .frl-rankings .frl-table-wrap .frl-sectionhead{padding:1px 0 7px;}
+}
+@container fr75-leaders (min-width:560px){
+  .fr74-content .frl-collector .frl-gallery-label{white-space:normal;}
+}
+@container fr75-leaders (max-width:780px){
+  .fr74-content .frl-gallery {grid-template-columns:minmax(0,1fr);}
+  .fr74-content .frl-workbench {grid-template-columns:minmax(0,1fr);}
+  .fr74-content .frl-compare {grid-row:auto;}
+}
+@container fr75-leaders (max-width:430px){
+  .fr74-content .frl-head h1{font-size:clamp(23px,7.5cqw,34px);}
+  .fr74-content .frl-index{font-size:clamp(24px,6.1cqw,33px);}
+  .fr74-content .frl-collection-number{font-size:clamp(37px,12cqw,47px);}
+  .fr74-content .frl-disciplines{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .fr74-content .frl-podium .frl-avatar{width:32px;}
+  .fr74-content .frl-podium-1 .frl-avatar{width:40px;}
+  .fr74-content .frl-podium-1 .frl-pilot{min-height:64px;}
+  .fr74-content .frl-podium-1{padding-top:0;}
+  .fr74-content .frl-pilot{min-height:59px;padding:5px 7px;gap:5px;}
+  .fr74-content .frl-disciplines button{padding-inline:5px;}
+  .fr74-content .frl-rarity-filter button{padding-inline:5px;gap:5px;}
+  .fr74-content .frl-rarity-filter i{width:7px;height:7px;}
+  .fr74-content .frl-cardbox .native-card.is-compact{width:min(100%,clamp(100px,36cqw,127px));}
+  .fr74-content .frl-compare{padding-inline:0;}
+}
+/* Не ужимаем подписи карточек и показатели до размеров декоративных меток. */
+.fr74-content .frl-collector :is(.frl-card-label,.frl-rarity-filter button,.frl-caption,.frl-score small,.frl-pilot-info h3){
+  font-size:12px;
+}
+.fr74-content .frl-card-label{overflow-wrap:anywhere;}
+@container fr75-leaders (min-width:1050px){
+  .fr74-content .frl-rankings .frl-podium{
+    grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;
+  }
+  .fr74-content .frl-rankings .frl-podium-1{grid-column:5/9;grid-row:1;padding-top:5px;}
+  .fr74-content .frl-rankings .frl-podium-2{grid-column:1/5;grid-row:1;}
+  .fr74-content .frl-rankings .frl-podium-3{grid-column:9/13;grid-row:1;}
+  .fr74-content .frl-rankings .frl-pilot{min-height:65px;padding:5px 6px;gap:6px;}
+  .fr74-content .frl-rankings .frl-podium .frl-avatar{width:clamp(28px,2.7cqw,35px);}
+  .fr74-content .frl-rankings .frl-pilot-info h3{font-size:clamp(12px,1.05cqw,14px);}
+  .fr74-content .frl-rankings .frl-score{font-size:clamp(19px,2cqw,25px);}
+}

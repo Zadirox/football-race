@@ -248,7 +248,11 @@ try {
        lvl, JSON.stringify({rating:7.8,minutes:90,goals:e.pm>=2?1:0}), e.pts, e.pm, e.award, `hash-${e.id}`]);
     }
     await q('commit');
-    console.log('LINEUP/EVAL SEED OK');
+    // Link matches to matchday (idempotent) so snapshot loader returns them
+  for (const mid of [id.match1, id.match2, id.match3]) {
+    await q(`insert into matchday_matches(matchday_id,match_id,in_scope) values($1,$2,true) on conflict do nothing`, [id.matchday, mid]);
+  }
+  console.log('LINEUP/EVAL SEED OK');
   } catch (e2) {
     await q('rollback');
     console.error('LINEUP/EVAL SEED SKIPPED:', e2.message);

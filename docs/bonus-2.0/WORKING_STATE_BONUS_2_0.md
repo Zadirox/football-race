@@ -1,6 +1,17 @@
 # WORKING_STATE_BONUS_2_0 — B8.3.1
 
 
+
+## B8.4 RECOVERY PASS (2026-12-22)
+
+- Статус: **технический root-cause исправлен локально; визуальная приёмка B8.4 не закрыта**.
+- Аудит (факт): ART-7.5 final = база 7.4 + compact overrides (`compact/build.py`). В проекте база отсутствовала, порядок импортов был неверный, assets отсутствовали, `MatchesClient.tsx` использовал stadium DOM.
+- Сделано: добавлены `art75-form/match/leaders/team-base.css` (извлечены из final HTML, scoped по префиксам), порядок импортов base->compact в `app/(game)/layout.tsx`, assets в `public/assets/art5/*` и `public/assets/art6/*`, `MatchesClient.tsx` переписан на mc-* DOM (data-логика сохранена), seed патч `matchday_matches`.
+- Проверки: `npx tsc --noEmit` PASS; `npx next build` PASS. Стенд перезапущен на http://127.0.0.1:32518.
+- Smoke 1920 (B75 Tester): 8 экранов + личные отчёты рендерятся, h1 в viewport, контент не под картой. Скриншоты `B75_STAND/screenshots_b831/b84-01..08-*-1920.png`, `b84-personal-reports-1920.png`.
+- Остаток: полная 1:1 DOM/визуальная доводка Analytics/Ratings/ToW против эталона, side-by-side HTML отчёт 8×5, фактические 1280/390 скриншоты, повторный cinematic/trailer smoke, финальная визуальная самоприёмка.
+- Стенд: http://127.0.0.1:32518 (работает).
+
 ## P0 HOTFIX 2026-12-22 (matches + contract)
 
 - Статус: **P0 matches/stacking исправлен локально, подтверждён браузером**.

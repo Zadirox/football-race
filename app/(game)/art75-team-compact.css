@@ -1,0 +1,40 @@
+/* Команда недели: разместить все четыре линии в игровой панели, не уменьшая читаемость. */
+.fr74-content .fr-team .t-head{gap:8px 12px;margin-bottom:8px}
+.fr74-content .fr-team .t-title .t-eyebrow{display:none}
+.fr74-content .fr-team .t-title h1{font-size:clamp(19px,2.4cqw,30px);margin:0 0 3px;letter-spacing:-.043em}
+.fr74-content .fr-team .t-title p{font-size:clamp(12px,1.15cqw,14px)}
+.fr74-content .fr-team .t-week{grid-template-columns:44px minmax(0,175px) 44px}
+.fr74-content .fr-team .t-week label{padding-block:1px}
+.fr74-content .fr-team .t-week select{font-size:13px}
+.fr74-content .fr-team .t-strip{gap:6px 9px;margin-bottom:8px;padding-block:5px}
+.fr74-content .fr-team .t-status,.fr74-content .fr-team .t-coverage{font-size:12px}
+.fr74-content .fr-team .t-grid{gap:10px}
+.fr74-content .fr-team .t-slotname{font-size:clamp(11px,1.12cqw,14px)}
+.fr74-content .fr-team .t-slotpos{font-size:10px}
+.fr74-content .fr-team .t-spot{min-height:clamp(160px,24dvh,220px)}
+.fr74-content .fr-team .t-spotid{padding:9px 10px 8px}
+.fr74-content .fr-team .t-breakdown{padding:10px}
+.fr74-content .fr-team .t-breakdown dl{gap:5px;margin:6px 0 9px}
+.fr74-content .fr-team .t-breakdown dl div{padding:6px 8px}
+.fr74-content .fr-team .t-breakdown dt{min-height:0;font-size:12px}
+.fr74-content .fr-team .t-note{margin-top:7px;font-size:12px}
+@container (min-width:760px){
+ .fr74-content .fr-team .t-grid{grid-template-columns:minmax(0,2.02fr) minmax(245px,1fr)}
+ .fr74-content .fr-team .t-pitch{
+  --team-row:clamp(71px,10.45dvh,100px);grid-template-rows:repeat(4,var(--team-row));
+  gap:4px;min-height:0;padding:12px 14px;
+ }
+ .fr74-content .fr-team .t-slot{height:var(--team-row);width:clamp(68px,8.35cqw,102px)}
+ .fr74-content .fr-team .t-formation{gap:clamp(18px,4cqw,50px)}
+ .fr74-content .fr-team .t-formation[data-team-line="2"]{gap:clamp(16px,3.8cqw,45px)}
+ .fr74-content .fr-team .t-strip button{min-height:37px}
+}
+@container (max-width:759px){
+ .fr74-content .fr-team .t-grid{grid-template-columns:minmax(0,1fr)}
+ .fr74-content .fr-team .t-pitch{min-height:0;gap:5px;grid-template-rows:repeat(4,clamp(65px,18cqw,92px));padding:10px 7px}
+ .fr74-content .fr-team .t-slot{height:clamp(65px,18cqw,92px);width:clamp(45px,16.3cqw,85px)}
+ .fr74-content .fr-team .t-pitchbrand span{display:none}
+ .fr74-content .fr-team .t-spot{min-height:178px}
+ .fr74-content .fr-team .t-slotname{padding-bottom:3px}
+}
+@container(min-width:760px){.fr74-content .fr-team .t-slot img{object-position:center 12%}}

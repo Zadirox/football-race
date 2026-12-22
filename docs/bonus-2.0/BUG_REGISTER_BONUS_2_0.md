@@ -36,3 +36,27 @@
 - Коммит: `ce09d84`.
 - Дата: 2026-12-22.
 
+## B84-BUG-001 — ART-7.5 base CSS отсутствовал (только compact overrides) + неверный порядок импортов
+- Статус: **исправлено в коде (локально)**.
+- Проявление: интерфейс визуально не соответствовал ART-7.5 (фоны/границы/карточки/графика/декор отсутствовали или были неполными).
+- Причина (аудит): в `app/(game)/layout.tsx` подключались только compact CSS (`art75-compact.css`, `*-compact-src.css`) и полные section CSS для leaders/team ПОСЛЕ compact. По build-модели ART-7.5 (`compact/build.py`) compact CSS — это override поверх полного базового CSS (в финальном 7.5 HTML база была внутри 7.4). В проекте база для form/match отсутствовала; для leaders/team compact перебивался full section в неправильном порядке. Также отсутствовали asset-файлы (stadium/arena/crests/people), на которые ссылались CSS.
+- Исправление: добавлены base CSS, извлечённые из финального ART-7.5 HTML (`art75-form-base.css`, `art75-match-base.css`, `art75-leaders-base.css`, `art75-team-base.css`) + compact overrides после них; порядок импортов в `layout.tsx` выстроен как base -> compact. Скопированы assets (stadium/arena/demo avatars/crests/people/team-of-week photos) в `public/assets/art5/*` и `public/assets/art6/*`.
+- Проверка: `npx tsc --noEmit` PASS; `npx next build` PASS; браузерный smoke 1920 (B75 Tester) — 8 экранов видимы, h1 в viewport, не под картой.
+- Дата: 2026-12-22.
+
+## B84-BUG-002 — MatchesClient (экраны 4-5) использовал stadium-board.module DOM вместо ART-7.5 mc-*
+- Статус: **исправлено в коде (локально), smoke PASS**.
+- Проявление: Match Center / Архив матчей не соответствовали ART-7.5 композиции/компонентам.
+- Причина: `MatchesClient.tsx` рендерил inner DOM через `stadium-board.module.css` классы (`stadium.*`) при наличии только частичного fr-match shell.
+- Исправление: inner DOM переведён на ART-7.5 mc-* структуру (mc-heading/mc-match-select/mc-fixture/mc-scoreboard/mc-versus/mc-pane/mc-stat-list/mc-player-card/mc-ledger-hero и т.д.), сохранена прежняя data-логика (snapshot matches, lineups, stats, bonus/elite events, polling, auth guard).
+- Проверка: `/matches?tab=active` и `/matches?tab=archive` — 3 fixture, h1 в viewport, top stack = mc-* (не map), скриншоты `b84-04-match-center-1920.png`, `b84-05-archive-1920.png`.
+- Дата: 2026-12-22.
+
+## B84-BUG-003 — Seed не связывал matches с matchday (snapshot matches пустой)
+- Статус: **исправлено локально (DB + seed script)**.
+- Проявление: `/matches` показывал пустое состояние при наличии 3 матчей в `matches`.
+- Причина: в `matchday_matches` не было строк; snapshot loader берёт матчи через matchday.
+- Исправление: добавлена идемпотентная вставка `matchday_matches` в `scripts/b831-seed-local-stand.mjs`; на локальной БД выполнена идемпотентная связка.
+- Проверка: `/matches` показывает 3 матча.
+- Дата: 2026-12-22.
+

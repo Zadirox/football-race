@@ -41,3 +41,10 @@
 - Причина «Не все клетки загрузились»: 0 строк в `cells` (legacy-v1 stand data), не регрессия B8.3.1.
 - Стенд работает: http://127.0.0.1:32518.
 
+## B8.4 recovery pass (2026-12-22)
+- Выполнен технический аудит интеграции ART-7.5: root cause = отсутствовала базовая CSS (в проекте были только compact overrides) + неправильный порядок импортов + отсутствовали assets + MatchesClient рендерил stadium DOM вместо mc-*.
+- Исправлено: base CSS из финального ART-7.5 + порядок base->compact (`app/(game)/layout.tsx`), assets скопированы в `public/assets/art5|art6/*`, `MatchesClient.tsx` переведён на ART-7.5 mc-* DOM с сохранением data-логики, seed патч для `matchday_matches`.
+- Проверки: `tsc --noEmit` PASS, `next build` PASS. Стенд перезапущен: http://127.0.0.1:32518.
+- Smoke 1920 (B75 Tester): 8 экранов + личные отчёты видимы, не под картой. Скриншоты `B75_STAND/screenshots_b831/b84-*.png`.
+- Не закрыто в этом проходе: полная 1:1 DOM/визуальная доводка Ratings/Analytics до эталона на всех состояниях, строгий side-by-side отчёт 8×5, фактические 1280/390 скриншоты (Playwright browsers не установлены), повторный cinematic/trailer smoke. Статус OWNER REJECTED / RELEASE BLOCKED сохраняется до полной визуальной приёмки.
+

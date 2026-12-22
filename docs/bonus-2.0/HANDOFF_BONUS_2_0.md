@@ -54,3 +54,9 @@
 - Исправлено: базовая ART-7.5 CSS + порядок base->compact, assets, MatchesClient -> mc-* DOM, seed: 5 демо-матчей (маркировка демо) + связка matchday_matches + x1/x1.5/x2 оценки.
 - Визуальная самоприёмка (частично закрыта артефактами): фактические 1920 скриншоты всех 8 экранов (реальные вкладки/режимы) + эталонные рендеры для 1/6/7/8. Отчёт: `docs/bonus-2.0/B8_4_VISUAL_ACCEPTANCE_REPORT.html`.
 - Не закрыто: standalone-эталоны 2-5 из пакета 04 не собраны отдельно; полная 1:1 доводка 1-3/6-7 по состояниям; 1280/390; повторная проверка cinematic intro/trailer. OWNER REVIEW / RELEASE BLOCKED.
+
+## B8.4 export for independent visual review (2026-12-22)
+- Подготовлен архив для независимой визуальной экспертизы: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\B75_STAND\B8_4_VISUAL_REVIEW.zip` (без исходников/видео/зависимостей/тяжёлых ресурсов).
+- Состав: 8 эталонных скриншотов ART-7.5 (отдельные файлы), 8 актуальных React-скриншотов (1920x1080), cinematic intro + trailer first screen, `B8_4_VISUAL_ACCEPTANCE_REPORT.html`, `KNOWN_VISUAL_GAPS_RU.txt`, `GIT_CHECKPOINT.txt`.
+- Примечание: эталоны 2–5 взяты из пакета 04 (не отдельные standalone-рендеры каждого экрана); эталоны 6–7 — один leader-family рендер пакета 05 (отдельные файлы). Ограничения зафиксированы в отчёте/KNOWN_VISUAL_GAPS_RU.txt.
+- Стенд оставлен работающим: http://127.0.0.1:32518. Код/баланс/механики/production не менялись.

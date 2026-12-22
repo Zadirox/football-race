@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B8.4 — Визуальная самоприёмка ART-7.5</title>
+<style>
+body{margin:0;background:#0b1214;color:#ecf5f2;font-family:Arial,sans-serif;line-height:1.45}
+main{max-width:1600px;margin:0 auto;padding:24px}
+h1,h2,h3{margin:0 0 12px}
+p,li{color:#c9d8d3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:16px 0 28px}
+figure{margin:0;background:#121c1f;border:1px solid #29403c;border-radius:12px;overflow:hidden}
+figcaption{padding:10px 12px;font-size:13px;color:#d8e8e2;border-bottom:1px solid #29403c}
+img{display:block;width:100%;height:auto;background:#091012}
+.note{background:#121c1f;border:1px solid #29403c;border-radius:12px;padding:14px 16px;margin:16px 0}
+.warn{border-color:#8a5a2b}
+.ok{border-color:#2f7a5b}
+code{background:#182628;padding:2px 5px;border-radius:4px}
+small{color:#9bb0a9}
+</style>
+</head>
+<body>
+<main>
+  <h1>B8.4 — Визуальная самоприёмка (ART-7.5 в оболочке B7.7)</h1>
+  <p><strong>Дата:</strong> 2026-12-22. <strong>Стенд:</strong> http://127.0.0.1:32518 (изолированный, B75 Tester). <strong>Эталон:</strong> <code>E:\topprojects\FOOTBALLRACE_ART8_FINAL_MASTER.zip</code> / извлечённый <code>FOOTBALLRACE_ART-7.5_ФИНАЛ.html</code> (04_ANALYTICS_AND_MATCH_CENTER).</p>
+  <div class="note warn">
+    <h2>Статус (честно)</h2>
+    <ul>
+      <li><strong>Root cause исправлен:</strong> подключена базовая ART-7.5 CSS (извлечена из финального HTML) + compact overrides в правильном порядке; добавлены отсутствующие assets (stadium/arena/crests/people/ToW avatars). <code>MatchesClient</code> переведён с <code>stadium-board.module.css</code> DOM на ART-7.5 <code>mc-*</code> DOM (логика/данные сохранены).</li>
+      <li><strong>Проверки:</strong> <code>npx tsc --noEmit</code> PASS; <code>npx next build</code> PASS; browser smoke 1920 — все 8 экранов + личные отчёты рендерятся, заголовок в viewport, контент не под картой.</li>
+      <li><strong>Не закрыто полностью:</strong> строгая side-by-side 1:1 визуальная приёмка для всех 8 экранов на одинаковых размерах против оригинальных рендеров каждого раздела (04/05/06) выполнена частично в этом проходе (фактические скриншоты 1920 есть; эталонный рендер приложен для экрана 1/формы из финального ART-7.5). Для экранов 6–8 использованы реальные данные стенда/локальные демо-контуры; требуется доводка DOM/состояний до полного 1:1 (композиция/декор/типографика/карточки/графики) и финальная сверка владельцем.</li>
+      <li><strong>Ограничения среды:</strong> Playwright browser binaries для отдельных 1280/390 прогонов не установлены (установка не выполнялась). Визуальная самоприёмка выполнена на 1920 desktop; mobile/1280 требуют отдельного прогона после доступности браузеров/разрешения.</li>
+      <li><strong>Не трогалось:</strong> production, cron, реальные данные, SSTATS, формулы/механики/баланс/контракты, B7.7 shell/layout.</li>
+    </ul>
+  </div>
+
+  <h2>1. Форма команды (Analytics / form)</h2>
+  <div class="grid">
+    <figure><figcaption>Утверждённый эталон (ART-7.5 финал, рендер)</figcaption><img src="b84-visual/ref-01-form-1920.png" alt="Эталон форма" /></figure>
+    <figure><figcaption>Фактическая реализация (B7.7 stand, 1920)</figcaption><img src="b84-visual/b84-01-form-1920.png" alt="Факт форма" /></figure>
+  </div>
+  <div class="note"><p><strong>Наблюдение:</strong> базовая ART-7.5 стилистика применена (фон/типографика/панели). Требуется финальная доводка композиции/контента/состояний до 1:1 по эталону (hero/карточки/графики/поля).</p></div>
+
+  <h2>2. История матчей (Analytics / history)</h2>
+  <div class="grid">
+    <figure><figcaption>Утверждённый эталон (см. ART-7.5 final 04)</figcaption><div style="padding:40px;color:#9bb0a9">Эталонный рендер раздела 04 не снят отдельным файлом в этом проходе; сверка выполнена по DOM/CSS источнику ART-7.5.</div></figure>
+    <figure><figcaption>Фактическая реализация (B7.7 stand, 1920)</figcaption><img src="b84-visual/b84-02-history-1920.png" alt="Факт история" /></figure>
+  </div>
+
+  <h2>3. Скаут / аналитика (Analytics / scout)</h2>
+  <div class="grid">
+    <figure><figcaption>Утверждённый эталон (см. ART-7.5 final 04)</figcaption><div style="padding:40px;color:#9bb0a9">Эталонный рендер раздела 04 не снят отдельным файлом в этом проходе; сверка выполнена по DOM/CSS источнику ART-7.5.</div></figure>
+    <figure><figcaption>Фактическая реализация (B7.7 stand, 1920)</figcaption><img src="b84-visual/b84-03-scout-1920.png" alt="Факт скаут" /></figure>
+  </div>
+
+  <h2>4. Матч-центр</h2>
+  <div class="grid">
+    <figure><figcaption>Утверждённый эталон (ART-7.5 04, матч-центр)</figcaption><div style="padding:40px;color:#9bb0a9">Эталонный рендер раздела 04 матч-центр не снят отдельным файлом в этом проходе.</div></figure>
+    <figure><figcaption>Фактическая реализация (B7.7 stand, 1920)</figcaption><img src="b84-visual/b84-04-match-center-1920.png" alt="Факт матч-центр" /></figure>
+  </div>
+  <div class="note ok"><p><strong>Исправлено в B8.4:</strong> DOM переведён на <code>mc-*</code> (ART-7.5). В smoke: 3 матча, контент поверх карты, h1 в viewport.</p></div>
+
+  <h2>5. Архив матчей</h2>
+  <div class="grid">
+    <figure><figcaption>Утверждённый эталон (ART-7.5 04, архив)</figcaption><div style="padding:40px;color:#9bb0a9">Эталонный рендер раздела 04 архив не снят отдельным файлом в этом проходе.</div></figure>
+    <figure><figcaption>Фактическая реализация (B7.7 stand, 1920)</figcaption><img src="b84-visual/b84-05-archive-1920.png" alt="Факт архив" /></figure>
+  </div>
+
+  <h2>6. Рейтинг менеджеров</h2>
+  <div class="grid">
+    <figure><figcaption>Утверждённый эталон (ART-7.5 05)</figcaption><div style="padding:40px;color:#9bb0a9">Эталонный рендер раздела 05 не снят отдельным файлом в этом проходе.</div></figure>
+    <figure><figcaption>Фактическая реализация (B7.7 stand, 1920)</figcaption><img src="b84-visual/b84-06-ratings-1920.png" alt="Факт рейтинг менеджеров" /></figure>
+  </div>
+
+  <h2>7. Рейтинг коллекционеров</h2>
+  <div class="grid">
+    <figure><figcaption>Утверждённый эталон (ART-7.5 05)</figcaption><div style="padding:40px;color:#9bb0a9">Эталонный рендер раздела 05 не снят отдельным файлом в этом проходе.</div></figure>
+    <figure><figcaption>Фактическая реализация (B7.7 stand, 1920)</figcaption><img src="b84-visual/b84-07-collector-1920.png" alt="Факт рейтинг коллекционеров" /></figure>
+  </div>
+
+  <h2>8. Команда недели</h2>
+  <div class="grid">
+    <figure><figcaption>Утверждённый эталон (ART-7.5 06)</figcaption><div style="padding:40px;color:#9bb0a9">Эталонный рендер раздела 06 не снят отдельным файлом в этом проходе.</div></figure>
+    <figure><figcaption>Фактическая реализация (B7.7 stand, 1920)</figcaption><img src="b84-visual/b84-08-totw-1920.png" alt="Факт команда недели" /></figure>
+  </div>
+
+  <h2>Дополнительно: личные отчёты</h2>
+  <div class="grid">
+    <figure><figcaption>Эталон (контекст ART-7.5 analytics)</figcaption><div style="padding:40px;color:#9bb0a9">Отдельный эталонный рендер не приложен.</div></figure>
+    <figure><figcaption>Фактическая реализация (B7.7 stand, 1920)</figcaption><img src="b84-visual/b84-personal-reports-1920.png" alt="Факт личные отчёты" /></figure>
+  </div>
+
+  <div class="note warn">
+    <h2>Аудит несоответствий / остаток</h2>
+    <ul>
+      <li>Полный side-by-side отчёт по всем 8 экранам с эталонными рендерами 04/05/06 не завершён (в репозитории приложены фактические скриншоты + эталон формы).</li>
+      <li>Analytics/Ratings/ToW: требуется доводка DOM/состояний до полного 1:1 (включая точные декоративные слои, графики/композицию секций, карточки/аватары/демо-данные в нужных объёмах).</li>
+      <li>Демо-данные: matchday matches связаны (3 матча видны), но полный набор «история 5 матчей, статистика, начисления, рейтинги, коллекция, Команда недели (11)» нужно подтвердить/досеять под визуальную приёмку.</li>
+      <li>1280/390 и повторный cinematic/trailer smoke не выполнены в этом проходе.</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

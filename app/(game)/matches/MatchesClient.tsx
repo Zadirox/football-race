@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Panel, EmptyState, Notice } from '@/components/ui/Panel';
@@ -86,6 +87,9 @@ function levelFromPerformanceMultiplier(multiplier: number | null | undefined): 
 
 export function MatchesClient({ matches, gameDate, lineupsByMatch = {}, isAuthenticated = false }: Props) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const initialTab = searchParams.get('tab');
+  const [tab, setTab] = useState<'match' | 'archive'>(initialTab === 'archive' ? 'archive' : 'match');
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const leagues = useMemo(() => {
@@ -138,15 +142,55 @@ export function MatchesClient({ matches, gameDate, lineupsByMatch = {}, isAuthen
     return () => clearInterval(id);
   }, [matches, router]);
 
+  const finished = visible.filter((m) => m.status === 'FT');
+  const archiveList = (finished.length ? finished : visible).slice(0, 30);
+
   return (
-    <Panel
-      title="Матч-центр"
-      subtitle="Матчи тура, составы и предварительная аналитика. Live-данные предварительные и не используются для реальных начислений."
-      size="wide"
-      winterRoom="matches"
-      actions={<Link href="/predictions" className="btn btn--primary btn--sm">К прогнозам</Link>}
-    >
-            <EliteEnergyOverlay events={eliteEvents} demoControls={false} />
+    <div style={{display:'grid',gap:16}}>
+      <EliteEnergyOverlay events={eliteEvents} demoControls={false} />
+      <div className="fr74-tabs" style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+        <button type="button" className="btn btn--sm" aria-pressed={tab==='match'} onClick={() => setTab('match')}>Матч-центр</button>
+        <button type="button" className="btn btn--sm" aria-pressed={tab==='archive'} onClick={() => setTab('archive')}>Архив матчей</button>
+        <Link href="/predictions" className="btn btn--primary btn--sm" style={{marginLeft:'auto'}}>К прогнозам</Link>
+      </div>
+
+      {tab === 'archive' ? (
+        <section className="fr-match fr-match--archive" aria-label="Архив матчей">
+          <header className="mc-archive-hero" style={{display:'grid',gap:10,padding:'14px 0'}}>
+            <p className="fra-kicker">Архив матчей <span>05</span></p>
+            <h1 style={{margin:0,fontSize:'clamp(30px,4vw,54px)',lineHeight:.98}}>Прошедшие матчи</h1>
+            <p className={stadium.detailNote} style={{maxWidth:760}}>Завершённые матчи и их итоговый статус. Подробности начислений — в истории начислений.</p>
+          </header>
+          <div className="mc-archive-list" style={{display:'grid',gap:10}}>
+            {archiveList.length === 0 ? (
+              <div className={stadium.emptyBlock}>Пока нет завершённых матчей в текущем туре.</div>
+            ) : archiveList.map((match) => {
+              const home = teamDisplay(match.homeName);
+              const away = teamDisplay(match.awayName);
+              const haveResult = match.homeScore !== null && match.awayScore !== null;
+              return (
+                <button key={match.id} type="button" className={stadium.row} data-selected={selectedId === match.id} onClick={() => setSelectedId((cur) => cur === match.id ? null : match.id)} aria-expanded={selectedId === match.id} style={{textAlign:'left'}}>
+                  <div className={stadium.rowTeams}>
+                    <div className={stadium.rowSide}><Crest name={match.homeName} url={match.homeLogo} /><span className={stadium.rowName}>{home.name}</span></div>
+                    <div className={stadium.rowScore}>{haveResult ? `${match.homeScore} : ${match.awayScore}` : '— : —'}</div>
+                    <div className={stadium.rowSide} data-away><span className={stadium.rowName}>{away.name}</span><Crest name={match.awayName} url={match.awayLogo} /></div>
+                  </div>
+                  <div className={stadium.rowMeta}>
+                    <span className={stadium.state} data-status={match.status}>{STATUS_LABEL[match.status]}</span>
+                    <span className={stadium.kickoff}>{kickoffMsk(match.kickoffUtc)}</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ) : (
+      <section className="fr-match fr-match--match" aria-label="Матч-центр">
+        <header className="mc-hero" style={{display:'grid',gap:10,padding:'4px 0 10px'}}>
+          <p className="fra-kicker">Матч-центр <span>04</span></p>
+          <h1 style={{margin:0,fontSize:'clamp(30px,4vw,54px)',lineHeight:.98}}>Матчи тура</h1>
+          <p className={stadium.detailNote} style={{maxWidth:760}}>Матчи тура, составы и предварительная аналитика. Live-данные предварительные и не используются для реальных начислений.</p>
+        </header>
       <section className={stadium.board} aria-label="Матчи тура">
         <div className={stadium.ribbon}>
           <div className={stadium.filters} role="group" aria-label="Фильтр по турниру">
@@ -298,6 +342,8 @@ export function MatchesClient({ matches, gameDate, lineupsByMatch = {}, isAuthen
           <Notice tone="info">Live-статус и показатели предварительные. Реальные бонусы начисляются только подтверждённым контуром после завершения и проверки данных. Прогнозы и существующая логика матчей сохранены.</Notice>
         </div>
       </section>
-    </Panel>
+      </section>
+      )}
+    </div>
   );
 }

@@ -5,16 +5,16 @@
 ## Текущая итерация
 - Итерация: **B8.3.1 CONTINUE** (продолжение с checkpoint `e2195ae`, без новой итерации/нового плана).
 - Ветка/worktree: `audit/bonus-2.0` / `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\_work_f431\audit_bonus_2_0`.
-- Базовый checkpoint до этого прохода: `3092ae4` (B8.3). Текущий кодовый checkpoint: `e2195ae` (`B8.3.1: port ToW to ART-7.5 structure and import leaders/team ART-7.5 CSS`).
+- Базовый checkpoint до этого прохода: `3092ae4` (B8.3). Текущий кодовый checkpoint: `0e33f8f` (screens 1-3 + compact form/match/shell css). Предыдущие: `e2195ae` (screen 8), docs checkpoint.
 - Ограничения: только `audit/bonus-2.0`; без production/cron/реальных данных/deploy/SSTATS/новых SSTATS-запросов; без push/merge; без изменения баланса/формул/утверждённых художественных решений.
 
 ## Цель B8.3.1
 Полностью перенести 8 утверждённых экранов ART-7.5 в реальный FootballRace (React-разметка + ART-7.5 стили/компоненты/декор/компактность), на наполненном авторизованном локальном стенде, с HTML-отчётом сравнения «эталон/факт» на 5 брейкпоинтах и проверками (tsc/build/smoke).
 
 ## Прогресс по 8 экранам (факт)
-- [~] 1. Обзор и форма футболистов — **не перенесён 1:1**. Текущая разметка старая (Panel/старые классы) в `app/(game)/analytics/AnalyticsClient.tsx`; ART-7.5 источник: `04_ANALYTICS_AND_MATCH_CENTER` (`fra-*`), эталон `#/analytics?tab=form`.
-- [~] 2. История выступлений и начислений — **не перенесён 1:1**. Старая разметка; источник `fr-match fr-match--history`.
-- [~] 3. Умный скаутинг — **не перенесён 1:1**. Старая разметка; источник `fra-scout`.
+- [x] 1. Обзор и форма футболистов — **структура ART-7.5 перенесена** (`fr-analysis/fra-*`, heading/stage/chart/match-brief/reward), реальные данные. Smoke+DOM OK. Коммит `0e33f8f`.
+- [x] 2. История выступлений и начислений — **структура ART-7.5 перенесена** (`fr-match fr-match--history`, mc-ledger-hero/реестр), реальные данные. Smoke+DOM OK. Коммит `0e33f8f`.
+- [x] 3. Умный скаутинг — **структура ART-7.5 перенесена** (`fr-analysis fra-scout`, слот-карты GK/OF1/OF2), реальные данные. Smoke+DOM OK. Коммит `0e33f8f`.
 - [~] 4. Match Center — **не перенесён 1:1**. `app/(game)/matches/*` старая разметка; источник `fr-match fr-match--match`.
 - [~] 5. Архив матчей — **не перенесён 1:1**. Старая разметка; источник `fr-match fr-match--archive`.
 - [~] 6. Рейтинги — **не перенесён 1:1**. `app/(game)/ratings/RatingsClient.tsx` старая разметка; ART-7.5 CSS (`leaders.css`) подключён в layout.
@@ -42,7 +42,7 @@
 - ART-7.5 form/match CSS не извлечён безопасно (сломанный ручной экстракт). Блокер снят для сборки, но стили form/match нужно подключить корректно.
 
 ## Следующий шаг
-1. Сделать безопасный экстракт/подключение CSS для form/match (parse5/cheerio + PostCSS проверка) из `04_ANALYTICS_AND_MATCH_CENTER/FOOTBALLRACE_ART-7.5_ФИНАЛ.html` и/или `Исходники/compact`.
-2. Перенести экран 1 (форма) на `fr-analysis/fra-*` разметку с реальными данными.
-3. Затем экраны 2,3,4,5,6,7 по порядку; после каждого — smoke+скрин+док+checkpoint.
-4. Seed данных, HTML-отчёт, финальные проверки.
+1. Перенести экран 4 (Match Center) в `app/(game)/matches/*` на `fr-match--match` структуру.
+2. Перенести экран 5 (Архив матчей) на `fr-match--archive`.
+3. Перенести экраны 6-7 (Рейтинги/Коллекционер) в `app/(game)/ratings/*` на `fr-leaders`.
+4. Seed данных (идемпотентный), HTML-отчёт сравнения 8 экранов на 5 брейкпоинтах, финальный smoke/typecheck/build, обновление docs.

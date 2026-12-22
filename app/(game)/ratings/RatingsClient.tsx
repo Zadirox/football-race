@@ -208,13 +208,21 @@ export function RatingsClient({
           ? byAccuracy.filter(r => (accuracy2ById[r.profileId]?.adjustedAccuracy ?? null) !== null).slice(0, 3).map((r, i) => ({ profileId: r.profileId, nickname: r.nickname, avatarUrl: r.avatarUrl, rank: i + 1 }))
           : list.flatMap(row => { const rank = placement(row); return rank === null ? [] : [{ ...row, rank }]; })).slice(0, 3);
 
+  const isCollectorMode = mode === 'collector';
+  const screenTitle = isCollectorMode ? 'Коллекционер' : 'Рейтинги';
+  const screenSub = isCollectorMode ? 'Коллекция как витрина достижений. Карточки не дают бустов и не участвуют в старте.' : 'Дистанция, очки, точность и новые показатели сезона. Компенсация и новые рейтинги работают в режиме предварительного расчёта до включения B4.';
+  const screenIndex = isCollectorMode ? '07' : '06';
   return (
-    <Panel
-      winterRoom="ratings"
-      title="Рейтинги"
-      subtitle="Дистанция, очки, точность и новые показатели сезона. Компенсация и новые рейтинги работают в режиме предварительного расчёта до включения B4."
-      size="wide"
-    >
+    <section className={`fr-leaders ${isCollectorMode ? 'frl-collector' : 'frl-rankings'}`} data-frl-root="" data-frl-section={isCollectorMode ? 'collector' : 'ratings'}>
+      <div className={`frl-stage ${isCollectorMode ? 'frl-gallery-stage' : ''}`}>
+        <header className="frl-head">
+          <div>
+            <p className="frl-overline">Футбольная гонка <span>{screenIndex}</span></p>
+            <h1>{screenTitle}</h1>
+            <p className="frl-caption">{screenSub}</p>
+          </div>
+          <div className="frl-index" aria-hidden="true">{screenIndex}</div>
+        </header>
       <div className={styles.room}>
         <div className={styles.scoreboard}>
           <div className={styles.filters}>
@@ -326,7 +334,8 @@ export function RatingsClient({
           </section>
         </div>
       </div>
-    </Panel>
+      </div>
+    </section>
   );
 }
 

@@ -1,11 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createMagicInput } from '@/components/winter-eggs/trial-adapters/magic-input';
 import { createGrinchInput, type GrinchAnswer, type GrinchData } from '@/components/winter-eggs/trial-adapters/grinch-input';
-import { createSnowmanInput, type SnowmanArena, type SnowmanData } from '@/components/winter-eggs/trial-adapters/snowman-input';
 import type { MagicSnapshot } from '@/components/winter-eggs/trial-adapters/protocol';
 import type { MagicAction } from '@/lib/repo/trials/magic';
-import { SNOWMAN_THROW_COOLDOWN_MS } from '@/lib/game/winter-trials';
-import { advanceSnowmanState, createSnowmanState, type SnowmanAction } from '@/lib/repo/trials/snowman';
 
 const deferred = <T,>() => {
   let resolve!: (value: T) => void, reject!: () => void;
@@ -119,64 +116,4 @@ describe('Grinch irreversible answer', () => {
   });
 });
 
-function snowman() {
-  let now = 0;
-  const state: SnowmanArena = { phase: 'arena', deadlineAt: 35000, readyAt: 0, nextAction: 0, lane: 1,
-    hits: 0, required: 24, strikes: 0, maxStrikes: 3, warning: null, flash: null, targets: [
-      { id: 1, key: 1, x: 16, y: 50, tone: 1, endsAt: 2200, inFlight: false },
-      { id: 2, key: 2, x: 38, y: 50, tone: 2, endsAt: 2450, inFlight: false },
-    ] };
-  const view = (trial: Partial<SnowmanArena> = {}) => ({ attemptId: 'snow', serverTime: now, trial: { ...state, ...trial } });
-  const writes: (SnowmanAction | undefined)[] = [], responses: ReturnType<typeof deferred<SnowmanData>>[] = [];
-  const show = vi.fn(), apply = vi.fn(), notice = vi.fn(), launch = vi.fn(), wait = vi.fn(() => () => {});
-  const channel = createSnowmanInput({ initial: view(), now: () => now, show, apply, notice, wait, launch,
-    call(action) { writes.push(action); const task = deferred<SnowmanData>(); responses.push(task); return task.promise; } });
-  return { channel, state, view, writes, show, apply, notice, responses, wait, launch, time: (v: number) => { now = v; } };
-}
-describe('Snowman lane and throw intents', () => {
-  it('keeps current lane and pending shot painted under a slow poll, replaces only adjacent lane intents', async () => {
-    const t = snowman();
-    t.channel.refresh();
-    t.channel.send({ type: 'move', lane: 0 });
-    t.channel.send({ type: 'move', lane: 2 });
-    t.channel.send({ type: 'throw', id: 1 });
-    t.channel.send({ type: 'move', lane: 0 });
-    expect(t.show).toHaveBeenLastCalledWith({ lane: 0, readyAt: SNOWMAN_THROW_COOLDOWN_MS, targets: [1] });
-    expect(t.apply).not.toHaveBeenCalled();
-    expect(t.launch).toHaveBeenCalledExactlyOnceWith({ id: 1, x: 16, y: 50, lane: 2, at: 0 });
-    t.responses[0]!.resolve(t.view()); await settle();
-    t.responses[1]!.resolve(t.view({ lane: 2, nextAction: 1 })); await settle();
-    t.responses[2]!.resolve(t.view({ lane: 2, nextAction: 2, readyAt: 200 })); await settle();
-    expect(t.writes).toEqual([undefined, { type: 'move', lane: 2, sequence: 0 },
-      { type: 'throw', id: 1, sequence: 1 }, { type: 'move', lane: 0, sequence: 2 }]);
-  });
-
-  it('rejects duplicate throws and does not send a disappeared target', async () => {
-    const t = snowman();
-    t.channel.refresh();
-    t.channel.send({ type: 'throw', id: 1 });
-    t.channel.send({ type: 'throw', id: 1 });
-    expect(t.launch).toHaveBeenCalledTimes(1);
-    t.time(2300);
-    t.responses[0]!.resolve(t.view({ targets: [t.state.targets[1]!] })); await settle();
-    expect(t.notice).toHaveBeenLastCalledWith('expired');
-    expect(t.writes).toEqual([undefined]);
-  });
-
-  it('does not replay a throw after a lost response, even if it had already counted', async () => {
-    const t = snowman();
-    t.channel.send({ type: 'throw', id: 1 });
-    t.channel.send({ type: 'move', lane: 0 });
-    t.responses[0]!.reject(); await settle();
-    t.responses[1]!.resolve(t.view({ nextAction: 1, hits: 1 })); await settle();
-    expect(t.writes).toEqual([{ type: 'throw', id: 1, sequence: 0 }, undefined]);
-    expect(t.apply.mock.calls[0]?.[0].trial.hits).toBe(1);
-  });
-
-  it('applies the same cooldown to feedback as the real server rule', () => {
-    const state = createSnowmanState('immutable-qa');
-    const target = state.targets[0]!;
-    expect(advanceSnowmanState(state, target.begins, { type: 'throw', id: target.id, sequence: 0 })).toBe(true);
-    expect(state.readyAt - target.begins).toBe(SNOWMAN_THROW_COOLDOWN_MS);
-  });
-});
+// Snowman input adapter removed in HOTFIX 047.5 (shootout rework uses direct action calls).

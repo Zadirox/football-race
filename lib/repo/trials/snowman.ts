@@ -1,55 +1,85 @@
 import { seeded } from './grinch-master.mjs';
-import { review, start, step, type SnowmanInput, type SnowmanState } from './snowman-master.mjs';
+import { review, start, step, SNOWMAN_CONFIG } from './snowman-master.mjs';
 
-const SETTINGS = { round: 35_000, hits: 24, strikes: 3, precision: true };
+export { SNOWMAN_CONFIG };
+
+const SETTINGS = { round: SNOWMAN_CONFIG.durationMs, hits: SNOWMAN_CONFIG.requiredHits, strikes: SNOWMAN_CONFIG.maxStrikes };
 export const SNOWMAN_MAX_PLAY_MS = SETTINGS.round;
 
-type AttemptState = SnowmanState & { nextAction: number };
-export type SnowmanAction = SnowmanInput & { sequence: number };
+export type SnowmanAction = { type: 'hit'; id: number } | { type: 'intercept'; id: number };
+
+export type SnowmanTarget = { id: number; x: number; y: number; spawnAt: number; expiresAt: number; tone: number };
+export type SnowmanAttack = { id: number; warnAt: number; throwAt: number; impactAt: number; x: number; y: number };
+export type SnowmanResult = { won: boolean; reason: string; score: string; at: number };
+
+export type SnowmanState = any;
+export type AttemptState = any;
+
+export function isLegacySnowmanState(state: unknown): boolean {
+  if (!state || typeof state !== 'object') return false;
+  const s = state as Record<string, unknown>;
+  return 'lane' in s || 'attackIndex' in s || 'shots' in s || ('warning' in s && !!s.warning && typeof (s.warning as any).target !== 'undefined' && !('attacks' in s && Array.isArray(s.attacks) && ((s.attacks[0] == null) || ('warnAt' in ((s.attacks as any)[0] as any)))));
+}
 
 export function createSnowmanState(seed: string): AttemptState {
-  return { ...start(seeded(seed + ':snowman'), SETTINGS), nextAction: 0 };
+  return start(seeded(seed + ':snowman'), SETTINGS) as AttemptState;
 }
 
 export function advanceSnowmanState(state: AttemptState, elapsedMs: number, action?: SnowmanAction): boolean {
   if (elapsedMs < 0 || state.result) return false;
-  const advanced = step(state, { type: 'tick' }, elapsedMs);
-  if (!action || state.result || action.sequence !== state.nextAction) return advanced;
-  step(state, action, elapsedMs);
-  state.nextAction++;
-  return true;
+  const advanced = step(state, undefined, elapsedMs);
+  if (!action || state.result) return advanced;
+  const acted = step(state, action, elapsedMs);
+  return Boolean(advanced || acted);
 }
 
 export function viewSnowmanState(state: AttemptState, playAt: number, now: number) {
   if (now < playAt) return { phase: 'countdown' as const, playAt };
   if (state.result) return { phase: 'done' as const, result: state.result, review: review(state) };
-  const time = Math.max(state.lastTime, now - playAt);
-  const impactTarget = state.impact && state.targets.find(target => target.id === state.impact?.id);
+  const time = Math.max(state.lastTime, Math.min(state.duration, now - playAt));
+
+  const targets = (state.targets as SnowmanTarget[])
+    .filter((target: SnowmanTarget) => target.spawnAt <= time && time < target.expiresAt && !state.hitIds.includes(target.id))
+    .map((target: SnowmanTarget) => ({ id: target.id, x: target.x, y: target.y, spawnAt: playAt + target.spawnAt, expiresAt: playAt + target.expiresAt, tone: target.tone }));
+
+  const activeAttack = (state.attacks as SnowmanAttack[]).find((attack: SnowmanAttack) => {
+    const unresolved = !state.interceptedIds.includes(attack.id) && !state.missedAttackIds.includes(attack.id);
+    if (unresolved) return time < attack.impactAt && time >= attack.warnAt - 0;
+    return time >= attack.throwAt && time < attack.impactAt + 700;
+  }) ?? null;
+  const nextAttack = !activeAttack ? ((state.attacks as SnowmanAttack[]).find((attack: SnowmanAttack) => attack.warnAt > time && isUnresolvedId(state, attack.id)) ?? null) : null;
+  const enemySource = activeAttack ?? nextAttack;
+
+  const enemy = enemySource ? {
+    id: enemySource.id,
+    warnAt: playAt + enemySource.warnAt,
+    throwAt: playAt + enemySource.throwAt,
+    impactAt: playAt + enemySource.impactAt,
+    x: enemySource.x,
+    y: enemySource.y,
+    intercepted: state.interceptedIds.includes(enemySource.id),
+    missed: state.missedAttackIds.includes(enemySource.id),
+  } : null;
+
   return {
     phase: 'arena' as const,
     deadlineAt: playAt + state.duration,
-    readyAt: playAt + state.readyAt,
-    nextAction: state.nextAction,
-    lane: state.lane,
     hits: state.hits,
     required: state.required,
     strikes: state.strikes,
     maxStrikes: state.maxStrikes,
-    warning: state.warning && {
-      lane: state.warning.target, impactAt: playAt + state.warning.at,
-      startsAt: playAt + state.warning.warn, source: state.warning.source,
+    targets,
+    enemy,
+    schedule: {
+      targets: (state.targets as SnowmanTarget[]).map((t: SnowmanTarget) => ({ id: t.id, x: t.x, y: t.y, spawnAt: playAt + t.spawnAt, expiresAt: playAt + t.expiresAt, tone: t.tone })),
+      attacks: (state.attacks as SnowmanAttack[]).map((a: SnowmanAttack) => ({ id: a.id, warnAt: playAt + a.warnAt, throwAt: playAt + a.throwAt, impactAt: playAt + a.impactAt, x: a.x, y: a.y })),
+      hitIds: state.hitIds as number[],
+      interceptedIds: state.interceptedIds as number[],
+      missedAttackIds: state.missedAttackIds as number[],
     },
-    impact: state.impact && impactTarget && time - state.impact.at < 850 ? {
-      id: impactTarget.id, at: playAt + state.impact.at, x: impactTarget.x, y: impactTarget.y,
-    } : null,
-    flash: state.flash && { kind: state.flash.kind, lane: state.flash.target, at: playAt + state.flash.at },
-    targets: state.targets.flatMap((target) => {
-      const inFlight = state.shots.some((shot) => !shot.done && shot.id === target.id);
-      if (target.begins > time || (target.ends <= time && !inFlight) || state.hitIds.includes(target.id)) return [];
-      return [{
-        id: target.id, key: target.key, x: target.x, y: target.y, tone: target.tone,
-        endsAt: playAt + target.ends, inFlight,
-      }];
-    }),
   };
+}
+
+function isUnresolvedId(state: any, id: number) {
+  return !state.interceptedIds.includes(id) && !state.missedAttackIds.includes(id);
 }

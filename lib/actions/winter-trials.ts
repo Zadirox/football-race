@@ -127,8 +127,8 @@ const trialSequence = z.number().int().min(0).max(10_000);
 const snowmanInput = z.object({
   attemptId: z.uuid(),
   action: z.discriminatedUnion('type', [
-    z.object({ type: z.literal('move'), lane: z.number().int().min(0).max(2), sequence: trialSequence }).strict(),
-    z.object({ type: z.literal('throw'), id: z.number().int().min(0).max(35).nullable(), sequence: trialSequence }).strict(),
+    z.object({ type: z.literal('hit'), id: z.number().int().min(0).max(200) }).strict(),
+    z.object({ type: z.literal('intercept'), id: z.number().int().min(0).max(200) }).strict(),
   ]).optional(),
 }).strict();
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import styles from './ratings-room.module.css';
 import '../art75-compact.css';
 import Link from 'next/link';
@@ -168,7 +168,10 @@ export function RatingsClient({
   collectorRows?: CollectorRatingView[];
   catchupPreview?: CatchupPreview | null;
 }) {
-  const [mode, setMode] = useState<Mode>(preferDay ? 'day' : 'distance');
+  const searchParams = useSearchParams();
+  const modeParam = searchParams.get('mode');
+  const initialMode: Mode = modeParam === 'collection' ? 'collector' : modeParam === 'day' ? 'day' : modeParam === 'accuracy' ? 'accuracy' : modeParam === 'manager' ? 'manager' : (preferDay ? 'day' : 'distance');
+  const [mode, setMode] = useState<Mode>(initialMode);
   const router = useRouter();
   const pathname = usePathname();
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);

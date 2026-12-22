@@ -111,15 +111,17 @@ try {
 
   // Matches (FT, with stats)
   const matches = [
-    { id:'70000000-0000-0000-0000-000000000001', ext:'mx1', home:'Real Madrid', away:'Manchester City', hs:2, as:1, ko:'2026-04-06T17:00:00Z' },
-    { id:uid(401), ext:'b831-m2', home:'Arsenal', away:'Liverpool', hs:1, as:1, ko:'2026-04-06T19:00:00Z' },
-    { id:uid(402), ext:'b831-m3', home:'Bayern Munich', away:'Barcelona', hs:3, as:2, ko:'2026-04-05T18:00:00Z' },
+    { id:'70000000-0000-0000-0000-000000000001', ext:'mx1', home:'Real Madrid', away:'Manchester City', hs:2, as:1, ko:'2026-04-06T17:00:00Z', league:'Demo UCL (демо)' },
+    { id:uid(401), ext:'b831-m2', home:'Arsenal', away:'Liverpool', hs:1, as:1, ko:'2026-04-06T19:00:00Z', league:'Demo UCL (демо)' },
+    { id:uid(402), ext:'b831-m3', home:'Bayern Munich', away:'Barcelona', hs:3, as:2, ko:'2026-04-05T18:00:00Z', league:'Demo UCL (демо)' },
+    { id:uid(404), ext:'b831-m4', home:'Inter', away:'Milan', hs:2, as:0, ko:'2026-04-04T18:45:00Z', league:'Demo Serie A (демо)' },
+    { id:uid(405), ext:'b831-m5', home:'Borussia Dortmund', away:'Bayer Leverkusen', hs:1, as:1, ko:'2026-04-03T16:30:00Z', league:'Demo Bundesliga (демо)' },
   ];
   for (const m of matches) {
     await q(`insert into matches (id,provider,external_id,league_code,league_title,home_name,away_name,kickoff_utc,status,minute,home_score,away_score,ht_home_score,ht_away_score,updated_at,corners_home,corners_away,yellow_cards_home,yellow_cards_away,red_cards_home,red_cards_away,possession_home,possession_away,shots_on_target_home,shots_on_target_away)
-      values ($1,'local_demo',$2,'UCL','UEFA Champions League',$3,$4,$5,'FT',90,$6,$7,$8,$9,now(),5,4,2,1,0,0,54,46,6,4)
-      on conflict (id) do update set home_name=excluded.home_name, away_name=excluded.away_name, status='FT', home_score=excluded.home_score, away_score=excluded.away_score, kickoff_utc=excluded.kickoff_utc, updated_at=now()`,
-      [m.id,m.ext,m.home,m.away,m.ko,m.hs,m.as, Math.max(0,m.hs-1), Math.max(0,m.as-1)]);
+      values ($1,'local_demo',$2,'UCL',$10,$3,$4,$5,'FT',90,$6,$7,$8,$9,now(),5,4,2,1,0,0,54,46,6,4)
+      on conflict (id) do update set home_name=excluded.home_name, away_name=excluded.away_name, status='FT', home_score=excluded.home_score, away_score=excluded.away_score, kickoff_utc=excluded.kickoff_utc, league_title=excluded.league_title, updated_at=now()`,
+      [m.id,m.ext,m.home,m.away,m.ko,m.hs,m.as, Math.max(0,m.hs-1), Math.max(0,m.as-1), m.league || 'Demo UCL (демо)']);
   }
 
   // Clubs / national teams (minimal)
@@ -249,8 +251,8 @@ try {
     }
     await q('commit');
     // Link matches to matchday (idempotent) so snapshot loader returns them
-  for (const mid of [id.match1, id.match2, id.match3]) {
-    await q(`insert into matchday_matches(matchday_id,match_id,in_scope) values($1,$2,true) on conflict do nothing`, [id.matchday, mid]);
+  for (const mid of matches.map(m=>m.id)) {
+    await q(`insert into matchday_matches(matchday_id,match_id,in_scope) values($1,$2,true) on conflict do nothing`, [matchdayId, mid]);
   }
   console.log('LINEUP/EVAL SEED OK');
   } catch (e2) {

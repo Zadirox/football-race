@@ -1,5 +1,7 @@
 ﻿'use client';
 
+import { useTrailerVolume } from './useTrailerVolume';
+
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { acquireRewardCinematicAudio, isMuted, setMuted, subscribeMuted } from '../../lib/audio';
 import type { GameUpdate, UpdateMedia } from '../../lib/game/update-release-state';
@@ -162,18 +164,12 @@ function SecretLetter({ cue }: { cue: (sound: ImmersionCue) => void }) {
 
 function TrailerIntro({ onDone }: { onDone: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [needsPlay, setNeedsPlay] = useState(false);
+  useTrailerVolume(videoRef);
+  const [needsPlay, setNeedsPlay] = useState(true);
   const [ended, setEnded] = useState(false);
 
   useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    // Autoplay muted is allowed by browsers; user can unmute via controls.
-    v.muted = true;
-    const p = v.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(() => { setNeedsPlay(true); });
-    }
+    if (videoRef.current) videoRef.current.muted = isMuted();
   }, []);
 
   const finish = useCallback(() => {
@@ -197,6 +193,7 @@ function TrailerIntro({ onDone }: { onDone: () => void }) {
         controls
         playsInline
         preload="metadata"
+        onPlay={() => setNeedsPlay(false)}
         onEnded={() => { setEnded(true); finish(); }}
       />
     </div>
@@ -204,11 +201,7 @@ function TrailerIntro({ onDone }: { onDone: () => void }) {
       {needsPlay && <button type="button" className={styles.primary} onClick={() => {
         const v = videoRef.current;
         if (!v) return;
-        v.muted = false;
-        void v.play().then(() => setNeedsPlay(false)).catch(() => {
-          v.muted = true;
-          void v.play().then(() => setNeedsPlay(false)).catch(() => {});
-        });
+        void v.play().catch(() => setNeedsPlay(true));
       }}>Смотреть трейлер</button>}
       <button type="button" className={styles.secondaryAction} onClick={finish}>{ended ? 'К презентации' : 'Пропустить трейлер'}</button>
       <button type="button" className={styles.secondaryAction} onClick={() => {
@@ -217,11 +210,11 @@ function TrailerIntro({ onDone }: { onDone: () => void }) {
         if (v.requestFullscreen) { void v.requestFullscreen().catch(() => {}); }
       }}>На весь экран</button>
     </div>
-    <p className={styles.trailerHint}>Звук включается в плеере. Если браузер блокирует автозапуск, нажмите «Смотреть трейлер».</p>
+    <p className={styles.trailerHint}>Для запуска нажмите «Смотреть трейлер». Звук регулируется в плеере или на устройстве.</p>
   </div>;
 }
 
-export function UpdatePresentation(props: { update: GameUpdate; onClose: () => void; trailerFromGesture?: boolean }) {
+export function UpdatePresentation(props: { update: GameUpdate; onClose: () => void }) {
   // The actual server-resolved release uses ART-7; the journal keeps its winter presentation.
   return props.update.id === LINE_OF_FIELD_ID
     ? <LineOfFieldPresentation {...props} />

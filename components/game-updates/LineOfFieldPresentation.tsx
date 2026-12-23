@@ -1,5 +1,7 @@
 'use client';
 
+import { useTrailerVolume } from './useTrailerVolume';
+
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { acquireRewardCinematicAudio, isMuted, subscribeMuted } from '@/lib/audio';
@@ -23,8 +25,9 @@ function mediaBusy() {
 function globalMuted() { try { return isMuted(); } catch { return true; } }
 
 /** No background or queued media: the original track only exists while the user is watching. */
-function Trailer({ onDone, autoTry }: { onDone: () => void; autoTry: boolean }) {
+function Trailer({ onDone }: { onDone: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
+  useTrailerVolume(ref);
   const hold = useRef<(() => void) | null>(null);
   const [playing, setPlaying] = useState(false);
   const [notice, setNotice] = useState('');
@@ -46,7 +49,7 @@ function Trailer({ onDone, autoTry }: { onDone: () => void; autoTry: boolean }) 
       setNotice('');
     } catch {
       release();
-      setNotice('Автозапуск недоступен. Нажмите «Смотреть трейлер».');
+      setNotice('Не удалось начать воспроизведение. Нажмите «Смотреть трейлер».');
     }
   }, [failed, release]);
   useEffect(() => {
@@ -64,7 +67,6 @@ function Trailer({ onDone, autoTry }: { onDone: () => void; autoTry: boolean }) 
     const cleanupMute = subscribeMuted(() => { v.muted = globalMuted(); });
     const check = window.setInterval(stopIfBusy, 300);
     document.addEventListener('visibilitychange', stopIfBusy);
-    if (autoTry && navigator.userActivation?.isActive && !matchMedia(reducedQuery).matches) void start();
     return () => {
       window.clearInterval(check);
       document.removeEventListener('visibilitychange', stopIfBusy);
@@ -73,9 +75,7 @@ function Trailer({ onDone, autoTry }: { onDone: () => void; autoTry: boolean }) 
       v.pause();
       release();
     };
-  // Mount / unmount are the media lifecycle. Do not retry autoplay on render.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [pause, release]);
   const complete = () => { pause(); onDone(); };
   const full = () => {
     const v = ref.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
@@ -200,14 +200,13 @@ function Visual({ id, onClose }: { id: keyof typeof LINE_VISUALS; onClose: () =>
     <div className={styles.actions}>{v.links.map(([text, path]) => <Link key={path} href={path} className={styles.action} onClick={onClose}>{text}<span aria-hidden="true">↗</span></Link>)}</div></>;
 }
 
-export function LineOfFieldPresentation({ update, onClose, trailerFromGesture = true }: { update: GameUpdate; onClose: () => void; trailerFromGesture?: boolean }) {
+export function LineOfFieldPresentation({ update, onClose }: { update: GameUpdate; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const featureTitle = useRef<HTMLHeadingElement>(null);
   const editorial = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<'trailer'|'presentation'>('trailer');
-  const [manualTrailer, setManualTrailer] = useState(trailerFromGesture);
   const [id, setId] = useState<LineChapterId>('performance');
   const [focusFeature, setFocusFeature] = useState(false);
   const chapter = LINE_CHAPTERS.find(c => c.id === id) ?? LINE_CHAPTERS[0];
@@ -244,7 +243,7 @@ export function LineOfFieldPresentation({ update, onClose, trailerFromGesture = 
       </div>
     </header>
     <div ref={viewport} className={styles.viewport}>
-      {phase === 'trailer' ? <Trailer autoTry={manualTrailer} onDone={() => setPhase('presentation')} /> : <>
+      {phase === 'trailer' ? <Trailer onDone={() => setPhase('presentation')} /> : <>
         <section className={styles.hero}>
           <picture className={styles.key}><source media="(max-width:720px)" srcSet={ART + '/a-mobile.webp'} /><img src={update.cover.src} alt="" decoding="async" /></picture>
           <div className={`${styles.wrap} ${styles.heroContent}`}>
@@ -253,7 +252,7 @@ export function LineOfFieldPresentation({ update, onClose, trailerFromGesture = 
             <p>Матч не заканчивается<br />финальным свистком.</p>
             <div className={styles.actions}>
               <button type="button" className={`${styles.action} ${styles.primary}`} onClick={() => editorial.current?.scrollIntoView({ block: 'start', behavior: matchMedia(reducedQuery).matches ? 'instant' : 'smooth' })}>Что меняется <span aria-hidden="true">↓</span></button>
-              <button type="button" className={styles.action} onClick={() => { setManualTrailer(true); setPhase('trailer'); }}><span aria-hidden="true">▶</span> Смотреть трейлер</button>
+              <button type="button" className={styles.action} onClick={() => { setPhase('trailer'); }}><span aria-hidden="true">▶</span> Смотреть трейлер</button>
             </div>
           </div>
           <div className={`${styles.wrap} ${styles.heroCaption}`}><span>FootballRace / The next era</span><span>01 / Линия поля</span></div>

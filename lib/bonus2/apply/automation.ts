@@ -84,6 +84,12 @@ function statsFor(slot: Slot, payload: any) {
   if (!st || !Number.isFinite(st.minutesPlayed) || st.minutesPlayed<=0 ||
       !Number.isFinite(st.rating) || st.rating<=0 || !Number.isInteger(st.goals) ||
       !Number.isInteger(st.assists) || st.goals<0 || st.assists<0) return;
+  // The provider supplies integer counters. Never coerce a flag or string to a goal, save or tackle.
+  const counters = ['minutesPlayed','saves','goalsConceded','penaltiesSaved','tacklesWon','interceptions',
+    'clearances','keyPasses','dribblesWon','shotsOnTarget','passesTotal','passesAccurate'];
+  if (counters.some(key => st[key] != null && (!Number.isSafeInteger(st[key]) || st[key]<0)) ||
+      (st.lineupPlayerId!=null && st.lineupPlayerId!==raw.id) ||
+      (st.passesTotal!=null && st.passesAccurate!=null && st.passesAccurate>st.passesTotal)) return;
   return normalizeLineupPlayer(raw,{provider:'sstats_ls',providerMatchId:slot.flash,teamId:slot.team});
 }
 

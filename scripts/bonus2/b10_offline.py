@@ -39,12 +39,25 @@ for b in batch:
     assert b['status']=='candidate' and b['evidence']['ownerApproved'] is False and k not in approved
     assert b['canonical_player_key']==r['canonicalKey'] and b['role_group']==r['position']
     assert (b['provider_player_id'],b['provider_team_id'] or '',b['provider_birth_date'])==(r[p+'Id'],r[p+'Team'],r[p+'DOB'])
+# B11 local approval: expand only from the committed audit, not from a candidate flag.
+with (docs/'B11_IMPORT.csv').open(encoding='utf-8-sig') as f:
+    added=[json.loads(a['after_row']) for a in csv.DictReader(f)]
+assert len(added)==132
+for k,r in pending.items():
+    for p in ('sa','ls'):
+        entry,=[x for x in added if x['internal_player_key']==k and x['provider']=='sstats_'+p]
+        assert entry['status']=='confirmed' and entry['evidence']['ownerApproved'] is True
+        assert entry['canonical_player_key']==r['canonicalKey'] and entry['role_group']==r['position']
+        assert [entry['provider_player_id'],entry['provider_team_id'] or '',entry['provider_birth_date']]==[r[p+'Id'],r[p+'Team'],r[p+'DOB']]
+    approved[k]=[r[key] for key in ('canonicalKey','saId','lsId','saTeam','lsTeam','saDOB')]
+assert len(approved)==646 and len({v[0] for v in approved.values()})==561
 manifest=root/'lib/bonus2/apply/approved-identities.json'
 text='{\n'+',\n'.join('  '+json.dumps(k)+': '+json.dumps(v) for k,v in sorted(approved.items()))+'\n}\n'
 if '--write' in sys.argv:
     manifest.write_bytes(text.encode())
 assert manifest.read_text()==text
-print('690 / 580 / 66 / 3 OK')
+print('690 / 646 / 561 / 3 hold OK')
+if '--identity-only' in sys.argv: sys.exit(0)
 cache=root/'data/bonus2/cache'
 games={}
 for f in cache.glob('*Games_list*'):

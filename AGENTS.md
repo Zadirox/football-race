@@ -1,3 +1,5 @@
+## B11 • [ТЗ и состояние](docs/bonus-2.0/WORKING_STATE_BONUS_2_0.md) • [Итог B11](docs/bonus-2.0/B11_RELEASE.md). Исчерпано 24/24 запросов, новых не делать. Импорт 66 выполнен локально. Production запрещён.
+
 B10 • В этой итерации применять ограничения и чек-лист [B10](docs/bonus-2.0/WORKING_STATE_BONUS_2_0.md). Не включать API, импорт 66 или production. [Приёмка B10 и ограничения выпуска](docs/bonus-2.0/B10_RELEASE.md).
 
 # AGENTS.md — правила работы с проектом

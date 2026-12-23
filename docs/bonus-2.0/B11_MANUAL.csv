@@ -1,0 +1,6 @@
+﻿position,playerId,minutesPlayed,rating,goals,assists,saves,goalsConceded,penaltiesSaved,tacklesWon,interceptions,clearances,keyPasses,dribblesWon,shotsOnTarget,passesTotal,passesAccurate
+GK,xjK7spn1,90,7.6,0,0,6,1,0,0,0,2,0,1,0,26,22
+DEF,OYrb8EBS,90,6.7,0,0,0,1,0,3,4,4,0,0,0,55,44
+MID,W4myUVXR,90,7.7,0,0,0,1,0,0,0,2,7,3,0,51,39
+FWD,6BYm6GqL,45,6.2,0,0,0,1,0,0,0,0,0,0,0,13,11
+MID,8nDLItn7,8,,0,0,0,0,0,0,0,0,1,0,0,6,5

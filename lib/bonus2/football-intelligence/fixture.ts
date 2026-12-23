@@ -105,7 +105,8 @@ function positionIndicators(position: PerformancePosition, entries: PlayerMatchF
   return [...base, ...extra];
 }
 
-function statusFromRow(row: DryRunRow): FormStatus {
+function statusFromRow(row: DryRunRow & {engineMode?: string}): FormStatus {
+  if ((row as any).engineMode === 'shadow') return 'preliminary';
   if (row.status === 'not_participated') return 'not_participated';
   if (row.status === 'resolved' && row.finalizableNow) return 'confirmed';
   if (row.status === 'pending_unknown' || row.status === 'manual_review' || !row.finalizableNow) return 'preliminary';

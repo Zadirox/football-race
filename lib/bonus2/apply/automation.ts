@@ -195,11 +195,44 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean }) {
       const pkg=evaluateSlot(input,stats);
       const ev=pkg.performanceEvaluations[0]!;
       if (!ev.finalizableNow || ev.status!=='resolved' || !ev.participated) { errors.push('pending:'+id); continue; }
-      if (!await observe(sql,check,hash,stats,ev.provenMultiplier)) continue;
+      const stable = await observe(sql,check,hash,stats,ev.provenMultiplier);
       if (mode==='shadow') {
-        await sql.begin(async tx=>{ await finishCheck(tx,check); });
+        // B15.1: store preliminary shadow evaluation for display (no accrual, no score events).
+        // Stability/confirmation remains separate; accruals stay disabled.
+        await sql.begin(async tx=>{
+          const e = {...ev, engineMode:'shadow', awardedPoints:0, topupPoints:0, finalizedAt: stable ? (ev.finalizedAt ?? new Date().toISOString()) : null, manualReviewReason: stable ? null : 'preliminary_observation'};
+          await tx`
+            insert into public.player_performance_evaluations (
+              season_id, match_id, matchday_id, lineup_slot_id, profile_id, card_instance_id, card_rarity, position_group,
+              provider, provider_player_id, provider_match_id, snapshot_id, rule_version, status, participated,
+              base_eligible_proven, max_proven_level, provisional_level, finalizable_now, possible_higher_blocked_by_unknown,
+              blocked_levels, unknown_reasons, matched_criteria, level_evals, source_stats,
+              base_points, proven_multiplier, provisional_multiplier, proven_points, provisional_points, awarded_points, topup_points,
+              engine_mode, manual_review_reason, finalized_at, next_recheck_at, recheck_attempt, evaluation_hash, first_evaluated_at, last_evaluated_at
+            ) values (
+              ${e.seasonId}::uuid, ${e.matchId}::uuid, ${e.matchdayId ?? null}, ${e.lineupSlotId}::uuid, ${e.profileId}::uuid, ${e.cardInstanceId}::uuid, ${e.cardRarity}, ${e.positionGroup},
+              ${e.provider ?? 'sstats'}, ${e.providerPlayerId ?? null}, ${e.providerMatchId ?? null}, ${e.snapshotId ?? null}, ${e.ruleVersion}, ${e.status}, ${e.participated ?? null},
+              ${e.baseEligibleProven}, ${e.maxProvenLevel}, ${e.provisionalLevel}, ${e.finalizableNow}, ${e.possibleHigherBlockedByUnknown},
+              ${tx.json((e.blockedLevels ?? []) as any)}, ${tx.json((e.unknownReasons ?? []) as any)}, ${tx.json((e.matchedCriteria ?? []) as any)}, ${tx.json((e.levelEvals ?? []) as any)}, ${tx.json((e.sourceStats ?? {}) as any)},
+              ${e.basePoints}, ${e.provenMultiplier}, ${e.provisionalMultiplier}, ${e.provenPoints}, ${e.provisionalPoints}, 0, 0,
+              'shadow', ${e.manualReviewReason}, ${e.finalizedAt ?? null}::timestamptz, null, 0, ${e.evaluationHash}, now(), now()
+            )
+            on conflict (lineup_slot_id, match_id, engine_mode) do update set
+              snapshot_id=coalesce(excluded.snapshot_id, player_performance_evaluations.snapshot_id),
+              status=excluded.status, participated=excluded.participated, base_eligible_proven=excluded.base_eligible_proven,
+              max_proven_level=excluded.max_proven_level, provisional_level=excluded.provisional_level, finalizable_now=excluded.finalizable_now,
+              possible_higher_blocked_by_unknown=excluded.possible_higher_blocked_by_unknown, blocked_levels=excluded.blocked_levels,
+              unknown_reasons=excluded.unknown_reasons, matched_criteria=excluded.matched_criteria, level_evals=excluded.level_evals,
+              source_stats=excluded.source_stats, base_points=excluded.base_points, proven_multiplier=excluded.proven_multiplier,
+              provisional_multiplier=excluded.provisional_multiplier, proven_points=excluded.proven_points, provisional_points=excluded.provisional_points,
+              awarded_points=0, topup_points=0, manual_review_reason=excluded.manual_review_reason,
+              evaluation_hash=excluded.evaluation_hash, last_evaluated_at=now(), finalized_at=coalesce(excluded.finalized_at, player_performance_evaluations.finalized_at)
+          `;
+          if (stable) await finishCheck(tx,check);
+        });
         continue;
       }
+      if (!stable) continue;
       const result=await applyBonus2Package(sql,pkg,{databaseUrl,mode,releaseBoundary:boundary,beforeApply:async tx=>{
         await finishCheck(tx,check);
         const current=await eligible(tx,boundary,mode,id);

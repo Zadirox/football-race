@@ -48,10 +48,12 @@ function setsIntersect(a: Set<string>, b: Set<string>): boolean {
   return false;
 }
 
+const KNOWN_NATIONAL_COMPETITION_CODES = new Set(['UNL', 'EC', 'WC', 'FR']);
+
 export function isClubContestMatch(match: Pick<LineupMatchRef, 'leagueCode'>): boolean {
   const code = (match.leagueCode ?? '').toUpperCase();
   if (!code) return false;
-  if (code === 'UNL') return false;
+  if (KNOWN_NATIONAL_COMPETITION_CODES.has(code)) return false;
   return Boolean(CLUB_COMPETITION_BY_LEAGUE_CODE[code]);
 }
 
@@ -90,10 +92,13 @@ export type MatchSide = 'home' | 'away';
 export function getLineupCardMatchSide(card: LineupCardRef, match: LineupMatchRef): MatchSide | null {
   const clubContest = isClubContestMatch(match);
   const cardKind = lineupCardSetKind(card);
+  const code = (match.leagueCode ?? '').toUpperCase();
+  const knownNational = KNOWN_NATIONAL_COMPETITION_CODES.has(code);
 
-  if (clubContest) {
-    // MVP D4.1=A: club cards eligible for club matches by club matching.
-    if (cardKind !== 'club') return null;
+  // Club cards are eligible in known club contests and in non-national contests
+  // when club names actually match (defensive fallback for domestic cups/manual attaches).
+  if (cardKind === 'club') {
+    if (knownNational) return null;
     const cardClub = resolveCardClub(card);
     if (!cardClub) return null;
     const homeClub = resolveMatchClubSide(match, 'home');
@@ -106,7 +111,7 @@ export function getLineupCardMatchSide(card: LineupCardRef, match: LineupMatchRe
   }
 
   // National/other: preserve existing national team matching behavior.
-  if (cardKind === 'club') return null;
+  if (clubContest) return null;
   const home = nationalTeamCandidates([match.homeName]);
   const away = nationalTeamCandidates([match.awayName]);
   const cardTeams = nationalTeamCandidates([

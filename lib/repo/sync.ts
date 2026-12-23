@@ -21,7 +21,7 @@ import { evaluateCoachContractsForMatchday } from '@/lib/repo/coach-contracts';
 import { ingestMatchdayPredictionsAndAccuracy, markTriumphMatchdayIngestJobDone } from '@/lib/repo/triumph-achievements';
 import { ingestNewYearMatchdayExactScores } from '@/lib/repo/new-year-2027';
 import { syncResolvedMatchdayAchievementMetrics } from '@/lib/repo/achievements';
-import { CLUB_COMPETITIONS, CLUB_COMPETITION_BY_LEAGUE_CODE, isClubMatchAllowedForCompetition } from '@/lib/data/club-phase';
+import { CLUB_COMPETITIONS, CLUB_COMPETITION_BY_LEAGUE_CODE, isClubMatchAllowedForCompetition, isWhitelistedClubMatch } from '@/lib/data/club-phase';
 import {
   allMatchesFinal,
   nextMatchdayStatus,
@@ -1552,7 +1552,13 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
             errors.push(`review:${match.provider}:${match.externalId}:${msg}`);
           }
         }
-        continue;
+        // Если матч затрагивает клуб из нашего списка, не блокируем привязку:
+        // это реальный матч отслеживаемого клуба (часто кубковый соперник вне словаря).
+        const allowTrackedUnknownOpponent =
+          identity.reason?.startsWith('unknown_team:') && isWhitelistedClubMatch(match.homeName, match.awayName);
+        if (!allowTrackedUnknownOpponent) {
+          continue;
+        }
       }
 
       // Поиск канонического матча в матчдэе: сначала по canonical_key (DB guard), затем fallback.

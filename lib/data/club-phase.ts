@@ -1,5 +1,5 @@
 export type ClubCompetitionScope = 'all' | 'whitelist_only';
-export type ClubCompetitionKind = 'europe_cup' | 'domestic_league';
+export type ClubCompetitionKind = 'europe_cup' | 'domestic_league' | 'domestic_cup';
 
 export type ClubCompetition = {
   key: string;
@@ -41,6 +41,15 @@ export const CLUB_COMPETITIONS: readonly ClubCompetition[] = [
   { key: 'serie-a', title: 'Серия А', short: 'Серия А', kind: 'domestic_league', sstatsLeagueId: 135, year: 2026, scope: 'whitelist_only', leagueCode: 'SA' },
   { key: 'ligue-1', title: 'Лига 1', short: 'Лига 1', kind: 'domestic_league', sstatsLeagueId: 61, year: 2026, scope: 'whitelist_only', leagueCode: 'FL1' },
   { key: 'super-lig-tr', title: 'Суперлига Турция', short: 'Турция', kind: 'domestic_league', sstatsLeagueId: 203, year: 2026, scope: 'whitelist_only', leagueCode: 'SLTR' },
+
+  // Domestic cups (whitelist_only: только матчи клубов из нашего списка)
+  { key: 'fa-cup', title: 'Кубок Англии', short: 'Кубок Англии', kind: 'domestic_cup', sstatsLeagueId: 45, year: 2026, scope: 'whitelist_only', leagueCode: 'FAC' },
+  { key: 'efl-cup', title: 'Кубок английской лиги', short: 'Кубок лиги', kind: 'domestic_cup', sstatsLeagueId: 48, year: 2026, scope: 'whitelist_only', leagueCode: 'EFL' },
+  { key: 'copa-del-rey', title: 'Кубок Испании', short: 'Кубок Испании', kind: 'domestic_cup', sstatsLeagueId: 143, year: 2026, scope: 'whitelist_only', leagueCode: 'CDR' },
+  { key: 'coppa-italia', title: 'Кубок Италии', short: 'Кубок Италии', kind: 'domestic_cup', sstatsLeagueId: 137, year: 2026, scope: 'whitelist_only', leagueCode: 'CI' },
+  { key: 'dfb-pokal', title: 'Кубок Германии', short: 'Кубок Германии', kind: 'domestic_cup', sstatsLeagueId: 81, year: 2026, scope: 'whitelist_only', leagueCode: 'DFB' },
+  { key: 'coupe-de-france', title: 'Кубок Франции', short: 'Кубок Франции', kind: 'domestic_cup', sstatsLeagueId: 66, year: 2026, scope: 'whitelist_only', leagueCode: 'CDF' },
+  { key: 'turkiye-kupasi', title: 'Кубок Турции', short: 'Кубок Турции', kind: 'domestic_cup', sstatsLeagueId: 206, year: 2026, scope: 'whitelist_only', leagueCode: 'TRC' },
 ] as const;
 
 export const CLUB_WHITELIST: readonly ClubWhitelistEntry[] = [

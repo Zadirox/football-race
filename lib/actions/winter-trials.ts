@@ -17,6 +17,7 @@ import { discoverWinterTrial } from '@/lib/repo/trials/discovery';
 import { readTrialCooldown } from '@/lib/repo/trials/cooldown';
 import { WINTER_TRIAL_IDS } from '@/lib/game/winter-trials';
 import { readWinterTrialProgress } from '@/lib/repo/winter-trial-progress-read';
+import { reconcileWinterTrialProgress } from '@/lib/repo/winter-trial-progress';
 
 const grinchInput = z.object({
   attemptId: z.uuid(),
@@ -349,7 +350,15 @@ export async function playPassengerTrialAction(input: unknown) {
 export async function getMyWinterTrialProgressAction() {
   try {
     const profileId = await requireTrialPlayer();
-    const data = await db().begin((tx) => readWinterTrialProgress(tx, profileId));
+    const data = await db().begin(async (tx) => {
+      const first = await readWinterTrialProgress(tx, profileId);
+      // HOTFIX 047.8: self-heal missed 8/8 Santa reward (047.6 atomic path skipped foundation award).
+      if (first.allCompleted && (first.finalReward.santaGift.status === 'pending' || (!first.finalReward.santaGift.grantedAt && first.finalReward.santaGift.earned))) {
+        await reconcileWinterTrialProgress(tx, profileId);
+        return readWinterTrialProgress(tx, profileId);
+      }
+      return first;
+    });
     return { ok: true as const, data };
   } catch (error) {
     if (isAppError(error)) return error.toJSON();

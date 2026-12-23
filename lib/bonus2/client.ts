@@ -17,6 +17,7 @@ export type ClientOptions = {
   maxRetries?: number;
   timeoutMs?: number;
   fetchImpl?: FetchLike;
+  lane?: 'sync' | 'observe';
 };
 
 function sleep(ms: number) { return new Promise((r) => setTimeout(r, ms)); }
@@ -33,12 +34,14 @@ export class SstatsClient {
   timeoutMs: number;
   fetchImpl: FetchLike;
   private readonly usePersonalKey: boolean;
+  private readonly lane: 'sync' | 'observe';
   private lastAt = 0;
   stats = { requests: 0, cacheHits: 0, retries: 0, rateLimited: 0, errors: 0 };
 
   constructor(opts: ClientOptions) {
     this.baseUrl = opts.baseUrl ?? 'https://api.sstats.net';
     this.usePersonalKey = opts.usePersonalKey === true;
+    this.lane = opts.lane ?? 'sync';
     this.cacheDir = opts.cacheDir;
     this.minIntervalMs = opts.minIntervalMs ?? 1400;
     this.maxRetries = opts.maxRetries ?? 5;
@@ -100,7 +103,7 @@ export class SstatsClient {
     const wait = this.minIntervalMs - (Date.now() - this.lastAt);
     if (wait > 0) await sleep(wait);
     this.lastAt = Date.now();
-    const response = await coordinated(url, headers, this.timeoutMs, this.maxRetries, this.fetchImpl, this.stats, opts.force || opts.cacheTtlMs === 0);
+    const response = await coordinated(url, headers, this.timeoutMs, this.maxRetries, this.fetchImpl, this.stats, opts.force || opts.cacheTtlMs === 0, this.lane);
     if (!response.ok) throw Object.assign(new Error(`SStats HTTP ${response.status}`), { status: response.status });
     const data = await response.json() as T;
     this.writeCache(key, { __cache: { url: url.href, fetchedAt: new Date().toISOString(), status: 200 }, data });

@@ -12,9 +12,9 @@ export function usable(data: any): boolean {
 }
 
 // Database clock only. Lock order is always budget, then flight.
-async function reserve(id: string, owner: string, personal: boolean, timeout: number, refresh: boolean): Promise<Slot> {
+async function reserve(id: string, owner: string, personal: boolean, timeout: number, refresh: boolean, lane: 'sync'|'observe' = 'sync'): Promise<Slot> {
   return db().begin(async sql => {
-    const [budget] = await sql`select rpm, starts, cooldown from public.sstats_budget where singleton for update`;
+    const [budget] = await sql`select rpm, starts, cooldown, daily_limit, observe_reserved from public.sstats_budget where singleton for update`;
     if (!budget) throw new Error('SStats quota unavailable');
     const [clock] = await sql`select floor(extract(epoch from clock_timestamp())*1000)::bigint as ms`;
     const now = Number(clock!.ms);
@@ -35,14 +35,16 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
       return { wait: next - now };
     }
 
-    // Same singleton lock for both providers of traffic, including HTTP retries.
+    // Shared global provider limit with reserved observe slice.
+    const reserveForObserve = Math.max(0, Number(budget.observe_reserved ?? 0));
+    const effectiveLimit = lane === 'observe' ? Number(budget.daily_limit) : Math.max(0, Number(budget.daily_limit) - reserveForObserve);
     const charged = await sql`with windowed as (
         select array(select t from unnest(daily_starts) t where t > ${now - 86400000}) recent
         from public.sstats_budget where singleton
       )
       update public.sstats_budget set daily_starts=array_append(recent,${now}::bigint),
         starts=array_append(array(select t from unnest(starts) t where t > ${now - 60000}), ${now}::bigint)
-      from windowed where singleton and cardinality(recent)<least(10000,daily_limit) returning singleton`;
+      from windowed where singleton and cardinality(recent)<least(10000,${effectiveLimit}::int) returning singleton`;
     if (!charged.length) return { status:429, body:null };
     await sql`delete from public.sstats_flights where expires <= ${now}`;
     await sql`insert into public.sstats_flights(fingerprint,owner,expires)
@@ -58,7 +60,7 @@ function retryDelay(header: string | null, attempt: number) {
 }
 
 export async function coordinated(url: URL, headers: Record<string,string>, timeout: number,
-  retries: number, send: typeof fetch, stats?: Stats, refresh = false) {
+  retries: number, send: typeof fetch, stats?: Stats, refresh = false, lane: 'sync'|'observe' = 'sync') {
   const canonical = new URL(url);
   canonical.searchParams.sort();
   canonical.hash = '';
@@ -67,7 +69,7 @@ export async function coordinated(url: URL, headers: Record<string,string>, time
   const deadline = Date.now() + 90000;
   for (let attempt = 0; ; attempt++) {
     for (;;) {
-      const slot = await reserve(id, owner, !!headers.apikey, timeout, refresh);
+      const slot = await reserve(id, owner, !!headers.apikey, timeout, refresh, lane);
       if ('status' in slot) {
         if (stats && slot.status === 200) stats.cacheHits++;
         return new Response(slot.body, { status: slot.status, headers: { 'x-sstats-cache': 'hit' } });

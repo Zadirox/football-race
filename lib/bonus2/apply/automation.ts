@@ -10,7 +10,7 @@ import { SstatsClient } from '../client';
 import { resolveBonus2FeatureFlags } from '../performance/feature_flags';
 import { normalizeLineupPlayer } from '../performance/normalize';
 import { validateLineupPayload } from '../performance/runtime_validation';
-import { claimCheck, digest, finishCheck, meaningful, observe, versionStats } from './stability';
+import { claimCheck, digest, finishCheck, meaningful, observe, releaseClaim, versionStats } from './stability';
 import { renderRelease, assertRelease, timeLeft } from './release';
 import { applyBonus2Package, assertIsolatedTestDbMarker, assertLocalTestDatabase } from './accrual-apply';
 import { isBonus2UnifiedAccrualEnabled } from './service';
@@ -151,14 +151,15 @@ async function achievements(sql: TransactionSql, profile: string, season: string
 export type Bonus2RunResult = {
   errors: string[]; mode: 'enabled'|'shadow'|'disabled'; observeOnly: boolean;
   eligibleSlots: number; processedMatches: number; httpRequests: number; retries: number;
-  snapshotsStored: number; evaluationsStored: number; skipped: number; budgetStopped: boolean;
+  snapshotsStored: number; evaluationsStored: number; skipped: number;
+  budgetStopped: boolean; budgetExhausted: boolean; stopReason: 'completed'|'max_matches'|'max_external_requests'|'global_budget_exhausted'|'time_budget'|'error';
 };
 
 export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; maxMatches?: number; maxExternalRequests?: number; maxRetries?: number }) {
   const flags=resolveBonus2FeatureFlags();
   const mode = opts?.observeOnly ? 'shadow' : flags.mode;
-  const empty: Bonus2RunResult = { errors:[], mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots:0, processedMatches:0, httpRequests:0, retries:0, snapshotsStored:0, evaluationsStored:0, skipped:0, budgetStopped:false };
-  if (!timeLeft()) return empty;
+  const empty: Bonus2RunResult = { errors:[], mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots:0, processedMatches:0, httpRequests:0, retries:0, snapshotsStored:0, evaluationsStored:0, skipped:0, budgetStopped:false, budgetExhausted:false, stopReason:'completed' };
+  if (!timeLeft()) return { ...empty, stopReason:'time_budget' };
   if (mode==='disabled' || !flags.allowBackgroundJobs || !flags.allowApiRequests ||
       !flags.allowEngineWrites || (!opts?.observeOnly && mode==='enabled' && (!flags.allowAccrualIntegration || !isBonus2UnifiedAccrualEnabled()))) return empty;
   const databaseUrl=serverEnv().databaseUrl ?? '';
@@ -175,10 +176,12 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
   const maxMatches = Math.max(0, opts?.maxMatches ?? Number.POSITIVE_INFINITY);
   const maxExternalRequests = Math.max(0, opts?.maxExternalRequests ?? Number.POSITIVE_INFINITY);
   const maxRetries = Math.max(0, opts?.maxRetries ?? 2);
-  const client=new SstatsClient({baseUrl,usePersonalKey:!baseUrl,cacheDir:join(tmpdir(),'fr-b96',dbName),maxRetries});
+  const client=new SstatsClient({baseUrl,usePersonalKey:!baseUrl,cacheDir:join(tmpdir(),'fr-b96',dbName),maxRetries,lane:opts?.observeOnly?'observe':'sync'});
   const errors:string[]=[];
-  const requests=new Map<string,Promise<unknown>>();
-  let evaluationsStored=0, snapshotsStored=0, skipped=0, budgetStopped=false;
+  const requests=new Map<string,Promise<{data:unknown;httpStatus?:number}>>();
+  const failedMatches=new Set<string>();
+  let evaluationsStored=0, snapshotsStored=0, skipped=0, budgetStopped=false, budgetExhausted=false;
+  let stopReason: Bonus2RunResult['stopReason'] = 'completed';
   await sql.begin(async tx=>{
     if (release) await assertRelease(tx,mode,boundary);
     await linkDirect(tx,boundary);
@@ -188,38 +191,74 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
   for (const s of slots) counts.set(s.lineupSlotId,(counts.get(s.lineupSlotId)??0)+1);
   const seen=new Set<string>();
   const processedMatchIds=new Set<string>();
+
+  const noteError = (kind:string, id:string, e:unknown) => {
+    const msg = e instanceof Error ? e.message : String(e);
+    const status = (e as any)?.status;
+    errors.push(`${kind}:${id}${status?`:http${status}`:''}:${msg.slice(0,180)}`);
+    if (status === 429) budgetExhausted = true;
+  };
+
   for (const slot of slots) {
-    if (!timeLeft()) break;
+    if (!timeLeft()) { stopReason='time_budget'; break; }
+    if (budgetExhausted) { stopReason='global_budget_exhausted'; budgetStopped=true; break; }
     const id=slot.lineupSlotId;
     if (seen.has(id)) continue;
     seen.add(id);
-    if (counts.get(id)!==1) { errors.push('snapshot:'+id); skipped++; continue; }
+    if (counts.get(id)!==1) { errors.push('snapshot:'+id+':ambiguous_slot_mapping'); skipped++; continue; }
+    let check: Awaited<ReturnType<typeof claimCheck>> | undefined;
     try {
       const {identity,key,flash,player,team,side,previous,...input}=slot;
-      const check=await claimCheck(sql,id,mode,digest([identity,key,flash,player,team,side,input]));
-      if (!check) { skipped++; continue; }
+      // Preliminary: store shadow evaluation immediately if missing (no accrual). Does not consume confirmation state.
+      const hasShadowEval = mode==='shadow' ? await sql`select 1 from player_performance_evaluations where lineup_slot_id=${id} and match_id=${slot.matchId} and engine_mode='shadow' limit 1` : [];
+      const needPreliminary = mode==='shadow' && hasShadowEval.length===0;
+
+      // Confirmation: due by stability schedule (6h/24h after check creation).
+      const confirmationCheck = needPreliminary ? null : await claimCheck(sql,id,mode,digest([identity,key,flash,player,team,side,input]));
+      if (!needPreliminary && !confirmationCheck) { skipped++; continue; }
+
+      // Budget guard before creating a new external fetch.
       if (!requests.has(slot.flash)) {
-        if (processedMatchIds.size >= maxMatches || client.stats.requests >= maxExternalRequests) { budgetStopped=true; break; }
-        if (release && !requests.has(slot.flash)) await assertRelease(sql,mode,boundary);
+        if (processedMatchIds.size >= maxMatches) { budgetStopped=true; stopReason='max_matches'; if (confirmationCheck) await releaseClaim(sql,confirmationCheck,'max_matches'); break; }
+        if (client.stats.requests >= maxExternalRequests) { budgetStopped=true; stopReason='max_external_requests'; if (confirmationCheck) await releaseClaim(sql,confirmationCheck,'max_external_requests'); break; }
         processedMatchIds.add(slot.flash);
-        const before = client.stats.requests;
-        requests.set(slot.flash, client.getJson('/Ls/GameLineups',{id:slot.flash},{force:true}).then(r=>{ if(r.fromCache) return null; return r.data; }).catch(e=>{ errors.push('http:'+slot.flash); throw e; }));
-        // if this request pushed us over limit, next matches will stop
-        void before;
+        const p = client.getJson('/Ls/GameLineups',{id:slot.flash},{force:true})
+          .then(r=>({data:r.fromCache ? null : r.data, httpStatus:200 as const}))
+          .catch(e=>{ noteError('http', slot.flash, e); throw e; });
+        requests.set(slot.flash, p);
       }
-      const payload=await requests.get(slot.flash);
-      if (client.stats.requests > maxExternalRequests) { budgetStopped=true; }
+
+      if (failedMatches.has(slot.flash)) { if (confirmationCheck) await releaseClaim(sql,confirmationCheck,'match_fetch_failed'); skipped++; continue; }
+      let payload: unknown;
+      try {
+        payload = (await requests.get(slot.flash)!).data;
+      } catch (e) {
+        failedMatches.add(slot.flash);
+        if (confirmationCheck) await releaseClaim(sql,confirmationCheck,'http_error');
+        skipped++;
+        if (budgetExhausted) { stopReason='global_budget_exhausted'; budgetStopped=true; break; }
+        continue;
+      }
+      if (budgetExhausted) { stopReason='global_budget_exhausted'; budgetStopped=true; }
+      if (client.stats.requests > maxExternalRequests) { budgetStopped=true; if (stopReason==='completed') stopReason='max_external_requests'; }
+
       const stats=statsFor(slot,payload);
-      if (!stats) { errors.push('stats:'+id); skipped++; continue; }
+      if (!stats) { errors.push('stats:'+id+':no_matching_player_stats'); if (confirmationCheck) await releaseClaim(sql,confirmationCheck,'no_stats'); skipped++; continue; }
       const hash=meaningful(stats,input.positionGroup);
-      if (!hash) { errors.push('stats:'+id); skipped++; continue; }
+      if (!hash) { errors.push('stats:'+id+':incomplete_stats'); if (confirmationCheck) await releaseClaim(sql,confirmationCheck,'incomplete_stats'); skipped++; continue; }
       const pkg=evaluateSlot(input,stats);
       const ev=pkg.performanceEvaluations[0]!;
-      if (!ev.finalizableNow || ev.status!=='resolved' || !ev.participated) { errors.push('pending:'+id); skipped++; continue; }
-      const stable = await observe(sql,check,hash,stats,ev.provenMultiplier);
+      if (!ev.finalizableNow || ev.status!=='resolved' || !ev.participated) {
+        errors.push('pending:'+id+':evaluation_not_finalizable');
+        if (confirmationCheck) await releaseClaim(sql,confirmationCheck,'not_finalizable');
+        skipped++; continue;
+      }
+
+      // Confirmation observation (only when check was due).
+      const stable = confirmationCheck ? await observe(sql,confirmationCheck,hash,stats,ev.provenMultiplier) : false;
+
       if (mode==='shadow') {
-        // B15.1: store preliminary shadow evaluation for display (no accrual, no score events).
-        // Stability/confirmation remains separate; accruals stay disabled.
+        // B15.1/B15.3: store preliminary/observed shadow evaluation for display (no accrual, no score events).
         await sql.begin(async tx=>{
           const e = {...ev, engineMode:'shadow', awardedPoints:0, topupPoints:0, finalizedAt: stable ? (ev.finalizedAt ?? new Date().toISOString()) : null, manualReviewReason: stable ? null : 'preliminary_observation'};
           await tx`
@@ -249,18 +288,18 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
               awarded_points=0, topup_points=0, manual_review_reason=excluded.manual_review_reason,
               evaluation_hash=excluded.evaluation_hash, last_evaluated_at=now(), finalized_at=coalesce(excluded.finalized_at, player_performance_evaluations.finalized_at)
           `;
-          if (stable) await finishCheck(tx,check);
+          if (stable && confirmationCheck) await finishCheck(tx,confirmationCheck);
         });
         evaluationsStored++;
         continue;
       }
       if (!stable) { skipped++; continue; }
       const result=await applyBonus2Package(sql,pkg,{databaseUrl,mode,releaseBoundary:boundary,beforeApply:async tx=>{
-        await finishCheck(tx,check);
+        if (confirmationCheck) await finishCheck(tx,confirmationCheck);
         const current=await eligible(tx,boundary,mode,id);
         if (current.length!==1 || JSON.stringify(current[0])!==JSON.stringify(slot) || !isBonus2UnifiedAccrualEnabled())
           throw new Error('Slot changed');
-        ev.snapshotId=await versionStats(tx,check,stats);
+        ev.snapshotId=await versionStats(tx,confirmationCheck!,stats);
         snapshotsStored++;
       },onEvaluation:tx=>achievements(tx,slot.profileId,slot.seasonId,boundary),onFirstAward:async tx=>{
         if (!serverEnv().achievementsEnabled) return;
@@ -271,9 +310,13 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
             where r.lineup_slot_id=l.id and r.awarded) limit 1`;
         if (!missing) await recordAchievementProgressInTransaction(tx,{...scope,metric:'max_lineup_bonus_received',value:1});
       }});
-      if (result.warnings.length) errors.push('review:'+id);
+      if (result.warnings.length) errors.push('review:'+id+':'+result.warnings.join('|').slice(0,160));
       evaluationsStored++;
-    } catch { errors.push('apply:'+id); skipped++; }
+    } catch (e) {
+      noteError('apply', id, e);
+      if (check) await releaseClaim(sql, check, 'apply_error').catch(()=>{});
+      skipped++;
+    }
   }
-  return { errors, mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots: slots.length, processedMatches: processedMatchIds.size, httpRequests: client.stats.requests, retries: client.stats.retries, snapshotsStored, evaluationsStored, skipped, budgetStopped };
+  return { errors, mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots: slots.length, processedMatches: processedMatchIds.size, httpRequests: client.stats.requests, retries: client.stats.retries, snapshotsStored, evaluationsStored, skipped, budgetStopped, budgetExhausted, stopReason };
 }

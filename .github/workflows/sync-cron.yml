@@ -4,9 +4,17 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'all | sync | observe'
+        required: false
+        default: 'all'
+        type: choice
+        options: [all, sync, observe]
 
 jobs:
   sync:
+    if: github.event_name == 'schedule' || inputs.mode == 'all' || inputs.mode == 'sync'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -49,7 +57,7 @@ jobs:
         run: npx tsx scripts/cron-sync.ts triumph-maintenance
 
   bonus2:
-    if: github.ref == 'refs/heads/frontend-finish' && vars.BONUS2_CRON_ENABLED == 'true'
+    if: (github.event_name == 'schedule' || inputs.mode == 'all') && github.ref == 'refs/heads/frontend-finish' && vars.BONUS2_CRON_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 7
     concurrency:
@@ -80,7 +88,7 @@ jobs:
           exit 1
 
   bonus2-observe:
-    if: github.ref == 'refs/heads/frontend-finish' && vars.BONUS2_OBSERVE_ENABLED == 'true'
+    if: (github.event_name == 'schedule' || inputs.mode == 'all' || inputs.mode == 'observe') && github.ref == 'refs/heads/frontend-finish' && vars.BONUS2_OBSERVE_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 7
     concurrency:

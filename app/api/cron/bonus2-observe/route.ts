@@ -58,8 +58,19 @@ export async function POST(request: Request) {
       maxExternalRequests: Number.isFinite(maxExternalRequests as number) ? (maxExternalRequests as number) : undefined,
       maxRetries: Number.isFinite(maxRetries) ? maxRetries : 1,
     });
-    const pending = result === null ? null : ((result as any).errors?.length || (result as any).budgetStopped ? 1 : 0);
-    return Response.json({ ok: true, pending, observeOnly: true, result }, { status: pending === null ? 202 : 200, headers: { 'cache-control': 'no-store' } });
+    if (result === null) {
+      return Response.json({ ok: true, status: 'locked', pending: null, observeOnly: true }, { status: 202, headers: { 'cache-control': 'no-store' } });
+    }
+    const r: any = result;
+    const hasErrors = Array.isArray(r.errors) && r.errors.length > 0;
+    const status = r.budgetExhausted ? 'budget_exhausted'
+      : (r.budgetStopped && hasErrors) ? 'budget_stopped_with_errors'
+      : r.budgetStopped ? 'partial_batch_limit'
+      : hasErrors ? 'failed'
+      : (r.processedMatches === 0 && r.evaluationsStored === 0 && r.skipped === 0 ? 'skipped' : 'success');
+    const ok = status === 'success' || status === 'skipped' || status === 'partial_batch_limit';
+    const httpStatus = ok ? 200 : (status === 'budget_exhausted' || status === 'budget_stopped_with_errors' ? 409 : 500);
+    return Response.json({ ok, status, pending: ok ? 0 : 1, observeOnly: true, result }, { status: httpStatus, headers: { 'cache-control': 'no-store' } });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     return Response.json({ ok: false, reason: 'exception', error: msg.slice(0, 200) }, { status: 503, headers: { 'cache-control': 'no-store' } });

@@ -27,8 +27,9 @@ export function meaningful(stats:NormalizedPlayerMatchStats, position:Performanc
 export async function claimCheck(sql:Db,id:string,mode:Mode,context:string) {
   const {first,second}=intervals();
   return sql.begin(async tx=>{
+    // First confirmation is due at +first minutes (default 6h). Preliminary analytics is stored separately.
     await tx`insert into bonus2_checks(slot_id,mode,context_key,next_at,second_at)
-      values(${id},${mode},${context},now(),now()+${second}*interval '1 minute')
+      values(${id},${mode},${context},now()+${first}*interval '1 minute',now()+${second}*interval '1 minute')
       on conflict do nothing`;
     const [row]=await tx`select *,clock_timestamp() as stamp from bonus2_checks
       where slot_id=${id} and mode=${mode} and next_at<=now() for update skip locked`;
@@ -51,6 +52,11 @@ export async function claimCheck(sql:Db,id:string,mode:Mode,context:string) {
   });
 }
 type Claim=NonNullable<Awaited<ReturnType<typeof claimCheck>>>;
+
+export async function releaseClaim(sql:Db,check:Claim,reason:string) {
+  await sql`update public.bonus2_checks set claim=null, reason=${reason}
+    where slot_id=${check.id} and mode=${check.mode} and claim=${check.token}`;
+}
 
 export async function observe(sql:Db,check:Claim,hash:string,stats:NormalizedPlayerMatchStats,multiplier:number) {
   const {id,token,mode,phase}=check;

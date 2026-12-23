@@ -50,8 +50,16 @@ export async function POST(request: Request) {
     if (!releaseOk || !flags.allowEngineWrites || !flags.allowApiRequests || !env.sstatsApiKey) {
       return Response.json({ ok: false, reason: 'guard_blocked', guards, diag: safeDiag() }, { status: 503, headers: { 'cache-control': 'no-store' } });
     }
-    const pending = await runBonusObservationQueue(db());
-    return Response.json({ ok: true, pending, observeOnly: true }, { status: pending === null ? 202 : 200, headers: { 'cache-control': 'no-store' } });
+    const maxMatches = process.env.BONUS2_OBSERVE_MAX_MATCHES ? Number(process.env.BONUS2_OBSERVE_MAX_MATCHES) : undefined;
+    const maxExternalRequests = process.env.BONUS2_OBSERVE_MAX_EXTERNAL_REQUESTS ? Number(process.env.BONUS2_OBSERVE_MAX_EXTERNAL_REQUESTS) : undefined;
+    const maxRetries = process.env.BONUS2_OBSERVE_MAX_RETRIES ? Number(process.env.BONUS2_OBSERVE_MAX_RETRIES) : 1;
+    const result = await runBonusObservationQueue(db(), {
+      maxMatches: Number.isFinite(maxMatches as number) ? (maxMatches as number) : undefined,
+      maxExternalRequests: Number.isFinite(maxExternalRequests as number) ? (maxExternalRequests as number) : undefined,
+      maxRetries: Number.isFinite(maxRetries) ? maxRetries : 1,
+    });
+    const pending = result === null ? null : ((result as any).errors?.length || (result as any).budgetStopped ? 1 : 0);
+    return Response.json({ ok: true, pending, observeOnly: true, result }, { status: pending === null ? 202 : 200, headers: { 'cache-control': 'no-store' } });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     return Response.json({ ok: false, reason: 'exception', error: msg.slice(0, 200) }, { status: 503, headers: { 'cache-control': 'no-store' } });

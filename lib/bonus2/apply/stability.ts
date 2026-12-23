@@ -28,7 +28,7 @@ export async function claimCheck(sql:Db,id:string,mode:Mode,context:string) {
   const {first,second}=intervals();
   return sql.begin(async tx=>{
     await tx`insert into bonus2_checks(slot_id,mode,context_key,next_at,second_at)
-      values(${id},${mode},${context},now()+${first}*interval '1 minute',now()+${second}*interval '1 minute')
+      values(${id},${mode},${context},now(),now()+${second}*interval '1 minute')
       on conflict do nothing`;
     const [row]=await tx`select *,clock_timestamp() as stamp from bonus2_checks
       where slot_id=${id} and mode=${mode} and next_at<=now() for update skip locked`;

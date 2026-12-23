@@ -4,8 +4,8 @@ import { runDailyBonus } from './daily';
 import { runFinishedCardBonuses } from './automation';
 import { runnerContext } from './release';
 
-// Один запуск = один владелец блокировки. Не удерживает HTTP соединение.
-export async function withRunner(sql:Db, task:()=>Promise<number>) {
+// One runner = one DB lease. No HTTP work is held under the lease.
+export async function withRunner<T>(sql:Db, task:()=>Promise<T>): Promise<T | null> {
   const owner=randomUUID();
   const [lease]=await sql`update public.bonus2_runner set owner=${owner},
     expires_at=clock_timestamp()+interval '4 minutes',last_status='running'
@@ -13,9 +13,10 @@ export async function withRunner(sql:Db, task:()=>Promise<number>) {
   if (!lease) return null;
   let status='failed';
   try {
-    const count=await runnerContext.run({owner,deadline:Date.now()+65000},task);
-    status=count?'pending':'ok';
-    return count;
+    const result=await runnerContext.run({owner,deadline:Date.now()+65000},task);
+    const hasPending = typeof result === 'number' ? result > 0 : !!(result as any)?.errors?.length || !!(result as any)?.budgetStopped;
+    status=hasPending?'pending':'ok';
+    return result;
   } finally {
     await sql`update public.bonus2_runner set owner=null,expires_at='-infinity',
       last_status=${status},last_finished=now() where singleton and owner=${owner}`;
@@ -26,16 +27,16 @@ export function runBonusQueue(sql:Db) {
   return withRunner(sql,async()=>{
     await runDailyBonus('open');
     await runDailyBonus('settle');
-    const errors=await runFinishedCardBonuses();
-    if (errors.some(e=>e.startsWith('apply:'))) throw new Error('Обработка бонусов не завершена');
+    const result=await runFinishedCardBonuses();
+    const errors = (result as any).errors ?? [];
+    if (errors.some((e:string)=>e.startsWith('apply:'))) throw new Error('Bonus 2.0 apply failed for a slot');
     return errors.length;
   });
 }
 
-// B15: отдельный контур наблюдения стабильности SStats (без начислений).
-export function runBonusObservationQueue(sql:Db) {
+// B15: separate shadow observation contour (no accruals).
+export async function runBonusObservationQueue(sql:Db, opts?: { maxMatches?: number; maxExternalRequests?: number; maxRetries?: number }) {
   return withRunner(sql,async()=>{
-    const errors=await runFinishedCardBonuses({observeOnly:true});
-    return errors.length;
+    return runFinishedCardBonuses({observeOnly:true, ...opts});
   });
 }

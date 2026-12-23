@@ -2143,7 +2143,8 @@ export async function advanceMatchdays(now = new Date()): Promise<AdvanceReport>
     } catch { report.errors.push('bonus2: компенсации не завершены'); }
     try {
       const { runFinishedCardBonuses } = await import('../bonus2/apply/automation');
-      report.errors.push(...await runFinishedCardBonuses());
+      const b2 = await runFinishedCardBonuses();
+      report.errors.push(...(b2.errors ?? []));
     } catch {
       report.errors.push('bonus2: автоматическая обработка не завершена');
     }

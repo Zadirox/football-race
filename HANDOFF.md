@@ -1,3 +1,14 @@
+﻿## HOTFIX 047.7 — Lineup eligibility for domestic cup club matches (2026-12-23)
+
+- База: origin/frontend-finish @ 6e0cff62 (release 047.6). Ветка: hotfix/0477-lineup-eligibility. Worktree: E:\topprojects\football\tmp\worktrees\hotfix-0477-lineup-eligibility.
+- Баг: матч Кубка Турции «Галатасарай — Muş Sport Klübü» (23.12, 20:30 МСК) виден в прогнозах, но отсутствует в составах у владельца клубной карточки Галатасарая.
+- Первопричина: на production HEAD внутренние кубки (включая TRC) не входят в известные клубные соревнования для допуска составов; canLineupCardPlayMatch отвергает клубную карточку, а pp/(game)/lineups/page.tsx скрывает матч при отсутствии допустимых карточек. Дополнительно закрыт риск для матчей с неизвестным не-национальным кодом (ручная привязка/нестандартный код): клубная карточка допускается только при реальном совпадении клуба.
+- Фикс (компактный, системный): добавлены domestic cups в lib/data/club-phase.ts (FAC/EFL/CDR/CI/DFB/CDF/TRC); защитный club-name fallback для ненародных матчей в lib/game/lineup-eligibility.ts; безопасный допуск unknown opponent для tracked-club match в lib/repo/sync.ts; целевой тест 	ests/unit/lineup-eligibility.test.ts.
+- Проверки: vitest target 8/8 PASS; targeted regression 3 files/12 tests PASS; 	sc --noEmit PASS; 
+pm run build PASS. Prod SQL не проверялся (нет доступа). Push/deploy НЕ выполнялись.
+- Перенос в B12: обязательно cherry-pick/перенести этот hotfix в Competitive Balance 2.0 checkpoint B12 до релиза B12, иначе регресс вернётся.
+- Следующий шаг (после разрешения владельца): push ветки в GitHub, ручной deploy Render, smoke на матче Кубка Турции + проверка что прогнозы/начисления не изменились.
+
 ## HOTFIX 047.3 (FINAL RELEASE GO)
 
 - База: `origin/frontend-finish` @ `2959e5d`. Ветка: `hotfix/047.3-match-prediction-sync`.
@@ -164,3 +175,4 @@
 ## F4.3.1
 Точка применения — точная F4.3, SHA-256 исходного ZIP указан в [журнале](docs/f431/ITERATION_LOG.md). Работать только на изолированной копии с синтетическими аккаунтами. Не разворачивать на production.
 Для OpenCode в архиве: единый патч с двусторонней сверкой SHA-256, инструкция Windows-приёмки, SQL-диагностика видимости журнала и доказательства. Сохранены неизменные SQL-правила выдачи, календарь и одобренное управление Склада.
+

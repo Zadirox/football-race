@@ -346,3 +346,16 @@ px vitest run tests/unit --reporter=verbose PASS (102 files, 686 tests). WINTER_
 - Post-run read-only аудит (BEGIN READ ONLY): новых cross-match повреждений вопросов (prompt/options команды не соответствуют матчу) не найдено; 3 исторических кейса на месте без изменений (те же question_id/ответы/correct_option); live-матчи 2026-12-20 (Сельта-Атлетико, Арсенал-МЮ, Riviera-Монако, Аталанта-Наполи, Ланс-Reipertswiller, Atalanta BC U23-Dolomiti Bellunesi) имеют согласованные prompt/options/match names.
 - Обнаружен P0 в e843362: `sql.begin is not a function` на reserved connection postgres.js 3.4.9. Локально исправлено (xact lock внутри tx). Требуется redeploy.
 - Не проверено: live браузер на prod UI, Render service URL/health (URL не найден в репо/env), реальный GitHub Actions URL нового Render (в workflow URL не используется — cron запускает scripts напрямую).
+
+## HOTFIX 047.7 (2026-12-23)
+- Worktree/ветка: E:\topprojects\football\tmp\worktrees\hotfix-0477-lineup-eligibility, hotfix/0477-lineup-eligibility, base 6e0cff62 (origin/frontend-finish).
+- Кодовые доказательства причины: pp/(game)/lineups/page.tsx фильтрует матчи по canLineupCardPlayMatch; lib/game/lineup-eligibility.ts возвращал null для клубных карточек на нераспознанном клубном кубке; lib/data/club-phase.ts на production HEAD не содержит TRC/внутренних кубков.
+- Изменения: lib/data/club-phase.ts, lib/game/lineup-eligibility.ts, lib/repo/sync.ts, 	ests/unit/lineup-eligibility.test.ts, docs/WORKING_STATE.md, docs/BUG_REGISTER.md, docs/DECISION_LOG.md, docs/EVIDENCE_INDEX.md, HANDOFF.md.
+- RED: 	ests/unit/lineup-eligibility.test.ts — 4 failed / 4 passed (TRC не клубный контест, карточка Галатасарая не допущена, FAC не распознан, unknown-cup fallback отсутствует). Лог: E:\topprojects\football\tmp\hotfix-0477-red.txt.
+- GREEN: 	ests/unit/lineup-eligibility.test.ts — 8/8 PASS. Лог: E:\topprojects\football\tmp\hotfix-0477-green.txt.
+- Targeted regression: lineup-rules.test.ts + lineups-autosave.test.ts + lineup-eligibility.test.ts — 3 files / 12 tests PASS. Лог: E:\topprojects\football\tmp\hotfix-0477-targeted.txt.
+- Typecheck: 
+px tsc --noEmit --pretty false — PASS. Лог: E:\topprojects\football\tmp\hotfix-0477-tsc.txt.
+- Build: 
+pm run build — PASS (Next 15.5.9). Лог: E:\topprojects\football\tmp\hotfix-0477-build.txt.
+- Не выполнялось: push/deploy, SQL-аудит prod, полная регрессия (по ограничению задачи).

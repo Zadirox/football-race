@@ -6,6 +6,7 @@
  * (рекомендация sstats), но без него запросы тоже могут работать.
  */
 
+import { coordinated } from '../bonus2/sstatsCoordinator';
 import { AppError } from '@/lib/errors';
 import { teamNameRu } from './team-names';
 import { EMPTY_MATCH_STATS, type MatchStats, type NormalizedMatch } from './normalize';
@@ -198,9 +199,7 @@ export async function fetchSstatsFixtures(input: {
   url.searchParams.set('From', input.from);
   url.searchParams.set('To', toSstatsToParam(input.to));
   url.searchParams.set('TimeZone', '3');
-  if (input.apiKey) url.searchParams.set('apikey', input.apiKey);
 
-  const doFetch = input.fetchImpl ?? fetch;
   const startedAt = Date.now();
 
   const headers: Record<string, string> = { accept: 'application/json' };
@@ -211,11 +210,7 @@ export async function fetchSstatsFixtures(input: {
 
   let response: Response;
   try {
-    response = await doFetch(url, {
-      headers,
-      cache: 'no-store',
-      signal: AbortSignal.timeout(Math.max(1000, input.timeoutMs ?? TIMEOUT_MS)),
-    });
+    response = await coordinated(url, headers, Math.max(1000, input.timeoutMs ?? TIMEOUT_MS), 2, input.fetchImpl ?? fetch);
   } catch (error) {
     throw new AppError('SYNC_PROVIDER_DOWN', `Получение матчей не отвечает: ${(error as Error).message}`);
   }
@@ -416,8 +411,6 @@ export async function fetchSstatsGameDetail(input: {
   timeoutMs?: number;
 }): Promise<{ stats: MatchStats; core: Pick<NormalizedMatch, 'status' | 'minute' | 'homeScore' | 'awayScore' | 'htHomeScore' | 'htAwayScore'> | null; requestsUsed: number }> {
   const url = new URL(`${BASE_URL}/games/${encodeURIComponent(String(input.id))}`);
-  if (input.apiKey) url.searchParams.set('apikey', input.apiKey);
-  const doFetch = input.fetchImpl ?? fetch;
   const headers: Record<string, string> = { accept: 'application/json' };
   if (input.apiKey) {
     headers['Authorization'] = `ApiKey ${input.apiKey}`;
@@ -425,11 +418,7 @@ export async function fetchSstatsGameDetail(input: {
   }
 
   const timeoutMs = Math.max(1_000, input.timeoutMs ?? TIMEOUT_MS);
-  const response = await doFetch(url, {
-    headers,
-    cache: 'no-store',
-    signal: AbortSignal.timeout(timeoutMs),
-  });
+  const response = await coordinated(url, headers, timeoutMs, 2, input.fetchImpl ?? fetch);
   if (!response.ok) {
     throw new AppError('SYNC_PROVIDER_DOWN', `Детали матча недоступны: ${response.status}`);
   }

@@ -1,29 +1,16 @@
 ﻿import fs from 'fs';
 import path from 'path';
 
-const BASE='https://api.sstats.net';
 const CACHE_DIR=path.resolve('data/bonus2/cache');
 const OUT_DIR=path.resolve('data/bonus2/out');
 fs.mkdirSync(CACHE_DIR,{recursive:true}); fs.mkdirSync(OUT_DIR,{recursive:true});
-const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
-const jitter=(ms)=>Math.round(ms*(0.7+Math.random()*0.6));
-let lastAt=0; const stats={requests:0,cacheHits:0,retries:0,rateLimited:0,errors:0};
-function safeName(s){ return s.replace(/https?:\/\//g,'').replace(/[^a-zA-Z0-9._=+-]+/g,'_').slice(0,180); }
-function cachePath(key){ return path.join(CACHE_DIR, safeName(key)+'.json'); }
-function readCache(key){ const p=cachePath(key); if(!fs.existsSync(p)) return null; try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return null;} }
-function writeCache(key,val){ fs.writeFileSync(cachePath(key), JSON.stringify(val,null,2)); }
-async function apiGet(pathname, params={}, opts={}){
-  const url=new URL(BASE+pathname);
-  for(const [k,v] of Object.entries(params)){ if(v===undefined||v===null||v==='') continue; url.searchParams.set(k,String(v)); }
-  const key=opts.cacheKey??url.toString();
-  if(!opts.force){ const cached=readCache(key); if(cached && cached.__cache?.status===200){ const age=Date.now()-new Date(cached.__cache.fetchedAt).getTime(); const ttl=opts.cacheTtlMs??7*24*3600*1000; if(age>=0&&age<=ttl){ stats.cacheHits++; return {data:cached.data,status:200,fromCache:true,url:url.toString()}; } } }
-  let attempt=0; while(true){ attempt++; const wait=(opts.minIntervalMs??1500)-(Date.now()-lastAt); if(wait>0) await sleep(wait); lastAt=Date.now(); stats.requests++; let res,text; try{ res=await fetch(url,{headers:{accept:'application/json'},signal:AbortSignal.timeout(opts.timeoutMs??20000)}); text=await res.text(); } catch(err){ stats.errors++; if(attempt<=(opts.maxRetries??5)){ stats.retries++; await sleep(jitter(Math.min(30000,1000*2**(attempt-1)))); continue;} throw err; }
-    if(res.status===429 || (res.status>=500&&res.status<=599)){ if(res.status===429) stats.rateLimited++; stats.errors++; if(attempt<=(opts.maxRetries??5)){ stats.retries++; const ra=res.headers.get('retry-after'); const raMs=ra?(/^\d+$/.test(ra)?Number(ra)*1000:(Date.parse(ra)-Date.now())):NaN; const backoff=Number.isFinite(raMs)&&raMs>0?raMs:Math.min(60000,1000*2**(attempt-1)); console.warn('retry',res.status,attempt,backoff); await sleep(jitter(backoff)); continue; } }
-    let data=null; try{data=text?JSON.parse(text):null;}catch{data={__raw:text};}
-    const payload={__cache:{url:url.toString(),fetchedAt:new Date().toISOString(),status:res.status},data};
-    if(res.status===200) writeCache(key,payload);
-    if(!res.ok){ const e=new Error(`HTTP ${res.status} ${url}`); e.status=res.status; e.body=data; throw e; }
-    return {data,status:res.status,fromCache:false,url:url.toString()}; }
+import { tsImport } from 'tsx/esm/api';
+const moduleClient = await tsImport('../../lib/bonus2/client.ts', import.meta.url);
+const { SstatsClient } = moduleClient.default ?? moduleClient;
+const client = new SstatsClient({ cacheDir: CACHE_DIR, minIntervalMs: 1500 });
+const stats = client.stats;
+function apiGet(pathname, params = {}, opts = {}) {
+  return client.getJson(pathname, params, { cacheTtlMs: 7*24*3600*1000, ...opts });
 }
 
 const LEAGUES = [

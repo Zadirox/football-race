@@ -1,3 +1,8 @@
+import { vi } from 'vitest';
+vi.mock('@/lib/bonus2/sstatsCoordinator', () => ({
+  coordinated: (url: URL, headers: HeadersInit, _timeout: number, _retries: number, send: typeof fetch) =>
+    send(url, {headers}),
+}));
 import { describe, expect, it } from 'vitest';
 import {
   extractSstatsMatchStats,
@@ -190,6 +195,7 @@ describe('fetchSstatsUnlFixtures', () => {
     expect(url.searchParams.get('From')).toBe('2026-11-12');
     expect(url.searchParams.get('To')).toBe('2026-11-18'); // date-only To эксклюзивно в API
     expect(url.searchParams.get('TimeZone')).toBe('3');
-    expect(url.searchParams.get('apikey')).toBe('k123');
+    expect(url.searchParams.has('apikey')).toBe(false);
+    expect(new Headers(calls[0]![1]?.headers).get('apikey')).toBe('k123');
   });
 });

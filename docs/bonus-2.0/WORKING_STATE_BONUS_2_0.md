@@ -1,3 +1,7 @@
+## Текущая итерация B9.5 • ТЗ в чате SSTATS RELIABILITY
+audit_bonus_2_0_b9 • integration/bonus-2.0-b9 • 23072ef3c4767703cc773917edb052f67bc2c0c4
+1–3 реализовано и проверено локально. Общая квота, аренда и 429 в lib/bonus2/sstatsCoordinator.ts, клиент, синхронизация и четыре скрипта. 4 PostgreSQL 18 + HTTP 12/12, unit 8/8, целевой tsc. 5 БД остановлена, см. HANDOFF_BONUS_2_0.md. Только локально, 0 ₽, без Redis, внешних API, игровых изменений, production, push, deploy и общей регрессии. O-B2-004 открыт.
+
 ## B9.4 • ТЗ в чате IDENTITY RESOLUTION
 audit_bonus_2_0_b9, integration/bonus-2.0-b9, база ee9c69c. 1–4 аудит 690 завершён, 5 проба 146 и откат проверены, 6–9 остаток 66 локально и 43 внешних. Без API и production. Далее рассмотрение владельцем по HANDOFF_BONUS_2_0.md.
 

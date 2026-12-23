@@ -1,5 +1,5 @@
 import { DICE_SIDES } from '@/lib/game/dice';
-import type { Sql } from 'postgres';
+import type { Sql, TransactionSql } from 'postgres';
 import { computeCompensatedPoints, type PointsSourceKind } from '@/lib/bonus2/catchup/points';
 import { computeDistanceCatchupAward, type DistanceAnchor } from '@/lib/bonus2/catchup/distance';
 
@@ -223,7 +223,8 @@ async function resolveCompensationMultiplierFromSnapshot(tx: any, p: PointsCompI
   return { snapshotId: String(snapRow.id), multiplier: snapMultiplier, gameDate: snapGameDate };
 }
 
-export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mode: ApplyMode; databaseUrl: string; actor?: string; dryRun?: boolean; beforeApply?: (tx: import("postgres").TransactionSql) => Promise<void> }): Promise<ApplyResult> {
+export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mode: ApplyMode; databaseUrl: string; actor?: string; dryRun?: boolean; beforeApply?: (tx: TransactionSql) => Promise<void>;
+  onFirstAward?: (tx: TransactionSql) => Promise<void> }): Promise<ApplyResult> {
   const db = assertLocalTestDatabase(opts.databaseUrl);
   if (opts.mode !== 'enabled' && opts.mode !== 'shadow') throw new Error('invalid mode');
   if (opts.mode === 'enabled' && opts.dryRun) throw new Error('dryRun incompatible with enabled mode');
@@ -589,12 +590,15 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
         where a.profile_id=${e.profileId} and a.season_id=${e.seasonId} and a.engine_mode='enabled'
           and a.status='awarded' and a.source_kind='card_bonus' and a.source_event_key=${'card_bonus:' + e.lineupSlotId}`;
       if (!award) throw new Error('Нет согласованной проводки');
+      const priorAward = opts.onFirstAward && (await tx`select 1 from lineup_card_results
+        where lineup_slot_id=${e.lineupSlotId} and awarded`).length > 0;
       const [result] = await tx`
         insert into lineup_card_results (lineup_slot_id,profile_id,match_id,card_instance_id,rarity,points,awarded,method,awarded_at)
         values (${e.lineupSlotId},${e.profileId},${e.matchId},${e.cardInstanceId},${e.cardRarity},${award.total_points},true,'auto',now())
         on conflict (lineup_slot_id) do update set points=excluded.points, awarded=true, awarded_at=now()
         where lineup_card_results.points < excluded.points returning id`;
       if (!result) continue;
+      if (!priorAward) await opts.onFirstAward?.(tx);
       const [report] = await tx`insert into card_bonus_reports (season_id,source,summary)
         values (${e.seasonId},'batch',${tx.json({ unified: true })}) returning id`;
       await tx`insert into card_bonus_report_items

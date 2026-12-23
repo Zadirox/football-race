@@ -2,7 +2,7 @@ import { db } from '@/lib/db';
 
 type DbClient = ReturnType<typeof db>;
 import { hasDatabase, serverEnv } from '@/lib/env';
-import { recordAchievementProgressSafe } from '@/lib/repo/achievements';
+import { recordAchievementProgressInTransaction } from '@/lib/repo/achievements';
 
 export type B6ConfirmedSlotEvent = {
   profileId: string;
@@ -193,17 +193,16 @@ export async function recordB6PerformanceAchievementsSafe(input: {
     { metric: 'b6_team_balance_matches', value: progress.teamBalanceMatches },
   ];
 
-  let grantedCount = 0;
-  for (const m of metrics) {
-    const grants = await recordAchievementProgressSafe({
-      profileId: input.profileId,
-      seasonId,
-      metric: m.metric,
-      value: m.value,
-      absolute: true,
-    }, sql);
-    grantedCount += grants.length;
-  }
-
+  // One bounded write set. Do not reconcile unrelated pre-activation rewards.
+  const grantedCount = await sql.begin(async tx => {
+    let count = 0;
+    for (const { metric, value } of metrics) {
+      const grants = await recordAchievementProgressInTransaction(tx, {
+        profileId: input.profileId, seasonId, metric, value, absolute: true,
+      });
+      count += grants.length;
+    }
+    return count;
+  });
   return { recorded: true, progress, grantedCount };
 }

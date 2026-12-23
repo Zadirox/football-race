@@ -23,10 +23,10 @@ async function test() {
     assert.equal(req.url,'/Ls/GameLineups?id=mock96');
     assert(!req.headers.apikey);
     calls++;
-    const player={playerId:'ls96',playerName:'Local',position:'Forward',statistics:goals===null?null:
+    const player={playerId:'08NLEo06',playerName:'Local',position:'Forward',statistics:goals===null?null:
       {minutesPlayed:90,goals,assists:0,rating:6.1,shotsOnTarget:2,dribblesWon:0}};
     res.end(JSON.stringify({status:'OK',data:{lineups:[
-      {gameId:'mock96',teamId:'home',side:1,players:wrong?[]:[player]},
+      {gameId:'mock96',teamId:'hA1Zm19f',side:1,players:wrong?[]:[player]},
       {gameId:'mock96',teamId:'away',side:2,players:wrong?[player]:[]}]}}));
   });
   await admin.unsafe('create database '+name+' template footballrace_regression_b91');
@@ -50,12 +50,12 @@ async function test() {
       values(${day},${season},'2026-10-15','2026-10-14','2026-10-16','closed',now())`;
     await sql`insert into matches(id,provider,external_id,league_code,league_title,home_name,away_name,kickoff_utc,status,raw)
       values(${match},'sstats','96','UCL','UCL','Home','Away','2026-10-15T12:00Z','FT',
-      '{"id":96,"statusName":"Finished","flashId":"mock96","homeTeam":{"id":1,"flashId":"home"},"awayTeam":{"id":2,"flashId":"away"}}')`;
+      '{"id":96,"statusName":"Finished","flashId":"mock96","homeTeam":{"id":42,"flashId":"hA1Zm19f"},"awayTeam":{"id":2,"flashId":"away"}}')`;
     await sql`insert into matchday_matches(matchday_id,match_id,canonical_key) values(${day},${match},'test96')`;
-    await sql`insert into clubs(id,name,slug) values(${club},'Home','home')`;
+    await sql`insert into clubs(id,name,slug) values(${club},'Home','arsenal')`;
     await sql`insert into card_sets(id,kind,title) values(${set},'club','Local')`;
     await sql`insert into cards(id,set_id,player_name,player_slug,club_id,role_group,rarity,trigger_action,points_on_trigger)
-      values(${card},${set},'Local','local',${club},'FWD','legend','goal',50)`;
+      values(${card},${set},'Local','bukayo-saka',${club},'FWD','legend','goal',50)`;
     await sql`insert into card_instances(id,card_id,owner_id,season_id,obtained_from) values(${instance},${card},${profile},${season},'admin')`;
     await sql`insert into lineup_slots(id,season_id,matchday_id,match_id,profile_id,card_instance_id,slot)
       values(${slot},${season},${day},${match},${profile},${instance},'OF2')`;
@@ -66,8 +66,11 @@ async function test() {
     for (const p of ['sa','ls']) await sql`insert into player_provider_identities(internal_player_key,canonical_player_key,
       internal_kind,card_player_name,card_team_key,card_team_name,role_group,provider,provider_player_id,provider_birth_date,
       provider_team_id,match_method,match_confidence,status)
-      values('club:home:local','club:home:local','club','Local','home','Home','FWD',${'sstats_'+p},${p+'96'},
-      '2000-01-01',${p==='sa'?'1':null},'manual',100,'candidate')`;
+      values('club:arsenal:bukayo-saka','club:arsenal:bukayo-saka','club','Local','hA1Zm19f','Home','FWD',${'sstats_'+p},${p==='sa'?'1460':'08NLEo06'},
+      '2001-09-05',${p==='sa'?'42':'hA1Zm19f'},'manual',100,'candidate')`;
+    const [oldGrant]=await sql`insert into achievement_grants(profile_id,achievement_id,tier,reward_kind,
+      reward_amount,reward_status,granted_at) values(${profile},'full_team','gold','points',50,'pending','2025-10-01')
+      returning id`;
     const tick=async()=>{const r=await advanceMatchdays();assert(r.ok,r.errors.join(','))};
     const expire=async()=>{
       await sql`update sstats_flights set expires=0`;
@@ -78,7 +81,18 @@ async function test() {
     process.env.BONUS2_UNIFIED_ACCRUAL_ENABLED='true';
     await tick();
     assert.equal(calls,0);
-    await sql`update player_provider_identities set status='confirmed' where internal_player_key='club:home:local'`;
+    await sql`update player_provider_identities set status='confirmed' where internal_player_key='club:arsenal:bukayo-saka'`;
+    // Stale auto-confirmed records must not supersede the release registry.
+    await sql`update clubs set slug='como' where id=${club}`;
+    await sql`update cards set player_slug='assane-diao' where id=${card}`;
+    await sql`update player_provider_identities set status='auto_confirmed',internal_player_key='club:como:assane-diao',
+      canonical_player_key='club:como:assane-diao' where internal_player_key='club:arsenal:bukayo-saka'`;
+    await tick();
+    assert.equal(calls,0);
+    await sql`update clubs set slug='arsenal' where id=${club}`;
+    await sql`update cards set player_slug='bukayo-saka' where id=${card}`;
+    await sql`update player_provider_identities set internal_player_key='club:arsenal:bukayo-saka',
+      canonical_player_key='club:arsenal:bukayo-saka' where internal_player_key='club:como:assane-diao'`;
     for (wrong of [false,true]) {
       await expire();
       assert.deepEqual((await advanceMatchdays()).errors,['stats:'+slot]);
@@ -122,7 +136,22 @@ async function test() {
     assert.equal((await lineup())?.bonusPoints,125);
     process.env.BONUS2_UNIFIED_ACCRUAL_ENABLED='false';
     await assert.rejects(awardManualLineupBonus(profile,{lineupSlotId:slot,triggered:true}),/Mutual exclusion/);
-    console.log('B9.6 OK',calls,result,'pending',pending.length);
+    const legacy=randomUUID(), legacyMatch=randomUUID();
+    await sql`insert into matches(id,provider,external_id,league_code,league_title,home_name,away_name,kickoff_utc,status,raw)
+      select ${legacyMatch},provider,'97',league_code,league_title,home_name,away_name,kickoff_utc,status,
+        jsonb_set(raw,'{id}','97') from matches where id=${match}`;
+    await sql`insert into matchday_matches(matchday_id,match_id,canonical_key) values(${day},${legacyMatch},'test97')`;
+    await sql`insert into lineup_slots(id,season_id,matchday_id,match_id,profile_id,card_instance_id,slot)
+      values(${legacy},${season},${day},${legacyMatch},${profile},${instance},'OF2')`;
+    await awardManualLineupBonus(profile,{lineupSlotId:legacy,triggered:true});
+    process.env.BONUS2_UNIFIED_ACCRUAL_ENABLED='true';
+    await tick();
+    assert.equal(calls,7);
+    assert.equal((await sql`select id from score_events where ref_id=${legacy} and kind='lineup_bonus'`).length,1);
+    assert.equal((await sql`select id from player_performance_evaluations where lineup_slot_id=${legacy}`).length,0);
+    assert.equal((await sql`select reward_status from achievement_grants where id=${oldGrant!.id}`)[0]?.reward_status,'pending');
+    assert.equal((await sql`select id from score_events where ref_id=${oldGrant!.id}`).length,0);
+    console.log('B10 OK',calls,result,'pending',pending.length);
   } finally {
     server.close();
     await closeDb();

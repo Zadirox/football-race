@@ -21,10 +21,16 @@ describe('update publication', () => {
     expect(updateSeenKey('a', 'holiday')).not.toBe(updateSeenKey('a', 'winter'));
     expect(updateSeenKey('a:b', 'c')).not.toBe(updateSeenKey('a', 'b:c'));
   });
-  it('keeps secrets as an unillustrated teaser, with unique navigation ids', () => {
+  it('keeps the approved GUM illustration and spoiler-free teaser, with unique navigation ids', () => {
     const { sections } = winterCapitalUpdate;
     expect(new Set(sections.map(s => s.id)).size).toBe(8);
-    expect(sections.find(s => s.id === 'secrets')?.media).toBeUndefined();
+    const teaser = sections.find(s => s.id === 'secrets');
+    expect(teaser?.layout).toBe('letter');
+    expect(teaser?.media).toEqual([{
+      src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Moscow_GUM_Middle_Line_view_from_2nd_floor.jpg',
+      alt: 'ГУМ внутри',
+      credit: expect.stringMatching(/A\.Savin.*Wikimedia Commons.*FAL/),
+    }]);
     expect(JSON.stringify(winterCapitalUpdate)).not.toMatch(/christmas-thief|тайного архива|спасательная операция/i);
   });
 });

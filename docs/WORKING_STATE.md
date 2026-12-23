@@ -1,3 +1,5 @@
+## Текущая итерация B10 • [ТЗ, чек-лист и состояние](bonus-2.0/WORKING_STATE_BONUS_2_0.md) [Приёмка B10 и ограничения выпуска](bonus-2.0/B10_RELEASE.md).
+
 ## B9 — [ТЗ и текущее состояние](/docs/bonus-2.0/WORKING_STATE_BONUS_2_0.md) • [журнал](/docs/bonus-2.0/B9_ITERATION_JOURNAL.md)
 
 ## Текущая итерация (HOTFIX 047.3 — P0 Match & Prediction Synchronization, 2026-12-20)

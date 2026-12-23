@@ -1,3 +1,5 @@
+## B12 • ТЗ и прогресс в docs/WORKING_STATE.md, выпуск в docs/bonus-2.0/B12_RELEASE.md
+
 ## B11 • [ТЗ и состояние](docs/bonus-2.0/WORKING_STATE_BONUS_2_0.md) • [Итог B11](docs/bonus-2.0/B11_RELEASE.md). Исчерпано 24/24 запросов, новых не делать. Импорт 66 выполнен локально. Production запрещён.
 
 ## B10 • [ТЗ и состояние](docs/bonus-2.0/WORKING_STATE_BONUS_2_0.md) · [Передача](docs/bonus-2.0/HANDOFF_BONUS_2_0.md) [Приёмка B10 и ограничения выпуска](docs/bonus-2.0/B10_RELEASE.md).

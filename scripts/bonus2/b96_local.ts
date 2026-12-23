@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { rmSync } from 'node:fs';
+import { readFileSync,rmSync } from 'node:fs';
 import postgres from 'postgres';
 import { db, closeDb } from '../../lib/db';
 import { awardManualLineupBonus } from '../../lib/repo/admin-tools';
@@ -25,7 +25,7 @@ async function test() {
     calls++;
     const player={playerId:'08NLEo06',playerName:'Local',position:'Forward',statistics:goals===null?null:
       {minutesPlayed:90,goals,assists:0,rating:6.1,shotsOnTarget:2,dribblesWon:0}};
-    res.end(JSON.stringify({status:'OK',data:{lineups:[
+    res.end(JSON.stringify({status:'OK',fixtureFinal:true,data:{lineups:[
       {gameId:'mock96',teamId:'hA1Zm19f',side:1,players:wrong?[]:[player]},
       {gameId:'mock96',teamId:'away',side:2,players:wrong?[player]:[]}]}}));
   });
@@ -42,6 +42,7 @@ async function test() {
       ACHIEVEMENTS_ENABLED:'true',BONUS2_PERFORMANCE_ACHIEVEMENTS_ENABLED:'true'});
     const sql=db();
     assert.equal((await sql`select current_database() as name`)[0]?.name,name);
+    await sql.unsafe(readFileSync('supabase/migrations/20261224_sstats_limits.sql','utf8'));
     await sql`insert into auth.users(id) values(${profile})`;
     await sql`insert into profiles(id,nickname) values(${profile},'Test96')`;
     await sql`insert into seasons(id,slug,title,starts_on,ends_on,board_seed,route_version,status)
@@ -97,6 +98,8 @@ async function test() {
       await expire();
       assert.deepEqual((await advanceMatchdays()).errors,['stats:'+slot]);
       assert.equal((await sql`select id from player_performance_evaluations where lineup_slot_id=${slot}`).length,0);
+      await tick();
+      await sql`update sstats_slot_checks set next_at=now() where slot_id=${slot}`;
       goals=0;
     }
     wrong=false;

@@ -35,8 +35,15 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
       return { wait: next - now };
     }
 
-    await sql`update public.sstats_budget set starts=array_append(
-      array(select t from unnest(starts) t where t > ${now - 60000}), ${now}::bigint) where singleton`;
+    // Same singleton lock for both providers of traffic, including HTTP retries.
+    const charged = await sql`with windowed as (
+        select array(select t from unnest(daily_starts) t where t > ${now - 86400000}) recent
+        from public.sstats_budget where singleton
+      )
+      update public.sstats_budget set daily_starts=array_append(recent,${now}::bigint),
+        starts=array_append(array(select t from unnest(starts) t where t > ${now - 60000}), ${now}::bigint)
+      from windowed where singleton and cardinality(recent)<least(10000,daily_limit) returning singleton`;
+    if (!charged.length) return { status:429, body:null };
     await sql`delete from public.sstats_flights where expires <= ${now}`;
     await sql`insert into public.sstats_flights(fingerprint,owner,expires)
       values(${id},${owner},${now + timeout + 10000})

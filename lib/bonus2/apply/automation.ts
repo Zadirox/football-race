@@ -55,6 +55,8 @@ async function eligible(sql: Db | TransactionSql, boundary: string, id?: string)
       and m.raw->>'flashId'<>'' and t.team->>'flashId'<>''
       and m.raw#>>'{homeTeam,id}' <> m.raw#>>'{awayTeam,id}'
       and m.raw#>>'{homeTeam,flashId}' <> m.raw#>>'{awayTeam,flashId}'
+      and not exists (select from matches duplicate where duplicate.id<>m.id
+        and duplicate.provider='sstats' and duplicate.raw->>'flashId'=m.raw->>'flashId')
       and not exists (select from player_provider_identities other
         where other.status in ('confirmed','auto_confirmed')
           and ((other.provider=ls.provider and other.provider_player_id=ls.provider_player_id)
@@ -109,6 +111,20 @@ async function achievements(sql: Db, profile: string, season: string, boundary: 
     events:rows.filter(r=>r.ready),activationBoundaryIso:boundary,pendingEarlierMatchBlocksHotHand:rows.some(r=>!r.ready)});
 }
 
+// Claim before HTTP, so a crash or concurrent worker cannot restart the schedule.
+async function claimCheck(sql: Db, id: string) {
+  return sql.begin(async tx=>{
+    await tx`insert into sstats_slot_checks(slot_id) values(${id}) on conflict do nothing`;
+    const [row]=await tx`select first_at,attempts from sstats_slot_checks
+      where slot_id=${id} and next_at<=now() for update`;
+    if (!row) return;
+    const next=computeNextRecheck(row.first_at,row.attempts);
+    await tx`update sstats_slot_checks set attempts=attempts+1,
+      next_at=${next.nextRecheckAt},reason='incomplete' where slot_id=${id}`;
+    return row.attempts+1;
+  });
+}
+
 export async function runFinishedCardBonuses() {
   const flags=resolveBonus2FeatureFlags();
   if (flags.mode!=='enabled' || !flags.allowBackgroundJobs || !flags.allowApiRequests ||
@@ -136,15 +152,29 @@ export async function runFinishedCardBonuses() {
     seen.add(id);
     if (counts.get(id)!==1) { errors.push('snapshot:'+id); continue; }
     try {
+      const attempt=await claimCheck(sql,id);
+      if (!attempt) continue;
       if (!requests.has(slot.flash)) requests.set(slot.flash,
         client.getJson('/Ls/GameLineups',{id:slot.flash},{cacheTtlMs:300000}).then(r=>r.data));
-      const stats=statsFor(slot,await requests.get(slot.flash));
+      const payload=await requests.get(slot.flash);
+      const stats=statsFor(slot,payload);
       if (!stats) { errors.push('stats:'+id); continue; }
       const {identity,key,flash,player,team,side,previous,...input}=slot;
       const pkg=evaluateSlot(input,stats);
       const ev=pkg.performanceEvaluations[0]!;
       if (!ev.finalizableNow || ev.status!=='resolved' || !ev.participated) { errors.push('pending:'+id); continue; }
+      // FT does not certify player statistics. Only isolated replay fixtures
+      // can simulate finality until a real provider guarantee is verified.
+      if (!baseUrl || (payload as {fixtureFinal?:boolean})?.fixtureFinal!==true) {
+        await sql`update sstats_slot_checks set next_at=null,reason='unverified_finality'
+          where slot_id=${id} and attempts=${attempt}`;
+        errors.push('review:'+id);
+        continue;
+      }
       const result=await applyBonus2Package(sql,pkg,{databaseUrl,mode:'enabled',beforeApply:async tx=>{
+        const claimed=await tx`delete from sstats_slot_checks where slot_id=${id}
+          and attempts=${attempt} returning slot_id`;
+        if (!claimed.length) throw new Error('Check expired');
         const current=await eligible(tx,boundary,id);
         if (current.length!==1 || JSON.stringify(current[0])!==JSON.stringify(slot) || !isBonus2UnifiedAccrualEnabled())
           throw new Error('Slot changed');

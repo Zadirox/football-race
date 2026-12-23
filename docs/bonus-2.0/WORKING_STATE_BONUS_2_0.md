@@ -1,3 +1,9 @@
+## Текущая итерация B14 • ТЗ чата FINAL PRODUCTION RELEASE
+audit_bonus_2_0_b9 • integration/bonus-2.0-b9 • база 52819dc175f2def7ffe5069d939ff27e0ba54285
+1,3 аудит READ ONLY — блокеры каталога и привязок. 2 в работе • SStats 1/3, FT 1654402. PID 28616 и PG 55491 не останавливать. 24.12 04:26 и 22:26 МСК. 4 подготовлены отключённые ENV, два секрета владельцу. См. docs/bonus-2.0/B14_RELEASE.md.
+5–10 NO-GO, не выполнены • проверенный резерв, миграции, push и deploy с отключёнными флагами, smoke, активация, сохранность и отсутствие дублей. До GO legacy сохраняется.
+Бюджет 0, без ретроактивных операций, без урезанного выпуска. Журнал B9_ITERATION_JOURNAL.md.
+
 ## Текущая итерация B13 • ТЗ чата COMPETITIVE BALANCE 2.0 FINAL RELEASE
 audit_bonus_2_0_b9 • integration/bonus-2.0-b9 • база c17d59ed760d74b488f324d8368b70627c7f2771 • релиз docs/bonus-2.0/B13_RELEASE.md
 1–2 PASS merge 7173950, 047.5–8, 10 тестов. До push повторно сверить origin.

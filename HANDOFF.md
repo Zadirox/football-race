@@ -1,3 +1,5 @@
+## B14 • NO-GO. См. docs/bonus-2.0/B14_RELEASE.md. Проба запущена, не повторять. До любых вызовов сверить журнал и процесс.
+
 ## B13 • [Порядок выпуска](docs/bonus-2.0/B13_RELEASE.md) • GitHub Actions → Render → Supabase. B12 Vercel отменён. Без разрешения не запускать внешний API, публикацию или запись в production.
 
 ## B13 • ТЗ чата и прогресс в docs/WORKING_STATE.md. Render, Supabase, GitHub. B12-инструкция Vercel отменена.

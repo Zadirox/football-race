@@ -5,7 +5,9 @@ import type { CardAccrualHistoryItem, FootballIntelligencePayload, FormStatus, P
 import { buildPersonalReports } from './reports';
 import { buildScoutingReport } from './scouting';
 
-type DryRunRow = {
+export type DryRunRow = {
+  total?: number;
+  compensation?: number;
   matchKey: string;
   file: string;
   playerName: string;
@@ -129,8 +131,12 @@ export function loadFootballIntelligenceFixture(): FootballIntelligencePayload {
   const audit = safeReadJson<{ matches?: AuditMatch[] }>(auditPath);
   const rows = (dryRun?.evaluations ?? []).filter((r) => r && r.playerName && r.position);
 
+  return buildIntelligence(rows, audit?.matches ?? [], false);
+}
+
+export function buildIntelligence(rows: DryRunRow[], matches: AuditMatch[], real: boolean): FootballIntelligencePayload {
   const auditByFlash = new Map<string, AuditMatch>();
-  for (const m of audit?.matches ?? []) {
+  for (const m of matches) {
     if (m.flashId) auditByFlash.set(m.flashId, m);
   }
   const matchKeys = Array.from(new Set(rows.map((r) => r.matchKey)));
@@ -206,7 +212,7 @@ export function loadFootballIntelligenceFixture(): FootballIntelligencePayload {
       const status = statusFromRow(r);
       const finalPoints = r.finalizableNow ? r.newProven : null;
       const provisionalPoints = r.newProvisional;
-      const compensationMultiplier = null; // not in cached dry-run; shown as unavailable in UI
+      const compensationMultiplier = r.compensation ?? null; // not in cached dry-run; shown as unavailable in UI
       accrualHistory.push({
         id: `fx:${playerKey}:${r.matchKey}`,
         playerKey,
@@ -222,10 +228,10 @@ export function loadFootballIntelligenceFixture(): FootballIntelligencePayload {
         performanceMultiplier: LEVEL_MULT[r.maxProvenLevel],
         performanceReason: reasonLabel(r),
         compensationMultiplier,
-        finalPoints: finalPoints ?? provisionalPoints,
+        finalPoints: r.total ?? finalPoints ?? provisionalPoints,
         status: status === 'confirmed' ? 'final' : status === 'not_participated' ? 'not_participated' : status === 'missing' ? 'pending_unknown' : 'preliminary',
         correctionNote: r.topupPossible ? 'Возможна корректировка только как доначисление после подтверждения данных.' : null,
-        source: 'cached_fixture',
+        source: real ? 'real' : 'cached_fixture',
       });
     }
   }
@@ -243,8 +249,8 @@ export function loadFootballIntelligenceFixture(): FootballIntelligencePayload {
 
   return {
     generatedAt: new Date().toISOString(),
-    source: 'cached_fixture',
-    sourceLabel: 'Кэшированная тестовая выборка B3 dry-run (20 матчей, без запросов к внешнему API). Не является live-начислением.',
+    source: real ? 'real' : 'cached_fixture',
+    sourceLabel: real ? 'Оценки состава за сезон' : 'Кэшированная тестовая выборка B3 dry-run (20 матчей, без запросов к внешнему API). Не является live-начислением.',
     forms,
     accrualHistory,
     reports,

@@ -5,14 +5,14 @@ import type { TeamOfWeekPayload, TeamOfWeekWeek } from '@/lib/bonus2/team-of-wee
 function makeWeek(overrides: Partial<TeamOfWeekWeek> = {}): TeamOfWeekWeek {
   const slots = ['GK','LB','CB1','CB2','RB','LM','CM','RM','LW','ST','RW'].map((slot, i) => ({
     slot: slot as any,
-    position: (slot === 'GK' ? 'GK' : slot.startsWith('C') || slot.endsWith('B') ? 'DEF' : slot.endsWith('M') || slot === 'CM' ? 'MID' : 'FWD') as any,
+    position: (slot === 'GK' ? 'GK' : slot.startsWith('CB') || slot.endsWith('B') ? 'DEF' : slot.endsWith('M') || slot === 'CM' ? 'MID' : 'FWD') as any,
     label: slot,
     player: {
       playerKey: `p${i}`,
       canonicalPlayerId: `pid:p${i}`,
       playerName: `P${i}`,
       teamName: 'T',
-      position: (slot === 'GK' ? 'GK' : slot.startsWith('C') || slot.endsWith('B') ? 'DEF' : slot.endsWith('M') || slot === 'CM' ? 'MID' : 'FWD') as any,
+      position: (slot === 'GK' ? 'GK' : slot.startsWith('CB') || slot.endsWith('B') ? 'DEF' : slot.endsWith('M') || slot === 'CM' ? 'MID' : 'FWD') as any,
       confirmedMatches: 1,
       totalMinutes: 90,
       avgPerformanceMultiplier: 1.5,
@@ -65,6 +65,15 @@ describe('ToW snapshot/publish architecture', () => {
     expect(snap.publishAllowed).toBe(true);
     expect(snap.publishBlockers).toEqual([]);
     expect(snap.snapshotHash).toMatch(/^[a-f0-9]{64}$/);
+  });
+
+  it('блокирует повтор одного футболиста и укороченный состав', () => {
+    const week = makeWeek();
+    week.slots[2]!.player = week.slots[3]!.player;
+    const approved = payload({ criteriaStatus: 'approved' });
+    expect(buildTeamOfWeekSnapshot(approved, week).publishBlockers).toContain('invalid_identity');
+    week.slots.pop();
+    expect(buildTeamOfWeekSnapshot(approved, week).publishBlockers).toContain('invalid_formation');
   });
 
   it('blocks publish when any slot missing', () => {

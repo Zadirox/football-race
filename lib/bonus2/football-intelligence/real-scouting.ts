@@ -47,12 +47,9 @@ function formKey(name: string, position: string, team: string | null | undefined
 function findForm(forms: PlayerFormSummary[], card: OwnedCardView): PlayerFormSummary | null {
   const pos = card.roleGroup;
   const team = card.clubName ?? card.nationalTeam ?? null;
-  const exact = forms.find((f) => formKey(f.playerName, f.position, f.teamName) === formKey(card.playerName, pos, team));
-  if (exact) return exact;
-  const byNamePos = forms.find((f) => normalizeName(f.playerName) === normalizeName(card.playerName) && f.position === pos);
-  if (byNamePos) return byNamePos;
-  // fallback: name only (same position group family not required here because card already has roleGroup)
-  return forms.find((f) => normalizeName(f.playerName) === normalizeName(card.playerName)) ?? null;
+  if (!team || !pos) return null;
+  const matches = forms.filter(f => formKey(f.playerName, f.position, f.teamName) === formKey(card.playerName, pos, team));
+  return matches.length === 1 ? matches[0]! : null;
 }
 
 function confidenceFrom(form: PlayerFormSummary | null): 'low' | 'medium' | 'high' {

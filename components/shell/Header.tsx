@@ -23,6 +23,8 @@ type HeaderProps = {
   demo: boolean;
   cardsEnabled?: boolean;
   gameUpdateReleases: readonly VisibleGameUpdate[];
+  /** Explicit isolated no-database presentation; never a published release. */
+  demoGameUpdates?: boolean;
   achievementsEnabled?: boolean;
   achievementActivity?: string;
   /** Deprecated: badge count is fetched client-side to avoid layout DB load. */
@@ -65,7 +67,7 @@ function markMapChapterSlot(node: HTMLDivElement | null) {
   node?.setAttribute('data-map-chapter-ready', '');
 }
 
-export function Header({ me, meAvatarUrl, initialTime, closesAt, demo, cardsEnabled, gameUpdateReleases, achievementsEnabled, achievementActivity }: HeaderProps) {
+export function Header({ me, meAvatarUrl, initialTime, closesAt, demo, cardsEnabled, gameUpdateReleases, demoGameUpdates = false, achievementsEnabled, achievementActivity }: HeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
   const previousAudioPath = useRef(pathname);
@@ -317,7 +319,7 @@ export function Header({ me, meAvatarUrl, initialTime, closesAt, demo, cardsEnab
             </nav>
           </details>
           {hasTools&&<div className={styles.utilities} role="group" aria-label="Уведомления и обновления">
-            {me&&<div className={styles.utility}><GameUpdateEntry profileId={me.profileId} releases={gameUpdateReleases}/></div>}
+            {me&&<div className={styles.utility}><GameUpdateEntry profileId={me.profileId} releases={gameUpdateReleases} demo={demoGameUpdates}/></div>}
             {achievementsEnabled&&<div className={styles.utility}><AchievementsBadge key={me?.profileId ?? "guest"} enabled isLoggedIn={!!me} activityId={achievementActivity}/></div>}
             {cardsEnabled&&<div className={styles.utility}><CardBonusReportsBadge enabled isLoggedIn={!!me}/></div>}
           </div>}

@@ -1,3 +1,21 @@
+## B9 • 23.12.2026
+
+|Экран|Компьютер|Телефон|
+|---|---|---|
+|Обзор и форма|[1440](b9-smoke/desktop-form.jpg)|[390](b9-smoke/mobile-form.jpg)|
+|История|[1440](b9-smoke/desktop-history.jpg)|[390](b9-smoke/mobile-history.jpg)|
+|Скаутинг|[1440](b9-smoke/desktop-scouting.jpg)|[390](b9-smoke/mobile-scouting.jpg)|
+|Матч, личный протокол|[1440](b9-smoke/desktop-match.jpg)|[390](b9-smoke/mobile-match.jpg)|
+|Архив|[1440](b9-smoke/desktop-archive.jpg)|[390](b9-smoke/mobile-archive.jpg)|
+|Рейтинги|[1440](b9-smoke/desktop-ratings.jpg)|[390](b9-smoke/mobile-ratings.jpg)|
+|Коллекционер|[1440](b9-smoke/desktop-collector.jpg)|[390](b9-smoke/mobile-collector.jpg)|
+|Команда недели|[1440](b9-smoke/desktop-totw.jpg)|[390](b9-smoke/mobile-totw.jpg)|
+
+Chrome, локальная production-сборка, 1440×950 и 390×844, эмуляция размера окна. Вход через GoTrue. Без входа личная история пуста. После входа история содержит 4 результата на 295, включая один ×2 на 125. В карточке матча итог тот же. Архив содержит тестовые матчи. Неделя без публикации. Проверена загрузка, не исчерпывающий обход фильтров.
+- scripts/bonus2/b9-stand.ts — тестовая БД b7_5_stand, 50×2 и компенсация ×1,25. Откат неверного коэффициента, гонка, снижение, чтение истории и состава двумя профилями. Отдельно 8/8 отклонений через reviewManualLineupBonus, awardManualLineupBonus и submitManualLineupBonusBatch (выбор и снятие, флаг включён и выключен).
+- Vitest, временные журналы b9unit.log, b9unit2.log и b9unit3.log в TEMP. 11/13 в первом запуске, затем 25/25 с PostgreSQL 047.6 и 8/8 после изменения истории. Один конфликт по тизеру остаётся. npm run typecheck и npm run build завершились с кодом 0.
+- Трейлер B9 воспроизводится, длительность 64 с, fullscreen, переход к главе, Escape и закрытие. Из исходного ZIP ART-9 зачтены evidence/cinematics/RESULTS.json (13 успешных, 3 первоначальных сбоя), повторные evidence/cinematic-timing/results.json (2093 и 3385 мс первый показ, 664 и 496 мс повторный), cross-tab-retest.json (подавление повтора между вкладками и F5). Reduced Motion и пропуск подтверждены на исходном компоненте. Это не проверка доставки нового события из production.
+
 # EVIDENCE_INDEX_BONUS_2_0 — B8.3.1
 
 ## Контрольные точки

@@ -1,4 +1,6 @@
+import { loadBonusAnalytics } from '@/lib/repo/bonus2-analytics';
 import { Suspense } from 'react';
+import { hasDatabase } from '@/lib/env';
 import { Panel } from '@/components/ui/Panel';
 import { loadFootballIntelligenceFixture } from '@/lib/bonus2/football-intelligence';
 import { buildRealScoutingReport } from '@/lib/bonus2/football-intelligence/real-scouting';
@@ -11,7 +13,12 @@ import { AnalyticsClient } from './AnalyticsClient';
 
 async function AnalyticsContent() {
   const snapshot = await loadSeasonSnapshot();
-  const fixture = loadFootballIntelligenceFixture();
+  if (process.env.NODE_ENV === 'production' && (snapshot.demo || snapshot.degraded || !hasDatabase())) {
+    return <p>Данные сезона временно недоступны.</p>;
+  }
+  const { fixture, teamOfWeek } = snapshot.demo && !hasDatabase() && process.env.NODE_ENV !== 'production'
+    ? { fixture: loadFootballIntelligenceFixture(), teamOfWeek: loadTeamOfWeekFixture() }
+    : await loadBonusAnalytics(snapshot.me?.profileId, snapshot.season.id);
 
   // Real historical/final accruals from existing system (read-only). No recalculation.
   const realHistory = snapshot.me?.profileId
@@ -40,7 +47,7 @@ async function AnalyticsContent() {
       }),
     };
   });
-  const teamOfWeek = loadTeamOfWeekFixture();
+
 
   return (
     <AnalyticsClient
@@ -51,16 +58,16 @@ async function AnalyticsContent() {
       realScouting={realScouting}
       teamOfWeek={teamOfWeek}
       ownedCollection={ownedCollection}
+      demo={snapshot.demo && !hasDatabase()}
+      catalogCards={ownedCards}
     />
   );
 }
 
 export default async function AnalyticsPage() {
     return (
-    <div className="container page game-page-overlay">
       <Suspense fallback={<Panel title="Футбольная аналитика" subtitle="Загрузка данных...">Загрузка...</Panel>}>
         <AnalyticsContent />
       </Suspense>
-    </div>
   );
 }

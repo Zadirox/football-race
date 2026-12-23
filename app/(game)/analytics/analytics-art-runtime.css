@@ -1,0 +1,17 @@
+/* ART-9: only original ART-7.5 composition and accessible missing-data states. */
+.fr-analysis .fra-fut .native-card { display:block;position:relative;max-width:100%;margin-inline:auto; }
+.fr-analysis .fra-fut .native-card img {width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 10px 14px #0007)}
+.fr-analysis .fra-fut>article {width:100%;max-width:100%;min-width:0}
+.fr-analysis .art9-match-points {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0}
+.fr-analysis .art9-match-points button {padding:4px 8px;min-height:32px;border:1px solid var(--fa-edge)}
+.fr-analysis .art9-match-points [aria-pressed=true] {background:var(--fa-accent);color:#09221a}
+.fr-analysis .fra-marker[data-missing=true]::after {border-style:dashed;background:transparent}
+.fr-analysis .art9-candidate-empty {display:grid;place-items:center}
+.fr-analysis .fra-heading,.fr-analysis .fra-tail,.fr-match .mc-ledger-detail {min-width:0}
+.fr-match .mc-nav a,.fr-match .mc-ledger-detail a {display:inline-flex;align-items:center;text-decoration:none}
+@media (max-width:620px) {
+  .fr-analysis .fra-tail p{min-width:0}
+  .fr-analysis .fra-link{overflow-wrap:anywhere}
+  .fr-analysis .fra-value strong{min-width:0;overflow-wrap:anywhere}
+  .fr-analysis .fra-player-meta h2{overflow-wrap:anywhere}
+}

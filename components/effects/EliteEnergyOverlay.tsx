@@ -1,172 +1,266 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
+import { durations, energyAssets, freshAfterMount, labelFor, strongestEnergy, observeEnergyEvents, claimEnergyIds, type EliteEnergyEvent, type EliteEnergyLevel } from './elite-energy-policy';
+import styles from './bonus-effects.module.css';
 
-export type EliteEnergyLevel = 'x1' | 'x1_5' | 'x2';
-
-export type EliteEnergyEvent = {
-  key: string;          // stable server-event dedupe key
-  level: EliteEnergyLevel;
-  label?: string;
-  awardedAt?: string | null; // informational; not used for replay decision
-};
+export type { EliteEnergyEvent, EliteEnergyLevel } from './elite-energy-policy';
 
 type Props = {
   events: EliteEnergyEvent[];
-  /** when true, show manual demo buttons (local stand/demo only) */
+  /** Local QA route only; never inferred from event key or query string. */
+  demoMode?: boolean;
   demoControls?: boolean;
 };
 
-const SEEN_KEY = 'fr:b8:elite-energy:seen:v2';
-const SEEN_INIT_KEY = 'fr:b8:elite-energy:init:v2';
+const key = 'fr:b8:elite-energy:seen:v2';
+const lockName = 'footballrace:elite-energy:claim';
+const prioritySelector = '[data-pack-opening="true"],[data-testid="resident-dialogue"],[data-testid="trial-overlay"][open],dialog[open],[role="dialog"][aria-modal="true"],[data-christmas-cinema="true"]';
 
-function assetFor(level: EliteEnergyLevel) {
-  // B8.2 ART-8 runtime assets. No unapproved SFX.
-  switch (level) {
-    case 'x2': return { webm: '/assets/art4/elite-energy/ee3-h.webm', mp4: '/assets/art4/elite-energy/ee3-h.mp4', still: '/assets/art4/elite-energy/ee3-still.webp' };
-    case 'x1_5': return { webm: '/assets/art4/elite-energy/ee2-h.webm', mp4: '/assets/art4/elite-energy/ee2-h.mp4', still: '/assets/art4/elite-energy/ee2-still.webp' };
-    default: return { webm: '/assets/art4/elite-energy/ee1-h.webm', mp4: '/assets/art4/elite-energy/ee1-h.mp4', still: '/assets/art4/elite-energy/ee1-still.webp' };
-  }
+function priorityActive(): boolean {
+  return document.hidden || Boolean(document.querySelector(prioritySelector));
 }
 
-function labelFor(level: EliteEnergyLevel) {
-  return level === 'x2' ? '×2' : level === 'x1_5' ? '×1.5' : '×1';
-}
-
-function readSeen(): Set<string> {
-  if (typeof window === 'undefined') return new Set();
+/** Claims are serialized across tabs where the Web Locks API is supported.
+ * No writable storage / no cross-tab locking => no automatic VFX. */
+async function claimEvents(events: EliteEnergyEvent[]): Promise<EliteEnergyEvent[]> {
+  if (!navigator.locks || !events.length) return [];
   try {
-    const raw = localStorage.getItem(SEEN_KEY);
-    const arr = raw ? (JSON.parse(raw) as unknown) : [];
-    return new Set(Array.isArray(arr) ? arr.filter((x): x is string => typeof x === 'string') : []);
-  } catch { return new Set(); }
-}
-function writeSeen(seen: Set<string>) {
-  try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen].slice(-400))); } catch { /* ignore */ }
-}
-function isSeenInitialized(): boolean {
-  if (typeof window === 'undefined') return true;
-  try { return localStorage.getItem(SEEN_INIT_KEY) === '1'; } catch { return true; }
-}
-function markSeenInitialized() {
-  try { localStorage.setItem(SEEN_INIT_KEY, '1'); } catch { /* ignore */ }
+    return await navigator.locks.request(lockName, () => {
+      const { fresh, next } = claimEnergyIds(localStorage.getItem(key), events);
+      localStorage.setItem(key, next);
+      return fresh;
+    });
+  } catch { return []; }
 }
 
-export function EliteEnergyOverlay({ events, demoControls = false }: Props) {
-  const [queue, setQueue] = useState<EliteEnergyEvent[]>([]);
-  const [active, setActive] = useState<EliteEnergyEvent | null>(null);
-  const [phase, setPhase] = useState<'idle' | 'playing' | 'fallback'>('idle');
-  const seenRef = useRef<Set<string>>(new Set());
-  const timerRef = useRef<number | null>(null);
-  const mounted = useRef(true);
+function lightweight(): boolean {
+  const net = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return window.matchMedia('(max-width: 700px)').matches || net?.saveData === true;
+}
 
-  useEffect(() => { mounted.current = true; seenRef.current = readSeen(); return () => { mounted.current = false; if (timerRef.current) window.clearTimeout(timerRef.current); }; }, []);
+type Active = { event: EliteEnergyEvent; low: boolean; reduced: boolean };
 
-  // Enqueue only genuinely new confirmed events.
-  // Dedupe by stable server event id in localStorage (covers F5/reopen/new tab).
-  // First initialized load: seed existing ids as seen silently (no historical replay).
+const rankText: Record<EliteEnergyLevel, string> = { x1: 'Успешное выступление', x1_5: 'Сильное выступление', x2: 'Выдающееся выступление' };
+
+export function EliteEnergyOverlay({ events, demoMode = false, demoControls = false }: Props) {
+  const [active, setActive] = useState<Active | null>(null);
+  const known = useRef<Set<string> | null>(null);
+  const enteredAt = useRef(0);
+  const pendingRef = useRef<EliteEnergyEvent[]>([]);
+  const pendingTimer = useRef<number | null>(null);
+  const activeRef = useRef<Active | null>(null);
+  const alive = useRef(false);
+
+  function finish() { activeRef.current = null; setActive(null); }
+
+  function schedule(fresh: EliteEnergyEvent[]) {
+    if (!fresh.length || priorityActive()) return;
+    pendingRef.current.push(...fresh);
+    if (pendingTimer.current !== null) return;
+    pendingTimer.current = window.setTimeout(() => {
+      pendingTimer.current = null;
+      const best = strongestEnergy(pendingRef.current);
+      pendingRef.current = [];
+      if (!alive.current || !best || priorityActive()) return;
+      // Coalesce a burst into one accent; never postpone other rewards until
+      // after a dialog or a tab transition.
+      if (activeRef.current) {
+        const strongest = strongestEnergy([activeRef.current.event, best]);
+        if (strongest !== best) return;
+      }
+      const next = { event: best, low: lightweight(), reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches };
+      activeRef.current = next;
+      setActive(next);
+    }, 45);
+  }
+
   useEffect(() => {
-    if (!events.length) return;
-    const initialized = isSeenInitialized();
-    const fresh: EliteEnergyEvent[] = [];
-    let changed = false;
-    for (const ev of events) {
-      if (!ev.key || seenRef.current.has(ev.key)) continue;
-      seenRef.current.add(ev.key);
-      changed = true;
-      if (initialized) fresh.push(ev); // only after baseline: treat as new
-    }
-    if (!initialized) {
-      // Baseline seed: remember all currently known confirmed events, but do not replay them.
-      if (changed) writeSeen(seenRef.current);
-      markSeenInitialized();
-      return;
-    }
-    if (fresh.length) {
-      writeSeen(seenRef.current);
-      setQueue((q) => {
-        const existing = new Set(q.map((x) => x.key));
-        const merged = [...q];
-        for (const ev of fresh) if (!existing.has(ev.key)) merged.push(ev);
-        return merged.slice(0, 8);
-      });
-    } else if (changed) {
-      writeSeen(seenRef.current);
-    }
-  }, [events]);
-
-  // Play next.
-  useEffect(() => {
-    if (active || queue.length === 0) return;
-    const [next, ...rest] = queue;
-    if (!next) return;
-    setQueue(rest);
-    setActive(next);
-    setPhase('playing');
-  }, [active, queue]);
+    alive.current = true;
+    const stopIfPriority = () => {
+      if (!priorityActive()) return;
+      if (pendingTimer.current !== null) window.clearTimeout(pendingTimer.current);
+      pendingTimer.current = null;
+      pendingRef.current = [];
+      if (activeRef.current) finish();
+    };
+    document.addEventListener('visibilitychange', stopIfPriority);
+    return () => {
+      alive.current = false;
+      document.removeEventListener('visibilitychange', stopIfPriority);
+      if (pendingTimer.current !== null) window.clearTimeout(pendingTimer.current);
+      pendingTimer.current = null;
+      pendingRef.current = [];
+    };
+  }, []);
 
   useEffect(() => {
     if (!active) return;
-    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    // Reduced motion / lightweight fallback: static badge, short.
-    const ms = reduced ? 1200 : 2600;
-    if (timerRef.current) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => {
-      if (!mounted.current) return;
-      setActive(null);
-      setPhase('idle');
-    }, ms);
-    return () => { if (timerRef.current) window.clearTimeout(timerRef.current); };
+    const stopIfPriority = () => { if (priorityActive()) finish(); };
+    stopIfPriority();
+    // Only monitor the short active effect, never poll the otherwise idle UI.
+    const observer = new MutationObserver(stopIfPriority);
+    observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['open', 'aria-modal', 'data-pack-opening', 'data-christmas-cinema', 'data-testid'] });
+    return () => observer.disconnect();
   }, [active]);
 
-  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const assets = useMemo(() => (active ? assetFor(active.level) : null), [active]);
+  useEffect(() => {
+    const observation = observeEnergyEvents(known.current, events);
+    known.current = observation.known;
+    if (observation.baseline) {
+      // The first observation on *each* entry (including F5 or navigation) is
+      // historical. A persisted 'initialized' boolean is never enough.
+      enteredAt.current = Date.now();
+      if (!demoMode) void claimEvents(observation.valid);
+      return;
+    }
+    const now = Date.now();
+    const added = observation.fresh;
+    if (!added.length) return;
+    if (demoMode) {
+      schedule(added);
+      return;
+    }
+    // Claim even suppressed/historical events so they cannot replay after another
+    // refresh. Only the newly issued IDs inside this mounted route may animate.
+    const allowedAtReceipt = !priorityActive();
+    void claimEvents(added).then((claimed) => {
+      if (!alive.current || !allowedAtReceipt) return;
+      schedule(claimed.filter((event) => freshAfterMount(event, enteredAt.current, now) && freshAfterMount(event, enteredAt.current, Date.now())));
+    });
+  // Callbacks work on refs, no changing state dependencies.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [events, demoMode]);
 
   function enqueueDemo(level: EliteEnergyLevel) {
-    const ev = { key: `demo:${level}:${Date.now()}:${Math.random().toString(36).slice(2)}`, level, label: 'Демо (локальный стенд)' };
-    setQueue((q) => [...q, ev].slice(0, 8));
+    schedule([{ key: 'preview:' + level + ':' + Date.now(), level, label: 'Демонстрация' }]);
   }
 
-  return (
-    <>
-      {active && assets && (
-        <div aria-live="polite" aria-label={`Эффект начисления ${labelFor(active.level)}`} style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 1200, display: 'grid', placeItems: 'center' }}>
-          <div style={{ position: 'relative', width: 'min(520px, 78vw)', aspectRatio: '1 / 1', filter: 'drop-shadow(0 18px 50px rgba(0,0,0,.45))' }}>
-            {!reduced ? (
-              <video
-                key={active.key}
-                autoPlay
-                muted
-                playsInline
-                preload="metadata"
-                poster={assets.still}
-                onError={() => setPhase('fallback')}
-                onEnded={() => { setActive(null); setPhase('idle'); }}
-                style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-              >
-                <source src={assets.webm} type="video/webm" />
-                <source src={assets.mp4} type="video/mp4" />
-              </video>
-            ) : (
-              <img src={assets.still} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
-            )}
-            <div style={{ position: 'absolute', left: '50%', bottom: '8%', transform: 'translateX(-50%)', padding: '8px 14px', borderRadius: 999, background: 'rgba(10,14,24,.72)', color: '#fff', fontWeight: 800, letterSpacing: '.02em', fontSize: 16, border: '1px solid rgba(255,255,255,.18)', backdropFilter: 'blur(6px)' }}>
-              ELITE ENERGY {labelFor(active.level)} {active.label ? `· ${active.label}` : ''}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {demoControls && (
-        <div style={{ position: 'fixed', right: 12, bottom: 12, zIndex: 1300, display: 'flex', gap: 8, flexWrap: 'wrap', maxWidth: 320, padding: 10, borderRadius: 12, background: 'rgba(10,14,24,.82)', color: '#fff', border: '1px solid rgba(255,255,255,.14)', boxShadow: '0 8px 24px rgba(0,0,0,.35)' }}>
-          <div style={{ width: '100%', fontSize: 12, opacity: .85 }}>B8 демо ELITE ENERGY (локально)</div>
-          <button type="button" onClick={() => enqueueDemo('x1')} style={btnStyle}>×1</button>
-          <button type="button" onClick={() => enqueueDemo('x1_5')} style={btnStyle}>×1.5</button>
-          <button type="button" onClick={() => enqueueDemo('x2')} style={btnStyle}>×2</button>
-        </div>
-      )}
-    </>
-  );
+  return <>
+    {active && <EnergyPresentation key={active.event.key} active={active} onFinish={finish} />}
+    {demoControls && demoMode && <div style={{ position:'fixed', right:12,bottom:12,zIndex:1300,padding:12,background:'#071019', color:'#fff' }}>
+      <span>Демо: </span>
+      {(['x1','x1_5','x2'] as const).map((level) => <button key={level} type="button" onClick={() => enqueueDemo(level)}>{labelFor(level)}</button>)}
+    </div>}
+  </>;
 }
 
-const btnStyle: React.CSSProperties = { padding: '8px 10px', borderRadius: 10, border: '1px solid rgba(255,255,255,.25)', background: 'rgba(255,255,255,.08)', color: '#fff', cursor: 'pointer', fontWeight: 700 };
+function EnergyPresentation({ active, onFinish }: { active: Active; onFinish: () => void }) {
+  const { event, low, reduced } = active;
+  const assets = energyAssets(event.level, low);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const closeRef = useRef(onFinish);
+  closeRef.current = onFinish;
+  const [moving, setMoving] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    let cancelled = false;
+    let timer = 0;
+    let firstTimeout = 0;
+    let frameId = 0;
+    let didPresent = false;
+    let attempt = 0;
+    let fallback = false;
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const stop = () => {
+      if (cancelled) return;
+      cancelled = true;
+      video?.pause();
+      closeRef.current();
+    };
+    const staticFallback = () => {
+      if (cancelled || fallback) return;
+      fallback = true;
+      // Avoid any later start or decode. Leave the live text + approved still
+      // readable for the short fallback interval.
+      window.clearTimeout(firstTimeout);
+      window.clearTimeout(timer);
+      if (video) {
+        didPresent = true;
+        if (frameId && video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(frameId);
+        video.pause();
+        video.removeEventListener('playing', playing);
+        video.removeEventListener('error', onError);
+        video.removeAttribute('src');
+        video.load();
+      }
+      setMoving(false);
+      timer = window.setTimeout(stop, 900);
+    };
+    const onReduced = () => { if (mediaQuery.matches) staticFallback(); };
+    const presented = () => {
+      if (cancelled || didPresent) return;
+      didPresent = true;
+      window.clearTimeout(firstTimeout);
+      setMoving(true);
+    };
+    const playing = () => {
+      if (!video) return;
+      if (video.requestVideoFrameCallback) frameId = video.requestVideoFrameCallback(presented);
+      else presented();
+    };
+    let primary = '';
+    let secondary = '';
+    const playSource = (src: string) => {
+      if (!video || cancelled || fallback) return;
+      const generation = ++attempt;
+      video.src = src;
+      void video.play().catch(() => { if (!cancelled && !fallback && generation === attempt) onError(); });
+    };
+    const onError = () => {
+      if (cancelled || fallback || !video) return;
+      if (!didPresent && attempt === 1) playSource(secondary);
+      else staticFallback();
+    };
+    if (reduced || !video || mediaQuery.matches) {
+      timer = window.setTimeout(stop, 1200);
+    } else {
+      const mp4 = Boolean(video.canPlayType('video/mp4; codecs="avc1.4D401F"'));
+      primary = mp4 ? assets.mp4 : assets.webm;
+      secondary = mp4 ? assets.webm : assets.mp4;
+      video.muted = true;
+      video.addEventListener('playing', playing);
+      video.addEventListener('ended', stop);
+      video.addEventListener('error', onError);
+      mediaQuery.addEventListener('change', onReduced);
+      firstTimeout = window.setTimeout(() => { if (!didPresent) staticFallback(); }, 750);
+      timer = window.setTimeout(stop, durations[event.level] + 1050);
+      playSource(primary);
+    }
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      window.clearTimeout(firstTimeout);
+      mediaQuery.removeEventListener('change', onReduced);
+      if (video) {
+        if (frameId && video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(frameId);
+        video.removeEventListener('playing', playing);
+        video.removeEventListener('ended', stop);
+        video.removeEventListener('error', onError);
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      }
+    };
+  }, [assets.mp4, assets.webm, event.level, reduced]);
+
+  const number = labelFor(event.level).substring(1);
+  const animationDuration = event.level === 'x2' ? 440 : event.level === 'x1_5' ? 270 : 180;
+  return createPortal(
+    <div className={styles.energyLayer} aria-live="polite" role="status" aria-label={'Выступление подтверждено: множитель ' + labelFor(event.level)}>
+      <div className={styles.energy} data-testid="art9-elite-energy" data-level={event.level} data-quality={low ? 'low' : 'high'}
+        data-moving={String(moving)} style={{ '--duration': animationDuration + 'ms' } as CSSProperties}>
+        <img className={styles.energyMedia} src={assets.still} alt="" draggable={false} />
+        {!reduced && <video ref={videoRef} className={styles.energyMedia} data-presented={String(moving)} muted playsInline preload="none" aria-hidden="true" />}
+        <div className={styles.energyWords}>
+          <div className={styles.energyKicker}>Выступление подтверждено</div>
+          <strong className={styles.energyDigit}><small>×</small>{number}</strong>
+          <div className={styles.energyRank}>{rankText[event.level]}</div>
+        </div>
+        {event.label && <span className={styles.energyName}>{event.label}</span>}
+        <span className={styles.energyBrand}>ELITE ENERGY</span>
+      </div>
+    </div>, document.body);
+}

@@ -6,12 +6,12 @@ import type { GameUpdate, UpdateMedia } from '../../lib/game/update-release-stat
 import { createWinterImmersionAudio, type ImmersionCue } from '@/lib/winter-capital/immersion-audio';
 import { journalStationAt, LETTER_BEATS, nextLetterStep, type JournalLetterStep } from './journal-view';
 import styles from './update-presentation.module.css';
+import { LINE_OF_FIELD_ID, LineOfFieldPresentation } from './LineOfFieldPresentation';
 
 const routePoints = [[23,23],[98,34],[175,19],[251,30],[329,21],[404,34],[482,20],[555,29]] as const;
 const roman = ['I','II','III','IV','V','VI','VII','VIII'];
 const artRoot = '/art/winter-journal';
 const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LINE_OF_FIELD_ID = 'line-of-field-2026-b8';
 const LINE_TRAILER_SRC = '/assets/art7/trailer/footballrace-art77-trailer-web.mp4';
 const LINE_TRAILER_POSTER = '/assets/art7/trailer/footballrace-art77-poster.webp';
 
@@ -221,7 +221,14 @@ function TrailerIntro({ onDone }: { onDone: () => void }) {
   </div>;
 }
 
-export function UpdatePresentation({ update, onClose }: { update: GameUpdate; onClose: () => void }) {
+export function UpdatePresentation(props: { update: GameUpdate; onClose: () => void; trailerFromGesture?: boolean }) {
+  // The actual server-resolved release uses ART-7; the journal keeps its winter presentation.
+  return props.update.id === LINE_OF_FIELD_ID
+    ? <LineOfFieldPresentation {...props} />
+    : <JournalPresentation {...props} />;
+}
+
+function JournalPresentation({ update, onClose }: { update: GameUpdate; onClose: () => void }) {
   const lineMode = isLineOfField(update);
   const [phase, setPhase] = useState<'trailer' | 'presentation'>(lineMode ? 'trailer' : 'presentation');
   const dialog = useRef<HTMLDialogElement>(null);

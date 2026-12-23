@@ -222,7 +222,7 @@ export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: Audit
     const coverageStatus = (opts?.demo ? 'confirmed_complete' : 'incomplete') as TeamOfWeekWeek['coverageStatus'];
     const coverageNote = opts?.demo
       ? `Демо-режим локального стенда B8.3.1: состав собран из подтверждённых демонстрационных данных для визуальной проверки.`
-      : `Покрытие данных неполное (локальная демонстрационная выборка). Полная 11-ка публикуется только при подтверждённом полном покрытии.`;
+      : `Покрытие данных неполное. Наличие 11 кандидатов не считается доказательством полноты. Полная 11-ка публикуется только при подтверждённом полном покрытии.`;
     const publishable = completeByCandidates && coverageStatus === 'confirmed_complete';
 
     const week: TeamOfWeekWeek = {

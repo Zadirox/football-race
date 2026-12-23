@@ -34,6 +34,12 @@ export function buildTeamOfWeekSnapshot(payload: TeamOfWeekPayload, week: TeamOf
   if (week.coverageStatus !== 'confirmed_complete') publishBlockers.push('coverage_not_confirmed_complete');
   if (week.status !== 'final') publishBlockers.push('week_not_final');
   if (week.slots.some((s) => !s.player)) publishBlockers.push('incomplete_slots');
+  const ids = week.slots.map(s => s.player?.canonicalPlayerId?.trim());
+  if (week.formation !== '4-3-3' || week.slots.length !== 11 || new Set(week.slots.map(s => s.slot)).size !== 11 ||
+      week.slots.some(s => s.player?.position !== s.position ||
+        s.position !== (s.slot === 'GK' ? 'GK' : ['LB','CB1','CB2','RB'].includes(s.slot) ? 'DEF' :
+          ['LM','CM','RM'].includes(s.slot) ? 'MID' : 'FWD'))) publishBlockers.push('invalid_formation');
+  if (ids.some(id => !id) || new Set(ids).size !== 11) publishBlockers.push('invalid_identity');
   const publishAllowed = publishBlockers.length === 0;
 
   const hashPayload = {

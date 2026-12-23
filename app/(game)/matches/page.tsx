@@ -18,6 +18,9 @@ async function getActiveSeasonId(): Promise<string | null> {
 
 export default async function MatchesPage() {
   const snapshot = await loadCurrentPredictionSnapshot();
+  if (process.env.NODE_ENV === 'production' && (snapshot.demo || snapshot.degraded || !hasDatabase())) {
+    return <p>Данные сезона временно недоступны.</p>;
+  }
   const viewer = await getViewer().catch(() => null);
   const seasonId = snapshot.season?.id ?? await getActiveSeasonId();
 
@@ -37,13 +40,12 @@ export default async function MatchesPage() {
   }
 
   return (
-    <div className="container page game-page-overlay">
-      <MatchesClient
+    <MatchesClient
         matches={snapshot.matches}
         gameDate={snapshot.matchday?.gameDate}
         lineupsByMatch={lineupsByMatch}
         isAuthenticated={Boolean(viewer?.profileId)}
-      />
-    </div>
+        demo={snapshot.demo && !hasDatabase()}
+    />
   );
 }

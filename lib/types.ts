@@ -351,6 +351,8 @@ export type MatchLineupView = {
 export type CardBonusReportSource = 'batch' | 'historical';
 
 export type CardBonusReportItemView = {
+  performanceMultiplier?: number | null;
+  compensationMultiplier?: number | null;
   reportId: string;
   profileId: string;
   lineupSlotId: string;

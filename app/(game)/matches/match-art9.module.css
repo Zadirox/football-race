@@ -1,0 +1,52 @@
+/* Локальные адаптации эталонной структуры к реальным контрактам. */
+.route { min-width: 0; }
+.route :global(.fr-match .mc-stat-track[data-unavailable="true"]) > b {
+  background: #67706c; opacity: .24;
+}
+.route :global(.fr-match .mc-player-card) .liveCard {
+  --card-w: min(100%, 170px);
+  width: min(100%, 170px);
+  height: auto;
+  aspect-ratio: 170/252;
+}
+.route :global(.fr-match .mc-scoreboard),
+.route :global(.fr-match .mc-archive-top) {
+  /* Тот же утверждённый WebP, анимация и геометрия из ART-7.5. */
+  min-width: 0;
+}
+.route :global(.fr-match .mc-scoremeta > span:first-child) {
+  min-width: 0; overflow-wrap: anywhere;
+}
+.route :global(.fr-match .mc-pstats) { margin-top: 6px; }
+.route :global(.fr-match .mc-archive-hero) { min-width: 0; }
+.route :global(.fr-match .mc-fixture-state .mc-badge) { max-width: 100%; }
+.route :global(.fr-match .mc-match-chip > span) { min-width: 0; text-align: left; }
+.leagueFilter { display: flex; align-items: center; justify-content: space-between; gap: 8px; grid-column: 1/-1; margin: 0 0 6px; color: var(--muted, #a9b8b2); font-size: .75rem; }
+.leagueFilter label { display: flex; align-items: center; gap: 8px; }
+.leagueFilter select { color-scheme: dark; max-width: 100%; min-width: 0; border: 1px solid var(--line,#35413e); background: var(--surface,#141b19); color: var(--ink,#f2f7f0); border-radius: 4px; padding: 5px 8px; min-height: 36px; }
+.wideEmpty { grid-column: 1/-1; }
+.requestNotice { grid-column: 1/-1; color: var(--mc-muted); padding: 6px 0; font-size: .82rem; }
+.details { color: var(--mc-muted); padding: 7px 0; font-size: .76rem; }
+.details summary { cursor: pointer; min-height: 30px; display: flex; align-items: center; }
+@container match-art (min-width:920px) {
+  /* Фильтр нужен реальным многолиговым турам. Без него готовая композиция неизменна. */
+  .route :global(.fr-match--match):has(.leagueFilter) :global(.mc-scoreboard) { grid-row: 4; }
+  .route :global(.fr-match--match):has(.leagueFilter) :global(.mc-view-tabs) { grid-row: 5; }
+  .route :global(.fr-match--match):has(.leagueFilter) :global(.mc-pane) { grid-row: 4/span 2; }
+  .route .withNotice :global(.mc-scoreboard) { grid-row: 4; }
+  .route .withNotice :global(.mc-view-tabs) { grid-row: 5; }
+  .route .withNotice :global(.mc-pane) { grid-row: 4/span 2; }
+  .route .withNotice:has(.leagueFilter) :global(.mc-scoreboard) { grid-row: 5; }
+  .route .withNotice:has(.leagueFilter) :global(.mc-view-tabs) { grid-row: 6; }
+  .route .withNotice:has(.leagueFilter) :global(.mc-pane) { grid-row: 5/span 2; }
+}
+@container match-art (max-width:430px) {
+  .route :global(.fr-match .mc-scorefooter) { align-items: start; font-size: .62rem; }
+  .route :global(.fr-match .mc-scorefooter > span:first-child) { overflow-wrap: anywhere; min-width: 0; }
+  .route :global(.fr-match .mc-scoremeta .mc-badge) { max-width: 52%; flex-shrink: 1; }
+  .route :global(.fr-match .mc-archive-meta > span) { font-size: .68rem; }
+  .route :global(.fr-match .mc-spotlight) { grid-template-columns: minmax(0,1fr); }
+  .route :global(.fr-match .mc-award) { grid-column: 1; }
+  .route :global(.fr-match .mc-match-chip) { white-space: normal; }
+  .route :global(.fr-match .mc-contrib-row) { gap: 5px; }
+}

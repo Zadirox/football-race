@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>B7.2 Ручная проверка идентификации футболистов</title>
+<title>B9 Ручная проверка идентификации футболистов</title>
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#f6f7fb;color:#1a1a1a}
 header{background:#16324f;color:#fff;padding:16px 20px}
@@ -41,7 +41,8 @@ tr.resolved-old td{background:#f7fff7}
 </head>
 <body>
 <header>
-  <h1>B7.2 — Ручная проверка идентификации футболистов (единый инструмент)</h1>
+  <h1>B9 — Ручная проверка идентификации футболистов (единый инструмент)</h1>
+  <p>Сверено по локальному реестру B7.1. Из 255 записей у 225 есть кандидат, у 30 совпадений нет. Одного имени недостаточно для подтверждения.</p>
   <p>Текущий набор к проверке: <span id="totalUnresolved"></span> карточек (из mapping_results.json, unresolved). Старый пакет v2: 150 карточек. Авто-подтверждённые из старого пакета: <span id="resolvedOld"></span>.</p>
   <p>Решения сохраняются в localStorage браузера. Экспортируйте JSON/CSV после проверки. Production не меняется.</p>
 </header>

@@ -39,6 +39,7 @@ export function UpdateCenter({ profileId, releases, automatic, qa = false }: {
   profileId: string; releases: readonly Release[]; automatic: boolean; qa?: boolean;
 }) {
   const [active, setActive] = useState<Release>();
+  const [manualOpen, setManualOpen] = useState(false);
   const [history, setHistory] = useState(false);
   const restoredFocus = useRef<HTMLButtonElement>(null);
   const [seenIds, setSeenIds] = useState<ReadonlySet<string>>(() => new Set(releases.filter((r) => r.seenAt).map((r) => r.id)));
@@ -70,6 +71,7 @@ export function UpdateCenter({ profileId, releases, automatic, qa = false }: {
   function openRelease(release: Release) {
     if (activeRef.current) return;
     activeRef.current = release;
+    setManualOpen(true);
     setHistory(false);
     setActive(release);
   }
@@ -119,6 +121,7 @@ export function UpdateCenter({ profileId, releases, automatic, qa = false }: {
         if (hasLocalSeen(currentKey)) return;
         // Do not mark seen before actual presentation mount.
         activeRef.current = latest;
+        setManualOpen(false);
         setHistory(false);
         setActive(latest);
       };
@@ -154,6 +157,6 @@ export function UpdateCenter({ profileId, releases, automatic, qa = false }: {
         <span>{issue.title}</span><small>{!issue.seenAt && !seenIds.has(issue.id) ? 'Новое · ' : ''}{issue.label}</small>
       </button>)}
     </div>}
-    {active && <UpdatePresentation key={active.id} update={active} onClose={closeActive} />}
+    {active && <UpdatePresentation key={active.id} update={active} onClose={closeActive} trailerFromGesture={manualOpen} />}
   </div>;
 }

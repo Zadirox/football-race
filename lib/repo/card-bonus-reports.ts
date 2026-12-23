@@ -7,6 +7,8 @@ type DbClient = ReturnType<typeof db>;
 export type CardBonusReportSource = 'batch' | 'historical';
 
 type ReportItemDbRow = {
+  performance_multiplier?: number | null;
+  compensation_multiplier?: number | null;
   report_id: string;
   profile_id: string;
   lineup_slot_id: string | null;
@@ -51,6 +53,8 @@ function mapItem(row: ReportItemDbRow): CardBonusReportItemView {
     matchId: row.match_id ?? '',
     awarded: row.awarded,
     points: toNum(row.points),
+    performanceMultiplier: row.performance_multiplier ?? null,
+    compensationMultiplier: row.compensation_multiplier ?? null,
     cardName: row.card_name,
     cardPhotoUrl: row.card_photo_url,
     cardTeamName: row.card_team_name,
@@ -123,6 +127,7 @@ export async function listCardBonusReportsForProfile(
       i.match_id::text as match_id,
       i.awarded,
       i.points,
+      perf.multiplier as performance_multiplier, perf.compensation as compensation_multiplier,
       i.card_name,
       i.card_photo_url,
       i.card_team_name,
@@ -138,10 +143,23 @@ export async function listCardBonusReportsForProfile(
       s.seen_at
     from card_bonus_report_items i
     join card_bonus_reports r on r.id = i.report_id
+    left join lateral (
+      select case when e.awarded_points=e.proven_points then e.proven_multiplier else e.provisional_multiplier end::float as multiplier,
+             a.multiplier::float as compensation, a.total_points
+        from player_performance_evaluations e
+        join catchup_points_awards a on a.profile_id=e.profile_id and a.season_id=e.season_id
+          and a.source_event_key='card_bonus:' || e.lineup_slot_id::text and a.source_kind='card_bonus'
+          and a.status='awarded' and a.engine_mode='enabled' and a.base_points=e.awarded_points
+       where e.lineup_slot_id=i.lineup_slot_id and e.profile_id=i.profile_id and e.season_id=i.season_id
+         and e.match_id=i.match_id and e.card_instance_id=i.card_instance_id and e.engine_mode='enabled'
+       order by e.last_evaluated_at desc limit 1
+    ) perf on r.summary->>'unified' = 'true'
     left join card_bonus_report_seen s on s.report_id = i.report_id and s.profile_id = ${profileId}
     where i.profile_id = ${profileId}
       and i.season_id = ${seasonId}
       and i.awarded = true
+      -- Доначисление создаёт новую версию полного итога. В журнале показываем только действующую.
+      and (r.summary->>'unified' is distinct from 'true' or i.points=perf.total_points)
     order by i.created_at desc, i.id desc
     limit 500
   `;

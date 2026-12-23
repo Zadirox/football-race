@@ -108,7 +108,7 @@ export type ScoutingReport = {
 
 export type FootballIntelligencePayload = {
   generatedAt: string;
-  source: 'cached_fixture';
+  source: 'cached_fixture' | 'real';
   sourceLabel: string;
   forms: PlayerFormSummary[];
   accrualHistory: CardAccrualHistoryItem[];

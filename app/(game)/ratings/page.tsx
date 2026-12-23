@@ -1,4 +1,4 @@
-﻿import { Suspense } from 'react';
+import { Suspense } from 'react';
 import { Panel } from '@/components/ui/Panel';
 import { RatingsClient, type CatchupPreview, type ManagerRatingView, type CollectorRatingView } from './RatingsClient';
 import { buildRatings } from '@/lib/game/scoring';
@@ -14,6 +14,10 @@ import { buildDailyCatchupSnapshot, selectActiveParticipants } from '@/lib/bonus
 import { buildManagerRatingRow, sortManagerRatingRows, type ManagerSlotInput } from '@/lib/bonus2/ratings/manager';
 import { computeCollectorRating, sortCollectorRatingRows } from '@/lib/bonus2/ratings/collector';
 import { db } from '@/lib/db';
+import { hasDatabase } from '@/lib/env';
+import { listCollection } from '@/lib/repo/cards';
+import type { OwnedCardView } from '@/lib/types';
+import { buildRatingsDemo } from './rating-demo';
 import { gameDateOf } from '@/lib/time';
 
 function buildCatchupPreview(snapshot: Awaited<ReturnType<typeof loadSeasonSnapshot>>): CatchupPreview | null {
@@ -53,6 +57,9 @@ function buildCatchupPreview(snapshot: Awaited<ReturnType<typeof loadSeasonSnaps
 
 async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?: string }> }) {
   const snapshot = await loadSeasonSnapshot();
+  if (process.env.NODE_ENV === 'production' && (snapshot.demo || snapshot.degraded || !hasDatabase())) {
+    return <p>Данные сезона временно недоступны.</p>;
+  }
   const rows = buildRatings(snapshot.ratingsSeed);
   const accuracy2 = buildAccuracyRatingRows(snapshot.ratingsSeed.map((r) => ({ profileId: r.profileId, answered: r.answered, correct: r.correct })));
   const accuracy2ById = Object.fromEntries(accuracy2.map((r) => [r.profileId, r]));
@@ -178,17 +185,29 @@ async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?:
     // keep safe placeholders
   }
 
+  // Только read-only существующая коллекция. Демонстрационное владение никогда
+  // не поступает в реальную сессию и не выделяется через query-параметры.
+  const demo = snapshot.demo && !hasDatabase();
+  const demoPresentation = demo ? buildRatingsDemo(rows, snapshot.me?.profileId ?? null) : null;
+  let ownedCards: OwnedCardView[] | null = demoPresentation?.own ?? null;
+  if (!demo && snapshot.me?.profileId) {
+    const collection = await listCollection(snapshot.me.profileId, snapshot.season.id).catch(() => null);
+    if (collection) ownedCards = Array.from(new Map(collection.map(card => [card.id, card])).values());
+  }
+
   return (
     <RatingsClient
-      rows={rows}
+      rows={demoPresentation?.rows ?? rows}
       meId={snapshot.me?.profileId ?? null}
       closedDays={closedDays}
       selectedDayId={selectedDayId}
-      dayResults={dayResults}
+      dayResults={demoPresentation ? dayResults.map(row => ({ ...row, avatarUrl: demoPresentation.rows.find(r => r.profileId === row.profileId)?.avatarUrl ?? row.avatarUrl })) : dayResults}
       preferDay={Boolean(params.day && params.day === selectedDayId)}
       accuracy2ById={accuracy2ById}
-      managerRows={manager}
-      collectorRows={collector}
+      managerRows={demoPresentation?.manager ?? manager}
+      collectorRows={demoPresentation?.collector ?? collector}
+      ownedCards={ownedCards}
+      demo={demo}
       catchupPreview={buildCatchupPreview(snapshot)}
     />
   );
@@ -196,10 +215,10 @@ async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?:
 
 export default async function RatingsPage({ searchParams }: { searchParams?: Promise<{ day?: string }> }) {
   return (
-    <div className="container page">
-      <Suspense fallback={<Panel title="Рейтинги" subtitle="Собираем таблицу...">Загрузка...</Panel>}>
+    <Panel title="Рейтинги" subtitle="Дистанция, очки, точность и новые показатели сезона." size="wide" winterRoom="ratings">
+      <Suspense fallback={<p role="status">Собираем таблицу…</p>}>
         <RatingsContent searchParams={searchParams} />
       </Suspense>
-    </div>
+    </Panel>
   );
 }

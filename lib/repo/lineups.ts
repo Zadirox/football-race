@@ -401,15 +401,16 @@ export async function getMyLineup(
            and se0.season_id = ls.season_id
            and se0.kind = 'lineup_bonus'
            and se0.ref_table = 'lineup_slot'
-           and se0.ref_id = ls.id::text
+           and se0.ref_id = ls.id
          order by se0.created_at desc
          limit 1
       ) se on true
       left join lateral (
-        select ppe0.id, ppe0.proven_multiplier, ppe0.awarded_points, ppe0.status, ppe0.finalized_at
+        select ppe0.id, case when ppe0.awarded_points=ppe0.proven_points then ppe0.proven_multiplier else ppe0.provisional_multiplier end as proven_multiplier, ppe0.awarded_points, ppe0.status, ppe0.finalized_at
           from player_performance_evaluations ppe0
          where ppe0.lineup_slot_id = ls.id
-           and ppe0.match_id = ls.match_id
+           and ppe0.match_id = ls.match_id and ppe0.engine_mode = 'enabled'
+           and ppe0.profile_id = ls.profile_id and ppe0.season_id = ls.season_id and ppe0.card_instance_id = ls.card_instance_id
          order by ppe0.last_evaluated_at desc
          limit 1
       ) ppe on true
@@ -418,8 +419,8 @@ export async function getMyLineup(
           from catchup_points_awards cpa0
          where cpa0.profile_id = ls.profile_id
            and cpa0.season_id = ls.season_id
-           and cpa0.source_kind = 'lineup_slot'
-           and cpa0.source_event_key like '%' || ls.id::text || '%'
+           and cpa0.source_kind = 'card_bonus' and cpa0.engine_mode = 'enabled' and cpa0.status = 'awarded'
+           and cpa0.source_event_key = 'card_bonus:' || ls.id::text
          order by cpa0.created_at desc
          limit 1
       ) cpa on true
@@ -444,12 +445,12 @@ export async function getMyLineup(
     const compMult = row.compensation_multiplier == null ? null : toNumber(row.compensation_multiplier);
 
     // Unified read: prefer confirmed legacy lineup_card_results; fallback to unified score_event/evaluation.
-    const unifiedAwarded = (sePoints != null && sePoints > 0) || (evalPoints != null && evalPoints > 0);
+    const unifiedAwarded = sePoints != null && sePoints > 0 && evalPoints === sePoints;
     const bonusAwarded = lcrAwarded || unifiedAwarded;
-    const bonusPoints = lcrAwarded ? lcrPoints : (sePoints ?? evalPoints ?? lcrPoints);
+    const bonusPoints = lcrAwarded ? lcrPoints : unifiedAwarded ? sePoints : null;
     const bonusEventId = row.bonus_result_id ?? row.se_bonus_event_id ?? (row.eval_id ? `eval:${row.eval_id}` : null);
     const bonusAwardedAt = row.bonus_awarded_at ? toIso(row.bonus_awarded_at) : (row.se_bonus_created_at ? toIso(row.se_bonus_created_at) : (row.eval_finalized_at ? toIso(row.eval_finalized_at) : null));
-    const bonusSource = lcrAwarded && unifiedAwarded ? 'mixed' : lcrAwarded ? 'legacy' : unifiedAwarded ? 'unified' : null;
+    const bonusSource = unifiedAwarded ? 'unified' : lcrAwarded ? 'legacy' : null;
 
     return {
       matchId,
@@ -459,7 +460,7 @@ export async function getMyLineup(
       bonusPoints,
       bonusMethod: method ?? (unifiedAwarded ? 'auto' : null),
       bonusEventId,
-      performanceMultiplier: perfMult,
+      performanceMultiplier: unifiedAwarded ? perfMult : null,
       compensationMultiplier: compMult,
       bonusAwardedAt,
       bonusSource,

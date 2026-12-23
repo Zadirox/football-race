@@ -1,447 +1,236 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import styles from './ratings-room.module.css';
-import '../art75-compact.css';
 import Link from 'next/link';
-import { Panel, EmptyState } from '@/components/ui/Panel';
-import { avatarColor } from '@/components/map/MapBoard';
+import { FutCard } from '@/components/cards/FutCard';
 import { dayResultDieLabel, formatDayAccuracy } from '@/lib/game/day-results';
 import { formatAccuracy, type RatingRow } from '@/lib/game/scoring';
 import type { ClosedMatchdayOption } from '@/lib/repo/matchday-results';
-import type { MatchdayResultView } from '@/lib/types';
+import type { CardRarity, MatchdayResultView, OwnedCardView } from '@/lib/types';
+import './ratings-art9.css';
 
 type Mode = 'distance' | 'points' | 'accuracy' | 'manager' | 'collector' | 'day';
 
 export type Accuracy2View = {
-  profileId: string;
-  answered: number;
-  correct: number;
-  rawAccuracy: number | null;
-  adjustedAccuracy: number | null;
-  calibration: boolean;
-  status: 'calibration' | 'rated';
-  minAnswers: number;
+  profileId: string; answered: number; correct: number; rawAccuracy: number | null;
+  adjustedAccuracy: number | null; calibration: boolean; status: 'calibration' | 'rated'; minAnswers: number;
 };
-
 export type ManagerRatingView = {
-  profileId: string;
-  nickname: string;
-  avatarUrl?: string | null;
-  status: 'calibration' | 'rated';
-  calibration: boolean;
-  finalizedSlots: number;
-  sumFinalizedMultipliers: number;
-  managerScore: number | null;
-  preliminary: boolean;
+  profileId: string; nickname: string; avatarUrl?: string | null; status: 'calibration' | 'rated';
+  calibration: boolean; finalizedSlots: number; sumFinalizedMultipliers: number; managerScore: number | null; preliminary: boolean;
 };
-
 export type CollectorRatingView = {
-  profileId: string;
-  nickname: string;
-  avatarUrl?: string | null;
-  status: 'preliminary' | 'ready';
-  calibration: boolean;
-  uniqueOwned: number;
-  uniqueCatalog: number;
-  unresolvedOwned: number;
-  collectorScore: number | null;
-  preliminary: boolean;
+  profileId: string; nickname: string; avatarUrl?: string | null; status: 'preliminary' | 'ready';
+  calibration: boolean; uniqueOwned: number; uniqueCatalog: number; unresolvedOwned: number; collectorScore: number | null; preliminary: boolean;
 };
-
 export type CatchupPreview = {
-  gameDate: string;
-  pointsMultiplier: number;
-  pointsGapPercent: number;
-  pointsBand: string;
-  top3AveragePoints: number;
-  distanceGapPercent: number;
-  distanceRewardTier: string;
-  distanceCubesTotal: number;
-  activeCount: number;
-  preview: boolean;
+  gameDate: string; pointsMultiplier: number; pointsGapPercent: number; pointsBand: string;
+  top3AveragePoints: number; distanceGapPercent: number; distanceRewardTier: string; distanceCubesTotal: number;
+  activeCount: number; preview: boolean;
+};
+type Standing = {
+  profileId: string; nickname: string; avatarUrl?: string | null;
+  rank: number | null; value: number | null; status: 'confirmed' | 'preliminary' | 'insufficient';
+  detail: string;
+};
+type Props = {
+  rows: RatingRow[]; meId: string | null; closedDays: ClosedMatchdayOption[]; selectedDayId: string | null;
+  dayResults: MatchdayResultView[]; preferDay?: boolean; accuracy2ById?: Record<string, Accuracy2View>;
+  managerRows?: ManagerRatingView[]; collectorRows?: CollectorRatingView[]; catchupPreview?: CatchupPreview | null;
+  ownedCards?: OwnedCardView[] | null; demo?: boolean;
 };
 
-const TABS: Array<{ key: Mode; label: string }> = [
-  { key: 'distance', label: 'Дистанция' },
-  { key: 'points', label: 'Очки' },
-  { key: 'accuracy', label: 'Точность 2.0' },
-  { key: 'manager', label: 'Менеджер' },
-  { key: 'collector', label: 'Коллекционер' },
-  { key: 'day', label: 'За день' },
+const MODES = [
+  { key: 'distance', label: 'Дистанция', title: 'Пройденная дистанция', color: '#8af1d5', unit: 'клеток',
+    motif: 'M4 23h34M5 19c8-11 20-12 30-12M6 13c6-7 16-10 29-10M9 29l26-11',
+    method: 'Текущая клетка игрового поля. При равной клетке учитывается время финиша, затем очки.' },
+  { key: 'points', label: 'Очки', title: 'Набранные очки', color: '#eeda9e', unit: 'очков',
+    motif: 'M5 6h32v24H5zM10 15h8m6 0h8M10 22h8m6 0h8',
+    method: 'Начисленные очки участника. При равенстве учитывается дистанция.' },
+  { key: 'accuracy', label: 'Прогнозы', title: 'Точность прогнозов', color: '#8abfff', unit: '%',
+    motif: 'M21 5a14 14 0 1 0 14 14M21 11a8 8 0 1 0 8 8m-8 0L37 4m-7 0h7v7',
+    method: 'Скорректированная точность с учётом средней точности лиги. До 50 ответов показатель отмечен как калибровочный.' },
+  { key: 'day', label: 'Игровой день', title: 'Итоги игрового дня', color: '#ff9f87', unit: 'верно',
+    motif: 'M4 28h34M7 23l10-10 7 3L35 5m-8 0h8v8',
+    method: 'Количество верных прогнозов за выбранный закрытый игровой день. При равенстве учитывается точность.' },
+  { key: 'manager', label: 'Менеджер', title: 'Эффективность менеджера', color: '#a8f3a5', unit: '%',
+    motif: 'M5 10 21 5l16 5v15l-16 7L5 25zM5 10l16 7 16-7m-16 7v15M11 21l5 2m10 0 5-2',
+    method: 'Сумма финальных множителей / (2 × число финальных учтённых слотов) × 100%. Минимум 20 слотов, до этого — калибровка. Учитывается максимальный доказанный уровень.' },
+  { key: 'collector', label: 'Коллекционер', title: 'Рейтинг коллекционеров', color: '#d5b9ff', unit: '%',
+    motif: 'M8 5h20v25H8zM29 9l8 3-6 19M13 21l5-8 5 8z',
+    method: 'Уникальные футболисты во владении / уникальные футболисты в каталоге × 100%. Клубная и национальная карточка одного футболиста считаются одним футболистом.' },
+] as const;
+const RU = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
+const STATUSES = { confirmed: 'Подтверждено', preliminary: 'Предварительно', insufficient: 'Недостаточно данных' };
+const RARITIES: { key: CardRarity; label: string; css: string }[] = [
+  { key: 'common', label: 'Обычные', css: 'common' }, { key: 'rare', label: 'Редкие', css: 'rare' },
+  { key: 'epic', label: 'Эпические', css: 'epic' }, { key: 'legend', label: 'Легендарные', css: 'legendary' },
 ];
-
-function formatGameDate(gameDate: string): string {
-  const date = new Date(`${gameDate}T12:00:00Z`);
-  if (Number.isNaN(date.getTime())) return gameDate;
-  return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: 'Europe/Moscow' });
+const pad = (n: number) => String(n).padStart(2, '0');
+const finite = (n: number | null | undefined): n is number => typeof n === 'number' && Number.isFinite(n);
+function formatGameDate(gameDate: string) {
+  const d = new Date(`${gameDate}T12:00:00Z`);
+  return Number.isNaN(d.getTime()) ? gameDate : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: 'Europe/Moscow' });
 }
-
-function formatPct(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) return '—';
-  return `${value.toFixed(1).replace(/\.0$/, '')}%`;
+function score(n: number | null, unit: string) {
+  return finite(n) ? RU.format(n) + (unit === '%' ? '%' : '') : '—';
 }
-
-function distanceRewardLabel(tier: string): string {
-  switch (tier) {
-    case 'wood_1': return '1 деревянный кубик';
-    case 'silver_1': return '1 серебряный кубик';
-    case 'silver_2': return '2 серебряных кубика';
-    case 'silver_3': return '3 серебряных кубика';
-    default: return 'нет награды';
-  }
+function Score({ row, unit }: { row: Standing; unit: string }) {
+  return <>{score(row.value, unit)} {finite(row.value) && unit !== '%' && <small>{unit}</small>}</>;
 }
-
-function Avatar({ name, avatarUrl }: { name: string; avatarUrl?: string | null }) {
-  return (
-    <span
-      className="avatar avatar--sm"
-      aria-hidden="true"
-      style={{
-        background: avatarUrl ? undefined : `linear-gradient(150deg, ${avatarColor(name, 0)}, ${avatarColor(name, 1)})`,
-        overflow: 'hidden',
-      }}
-    >
-      {avatarUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={avatarUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-      ) : (
-        name.slice(0, 1).toUpperCase()
-      )}
-    </span>
-  );
+function Avatar({ row }: { row: Pick<Standing, 'avatarUrl' | 'nickname'> }) {
+  return <span className="frl-avatar" aria-hidden="true"><span className="frl-person" />{row.avatarUrl && <img src={row.avatarUrl} alt="" width={256} height={256} decoding="async" className="frl-photo" onError={e => { e.currentTarget.hidden = true; }} />}</span>;
 }
-
-function PlayerCell({ nickname, avatarUrl, profileId, meId }: { nickname: string; avatarUrl?: string | null; profileId: string; meId: string | null }) {
-  return (
-    <Link href={`/profile/${profileId}`} className={styles.person}>
-      <Avatar name={nickname} avatarUrl={avatarUrl} />
-      <span className={styles.personName}>{nickname}</span>
-      {profileId === meId && <span className={styles.you}>Вы</span>}
-    </Link>
-  );
+function PersonLink({ row, children, className }: { row: Standing; children: React.ReactNode; className?: string }) {
+  return <Link href={`/profile/${encodeURIComponent(row.profileId)}`} className={className}>{children}</Link>;
 }
-
-function SeasonPlayerCell({ row, meId }: { row: RatingRow; meId: string | null }) {
-  return <PlayerCell nickname={row.nickname} avatarUrl={row.avatarUrl} profileId={row.profileId} meId={meId} />;
-}
-
-type Medal = { profileId: string; nickname: string; avatarUrl?: string | null; rank: number };
-function Podium({ leaders, meId }: { leaders: Medal[]; meId: string | null }) {
-  if (!leaders.length) return null;
-  const ordered = [...leaders].sort((a,b)=>a.rank-b.rank);
-  return <div className={`frl-podium ${styles.podium}`} data-count={leaders.length} aria-label="Лидеры зачёта">
-    {ordered.map(row => <article className={`frl-podium-cell frl-podium-${row.rank} ${styles.stand}`} key={row.profileId} data-place={row.rank}>
-      <div className="frl-racing-number" aria-hidden="true">{String(row.rank).padStart(2,'0')}</div>
-      <Link href={`/profile/${row.profileId}`} aria-label={`Место ${row.rank}: ${row.nickname}${row.profileId === meId ? ', вы' : ''}`} className={`${styles.leaderLink} frl-pilot`} data-me={row.profileId === meId}>
-        <div className={styles.portrait}>
-          {row.rank === 1 && <svg aria-hidden="true" className={styles.crown} viewBox="0 0 42 28"><path d="M5 8l8 6 8-11 8 11 8-6-4 17H9z" fill="#c88a37" stroke="#ffe0a2" strokeWidth="2" /><path d="M9 21h24m-12-9v5" stroke="#ffedc5" strokeWidth="1.6" /><circle cx="21" cy="3" r="2" fill="#fff1d0" /></svg>}
-          <Avatar name={row.nickname} avatarUrl={row.avatarUrl} />
-        </div>
-        <div className="frl-pilot-info">
-          <p>{row.rank === 1 ? 'Лидер' : `Место ${row.rank}`}</p>
-          <h3 className={styles.nameplate}>{row.nickname}{row.profileId === meId ? <span className="frl-you"> вы</span> : ''}</h3>
-          <div className="frl-score">#{row.rank}</div>
-        </div>
-      </Link>
-      <div className={styles.step} aria-hidden="true">{row.rank}</div>
-      <svg aria-hidden="true" className={styles.laurel} viewBox="0 0 74 40" fill="none" stroke="currentColor" strokeWidth="1.15"><path d="M32 36C16 33 8 22 5 5m37 31C58 33 66 22 69 5M15 25C8 24 6 19 4 15m15 15C11 32 7 28 5 24m21 10c-4-1-8-7-8-12m-5-3c-3-3-4-7-3-11m49 17c7-1 9-6 11-10M55 30c8 2 12-2 14-6m-21 10c4-1 8-7 8-12m5-3c3-3 4-7 3-11" /></svg>
-    </article>)}
+function Podium({ rows, meId, unit }: { rows: Standing[]; meId: string | null; unit: string }) {
+  const leaders = rows.filter(r => r.status === 'confirmed' && r.rank !== null && r.rank >= 1 && r.rank <= 3);
+  if (!leaders.length) return <div className="frl-blank"><strong>Пьедестал ждёт результатов</strong><p>Здесь появятся участники с подтверждёнными местами.</p></div>;
+  // Места являются исходными: предварительный #3 не заменяется участником #4.
+  return <div className="frl-podium" aria-label="Три места пьедестала">
+    {[1,2,3].map(rank => {
+      const row = leaders.find(r=>r.rank===rank);
+      return <article className={`frl-podium-cell frl-podium-${rank}${row?'':' frl-podium-pending'}`} key={rank}>
+        <div className="frl-racing-number" aria-hidden="true">{pad(rank)}</div>
+        {row ? <PersonLink row={row} className="frl-pilot">
+          <Avatar row={row}/><div className="frl-pilot-info"><p>{rank === 1 ? 'Лидер' : `Место ${rank}`}</p>
+            <h3>{row.nickname} {row.profileId === meId && <span className="frl-you">Вы</span>}</h3><div className="frl-score"><Score row={row} unit={unit}/></div>
+          </div>
+        </PersonLink> : <div className="frl-pilot"><span className="frl-avatar" aria-hidden="true"><span className="frl-person"/></span><div className="frl-pilot-info"><p>Место {rank}</p><h3>Не подтверждено</h3><div className="frl-score">—</div></div></div>}
+      </article>;
+    })}
   </div>;
 }
+function Header({ title, kicker, index, demo }: {title:string;kicker:string;index:string;demo:boolean}) {
+  return <header className="frl-head"><div><p className="frl-overline">{kicker}</p><h1>{title}</h1>{demo && <p className="frl-caption">Демонстрационные данные</p>}</div><span className="frl-index" aria-hidden="true">{index}</span></header>;
+}
+function SectionHead({ kicker, title }: {kicker:string;title:string}) {
+  return <div className="frl-sectionhead"><p className="frl-overline">{kicker}</p><h2>{title}</h2></div>;
+}
+function CollectionGallery({ cards, row, rows, meId, demo, onOpenRank, onBack }: { cards: OwnedCardView[] | null; row?: CollectorRatingView; rows: Standing[]; meId: string | null; demo: boolean; onOpenRank:()=>void; onBack:()=>void }) {
+  const [rarity, setRarity] = useState<CardRarity | 'all'>('all');
+  const [chosen, setChosen] = useState<string | null>(null);
+  const uniqueCards = Array.from(new Map((cards ?? []).map(c => [c.id, c])).values());
+  const filtered = uniqueCards.filter(c=>rarity==='all' || c.rarity===rarity);
+  const featured = rarity === 'all' ? RARITIES.flatMap(r=>{const c=filtered.find(x=>x.rarity===r.key);return c?[c]:[];}) : filtered.slice(0, 4);
+  const selected = featured.find(c=>c.id===chosen);
+  const completion = finite(row?.collectorScore) ? Math.min(100,Math.max(0,row.collectorScore)) : null;
+  return <section className="fr-leaders frl-collector" style={{'--frl-accent':'#d5b9ff'} as CSSProperties}>
+    <div className="frl-stage frl-gallery-stage">
+      <Header title="Коллекционер" kicker="Дорога к вершине / Коллекции" index="06" demo={demo}/>
+      <div className="frl-gallery">
+        <div className="frl-collection-stats">
+          <p className="frl-overline">Моя коллекция</p>
+          <div className="frl-collection-number">{finite(row?.collectorScore) ? RU.format(row!.uniqueOwned) : '—'} {row?.uniqueCatalog ? <small>/ {RU.format(row.uniqueCatalog)}</small>:null}</div>
+          <p className="frl-caption">Уникальных футболистов {row?.preliminary ? '· предварительно' : ''}</p>
+          {completion!==null && <div className="frl-rail" role="meter" aria-label="Доля собранного каталога" aria-valuenow={completion} aria-valuemin={0} aria-valuemax={100}><span style={{'--frl-fill':`${completion}%`} as CSSProperties}/></div>}
+          <nav className="frl-rarity-filter" aria-label="Редкости"><button type="button" data-rarity="all" aria-pressed={rarity==='all'} onClick={()=>{setRarity('all');setChosen(null);}}>Вся витрина</button>
+            {RARITIES.map(r=><button type="button" key={r.key} data-rarity={r.key} aria-pressed={rarity===r.key} onClick={()=>{setRarity(r.key);setChosen(null);}}><i className={`frl-rarity-${r.css}`} aria-hidden="true"/><span>{r.label}</span><strong>{cards===null?'—':RU.format(uniqueCards.filter(c=>c.rarity===r.key).length)}</strong></button>)}</nav>
+          <p className="frl-caption frl-rarity-description">Счётчики редкости — уникальные карточки; общий показатель — футболисты.</p>
+        </div>
+        <div className="frl-museum">
+          <div className="frl-gallery-label"><span>Витрина</span><strong>{rarity==='all'?'Избранное из коллекции':RARITIES.find(r=>r.key===rarity)?.label}</strong></div>
+          {featured.length ? <div className="frl-exhibit">{featured.map(c=><div className="frl-plinth" key={c.id}><div className="frl-cardbox"><FutCard card={c} size="sm" interactive={false} className="art9-gallery-card"/></div><button type="button" className="frl-card-label" aria-pressed={chosen===c.id} onClick={()=>setChosen(chosen===c.id?null:c.id)}>{c.playerName}</button></div>)}</div> :
+          <div className="frl-blank"><strong>{cards===null?'Коллекция недоступна':'В этой подборке нет карточек'}</strong><p>{cards===null?'Данные владения не получены.':'Другие редкости можно открыть слева или сверху.'}</p></div>}
+          {selected && <div className="frl-inscription" aria-live="polite"><strong>{selected.playerName}</strong><span>{selected.clubName || selected.nationalTeam} · {selected.position ?? selected.roleGroup}</span><button type="button" onClick={()=>setChosen(null)}>Скрыть сведения</button></div>}
+        </div>
+      </div>
+    </div>
+    <div className="frl-collect-foot"><SectionHead kicker="Лидеры сезона" title="Первый ряд"/><div className="frl-collect-actions"><button type="button" onClick={onBack}>Все рейтинги</button><button type="button" onClick={onOpenRank}>Открыть рейтинг <span aria-hidden="true">→</span></button><Link href="/collection">Моя коллекция</Link></div></div>
+    <Podium rows={rows} meId={meId} unit="%"/>
+  </section>;
+}
+function distanceRewardLabel(tier:string):string {
+  return ({wood_1:'1 деревянный кубик',silver_1:'1 серебряный кубик',silver_2:'2 серебряных кубика',silver_3:'3 серебряных кубика'} as Record<string,string>)[tier] ?? 'нет награды';
+}
+function CatchupDetails({ data }: { data: CatchupPreview }) {
+  return <details className="frl-method art9-catchup"><summary>Компенсация отставания · предварительный расчёт</summary><dl>
+    <dt>Игровой день</dt><dd>{formatGameDate(data.gameDate)}</dd><dt>Ваш множитель очков</dt><dd>×{data.pointsMultiplier.toFixed(2)}</dd><dt>Отставание по очкам</dt><dd>{score(data.pointsGapPercent,'%')}</dd><dt>Ориентир топ-3 (очки)</dt><dd>{data.top3AveragePoints.toFixed(1)}</dd><dt>Отставание по дистанции</dt><dd>{score(data.distanceGapPercent,'%')}</dd><dt>Компенсация дистанции</dt><dd>{distanceRewardLabel(data.distanceRewardTier)}</dd><dt>Активных участников</dt><dd>{data.activeCount}</dd>
+  </dl><p>Множитель применяется только к правильным прогнозам, точным счетам и бонусам карточек. Достижения не умножаются. Значения показаны как предварительный расчёт по текущему снимку.</p></details>;
+}
 
-export function RatingsClient({
-  rows,
-  meId,
-  closedDays,
-  selectedDayId,
-  dayResults,
-  preferDay = false,
-  accuracy2ById = {},
-  managerRows = [],
-  collectorRows = [],
-  catchupPreview = null,
-}: {
-  rows: RatingRow[];
-  meId: string | null;
-  closedDays: ClosedMatchdayOption[];
-  selectedDayId: string | null;
-  dayResults: MatchdayResultView[];
-  preferDay?: boolean;
-  accuracy2ById?: Record<string, Accuracy2View>;
-  managerRows?: ManagerRatingView[];
-  collectorRows?: CollectorRatingView[];
-  catchupPreview?: CatchupPreview | null;
-}) {
-  const searchParams = useSearchParams();
-  const modeParam = searchParams.get('mode');
-  const initialMode: Mode = modeParam === 'collection' ? 'collector' : modeParam === 'day' ? 'day' : modeParam === 'accuracy' ? 'accuracy' : modeParam === 'manager' ? 'manager' : (preferDay ? 'day' : 'distance');
-  const [mode, setMode] = useState<Mode>(initialMode);
-  const router = useRouter();
-  const pathname = usePathname();
-  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
-  function moveTab(event: KeyboardEvent<HTMLButtonElement>, i: number) {
-    const next = event.key === 'ArrowRight' ? (i + 1) % TABS.length : event.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length : event.key === 'Home' ? 0 : event.key === 'End' ? TABS.length - 1 : -1;
-    if (next < 0) return;
-    const tab = TABS[next];
-    if (!tab) return;
-    event.preventDefault();
-    setMode(tab.key);
-    tabsRef.current[next]?.focus();
+export function RatingsClient({rows, meId, closedDays,selectedDayId,dayResults,preferDay=false,accuracy2ById={},managerRows=[],collectorRows=[],catchupPreview=null,ownedCards=null,demo=false}: Props) {
+  const params=useSearchParams(),router=useRouter(),pathname=usePathname();
+  const rawMode=params.get('mode');
+  const mode: Mode=rawMode==='collection'?'collector':MODES.some(x=>x.key===rawMode)?rawMode as Mode:preferDay?'day':'distance';
+  const gallery=params.get('tab')==='collector';
+  const discipline=MODES.find(d=>d.key===mode) ?? MODES[0]!;
+  const tabs=useRef<(HTMLButtonElement|null)[]>([]);
+  const [picks,setPicks]=useState<Partial<Record<Mode,string[]>>>({});
+  const [note,setNote]=useState('');
+  function navigate(next:Mode, galleryView=false) {
+    const nextParams=new URLSearchParams(params.toString());
+    nextParams.set('mode',next);
+    nextParams.delete('view');
+    if(galleryView)nextParams.set('tab','collector');else nextParams.delete('tab');
+    if(next!=='day')nextParams.delete('day');
+    setNote('');
+    // Все категории уже загружены из единого payload; не повторяем серверную выборку при смене вкладки.
+    window.history.replaceState(null,'',`${pathname}?${nextParams.toString()}`);
   }
-
-  const byDistance = rows;
-  const byPoints = [...rows].sort((a, b) => a.pointsRank - b.pointsRank);
-  const byAccuracy = [...rows].sort((a, b) => {
-    const aa = accuracy2ById[a.profileId];
-    const bb = accuracy2ById[b.profileId];
-    const av = aa?.adjustedAccuracy ?? -1;
-    const bv = bb?.adjustedAccuracy ?? -1;
-    if (bv !== av) return bv - av;
-    if (b.answered !== a.answered) return b.answered - a.answered;
-    return b.correct - a.correct;
-  });
-  const byManager = [...managerRows].sort((a, b) => (b.managerScore ?? -1) - (a.managerScore ?? -1) || b.finalizedSlots - a.finalizedSlots || a.profileId.localeCompare(b.profileId));
-  const byCollector = [...collectorRows].sort((a, b) => (b.collectorScore ?? -1) - (a.collectorScore ?? -1) || b.uniqueOwned - a.uniqueOwned || a.profileId.localeCompare(b.profileId));
-
-  const list = mode === 'distance' ? byDistance : mode === 'points' ? byPoints : byAccuracy;
-  const placement = (row: RatingRow) => mode === 'distance' ? row.distanceRank : mode === 'points' ? row.pointsRank : null;
-  const leaders = (mode === 'day'
-    ? dayResults.flatMap(row => row.rank === undefined ? [] : [{ ...row, rank: row.rank }])
-    : mode === 'manager'
-      ? byManager.filter(r => r.managerScore !== null).slice(0, 3).map((r, i) => ({ profileId: r.profileId, nickname: r.nickname, avatarUrl: r.avatarUrl, rank: i + 1 }))
-      : mode === 'collector'
-        ? byCollector.filter(r => r.collectorScore !== null).slice(0, 3).map((r, i) => ({ profileId: r.profileId, nickname: r.nickname, avatarUrl: r.avatarUrl, rank: i + 1 }))
-        : mode === 'accuracy'
-          ? byAccuracy.filter(r => (accuracy2ById[r.profileId]?.adjustedAccuracy ?? null) !== null).slice(0, 3).map((r, i) => ({ profileId: r.profileId, nickname: r.nickname, avatarUrl: r.avatarUrl, rank: i + 1 }))
-          : list.flatMap(row => { const rank = placement(row); return rank === null ? [] : [{ ...row, rank }]; })).slice(0, 3);
-
-  const isCollectorMode = mode === 'collector';
-  const screenTitle = isCollectorMode ? 'Коллекционер' : 'Рейтинги';
-  const screenSub = isCollectorMode ? 'Коллекция как витрина достижений. Карточки не дают бустов и не участвуют в старте.' : 'Дистанция, очки, точность и новые показатели сезона. Компенсация и новые рейтинги работают в режиме предварительного расчёта до включения B4.';
-  const screenIndex = isCollectorMode ? '07' : '06';
-  return (
-    <section className={`fr-leaders ${isCollectorMode ? 'frl-collector' : 'frl-rankings'}`} data-frl-root="" data-frl-section={isCollectorMode ? 'collector' : 'ratings'}>
-      <div className={`frl-stage ${isCollectorMode ? 'frl-gallery-stage' : ''}`}>
-        <header className="frl-head">
-          <div>
-            <p className="frl-overline">Футбольная гонка <span>{screenIndex}</span></p>
-            <h1>{screenTitle}</h1>
-            <p className="frl-caption">{screenSub}</p>
-          </div>
-          <div className="frl-index" aria-hidden="true">{screenIndex}</div>
-        </header>
-      <div className={styles.room}>
-        <div className={styles.scoreboard}>
-          <div className={styles.filters}>
-            <div className={styles.tabs} role="tablist" aria-label="Вид рейтинга">
-              {TABS.map((tab, i) => <button key={tab.key} id={`rating-tab-${tab.key}`}
-                ref={el => { tabsRef.current[i] = el; }} type="button" role="tab" aria-selected={mode === tab.key}
-                aria-controls="rating-table" tabIndex={mode === tab.key ? 0 : -1}
-                onClick={() => setMode(tab.key)} onKeyDown={event => moveTab(event, i)}>{tab.label}</button>)}
-            </div>
-            {mode === 'day' && closedDays.length > 0 && <label className={styles.date}>Игровой день
-              <select value={selectedDayId ?? ''} onChange={event => router.push(`${pathname}?day=${encodeURIComponent(event.target.value)}`, { scroll: false })}>
-                {closedDays.map(day => <option key={day.id} value={day.id}>{formatGameDate(day.gameDate)}</option>)}
-              </select>
-            </label>}
-          </div>
-          <Podium leaders={leaders} meId={meId} />
-        </div>
-
-        {catchupPreview && mode !== 'day' && (
-          <div className={styles.catchupCard} aria-label="Предварительный расчёт компенсации">
-            <div className={styles.catchupTitle}>Компенсация отставания (предварительный расчёт)</div>
-            <div className={styles.catchupGrid}>
-              <div><span className={styles.catchupLabel}>Игровой день</span><strong>{formatGameDate(catchupPreview.gameDate)}</strong></div>
-              <div><span className={styles.catchupLabel}>Ваш множитель очков</span><strong>×{catchupPreview.pointsMultiplier.toFixed(2)}</strong></div>
-              <div><span className={styles.catchupLabel}>Отставание по очкам</span><strong>{formatPct(catchupPreview.pointsGapPercent)}</strong></div>
-              <div><span className={styles.catchupLabel}>Ориентир топ-3 (очки)</span><strong>{catchupPreview.top3AveragePoints.toFixed(1)}</strong></div>
-              <div><span className={styles.catchupLabel}>Компенсация дистанции</span><strong>{distanceRewardLabel(catchupPreview.distanceRewardTier)}</strong></div>
-              <div><span className={styles.catchupLabel}>Активных участников</span><strong>{catchupPreview.activeCount}</strong></div>
-            </div>
-            <p className={styles.catchupNote}>Множитель применяется только к правильным прогнозам, точным счетам и бонусам карточек. Достижения не умножаются. До включения B4 значения показаны как предварительный расчёт по текущему снимку.</p>
-          </div>
-        )}
-
-        <div id="rating-table" role="tabpanel" aria-labelledby={`rating-tab-${mode}`}>
-          {mode === 'day' ? (
-            <DayResultsView closedDays={closedDays} dayResults={dayResults} meId={meId} />
-          ) : mode === 'manager' ? (
-            <ManagerView rows={byManager} meId={meId} />
-          ) : mode === 'collector' ? (
-            <CollectorView rows={byCollector} meId={meId} />
-          ) : list.length === 0 ? (
-            <EmptyState title="Пока пусто" text="Рейтинг появится, как только участники сделают первые броски и ответят на вопросы." />
-          ) : (
-            <table className={`table table--cards ${styles.table}`}>
-              <thead>
-                <tr>
-                  <th>Место</th>
-                  <th>Участник</th>
-                  {mode === 'distance' && (<><th>Клетка</th><th>Финиш</th></>)}
-                  {mode === 'points' && (<><th>Очки</th><th>Клетка</th></>)}
-                  {mode === 'accuracy' && (<><th>Скорр. точность</th><th>Обычная точность</th><th>Верно</th><th>Ответов</th><th>Статус</th></>)}
-                </tr>
-              </thead>
-              <tbody>
-                {list.map((row, idx) => {
-                  const a2 = accuracy2ById[row.profileId];
-                  const rank = mode === 'accuracy' ? idx + 1 : placement(row);
-                  const low = mode === 'accuracy' && !!a2?.calibration;
-                  return (
-                    <tr key={row.profileId} data-me={row.profileId === meId} data-low={low}>
-                      <td className={`rank ${styles.rank}`} data-top={rank ?? undefined}>{rank === null ? '—' : `#${rank}`}</td>
-                      <td data-label="Участник">
-                        <div className="table-value table-value--stack">
-                          <SeasonPlayerCell row={row} meId={meId} />
-                          {mode === 'accuracy' && low && <span className="card__meta">калибровка (минимум {a2?.minAnswers ?? 50} ответов)</span>}
-                        </div>
-                      </td>
-                      {mode === 'distance' && (
-                        <>
-                          <td data-label="Клетка"><span className="table-value"><strong>{row.position}</strong></span></td>
-                          <td className="card__meta" data-label="Финиш">{row.finishedAt ? new Date(row.finishedAt).toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' }) : 'в пути'}</td>
-                        </>
-                      )}
-                      {mode === 'points' && (
-                        <>
-                          <td data-label="Очки"><strong>{row.points}</strong></td>
-                          <td data-label="Клетка">{row.position}</td>
-                        </>
-                      )}
-                      {mode === 'accuracy' && (
-                        <>
-                          <td data-label="Скорр. точность"><strong>{formatPct((a2?.adjustedAccuracy ?? null) !== null ? (a2!.adjustedAccuracy! * 100) : null)}</strong></td>
-                          <td data-label="Обычная точность">{formatAccuracy(row.accuracy)}</td>
-                          <td data-label="Верно">{row.correct}</td>
-                          <td data-label="Ответов">{row.answered}</td>
-                          <td data-label="Статус">{a2?.calibration ? 'Калибровка' : 'Зачёт'}</td>
-                        </>
-                      )}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-        </div>
-
-        <div className={styles.explainGrid}>
-          <section className={styles.explainCard}>
-            <h3 className={styles.explainTitle}>Уровни выступлений карточек</h3>
-            <p className={styles.explainText}>Хорошее выступление — ×1. Отличное выступление — ×1,5. Герой матча — ×2. Применяется максимальный доказанный уровень.</p>
-          </section>
-          <section className={styles.explainCard}>
-            <h3 className={styles.explainTitle}>Рейтинг «Менеджер»</h3>
-            <p className={styles.explainText}>Сумма финальных множителей выступлений / (2 × число финальных учтённых слотов) × 100%. Минимум 20 слотов. До порога — калибровка.</p>
-          </section>
-          <section className={styles.explainCard}>
-            <h3 className={styles.explainTitle}>Рейтинг «Коллекционер»</h3>
-            <p className={styles.explainText}>Уникальные футболисты во владении / уникальные футболисты в каталоге × 100%. Клубная и национальная карточка одного футболиста считаются одним футболистом.</p>
-          </section>
-        </div>
+  function moveTab(e:KeyboardEvent<HTMLButtonElement>,i:number) {
+    const next=e.key==='ArrowRight'?(i+1)%MODES.length:e.key==='ArrowLeft'?(i+MODES.length-1)%MODES.length:e.key==='Home'?0:e.key==='End'?MODES.length-1:-1;
+    if(next<0 || !MODES[next])return;
+    e.preventDefault();navigate(MODES[next]!.key);tabs.current[next]?.focus();
+  }
+  const collectorStandings:Standing[]=[...collectorRows].sort((a,b)=>(b.collectorScore??-1)-(a.collectorScore??-1)||b.uniqueOwned-a.uniqueOwned||a.profileId.localeCompare(b.profileId)).map((r,i)=>({...r,rank:i+1,value:r.collectorScore,status:r.collectorScore===null?'insufficient':r.preliminary?'preliminary':'confirmed',detail:`${r.uniqueOwned} / ${r.uniqueCatalog || '—'} футболистов${r.unresolvedOwned?` · ${r.unresolvedOwned} не сопоставлено`:''}`}));
+  let standings: Standing[];
+  if(mode==='collector') standings=collectorStandings;
+  else if(mode==='manager') standings=[...managerRows].sort((a,b)=>(b.managerScore??-1)-(a.managerScore??-1)||b.finalizedSlots-a.finalizedSlots||a.profileId.localeCompare(b.profileId)).map((r,i)=>({...r,rank:i+1,value:r.managerScore,status:r.managerScore===null?'insufficient':r.preliminary||r.calibration?'preliminary':'confirmed',detail:`${r.finalizedSlots} слотов · сумма × ${RU.format(r.sumFinalizedMultipliers)}${r.calibration?' · калибровка':''}`}));
+  else if(mode==='day') standings=dayResults.map(r=>({...r,rank:r.rank??null,value:r.correct,status:r.rank===undefined?'insufficient':'confirmed',detail:`${r.correct}/${r.total} · ${formatDayAccuracy(r.correct,r.total)} · ${dayResultDieLabel(r.dieTier)??'без кубика'}${r.bonusHit?' (+бонус)':''}`}));
+  else if(mode==='accuracy') standings=[...rows].sort((a,b)=>(accuracy2ById[b.profileId]?.adjustedAccuracy??-1)-(accuracy2ById[a.profileId]?.adjustedAccuracy??-1)||b.answered-a.answered||b.correct-a.correct).map((r,i)=>{const a=accuracy2ById[r.profileId];return {...r,rank:i+1,value:finite(a?.adjustedAccuracy)?a.adjustedAccuracy*100:null,status:!finite(a?.adjustedAccuracy)?'insufficient':a?.calibration?'preliminary':'confirmed',detail:`${r.correct}/${r.answered} · обычная ${formatAccuracy(r.accuracy)}${a?.calibration?` · калибровка до ${a.minAnswers}`:''}`};});
+  else standings=(mode==='points'?[...rows].sort((a,b)=>a.pointsRank-b.pointsRank):rows).map(r=>({...r,rank:mode==='points'?r.pointsRank:r.distanceRank,value:mode==='points'?r.points:r.position,status:'confirmed',detail:mode==='points'?`Клетка ${r.position}`:r.finishedAt?`Финиш ${new Date(r.finishedAt).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'})}`:'В пути'}));
+  const own=standings.find(r=>r.profileId===meId);
+  const selected=picks[mode]??(own?[own.profileId]:[]);
+  const compared=selected.flatMap(id=>{const r=standings.find(x=>x.profileId===id);return r?[r]:[];});
+  function toggle(id:string) {
+    let next:string[];
+    if(selected.includes(id)){next=selected.filter(x=>x!==id);setNote('Участник убран из сравнения.');}
+    else if(selected.length===2){next=selected[0]===meId?[selected[0]!,id]:[id,selected[1]!];setNote('Участник заменён в сравнении.');}
+    else {next=[...selected,id];setNote('Участник добавлен в сравнение.');}
+    setPicks(old=>({...old,[mode]:next}));
+  }
+  const max=Math.max(1,...standings.filter(r=>r.status==='confirmed'&&finite(r.value)).map(r=>r.value!));
+  const diff=compared.length===2 && compared.every(r=>r.status==='confirmed'&&finite(r.value))?Math.abs(compared[0]!.value!-compared[1]!.value!):null;
+  const navigation=<><nav className="art9-ratings-navigation" aria-label="Раздел рейтингов"><button type="button" aria-pressed={!gallery} onClick={()=>navigate(gallery?'distance':mode)}>Турнирные таблицы</button><button type="button" aria-pressed={gallery} onClick={()=>navigate('collector',true)}>Коллекционер</button></nav>{demo&&<p className="art9-ratings-demo">Демонстрационные данные · не связаны с игрой</p>}</>;
+  if(gallery) return <div className="art9-leader-container fr74-content" data-art-screen="collector">{navigation}<CollectionGallery cards={ownedCards} row={collectorRows.find(r=>r.profileId===meId)} rows={collectorStandings} meId={meId} demo={demo} onOpenRank={()=>navigate('collector')} onBack={()=>navigate('distance')}/></div>;
+  return <div className="art9-leader-container fr74-content" data-art-screen="rankings">
+    {navigation}
+    <section className="fr-leaders frl-rankings" data-leaders-view="rankings" style={{'--frl-accent':discipline.color} as CSSProperties}>
+      <div className="frl-stage">
+        <Header title="Рейтинги" kicker="Дорога к вершине / Участники" index={pad(MODES.findIndex(d=>d.key===mode)+1)} demo={demo}/>
+        <nav className="frl-disciplines" aria-label="Категории рейтингов">{MODES.map((d,i)=><button key={d.key} type="button" aria-pressed={d.key===mode} ref={el=>{tabs.current[i]=el;}} onClick={()=>navigate(d.key)} onKeyDown={e=>moveTab(e,i)}><svg viewBox="0 0 42 36" aria-hidden="true"><path d={d.motif}/></svg><span>{d.label}</span></button>)}</nav>
+        <div className="frl-board-title"><div><p className="frl-overline">Табло лидеров</p><h2>{discipline.title}</h2></div>{own?.rank && own.status==='confirmed' ? <div className="frl-own">Ваша позиция <strong>#{own.rank}</strong></div>:null}</div>
+        {mode==='day' && closedDays.length>0 && <label className="art9-rating-day">Игровой день<select value={selectedDayId??''} onChange={e=>{const p=new URLSearchParams(params.toString());p.set('mode','day');p.set('day',e.target.value);router.push(`${pathname}?${p.toString()}`,{scroll:false});}}>{closedDays.map(d=><option key={d.id} value={d.id}>{formatGameDate(d.gameDate)}</option>)}</select></label>}
+        {mode==='collector' && <button type="button" className="art9-open-gallery" onClick={()=>navigate('collector',true)}>Витрина коллекции →</button>}
+        <Podium rows={standings} meId={meId} unit={discipline.unit}/>
       </div>
+      <details className="frl-method"><summary>Как читать этот рейтинг</summary><p>{discipline.method}</p></details>
+      <div className="frl-workbench">
+        <section className="frl-table-wrap" aria-label="Участники">
+          <SectionHead title="Таблица участников" kicker={mode==='day'&&selectedDayId?formatGameDate(closedDays.find(d=>d.id===selectedDayId)?.gameDate??''):'Сводка сезона'}/>
+          {standings.length?<div className="frl-table-data" role="table" aria-label={discipline.title}>
+            <div className="frl-row frl-rowlabel" role="row"><span role="columnheader">Место</span><span role="columnheader">Участник</span><span role="columnheader">Итог</span><span role="columnheader" className="frl-sr">Действие</span></div>
+            {standings.map(r=><div className={`frl-row ${r.profileId===meId?'frl-current':''}`} role="row" aria-current={r.profileId===meId||undefined} key={r.profileId}>
+              <div role="cell" className="frl-pos">{r.rank!==null&&r.status==='confirmed'?pad(r.rank):'—'}</div>
+              <div role="cell" className="frl-user"><Avatar row={r}/><div><PersonLink row={r}><strong>{r.nickname} {r.profileId===meId&&<span className="frl-you">Вы</span>}</strong></PersonLink><small className={r.status==='confirmed'?'':'frl-wait'}>{r.status!=='confirmed'?`${STATUSES[r.status]} · `:''}{r.detail}</small></div></div>
+              <div role="cell" className="frl-result"><Score row={r} unit={discipline.unit}/></div>
+              <div role="cell"><button type="button" className="frl-compare-button" aria-label={`Сравнение: ${r.nickname}`} aria-pressed={selected.includes(r.profileId)} onClick={()=>toggle(r.profileId)}><span aria-hidden="true">{selected.includes(r.profileId)?'✓':'+'}</span></button></div>
+            </div>)}
+          </div>:<div className="frl-blank"><strong>{mode==='day'&&!closedDays.length?'Пока нет закрытых дней':'В таблице пока нет записей'}</strong><p>Источник не передал показатели.</p></div>}
+        </section>
+        <aside className="frl-compare" aria-label="Сравнение участников">
+          <SectionHead kicker="Один на один" title="Сравнение"/>
+          <div className="frl-compare-area" aria-live="polite">
+            {compared.length?compared.map(r=><div className="frl-comparator" key={r.profileId}><div><Avatar row={r}/><strong>{r.nickname} {r.profileId===meId&&<span className="frl-you">Вы</span>}</strong></div><div className="frl-compare-score"><Score row={r} unit={discipline.unit}/></div><span>{r.rank!==null&&r.status==='confirmed'?`Место #${r.rank}`:STATUSES[r.status]}</span>{r.status==='confirmed'&&finite(r.value)&&<i aria-hidden="true"><b style={{'--frl-fill':`${Math.max(0,Math.min(100,r.value/max*100))}%`} as CSSProperties}/></i>}</div>):<p>Пока никто не выбран.</p>}
+            {diff!==null&&<p className="frl-delta">Разница <strong>{RU.format(diff)} {discipline.unit==='%'?'п. п.':discipline.unit}</strong></p>}
+          </div>
+          <p className="frl-side-note">До двух участников. Нажмите «+» напротив имени, чтобы изменить пару.</p><p className="frl-sr" role="status">{note}</p>
+        </aside>
       </div>
+      {catchupPreview&&mode!=='day'&&<CatchupDetails data={catchupPreview}/>}
     </section>
-  );
-}
-
-function ManagerView({ rows, meId }: { rows: ManagerRatingView[]; meId: string | null }) {
-  return (
-    <table className={`table table--cards ${styles.table}`}>
-      <thead><tr><th>Место</th><th>Участник</th><th>Рейтинг менеджера</th><th>Финальные слоты</th><th>Сумма множителей</th><th>Статус</th></tr></thead>
-      <tbody>
-        {rows.map((row, i) => (
-          <tr key={row.profileId} data-me={row.profileId === meId} data-low={row.calibration}>
-            <td className={`rank ${styles.rank}`} data-top={i + 1}>#{i + 1}</td>
-            <td data-label="Участник"><div className="table-value table-value--stack"><PlayerCell nickname={row.nickname} avatarUrl={row.avatarUrl} profileId={row.profileId} meId={meId} />{row.calibration && <span className="card__meta">калибровка (минимум 20 слотов)</span>}</div></td>
-            <td data-label="Рейтинг менеджера"><strong>{row.managerScore === null ? '—' : formatPct(row.managerScore)}</strong></td>
-            <td data-label="Финальные слоты">{row.finalizedSlots}</td>
-            <td data-label="Сумма множителей">{row.sumFinalizedMultipliers.toFixed(1).replace(/\.0$/, '')}</td>
-            <td data-label="Статус">{row.preliminary ? 'Предварительно' : row.calibration ? 'Калибровка' : 'Зачёт'}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-function CollectorView({ rows, meId }: { rows: CollectorRatingView[]; meId: string | null }) {
-  return (
-    <table className={`table table--cards ${styles.table}`}>
-      <thead><tr><th>Место</th><th>Участник</th><th>Коллекция</th><th>Уникальные</th><th>Каталог</th><th>Статус</th></tr></thead>
-      <tbody>
-        {rows.map((row, i) => (
-          <tr key={row.profileId} data-me={row.profileId === meId} data-low={row.preliminary}>
-            <td className={`rank ${styles.rank}`} data-top={i + 1}>#{i + 1}</td>
-            <td data-label="Участник"><div className="table-value table-value--stack"><PlayerCell nickname={row.nickname} avatarUrl={row.avatarUrl} profileId={row.profileId} meId={meId} />{row.preliminary && <span className="card__meta">предварительный результат при неполном маппинге</span>}</div></td>
-            <td data-label="Коллекция"><strong>{row.collectorScore === null ? '—' : formatPct(row.collectorScore)}</strong></td>
-            <td data-label="Уникальные">{row.uniqueOwned}</td>
-            <td data-label="Каталог">{row.uniqueCatalog || '—'}</td>
-            <td data-label="Статус">{row.preliminary ? 'Предварительно' : 'Зачёт'}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-function DayResultsView({
-  closedDays,
-  dayResults,
-  meId,
-}: {
-  closedDays: ClosedMatchdayOption[];
-  dayResults: MatchdayResultView[];
-  meId: string | null;
-}) {
-  if (closedDays.length === 0) {
-    return <EmptyState title="Пока нет закрытых дней" text="Итоги по дню появятся после того, как первый игровой день будет подведён." />;
-  }
-
-  return (
-    <>
-      {dayResults.length === 0 ? (
-        <EmptyState title="Нет данных за этот день" text="Для выбранного дня пока нет результатов." />
-      ) : (
-        <table className={`table table--cards ${styles.table}`}>
-          <thead>
-            <tr>
-              <th>Место</th>
-              <th>Участник</th>
-              <th>Верно</th>
-              <th>Всего</th>
-              <th>Точность</th>
-              <th>Кубик за день</th>
-            </tr>
-          </thead>
-          <tbody>
-            {dayResults.map((row) => (
-              <tr key={row.profileId} data-me={row.profileId === meId}>
-                <td className={`rank ${styles.rank}`} data-top={row.rank && row.rank <= 3 ? row.rank : undefined}>
-                  {row.rank ? `#${row.rank}` : '—'}
-                </td>
-                <td data-label="Участник">
-                  <PlayerCell nickname={row.nickname} avatarUrl={row.avatarUrl} profileId={row.profileId} meId={meId} />
-                </td>
-                <td data-label="Верно">
-                  <strong>{row.correct}</strong>
-                </td>
-                <td data-label="Всего">{row.total}</td>
-                <td data-label="Точность">{formatDayAccuracy(row.correct, row.total)}</td>
-                <td data-label="Кубик за день">
-                  <span className={styles.dailyDie}>
-                    {row.dieTier && <img src={`/art/reward/details/dice-${row.dieTier}.webp`} alt="" loading="lazy" />}
-                    <span>{dayResultDieLabel(row.dieTier) ?? '—'}{row.bonusHit ? ' (+бонус)' : ''}</span>
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </>
-  );
+  </div>;
 }

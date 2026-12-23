@@ -9,13 +9,14 @@ import { gameUpdates } from '@/lib/game/update-releases';
 
 export function B8DemoClient() {
   const [events, setEvents] = useState<EliteEnergyEvent[]>([]);
+  const [policyMode, setPolicyMode] = useState(false);
   const [cinematicOpen, setCinematicOpen] = useState(false);
   const [showUpdate, setShowUpdate] = useState(false);
   const line = useMemo(() => gameUpdates.find((u) => u.id === 'line-of-field-2026-b8') ?? gameUpdates[0], []);
 
   function push(level: 'x1' | 'x1_5' | 'x2') {
     const key = `demo:${level}:${Date.now()}:${Math.random().toString(36).slice(2)}`;
-    setEvents((prev) => [...prev, { key, level, label: 'демо' }]);
+    setEvents((prev) => [...prev, { key, level, label: 'демо', awardedAt: new Date().toISOString() }]);
   }
 
   const card: React.CSSProperties = { padding: 16, borderRadius: 14, border: '1px solid rgba(255,255,255,.14)', background: 'rgba(255,255,255,.04)' };
@@ -23,7 +24,7 @@ export function B8DemoClient() {
 
   return (
     <main style={{ minHeight: '100vh', padding: '24px 16px 60px', color: '#f5f7ff', background: 'linear-gradient(180deg,#0b1020,#141a2f)' }}>
-      <EliteEnergyOverlay events={events} demoControls={false} />
+      <EliteEnergyOverlay key={String(policyMode)} events={events} demoMode={!policyMode} demoControls={false} />
       <BonusCinematic open={cinematicOpen} onClose={() => setCinematicOpen(false)} />
       {showUpdate && line && <UpdatePresentation update={line} onClose={() => setShowUpdate(false)} />}
 
@@ -38,18 +39,22 @@ export function B8DemoClient() {
 
         <section style={card}>
           <h2 style={{ marginTop: 0 }}>ELITE ENERGY (P0)</h2>
-          <p style={{ opacity: .85 }}>Подтверждённое событие начисления (демо-триггер). Проверка: ×1/×1.5/×2, очередь, dedupe, нет повтора после F5 (sessionStorage), reduced motion fallback.</p>
+          <p style={{ opacity: .85 }}>Подтверждённое событие начисления (демо-триггер). Проверка: ×1/×1,5/×2, одно раскрытие старшего уровня в пачке, дедупликация, отсутствие повтора истории после F5, статический режим Reduced Motion.</p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <button style={btn} onClick={() => push('x1')}>Запустить ×1</button>
             <button style={btn} onClick={() => push('x1_5')}>Запустить ×1.5</button>
             <button style={btn} onClick={() => push('x2')}>Запустить ×2</button>
-            <button style={btn} onClick={() => { push('x1'); push('x1_5'); push('x2'); }}>Очередь ×1 → ×1.5 → ×2</button>
+            <button style={btn} onClick={() => { push('x1'); push('x1_5'); push('x2'); }}>Пачка ×1 / ×1,5 / ×2</button>
+            <button type="button" style={btn} aria-pressed={policyMode} onClick={() => setPolicyMode((value) => !value)}>Режим контракта: {policyMode ? 'вкл.' : 'выкл.'}</button>
+            <button type="button" style={btn} onClick={() => setEvents((prev) => prev.length ? [...prev, prev[prev.length - 1]!] : prev)}>Повтор последнего ID</button>
+            <button type="button" style={btn} onClick={() => setEvents((prev) => [...prev, { key: 'qa-art9-cross-tab', level: 'x2', label: 'Тест двух вкладок', awardedAt: new Date().toISOString() }])}>Единый ID ×2 (две вкладки)</button>
+
           </div>
         </section>
 
         <section style={card}>
           <h2 style={{ marginTop: 0 }}>Кинематографическая сцена ART-5.1 (P0)</h2>
-          <p style={{ opacity: .85 }}>Локальный демо-запуск. Не автозапускается при обычном входе. Закрытие — Esc/кнопка. Управление звуком/паузой — плеер.</p>
+          <p style={{ opacity: .85 }}>Локальный демо-запуск. Закрывается по окончании клипа, Esc или кнопке. Утверждённое видео без добавления неутверждённого звука.</p>
           <button style={btn} onClick={() => setCinematicOpen(true)}>Открыть кинематографическую сцену</button>
         </section>
 

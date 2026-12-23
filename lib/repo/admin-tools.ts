@@ -545,9 +545,13 @@ export async function reviewManualLineupBonus(
         join card_instances ci on ci.id = ls.card_instance_id
         join cards c on c.id = ci.card_id
        where ls.id = ${input.lineupSlotId}
-       limit 1
+       limit 1 for update of ls
     `;
     if (!slot) throw new AppError('NOT_FOUND', 'Слот состава не найден');
+    const [existingEvaluation] = await tx`select id from player_performance_evaluations
+      where lineup_slot_id=${slot.id} and engine_mode='enabled' limit 1`;
+    assertAccrualPathAllowed({ requested:'legacy_lineup_bonus', bonus2Enabled:isBonus2UnifiedAccrualEnabled(),
+      eventHasBonus2Applied:!!existingEvaluation });
     if (slot.match_status !== 'FT') {
       throw new AppError('CONFLICT', 'Подтвердить проверку можно только для завершённого матча (FT).');
     }
@@ -654,6 +658,14 @@ export async function submitManualLineupBonusBatch(
     for (const slotId of visibleSlotIds) {
       const slot = byId.get(slotId);
       if (!slot) throw new AppError('NOT_FOUND', 'Слот состава не найден');
+      // B7.6: mutual exclusion - legacy batch lineup_bonus blocked when unified bonus2 accrual is enabled.
+      const bonus2Enabled = isBonus2UnifiedAccrualEnabled();
+      const [b7Eval] = await (tx as any)`
+        select id from public.player_performance_evaluations
+        where lineup_slot_id = ${slot.id}::uuid and match_id = ${slot.match_id}::uuid and engine_mode = 'enabled'
+        limit 1
+      `;
+      assertAccrualPathAllowed({ requested: 'legacy_lineup_bonus', bonus2Enabled, eventHasBonus2Applied: !!b7Eval });
       const role = slot.role_group;
       if (role !== 'GK' && role !== 'DEF' && role !== 'MID' && role !== 'FWD') {
         throw new AppError('INVALID_INPUT', 'Ручной бонус доступен только для карточек состава (вратарь, защитник, полузащитник, нападающий)');
@@ -705,14 +717,6 @@ export async function submitManualLineupBonusBatch(
       `;
 
       if (shouldAward) {
-        // B7.6: mutual exclusion - legacy batch lineup_bonus blocked when unified bonus2 accrual is enabled.
-        const bonus2Enabled = isBonus2UnifiedAccrualEnabled();
-        const [b7Eval] = await (tx as any)`
-          select id from public.player_performance_evaluations
-          where lineup_slot_id = ${slot.id}::uuid and match_id = ${slot.match_id}::uuid and engine_mode = 'enabled'
-          limit 1
-        `;
-        assertAccrualPathAllowed({ requested: 'legacy_lineup_bonus', bonus2Enabled, eventHasBonus2Applied: !!b7Eval });
         await tx`
           insert into score_events (season_id, profile_id, kind, points, ref_table, ref_id)
           values (${slot.season_id}, ${slot.profile_id}, 'lineup_bonus', ${points}, ${refTable}, ${refId})

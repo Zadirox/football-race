@@ -235,6 +235,16 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
     let pointsAwardsInserted = 0, pointsAwardsSkipped = 0, scoreEventsInserted = 0, scoreEventsSkipped = 0;
     let distanceAwardsInserted = 0, distanceAwardsSkipped = 0, diceInserted = 0;
 
+    const evaluations = pkg.performanceEvaluations;
+    if ([...evaluations, ...pkg.pointsCompensations, ...pkg.distanceCompensations].some(item => item.engineMode !== opts.mode))
+      throw new Error('Несовместимые режимы расчёта');
+    if (new Set(evaluations.map(e => e.lineupSlotId)).size !== evaluations.length)
+      throw new Error('Повтор слота в пакете');
+    const cardAwards = pkg.pointsCompensations.filter(p => p.sourceKind === 'card_bonus');
+    if (opts.mode === 'enabled' && (cardAwards.length !== evaluations.filter(e => e.awardedPoints > 0).length ||
+      new Set(cardAwards.map(p => p.sourceEventKey)).size !== cardAwards.length))
+      throw new Error('Неполный пакет начислений карточек');
+
     // Transaction-scope advisory lock to prevent concurrent apply for same package flow.
     await tx`select pg_advisory_xact_lock(2026, 12021)`;
 
@@ -249,11 +259,40 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
 
     for (const e of pkg.performanceEvaluations) {
       validatePerformanceEval(e);
+      if (opts.mode === 'enabled') {
+        const [slot] = await tx`
+          select md.game_date::text as day from lineup_slots ls
+          join matchdays md on md.id=ls.matchday_id and md.season_id=ls.season_id
+          join matches m on m.id=ls.match_id and m.status='FT'
+          join card_instances ci on ci.id=ls.card_instance_id
+          join cards c on c.id=ci.card_id
+          where ls.id=${e.lineupSlotId} and ls.match_id=${e.matchId} and ls.profile_id=${e.profileId}
+            and ls.season_id=${e.seasonId} and ls.card_instance_id=${e.cardInstanceId}
+            and ls.matchday_id=${e.matchdayId ?? null} and c.rarity=${e.cardRarity} and c.role_group=${e.positionGroup}
+          for update of ls`;
+        if (!slot) throw new Error('Слот не соответствует оценке');
+        const comp = cardAwards.find(p => p.sourceEventKey === 'card_bonus:' + e.lineupSlotId);
+        if (e.awardedPoints > 0 && (!comp || comp.gameDate !== slot.day || comp.profileId !== e.profileId ||
+          comp.seasonId !== e.seasonId || comp.matchdayId !== e.matchdayId || comp.basePoints !== e.awardedPoints))
+          throw new Error('Компенсация не соответствует оценке');
+        const [legacy] = await tx`select 1 from lineup_card_results where lineup_slot_id=${e.lineupSlotId} and method='manual'
+          union all select 1 from score_events se where se.ref_id=${e.lineupSlotId} and se.kind='lineup_bonus'
+          and se.ref_table='lineup_slot' and not exists (select 1 from player_performance_evaluations pe
+            where pe.lineup_slot_id=se.ref_id and pe.engine_mode='enabled' and pe.awarded_points=se.points
+              and pe.profile_id=se.profile_id and pe.season_id=se.season_id)`;
+        if (legacy) throw new Error('Mutual exclusion: ручной результат');
+      }
       const existing = await tx<any[]>`
-        select id, awarded_points from public.player_performance_evaluations
-        where lineup_slot_id=${e.lineupSlotId}::uuid and match_id=${e.matchId}::uuid and rule_version=${e.ruleVersion} and engine_mode=${e.engineMode}
+        select id, awarded_points, rule_version, evaluation_hash from public.player_performance_evaluations
+        where lineup_slot_id=${e.lineupSlotId}::uuid and match_id=${e.matchId}::uuid and engine_mode=${e.engineMode}
         limit 1
       `;
+      if (existing.length && existing[0].rule_version !== e.ruleVersion) throw new Error('Изменилась версия оценки');
+      if (existing.length && existing[0].evaluation_hash === e.evaluationHash && Number(existing[0].awarded_points) === e.awardedPoints) continue;
+      if (existing.length && Number(existing[0].awarded_points) > e.awardedPoints) {
+        warnings.push('Снижение заблокировано: ' + e.lineupSlotId);
+        continue;
+      }
       if (existing.length === 0) {
         await tx`
           insert into public.player_performance_evaluations (
@@ -284,7 +323,7 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
             unknown_reasons=${tx.json((e.unknownReasons ?? []) as any)}, matched_criteria=${tx.json((e.matchedCriteria ?? []) as any)}, level_evals=${tx.json((e.levelEvals ?? []) as any)},
             source_stats=${tx.json((e.sourceStats ?? {}) as any)}, base_points=${asInt(e.basePoints,'basePoints')}, proven_multiplier=${e.provenMultiplier}, provisional_multiplier=${e.provisionalMultiplier},
             proven_points=${asInt(e.provenPoints,'provenPoints')}, provisional_points=${asInt(e.provisionalPoints,'provisionalPoints')}, awarded_points=${asInt(e.awardedPoints,'awardedPoints')},
-            topup_points=${asInt(e.topupPoints ?? 0,'topupPoints')}, evaluation_hash=${e.evaluationHash}, last_evaluated_at=now(), finalized_at=${e.finalizedAt ?? null}
+            topup_points=${Math.max(0, e.awardedPoints - beforeAwarded)}, evaluation_hash=${e.evaluationHash}, last_evaluated_at=now(), finalized_at=${e.finalizedAt ?? null}
           where id=${prev.id}::uuid
         `;
         evaluationsUpdated++;
@@ -365,17 +404,19 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
       if (calc.totalPoints !== p.basePoints + calc.compensationPoints) throw new Error('totalPoints mismatch');
 
       const existingAward = await tx<any[]>`
-        select id, applied_score_event_id from public.catchup_points_awards
+        select id, applied_score_event_id, rules_version from public.catchup_points_awards
         where season_id=${p.seasonId}::uuid and profile_id=${p.profileId}::uuid and source_kind=${p.sourceKind}
-          and source_event_key=${p.sourceEventKey} and rules_version=${p.rulesVersion} and engine_mode=${p.engineMode}
+          and source_event_key=${p.sourceEventKey} and engine_mode=${p.engineMode}
         limit 1
       `;
       if (existingAward.length) {
         const refId = existingAward[0].id;
         const existingAwardRow = await tx<any[]>`select compensation_points, base_points, total_points, multiplier, snapshot_id, game_date from public.catchup_points_awards where id=${refId}::uuid limit 1`;
+        if (existingAward[0].rules_version !== p.rulesVersion || existingAwardRow[0]?.snapshot_id !== snap.snapshotId)
+          throw new Error('Изменился исходный снимок или версия компенсации');
         const prevComp = Number(existingAwardRow[0]?.compensation_points ?? 0);
         const newComp = calc.compensationPoints;
-        if (newComp > prevComp && opts.mode === 'enabled') {
+        if (calc.basePoints > Number(existingAwardRow[0].base_points) && newComp >= prevComp && opts.mode === 'enabled') {
           // Positive topup: increase compensation (including original game day compensation recalculation) without auto-debit.
           const delta = newComp - prevComp;
           await tx`
@@ -504,6 +545,32 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
       } else if (opts.mode === 'enabled') {
         await tx`update public.catchup_distance_awards set status='awarded', updated_at=now() where id=${awardId}::uuid`;
       }
+    }
+
+    if (opts.mode === 'enabled') for (const e of evaluations) {
+      if (!e.awardedPoints) continue;
+      const [award] = await tx`
+        select a.total_points from catchup_points_awards a
+        join score_events se on se.ref_id=${e.lineupSlotId} and se.ref_table='lineup_slot' and se.kind='lineup_bonus'
+          and se.profile_id=a.profile_id and se.season_id=a.season_id and se.points=a.base_points
+        where a.profile_id=${e.profileId} and a.season_id=${e.seasonId} and a.engine_mode='enabled'
+          and a.status='awarded' and a.source_kind='card_bonus' and a.source_event_key=${'card_bonus:' + e.lineupSlotId}`;
+      if (!award) throw new Error('Нет согласованной проводки');
+      const [result] = await tx`
+        insert into lineup_card_results (lineup_slot_id,profile_id,match_id,card_instance_id,rarity,points,awarded,method,awarded_at)
+        values (${e.lineupSlotId},${e.profileId},${e.matchId},${e.cardInstanceId},${e.cardRarity},${award.total_points},true,'auto',now())
+        on conflict (lineup_slot_id) do update set points=excluded.points, awarded=true, awarded_at=now()
+        where lineup_card_results.points < excluded.points returning id`;
+      if (!result) continue;
+      const [report] = await tx`insert into card_bonus_reports (season_id,source,summary)
+        values (${e.seasonId},'batch',${tx.json({ unified: true })}) returning id`;
+      await tx`insert into card_bonus_report_items
+          (report_id,season_id,profile_id,lineup_slot_id,match_id,card_instance_id,awarded,points,slot,role_group,rarity,rating,
+           card_name,card_photo_url,card_team_name,home_team_name,away_team_name,kickoff_at,created_at)
+        select ${report!.id},ls.season_id,ls.profile_id,ls.id,ls.match_id,ci.id,true,${award.total_points},ls.slot,c.role_group,c.rarity,c.rating,
+          c.player_name,c.photo_url,c.nationality,m.home_name,m.away_name,m.kickoff_utc,now()
+        from lineup_slots ls join card_instances ci on ci.id=ls.card_instance_id join cards c on c.id=ci.card_id
+        join matches m on m.id=ls.match_id where ls.id=${e.lineupSlotId}`;
     }
 
     const afterRows = await tx<{ balance: number }[]>`

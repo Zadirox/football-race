@@ -1,22 +1,19 @@
-﻿import { Suspense } from 'react';
+import { Suspense } from 'react';
 import { loadVisibleGameUpdatesForViewer } from '@/lib/repo/game-updates';
 import { Header } from '@/components/shell/Header';
-import './art75-shell-compact-src.css';
+import './art9-fit.css';
 import './art75-form-base.css';
 import './art75-form-compact-src.css';
 import './art75-match-base.css';
 import './art75-match-compact-src.css';
-import './art75-leaders-base.css';
-import './art75-leaders-compact.css';
-import './art75-team-base.css';
-import './art75-team-compact.css';
+import './art75-shell-compact-src.css';
 import { GameShell } from '@/components/shell/GameShell';
 import { Snowfall } from '@/components/map/Snowfall';
 import { Onboarding } from '@/components/game/Onboarding';
 import { DayResultsSummary } from '@/components/game/DayResultsSummary';
 import { GameHud } from '@/components/map/GameHud';
 import { NewYearVisitTracker } from '@/components/new-year/NewYearVisitTracker';
-import { serverEnv } from '@/lib/env';
+import { hasDatabase, serverEnv } from '@/lib/env';
 import { winterPresentationEnabled } from '@/lib/game/winter-presentation-qa';
 import { loadSeasonSnapshot } from '@/lib/repo/season';
 
@@ -36,6 +33,7 @@ async function AsyncHeader() {
       achievementsEnabled={achievementsEnabled}
       achievementActivity={snapshot.activity[0]?.id}
       gameUpdateReleases={releases}
+      demoGameUpdates={snapshot.demo && !hasDatabase()}
       unopenedPacks={0}
     />
   );

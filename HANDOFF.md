@@ -1,3 +1,5 @@
+## B9 — [ТЗ и текущее состояние](/docs/bonus-2.0/WORKING_STATE_BONUS_2_0.md) • [журнал](/docs/bonus-2.0/B9_ITERATION_JOURNAL.md)
+
 ## HOTFIX 047.3 (FINAL RELEASE GO)
 
 - База: `origin/frontend-finish` @ `2959e5d`. Ветка: `hotfix/047.3-match-prediction-sync`.

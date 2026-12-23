@@ -1,0 +1,92 @@
+/* Оболочка B7.7 не переопределяется. Здесь только её локальный слот и содержимое примерки. */
+#fr74-stage{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
+.fr74-map-bg{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;background-repeat:no-repeat;pointer-events:none}
+.fr74-map-reference{margin:auto 14px 14px;max-width:min(100%,520px);z-index:6;align-self:start;padding:9px 14px;background:#0b141ce8;border:1px solid #e5c27b61;border-radius:10px}
+.fr74-map-reference .fr74-ref-kicker,.fr74-map-reference .fr74-ref-title{display:none}
+.fr74-map-reference .fr74-ref-caption{margin:0;color:#e3e7ec;font-size:.83rem}
+.fr74-panel{min-width:0}
+.fr74-tabs{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:0 0 11px}
+.fr74-tabs a{display:inline-flex;align-items:center;min-height:44px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.9);padding:7px 12px;border-radius:10px;font-weight:600;font-size:.86rem;line-height:1.13;text-align:left}
+.fr74-tabs a:hover{background:#e8c9871a;border-color:#e8c98773}
+.fr74-tabs a[aria-selected=true]{background:rgba(200,138,55,.18);border-color:#e8c98780;color:#fff4db}
+.fr74-demo{display:inline-flex;gap:6px;align-items:center;color:#e8d4a0;font-size:.72rem;line-height:1.2;font-weight:650;margin-bottom:12px}
+.fr74-demo::before{content:'';width:5px;height:5px;background:#e8c987;transform:rotate(45deg);display:block;flex:none}
+.fr74-content{--ink:#f2f7f0;--muted:#a9b8b2;--line:#35413e;--accent:#d8fa60;--surface:#141b19;--display:var(--font-display);font-family:var(--font-body);color:var(--ink);font-size:14px;line-height:1.5;min-width:0}
+.fr74-content [hidden]{display:none!important}
+.fr74-content img{max-width:100%;height:auto}
+.fr74-content .native-card{display:block;position:relative;width:min(100%,242px);aspect-ratio:var(--card-ratio,.716);overflow:visible;margin-inline:auto;flex-shrink:0}
+.fr74-content .native-card.is-compact{width:min(100%,133px)}
+.fr74-content .native-card img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px #0007)}
+.fr74-content .shell-stat{min-width:0}
+.fr74-content .shell-stat span,.fr74-content .shell-stat small{display:block;color:var(--muted)}
+.fr74-content .shell-stat strong{display:block;font:750 clamp(22px,3vw,45px)/1 var(--display);font-variant-numeric:tabular-nums}
+.fr74-content .fr74-protocol{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;white-space:normal;overflow-wrap:anywhere}
+.fr74-content .fr74-original-reports{padding:18px;border:1px solid var(--line);border-radius:8px;background:#121e1b}
+.fr74-original-reports h2,.fr74-original-reports h3{margin:0 0 8px}
+.fr74-original-reports p{margin:0 0 13px;color:var(--muted)}
+.fr74-report-empty{margin-top:14px;border:1px solid var(--line);padding:14px}
+.fr74-content .fr-match .mc-nav [data-go="archive"],.fr74-content .fr-match .mc-nav [data-go="match"]{display:none}
+.fr74-content .fr-match .mc-nav:has(>[data-go="archive"]:only-child){display:none}
+@media (max-width:620px){
+ .fr74-tabs{gap:5px}
+ .fr74-tabs a{padding:7px 8px}
+ .fr74-content .fra-analysis,.fr74-content .fra-scout{padding-inline:clamp(7px,3vw,16px)}
+ .fr74-content .fra-tail{padding-inline:2px}
+ .fr74-content .mc-match-select{gap:4px}
+ .fr74-content .mc-match-chip{padding-inline:8px}
+}
+@media (prefers-reduced-motion:reduce){.fr74-content *{scroll-behavior:auto!important}}
+/* Внутренний контент укладывается в исходные панели, а не требует полноэкранного стенда. */
+.fr74-content .fra-heading{margin-bottom:clamp(14px,1.5vw,24px)}
+.fr74-content .fra-heading h1{font-size:clamp(2.2rem,5.25vw,5.25rem)}
+.fr74-content .fra-athlete{grid-template-rows:minmax(275px,1fr) auto}
+.fr74-content .fra-fut{width:min(74%,200px)}
+.fr74-content .fra-form{padding:clamp(12px,1.8vw,23px)}
+.fr74-content .fra-plot-zone{height:clamp(108px,12vw,176px)}
+.fr74-content .fr-match .mc-heading h1{font-size:clamp(1.95rem,3.8vw,3.55rem)}
+@media(max-width:620px){
+ .panel[data-winter-room="matches"]:has(.fr74-panel) > .panel__head{
+  display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto auto;align-content:center;align-items:start;
+ }
+ .panel[data-winter-room="matches"]:has(.fr74-panel) > .panel__head > div:first-child{grid-row:1;grid-column:1}
+ .panel[data-winter-room="matches"]:has(.fr74-panel) > .panel__head .panel__head-actions{display:contents}
+ .panel[data-winter-room="matches"]:has(.fr74-panel) > .panel__head .panel__close{grid-row:1;grid-column:2}
+ .panel[data-winter-room="matches"]:has(.fr74-panel) > .panel__head .btn--primary{grid-row:2;grid-column:1/-1;justify-self:start}
+ .fr74-content .fra-athlete{grid-template-rows:auto auto}
+ .fr74-content .fra-fut{width:min(74%,176px)}
+}
+@media(min-width:761px){
+ .fr74-content .fr-team .t-head{gap:12px;margin-bottom:12px}
+ .fr74-content .fr-team .t-title h1{font-size:clamp(2rem,4cqw,3.35rem)}
+ .fr74-content .fr-team .t-strip{padding:7px 0;margin-bottom:12px}
+ .fr74-content .fr-team .t-pitch{min-height:450px;gap:5px;padding-block:15px}
+ .fr74-content .fr-team .t-slot{height:clamp(78px,9cqw,101px)}
+}
+@media(max-width:620px){
+ .fr74-panel[data-fr74-group="/analytics"] .fr74-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fr74-tabs a{white-space:normal;overflow-wrap:anywhere}
+}
+
+/* ART-9: настоящая родная панель, без вложенной прокрутки и прозрачного контента над картой. */
+.panel:has(.fr74-panel),.panel:has(.fr74-content[data-art-screen]),.panel:has(.art9-leader-container){
+  min-width:0;background:rgba(5,7,9,.95);border:2px solid rgba(255,255,255,.92);
+  box-shadow:0 12px 40px #000b;border-radius:12px;
+}
+.panel:has(.fr74-panel) > .panel__body,.panel:has(.fr74-content[data-art-screen]) > .panel__body{overflow-x:hidden;min-width:0;}
+.panel-holder:has(.fr74-panel),.panel-holder:has(.fr74-content[data-art-screen]){min-width:0;min-height:0;}
+.fr74-panel>.fr74-content{min-width:0;width:100%}
+.art9-replay{white-space:nowrap;min-height:34px}
+@media(max-width:620px){
+ .panel:has(.fr74-panel)>.panel__head{align-items:flex-start}
+ .panel:has(.fr74-panel) .panel__head-actions{flex-wrap:wrap;justify-content:flex-end;gap:4px;}
+ .panel:has(.fr74-panel) .art9-replay{font-size:11px;padding:4px 6px;}
+}
+
+/* Режим просмотра ART-9: не давать взаимодействовать с фоновой картой и броском
+   сквозь края открытой игровой панели. Панели карты остаются в DOM и
+   автоматически возвращаются при закрытии; результат броска и модальные
+   решения (например «Второй шанс») не скрываются этим правилом. */
+.app-shell:has(.fr74-content[data-art-screen]) :is(.map-controls,.dice-tray){
+  visibility:hidden;
+  pointer-events:none;
+}

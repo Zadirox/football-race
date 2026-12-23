@@ -351,3 +351,12 @@ Control commit (integrated immersive delivery): `ac02e8f`
 - Фикс: добавлены внутренние кубки в список клубных соревнований + защитный fallback: клубная карточка допускается на ненародном матче при фактическом совпадении клуба (для неизвестных/ручных кодов). Sync: разрешена привязка tracked-club матча с неизвестным соперником.
 - Риск остатка: фактический league_code матча в prod БД не подтверждён SQL (нет доступа); fallback покрывает ненародные нестандартные коды.
 - Перенос в B12: обязательно перенести коммит/изменения в Competitive Balance 2.0 checkpoint B12 перед выпуском.
+
+## HOTFIX 047.8 (2026-12-23) — 8/8 winter trials: missing Santa chest / personalization bonus recovery
+- Симптом: игрок прошёл 8 зимних испытаний, получил достижение, финальную сцену и новогоднюю ауру, но не получил сундук Санты и бонус персонализации.
+- Статус: fixed in code (hotfix/0478-winter-reward-recovery, не задеплоено, prod DB не менялась).
+- Первопричина: HOTFIX 047.6 в `finalizeWonAttemptAtomically()` вставляет win row в CTE до вызова `creditVerifiedTrialWin()`. `creditVerifiedTrialWin()` выдавал Santa foundation только если сам вставил win row (`isNewWinTransition`). Поэтому на атомарном 047.6 пути 8/8: win+аура записывались, а Santa foundation/chest пропускались. Reconcile/aura-path не восстанавливали сундук.
+- Фикс: `creditVerifiedTrialWin` выдаёт/доделывает Santa foundation для любой подтверждённой выигранной попытки при progress>=8 (идемпотентно). Добавлен `ensureSecretHunterSantaReward()`; `reconcileWinterTrialProgress()` теперь также доделывает Santa для 8/8. `getMyWinterTrialProgressAction()` self-heal при pending/missing Santa на 8/8.
+- Восстановление: self-heal после деплоя при открытии прогресса/повторном входе в испытания; подготовлен `scripts/recover-winter-8of8-rewards.ts --dry-run/--apply` для массового идемпотентного восстановления (только с разрешения владельца).
+- Дубликаты: нет (idempotent foundation/chest/receipt).
+- Перенос в B12: обязательно.

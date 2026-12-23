@@ -3,8 +3,28 @@ import { SECRET_HUNTER_METRIC } from '@/lib/game/winter-trials';
 import { recordAchievementProgressInTransaction } from '@/lib/repo/achievements';
 import { awardNewYearFoundation } from '@/lib/repo/new-year-2027';
 
+/** Idempotent: ensures secret_hunter Santa gift foundation is awarded/fulfilled for a player
+ *  who already has >= 8 distinct confirmed winter trial wins. Safe to call repeatedly.
+ *  Does not grant aura/achievement (use reconcileWinterTrialProgress for that). */
+export async function ensureSecretHunterSantaReward(tx: TransactionSql, profileId: string, progress: number) {
+  if (progress < 8) return { awarded: false, chestId: null, pendingDelivery: false };
+  try {
+    const res = await awardNewYearFoundation(tx, {
+      profileId,
+      foundation: 'secret_hunter',
+      now: new Date(),
+      details: { distinctTrialsWon: progress, source: 'winter_trial_recovery' },
+      createObligationIfMissing: true,
+    });
+    return { awarded: res.awarded, chestId: res.chestId, pendingDelivery: Boolean(res.pendingDelivery), blockedReason: res.blockedReason };
+  } catch (err) {
+    console.error('[ny2027] secret_hunter santa recovery failed', { profileId, progress, err });
+    return { awarded: false, chestId: null, pendingDelivery: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
 /** Idempotent reconcile: syncs achievement progress to actual unique confirmed wins.
- *  Does NOT retroaward NY2027 santa foundation (that is only for a new 7/8->8/8 transition). */
+ *  Also ensures Santa foundation is fulfilled for 8/8 players (idempotent recovery). */
 export async function reconcileWinterTrialProgress(tx: TransactionSql, profileId: string) {
   const [profile] = await tx<{ id: string }[]>`
     select id from profiles where id = ${profileId} for update
@@ -15,13 +35,16 @@ export async function reconcileWinterTrialProgress(tx: TransactionSql, profileId
       from winter_trial_wins where profile_id = ${profileId}
   `;
   const progress = total?.progress ?? 0;
-  return recordAchievementProgressInTransaction(tx, {
+  const grants = await recordAchievementProgressInTransaction(tx, {
     profileId,
     seasonId: null,
     metric: SECRET_HUNTER_METRIC,
     value: progress,
     absolute: true,
   });
+  // Idempotent delivery recovery for 8/8 players (covers HOTFIX 047.6 missed awards).
+  await ensureSecretHunterSantaReward(tx, profileId, progress);
+  return grants;
 }
 
 /** Called inside the verifier's transaction after it validated and sealed the attempt. */
@@ -40,7 +63,7 @@ export async function creditVerifiedTrialWin(tx: TransactionSql, profileId: stri
     on conflict (profile_id, trial_id) do nothing
     returning trial_id
   `;
-  const isNewWinTransition = Boolean(win);
+  let confirmedWonAttempt = Boolean(win);
   if (!win) {
     // Idempotent repair: if win row already exists, continue to reconcile progress.
     // If no win row and attempt is not a won attempt, nothing to credit.
@@ -53,6 +76,7 @@ export async function creditVerifiedTrialWin(tx: TransactionSql, profileId: stri
        limit 1
     `;
     if (!existing) return [];
+    confirmedWonAttempt = true;
   }
 
   const [total] = await tx<{ progress: number }[]>`
@@ -68,23 +92,13 @@ export async function creditVerifiedTrialWin(tx: TransactionSql, profileId: stri
     absolute: true,
   });
 
-  // NY2027: first confirmed 7->8 transition awards Santa gift as independent right (no January window).
-  // Only on a NEW confirmed win transition (real win inserted now / orphan repair that inserted it).
-  // Prevents retroaward for old 8/8 players whose progress is only being reconciled.
-  if (isNewWinTransition && progress >= 8) {
-    try {
-      // A4: no outer savepoint around obligation. awardNewYearFoundation writes durable obligation in main tx
-      // and handles chest-delivery failure in its own savepoint (delivery can be retried idempotently).
-      await awardNewYearFoundation(tx, {
-        profileId,
-        foundation: 'secret_hunter',
-        now: new Date(),
-        details: { distinctTrialsWon: progress, source: 'winter_trial_win' },
-      });
-    } catch (err) {
-      // Keep core 8/8 achievement flow intact; NY campaign is optional/flagged.
-      console.error('[ny2027] secret_hunter foundation award failed after confirmed 8/8 transition', { profileId, progress, err });
-    }
+  // NY2027: confirmed 8/8 win awards Santa gift as independent right (no January window).
+  // Must run for any confirmed won attempt when 8/8 is reached (including HOTFIX 047.6 atomic path
+  // where win row was inserted by CTE before this call). Idempotent via awardNewYearFoundation.
+  if (confirmedWonAttempt && progress >= 8) {
+    // A4: no outer savepoint around obligation. awardNewYearFoundation writes durable obligation in main tx
+    // and handles chest-delivery failure in its own savepoint (delivery can be retried idempotently).
+    await ensureSecretHunterSantaReward(tx, profileId, progress);
   }
 
   return grants;

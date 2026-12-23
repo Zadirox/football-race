@@ -359,3 +359,21 @@ px tsc --noEmit --pretty false — PASS. Лог: E:\topprojects\football\tmp\hot
 - Build: 
 pm run build — PASS (Next 15.5.9). Лог: E:\topprojects\football\tmp\hotfix-0477-build.txt.
 - Не выполнялось: push/deploy, SQL-аудит prod, полная регрессия (по ограничению задачи).
+
+## HOTFIX 047.8 (2026-12-23)
+- Worktree/ветка: `E:\topprojects\football\tmp\worktrees\hotfix-0478-winter-reward-recovery`, `hotfix/0478-winter-reward-recovery`, base `f5d96b2`.
+- Root cause evidence: `lib/repo/trials/attempt.ts` `finalizeWonAttemptAtomically()` inserts `winter_trial_wins` in CTE then calls `creditWonAttemptIfNeeded()`; `lib/repo/winter-trial-progress.ts` awarded Santa foundation only when `isNewWinTransition` (self-inserted win row). => aura granted, santa skipped.
+- Code changes: `lib/repo/winter-trial-progress.ts`, `lib/actions/winter-trials.ts`, `tests/integration/winter-trial-santa-8of8.postgres.test.ts`, `scripts/recover-winter-8of8-rewards.ts`, docs.
+- Tests: `vitest run tests/unit/winter-trial-progress-read.test.ts tests/integration/winter-trial-santa-8of8.postgres.test.ts` PASS (3 passed, 2 skipped; integration skipped no local PG). Log: `E:\topprojects\football\tmp\hotfix-0478-vitest.txt`.
+- Typecheck: `npx tsc --noEmit --pretty false` PASS. Log: `E:\topprojects\football\tmp\hotfix-0478-tsc.txt`.
+- Build: `npm run build` PASS. Log: `E:\topprojects\football\tmp\hotfix-0478-build.txt`.
+- Prod DB audit not executed (no credentials). Recovery script prepared, not executed.
+
+### PG integration tests (047.8)
+- Env: local PostgreSQL 18.6, cluster `E:\topprojects\FootballRace-Handoff\final-review\pg`, port 55459 (started with `-o "-p 55459"`). Isolated regression DB: `footballrace_regression_hotfix0478` (created from template `footballrace_regression_hotfix0476`).
+- Command: `$env:WINTER_CAPITAL_TEST_DB='postgresql://postgres@127.0.0.1:55459/footballrace_regression_hotfix0478'; node node_modules/vitest/vitest.mjs run tests/integration/winter-trial-santa-8of8.postgres.test.ts --reporter=verbose`
+- Result: PASS (2/2).
+  - `active Santa campaign: 7/8->8/8 creates exactly one santa gift right/foundation` PASS
+  - `HOTFIX 047.8: 8/8 where win row already inserted by 047.6 atomic CTE still awards santa chest (idempotent recovery)` PASS (includes no-duplicate check after already received gift)
+- Log: `E:\topprojects\football\tmp\hotfix-0478-pg-vitest4.txt`
+- Production DB not used.

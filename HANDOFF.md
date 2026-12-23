@@ -1,4 +1,34 @@
-﻿## HOTFIX 047.7 — Lineup eligibility for domestic cup club matches (2026-12-23)
+﻿## HOTFIX 047.8 — Winter 8/8 reward recovery (2026-12-23)
+
+- База: `origin/frontend-finish` @ `f5d96b2` (prod HEAD). Ветка: `hotfix/0478-winter-reward-recovery`. Worktree: `E:\topprojects\football\tmp\worktrees\hotfix-0478-winter-reward-recovery`.
+- Симптом: игрок Захар прошёл 8/8 зимних испытаний, получил достижение/финальную сцену/новогоднюю ауру, но не получил сундук Санты (и соответственно не мог получить бонус персонализации первого подарка Санты, который выдаётся при открытии этого сундука).
+- Первопричина (код, подтверждено): HOTFIX 047.6. `finalizeWonAttemptAtomically()` вставляет `winter_trial_wins` в CTE и затем вызывает `creditVerifiedTrialWin()`. `creditVerifiedTrialWin()` выдавал Santa foundation только когда сам вставил win row (`isNewWinTransition`). На атомарном пути win row уже вставлен CTE => аура/прогресс записаны, Santa foundation/chest пропущены. `reconcileWinterTrialProgress()` сундук Санты не восстанавливал.
+- Фикс (системный, идемпотентный): `creditVerifiedTrialWin()` выдаёт/доделывает Santa foundation при любой подтверждённой выигранной попытке и `progress>=8`. Добавлен `ensureSecretHunterSantaReward()`; `reconcileWinterTrialProgress()` тоже доделывает Santa для 8/8. `getMyWinterTrialProgressAction()` делает self-heal при 8/8 + pending/missing Santa.
+- Затронутые: все игроки с 8/8, у которых win был зафиксирован атомарным путём 047.6 и foundation/chest не созданы (а также случаи с foundation без chest_id). Фактический prod-аудит не выполнен (нет доступа к production DB).
+- Recovery (подготовлено, НЕ запускалось): после деплоя self-heal сработает при открытии прогресса/заходе в испытание. Для массового восстановления: `scripts/recover-winter-8of8-rewards.ts --dry-run` затем `--apply` (только с разрешения владельца, idempotent, без дублей).
+- Read-only SQL для владельца (prod DB):
+  ```sql
+  with win_counts as (
+    select profile_id, count(distinct trial_id)::int as wins
+    from public.winter_trial_wins group by profile_id having count(distinct trial_id) >= 8
+  ), santa as (
+    select f.profile_id, f.chest_id, c.status as chest_status
+    from public.new_year_campaign_foundations f
+    left join public.triumph_chests c on c.id=f.chest_id
+    where f.campaign_id='ny2027' and f.foundation_key='secret_hunter'
+  )
+  select w.profile_id, p.nickname, w.wins, s.chest_id, s.chest_status
+  from win_counts w
+  left join public.profiles p on p.id=w.profile_id
+  left join santa s on s.profile_id=w.profile_id
+  where s.chest_id is null
+  order by w.wins desc, p.nickname;
+  ```
+- Проверки: vitest target PASS (3 passed, 2 skipped integration-no-PG); `tsc --noEmit` PASS; `npm run build` PASS. Полная регрессия не запускалась.
+- Ограничение: production БД не изменялась, push/deploy не выполнялись.
+- Перенос в B12: обязательно перенести этот hotfix в Competitive Balance 2.0 checkpoint B12 до выпуска B12.
+
+## HOTFIX 047.7 — Lineup eligibility for domestic cup club matches (2026-12-23)
 
 - База: origin/frontend-finish @ 6e0cff62 (release 047.6). Ветка: hotfix/0477-lineup-eligibility. Worktree: E:\topprojects\football\tmp\worktrees\hotfix-0477-lineup-eligibility.
 - Баг: матч Кубка Турции «Галатасарай — Muş Sport Klübü» (23.12, 20:30 МСК) виден в прогнозах, но отсутствует в составах у владельца клубной карточки Галатасарая.
@@ -175,4 +205,5 @@ pm run build PASS. Prod SQL не проверялся (нет доступа). P
 ## F4.3.1
 Точка применения — точная F4.3, SHA-256 исходного ZIP указан в [журнале](docs/f431/ITERATION_LOG.md). Работать только на изолированной копии с синтетическими аккаунтами. Не разворачивать на production.
 Для OpenCode в архиве: единый патч с двусторонней сверкой SHA-256, инструкция Windows-приёмки, SQL-диагностика видимости журнала и доказательства. Сохранены неизменные SQL-правила выдачи, календарь и одобренное управление Склада.
+
 

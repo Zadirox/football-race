@@ -1,5 +1,26 @@
 # WORKING_STATE_BONUS_2_0 — B8.3.1
 
+## B8.5 TECHNICAL HANDOFF (2026-04-06)
+
+- Статус: B8.4 OWNER REJECTED / RELEASE BLOCKED. Активное поручение: **B8.5 TECHNICAL HANDOFF** (вариант Б утверждён владельцем). Визуальная переделка экранов отменена для OpenCode; ART-9 PRODUCTION FRONTEND закреплён за Шмакадеком.
+- Резервная точка B8.4 (актуальное состояние): ветка `backup/b8.4-state-20261222`, полный SHA `60663fa2577c941d3342c2f9256c40c3fa03926e` (локально, без push).
+- Ограничения: не менять визуальную составляющую, игровые механики, баланс, production, реальные данные, SSTATS, cron, deploy. Не push/merge.
+
+### Чек-лист B8.5 (выполнено)
+- [x] 1. Зафиксировать актуальное состояние B8.4 в Git / резервная ветка / SHA в документации.
+- [x] 2. Выполнить B8.5 TECHNICAL HANDOFF полностью (контракты, маршруты, демо-адаптеры, карта компонентов, инструкция запуска/интеграции, отчёт по техническим контрактам, известные ограничения).
+- [x] 3. Подготовить архив `FOOTBALLRACE_B85_FRONTEND_HANDOFF.zip` для Шмакадека.
+- [x] 4. Проверить комплектность, безопасность (без секретов/прод-данных), возможность автономного запуска frontend.
+- [x] 5. Закрепить разделение ответственности в `AGENTS.md`.
+- [x] 6. Обновлять рабочую документацию после каждого значимого действия.
+
+### Результат
+- Резервная ветка B8.4: `backup/b8.4-state-20261222` (SHA `60663fa2577c941d3342c2f9256c40c3fa03926e`).
+- Архив handoff: `E:	opprojects\FootballRace-Handoffinal-review\_transfer_04_6_1_06\B75_STAND\FOOTBALLRACE_B85_FRONTEND_HANDOFF.zip`.
+- Проверки: `npx tsc --noEmit -p tsconfig.json` PASS; `npm run build` PASS. `.env`/секреты в пакет не включены (только `.env.example`).
+- Визуальная часть/механики/баланс/production/SSTATS/cron/deploy не менялись.
+
+
 
 
 
@@ -87,3 +108,9 @@
 2. Перенести экран 5 (Архив матчей) на `fr-match--archive`.
 3. Перенести экраны 6-7 (Рейтинги/Коллекционер) в `app/(game)/ratings/*` на `fr-leaders`.
 4. Seed данных (идемпотентный), HTML-отчёт сравнения 8 экранов на 5 брейкпоинтах, финальный smoke/typecheck/build, обновление docs.
+
+### Переупаковка B8.5 (2026-04-06)
+- Оригинальный ZIP сохранён: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\B75_STAND\FOOTBALLRACE_B85_FRONTEND_HANDOFF.zip`.
+- Split-пакеты: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\B75_STAND\B8_5_HANDOFF_SPLIT\` (7 ZIP + README_MERGE_RU.txt + SPLIT_MANIFEST.json).
+- Проверка объединения: идентично оригиналу (5447 файлов, diff=0).
+- Проверка объединённого пакета: typecheck PASS, build PASS (после npm ci).

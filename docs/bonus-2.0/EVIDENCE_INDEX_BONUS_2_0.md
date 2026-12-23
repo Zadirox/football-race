@@ -83,3 +83,12 @@
 - Фактические скриншоты 1920 (stand 32518, B75 Tester): form/history/scout/match-center/archive/ratings/collector/totw/personal-reports.
 - Эталонный рендер приложен для формы (финальный ART-7.5 04). Для остальных экранов эталонные рендеры 04/05/06 не сняты отдельными файлами в этом проходе; сравнение частичное, статус честно зафиксирован как не закрытый.
 - Ограничение: Playwright browser binaries для 1280/390 не установлены (установка не выполнялась).
+
+
+## B8.5 TECHNICAL HANDOFF (2026-04-06)
+- Решение владельца: вариант Б (OpenCode только тех/сервер; ART-9 визуал — Шмакадек). Зафиксировано в `DECISION_LOG_BONUS_2_0.md` (D-B85-001).
+- Резервная точка B8.4: ветка `backup/b8.4-state-20261222`, SHA `60663fa2577c941d3342c2f9256c40c3fa03926e`.
+- Пакет: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\B75_STAND\FOOTBALLRACE_B85_FRONTEND_HANDOFF.zip`.
+- Состав пакета: `source/` (чистый снимок без .env/node_modules/.next), `reference_art75/` (04/05/06), `handoff_docs/*_RU.md`, `SHA256SUMS.txt`.
+- Проверки (исходный репозиторий): `npx tsc --noEmit -p tsconfig.json` PASS; `npm run build` PASS.
+- Безопасность: `.env*` исключены (кроме `.env.example`); production/SSTATS/реальные данные не включались.

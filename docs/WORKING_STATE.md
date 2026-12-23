@@ -1,32 +1,48 @@
-## Текущая итерация (HOTFIX 047.3 — P0 Match & Prediction Synchronization, 2026-12-20)
+## Текущая итерация (HOTFIX 047.6 — Снеговик: незасчитанное прохождение + прозрачный прогресс зимних испытаний)
 
-- Этап: **HOTFIX 047.3 (P0, production)** — в работе. Разработка Competitive Balance 2.0 приостановлена (состояние сохранено отдельно в `_transfer_04_6_1_06/WORKING_STATE_BONUS_2_0.md` и audit-копии `audit_bonus_2_0`).
-- ТЗ: сообщение владельца 2026-12-20 (hotfix 047.3). Приоритет максимальный.
-- Рабочая копия: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\_work_f431\hotfix_047_3`
-- Ветка: `hotfix/047.3-match-prediction-sync`
-- Базовый коммит: `2959e5d` (`origin/frontend-finish`)
-- Ограничения: без push/deploy; без изменений production-БД (только read-only диагностика при наличии доступа); без изменений Bonus 2.0/постороннего рефакторинга; не маскировать отключением live-обновлений.
+- Полное ТЗ: задача пользователя (HOTFIX 047.6) в текущем чате; правила проекта: `AGENTS.md`.
+- Рабочая копия: `C:\Users\shahm\.codex\worktrees\winter-final\football-hotfix-0476`
+- Ветка: `hotfix/047.6-snowman-progress`
+- Базовый коммит (утверждён владельцем как рабочая база): `f634ac188406d79527aebefbc7a3f823594790ea` (`origin/frontend-finish`, содержит HOTFIX 047.5). Сверка с фактически развёрнутым production-коммитом на Render — перед деплоем (не блокер разработки по решению владельца).
+- Ограничения: production не менять; без изменений prod DB/настроек/кодов/реальных данных; без Docker/WSL2; без push/deploy; не менять сложность/баланс/условия/награды/визуал; не трогать Competitive Balance 2.0, B8.5, ART-9; существующие рабочие копии не трогать. Перед корректировкой реальных данных — список затронутых и план владельцу.
+- HOTFIX 047.5 сохранён в базовом коммите; HOTFIX 047.4 сохранён отдельно (ветка `codex/hotfix-0474-snowman-dodge`).
 
-### Чек-лист hotfix 047.3
-1. [x] Контекст восстановлен; state docs заведены.
-2. [x] Первопричина подтверждена кодом + локальным воспроизведением + prod read-only аудитом.
-3. [x] Цепочка проверена: API->sync->IDs->вопросы/ответы/live/polling/keys/sort/race/cron.
-4. [x] Read-only prod SQL аудит выполнен (read-only транзакции, без вывода секретов). Подтверждены 3 повреждённых вопроса (2 матчдэя, 19 ответов, 9 score_events prediction_hit). Косметические alias-варианты имён отделены от реальной порчи.
-5. [x] Минимальный hotfix усилен: fuzzy только exact/substring по ОБЕИМ сторонам; squad-marker guard (B/II/U21/Castilla/Jong/2 и т.п.); общий advisory lock fixtures/live на одной зарезервированной DB-сессии с гарантированным unlock+release в `finally`; безопасный refresh/generate вопросов; tie-breaker kickoff,id.
-6. [x] Проверки: tsc PASS; vitest match-identity 17/17 PASS; vitest unit 841 PASS / 2 FAIL pre-existing (triumph-cinema-static-assets hash mismatch); `npm run build` PASS на финальном коде.
-7. [x] Доки обновлены; исторические 3 кейса зафиксированы как инцидент с сохранением наград (решение владельца). SQL-ремедиация запрещена/не выполнялась.
-8. [x] Push/деплой владельцем выполнен для `e8433627edca1864d18ba9eaeeb25bd8395c47e2` (по сообщению владельца).
-9. [!] Smoke обнаружил P0: на e843362 `sql.begin is not a function` (postgres.js v3.4.9 reserved connection). Фикс сделан локально (xact lock внутри tx). Нужен срочный push+redeploy фикса.
-10. [x] Контролируемый локальный запуск (prod DB env, без close-matchday, фиксированный код): fixtures PASS, live PASS (повторный финальный прогон после redeploy d87ab27).
-11. [x] Post-run проверка: новых cross-match повреждений в 2026-12-20 не найдено (0/50); 3 исторических кейса без изменений; свежие sync_runs ok без name-mismatch.
-12. [x] Параллельный запуск/освобождение транзакционной блокировки проверены (2 DB-сессии, pg_try_advisory_xact_lock): first=true, second_while_held=false, after_release=true.
-13. [x] Подготовлено минимальное исправление `sync-cron.yml` (close только при success fixtures+live). Не опубликовано, ожидает согласования.
+### Чек-лист HOTFIX 047.6
+1. [done/code-confirmed] P0 Диагностика: кодовая причина найдена (orphaned won attempt без строки в winter_trial_wins -> begin мог создать новую попытку). Prod DB/логи недоступны — конкретный кейс игрока не подтверждён данными, только кодовым механизмом. Цепочка проверена. Связь с 047.5: 047.5 не менял credit-цепочку, но дефект общий. Повторные/F5/refresh: защищены (idempotent credit + repair + begin re-advance). Другие игроки/испытания — возможно затронуты все 8 (shared flow); требуется read-only SQL аудит.
+2. [blocked/waiting-owner] P0 Восстановление: список затронутых и план восстановления подготовлены (см. BUG_REGISTER/отчёт), реальная корректировка данных НЕ выполнялась.
+3. [done] P1 Контракт прогресса 8 зимних испытаний (readWinterTrialProgress + getMyWinterTrialProgressAction).
+4. [done] P1 Соответствие ауры/подарка Санты отражено в контракте (finalReward.aura/santaGift). UI-редизайн не делался.
+5. [partial] P2 Целевые проверки: unit/tsc/build PASS; integration postgres и браузерный E2E не запускались (нет локальной test DB). Регрессионный integration-тест добавлен.
+6. [in_progress] Финал: доки/отчёт готовятся; деплой/правка prod данных не выполнялись.
 
-### Результат
-- Первопричина: fuzzy dedup в `lib/repo/sync.ts` связывал входящий матч с чужим canonical по одному общему токену/substring при близком kickoff; затем sync мог перезаписать canonical `matches` и/или обновить `questions.prompt/options`. Дополнительно fixtures/live имели разные advisory lock keys.
-- Prod-audit (read-only): 3 подтверждённых повреждённых вопроса, 2 закрытых матчдэя, 2 матча, 19 ответов, 9 score_events prediction_hit (90 очков), 26 dice записей на эти матчдэи. Кейсы зафиксированы в BUG_REGISTER.
-- Решение владельца: награды сохранить; SQL-ремедиацию не выполнять; пересчёт/списание/отзыв/смена позиций запрещены.
-- Публикация: разрешён fast-forward push проверенного hotfix в `frontend-finish`; Auto-Deploy Render OFF; ручной deploy владельцем на новом Render.
+### Статус (текущий, 047.6.1 hardening)
+- Создан чистый worktree от `f634ac1` (frontend-finish). Кодовая диагностика P0 выполнена, фикс/контракт/047.6.1 hardening реализованы.
+- P0 причина (код): orphaned won attempt (status=`won` в `winter_trial_attempts`, нет строки в `winter_trial_wins`) -> старый begin не распознавал won и мог открыть новую попытку. Общий shared-flow дефект для всех 8 испытаний.
+- Атомарность (047.6.1): финализация победы теперь атомарно в одной SQL-CTE (`update winter_trial_attempts ... status='won' WHERE status='active'` + `insert into winter_trial_wins ... on conflict do nothing`) внутри одной DB-транзакции; затем в той же транзакции идемпотентная сверка прогресса/ауры. NY2027 foundation (подарок Санты) выдаётся только на НОВОЙ подтверждённой вставке win (защита от retroaward старых 8/8); при конфликте выигрыша выполняется сверка прогресса/ауры без retroaward foundation. Дубли наград не выдаются.
+- Repair (сохранён): orphaned won attempt ремонтируется при begin/act; при уже существующей win-строке выполняется идемпотентная сверка прогресса (reconcileWinterTrialProgress) — покрывает случай "победа есть, прогресс отсутствует".
+- P1 контракт: `getMyWinterTrialProgressAction()` / `readWinterTrialProgress()` — 8 испытаний, id/название/статус/дата первого подтверждённого прохождения, уникальный счётчик, статус ауры «Похититель Рождества» и подарка Санты. UI-редизайн не делался.
+- Проверки 047.6.1 (PASS): `tsc --noEmit` PASS. Unit: `winter-snowman + winter-trial-progress-read + winter-trial-engines-b + winter-f43-challenge + direct-winter-input` = 5 файлов / 31 тест PASS. Integration (реальный локальный PostgreSQL 18.6, изолированная БД `footballrace_regression_hotfix0476` на `127.0.0.1:55459`, template=`footballrace_regression_s0432_fix1`, кластер `E:\topprojects\FootballRace-Handoff\final-review\pg` запускался временно и останавливался после проверки): `winter-trial-hardening.postgres.test.ts` = 6 PASS (обычная победа; принудительный сбой победа->зачёт/orphan; восстановление orphaned; конкурентные повторные запросы; существующая победа при отсутствующем прогрессе; переход 7/8->8/8; изоляция игроков). `winter-trial-orphan-repair.postgres.test.ts` = 1 PASS. `winter-trial-rollback.postgres.test.ts` = 1 PASS (принудительная ошибка внутри tx после записи победы/до завершения зачёта => реальный rollback, attempt не won, win row не записана). `winter-trial-santa-8of8.postgres.test.ts` = 1 PASS (активная кампания Санты env+DB: 7/8->8/8 создаёт ровно 1 foundation + ровно 1 santa_gift chest + ровно 1 aura; повтор не дублирует).
+- Разграничение 8/8 без santa foundation: (A) потерянная положенная награда — легитимный новый переход 7/8->8/8, но foundation не создан (сбой/кампания выключена в момент перехода) => требует подтверждённого ручного repair после аудита; (B) запрещённое ретроначисление — старые 8/8 до NY2027. Текущий код безопасно НЕ ретроначисляет foundation автоматически при reconcile существующих 8/8 (доказано: reconcile возвращает aura=1, santa=0). Audit SQL (запрос 7) выявляет такие случаи.
+- Production build финального checkpoint: PASS на E: (`npm run build`, Next 15.5.29, compiled successfully; собран на E: копии исходника с junction на существующие node_modules; temp очищен).
+- Ограничения: production DB/логи Render недоступны — конкретный пострадавший игрок не подтверждён данными. Реальные данные/production не менялись. Полная глобальная регрессия не запускалась.
+- Изоляция сезонов: таблицы `winter_trial_attempts/winter_trial_wins` не имеют `season_id` (global unique per profile+trial, 8 уникальных испытаний) — подтверждено схемой 0021; Secret Hunter lifetime (season_id NULL). В аудите/контракте COUNT(DISTINCT trial_id).
+- Артефакты владельцу/Шмакадеку: `docs/winter-capital/HOTFIX_0476_OWNER_AUDIT_READONLY.sql` (read-only аудит), `docs/winter-capital/HOTFIX_0476_SHMAKADEK_CONTRACT.md` (контракт).
+- Ближайшее действие: передать отчёт владельцу; выполнить read-only SQL аудит на prod; согласовать ручной repair только для подтверждённых случаев A (после аудита/подтверждения владельца).
+
+## Текущая итерация — RELEASE 047.6 (чистый релизный коммит)
+- Production-база (владелец/Render): `f634ac188406d79527aebefbc7a3f823594790ea`. Функциональная приёмка 047.6.1–047.6.3 пройдена.
+- Полный QA checkpoint сохранён в локальной резервной ветке: `backup/release-0476-qa-checkpoint-07a118f` (указывает на `2b1c771`, включает QA bypass/page для изолированного стенда).
+- Чистая релизная ветка: `release/047.6` от `f634ac1`.
+
+Состав релизного коммита (runtime + tests + docs, без QA bypass/page):
+- Атомарный/идемпотентный зачёт зимних испытаний, восстановление потерянных побед, защита от повторной выдачи наград (`lib/repo/winter-trial-progress*.ts`, `lib/repo/trials/attempt.ts`).
+- Серверный контракт прогресса восьми испытаний (`lib/repo/winter-trial-progress-read.ts`).
+- Исправление отображения символов Magic + защита от параллельных/устаревших запросов + безопасный resync при задержке/возврате вкладки (`components/winter-eggs/trial-adapters/MasterTrialHotspot.tsx`, `public/trials/games/magic.js`).
+- Реальный пропуск reveal (не 0-missed сценарий): при невозможности безопасно подтвердить показ символа попытка демо аннулируется сервером без награды/кулдауна/поражения, игрок видит понятное сообщение и может нажать «Начать снова». Подтверждено кодом (`voidInterruptedDemoAttempt` в `lib/repo/trials/attempt.ts`, только demo-фазы/input-не-начат) и изолированным e2e с принудительной задержкой сети (пропуск зафиксирован, попытка удалена как невалидная demo-попытка, новая попытка создана и запущена; `winter_trial_wins` не создан). Сценарий 0 missed отдельно не считается доказательством этого случая.
+- Исключено из релизного runtime: `lib/auth/session.ts` QA bypass, `app/winter-master-qa/magic-live/*`, window/localStorage QA ledger.
+
+Проверки чистого релизного коммита (см. ниже в логе/фактах коммита): целевые тесты, `tsc --noEmit`, `next build` — PASS. Глобальная регрессия не запускалась. Баланс/сложность/награды не менялись. Production/push/deploy не выполнялись.
+
 
 # WORKING_STATE
 

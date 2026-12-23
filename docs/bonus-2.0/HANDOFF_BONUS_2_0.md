@@ -60,3 +60,18 @@
 - Состав: 8 эталонных скриншотов ART-7.5 (отдельные файлы), 8 актуальных React-скриншотов (1920x1080), cinematic intro + trailer first screen, `B8_4_VISUAL_ACCEPTANCE_REPORT.html`, `KNOWN_VISUAL_GAPS_RU.txt`, `GIT_CHECKPOINT.txt`.
 - Примечание: эталоны 2–5 взяты из пакета 04 (не отдельные standalone-рендеры каждого экрана); эталоны 6–7 — один leader-family рендер пакета 05 (отдельные файлы). Ограничения зафиксированы в отчёте/KNOWN_VISUAL_GAPS_RU.txt.
 - Стенд оставлен работающим: http://127.0.0.1:32518. Код/баланс/механики/production не менялись.
+
+
+## B8.5 TECHNICAL HANDOFF (2026-04-06, OpenCode)
+- Решение владельца: вариант Б. Визуальная переделка отменена для OpenCode; ART-9 PRODUCTION FRONTEND делает Шмакадек. OpenCode — только техническая/серверная часть.
+- Резервная точка B8.4: локальная ветка `backup/b8.4-state-20261222`, полный SHA `60663fa2577c941d3342c2f9256c40c3fa03926e`.
+- Подготовлен пакет передачи: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\B75_STAND\FOOTBALLRACE_B85_FRONTEND_HANDOFF.zip`
+- Состав: чистый source-snapshot (без .env/секретов/node_modules/.next), эталоны ART-7.5 (04/05/06), технические документы (контракты, маршруты, запуск, интеграция, ограничения), SHA256.
+- Проверки OpenCode: `npx tsc --noEmit -p tsconfig.json` PASS; `npm run build` PASS. Секреты в пакете не включены (только `.env.example`).
+- Production/реальные данные/SSTATS/cron/deploy/баланс/механики не менялись.
+
+
+## B8.5 split-пакеты для передачи (2026-04-06)
+- Оригинал сохранён: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\B75_STAND\FOOTBALLRACE_B85_FRONTEND_HANDOFF.zip` (SHA256 `44AE67C9D52AA1C92FB6F36E0FF6E44E1CD09143C6E7923C15DA8A4B369D83B2`).
+- Для загрузки использовать split-архивы из `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\B75_STAND\B8_5_HANDOFF_SPLIT\` (7 ZIP, все <= 300 МБ) + `README_MERGE_RU.txt`.
+- После объединения содержимое идентично оригиналу (проверено: 5447 файлов, diff=0). Сборка объединённого пакета проверена: typecheck PASS, build PASS.

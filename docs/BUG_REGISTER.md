@@ -282,3 +282,64 @@ Control commit (integrated immersive delivery): `ac02e8f`
 - **Дополнительно:** reported screenshot-кейс (Депортиво/Реал в шапке, Сельта/Атлетико в тексте) в текущем DB выглядит самовосстановленным последующим sync (строка матча/вопросы сейчас согласованы), но окно transient corruption было реальным.
 - **Риск начислений:** вопросы закрыты/разрешены по фактическим данным привязанного матча, но игроки видели/отвечали на чужой текст вопроса. Очки уже начислены (90). Dice начислены на уровне матчдэя (влияние опосредованное; требует пересчёта при изменении correct/score).
 - **Статус:** hotfix усилен в коде; SQL-ремедиация НЕ выполнялась. Нужны решения владельца по ремедиации и по историческим очкам/dice.
+
+
+## HOTFIX 047.6 (2026-12-22) — Снеговик: незасчитанное прохождение (P0)
+
+- Статус: кодовая причина подтверждена; prod-данные не проверены (нет доступа к prod DB/логам Render).
+- Симптом (жалоба): мини-игра Снеговик успешно пройдена, но прохождение не засчиталось.
+- Кодовая первопричина (shared flow, все 8 зимних испытаний): `beginTrialAttempt` распознавал только active-попытку / запись в `winter_trial_wins` / последние lost-expired для кулдауна. Если попытка уже была в статусе `won` в `winter_trial_attempts`, но соответствующая запись в `winter_trial_wins` отсутствовала (прерванный/ошибочный кредит), begin не возвращал completed и создавал новую попытку. Игроку выглядело как «не засчитано».
+- Доп. риск: `creditVerifiedTrialWin` возвращал пустой результат при уже существующей win-строке без сверки прогресса; теперь при существующей win-строке выполняется идемпотентная сверка прогресса/награды.
+- Связь с HOTFIX 047.5: 047.5 менял механику Снеговика (клиент/действия/движок), но не менял `attempt.ts`/`winter-trial-progress.ts`. Дефект общий; Снеговик мог проявиться как частый кейс после 047.5.
+- Фикс (минимальный): repair orphaned won attempt в `beginTrialAttempt` и `updateAttempt`; идемпотентный reconcile в `creditVerifiedTrialWin`. Без изменения наград/баланса/сложности.
+- Затронутые игроки: неизвестно (нужен read-only SQL аудит). Корректировка prod данных НЕ выполнялась.
+- Read-only SQL для аудита (выполнять владельцем в prod READ ONLY):
+  1) Победы без кредита:
+     SELECT a.profile_id, p.nickname, a.trial_id, a.id AS attempt_id, a.finished_at, a.status
+     FROM winter_trial_attempts a
+     LEFT JOIN winter_trial_wins w ON w.profile_id=a.profile_id AND w.trial_id=a.trial_id
+     LEFT JOIN profiles p ON p.id=a.profile_id
+     WHERE a.status='won' AND w.profile_id IS NULL
+     ORDER BY a.finished_at DESC;
+  2) Все победы Снеговика:
+     SELECT a.profile_id, p.nickname, a.id, a.finished_at, a.status, w.won_at
+     FROM winter_trial_attempts a
+     LEFT JOIN winter_trial_wins w ON w.profile_id=a.profile_id AND w.trial_id=a.trial_id
+     LEFT JOIN profiles p ON p.id=a.profile_id
+     WHERE a.trial_id='snowman' AND a.status='won'
+     ORDER BY a.finished_at DESC;
+  3) Прогресс 8/8:
+     SELECT w.profile_id, p.nickname, COUNT(*) AS wins, array_agg(w.trial_id ORDER BY w.won_at) AS trials
+     FROM winter_trial_wins w LEFT JOIN profiles p ON p.id=w.profile_id
+     GROUP BY w.profile_id, p.nickname HAVING COUNT(*)>=7 ORDER BY wins DESC;
+- Безопасный план восстановления (после подтверждения владельца): задеплоить фикс; затем для каждого подтверждённого orphaned won (из запроса 1) выполнить идемпотентное восстановление через серверный путь (открытие испытания игроком) ИЛИ вручную в транзакции READ WRITE только после согласования: вставить в winter_trial_wins из won attempt (ON CONFLICT DO NOTHING), пересчитать achievement_progress/secret_hunter и проверить santa foundation idempotently. Не выдавать дубли наград; не создавать прохождения без won-attempt.
+
+
+## HOTFIX 047.6.1 (2026-12-22) — hardening
+
+- Усилена атомарность: попытка->won и вставка winter_trial_wins выполняются одной SQL CTE в одной транзакции; прогресс/аура сверяются в той же транзакции.
+- NY2027 foundation (подарок Санты) выдаётся только при новой подтверждённой вставке win (защита от retroaward старых 8/8). Сверка прогресса/ауры при существующей win-строке остаётся идемпотентной.
+- Добавлен reconcileWinterTrialProgress для случая "win row есть, progress отсутствует" (repair на begin).
+- Integration PG proof на реальном локальном PostgreSQL 18.6 (изоляция БД footballrace_regression_hotfix0476): 6/6 PASS + orphan repair 1/1 PASS.
+- Audit SQL уточнён под реальную схему (без season_id в trial tables; COUNT DISTINCT trial_id; lifetime season_id NULL для Secret Hunter).
+
+
+## HOTFIX 047.6.2 (2026-12-23) - Magic symbol visibility
+- Trial: `magic` ("Сердце города", winter trial). Симптом: периодически не отображается один подсвечиваемый символ во время демонстрации.
+- Первопричина (кодовая): серверная state machine раскрывает символ только в фазе `show` текущего `shown`; клиент опрашивал сервер только по одному edge-таймеру (deadline+35ms) и на visibilitychange. При задержке таймера (background throttling/джанк/нагрузка), задержке ответа или возврате вкладки сервер мог пройти окно show, а клиент получить уже gap/следующий show/input без рендера пропущенного символа. Дополнительно при приходе show уже после deadline клиент сразу рисовал gap (терял символ). Движок не генерирует одинаковые символы подряд (adjacent duplicate невозможен), но любой пропущенный reveal выглядел как "символ не показался".
+- Исправление (минимальное, без изменения правил/интервалов): частый resync demo-фаз (250ms + edge + немедленный resync на возврат вкладки), безопасный hold при позднем приходе show (не дропать reveal), ledger фактически показанных индексов + детектор пропуска, при техническом пропуске — остановка с сообщением о прерванной демонстрации (без ввода/без ложного завершения). QA-диагностика только в изолированном режиме `?magicQa=1`/localStorage.
+- Проверки: unit 100 seeds (no adjacent dup; все 18 reveal наблюдаемы при edge+250ms polling) PASS; targeted trial tests PASS; tsc PASS; production build PASS (E:). Browser DOM/visibility проверка: 18/18 показов видимы, повтор символа после gap видим.
+
+
+## HOTFIX 047.6.3 (2026-12-23) - Magic final release gate
+- Polling 250мс (047.6.2): проверено на race/queue — `inflight` исключает параллельные запросы, stale ответы отбрасываются по ticket/liveRef, после close опрос останавливается (request++/liveRef=false + cleanup). Успешный real e2e: 56 ok / 0 fail server actions.
+- Техническое прерывание демо: при tab hidden + jank + сетевой задержке recovery сработал без пропуска символов (0 missed) и без поражения/кулдауна/потери попытки; победа засчитана. Last-resort missed-reveal путь переведён в некарательное уведомление+sync (без forced loss).
+- QA-диагностика: доступ только на защищённом `/winter-master-qa/*` (winterPresentationEnabled fail-closed); URL/localStorage-триггеры убраны.
+- Реальный e2e (Next/React UI + server actions + DB): 3 кольца 4/6/8, 18/18 показов, 18/18 вводов, ПОБЕДА, PostgreSQL win подтверждён (`winter_trial_wins.magic`, attempt `d350d941...`, won). Скрин: `C:\Users\shahm\.cache\opencode\browser-exports\c0901e4ed777560204ed18111bfba0ff29bec267bc964e3b0365325e86ea1332\faaf14d8-d45d-4016-b970-995c4690da3b\0\screenshot.png`.
+- QA-инфра (protected, fail-closed): `getViewer()` local QA bypass by `FOOTBALLRACE_QA_PROFILE_ID` only under `winterPresentationEnabled()`; guarded page `app/winter-master-qa/magic-live/*`.
+
+
+## RELEASE 047.6 (2026-12-23) - clean release commit prep
+- Чистый релизный коммит собран от `f634ac1` (ветка `release/047.6`) без QA bypass `lib/auth/session.ts` и без `app/winter-master-qa/magic-live/*`.
+- Реальный missed-reveal (фактический пропуск символа): подтверждён на изолированном стенде с принудительной сетевой задержкой — символы пропущены, попытка аннулирована как технически повреждённая demo-попытка (без кулдауна/поражения/награды), UI показал безопасное сообщение и «Начать снова», новая попытка создана и запущена; записей в `winter_trial_wins` нет. Сценарий 0 missed не используется как доказательство этого случая.
+- Production/push/deploy не выполнялись.

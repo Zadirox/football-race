@@ -8,7 +8,7 @@ import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import {
   beginChimneyTrialAction, beginMagicTrialAction, discoverWinterTrialAction,
-  playChimneyTrialAction, playMagicTrialAction,
+  playChimneyTrialAction, playMagicTrialAction, voidMagicInterruptedDemoAction,
 } from '@/lib/actions/winter-trials';
 import config from '@/public/art/map/easter-eggs/config.json';
 import { winterSecretHitPercent } from '../../winter-master/easter-eggs/concealment';
@@ -126,6 +126,10 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
   const chimneyInput = useRef<ReturnType<typeof createChimneyInput> | null>(null);
   const magicInput = useRef<ReturnType<typeof createMagicInput> | null>(null);
   const latestSample = useRef<Sample | null>(null);
+  const magicDisplayed = useRef<Set<string>>(new Set());
+  const magicMissed = useRef(false);
+  const magicVoided = useRef(false);
+  const liveRef = useRef(false);
   const mutedRef = useRef(muted);
   mutedRef.current = muted;
   const router = useRouter();
@@ -135,6 +139,7 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
   const cooldown = useTrialCooldown(id as any, open && mode === 'intro');
   useEffect(() => { if (presenting) { onPresentation?.(true); return () => onPresentation?.(false); } }, [onPresentation, presenting]);
   const close = useCallback(() => {
+    liveRef.current = false;
     request.current++;
     inflight.current = false;
     chimneyInput.current?.dispose();
@@ -142,6 +147,9 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
     magicInput.current?.dispose();
     magicInput.current = null;
     latestSample.current = null;
+    magicDisplayed.current.clear();
+    magicMissed.current = false;
+    magicVoided.current = false;
     setPendingRunes([]);
     setInputNotice('');
     setChimneyNotice('');
@@ -264,6 +272,7 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
   }, []);
   const run = useCallback(async (starting = false) => {
     if (inflight.current) return;
+    if (!starting && !liveRef.current) return;
     const attemptId = attemptOf(sample?.data);
     if (!starting && !attemptId) return;
     const ticket = request.current;
@@ -274,6 +283,10 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
     if (starting) {
       void audio.current?.ready().catch(() => false);
       audio.current?.setPhase('countdown');
+      magicDisplayed.current.clear();
+      magicMissed.current = false;
+      magicVoided.current = false;
+      liveRef.current = true;
       setMode('live');
     }
     try {
@@ -364,19 +377,38 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
   useEffect(() => {
     if (!sample || mode !== 'live' || error) return;
     const next = deadlineFor(sample.data.trial);
-    if (next === undefined) return;
-    // Poll only at an authoritative phase edge, not every rendered frame.
+    const phase = sample.data.trial.phase;
+    if (next === undefined && phase !== 'cooldown') return;
+    const demoPhase = phase === 'prepare' || phase === 'show' || phase === 'gap';
     const schedule = () => {
       if (document.hidden) return;
       if (chimneyInput.current) chimneyInput.current.refresh();
       else if (magicInput.current) magicInput.current.refresh();
       else void run();
     };
-    const visibility = () => { if (!document.hidden && serverNow(sample) >= next) schedule(); };
-    const timer = window.setTimeout(schedule, Math.max(35, next - serverNow(sample) + 35));
+    const visibility = () => {
+      if (document.hidden) return;
+      // After a tab switch/throttle, resync immediately instead of waiting for the old edge timer.
+      if (next === undefined || serverNow(sample) >= next || (id === 'magic' && demoPhase)) schedule();
+    };
+    const edgeDelay = next === undefined ? 250 : Math.max(35, next - serverNow(sample) + 35);
+    const edgeTimer = window.setTimeout(schedule, edgeDelay);
+    // Frequent polling during magic demo prevents a single delayed timer from skipping a reveal.
+    const pollTimer = (id === 'magic' && demoPhase)
+      ? window.setInterval(() => {
+          if (document.hidden) return;
+          const due = next !== undefined && serverNow(sample) >= next;
+          const overdue = next !== undefined && serverNow(sample) >= next + 300;
+          if (due || overdue || next === undefined) schedule();
+        }, 250)
+      : 0;
     document.addEventListener('visibilitychange', visibility);
-    return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', visibility); };
-  }, [sample, mode, error, run]);
+    return () => {
+      window.clearTimeout(edgeTimer);
+      if (pollTimer) window.clearInterval(pollTimer);
+      document.removeEventListener('visibilitychange', visibility);
+    };
+  }, [id, sample, mode, error, run]);
 
   useEffect(() => {
     const host = bodyRef.current;
@@ -458,7 +490,51 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
     if (trial.phase === 'input' || trial.phase === 'prepare' || trial.phase === 'show' || trial.phase === 'gap') {
       const state = magicFrame(trial, sample.acceptedRune, trial.phase === 'input' ? pendingRunes : []);
       if (!state) return;
+      const attemptId = attemptOf(sample.data);
       audio.current?.setPhase('playing');
+      const shownKey = (round: number, shown: number) => `${attemptId ?? 'na'}:${round}:${shown}`;
+      const markDisplayed = (round: number, shown: number) => { magicDisplayed.current.add(shownKey(round, shown)); };
+      const wasDisplayed = (round: number, shown: number) => magicDisplayed.current.has(shownKey(round, shown));
+      const recordMissing = (round: number, shown: number) => {
+        if (wasDisplayed(round, shown)) return;
+        magicMissed.current = true;
+        markDisplayed(round, shown); // prevent duplicate reports
+      };
+      // Detect indices that should have been displayed before the current authoritative phase.
+      if ('round' in trial) {
+        const round = trial.round;
+        const expectedLen = state.rings[round]?.length ?? 0;
+        const mustHave = trial.phase === 'show' ? trial.shown
+          : trial.phase === 'gap' ? trial.shown + 1
+          : trial.phase === 'input' ? expectedLen
+          : 0;
+        for (let i = 0; i < mustHave; i++) {
+          if (!wasDisplayed(round, i)) recordMissing(round, i);
+        }
+        if (trial.phase === 'prepare' && round > 0) {
+          const prevLen = state.rings[round - 1]?.length ?? 0;
+          for (let i = 0; i < prevLen; i++) {
+            if (!wasDisplayed(round - 1, i)) recordMissing(round - 1, i);
+          }
+        }
+      }
+
+      if (magicMissed.current) {
+        // Real missed reveal: do not let the player guess blindly / take unfair loss.
+        if (!magicVoided.current) {
+          magicVoided.current = true;
+          if (attemptId) {
+            void voidMagicInterruptedDemoAction({ attemptId }).catch(() => undefined);
+          }
+        }
+        master.dispose?.(host);
+        host.replaceChildren();
+        setDisplayAt(undefined);
+        setBusy(false);
+        setError('Демо прервалось технически: часть символов не была показана. Попытка не засчитана. Нажмите «Начать снова» — кулдаун не применяется.');
+        return;
+      }
+
       const api: MasterApi = {
         reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
         send: (input) => {
@@ -482,14 +558,67 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
       };
       const at = serverNow(sample);
       paintFrame(at);
-      if (state.phase === 'show' && at < state.deadline) {
+      if (state.phase === 'show') {
+        const lag = at - state.deadline;
+        if (lag >= 0) {
+          // Never drop a revealed symbol. If network/timer lag ate the deadline,
+          // keep it visible for a short guaranteed hold, then move to gap and resync.
+          const lateKey = shownKey(state.round, state.shown);
+          const alreadyDisplayed = magicDisplayed.current.has(lateKey);
+          const minLateHoldMs = 350;
+          if (!alreadyDisplayed && lag < minLateHoldMs) {
+            master.view(host, state, api);
+            master.animate?.(host, state, at, api);
+            const holdLeft = Math.ceil(minLateHoldMs - lag);
+            const timer = window.setTimeout(() => {
+              if (latestSample.current !== sample) return;
+              master.view(host, { ...state, phase: 'gap', deadline: state.deadline + state.durations.gap }, api);
+              if (!document.hidden) void run();
+            }, holdLeft);
+            return () => window.clearTimeout(timer);
+          }
+          // Glyph was displayed or the miss is too large to fake safely.
+          if (!alreadyDisplayed) {
+            // Server revealed this index but we couldn't guarantee visible hold in time.
+            recordMissing(state.round, state.shown);
+            if (!magicVoided.current) {
+              magicVoided.current = true;
+              const voidAttemptId = attemptOf(sample.data);
+              if (voidAttemptId) {
+                void voidMagicInterruptedDemoAction({ attemptId: voidAttemptId }).catch(() => undefined);
+              }
+            }
+            master.dispose?.(host);
+            host.replaceChildren();
+            setDisplayAt(undefined);
+            setBusy(false);
+            setError('Демо прервалось технически: часть символов не была показана. Попытка не засчитана. Нажмите «Начать снова» — кулдаун не применяется.');
+            return;
+          }
+          master.view(host, { ...state, phase: 'gap', deadline: state.deadline + state.durations.gap }, api);
+          if (!document.hidden) void run();
+          return;
+        }
         const clearGlyph = () => {
           if (latestSample.current !== sample) return;
           const time = serverNow(sample);
-          if (time < state.deadline) timer = window.setTimeout(clearGlyph, Math.ceil(state.deadline - time));
-          else paintFrame(time);
+          if (time < state.deadline) {
+            timer = window.setTimeout(clearGlyph, Math.ceil(state.deadline - time));
+          } else {
+            markDisplayed(state.round, state.shown);
+            master.view(host, { ...state, phase: 'gap', deadline: state.deadline + state.durations.gap }, api);
+            if (!document.hidden) void run();
+          }
         };
         let timer = window.setTimeout(clearGlyph, Math.ceil(state.deadline - at));
+        return () => window.clearTimeout(timer);
+      }
+      if (state.phase === 'prepare' || state.phase === 'gap') {
+        const wait = Math.max(35, state.deadline - at + 35);
+        const timer = window.setTimeout(() => {
+          if (latestSample.current !== sample) return;
+          if (!document.hidden) void run();
+        }, wait);
         return () => window.clearTimeout(timer);
       }
     } else {
@@ -660,9 +789,20 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
             {error && <div className={styles.status} role="alert">
               <p>{error}</p>
               <button type="button" className="ft2-secondary" onClick={() => {
-                if (!ready) setRetryKey((key) => key + 1);
-                else void run(!attemptOf(sample?.data));
-              }}>{ready ? 'Проверить попытку' : 'Загрузить ещё раз'}</button>
+                if (!ready) { setRetryKey((key) => key + 1); return; }
+                if (magicMissed.current) {
+                  const missedAttemptId = attemptOf(sample?.data);
+                  if (missedAttemptId && !magicVoided.current) {
+                    magicVoided.current = true;
+                    void voidMagicInterruptedDemoAction({ attemptId: missedAttemptId }).finally(() => { void run(true); });
+                  } else {
+                    const p = missedAttemptId ? voidMagicInterruptedDemoAction({ attemptId: missedAttemptId }).catch(() => null) : Promise.resolve(null);
+                    void p.finally(() => { void run(true); });
+                  }
+                  return;
+                }
+                void run(!attemptOf(sample?.data));
+              }}>{ready ? (magicMissed.current ? 'Начать снова' : 'Проверить попытку') : 'Загрузить ещё раз'}</button>
             </div>}
           </div>
         </dialog>, document.body)}

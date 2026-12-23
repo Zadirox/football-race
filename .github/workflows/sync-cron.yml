@@ -96,16 +96,18 @@ jobs:
           set -eu
           [[ "$RENDER_ORIGIN" =~ ^https://[a-z0-9-]+[.]onrender[.]com$ ]]
           [[ -n "$CRON_SECRET" ]]
+          body_file="$(mktemp)"
           for attempt in 1 2; do
-            code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            code=$(curl --silent --show-error --output "$body_file" --write-out '%{http_code}' \
               --connect-timeout 20 --max-time 160 --request POST \
               --header "Authorization: Bearer $CRON_SECRET" \
               "$RENDER_ORIGIN/api/cron/bonus2-observe") || code=000
             case "$code" in
-              200|202|204) exit 0 ;;
+              200|202|204) cat "$body_file" || true; exit 0 ;;
               000|408|429|5??) if [[ "$attempt" == 1 ]]; then sleep 25; fi ;;
               *) break ;;
             esac
           done
-          echo "Наблюдение Bonus 2.0 недоступно, HTTP $code"
+          echo "Bonus 2.0 observe unavailable, HTTP $code"
+          cat "$body_file" || true
           exit 1

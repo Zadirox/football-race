@@ -9,20 +9,51 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 150;
 
-// B15: отдельный защищённый контур наблюдения SStats. Только shadow-наблюдение, без начислений.
+function safeDiag() {
+  const env = serverEnv();
+  const dbUrl = env.databaseUrl ?? '';
+  let dbHost = '';
+  try { dbHost = dbUrl ? new URL(dbUrl).hostname : ''; } catch { dbHost = 'invalid'; }
+  const hostOk = dbHost.endsWith('.supabase.co') || dbHost.endsWith('.pooler.supabase.com');
+  return {
+    render: process.env.RENDER === 'true',
+    nodeProd: process.env.NODE_ENV === 'production',
+    hasRenderServiceId: !!process.env.RENDER_SERVICE_ID,
+    hasBonus2RenderService: !!process.env.BONUS2_RENDER_SERVICE,
+    renderServiceMatch: !!process.env.RENDER_SERVICE_ID && process.env.BONUS2_RENDER_SERVICE === process.env.RENDER_SERVICE_ID,
+    hasBonus2DbHost: !!process.env.BONUS2_DB_HOST,
+    dbHostMatch: !!process.env.BONUS2_DB_HOST && dbHost === process.env.BONUS2_DB_HOST,
+    dbHostAllowed: hostOk,
+    hasSstatsApiKey: !!env.sstatsApiKey,
+    hasDatabaseUrl: !!dbUrl,
+  };
+}
+
+// B15: separate shadow observation contour. No accruals, no engine writes outside shadow observation path.
 export async function POST(request: Request) {
   if (new URL(request.url).search || !request.headers.has('authorization') || !cronAuthorized(request))
     return new Response(null, { status: 401 });
   const flags = resolveBonus2FeatureFlags();
-  // Наблюдение работает только в shadow: без начислений и без включения полного режима.
-  if (flags.mode !== 'shadow' || !flags.allowBackgroundJobs) return new Response(null, { status: 204 });
+  // Observation runs only in shadow mode; no accruals.
+  if (flags.mode !== 'shadow' || !flags.allowBackgroundJobs) {
+    return Response.json({ ok: false, reason: 'mode_or_background_disabled', mode: flags.mode, allowBackgroundJobs: flags.allowBackgroundJobs }, { status: 200, headers: { 'cache-control': 'no-store' } });
+  }
   try {
     const env = serverEnv();
-    if (!renderRelease(env.databaseUrl ?? '') || !flags.allowEngineWrites || !flags.allowApiRequests || !env.sstatsApiKey)
-      return new Response(null, { status: 503 });
+    const releaseOk = renderRelease(env.databaseUrl ?? '');
+    const guards = {
+      releaseOk,
+      allowEngineWrites: flags.allowEngineWrites,
+      allowApiRequests: flags.allowApiRequests,
+      hasSstatsApiKey: !!env.sstatsApiKey,
+    };
+    if (!releaseOk || !flags.allowEngineWrites || !flags.allowApiRequests || !env.sstatsApiKey) {
+      return Response.json({ ok: false, reason: 'guard_blocked', guards, diag: safeDiag() }, { status: 503, headers: { 'cache-control': 'no-store' } });
+    }
     const pending = await runBonusObservationQueue(db());
-    return Response.json({ pending, observeOnly: true }, { status: pending === null ? 202 : 200, headers: { 'cache-control': 'no-store' } });
-  } catch {
-    return new Response(null, { status: 503 });
+    return Response.json({ ok: true, pending, observeOnly: true }, { status: pending === null ? 202 : 200, headers: { 'cache-control': 'no-store' } });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    return Response.json({ ok: false, reason: 'exception', error: msg.slice(0, 200) }, { status: 503, headers: { 'cache-control': 'no-store' } });
   }
 }

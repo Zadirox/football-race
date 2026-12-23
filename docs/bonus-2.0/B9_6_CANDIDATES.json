@@ -1,0 +1,3962 @@
+[
+  {
+    "internal_player_key": "club:ac-milan:alexis-saelemaekers",
+    "internal_kind": "club",
+    "canonical_player_key": "club:ac-milan:alexis-saelemaekers",
+    "card_player_name": "Alexis Saelemaekers",
+    "card_team_key": "ac-milan",
+    "card_team_name": "Милан",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "1417",
+    "provider_player_name": "A. Saelemaekers",
+    "provider_birth_date": "1999-06-27",
+    "provider_team_id": "489",
+    "provider_team_name": "AC Milan",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "1417",
+        "n5cPVwks"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:ac-milan:alexis-saelemaekers",
+    "internal_kind": "club",
+    "canonical_player_key": "club:ac-milan:alexis-saelemaekers",
+    "card_player_name": "Alexis Saelemaekers",
+    "card_team_key": "ac-milan",
+    "card_team_name": "Милан",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "n5cPVwks",
+    "provider_player_name": "Alexis Saelemaekers",
+    "provider_birth_date": "1999-06-27",
+    "provider_team_id": "8Sa8HInO",
+    "provider_team_name": "AC Milan",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "1417",
+        "n5cPVwks"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:ac-milan:christian-pulisic",
+    "internal_kind": "club",
+    "canonical_player_key": "club:ac-milan:christian-pulisic",
+    "card_player_name": "Christian Pulisic",
+    "card_team_key": "ac-milan",
+    "card_team_name": "Милан",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "17",
+    "provider_player_name": "C. Pulišić",
+    "provider_birth_date": "1998-09-18",
+    "provider_team_id": "489",
+    "provider_team_name": "AC Milan",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "17",
+        "vTuaEfRq"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:ac-milan:christian-pulisic",
+    "internal_kind": "club",
+    "canonical_player_key": "club:ac-milan:christian-pulisic",
+    "card_player_name": "Christian Pulisic",
+    "card_team_key": "ac-milan",
+    "card_team_name": "Милан",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "vTuaEfRq",
+    "provider_player_name": "Christian Pulisic",
+    "provider_birth_date": "1998-09-18",
+    "provider_team_id": "8Sa8HInO",
+    "provider_team_name": "AC Milan",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "17",
+        "vTuaEfRq"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:ac-milan:samuel-chukwueze",
+    "internal_kind": "club",
+    "canonical_player_key": "club:ac-milan:samuel-chukwueze",
+    "card_player_name": "Samuel Chukwueze",
+    "card_team_key": "ac-milan",
+    "card_team_name": "Милан",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "1696",
+    "provider_player_name": "S. Chukwueze",
+    "provider_birth_date": "1999-05-22",
+    "provider_team_id": "489",
+    "provider_team_name": "AC Milan",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "1696",
+        "niW1cP0k"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:ac-milan:samuel-chukwueze",
+    "internal_kind": "club",
+    "canonical_player_key": "club:ac-milan:samuel-chukwueze",
+    "card_player_name": "Samuel Chukwueze",
+    "card_team_key": "ac-milan",
+    "card_team_name": "Милан",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "niW1cP0k",
+    "provider_player_name": "Samuel Chukwueze",
+    "provider_birth_date": "1999-05-22",
+    "provider_team_id": "8Sa8HInO",
+    "provider_team_name": "AC Milan",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "1696",
+        "niW1cP0k"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:arsenal:myles-lewis-skelly",
+    "internal_kind": "club",
+    "canonical_player_key": "nation:angliya:myles-lewis-skelly",
+    "card_player_name": "Myles Lewis-Skelly",
+    "card_team_key": "arsenal",
+    "card_team_name": "Арсенал",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "313245",
+    "provider_player_name": "M. Lewis-Skelly",
+    "provider_birth_date": "2006-09-26",
+    "provider_team_id": "42",
+    "provider_team_name": "Arsenal",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "313245",
+        "bDeyKrHT"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:arsenal:myles-lewis-skelly",
+    "internal_kind": "club",
+    "canonical_player_key": "nation:angliya:myles-lewis-skelly",
+    "card_player_name": "Myles Lewis-Skelly",
+    "card_team_key": "arsenal",
+    "card_team_name": "Арсенал",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "bDeyKrHT",
+    "provider_player_name": "Myles Lewis-Skelly",
+    "provider_birth_date": "2006-09-26",
+    "provider_team_id": "hA1Zm19f",
+    "provider_team_name": "Arsenal",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "313245",
+        "bDeyKrHT"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:atletico-madrid:alex-baena",
+    "internal_kind": "club",
+    "canonical_player_key": "club:atletico-madrid:alex-baena",
+    "card_player_name": "Álex Baena",
+    "card_team_key": "atletico-madrid",
+    "card_team_name": "Атлетико Мадрид",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "182219",
+    "provider_player_name": "Alejandro Baena Rodríguez",
+    "provider_birth_date": "2001-07-20",
+    "provider_team_id": "530",
+    "provider_team_name": "Atletico Madrid",
+    "match_method": "registry_review",
+    "match_confidence": 45,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "182219",
+        "bmeQTB92"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:atletico-madrid:alex-baena",
+    "internal_kind": "club",
+    "canonical_player_key": "club:atletico-madrid:alex-baena",
+    "card_player_name": "Álex Baena",
+    "card_team_key": "atletico-madrid",
+    "card_team_name": "Атлетико Мадрид",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "bmeQTB92",
+    "provider_player_name": "Alex Baena",
+    "provider_birth_date": "2001-07-20",
+    "provider_team_id": "jaarqpLQ",
+    "provider_team_name": "Atl. Madrid",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "182219",
+        "bmeQTB92"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:bayern-munich:luis-diaz",
+    "internal_kind": "club",
+    "canonical_player_key": "club:bayern-munich:luis-diaz",
+    "card_player_name": "Luis Díaz",
+    "card_team_key": "bayern-munich",
+    "card_team_name": "Бавария",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "2489",
+    "provider_player_name": "L. Díaz",
+    "provider_birth_date": "1997-01-13",
+    "provider_team_id": "157",
+    "provider_team_name": "Bayern München",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "2489",
+        "SKjMUHVm"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:bayern-munich:luis-diaz",
+    "internal_kind": "club",
+    "canonical_player_key": "club:bayern-munich:luis-diaz",
+    "card_player_name": "Luis Díaz",
+    "card_team_key": "bayern-munich",
+    "card_team_name": "Бавария",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "SKjMUHVm",
+    "provider_player_name": "Luis Diaz",
+    "provider_birth_date": "1997-01-13",
+    "provider_team_id": "nVp0wiqd",
+    "provider_team_name": "Bayern Munich",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "2489",
+        "SKjMUHVm"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:bayern-munich:michael-olise",
+    "internal_kind": "club",
+    "canonical_player_key": "nation:frantsiya:michael-olise",
+    "card_player_name": "Michael Olise",
+    "card_team_key": "bayern-munich",
+    "card_team_name": "Бавария",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "19617",
+    "provider_player_name": "M. Olise",
+    "provider_birth_date": "2001-12-12",
+    "provider_team_id": "157",
+    "provider_team_name": "Bayern München",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "19617",
+        "E5pvwqkK"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:bayern-munich:michael-olise",
+    "internal_kind": "club",
+    "canonical_player_key": "nation:frantsiya:michael-olise",
+    "card_player_name": "Michael Olise",
+    "card_team_key": "bayern-munich",
+    "card_team_name": "Бавария",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "E5pvwqkK",
+    "provider_player_name": "Michael Olise",
+    "provider_birth_date": "2001-12-12",
+    "provider_team_id": "nVp0wiqd",
+    "provider_team_name": "Bayern Munich",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "19617",
+        "E5pvwqkK"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:bayern-munich:serge-gnabry",
+    "internal_kind": "club",
+    "canonical_player_key": "club:bayern-munich:serge-gnabry",
+    "card_player_name": "Serge Gnabry",
+    "card_team_key": "bayern-munich",
+    "card_team_name": "Бавария",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "510",
+    "provider_player_name": "S. Gnabry",
+    "provider_birth_date": "1995-07-14",
+    "provider_team_id": "157",
+    "provider_team_name": "Bayern München",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "510",
+        "6iZjDNFC"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:bayern-munich:serge-gnabry",
+    "internal_kind": "club",
+    "canonical_player_key": "club:bayern-munich:serge-gnabry",
+    "card_player_name": "Serge Gnabry",
+    "card_team_key": "bayern-munich",
+    "card_team_name": "Бавария",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "6iZjDNFC",
+    "provider_player_name": "Serge Gnabry",
+    "provider_birth_date": "1995-07-14",
+    "provider_team_id": "nVp0wiqd",
+    "provider_team_name": "Bayern Munich",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "510",
+        "6iZjDNFC"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:brighton:chema-andres",
+    "internal_kind": "club",
+    "canonical_player_key": "club:brighton:chema-andres",
+    "card_player_name": "Chema Andrés",
+    "card_team_key": "brighton",
+    "card_team_name": "Брайтон",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "388871",
+    "provider_player_name": "José María Andrés Baixauli",
+    "provider_birth_date": "2005-04-25",
+    "provider_team_id": "51",
+    "provider_team_name": "Brighton",
+    "match_method": "registry_review",
+    "match_confidence": 48,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "388871",
+        "dGwvkF1K"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:brighton:chema-andres",
+    "internal_kind": "club",
+    "canonical_player_key": "club:brighton:chema-andres",
+    "card_player_name": "Chema Andrés",
+    "card_team_key": "brighton",
+    "card_team_name": "Брайтон",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "dGwvkF1K",
+    "provider_player_name": "Chema Andres",
+    "provider_birth_date": "2005-04-25",
+    "provider_team_id": "2XrRecc3",
+    "provider_team_name": "Brighton",
+    "match_method": "registry_review",
+    "match_confidence": 78,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "388871",
+        "dGwvkF1K"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:brighton:ferdi-kadioglu",
+    "internal_kind": "club",
+    "canonical_player_key": "club:brighton:ferdi-kadioglu",
+    "card_player_name": "Ferdi Kadıoğlu",
+    "card_team_key": "brighton",
+    "card_team_name": "Брайтон",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "1361",
+    "provider_player_name": "F. Kadıoğlu",
+    "provider_birth_date": "1999-10-07",
+    "provider_team_id": "51",
+    "provider_team_name": "Brighton",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "1361",
+        "CtCaHRd7"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:brighton:ferdi-kadioglu",
+    "internal_kind": "club",
+    "canonical_player_key": "club:brighton:ferdi-kadioglu",
+    "card_player_name": "Ferdi Kadıoğlu",
+    "card_team_key": "brighton",
+    "card_team_name": "Брайтон",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "CtCaHRd7",
+    "provider_player_name": "Ferdi Kadioglu",
+    "provider_birth_date": "1999-10-07",
+    "provider_team_id": "2XrRecc3",
+    "provider_team_name": "Brighton",
+    "match_method": "registry_review",
+    "match_confidence": 63.8,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "1361",
+        "CtCaHRd7"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:chelsea:geovany-quenda",
+    "internal_kind": "club",
+    "canonical_player_key": "club:chelsea:geovany-quenda",
+    "card_player_name": "Geovany Quenda",
+    "card_team_key": "chelsea",
+    "card_team_name": "Челси",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "419582",
+    "provider_player_name": "G. Quenda",
+    "provider_birth_date": "2007-04-30",
+    "provider_team_id": "49",
+    "provider_team_name": "Chelsea",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "419582",
+        "StyGYS8e"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:chelsea:geovany-quenda",
+    "internal_kind": "club",
+    "canonical_player_key": "club:chelsea:geovany-quenda",
+    "card_player_name": "Geovany Quenda",
+    "card_team_key": "chelsea",
+    "card_team_name": "Челси",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "StyGYS8e",
+    "provider_player_name": "Geovany Quenda",
+    "provider_birth_date": "2007-04-30",
+    "provider_team_id": "4fGZN2oK",
+    "provider_team_name": "Chelsea",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "419582",
+        "StyGYS8e"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:chelsea:jamie-gittens",
+    "internal_kind": "club",
+    "canonical_player_key": "club:chelsea:jamie-gittens",
+    "card_player_name": "Jamie Gittens",
+    "card_team_key": "chelsea",
+    "card_team_name": "Челси",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "286894",
+    "provider_player_name": "J. Gittens",
+    "provider_birth_date": "2004-08-08",
+    "provider_team_id": "49",
+    "provider_team_name": "Chelsea",
+    "match_method": "registry_review",
+    "match_confidence": 59.4,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "286894",
+        "zmDkHahi"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:chelsea:jamie-gittens",
+    "internal_kind": "club",
+    "canonical_player_key": "club:chelsea:jamie-gittens",
+    "card_player_name": "Jamie Gittens",
+    "card_team_key": "chelsea",
+    "card_team_name": "Челси",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "zmDkHahi",
+    "provider_player_name": "Jamie Gittens",
+    "provider_birth_date": "2004-08-08",
+    "provider_team_id": "4fGZN2oK",
+    "provider_team_name": "Chelsea",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "286894",
+        "zmDkHahi"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:chelsea:pedro-neto",
+    "internal_kind": "club",
+    "canonical_player_key": "nation:portugaliya:pedro-neto",
+    "card_player_name": "Pedro Neto",
+    "card_team_key": "chelsea",
+    "card_team_name": "Челси",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "1864",
+    "provider_player_name": "P. Neto",
+    "provider_birth_date": "2000-03-09",
+    "provider_team_id": "49",
+    "provider_team_name": "Chelsea",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "1864",
+        "lxtnUkIP"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:chelsea:pedro-neto",
+    "internal_kind": "club",
+    "canonical_player_key": "nation:portugaliya:pedro-neto",
+    "card_player_name": "Pedro Neto",
+    "card_team_key": "chelsea",
+    "card_team_name": "Челси",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "lxtnUkIP",
+    "provider_player_name": "Pedro Neto",
+    "provider_birth_date": "2000-03-09",
+    "provider_team_id": "4fGZN2oK",
+    "provider_team_name": "Chelsea",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "1864",
+        "lxtnUkIP"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:como:tasos-douvikas",
+    "internal_kind": "club",
+    "canonical_player_key": "club:como:tasos-douvikas",
+    "card_player_name": "Tasos Douvikas",
+    "card_team_key": "como",
+    "card_team_name": "Комо",
+    "role_group": "FWD",
+    "provider": "sstats_sa",
+    "provider_player_id": "26845",
+    "provider_player_name": "T. Douvikas",
+    "provider_birth_date": "1999-08-02",
+    "provider_team_id": "895",
+    "provider_team_name": "Como",
+    "match_method": "registry_review",
+    "match_confidence": 59.4,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Tasos / Anastasios, SA T. Douvikas • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "26845",
+        "YgPGkQYi"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:como:tasos-douvikas",
+    "internal_kind": "club",
+    "canonical_player_key": "club:como:tasos-douvikas",
+    "card_player_name": "Tasos Douvikas",
+    "card_team_key": "como",
+    "card_team_name": "Комо",
+    "role_group": "FWD",
+    "provider": "sstats_ls",
+    "provider_player_id": "YgPGkQYi",
+    "provider_player_name": "Anastasios Douvikas",
+    "provider_birth_date": "1999-08-02",
+    "provider_team_id": "ttyLthOA",
+    "provider_team_name": "Como",
+    "match_method": "registry_review",
+    "match_confidence": 55.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Tasos / Anastasios, SA T. Douvikas • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "26845",
+        "YgPGkQYi"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:fenerbahce:dorgeles-nene",
+    "internal_kind": "club",
+    "canonical_player_key": "club:fenerbahce:dorgeles-nene",
+    "card_player_name": "Dorgeles Nene",
+    "card_team_key": "fenerbahce",
+    "card_team_name": "Фенербахче",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "302869",
+    "provider_player_name": "N. Dorgeles",
+    "provider_birth_date": "2002-12-23",
+    "provider_team_id": "611",
+    "provider_team_name": "Fenerbahçe",
+    "match_method": "registry_review",
+    "match_confidence": 71,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "302869",
+        "dYKp5yA4"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:fenerbahce:dorgeles-nene",
+    "internal_kind": "club",
+    "canonical_player_key": "club:fenerbahce:dorgeles-nene",
+    "card_player_name": "Dorgeles Nene",
+    "card_team_key": "fenerbahce",
+    "card_team_name": "Фенербахче",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "dYKp5yA4",
+    "provider_player_name": "Dorgeles Nene",
+    "provider_birth_date": "2002-12-23",
+    "provider_team_id": "MsbmracL",
+    "provider_team_name": "Fenerbahce",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "302869",
+        "dYKp5yA4"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:fenerbahce:mason-greenwood",
+    "internal_kind": "club",
+    "canonical_player_key": "club:fenerbahce:mason-greenwood",
+    "card_player_name": "Mason Greenwood",
+    "card_team_key": "fenerbahce",
+    "card_team_name": "Фенербахче",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "897",
+    "provider_player_name": "M. Greenwood",
+    "provider_birth_date": "2001-10-01",
+    "provider_team_id": "611",
+    "provider_team_name": "Fenerbahçe",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "897",
+        "hxe108Jl"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:fenerbahce:mason-greenwood",
+    "internal_kind": "club",
+    "canonical_player_key": "club:fenerbahce:mason-greenwood",
+    "card_player_name": "Mason Greenwood",
+    "card_team_key": "fenerbahce",
+    "card_team_name": "Фенербахче",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "hxe108Jl",
+    "provider_player_name": "Mason Greenwood",
+    "provider_birth_date": "2001-10-01",
+    "provider_team_id": "MsbmracL",
+    "provider_team_name": "Fenerbahce",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "897",
+        "hxe108Jl"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:fenerbahce:oguz-aydin",
+    "internal_kind": "club",
+    "canonical_player_key": "club:fenerbahce:oguz-aydin",
+    "card_player_name": "Oguz Aydin",
+    "card_team_key": "fenerbahce",
+    "card_team_name": "Фенербахче",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "134590",
+    "provider_player_name": "O. Aydın",
+    "provider_birth_date": "2000-10-27",
+    "provider_team_id": "611",
+    "provider_team_name": "Fenerbahçe",
+    "match_method": "registry_review",
+    "match_confidence": 58.5,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "134590",
+        "YsDqjj95"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:fenerbahce:oguz-aydin",
+    "internal_kind": "club",
+    "canonical_player_key": "club:fenerbahce:oguz-aydin",
+    "card_player_name": "Oguz Aydin",
+    "card_team_key": "fenerbahce",
+    "card_team_name": "Фенербахче",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "YsDqjj95",
+    "provider_player_name": "Oguz Aydin",
+    "provider_birth_date": "2000-10-27",
+    "provider_team_id": "MsbmracL",
+    "provider_team_name": "Fenerbahce",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "134590",
+        "YsDqjj95"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:galatasaray:abdulkerim-bardakci",
+    "internal_kind": "club",
+    "canonical_player_key": "club:galatasaray:abdulkerim-bardakci",
+    "card_player_name": "Abdulkerim Bardakci",
+    "card_team_key": "galatasaray",
+    "card_team_name": "Галатасарай",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "61837",
+    "provider_player_name": "A. Bardakcı",
+    "provider_birth_date": "1994-09-07",
+    "provider_team_id": "645",
+    "provider_team_name": "Galatasaray",
+    "match_method": "registry_review",
+    "match_confidence": 60.6,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "61837",
+        "KKx4FhJ9"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:galatasaray:abdulkerim-bardakci",
+    "internal_kind": "club",
+    "canonical_player_key": "club:galatasaray:abdulkerim-bardakci",
+    "card_player_name": "Abdulkerim Bardakci",
+    "card_team_key": "galatasaray",
+    "card_team_name": "Галатасарай",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "KKx4FhJ9",
+    "provider_player_name": "Abdulkerim Bardakci",
+    "provider_birth_date": "1994-09-07",
+    "provider_team_id": "riaqqurF",
+    "provider_team_name": "Galatasaray",
+    "match_method": "registry_review",
+    "match_confidence": 78,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "61837",
+        "KKx4FhJ9"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:galatasaray:baris-alper-yilmaz",
+    "internal_kind": "club",
+    "canonical_player_key": "club:galatasaray:baris-alper-yilmaz",
+    "card_player_name": "Baris Alper Yilmaz",
+    "card_team_key": "galatasaray",
+    "card_team_name": "Галатасарай",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "63274",
+    "provider_player_name": "B. Yılmaz",
+    "provider_birth_date": "2000-05-23",
+    "provider_team_id": "645",
+    "provider_team_name": "Galatasaray",
+    "match_method": "registry_review",
+    "match_confidence": 58,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "63274",
+        "8dwASoxi"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:galatasaray:baris-alper-yilmaz",
+    "internal_kind": "club",
+    "canonical_player_key": "club:galatasaray:baris-alper-yilmaz",
+    "card_player_name": "Baris Alper Yilmaz",
+    "card_team_key": "galatasaray",
+    "card_team_name": "Галатасарай",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "8dwASoxi",
+    "provider_player_name": "Baris Yilmaz",
+    "provider_birth_date": "2000-05-23",
+    "provider_team_id": "riaqqurF",
+    "provider_team_name": "Galatasaray",
+    "match_method": "registry_review",
+    "match_confidence": 57.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "63274",
+        "8dwASoxi"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:galatasaray:eren-elmali",
+    "internal_kind": "club",
+    "canonical_player_key": "club:galatasaray:eren-elmali",
+    "card_player_name": "Eren Elmali",
+    "card_team_key": "galatasaray",
+    "card_team_name": "Галатасарай",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "50057",
+    "provider_player_name": "E. Elmalı",
+    "provider_birth_date": "2000-07-07",
+    "provider_team_id": "645",
+    "provider_team_name": "Galatasaray",
+    "match_method": "registry_review",
+    "match_confidence": 58.9,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "50057",
+        "OObz6ieb"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:galatasaray:eren-elmali",
+    "internal_kind": "club",
+    "canonical_player_key": "club:galatasaray:eren-elmali",
+    "card_player_name": "Eren Elmali",
+    "card_team_key": "galatasaray",
+    "card_team_name": "Галатасарай",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "OObz6ieb",
+    "provider_player_name": "Eren Elmali",
+    "provider_birth_date": "2000-07-07",
+    "provider_team_id": "riaqqurF",
+    "provider_team_name": "Galatasaray",
+    "match_method": "registry_review",
+    "match_confidence": 78,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "50057",
+        "OObz6ieb"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:galatasaray:leroy-sane",
+    "internal_kind": "club",
+    "canonical_player_key": "club:galatasaray:leroy-sane",
+    "card_player_name": "Leroy Sane",
+    "card_team_key": "galatasaray",
+    "card_team_name": "Галатасарай",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "644",
+    "provider_player_name": "L. Sané",
+    "provider_birth_date": "1996-01-11",
+    "provider_team_id": "645",
+    "provider_team_name": "Galatasaray",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "644",
+        "GlTyfr8U"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:galatasaray:leroy-sane",
+    "internal_kind": "club",
+    "canonical_player_key": "club:galatasaray:leroy-sane",
+    "card_player_name": "Leroy Sane",
+    "card_team_key": "galatasaray",
+    "card_team_name": "Галатасарай",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "GlTyfr8U",
+    "provider_player_name": "Leroy Sane",
+    "provider_birth_date": "1996-01-11",
+    "provider_team_id": "riaqqurF",
+    "provider_team_name": "Galatasaray",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "644",
+        "GlTyfr8U"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:galatasaray:ugurcan-cakir",
+    "internal_kind": "club",
+    "canonical_player_key": "club:galatasaray:ugurcan-cakir",
+    "card_player_name": "Ugurcan Cakir",
+    "card_team_key": "galatasaray",
+    "card_team_name": "Галатасарай",
+    "role_group": "GK",
+    "provider": "sstats_sa",
+    "provider_player_id": "49866",
+    "provider_player_name": "U. Çakır",
+    "provider_birth_date": "1996-04-05",
+    "provider_team_id": "645",
+    "provider_team_name": "Galatasaray",
+    "match_method": "registry_review",
+    "match_confidence": 59.5,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "49866",
+        "p858Jtvs"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:galatasaray:ugurcan-cakir",
+    "internal_kind": "club",
+    "canonical_player_key": "club:galatasaray:ugurcan-cakir",
+    "card_player_name": "Ugurcan Cakir",
+    "card_team_key": "galatasaray",
+    "card_team_name": "Галатасарай",
+    "role_group": "GK",
+    "provider": "sstats_ls",
+    "provider_player_id": "p858Jtvs",
+    "provider_player_name": "Ugurcan Cakir",
+    "provider_birth_date": "1996-04-05",
+    "provider_team_id": "riaqqurF",
+    "provider_team_name": "Galatasaray",
+    "match_method": "registry_review",
+    "match_confidence": 78,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "49866",
+        "p858Jtvs"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:inter:yann-aurel-bisseck",
+    "internal_kind": "club",
+    "canonical_player_key": "club:inter:yann-aurel-bisseck",
+    "card_player_name": "Yann-Aurel Bisseck",
+    "card_team_key": "inter",
+    "card_team_name": "Интер",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "24953",
+    "provider_player_name": "Y. Bisseck",
+    "provider_birth_date": "2000-11-29",
+    "provider_team_id": "505",
+    "provider_team_name": "Inter",
+    "match_method": "registry_review",
+    "match_confidence": 59.4,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Yann Aurel Ludger Bisseck, LS опускает второе и третье имена • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "24953",
+        "b3kUQZ4h"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:inter:yann-aurel-bisseck",
+    "internal_kind": "club",
+    "canonical_player_key": "club:inter:yann-aurel-bisseck",
+    "card_player_name": "Yann-Aurel Bisseck",
+    "card_team_key": "inter",
+    "card_team_name": "Интер",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "b3kUQZ4h",
+    "provider_player_name": "Yann Bisseck",
+    "provider_birth_date": "2000-11-29",
+    "provider_team_id": "Iw7eKK25",
+    "provider_team_name": "Inter",
+    "match_method": "registry_review",
+    "match_confidence": 60.7,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Yann Aurel Ludger Bisseck, LS опускает второе и третье имена • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "24953",
+        "b3kUQZ4h"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:juventus:kenan-yildiz",
+    "internal_kind": "club",
+    "canonical_player_key": "club:juventus:kenan-yildiz",
+    "card_player_name": "Kenan Yıldız",
+    "card_team_key": "juventus",
+    "card_team_name": "Ювентус",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "339883",
+    "provider_player_name": "K. Yıldız",
+    "provider_birth_date": "2005-05-04",
+    "provider_team_id": "496",
+    "provider_team_name": "Juventus",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "339883",
+        "0EgOZVie"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:juventus:kenan-yildiz",
+    "internal_kind": "club",
+    "canonical_player_key": "club:juventus:kenan-yildiz",
+    "card_player_name": "Kenan Yıldız",
+    "card_team_key": "juventus",
+    "card_team_name": "Ювентус",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "0EgOZVie",
+    "provider_player_name": "Kenan Yildiz",
+    "provider_birth_date": "2005-05-04",
+    "provider_team_id": "C06aJvIB",
+    "provider_team_name": "Juventus",
+    "match_method": "registry_review",
+    "match_confidence": 43.5,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "339883",
+        "0EgOZVie"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:juventus:kerim-alajbegovic",
+    "internal_kind": "club",
+    "canonical_player_key": "club:juventus:kerim-alajbegovic",
+    "card_player_name": "Kerim Alajbegović",
+    "card_team_key": "juventus",
+    "card_team_name": "Ювентус",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "395559",
+    "provider_player_name": "Kerim-Sam Alajbegović",
+    "provider_birth_date": "2007-09-21",
+    "provider_team_id": "496",
+    "provider_team_name": "Juventus",
+    "match_method": "registry_review",
+    "match_confidence": 56.7,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "395559",
+        "4WqOzLUF"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:juventus:kerim-alajbegovic",
+    "internal_kind": "club",
+    "canonical_player_key": "club:juventus:kerim-alajbegovic",
+    "card_player_name": "Kerim Alajbegović",
+    "card_team_key": "juventus",
+    "card_team_name": "Ювентус",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "4WqOzLUF",
+    "provider_player_name": "Kerim Alajbegovic",
+    "provider_birth_date": "2007-09-21",
+    "provider_team_id": "C06aJvIB",
+    "provider_team_name": "Juventus",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "395559",
+        "4WqOzLUF"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:juventus:nicolas-gonzalez",
+    "internal_kind": "club",
+    "canonical_player_key": "club:juventus:nicolas-gonzalez",
+    "card_player_name": "Nicolás González",
+    "card_team_key": "juventus",
+    "card_team_name": "Ювентус",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "26315",
+    "provider_player_name": "N. González",
+    "provider_birth_date": "1998-04-06",
+    "provider_team_id": "496",
+    "provider_team_name": "Juventus",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "26315",
+        "filNjPIq"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:juventus:nicolas-gonzalez",
+    "internal_kind": "club",
+    "canonical_player_key": "club:juventus:nicolas-gonzalez",
+    "card_player_name": "Nicolás González",
+    "card_team_key": "juventus",
+    "card_team_name": "Ювентус",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "filNjPIq",
+    "provider_player_name": "Nicolas Gonzalez",
+    "provider_birth_date": "1998-04-06",
+    "provider_team_id": "C06aJvIB",
+    "provider_team_name": "Juventus",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "26315",
+        "filNjPIq"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:lille:hakon-haraldsson",
+    "internal_kind": "club",
+    "canonical_player_key": "club:lille:hakon-haraldsson",
+    "card_player_name": "Hákon Haraldsson",
+    "card_team_key": "lille",
+    "card_team_name": "Лилль",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "67889",
+    "provider_player_name": "H. Haraldsson",
+    "provider_birth_date": "2003-04-10",
+    "provider_team_id": "79",
+    "provider_team_name": "Lille",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "67889",
+        "UZDgIuNN"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:lille:hakon-haraldsson",
+    "internal_kind": "club",
+    "canonical_player_key": "club:lille:hakon-haraldsson",
+    "card_player_name": "Hákon Haraldsson",
+    "card_team_key": "lille",
+    "card_team_name": "Лилль",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "UZDgIuNN",
+    "provider_player_name": "Hakon Haraldsson",
+    "provider_birth_date": "2003-04-10",
+    "provider_team_id": "pfDZL71o",
+    "provider_team_name": "Lille",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "67889",
+        "UZDgIuNN"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:lille:maurits-kjaergaard",
+    "internal_kind": "club",
+    "canonical_player_key": "club:lille:maurits-kjaergaard",
+    "card_player_name": "Maurits Kjærgaard",
+    "card_team_key": "lille",
+    "card_team_name": "Лилль",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "115587",
+    "provider_player_name": "M. Kjærgaard",
+    "provider_birth_date": "2003-06-26",
+    "provider_team_id": "79",
+    "provider_team_name": "Lille",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "115587",
+        "0nrO9gb3"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:lille:maurits-kjaergaard",
+    "internal_kind": "club",
+    "canonical_player_key": "club:lille:maurits-kjaergaard",
+    "card_player_name": "Maurits Kjærgaard",
+    "card_team_key": "lille",
+    "card_team_name": "Лилль",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "0nrO9gb3",
+    "provider_player_name": "Maurits Kjaergaard",
+    "provider_birth_date": "2003-06-26",
+    "provider_team_id": "pfDZL71o",
+    "provider_team_name": "Lille",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "115587",
+        "0nrO9gb3"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:lille:ngalayel-mukau",
+    "internal_kind": "club",
+    "canonical_player_key": "club:lille:ngalayel-mukau",
+    "card_player_name": "Ngal’Ayel Mukau",
+    "card_team_key": "lille",
+    "card_team_name": "Лилль",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "375598",
+    "provider_player_name": "N. Mukau",
+    "provider_birth_date": "2004-11-03",
+    "provider_team_id": "79",
+    "provider_team_name": "Lille",
+    "match_method": "registry_review",
+    "match_confidence": 60,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "375598",
+        "2Nyle1h2"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:lille:ngalayel-mukau",
+    "internal_kind": "club",
+    "canonical_player_key": "club:lille:ngalayel-mukau",
+    "card_player_name": "Ngal’Ayel Mukau",
+    "card_team_key": "lille",
+    "card_team_name": "Лилль",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "2Nyle1h2",
+    "provider_player_name": "Ngalayel Mukau",
+    "provider_birth_date": "2004-11-03",
+    "provider_team_id": "pfDZL71o",
+    "provider_team_name": "Lille",
+    "match_method": "registry_review",
+    "match_confidence": 82,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "375598",
+        "2Nyle1h2"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:liverpool:cody-gakpo",
+    "internal_kind": "club",
+    "canonical_player_key": "nation:niderlandy:cody-gakpo",
+    "card_player_name": "Cody Gakpo",
+    "card_team_key": "liverpool",
+    "card_team_name": "Ливерпуль",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "247",
+    "provider_player_name": "C. Gakpo",
+    "provider_birth_date": "1999-05-07",
+    "provider_team_id": "40",
+    "provider_team_name": "Liverpool",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "247",
+        "pWyuBud0"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:liverpool:cody-gakpo",
+    "internal_kind": "club",
+    "canonical_player_key": "nation:niderlandy:cody-gakpo",
+    "card_player_name": "Cody Gakpo",
+    "card_team_key": "liverpool",
+    "card_team_name": "Ливерпуль",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "pWyuBud0",
+    "provider_player_name": "Cody Gakpo",
+    "provider_birth_date": "1999-05-07",
+    "provider_team_id": "lId4TMwf",
+    "provider_team_name": "Liverpool",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "247",
+        "pWyuBud0"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:liverpool:jeremie-frimpong",
+    "internal_kind": "club",
+    "canonical_player_key": "club:liverpool:jeremie-frimpong",
+    "card_player_name": "Jeremie Frimpong",
+    "card_team_key": "liverpool",
+    "card_team_name": "Ливерпуль",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "152654",
+    "provider_player_name": "J. Frimpong",
+    "provider_birth_date": "2000-12-10",
+    "provider_team_id": "40",
+    "provider_team_name": "Liverpool",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "152654",
+        "SjJ6pCvC"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:liverpool:jeremie-frimpong",
+    "internal_kind": "club",
+    "canonical_player_key": "club:liverpool:jeremie-frimpong",
+    "card_player_name": "Jeremie Frimpong",
+    "card_team_key": "liverpool",
+    "card_team_name": "Ливерпуль",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "SjJ6pCvC",
+    "provider_player_name": "Jeremie Frimpong",
+    "provider_birth_date": "2000-12-10",
+    "provider_team_id": "lId4TMwf",
+    "provider_team_name": "Liverpool",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "152654",
+        "SjJ6pCvC"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:liverpool:kostas-tsimikas",
+    "internal_kind": "club",
+    "canonical_player_key": "club:liverpool:kostas-tsimikas",
+    "card_player_name": "Kostas Tsimikas",
+    "card_team_key": "liverpool",
+    "card_team_name": "Ливерпуль",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "1600",
+    "provider_player_name": "K. Tsimikas",
+    "provider_birth_date": "1996-05-12",
+    "provider_team_id": "40",
+    "provider_team_name": "Liverpool",
+    "match_method": "registry_review",
+    "match_confidence": 59.4,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Kostas / Konstantinos, SA K. Tsimikas • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "1600",
+        "SEyNdMro"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:liverpool:kostas-tsimikas",
+    "internal_kind": "club",
+    "canonical_player_key": "club:liverpool:kostas-tsimikas",
+    "card_player_name": "Kostas Tsimikas",
+    "card_team_key": "liverpool",
+    "card_team_name": "Ливерпуль",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "SEyNdMro",
+    "provider_player_name": "Konstantinos Tsimikas",
+    "provider_birth_date": "1996-05-12",
+    "provider_team_id": "lId4TMwf",
+    "provider_team_name": "Liverpool",
+    "match_method": "registry_review",
+    "match_confidence": 60.7,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Kostas / Konstantinos, SA K. Tsimikas • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "1600",
+        "SEyNdMro"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:manchester-city:iliman-ndiaye",
+    "internal_kind": "club",
+    "canonical_player_key": "club:manchester-city:iliman-ndiaye",
+    "card_player_name": "Iliman Ndiaye",
+    "card_team_key": "manchester-city",
+    "card_team_name": "Манчестер Сити",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "18592",
+    "provider_player_name": "I. Ndiaye",
+    "provider_birth_date": "2000-03-06",
+    "provider_team_id": "50",
+    "provider_team_name": "Manchester City",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "18592",
+        "Im0c6Oy7"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:manchester-city:iliman-ndiaye",
+    "internal_kind": "club",
+    "canonical_player_key": "club:manchester-city:iliman-ndiaye",
+    "card_player_name": "Iliman Ndiaye",
+    "card_team_key": "manchester-city",
+    "card_team_name": "Манчестер Сити",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "Im0c6Oy7",
+    "provider_player_name": "Iliman Ndiaye",
+    "provider_birth_date": "2000-03-06",
+    "provider_team_id": "Wtn9Stg0",
+    "provider_team_name": "Manchester City",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "18592",
+        "Im0c6Oy7"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:manchester-city:nico-oreilly",
+    "internal_kind": "club",
+    "canonical_player_key": "club:manchester-city:nico-oreilly",
+    "card_player_name": "Nico O’Reilly",
+    "card_team_key": "manchester-city",
+    "card_team_name": "Манчестер Сити",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "307123",
+    "provider_player_name": "N. O'Reilly",
+    "provider_birth_date": "2005-03-21",
+    "provider_team_id": "50",
+    "provider_team_name": "Manchester City",
+    "match_method": "registry_review",
+    "match_confidence": 59.5,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "307123",
+        "xOrYaNWc"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:manchester-city:nico-oreilly",
+    "internal_kind": "club",
+    "canonical_player_key": "club:manchester-city:nico-oreilly",
+    "card_player_name": "Nico O’Reilly",
+    "card_team_key": "manchester-city",
+    "card_team_name": "Манчестер Сити",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "xOrYaNWc",
+    "provider_player_name": "Nico O'Reilly",
+    "provider_birth_date": "2005-03-21",
+    "provider_team_id": "Wtn9Stg0",
+    "provider_team_name": "Manchester City",
+    "match_method": "registry_review",
+    "match_confidence": 47.5,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "307123",
+        "xOrYaNWc"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:manchester-united:bryan-mbeumo",
+    "internal_kind": "club",
+    "canonical_player_key": "club:manchester-united:bryan-mbeumo",
+    "card_player_name": "Bryan Mbeumo",
+    "card_team_key": "manchester-united",
+    "card_team_name": "Манчестер Юнайтед",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "20589",
+    "provider_player_name": "B. Mbeumo",
+    "provider_birth_date": "1999-08-07",
+    "provider_team_id": "33",
+    "provider_team_name": "Manchester United",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "20589",
+        "8KDrOl80"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:manchester-united:bryan-mbeumo",
+    "internal_kind": "club",
+    "canonical_player_key": "club:manchester-united:bryan-mbeumo",
+    "card_player_name": "Bryan Mbeumo",
+    "card_team_key": "manchester-united",
+    "card_team_name": "Манчестер Юнайтед",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "8KDrOl80",
+    "provider_player_name": "Bryan Mbeumo",
+    "provider_birth_date": "1999-08-07",
+    "provider_team_id": "ppjDR086",
+    "provider_team_name": "Manchester Utd",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "20589",
+        "8KDrOl80"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:manchester-united:patrick-dorgu",
+    "internal_kind": "club",
+    "canonical_player_key": "club:manchester-united:patrick-dorgu",
+    "card_player_name": "Patrick Dorgu",
+    "card_team_key": "manchester-united",
+    "card_team_name": "Манчестер Юнайтед",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "382452",
+    "provider_player_name": "P. Dorgu",
+    "provider_birth_date": "2004-10-26",
+    "provider_team_id": "33",
+    "provider_team_name": "Manchester United",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "382452",
+        "Sf4eaXAH"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:manchester-united:patrick-dorgu",
+    "internal_kind": "club",
+    "canonical_player_key": "club:manchester-united:patrick-dorgu",
+    "card_player_name": "Patrick Dorgu",
+    "card_team_key": "manchester-united",
+    "card_team_name": "Манчестер Юнайтед",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "Sf4eaXAH",
+    "provider_player_name": "Patrick Dorgu",
+    "provider_birth_date": "2004-10-26",
+    "provider_team_id": "ppjDR086",
+    "provider_team_name": "Manchester Utd",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "382452",
+        "Sf4eaXAH"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:roma:devyne-rensch",
+    "internal_kind": "club",
+    "canonical_player_key": "club:roma:devyne-rensch",
+    "card_player_name": "Devyne Rensch",
+    "card_team_key": "roma",
+    "card_team_name": "Рома",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "162452",
+    "provider_player_name": "D. Rensch",
+    "provider_birth_date": "2003-01-18",
+    "provider_team_id": "497",
+    "provider_team_name": "AS Roma",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "162452",
+        "8WyJ5NrU"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:roma:devyne-rensch",
+    "internal_kind": "club",
+    "canonical_player_key": "club:roma:devyne-rensch",
+    "card_player_name": "Devyne Rensch",
+    "card_team_key": "roma",
+    "card_team_name": "Рома",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "8WyJ5NrU",
+    "provider_player_name": "Devyne Rensch",
+    "provider_birth_date": "2003-01-18",
+    "provider_team_id": "zVqqL0ma",
+    "provider_team_name": "AS Roma",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "162452",
+        "8WyJ5NrU"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:roma:paulo-dybala",
+    "internal_kind": "club",
+    "canonical_player_key": "club:roma:paulo-dybala",
+    "card_player_name": "Paulo Dybala",
+    "card_team_key": "roma",
+    "card_team_name": "Рома",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "875",
+    "provider_player_name": "P. Dybala",
+    "provider_birth_date": "1993-11-15",
+    "provider_team_id": "497",
+    "provider_team_name": "AS Roma",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "875",
+        "W4myUVXR"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:roma:paulo-dybala",
+    "internal_kind": "club",
+    "canonical_player_key": "club:roma:paulo-dybala",
+    "card_player_name": "Paulo Dybala",
+    "card_team_key": "roma",
+    "card_team_name": "Рома",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "W4myUVXR",
+    "provider_player_name": "Paulo Dybala",
+    "provider_birth_date": "1993-11-15",
+    "provider_team_id": "zVqqL0ma",
+    "provider_team_name": "AS Roma",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "875",
+        "W4myUVXR"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:tottenham:archie-gray",
+    "internal_kind": "club",
+    "canonical_player_key": "club:tottenham:archie-gray",
+    "card_player_name": "Archie Gray",
+    "card_team_key": "tottenham",
+    "card_team_name": "Тоттенхэм",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "328089",
+    "provider_player_name": "A. Gray",
+    "provider_birth_date": "2006-03-12",
+    "provider_team_id": "47",
+    "provider_team_name": "Tottenham",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "328089",
+        "KKqePmhD"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:tottenham:archie-gray",
+    "internal_kind": "club",
+    "canonical_player_key": "club:tottenham:archie-gray",
+    "card_player_name": "Archie Gray",
+    "card_team_key": "tottenham",
+    "card_team_name": "Тоттенхэм",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "KKqePmhD",
+    "provider_player_name": "Archie Gray",
+    "provider_birth_date": "2006-03-12",
+    "provider_team_id": "UDg08Ohm",
+    "provider_team_name": "Tottenham",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "328089",
+        "KKqePmhD"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:tottenham:mathys-tel",
+    "internal_kind": "club",
+    "canonical_player_key": "club:tottenham:mathys-tel",
+    "card_player_name": "Mathys Tel",
+    "card_team_key": "tottenham",
+    "card_team_name": "Тоттенхэм",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "270510",
+    "provider_player_name": "M. Tel",
+    "provider_birth_date": "2005-04-27",
+    "provider_team_id": "47",
+    "provider_team_name": "Tottenham",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "270510",
+        "drANB1N8"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "club:tottenham:mathys-tel",
+    "internal_kind": "club",
+    "canonical_player_key": "club:tottenham:mathys-tel",
+    "card_player_name": "Mathys Tel",
+    "card_team_key": "tottenham",
+    "card_team_name": "Тоттенхэм",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "drANB1N8",
+    "provider_player_name": "Mathys Tel",
+    "provider_birth_date": "2005-04-27",
+    "provider_team_id": "UDg08Ohm",
+    "provider_team_name": "Tottenham",
+    "match_method": "registry_review",
+    "match_confidence": 62,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA+LS",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA+LS",
+      "pair": [
+        "270510",
+        "drANB1N8"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:angliya:elliot-anderson",
+    "internal_kind": "national",
+    "canonical_player_key": "club:manchester-city:elliot-anderson",
+    "card_player_name": "Elliot Anderson",
+    "card_team_key": "angliya",
+    "card_team_name": "Англия",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "138908",
+    "provider_player_name": "E. Anderson",
+    "provider_birth_date": "2002-11-06",
+    "provider_team_id": "10",
+    "provider_team_name": "England",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "138908",
+        "KdYCbsbE"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:angliya:elliot-anderson",
+    "internal_kind": "national",
+    "canonical_player_key": "club:manchester-city:elliot-anderson",
+    "card_player_name": "Elliot Anderson",
+    "card_team_key": "angliya",
+    "card_team_name": "Англия",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "KdYCbsbE",
+    "provider_player_name": "Elliot Anderson",
+    "provider_birth_date": "2002-11-06",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 85,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "138908",
+        "KdYCbsbE"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:belgiya:diego-moreira",
+    "internal_kind": "national",
+    "canonical_player_key": "club:ac-milan:diego-moreira",
+    "card_player_name": "Diego Moreira",
+    "card_team_key": "belgiya",
+    "card_team_name": "Бельгия",
+    "role_group": "FWD",
+    "provider": "sstats_sa",
+    "provider_player_id": "335056",
+    "provider_player_name": "Diego Moreira",
+    "provider_birth_date": "2004-08-06",
+    "provider_team_id": "1",
+    "provider_team_name": "Belgium",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "335056",
+        "0QNoKs1B"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:belgiya:diego-moreira",
+    "internal_kind": "national",
+    "canonical_player_key": "club:ac-milan:diego-moreira",
+    "card_player_name": "Diego Moreira",
+    "card_team_key": "belgiya",
+    "card_team_name": "Бельгия",
+    "role_group": "FWD",
+    "provider": "sstats_ls",
+    "provider_player_id": "0QNoKs1B",
+    "provider_player_name": "Diego Moreira",
+    "provider_birth_date": "2004-08-06",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 70,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "335056",
+        "0QNoKs1B"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:daniya:rasmus-hojlund",
+    "internal_kind": "national",
+    "canonical_player_key": "club:napoli:rasmus-hojlund",
+    "card_player_name": "Rasmus Hojlund",
+    "card_team_key": "daniya",
+    "card_team_name": "Дания",
+    "role_group": "FWD",
+    "provider": "sstats_sa",
+    "provider_player_id": "288006",
+    "provider_player_name": "Rasmus Højlund",
+    "provider_birth_date": "2003-02-04",
+    "provider_team_id": "21",
+    "provider_team_name": "Denmark",
+    "match_method": "registry_review",
+    "match_confidence": 59.8,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "288006",
+        "0lk9Mt7D"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:daniya:rasmus-hojlund",
+    "internal_kind": "national",
+    "canonical_player_key": "club:napoli:rasmus-hojlund",
+    "card_player_name": "Rasmus Hojlund",
+    "card_team_key": "daniya",
+    "card_team_name": "Дания",
+    "role_group": "FWD",
+    "provider": "sstats_ls",
+    "provider_player_id": "0lk9Mt7D",
+    "provider_player_name": "Rasmus Hojlund",
+    "provider_birth_date": "2003-02-04",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": null,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "288006",
+        "0lk9Mt7D"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:daniya:rasmus-nissen-kristensen",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:daniya:rasmus-nissen-kristensen",
+    "card_player_name": "Rasmus Nissen Kristensen",
+    "card_team_key": "daniya",
+    "card_team_name": "Дания",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "533",
+    "provider_player_name": "R. Kristensen",
+    "provider_birth_date": "1997-07-11",
+    "provider_team_id": "21",
+    "provider_team_name": "Denmark",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "533",
+        "Ii8pjsY2"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:daniya:rasmus-nissen-kristensen",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:daniya:rasmus-nissen-kristensen",
+    "card_player_name": "Rasmus Nissen Kristensen",
+    "card_team_key": "daniya",
+    "card_team_name": "Дания",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "Ii8pjsY2",
+    "provider_player_name": "Rasmus Kristensen",
+    "provider_birth_date": "1997-07-11",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 83.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "533",
+        "Ii8pjsY2"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:frantsiya:desire-doue",
+    "internal_kind": "national",
+    "canonical_player_key": "club:psg:desire-doue",
+    "card_player_name": "Desire Doue",
+    "card_team_key": "frantsiya",
+    "card_team_name": "Франция",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "343027",
+    "provider_player_name": "D. Doué",
+    "provider_birth_date": "2005-06-03",
+    "provider_team_id": "2",
+    "provider_team_name": "France",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "343027",
+        "KIUWH2Jq"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:frantsiya:desire-doue",
+    "internal_kind": "national",
+    "canonical_player_key": "club:psg:desire-doue",
+    "card_player_name": "Desire Doue",
+    "card_team_key": "frantsiya",
+    "card_team_name": "Франция",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "KIUWH2Jq",
+    "provider_player_name": "Desire Doue",
+    "provider_birth_date": "2005-06-03",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 70,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "343027",
+        "KIUWH2Jq"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:germaniya:marc-andre-ter-stegen",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:germaniya:marc-andre-ter-stegen",
+    "card_player_name": "Marc-Andre ter Stegen",
+    "card_team_key": "germaniya",
+    "card_team_name": "Германия",
+    "role_group": "GK",
+    "provider": "sstats_sa",
+    "provider_player_id": "127",
+    "provider_player_name": "Marc-André ter Stegen",
+    "provider_birth_date": "1992-04-30",
+    "provider_team_id": "25",
+    "provider_team_name": "Germany",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "127",
+        "byxc46yl"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:germaniya:marc-andre-ter-stegen",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:germaniya:marc-andre-ter-stegen",
+    "card_player_name": "Marc-Andre ter Stegen",
+    "card_team_key": "germaniya",
+    "card_team_name": "Германия",
+    "role_group": "GK",
+    "provider": "sstats_ls",
+    "provider_player_id": "byxc46yl",
+    "provider_player_name": "Marc ter Stegen",
+    "provider_birth_date": "1992-04-30",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 78.7,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "127",
+        "byxc46yl"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:dimitris-kourbelis",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:gretsiya:dimitris-kourbelis",
+    "card_player_name": "Dimitris Kourbelis",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "26751",
+    "provider_player_name": "D. Kourbelis",
+    "provider_birth_date": "1993-11-02",
+    "provider_team_id": "1117",
+    "provider_team_name": "Greece",
+    "match_method": "registry_review",
+    "match_confidence": 60.6,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Dimitris / Dimitrios, D. Pelkas имеет другую фамилию и дату • совпадает дата SA/LS • SA",
+      "pair": [
+        "26751",
+        "I1aYPouS"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:dimitris-kourbelis",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:gretsiya:dimitris-kourbelis",
+    "card_player_name": "Dimitris Kourbelis",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "I1aYPouS",
+    "provider_player_name": "Dimitrios Kourbelis",
+    "provider_birth_date": "1993-11-02",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 82.6,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Dimitris / Dimitrios, D. Pelkas имеет другую фамилию и дату • совпадает дата SA/LS • SA",
+      "pair": [
+        "26751",
+        "I1aYPouS"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:giorgos-masouras",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:gretsiya:giorgos-masouras",
+    "card_player_name": "Giorgos Masouras",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "FWD",
+    "provider": "sstats_sa",
+    "provider_player_id": "1610",
+    "provider_player_name": "G. Masouras",
+    "provider_birth_date": "1994-01-01",
+    "provider_team_id": "1117",
+    "provider_team_name": "Greece",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "1610",
+        "Ma5qH2yn"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:giorgos-masouras",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:gretsiya:giorgos-masouras",
+    "card_player_name": "Giorgos Masouras",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "FWD",
+    "provider": "sstats_ls",
+    "provider_player_id": "Ma5qH2yn",
+    "provider_player_name": "Georgios Masouras",
+    "provider_birth_date": "1994-01-01",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 79.7,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "1610",
+        "Ma5qH2yn"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:konstantinos-karetsas",
+    "internal_kind": "national",
+    "canonical_player_key": "club:borussia-dortmund:konstantinos-karetsas",
+    "card_player_name": "Konstantinos Karetsas",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "404891",
+    "provider_player_name": "K. Karetsas",
+    "provider_birth_date": "2007-11-19",
+    "provider_team_id": "1117",
+    "provider_team_name": "Greece",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "404891",
+        "EBMZbxBK"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:konstantinos-karetsas",
+    "internal_kind": "national",
+    "canonical_player_key": "club:borussia-dortmund:konstantinos-karetsas",
+    "card_player_name": "Konstantinos Karetsas",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "EBMZbxBK",
+    "provider_player_name": "Konstantinos Karetsas",
+    "provider_birth_date": "2007-11-19",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 85,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "404891",
+        "EBMZbxBK"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:kostas-tsimikas",
+    "internal_kind": "national",
+    "canonical_player_key": "club:liverpool:kostas-tsimikas",
+    "card_player_name": "Kostas Tsimikas",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "1600",
+    "provider_player_name": "K. Tsimikas",
+    "provider_birth_date": "1996-05-12",
+    "provider_team_id": "1117",
+    "provider_team_name": "Greece",
+    "match_method": "registry_review",
+    "match_confidence": 59.4,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Kostas / Konstantinos, SA K. Tsimikas • совпадает дата SA/LS • SA",
+      "pair": [
+        "1600",
+        "SEyNdMro"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:kostas-tsimikas",
+    "internal_kind": "national",
+    "canonical_player_key": "club:liverpool:kostas-tsimikas",
+    "card_player_name": "Kostas Tsimikas",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "SEyNdMro",
+    "provider_player_name": "Konstantinos Tsimikas",
+    "provider_birth_date": "1996-05-12",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 78.7,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Kostas / Konstantinos, SA K. Tsimikas • совпадает дата SA/LS • SA",
+      "pair": [
+        "1600",
+        "SEyNdMro"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:nectarios-triantis",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:gretsiya:nectarios-triantis",
+    "card_player_name": "Nectarios Triantis",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "216812",
+    "provider_player_name": "N. Triantis",
+    "provider_birth_date": "2003-05-11",
+    "provider_team_id": "1117",
+    "provider_team_name": "Greece",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "216812",
+        "E5PemzQj"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:nectarios-triantis",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:gretsiya:nectarios-triantis",
+    "card_player_name": "Nectarios Triantis",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "E5PemzQj",
+    "provider_player_name": "Nectarios Triantis",
+    "provider_birth_date": "2003-05-11",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 85,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "216812",
+        "E5PemzQj"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:tasos-douvikas",
+    "internal_kind": "national",
+    "canonical_player_key": "club:como:tasos-douvikas",
+    "card_player_name": "Tasos Douvikas",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "FWD",
+    "provider": "sstats_sa",
+    "provider_player_id": "26845",
+    "provider_player_name": "T. Douvikas",
+    "provider_birth_date": "1999-08-02",
+    "provider_team_id": "1117",
+    "provider_team_name": "Greece",
+    "match_method": "registry_review",
+    "match_confidence": 59.4,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Tasos / Anastasios, SA T. Douvikas • совпадает дата SA/LS • SA",
+      "pair": [
+        "26845",
+        "YgPGkQYi"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:gretsiya:tasos-douvikas",
+    "internal_kind": "national",
+    "canonical_player_key": "club:como:tasos-douvikas",
+    "card_player_name": "Tasos Douvikas",
+    "card_team_key": "gretsiya",
+    "card_team_name": "Греция",
+    "role_group": "FWD",
+    "provider": "sstats_ls",
+    "provider_player_id": "YgPGkQYi",
+    "provider_player_name": "Anastasios Douvikas",
+    "provider_birth_date": "1999-08-02",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 73.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Tasos / Anastasios, SA T. Douvikas • совпадает дата SA/LS • SA",
+      "pair": [
+        "26845",
+        "YgPGkQYi"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:ispaniya:alex-baena",
+    "internal_kind": "national",
+    "canonical_player_key": "club:atletico-madrid:alex-baena",
+    "card_player_name": "Alex Baena",
+    "card_team_key": "ispaniya",
+    "card_team_name": "Испания",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "182219",
+    "provider_player_name": "Alejandro Baena Rodríguez",
+    "provider_birth_date": "2001-07-20",
+    "provider_team_id": "9",
+    "provider_team_name": "Spain",
+    "match_method": "registry_review",
+    "match_confidence": 45,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "182219",
+        "bmeQTB92"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:ispaniya:alex-baena",
+    "internal_kind": "national",
+    "canonical_player_key": "club:atletico-madrid:alex-baena",
+    "card_player_name": "Alex Baena",
+    "card_team_key": "ispaniya",
+    "card_team_name": "Испания",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "bmeQTB92",
+    "provider_player_name": "Alex Baena",
+    "provider_birth_date": "2001-07-20",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": null,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "182219",
+        "bmeQTB92"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:ispaniya:dean-huijsen",
+    "internal_kind": "national",
+    "canonical_player_key": "club:real-madrid:dean-huijsen",
+    "card_player_name": "Dean Huijsen",
+    "card_team_key": "ispaniya",
+    "card_team_name": "Испания",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "361497",
+    "provider_player_name": "D. Huijsen",
+    "provider_birth_date": "2005-04-14",
+    "provider_team_id": "9",
+    "provider_team_name": "Spain",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "361497",
+        "2V3qUZAd"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:ispaniya:dean-huijsen",
+    "internal_kind": "national",
+    "canonical_player_key": "club:real-madrid:dean-huijsen",
+    "card_player_name": "Dean Huijsen",
+    "card_team_key": "ispaniya",
+    "card_team_name": "Испания",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "2V3qUZAd",
+    "provider_player_name": "Dean Huijsen",
+    "provider_birth_date": "2005-04-14",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 85,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "361497",
+        "2V3qUZAd"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:ispaniya:fermin-lopez",
+    "internal_kind": "national",
+    "canonical_player_key": "club:barcelona:fermin-lopez",
+    "card_player_name": "Fermin Lopez",
+    "card_team_key": "ispaniya",
+    "card_team_name": "Испания",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "340626",
+    "provider_player_name": "Fermín",
+    "provider_birth_date": "2003-05-11",
+    "provider_team_id": "9",
+    "provider_team_name": "Spain",
+    "match_method": "registry_review",
+    "match_confidence": 71,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Fermín López Martín, краткое Fermín, Adrian Lopez имеет другое имя • совпадает дата SA/LS • SA",
+      "pair": [
+        "340626",
+        "2c2ipETG"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:ispaniya:fermin-lopez",
+    "internal_kind": "national",
+    "canonical_player_key": "club:barcelona:fermin-lopez",
+    "card_player_name": "Fermin Lopez",
+    "card_team_key": "ispaniya",
+    "card_team_name": "Испания",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "2c2ipETG",
+    "provider_player_name": "Fermin",
+    "provider_birth_date": "2003-05-11",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": null,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Fermín López Martín, краткое Fermín, Adrian Lopez имеет другое имя • совпадает дата SA/LS • SA",
+      "pair": [
+        "340626",
+        "2c2ipETG"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:khorvatiya:petar-sucic",
+    "internal_kind": "national",
+    "canonical_player_key": "club:inter:petar-sucic",
+    "card_player_name": "Petar Sucic",
+    "card_team_key": "khorvatiya",
+    "card_team_name": "Хорватия",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "348205",
+    "provider_player_name": "P. Sucic",
+    "provider_birth_date": "2003-10-25",
+    "provider_team_id": "3",
+    "provider_team_name": "Croatia",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "348205",
+        "dMS6iFY2"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:khorvatiya:petar-sucic",
+    "internal_kind": "national",
+    "canonical_player_key": "club:inter:petar-sucic",
+    "card_player_name": "Petar Sucic",
+    "card_team_key": "khorvatiya",
+    "card_team_name": "Хорватия",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "dMS6iFY2",
+    "provider_player_name": "Petar Sucic",
+    "provider_birth_date": "2003-10-25",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 85,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "348205",
+        "dMS6iFY2"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:norvegiya:david-moller-wolfe",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:norvegiya:david-moller-wolfe",
+    "card_player_name": "David Moller Wolfe",
+    "card_team_key": "norvegiya",
+    "card_team_name": "Норвегия",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "265782",
+    "provider_player_name": "D. Møller Wolfe",
+    "provider_birth_date": "2002-04-23",
+    "provider_team_id": "1090",
+    "provider_team_name": "Norway",
+    "match_method": "registry_review",
+    "match_confidence": 60.5,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "265782",
+        "MLvBwPN0"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:norvegiya:david-moller-wolfe",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:norvegiya:david-moller-wolfe",
+    "card_player_name": "David Moller Wolfe",
+    "card_team_key": "norvegiya",
+    "card_team_name": "Норвегия",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "MLvBwPN0",
+    "provider_player_name": "David Wolfe",
+    "provider_birth_date": "2002-04-23",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 83.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "265782",
+        "MLvBwPN0"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:norvegiya:martin-odegaard",
+    "internal_kind": "national",
+    "canonical_player_key": "club:arsenal:martin-odegaard",
+    "card_player_name": "Martin Odegaard",
+    "card_team_key": "norvegiya",
+    "card_team_name": "Норвегия",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "37127",
+    "provider_player_name": "M. Odegaard",
+    "provider_birth_date": "1998-12-17",
+    "provider_team_id": "1090",
+    "provider_team_name": "Norway",
+    "match_method": "registry_review",
+    "match_confidence": 60,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "37127",
+        "ID32TGhp"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:norvegiya:martin-odegaard",
+    "internal_kind": "national",
+    "canonical_player_key": "club:arsenal:martin-odegaard",
+    "card_player_name": "Martin Odegaard",
+    "card_team_key": "norvegiya",
+    "card_team_name": "Норвегия",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "ID32TGhp",
+    "provider_player_name": "Martin Odegaard",
+    "provider_birth_date": "1998-12-17",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": null,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "37127",
+        "ID32TGhp"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:norvegiya:oscar-bobb",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:norvegiya:oscar-bobb",
+    "card_player_name": "Oscar Bobb",
+    "card_team_key": "norvegiya",
+    "card_team_name": "Норвегия",
+    "role_group": "FWD",
+    "provider": "sstats_sa",
+    "provider_player_id": "278133",
+    "provider_player_name": "Oscar Bobb",
+    "provider_birth_date": "2003-07-12",
+    "provider_team_id": "1090",
+    "provider_team_name": "Norway",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "278133",
+        "GzxuaXeQ"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:norvegiya:oscar-bobb",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:norvegiya:oscar-bobb",
+    "card_player_name": "Oscar Bobb",
+    "card_team_key": "norvegiya",
+    "card_team_name": "Норвегия",
+    "role_group": "FWD",
+    "provider": "sstats_ls",
+    "provider_player_id": "GzxuaXeQ",
+    "provider_player_name": "Oscar Bobb",
+    "provider_birth_date": "2003-07-12",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 70,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "278133",
+        "GzxuaXeQ"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:norvegiya:torbjorn-heggem",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:norvegiya:torbjorn-heggem",
+    "card_player_name": "Torbjorn Heggem",
+    "card_team_key": "norvegiya",
+    "card_team_name": "Норвегия",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "39254",
+    "provider_player_name": "T. Heggem",
+    "provider_birth_date": "1999-01-12",
+    "provider_team_id": "1090",
+    "provider_team_name": "Norway",
+    "match_method": "registry_review",
+    "match_confidence": 59.4,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Torbjørn Lysaker Heggem, опущено Lysaker • совпадает дата SA/LS • SA",
+      "pair": [
+        "39254",
+        "8di4FI7n"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:norvegiya:torbjorn-heggem",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:norvegiya:torbjorn-heggem",
+    "card_player_name": "Torbjorn Heggem",
+    "card_team_key": "norvegiya",
+    "card_team_name": "Норвегия",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "8di4FI7n",
+    "provider_player_name": "Torbjorn Lysaker Heggem",
+    "provider_birth_date": "1999-01-12",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 83.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Torbjørn Lysaker Heggem, опущено Lysaker • совпадает дата SA/LS • SA",
+      "pair": [
+        "39254",
+        "8di4FI7n"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:portugaliya:bernardo-silva",
+    "internal_kind": "national",
+    "canonical_player_key": "club:real-madrid:bernardo-silva",
+    "card_player_name": "Bernardo Silva",
+    "card_team_key": "portugaliya",
+    "card_team_name": "Португалия",
+    "role_group": "FWD",
+    "provider": "sstats_sa",
+    "provider_player_id": "636",
+    "provider_player_name": "Bernardo Silva",
+    "provider_birth_date": "1994-08-10",
+    "provider_team_id": "27",
+    "provider_team_name": "Portugal",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "636",
+        "lUg03qcR"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:portugaliya:bernardo-silva",
+    "internal_kind": "national",
+    "canonical_player_key": "club:real-madrid:bernardo-silva",
+    "card_player_name": "Bernardo Silva",
+    "card_team_key": "portugaliya",
+    "card_team_name": "Португалия",
+    "role_group": "FWD",
+    "provider": "sstats_ls",
+    "provider_player_id": "lUg03qcR",
+    "provider_player_name": "Bernardo Silva",
+    "provider_birth_date": "1994-08-10",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 70,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "636",
+        "lUg03qcR"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:portugaliya:francisco-trincao",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:portugaliya:francisco-trincao",
+    "card_player_name": "Francisco Trincao",
+    "card_team_key": "portugaliya",
+    "card_team_name": "Португалия",
+    "role_group": "FWD",
+    "provider": "sstats_sa",
+    "provider_player_id": "41112",
+    "provider_player_name": "Trincao",
+    "provider_birth_date": "1999-12-29",
+    "provider_team_id": "27",
+    "provider_team_name": "Portugal",
+    "match_method": "registry_review",
+    "match_confidence": 71,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Francisco António Machado Mota de Castro Trincão, LS Trincao • совпадает дата SA/LS • SA",
+      "pair": [
+        "41112",
+        "vmYemyQS"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:portugaliya:francisco-trincao",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:portugaliya:francisco-trincao",
+    "card_player_name": "Francisco Trincao",
+    "card_team_key": "portugaliya",
+    "card_team_name": "Португалия",
+    "role_group": "FWD",
+    "provider": "sstats_ls",
+    "provider_player_id": "vmYemyQS",
+    "provider_player_name": "Trincao",
+    "provider_birth_date": "1999-12-29",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 85,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Francisco António Machado Mota de Castro Trincão, LS Trincao • совпадает дата SA/LS • SA",
+      "pair": [
+        "41112",
+        "vmYemyQS"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:uels:ethan-ampadu",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:uels:ethan-ampadu",
+    "card_player_name": "Ethan Ampadu",
+    "card_team_key": "uels",
+    "card_team_name": "Уэльс",
+    "role_group": "MID",
+    "provider": "sstats_sa",
+    "provider_player_id": "2279",
+    "provider_player_name": "E. Ampadu",
+    "provider_birth_date": "2000-09-14",
+    "provider_team_id": "767",
+    "provider_team_name": "Wales",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "2279",
+        "bH6VQUwF"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:uels:ethan-ampadu",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:uels:ethan-ampadu",
+    "card_player_name": "Ethan Ampadu",
+    "card_team_key": "uels",
+    "card_team_name": "Уэльс",
+    "role_group": "MID",
+    "provider": "sstats_ls",
+    "provider_player_id": "bH6VQUwF",
+    "provider_player_name": "Ethan Ampadu",
+    "provider_birth_date": "2000-09-14",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 70,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "2279",
+        "bH6VQUwF"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:uels:harry-wilson",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:uels:harry-wilson",
+    "card_player_name": "Harry Wilson",
+    "card_team_key": "uels",
+    "card_team_name": "Уэльс",
+    "role_group": "FWD",
+    "provider": "sstats_sa",
+    "provider_player_id": "19221",
+    "provider_player_name": "H. Wilson",
+    "provider_birth_date": "1997-03-22",
+    "provider_team_id": "767",
+    "provider_team_name": "Wales",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "19221",
+        "KWbu7UwK"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:uels:harry-wilson",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:uels:harry-wilson",
+    "card_player_name": "Harry Wilson",
+    "card_team_key": "uels",
+    "card_team_name": "Уэльс",
+    "role_group": "FWD",
+    "provider": "sstats_ls",
+    "provider_player_id": "KWbu7UwK",
+    "provider_player_name": "Harry Wilson",
+    "provider_birth_date": "1997-03-22",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 70,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "19221",
+        "KWbu7UwK"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:uels:jay-dasilva",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:uels:jay-dasilva",
+    "card_player_name": "Jay Dasilva",
+    "card_team_key": "uels",
+    "card_team_name": "Уэльс",
+    "role_group": "DEF",
+    "provider": "sstats_sa",
+    "provider_player_id": "19260",
+    "provider_player_name": "J. Dasilva",
+    "provider_birth_date": "1998-04-22",
+    "provider_team_id": "767",
+    "provider_team_name": "Wales",
+    "match_method": "registry_review",
+    "match_confidence": 69.2,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "19260",
+        "IwVjF8o7"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:uels:jay-dasilva",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:uels:jay-dasilva",
+    "card_player_name": "Jay Dasilva",
+    "card_team_key": "uels",
+    "card_team_name": "Уэльс",
+    "role_group": "DEF",
+    "provider": "sstats_ls",
+    "provider_player_id": "IwVjF8o7",
+    "provider_player_name": "Jay Dasilva",
+    "provider_birth_date": "1998-04-22",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 85,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "19260",
+        "IwVjF8o7"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:uels:lewis-koumas",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:uels:lewis-koumas",
+    "card_player_name": "Lewis Koumas",
+    "card_team_key": "uels",
+    "card_team_name": "Уэльс",
+    "role_group": "FWD",
+    "provider": "sstats_sa",
+    "provider_player_id": "328107",
+    "provider_player_name": "L. Koumas",
+    "provider_birth_date": "2005-09-19",
+    "provider_team_id": "767",
+    "provider_team_name": "Wales",
+    "match_method": "registry_review",
+    "match_confidence": 74,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": true,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "328107",
+        "MDHKl4LO"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  },
+  {
+    "internal_player_key": "nation:uels:lewis-koumas",
+    "internal_kind": "national",
+    "canonical_player_key": "nation:uels:lewis-koumas",
+    "card_player_name": "Lewis Koumas",
+    "card_team_key": "uels",
+    "card_team_name": "Уэльс",
+    "role_group": "FWD",
+    "provider": "sstats_ls",
+    "provider_player_id": "MDHKl4LO",
+    "provider_player_name": "Lewis Koumas",
+    "provider_birth_date": "2005-09-19",
+    "provider_team_id": null,
+    "provider_team_name": null,
+    "match_method": "registry_review",
+    "match_confidence": 85,
+    "status": "candidate",
+    "evidence": {
+      "identity": "confirmed",
+      "teamMembership": "roster_SA",
+      "roster": false,
+      "ownerApproved": false,
+      "decision": "Полное имя после нормализации • совпадает дата SA/LS • SA",
+      "pair": [
+        "328107",
+        "MDHKl4LO"
+      ]
+    },
+    "source_snapshot": "B9_4_1_REVIEW.csv"
+  }
+]

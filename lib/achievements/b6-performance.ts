@@ -163,6 +163,7 @@ export async function recordB6PerformanceAchievementsSafe(input: {
   seasonId?: string | null;
   events: B6ConfirmedSlotEvent[];
   activationBoundaryIso?: string | null;
+  pendingEarlierMatchBlocksHotHand?: boolean;
   sql?: DbClient;
 }): Promise<RecordB6Result> {
   if (!hasDatabase() || !serverEnv().achievementsEnabled) return { recorded: false, reason: 'disabled_or_no_db', grantedCount: 0 };
@@ -180,7 +181,7 @@ export async function recordB6PerformanceAchievementsSafe(input: {
   }));
   if (filtered.length === 0) return { recorded: false, reason: 'no_confirmed_events_after_boundary', grantedCount: 0 };
 
-  const progress = computeB6PerformanceProgress(filtered);
+  const progress = computeB6PerformanceProgress(filtered, { pendingEarlierMatchBlocksHotHand: input.pendingEarlierMatchBlocksHotHand });
   const sql = input.sql ?? db();
   const seasonId = input.seasonId ?? null;
 

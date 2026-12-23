@@ -223,7 +223,7 @@ async function resolveCompensationMultiplierFromSnapshot(tx: any, p: PointsCompI
   return { snapshotId: String(snapRow.id), multiplier: snapMultiplier, gameDate: snapGameDate };
 }
 
-export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mode: ApplyMode; databaseUrl: string; actor?: string; dryRun?: boolean }): Promise<ApplyResult> {
+export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mode: ApplyMode; databaseUrl: string; actor?: string; dryRun?: boolean; beforeApply?: (tx: import("postgres").TransactionSql) => Promise<void> }): Promise<ApplyResult> {
   const db = assertLocalTestDatabase(opts.databaseUrl);
   if (opts.mode !== 'enabled' && opts.mode !== 'shadow') throw new Error('invalid mode');
   if (opts.mode === 'enabled' && opts.dryRun) throw new Error('dryRun incompatible with enabled mode');
@@ -236,6 +236,7 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
     let pointsAwardsInserted = 0, pointsAwardsSkipped = 0, scoreEventsInserted = 0, scoreEventsSkipped = 0;
     let distanceAwardsInserted = 0, distanceAwardsSkipped = 0, diceInserted = 0;
 
+    const held = new Set<string>();
     const evaluations = pkg.performanceEvaluations;
     if ([...evaluations, ...pkg.pointsCompensations, ...pkg.distanceCompensations].some(item => item.engineMode !== opts.mode))
       throw new Error('Несовместимые режимы расчёта');
@@ -248,6 +249,7 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
 
     // Transaction-scope advisory lock to prevent concurrent apply for same package flow.
     await tx`select pg_advisory_xact_lock(2026, 12021)`;
+    await opts.beforeApply?.(tx);
 
     const profileId = pkg.pointsCompensations[0]?.profileId || pkg.performanceEvaluations[0]?.profileId || pkg.distanceCompensations[0]?.profileId;
     const seasonId = pkg.pointsCompensations[0]?.seasonId || pkg.performanceEvaluations[0]?.seasonId || pkg.distanceCompensations[0]?.seasonId;
@@ -290,7 +292,7 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
       `;
       if (existing.length && existing[0].rule_version !== e.ruleVersion) throw new Error('Изменилась версия оценки');
       if (existing.length && existing[0].evaluation_hash === e.evaluationHash && Number(existing[0].awarded_points) === e.awardedPoints) continue;
-      if (existing.length && Number(existing[0].awarded_points) > e.awardedPoints) {
+      if (!opts.beforeApply && existing.length && Number(existing[0].awarded_points) > e.awardedPoints) {
         warnings.push('Снижение заблокировано: ' + e.lineupSlotId);
         continue;
       }
@@ -316,18 +318,20 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
       } else {
         const prev = existing[0];
         const beforeAwarded = Number(prev.awarded_points ?? 0);
-        await tx`
-          update public.player_performance_evaluations set
-            status=${e.status}, participated=${e.participated ?? null}, base_eligible_proven=${e.baseEligibleProven},
-            max_proven_level=${e.maxProvenLevel}, provisional_level=${e.provisionalLevel}, finalizable_now=${e.finalizableNow},
-            possible_higher_blocked_by_unknown=${e.possibleHigherBlockedByUnknown}, blocked_levels=${tx.json((e.blockedLevels ?? []) as any)},
-            unknown_reasons=${tx.json((e.unknownReasons ?? []) as any)}, matched_criteria=${tx.json((e.matchedCriteria ?? []) as any)}, level_evals=${tx.json((e.levelEvals ?? []) as any)},
-            source_stats=${tx.json((e.sourceStats ?? {}) as any)}, base_points=${asInt(e.basePoints,'basePoints')}, proven_multiplier=${e.provenMultiplier}, provisional_multiplier=${e.provisionalMultiplier},
-            proven_points=${asInt(e.provenPoints,'provenPoints')}, provisional_points=${asInt(e.provisionalPoints,'provisionalPoints')}, awarded_points=${asInt(e.awardedPoints,'awardedPoints')},
-            topup_points=${Math.max(0, e.awardedPoints - beforeAwarded)}, evaluation_hash=${e.evaluationHash}, last_evaluated_at=now(), finalized_at=${e.finalizedAt ?? null}
-          where id=${prev.id}::uuid
-        `;
-        evaluationsUpdated++;
+        if (e.awardedPoints >= beforeAwarded) {
+          await tx`
+            update public.player_performance_evaluations set
+              status=${e.status}, participated=${e.participated ?? null}, base_eligible_proven=${e.baseEligibleProven},
+              max_proven_level=${e.maxProvenLevel}, provisional_level=${e.provisionalLevel}, finalizable_now=${e.finalizableNow},
+              possible_higher_blocked_by_unknown=${e.possibleHigherBlockedByUnknown}, blocked_levels=${tx.json((e.blockedLevels ?? []) as any)},
+              unknown_reasons=${tx.json((e.unknownReasons ?? []) as any)}, matched_criteria=${tx.json((e.matchedCriteria ?? []) as any)}, level_evals=${tx.json((e.levelEvals ?? []) as any)},
+              source_stats=${tx.json((e.sourceStats ?? {}) as any)}, base_points=${asInt(e.basePoints,'basePoints')}, proven_multiplier=${e.provenMultiplier}, provisional_multiplier=${e.provisionalMultiplier},
+              proven_points=${asInt(e.provenPoints,'provenPoints')}, provisional_points=${asInt(e.provisionalPoints,'provisionalPoints')}, awarded_points=${asInt(e.awardedPoints,'awardedPoints')},
+              topup_points=${Math.max(0, e.awardedPoints - beforeAwarded)}, evaluation_hash=${e.evaluationHash}, last_evaluated_at=now(), finalized_at=${e.finalizedAt ?? null}
+            where id=${prev.id}::uuid
+          `;
+          evaluationsUpdated++;
+        }
         const afterAwarded = asInt(e.awardedPoints, 'awardedPoints');
         const delta = afterAwarded - beforeAwarded;
         if (delta !== 0) {
@@ -347,7 +351,11 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
             ) on conflict (idempotency_key) do nothing returning id
           `;
           if (corr.length) correctionsInserted++;
-          if (delta < 0) warnings.push(`Negative correction recorded as pending_approval (no auto-debit): ${e.sourceEventKey}`);
+          if (delta < 0) {
+            held.add('card_bonus:' + e.lineupSlotId);
+            warnings.push('Снижение требует ручной проверки: ' + e.lineupSlotId);
+            continue;
+          }
         }
       }
 
@@ -396,6 +404,7 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
     }
 
     for (const p of pkg.pointsCompensations) {
+      if (held.has(p.sourceEventKey)) continue;
       validateCompensation(p);
       // B7.6: multiplier must come directly from immutable daily snapshot of the original game day.
       const snap = await resolveCompensationMultiplierFromSnapshot(tx, p);
@@ -572,7 +581,7 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
     }
 
     if (opts.mode === 'enabled') for (const e of evaluations) {
-      if (!e.awardedPoints) continue;
+      if (!e.awardedPoints || held.has('card_bonus:' + e.lineupSlotId)) continue;
       const [award] = await tx`
         select a.total_points from catchup_points_awards a
         join score_events se on se.ref_id=${e.lineupSlotId} and se.ref_table='lineup_slot' and se.kind='lineup_bonus'

@@ -2124,6 +2124,14 @@ export async function advanceMatchdays(now = new Date()): Promise<AdvanceReport>
     }
   }
 
+  if (process.env.BONUS2_ALLOW_BACKGROUND_JOBS === 'true') {
+    try {
+      const { runFinishedCardBonuses } = await import('../bonus2/apply/automation');
+      report.errors.push(...await runFinishedCardBonuses());
+    } catch {
+      report.errors.push('bonus2: автоматическая обработка не завершена');
+    }
+  }
   if (report.errors.length > 0) report.ok = false;
   return report;
 }

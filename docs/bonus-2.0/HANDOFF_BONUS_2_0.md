@@ -1,3 +1,8 @@
+## B9.6 • локальный цикл проверен
+[Условия, порядок включения и остановки](B9_6_AUTOMATION.md) · [Пакет без импорта](B9_6_CANDIDATES.json). Запуск production заблокирован. O-B2-004 открыт.
+
+## B9.6 • [Состояние](WORKING_STATE_BONUS_2_0.md) · [Доказательства](EVIDENCE_INDEX_BONUS_2_0.md)
+
 ## B9.4.1 • итог
 [Реестр](B9_4_1_REGISTRY.csv) · [Оценка 66](B9_4_1_REVIEW.csv) · [Пробелы 43](B9_4_1_MISSING.csv) · [Контроль 3](B9_4_1_HOLD.csv) · [Аудит](B9_4_1_IMPORT.csv)
 

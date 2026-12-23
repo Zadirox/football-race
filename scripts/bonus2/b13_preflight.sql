@@ -10,9 +10,8 @@ select relname,relrowsecurity,has_table_privilege('anon',oid,'SELECT') anon_read
 from pg_class where relnamespace='public'::regnamespace and relkind='r'
  and (relname like 'bonus2_%' or relname like 'sstats_%' or relname like 'catchup_%');
 with cards_in_game as (
- select c.id,(case cs.kind when 'club' then 'club:'||cl.slug else 'nation:'||nt.slug end)||':'||c.player_slug k
- from cards c join card_sets cs on cs.id=c.set_id
- left join clubs cl on cl.id=c.club_id left join national_teams nt on nt.id=c.national_team_id
+ select c.id,ck.internal_player_key k
+ from cards c left join bonus2_card_player_keys ck on ck.card_id=c.id
 )
 select count(*) cards,count(distinct k) card_keys,count(distinct k) filter(where ls.id is not null) historical_pairs
 from cards_in_game c left join player_provider_identities sa on sa.internal_player_key=c.k

@@ -1,3 +1,9 @@
+## Текущая итерация B15 • FINAL RELEASE WITHOUT LOCAL WAITING
+audit_bonus_2_0_b9 • integration/bonus-2.0-b9 • база 52819dc175f2def7ffe5069d939ff27e0ba54285. Локальное ожидание SStats отменено.
+Утверждено: B1 явная карта соответствий национальных карточек (только реестр, без изменения карточек/владельцев/позиций); B2 привязки матчей только по проверенным ID; A серверное наблюдение отдельным контуром без начислений; общий механизм для всех подходящих матчей. Использован существующий контур/очередь/PG-квоты/дедуп.
+Реализовано локально: миграция `supabase/migrations/20261226_b15_card_key_map.sql`; `lib/bonus2/apply/automation.ts`+preflight используют карту; `app/api/cron/bonus2-observe/route.ts` (shadow-only); runner `runBonusObservationQueue`; workflow job `bonus2-observe`. Док: `docs/bonus-2.0/B15_RELEASE.md`.
+Проверка: `npm run typecheck` PASS. Build/тесты не запускались. API/production/push/deploy/начисления не выполнялись. Следующий шаг (после GO): резерв+миграция на изолированной копии, deploy, включить BONUS2_OBSERVE_ENABLED при shadow.
+
 ## Текущая итерация B14 • ТЗ чата FINAL PRODUCTION RELEASE
 audit_bonus_2_0_b9 • integration/bonus-2.0-b9 • база 52819dc175f2def7ffe5069d939ff27e0ba54285
 1,3 аудит READ ONLY — блокеры каталога и привязок. 2 в работе • SStats 1/3, FT 1654402. PID 28616 и PG 55491 не останавливать. 24.12 04:26 и 22:26 МСК. 4 подготовлены отключённые ENV, два секрета владельцу. См. docs/bonus-2.0/B14_RELEASE.md.

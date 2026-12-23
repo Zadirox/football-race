@@ -1,3 +1,10 @@
+## Текущая итерация B15 • ТЗ чата FINAL RELEASE WITHOUT LOCAL WAITING
+audit_bonus_2_0_b9 • integration/bonus-2.0-b9 • база 52819dc175f2def7ffe5069d939ff27e0ba54285 (без push/deploy).
+Утверждено владельцем: 1) национальные карточки вариант B (явная таблица соответствий, только утверждённый реестр; без изменения карточек/владельцев/позиций) 2) привязки матчей только по проверенным ID, неподтверждённые изолировать 3) наблюдение вариант A (отдельный защищённый контур без начислений) 4) общий механизм для всех подходящих матчей. Локальное ожидание SStats 6/24 отменено.
+Сделано (код/доки, локально): миграция `20261226_b15_card_key_map.sql` (bonus2_card_player_keys, 168 подтверждённых национальных + клубные по manifest); `automation.ts` использует карту ключей; preflight b12/b13 обновлены; новый `POST /api/cron/bonus2-observe` (shadow-only, без начислений) + runner `runBonusObservationQueue`; workflow job `bonus2-observe` (BONUS2_OBSERVE_ENABLED) в sync-cron.yml; B15_RELEASE.md.
+Проверки: `npm run typecheck` PASS; `npm run test:run -- tests/unit/bonus2-sstats-coordinator.postgres.test.ts` не запускался (не требовался/нет окружения) — существующие тесты не менялись. Build не запускался.
+Ограничения: без API-запросов, без production/push/deploy/миграций на prod, без изменения баланса. Legacy сохраняется до безопасной активации. Следующий шаг по GO владельца: резерв+миграция на изолированной копии, затем deploy и включение shadow-наблюдения.
+
 ## Текущая итерация B14 • ТЗ чата FINAL PRODUCTION RELEASE
 audit_bonus_2_0_b9 • integration/bonus-2.0-b9 • база 52819dc175f2def7ffe5069d939ff27e0ba54285
 1,3 аудит READ ONLY — блокеры каталога и привязок. 2 в работе • SStats 1/3, FT 1654402. PID 28616 и PG 55491 не останавливать. 24.12 04:26 и 22:26 МСК. 4 подготовлены отключённые ENV, два секрета владельцу. См. docs/bonus-2.0/B14_RELEASE.md.

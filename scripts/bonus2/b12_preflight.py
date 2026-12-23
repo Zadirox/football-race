@@ -60,13 +60,14 @@ select l.id slot,m.id match_id,m.provider,m.external_id,m.raw->>'flashId' flash,
  (select count(*) from catchup_daily_snapshots s where s.profile_id=l.profile_id
  and s.season_id=l.season_id and s.game_date=d.game_date and s.engine_mode='enabled') snapshots,
  m.external_id=m.raw->>'id' same_id,mm.in_scope,
- (case cs.kind when 'club' then 'club:'||cl.slug else 'nation:'||nt.slug end)||':'||c.player_slug card_key,
+ ck.internal_player_key card_key,
  m.kickoff_utc,m.league_code,m.home_name,m.away_name
  from lineup_slots l join matches m on l.match_id=m.id join matchdays d on d.id=l.matchday_id
  left join matchday_matches mm on mm.match_id=m.id and mm.matchday_id=d.id
  join card_instances ci on ci.id=l.card_instance_id join cards c on c.id=ci.card_id
  join card_sets cs on cs.id=c.set_id left join clubs cl on cl.id=c.club_id
  left join national_teams nt on nt.id=c.national_team_id
+ left join bonus2_card_player_keys ck on ck.card_id=c.id
  where m.status='FT')
 select slots.*,case when provider='sstats' and same_id and in_scope and links=1 and snapshots=1
  and lower(state)='finished' and league<>'' and home_sa<>away_sa and home_ls<>away_ls

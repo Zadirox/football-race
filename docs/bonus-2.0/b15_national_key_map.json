@@ -1,0 +1,1346 @@
+[
+  {
+    "k": "nation:angliya:anthony-gordon",
+    "team": "Англия",
+    "name": "Anthony Gordon",
+    "norm": "anthony gordon",
+    "sa": "138787",
+    "ls": "EFo95m2P"
+  },
+  {
+    "k": "nation:angliya:declan-rice",
+    "team": "Англия",
+    "name": "Declan Rice",
+    "norm": "declan rice",
+    "sa": "2937",
+    "ls": "zkQ8Cm6n"
+  },
+  {
+    "k": "nation:angliya:eberechi-eze",
+    "team": "Англия",
+    "name": "Eberechi Eze",
+    "norm": "eberechi eze",
+    "sa": "19586",
+    "ls": "Stf4BYFn"
+  },
+  {
+    "k": "nation:angliya:elliot-anderson",
+    "team": "Англия",
+    "name": "Elliot Anderson",
+    "norm": "elliot anderson",
+    "sa": "138908",
+    "ls": "KdYCbsbE"
+  },
+  {
+    "k": "nation:angliya:ezri-konsa",
+    "team": "Англия",
+    "name": "Ezri Konsa",
+    "norm": "ezri konsa",
+    "sa": "19354",
+    "ls": "4CQLQWTa"
+  },
+  {
+    "k": "nation:angliya:harry-kane",
+    "team": "Англия",
+    "name": "Harry Kane",
+    "norm": "harry kane",
+    "sa": "184",
+    "ls": "v5HSlEAa"
+  },
+  {
+    "k": "nation:angliya:james-garner",
+    "team": "Англия",
+    "name": "James Garner",
+    "norm": "james garner",
+    "sa": "895",
+    "ls": "zctP50uI"
+  },
+  {
+    "k": "nation:angliya:jarell-quansah",
+    "team": "Англия",
+    "name": "Jarell Quansah",
+    "norm": "jarell quansah",
+    "sa": "158698",
+    "ls": "KtIpCeFE"
+  },
+  {
+    "k": "nation:angliya:jordan-pickford",
+    "team": "Англия",
+    "name": "Jordan Pickford",
+    "norm": "jordan pickford",
+    "sa": "2932",
+    "ls": "SKTJdUtH"
+  },
+  {
+    "k": "nation:angliya:jude-bellingham",
+    "team": "Англия",
+    "name": "Jude Bellingham",
+    "norm": "jude bellingham",
+    "sa": "129718",
+    "ls": "QNvlPm7s"
+  },
+  {
+    "k": "nation:angliya:lewis-hall",
+    "team": "Англия",
+    "name": "Lewis Hall",
+    "norm": "lewis hall",
+    "sa": "284492",
+    "ls": "rJOyDa3N"
+  },
+  {
+    "k": "nation:angliya:morgan-rogers",
+    "team": "Англия",
+    "name": "Morgan Rogers",
+    "norm": "morgan rogers",
+    "sa": "19170",
+    "ls": "lp4jm80n"
+  },
+  {
+    "k": "nation:angliya:myles-lewis-skelly",
+    "team": "Англия",
+    "name": "Myles Lewis-Skelly",
+    "norm": "myles lewis-skelly",
+    "sa": "313245",
+    "ls": "bDeyKrHT"
+  },
+  {
+    "k": "nation:angliya:rio-ngumoha",
+    "team": "Англия",
+    "name": "Rio Ngumoha",
+    "norm": "rio ngumoha",
+    "sa": "452685",
+    "ls": "rejpF30d"
+  },
+  {
+    "k": "nation:angliya:trent-alexander-arnold",
+    "team": "Англия",
+    "name": "Trent Alexander-Arnold",
+    "norm": "trent alexander-arnold",
+    "sa": "283",
+    "ls": "CEVJy6Bc"
+  },
+  {
+    "k": "nation:belgiya:brandon-mechele",
+    "team": "Бельгия",
+    "name": "Brandon Mechele",
+    "norm": "brandon mechele",
+    "sa": "69",
+    "ls": "6k4GFuni"
+  },
+  {
+    "k": "nation:belgiya:charles-de-ketelaere",
+    "team": "Бельгия",
+    "name": "Charles De Ketelaere",
+    "norm": "charles de ketelaere",
+    "sa": "147859",
+    "ls": "2eOa3r1T"
+  },
+  {
+    "k": "nation:belgiya:diego-moreira",
+    "team": "Бельгия",
+    "name": "Diego Moreira",
+    "norm": "diego moreira",
+    "sa": "335056",
+    "ls": "0QNoKs1B"
+  },
+  {
+    "k": "nation:belgiya:dodi-lukebakio",
+    "team": "Бельгия",
+    "name": "Dodi Lukebakio",
+    "norm": "dodi lukebakio",
+    "sa": "25458",
+    "ls": "08a9jhm9"
+  },
+  {
+    "k": "nation:belgiya:kevin-de-bruyne",
+    "team": "Бельгия",
+    "name": "Kevin De Bruyne",
+    "norm": "kevin de bruyne",
+    "sa": "629",
+    "ls": "MsPs6OI5"
+  },
+  {
+    "k": "nation:belgiya:maxim-de-cuyper",
+    "team": "Бельгия",
+    "name": "Maxim De Cuyper",
+    "norm": "maxim de cuyper",
+    "sa": "162007",
+    "ls": "GGc6kPWT"
+  },
+  {
+    "k": "nation:belgiya:mika-godts",
+    "team": "Бельгия",
+    "name": "Mika Godts",
+    "norm": "mika godts",
+    "sa": "340153",
+    "ls": "CIrbY1Ml"
+  },
+  {
+    "k": "nation:belgiya:nathan-ngoy",
+    "team": "Бельгия",
+    "name": "Nathan Ngoy",
+    "norm": "nathan ngoy",
+    "sa": "312964",
+    "ls": "x6Zak7to"
+  },
+  {
+    "k": "nation:belgiya:nicolas-raskin",
+    "team": "Бельгия",
+    "name": "Nicolas Raskin",
+    "norm": "nicolas raskin",
+    "sa": "2120",
+    "ls": "xxLZVXdU"
+  },
+  {
+    "k": "nation:belgiya:senne-lammens",
+    "team": "Бельгия",
+    "name": "Senne Lammens",
+    "norm": "senne lammens",
+    "sa": "162511",
+    "ls": "UFssg7X4"
+  },
+  {
+    "k": "nation:belgiya:timothy-castagne",
+    "team": "Бельгия",
+    "name": "Timothy Castagne",
+    "norm": "timothy castagne",
+    "sa": "2920",
+    "ls": "xYfOMcA5"
+  },
+  {
+    "k": "nation:belgiya:youri-tielemans",
+    "team": "Бельгия",
+    "name": "Youri Tielemans",
+    "norm": "youri tielemans",
+    "sa": "2926",
+    "ls": "GtkTQyib"
+  },
+  {
+    "k": "nation:daniya:andreas-skov-olsen",
+    "team": "Дания",
+    "name": "Andreas Skov Olsen",
+    "norm": "andreas skov olsen",
+    "sa": "15916",
+    "ls": "l2cmORl4"
+  },
+  {
+    "k": "nation:daniya:gustav-isaksen",
+    "team": "Дания",
+    "name": "Gustav Isaksen",
+    "norm": "gustav isaksen",
+    "sa": "135519",
+    "ls": "d0vohCHH"
+  },
+  {
+    "k": "nation:daniya:joachim-andersen",
+    "team": "Дания",
+    "name": "Joachim Andersen",
+    "norm": "joachim andersen",
+    "sa": "2729",
+    "ls": "AmMLTTJU"
+  },
+  {
+    "k": "nation:daniya:joakim-maehle",
+    "team": "Дания",
+    "name": "Joakim Maehle",
+    "norm": "joakim maehle",
+    "sa": "1930",
+    "ls": "QscOyy8Q"
+  },
+  {
+    "k": "nation:daniya:mads-hermansen",
+    "team": "Дания",
+    "name": "Mads Hermansen",
+    "norm": "mads hermansen",
+    "sa": "15870",
+    "ls": "fq8hQjAg"
+  },
+  {
+    "k": "nation:daniya:mathias-jensen",
+    "team": "Дания",
+    "name": "Mathias Jensen",
+    "norm": "mathias jensen",
+    "sa": "47438",
+    "ls": "Aijf2AQ6"
+  },
+  {
+    "k": "nation:daniya:mikkel-damsgaard",
+    "team": "Дания",
+    "name": "Mikkel Damsgaard",
+    "norm": "mikkel damsgaard",
+    "sa": "15908",
+    "ls": "WIxH5hxa"
+  },
+  {
+    "k": "nation:daniya:mohamed-daramy",
+    "team": "Дания",
+    "name": "Mohamed Daramy",
+    "norm": "mohamed daramy",
+    "sa": "1300",
+    "ls": "63FSiIkD"
+  },
+  {
+    "k": "nation:daniya:morten-hjulmand",
+    "team": "Дания",
+    "name": "Morten Hjulmand",
+    "norm": "morten hjulmand",
+    "sa": "7712",
+    "ls": "pjC6hC8U"
+  },
+  {
+    "k": "nation:daniya:oliver-provstgaard",
+    "team": "Дания",
+    "name": "Oliver Provstgaard",
+    "norm": "oliver provstgaard",
+    "sa": "350857",
+    "ls": "ALZ9WQUK"
+  },
+  {
+    "k": "nation:daniya:rasmus-hojlund",
+    "team": "Дания",
+    "name": "Rasmus Hojlund",
+    "norm": "rasmus hojlund",
+    "sa": "288006",
+    "ls": "0lk9Mt7D"
+  },
+  {
+    "k": "nation:daniya:rasmus-nissen-kristensen",
+    "team": "Дания",
+    "name": "Rasmus Nissen Kristensen",
+    "norm": "rasmus nissen kristensen",
+    "sa": "533",
+    "ls": "Ii8pjsY2"
+  },
+  {
+    "k": "nation:daniya:victor-froholdt",
+    "team": "Дания",
+    "name": "Victor Froholdt",
+    "norm": "victor froholdt",
+    "sa": "388872",
+    "ls": "MT3X8wqn"
+  },
+  {
+    "k": "nation:frantsiya:adrien-rabiot",
+    "team": "Франция",
+    "name": "Adrien Rabiot",
+    "norm": "adrien rabiot",
+    "sa": "272",
+    "ls": "l08EAP2Q"
+  },
+  {
+    "k": "nation:frantsiya:adrien-truffert",
+    "team": "Франция",
+    "name": "Adrien Truffert",
+    "norm": "adrien truffert",
+    "sa": "162267",
+    "ls": "WQprkBYj"
+  },
+  {
+    "k": "nation:frantsiya:bradley-barcola",
+    "team": "Франция",
+    "name": "Bradley Barcola",
+    "norm": "bradley barcola",
+    "sa": "161904",
+    "ls": "lhGD3RgS"
+  },
+  {
+    "k": "nation:frantsiya:desire-doue",
+    "team": "Франция",
+    "name": "Desire Doue",
+    "norm": "desire doue",
+    "sa": "343027",
+    "ls": "KIUWH2Jq"
+  },
+  {
+    "k": "nation:frantsiya:eduardo-camavinga",
+    "team": "Франция",
+    "name": "Eduardo Camavinga",
+    "norm": "eduardo camavinga",
+    "sa": "2207",
+    "ls": "6ekYsPfO"
+  },
+  {
+    "k": "nation:frantsiya:jeremy-jacquet",
+    "team": "Франция",
+    "name": "Jeremy Jacquet",
+    "norm": "jeremy jacquet",
+    "sa": "367636",
+    "ls": "h0WK6DL4"
+  },
+  {
+    "k": "nation:frantsiya:kylian-mbappe",
+    "team": "Франция",
+    "name": "Kylian Mbappe",
+    "norm": "kylian mbappe",
+    "sa": "278",
+    "ls": "Wn6E2SED"
+  },
+  {
+    "k": "nation:frantsiya:lucas-da-cunha",
+    "team": "Франция",
+    "name": "Lucas Da Cunha",
+    "norm": "lucas da cunha",
+    "sa": "162266",
+    "ls": "IXqHAIWJ"
+  },
+  {
+    "k": "nation:frantsiya:michael-olise",
+    "team": "Франция",
+    "name": "Michael Olise",
+    "norm": "michael olise",
+    "sa": "19617",
+    "ls": "E5pvwqkK"
+  },
+  {
+    "k": "nation:frantsiya:mike-maignan",
+    "team": "Франция",
+    "name": "Mike Maignan",
+    "norm": "mike maignan",
+    "sa": "22221",
+    "ls": "S6gN2QNC"
+  },
+  {
+    "k": "nation:frantsiya:rayan-cherki",
+    "team": "Франция",
+    "name": "Rayan Cherki",
+    "norm": "rayan cherki",
+    "sa": "156477",
+    "ls": "vm0eu2V3"
+  },
+  {
+    "k": "nation:germaniya:felix-nmecha",
+    "team": "Германия",
+    "name": "Felix Nmecha",
+    "norm": "felix nmecha",
+    "sa": "637",
+    "ls": "80RErj9O"
+  },
+  {
+    "k": "nation:germaniya:jonathan-tah",
+    "team": "Германия",
+    "name": "Jonathan Tah",
+    "norm": "jonathan tah",
+    "sa": "972",
+    "ls": "2yf8EcuE"
+  },
+  {
+    "k": "nation:germaniya:joshua-kimmich",
+    "team": "Германия",
+    "name": "Joshua Kimmich",
+    "norm": "joshua kimmich",
+    "sa": "502",
+    "ls": "MkMrkZLc"
+  },
+  {
+    "k": "nation:germaniya:kai-havertz",
+    "team": "Германия",
+    "name": "Kai Havertz",
+    "norm": "kai havertz",
+    "sa": "978",
+    "ls": "rH8BZWiI"
+  },
+  {
+    "k": "nation:germaniya:marc-andre-ter-stegen",
+    "team": "Германия",
+    "name": "Marc-Andre ter Stegen",
+    "norm": "marc-andre ter stegen",
+    "sa": "127",
+    "ls": "byxc46yl"
+  },
+  {
+    "k": "nation:germaniya:nathaniel-brown",
+    "team": "Германия",
+    "name": "Nathaniel Brown",
+    "norm": "nathaniel brown",
+    "sa": "280074",
+    "ls": "nwlyAsLt"
+  },
+  {
+    "k": "nation:germaniya:nico-schlotterbeck",
+    "team": "Германия",
+    "name": "Nico Schlotterbeck",
+    "norm": "nico schlotterbeck",
+    "sa": "26243",
+    "ls": "hKLN8mA7"
+  },
+  {
+    "k": "nation:germaniya:philipp-treu",
+    "team": "Германия",
+    "name": "Philipp Treu",
+    "norm": "philipp treu",
+    "sa": "178769",
+    "ls": "zXOjivLH"
+  },
+  {
+    "k": "nation:germaniya:younes-ebnoutalib",
+    "team": "Германия",
+    "name": "Younes Ebnoutalib",
+    "norm": "younes ebnoutalib",
+    "sa": "409190",
+    "ls": "Wl8Wn9HU"
+  },
+  {
+    "k": "nation:gretsiya:athanasios-androutsos",
+    "team": "Греция",
+    "name": "Athanasios Androutsos",
+    "norm": "athanasios androutsos",
+    "sa": "1602",
+    "ls": "j3Za8jY7"
+  },
+  {
+    "k": "nation:gretsiya:christos-tzolis",
+    "team": "Греция",
+    "name": "Christos Tzolis",
+    "norm": "christos tzolis",
+    "sa": "161800",
+    "ls": "484Acu9H"
+  },
+  {
+    "k": "nation:gretsiya:dimitris-kourbelis",
+    "team": "Греция",
+    "name": "Dimitris Kourbelis",
+    "norm": "dimitris kourbelis",
+    "sa": "26751",
+    "ls": "I1aYPouS"
+  },
+  {
+    "k": "nation:gretsiya:fotis-ioannidis",
+    "team": "Греция",
+    "name": "Fotis Ioannidis",
+    "norm": "fotis ioannidis",
+    "sa": "26965",
+    "ls": "b1pVKpjM"
+  },
+  {
+    "k": "nation:gretsiya:giorgos-masouras",
+    "team": "Греция",
+    "name": "Giorgos Masouras",
+    "norm": "giorgos masouras",
+    "sa": "1610",
+    "ls": "Ma5qH2yn"
+  },
+  {
+    "k": "nation:gretsiya:konstantinos-karetsas",
+    "team": "Греция",
+    "name": "Konstantinos Karetsas",
+    "norm": "konstantinos karetsas",
+    "sa": "404891",
+    "ls": "EBMZbxBK"
+  },
+  {
+    "k": "nation:gretsiya:konstantinos-mavropanos",
+    "team": "Греция",
+    "name": "Konstantinos Mavropanos",
+    "norm": "konstantinos mavropanos",
+    "sa": "1445",
+    "ls": "zBXgM0Xa"
+  },
+  {
+    "k": "nation:gretsiya:konstantinos-tzolakis",
+    "team": "Греция",
+    "name": "Konstantinos Tzolakis",
+    "norm": "konstantinos tzolakis",
+    "sa": "1591",
+    "ls": "G0ZL7CGI"
+  },
+  {
+    "k": "nation:gretsiya:kostas-tsimikas",
+    "team": "Греция",
+    "name": "Kostas Tsimikas",
+    "norm": "kostas tsimikas",
+    "sa": "1600",
+    "ls": "SEyNdMro"
+  },
+  {
+    "k": "nation:gretsiya:lazaros-rota",
+    "team": "Греция",
+    "name": "Lazaros Rota",
+    "norm": "lazaros rota",
+    "sa": "61257",
+    "ls": "82l5eIuO"
+  },
+  {
+    "k": "nation:gretsiya:nectarios-triantis",
+    "team": "Греция",
+    "name": "Nectarios Triantis",
+    "norm": "nectarios triantis",
+    "sa": "216812",
+    "ls": "E5PemzQj"
+  },
+  {
+    "k": "nation:gretsiya:panagiotis-retsos",
+    "team": "Греция",
+    "name": "Panagiotis Retsos",
+    "norm": "panagiotis retsos",
+    "sa": "971",
+    "ls": "W6dn3O5H"
+  },
+  {
+    "k": "nation:gretsiya:tasos-douvikas",
+    "team": "Греция",
+    "name": "Tasos Douvikas",
+    "norm": "tasos douvikas",
+    "sa": "26845",
+    "ls": "YgPGkQYi"
+  },
+  {
+    "k": "nation:gretsiya:vangelis-pavlidis",
+    "team": "Греция",
+    "name": "Vangelis Pavlidis",
+    "norm": "vangelis pavlidis",
+    "sa": "36798",
+    "ls": "fTsS9nkc"
+  },
+  {
+    "k": "nation:ispaniya:alex-baena",
+    "team": "Испания",
+    "name": "Alex Baena",
+    "norm": "alex baena",
+    "sa": "182219",
+    "ls": "bmeQTB92"
+  },
+  {
+    "k": "nation:ispaniya:aymeric-laporte",
+    "team": "Испания",
+    "name": "Aymeric Laporte",
+    "norm": "aymeric laporte",
+    "sa": "622",
+    "ls": "SYnaB65s"
+  },
+  {
+    "k": "nation:ispaniya:dean-huijsen",
+    "team": "Испания",
+    "name": "Dean Huijsen",
+    "norm": "dean huijsen",
+    "sa": "361497",
+    "ls": "2V3qUZAd"
+  },
+  {
+    "k": "nation:ispaniya:fabian-ruiz",
+    "team": "Испания",
+    "name": "Fabian Ruiz",
+    "norm": "fabian ruiz",
+    "sa": "328",
+    "ls": "l6HSH2Uo"
+  },
+  {
+    "k": "nation:ispaniya:fermin-lopez",
+    "team": "Испания",
+    "name": "Fermin Lopez",
+    "norm": "fermin lopez",
+    "sa": "340626",
+    "ls": "2c2ipETG"
+  },
+  {
+    "k": "nation:ispaniya:ferran-torres",
+    "team": "Испания",
+    "name": "Ferran Torres",
+    "norm": "ferran torres",
+    "sa": "931",
+    "ls": "AVAVLaLt"
+  },
+  {
+    "k": "nation:ispaniya:lamine-yamal",
+    "team": "Испания",
+    "name": "Lamine Yamal",
+    "norm": "lamine yamal",
+    "sa": "386828",
+    "ls": "lAt3vEub"
+  },
+  {
+    "k": "nation:ispaniya:marc-cucurella",
+    "team": "Испания",
+    "name": "Marc Cucurella",
+    "norm": "marc cucurella",
+    "sa": "47380",
+    "ls": "QTynbZd3"
+  },
+  {
+    "k": "nation:ispaniya:marc-pubill",
+    "team": "Испания",
+    "name": "Marc Pubill",
+    "norm": "marc pubill",
+    "sa": "295793",
+    "ls": "8EZ7QILP"
+  },
+  {
+    "k": "nation:ispaniya:martin-zubimendi",
+    "team": "Испания",
+    "name": "Martin Zubimendi",
+    "norm": "martin zubimendi",
+    "sa": "47315",
+    "ls": "fNI6Gsdr"
+  },
+  {
+    "k": "nation:ispaniya:mikel-merino",
+    "team": "Испания",
+    "name": "Mikel Merino",
+    "norm": "mikel merino",
+    "sa": "47311",
+    "ls": "QFt86bm1"
+  },
+  {
+    "k": "nation:ispaniya:mikel-oyarzabal",
+    "team": "Испания",
+    "name": "Mikel Oyarzabal",
+    "norm": "mikel oyarzabal",
+    "sa": "47323",
+    "ls": "dQ1P695O"
+  },
+  {
+    "k": "nation:ispaniya:nico-williams",
+    "team": "Испания",
+    "name": "Nico Williams",
+    "norm": "nico williams",
+    "sa": "183799",
+    "ls": "Cp7lcVjJ"
+  },
+  {
+    "k": "nation:ispaniya:pau-cubarsi",
+    "team": "Испания",
+    "name": "Pau Cubarsi",
+    "norm": "pau cubarsi",
+    "sa": "396623",
+    "ls": "UgTrNwCF"
+  },
+  {
+    "k": "nation:ispaniya:pedri",
+    "team": "Испания",
+    "name": "Pedri",
+    "norm": "pedri",
+    "sa": "133609",
+    "ls": "baBG8QuI"
+  },
+  {
+    "k": "nation:ispaniya:unai-simon",
+    "team": "Испания",
+    "name": "Unai Simon",
+    "norm": "unai simon",
+    "sa": "47270",
+    "ls": "Ao9Vw3hi"
+  },
+  {
+    "k": "nation:ispaniya:yeremy-pino",
+    "team": "Испания",
+    "name": "Yeremy Pino",
+    "norm": "yeremy pino",
+    "sa": "184226",
+    "ls": "8fnHDvMe"
+  },
+  {
+    "k": "nation:italiya:alessandro-bastoni",
+    "team": "Италия",
+    "name": "Alessandro Bastoni",
+    "norm": "alessandro bastoni",
+    "sa": "31009",
+    "ls": "On4TkPTN"
+  },
+  {
+    "k": "nation:italiya:davide-frattesi",
+    "team": "Италия",
+    "name": "Davide Frattesi",
+    "norm": "davide frattesi",
+    "sa": "31173",
+    "ls": "WlVuvCqU"
+  },
+  {
+    "k": "nation:italiya:francesco-pio-esposito",
+    "team": "Италия",
+    "name": "Francesco Pio Esposito",
+    "norm": "francesco pio esposito",
+    "sa": "345808",
+    "ls": "dKXxEOKj"
+  },
+  {
+    "k": "nation:italiya:gianluca-scamacca",
+    "team": "Италия",
+    "name": "Gianluca Scamacca",
+    "norm": "gianluca scamacca",
+    "sa": "30544",
+    "ls": "vDgQxOYl"
+  },
+  {
+    "k": "nation:italiya:gianluigi-donnarumma",
+    "team": "Италия",
+    "name": "Gianluigi Donnarumma",
+    "norm": "gianluigi donnarumma",
+    "sa": "1622",
+    "ls": "WScbdXmL"
+  },
+  {
+    "k": "nation:italiya:giorgio-scalvini",
+    "team": "Италия",
+    "name": "Giorgio Scalvini",
+    "norm": "giorgio scalvini",
+    "sa": "289761",
+    "ls": "hvC4gron"
+  },
+  {
+    "k": "nation:italiya:issa-doumbia",
+    "team": "Италия",
+    "name": "Issa Doumbia",
+    "norm": "issa doumbia",
+    "sa": "331046",
+    "ls": "dfIWSyf9"
+  },
+  {
+    "k": "nation:italiya:michael-kayode",
+    "team": "Италия",
+    "name": "Michael Kayode",
+    "norm": "michael kayode",
+    "sa": "342022",
+    "ls": "CrxJQ1Q8"
+  },
+  {
+    "k": "nation:italiya:nicolo-barella",
+    "team": "Италия",
+    "name": "Nicolo Barella",
+    "norm": "nicolo barella",
+    "sa": "30558",
+    "ls": "W0yrjzz2"
+  },
+  {
+    "k": "nation:italiya:nicolo-cambiaghi",
+    "team": "Италия",
+    "name": "Nicolo Cambiaghi",
+    "norm": "nicolo cambiaghi",
+    "sa": "30438",
+    "ls": "80NWC6K6"
+  },
+  {
+    "k": "nation:italiya:riccardo-calafiori",
+    "team": "Италия",
+    "name": "Riccardo Calafiori",
+    "norm": "riccardo calafiori",
+    "sa": "157052",
+    "ls": "CEwq7x7l"
+  },
+  {
+    "k": "nation:italiya:sandro-tonali",
+    "team": "Италия",
+    "name": "Sandro Tonali",
+    "norm": "sandro tonali",
+    "sa": "31146",
+    "ls": "fmQVO5TQ"
+  },
+  {
+    "k": "nation:khorvatiya:ante-budimir",
+    "team": "Хорватия",
+    "name": "Ante Budimir",
+    "norm": "ante budimir",
+    "sa": "46746",
+    "ls": "IeVXGQOi"
+  },
+  {
+    "k": "nation:khorvatiya:dominik-livakovic",
+    "team": "Хорватия",
+    "name": "Dominik Livakovic",
+    "norm": "dominik livakovic",
+    "sa": "1305",
+    "ls": "OOasPX9j"
+  },
+  {
+    "k": "nation:khorvatiya:igor-matanovic",
+    "team": "Хорватия",
+    "name": "Igor Matanovic",
+    "norm": "igor matanovic",
+    "sa": "202696",
+    "ls": "j5PxPTVi"
+  },
+  {
+    "k": "nation:khorvatiya:ivan-perisic",
+    "team": "Хорватия",
+    "name": "Ivan Perisic",
+    "norm": "ivan perisic",
+    "sa": "207",
+    "ls": "4AbKyVr9"
+  },
+  {
+    "k": "nation:khorvatiya:ivan-smolcic",
+    "team": "Хорватия",
+    "name": "Ivan Smolcic",
+    "norm": "ivan smolcic",
+    "sa": "14266",
+    "ls": "lERs93ft"
+  },
+  {
+    "k": "nation:khorvatiya:josip-misic",
+    "team": "Хорватия",
+    "name": "Josip Misic",
+    "norm": "josip misic",
+    "sa": "2373",
+    "ls": "fZGwievc"
+  },
+  {
+    "k": "nation:khorvatiya:josip-stanisic",
+    "team": "Хорватия",
+    "name": "Josip Stanisic",
+    "norm": "josip stanisic",
+    "sa": "125171",
+    "ls": "SfawK0Y3"
+  },
+  {
+    "k": "nation:khorvatiya:josko-gvardiol",
+    "team": "Хорватия",
+    "name": "Josko Gvardiol",
+    "norm": "josko gvardiol",
+    "sa": "129033",
+    "ls": "86K1f1fd"
+  },
+  {
+    "k": "nation:khorvatiya:luka-modric",
+    "team": "Хорватия",
+    "name": "Luka Modric",
+    "norm": "luka modric",
+    "sa": "754",
+    "ls": "bZWyoJnA"
+  },
+  {
+    "k": "nation:khorvatiya:luka-vuskovic",
+    "team": "Хорватия",
+    "name": "Luka Vuskovic",
+    "norm": "luka vuskovic",
+    "sa": "387521",
+    "ls": "QLMh9ouh"
+  },
+  {
+    "k": "nation:khorvatiya:marco-pasalic",
+    "team": "Хорватия",
+    "name": "Marco Pasalic",
+    "norm": "marco pasalic",
+    "sa": "260865",
+    "ls": "6wSPewNt"
+  },
+  {
+    "k": "nation:khorvatiya:mario-pasalic",
+    "team": "Хорватия",
+    "name": "Mario Pasalic",
+    "norm": "mario pasalic",
+    "sa": "2763",
+    "ls": "ld4iyqYa"
+  },
+  {
+    "k": "nation:khorvatiya:mateo-kovacic",
+    "team": "Хорватия",
+    "name": "Mateo Kovacic",
+    "norm": "mateo kovacic",
+    "sa": "2291",
+    "ls": "4f084TL7"
+  },
+  {
+    "k": "nation:khorvatiya:nikola-vlasic",
+    "team": "Хорватия",
+    "name": "Nikola Vlasic",
+    "norm": "nikola vlasic",
+    "sa": "842",
+    "ls": "4ryWOtME"
+  },
+  {
+    "k": "nation:khorvatiya:petar-sucic",
+    "team": "Хорватия",
+    "name": "Petar Sucic",
+    "norm": "petar sucic",
+    "sa": "348205",
+    "ls": "dMS6iFY2"
+  },
+  {
+    "k": "nation:niderlandy:bart-verbruggen",
+    "team": "Нидерланды",
+    "name": "Bart Verbruggen",
+    "norm": "bart verbruggen",
+    "sa": "129058",
+    "ls": "6PChQYLj"
+  },
+  {
+    "k": "nation:niderlandy:cody-gakpo",
+    "team": "Нидерланды",
+    "name": "Cody Gakpo",
+    "norm": "cody gakpo",
+    "sa": "247",
+    "ls": "pWyuBud0"
+  },
+  {
+    "k": "nation:niderlandy:crysencio-summerville",
+    "team": "Нидерланды",
+    "name": "Crysencio Summerville",
+    "norm": "crysencio summerville",
+    "sa": "37724",
+    "ls": "EaRET7t6"
+  },
+  {
+    "k": "nation:niderlandy:denzel-dumfries",
+    "team": "Нидерланды",
+    "name": "Denzel Dumfries",
+    "norm": "denzel dumfries",
+    "sa": "226",
+    "ls": "QR0j1ejk"
+  },
+  {
+    "k": "nation:niderlandy:jan-paul-van-hecke",
+    "team": "Нидерланды",
+    "name": "Jan Paul van Hecke",
+    "norm": "jan paul van hecke",
+    "sa": "38695",
+    "ls": "WG59HGIH"
+  },
+  {
+    "k": "nation:niderlandy:joey-veerman",
+    "team": "Нидерланды",
+    "name": "Joey Veerman",
+    "norm": "joey veerman",
+    "sa": "37749",
+    "ls": "AgXeAAQR"
+  },
+  {
+    "k": "nation:niderlandy:mexx-meerdink",
+    "team": "Нидерланды",
+    "name": "Mexx Meerdink",
+    "norm": "mexx meerdink",
+    "sa": "342954",
+    "ls": "OjqNXAED"
+  },
+  {
+    "k": "nation:niderlandy:micky-van-de-ven",
+    "team": "Нидерланды",
+    "name": "Micky van de Ven",
+    "norm": "micky van de ven",
+    "sa": "152849",
+    "ls": "rotN6HH8"
+  },
+  {
+    "k": "nation:niderlandy:noa-lang",
+    "team": "Нидерланды",
+    "name": "Noa Lang",
+    "norm": "noa lang",
+    "sa": "544",
+    "ls": "4YZobWel"
+  },
+  {
+    "k": "nation:niderlandy:quinten-timber",
+    "team": "Нидерланды",
+    "name": "Quinten Timber",
+    "norm": "quinten timber",
+    "sa": "38747",
+    "ls": "Ag97KtSd"
+  },
+  {
+    "k": "nation:niderlandy:tijjani-reijnders",
+    "team": "Нидерланды",
+    "name": "Tijjani Reijnders",
+    "norm": "tijjani reijnders",
+    "sa": "36902",
+    "ls": "f17EnPl3"
+  },
+  {
+    "k": "nation:norvegiya:andreas-schjelderup",
+    "team": "Норвегия",
+    "name": "Andreas Schjelderup",
+    "norm": "andreas schjelderup",
+    "sa": "301528",
+    "ls": "SEp0z7ho"
+  },
+  {
+    "k": "nation:norvegiya:antonio-nusa",
+    "team": "Норвегия",
+    "name": "Antonio Nusa",
+    "norm": "antonio nusa",
+    "sa": "314511",
+    "ls": "rHwRvHQp"
+  },
+  {
+    "k": "nation:norvegiya:david-moller-wolfe",
+    "team": "Норвегия",
+    "name": "David Moller Wolfe",
+    "norm": "david moller wolfe",
+    "sa": "265782",
+    "ls": "MLvBwPN0"
+  },
+  {
+    "k": "nation:norvegiya:egil-selvik",
+    "team": "Норвегия",
+    "name": "Egil Selvik",
+    "norm": "egil selvik",
+    "sa": "39082",
+    "ls": "6XWRGqnm"
+  },
+  {
+    "k": "nation:norvegiya:erling-haaland",
+    "team": "Норвегия",
+    "name": "Erling Haaland",
+    "norm": "erling haaland",
+    "sa": "1100",
+    "ls": "UmV9iQmE"
+  },
+  {
+    "k": "nation:norvegiya:julian-ryerson",
+    "team": "Норвегия",
+    "name": "Julian Ryerson",
+    "norm": "julian ryerson",
+    "sa": "24845",
+    "ls": "8nv0ZZYK"
+  },
+  {
+    "k": "nation:norvegiya:kristoffer-ajer",
+    "team": "Норвегия",
+    "name": "Kristoffer Ajer",
+    "norm": "kristoffer ajer",
+    "sa": "1119",
+    "ls": "tK0pMshb"
+  },
+  {
+    "k": "nation:norvegiya:martin-odegaard",
+    "team": "Норвегия",
+    "name": "Martin Odegaard",
+    "norm": "martin odegaard",
+    "sa": "37127",
+    "ls": "ID32TGhp"
+  },
+  {
+    "k": "nation:norvegiya:orjan-nyland",
+    "team": "Норвегия",
+    "name": "Orjan Nyland",
+    "norm": "orjan nyland",
+    "sa": "19172",
+    "ls": "UJ9btoDi"
+  },
+  {
+    "k": "nation:norvegiya:oscar-bobb",
+    "team": "Норвегия",
+    "name": "Oscar Bobb",
+    "norm": "oscar bobb",
+    "sa": "278133",
+    "ls": "GzxuaXeQ"
+  },
+  {
+    "k": "nation:norvegiya:patrick-berg",
+    "team": "Норвегия",
+    "name": "Patrick Berg",
+    "norm": "patrick berg",
+    "sa": "39064",
+    "ls": "K4OUBDgo"
+  },
+  {
+    "k": "nation:norvegiya:sander-berge",
+    "team": "Норвегия",
+    "name": "Sander Berge",
+    "norm": "sander berge",
+    "sa": "1934",
+    "ls": "KCY13JFl"
+  },
+  {
+    "k": "nation:norvegiya:thelo-aasgaard",
+    "team": "Норвегия",
+    "name": "Thelo Aasgaard",
+    "norm": "thelo aasgaard",
+    "sa": "277930",
+    "ls": "6VQMcEpl"
+  },
+  {
+    "k": "nation:norvegiya:torbjorn-heggem",
+    "team": "Норвегия",
+    "name": "Torbjorn Heggem",
+    "norm": "torbjorn heggem",
+    "sa": "39254",
+    "ls": "8di4FI7n"
+  },
+  {
+    "k": "nation:portugaliya:bernardo-silva",
+    "team": "Португалия",
+    "name": "Bernardo Silva",
+    "norm": "bernardo silva",
+    "sa": "636",
+    "ls": "lUg03qcR"
+  },
+  {
+    "k": "nation:portugaliya:bruno-fernandes",
+    "team": "Португалия",
+    "name": "Bruno Fernandes",
+    "norm": "bruno fernandes",
+    "sa": "1485",
+    "ls": "GYvAMDm2"
+  },
+  {
+    "k": "nation:portugaliya:diogo-costa",
+    "team": "Португалия",
+    "name": "Diogo Costa",
+    "norm": "diogo costa",
+    "sa": "369",
+    "ls": "hC31Ab0c"
+  },
+  {
+    "k": "nation:portugaliya:diogo-dalot",
+    "team": "Португалия",
+    "name": "Diogo Dalot",
+    "norm": "diogo dalot",
+    "sa": "886",
+    "ls": "rZZKJVOS"
+  },
+  {
+    "k": "nation:portugaliya:francisco-trincao",
+    "team": "Португалия",
+    "name": "Francisco Trincao",
+    "norm": "francisco trincao",
+    "sa": "41112",
+    "ls": "vmYemyQS"
+  },
+  {
+    "k": "nation:portugaliya:goncalo-ramos",
+    "team": "Португалия",
+    "name": "Goncalo Ramos",
+    "norm": "goncalo ramos",
+    "sa": "41585",
+    "ls": "xfW2M1Tt"
+  },
+  {
+    "k": "nation:portugaliya:joao-cancelo",
+    "team": "Португалия",
+    "name": "Joao Cancelo",
+    "norm": "joao cancelo",
+    "sa": "855",
+    "ls": "dAyeWYpm"
+  },
+  {
+    "k": "nation:portugaliya:joao-felix",
+    "team": "Португалия",
+    "name": "Joao Felix",
+    "norm": "joao felix",
+    "sa": "583",
+    "ls": "KI3YXMhi"
+  },
+  {
+    "k": "nation:portugaliya:joao-neves",
+    "team": "Португалия",
+    "name": "Joao Neves",
+    "norm": "joao neves",
+    "sa": "335051",
+    "ls": "hCbYVsXQ"
+  },
+  {
+    "k": "nation:portugaliya:pedro-neto",
+    "team": "Португалия",
+    "name": "Pedro Neto",
+    "norm": "pedro neto",
+    "sa": "1864",
+    "ls": "lxtnUkIP"
+  },
+  {
+    "k": "nation:portugaliya:renato-veiga",
+    "team": "Португалия",
+    "name": "Renato Veiga",
+    "norm": "renato veiga",
+    "sa": "336671",
+    "ls": "r1cX4e0d"
+  },
+  {
+    "k": "nation:portugaliya:ruben-dias",
+    "team": "Португалия",
+    "name": "Ruben Dias",
+    "norm": "ruben dias",
+    "sa": "567",
+    "ls": "OpVD3nmU"
+  },
+  {
+    "k": "nation:portugaliya:ruben-neves",
+    "team": "Португалия",
+    "name": "Ruben Neves",
+    "norm": "ruben neves",
+    "sa": "2676",
+    "ls": "Ea90ReE4"
+  },
+  {
+    "k": "nation:portugaliya:vitinha",
+    "team": "Португалия",
+    "name": "Vitinha",
+    "norm": "vitinha",
+    "sa": "128384",
+    "ls": "Sz9SH7zj"
+  },
+  {
+    "k": "nation:uels:ben-davies",
+    "team": "Уэльс",
+    "name": "Ben Davies",
+    "norm": "ben davies",
+    "sa": "164",
+    "ls": "65AlIpKT"
+  },
+  {
+    "k": "nation:uels:brennan-johnson",
+    "team": "Уэльс",
+    "name": "Brennan Johnson",
+    "norm": "brennan johnson",
+    "sa": "129711",
+    "ls": "6XhWIWPP"
+  },
+  {
+    "k": "nation:uels:danny-ward",
+    "team": "Уэльс",
+    "name": "Danny Ward",
+    "norm": "danny ward",
+    "sa": "18146",
+    "ls": "48S9d2N4"
+  },
+  {
+    "k": "nation:uels:david-brooks",
+    "team": "Уэльс",
+    "name": "David Brooks",
+    "norm": "david brooks",
+    "sa": "18870",
+    "ls": "Yo9UV9Mc"
+  },
+  {
+    "k": "nation:uels:ethan-ampadu",
+    "team": "Уэльс",
+    "name": "Ethan Ampadu",
+    "norm": "ethan ampadu",
+    "sa": "2279",
+    "ls": "bH6VQUwF"
+  },
+  {
+    "k": "nation:uels:harry-wilson",
+    "team": "Уэльс",
+    "name": "Harry Wilson",
+    "norm": "harry wilson",
+    "sa": "19221",
+    "ls": "KWbu7UwK"
+  },
+  {
+    "k": "nation:uels:jay-dasilva",
+    "team": "Уэльс",
+    "name": "Jay Dasilva",
+    "norm": "jay dasilva",
+    "sa": "19260",
+    "ls": "IwVjF8o7"
+  },
+  {
+    "k": "nation:uels:josh-sheehan",
+    "team": "Уэльс",
+    "name": "Josh Sheehan",
+    "norm": "josh sheehan",
+    "sa": "82034",
+    "ls": "OGsSHY2H"
+  },
+  {
+    "k": "nation:uels:lewis-koumas",
+    "team": "Уэльс",
+    "name": "Lewis Koumas",
+    "norm": "lewis koumas",
+    "sa": "328107",
+    "ls": "MDHKl4LO"
+  },
+  {
+    "k": "nation:uels:liam-cullen",
+    "team": "Уэльс",
+    "name": "Liam Cullen",
+    "norm": "liam cullen",
+    "sa": "19335",
+    "ls": "2wZOKugF"
+  },
+  {
+    "k": "nation:uels:neco-williams",
+    "team": "Уэльс",
+    "name": "Neco Williams",
+    "norm": "neco williams",
+    "sa": "138780",
+    "ls": "YVxu86Hs"
+  }
+]

@@ -71,8 +71,8 @@ async function eligible(sql: Db | TransactionSql, boundary: string, mode: "enabl
     join card_instances ci on ci.id=l.card_instance_id
     join cards c on c.id=ci.card_id join card_sets cs on cs.id=c.set_id
     left join clubs cl on cl.id=c.club_id left join national_teams nt on nt.id=c.national_team_id
-    join player_provider_identities ls on ls.internal_player_key=
-        (case cs.kind when 'club' then 'club:'||cl.slug else 'nation:'||nt.slug end)||':'||c.player_slug
+    join bonus2_card_player_keys ck on ck.card_id=c.id
+    join player_provider_identities ls on ls.internal_player_key=ck.internal_player_key
       and ls.provider='sstats_ls' and ls.status in ('confirmed','auto_confirmed')
     join player_provider_identities sa on sa.internal_player_key=ls.internal_player_key
       and sa.provider='sstats_sa' and sa.status in ('confirmed','auto_confirmed')
@@ -146,12 +146,12 @@ async function achievements(sql: TransactionSql, profile: string, season: string
     events:rows.filter(r=>r.ready),activationBoundaryIso:boundary,pendingEarlierMatchBlocksHotHand:rows.some(r=>!r.ready)});
 }
 
-export async function runFinishedCardBonuses() {
+export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean }) {
   const flags=resolveBonus2FeatureFlags();
-  const mode=flags.mode;
+  const mode = opts?.observeOnly ? 'shadow' : flags.mode;
   if (!timeLeft()) return [];
   if (mode==='disabled' || !flags.allowBackgroundJobs || !flags.allowApiRequests ||
-      !flags.allowEngineWrites || (mode==='enabled' && (!flags.allowAccrualIntegration || !isBonus2UnifiedAccrualEnabled()))) return [];
+      !flags.allowEngineWrites || (!opts?.observeOnly && mode==='enabled' && (!flags.allowAccrualIntegration || !isBonus2UnifiedAccrualEnabled()))) return [];
   const databaseUrl=serverEnv().databaseUrl ?? '';
   const release=renderRelease(databaseUrl);
   const dbName=release?'release':assertLocalTestDatabase(databaseUrl).dbName;

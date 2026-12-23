@@ -59,8 +59,9 @@ export async function runDailyBonus(stage:'open'|'settle') {
     await sql.begin('isolation level repeatable read',async tx=>{
       await guard(tx);
       if (!(await tx`select pg_try_advisory_xact_lock(2026,1221) as ok`)[0]?.ok) return;
+      // Boundary is release guard only; historical current-season matchdays remain eligible.
       const days=await tx<Day[]>`select id,season_id as season,game_date::text as day from matchdays d
-        where opens_at>=${boundary} and opens_at<=now()
+        where opens_at<=now()
           and not exists(select from catchup_daily_snapshots s where s.season_id=d.season_id
             and s.game_date=d.game_date and s.engine_mode=${mode}) order by opens_at`;
       for (const day of days) await capture(tx,day,mode);
@@ -70,7 +71,7 @@ export async function runDailyBonus(stage:'open'|'settle') {
   const due=await sql`select d.id,d.game_date::text as day,d.season_id,s.profile_id,s.id as snap,
       s.points_multiplier::float as factor
     from matchdays d join catchup_daily_snapshots s on s.season_id=d.season_id and s.game_date=d.game_date
-    where d.opens_at>=${boundary} and d.status='closed' and d.resolved_at is not null
+    where d.status='closed' and d.resolved_at is not null
       and s.engine_mode=${mode} and s.source='b13_open'
       and not exists(select from catchup_distance_awards a where a.season_id=d.season_id
         and a.profile_id=s.profile_id and a.game_date=d.game_date and a.engine_mode=${mode}) order by d.opens_at,s.profile_id`;

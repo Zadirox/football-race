@@ -28,10 +28,12 @@ const leagueIds:Record<string,number>={UNL:5,...Object.fromEntries(CLUB_COMPETIT
 
 // Прямая связь только по исходному идентификатору SStats и полному протоколу.
 // Для Football-Data принимается лишь отдельно проверенная межсистемная связь.
-async function linkDirect(tx:TransactionSql,boundary:string) {
+async function linkDirect(tx:TransactionSql,_boundary:string) {
+  // Business rule: all completed current-season matches not manually counted remain eligible
+  // after official activation, regardless of match date. Boundary is release-guard only.
   await tx`insert into bonus2_match_links(match_id,provider,external_id,league_code,kickoff,home_name,away_name,game,evidence)
     select m.id,m.provider,m.external_id,m.league_code,m.kickoff_utc,m.home_name,m.away_name,m.raw,'sstats:direct'
-    from matches m where m.provider='sstats' and m.status='FT' and m.kickoff_utc>=${boundary}
+    from matches m where m.provider='sstats' and m.status='FT'
       and m.raw->>'statusName'='Finished' and m.raw->>'id'=m.external_id
       and m.raw#>>'{season,league,id}'=(${tx.json(leagueIds)}::jsonb->>m.league_code)
       and m.raw->>'homeResult'=m.home_score::text and m.raw->>'awayResult'=m.away_score::text
@@ -83,7 +85,7 @@ async function eligible(sql: Db | TransactionSql, boundary: string, mode: "enabl
       and s.game_date=d.game_date and s.engine_mode=${mode}
     left join player_performance_evaluations e on e.lineup_slot_id=l.id and e.engine_mode='enabled'
     where m.status='FT' and m.kickoff_utc<=now()
-      and b.game->>'statusName' ilike 'finished' and m.kickoff_utc>=${boundary}::timestamptz
+      and b.game->>'statusName' ilike 'finished'
       and b.game->>'flashId'<>'' and t.team->>'flashId'<>''
       and b.game#>>'{homeTeam,id}' <> b.game#>>'{awayTeam,id}'
       and b.game#>>'{homeTeam,flashId}' <> b.game#>>'{awayTeam,flashId}'

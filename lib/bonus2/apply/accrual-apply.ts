@@ -1,3 +1,4 @@
+import { assertRelease, renderRelease } from './release';
 import { DICE_SIDES } from '@/lib/game/dice';
 import type { Sql, TransactionSql } from 'postgres';
 import { computeCompensatedPoints, type PointsSourceKind } from '@/lib/bonus2/catchup/points';
@@ -223,15 +224,18 @@ async function resolveCompensationMultiplierFromSnapshot(tx: any, p: PointsCompI
   return { snapshotId: String(snapRow.id), multiplier: snapMultiplier, gameDate: snapGameDate };
 }
 
-export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mode: ApplyMode; databaseUrl: string; actor?: string; dryRun?: boolean; beforeApply?: (tx: TransactionSql) => Promise<void>;
+export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mode: ApplyMode; databaseUrl: string; actor?: string; dryRun?: boolean; releaseBoundary?: string; beforeApply?: (tx: TransactionSql) => Promise<void>;
+  onEvaluation?: (tx: TransactionSql) => Promise<void>;
   onFirstAward?: (tx: TransactionSql) => Promise<void> }): Promise<ApplyResult> {
-  const db = assertLocalTestDatabase(opts.databaseUrl);
+  const release=!!opts.releaseBoundary && renderRelease(opts.databaseUrl) && !!opts.beforeApply;
+  const db = release ? {host:'render',dbName:'supabase'} : assertLocalTestDatabase(opts.databaseUrl);
   if (opts.mode !== 'enabled' && opts.mode !== 'shadow') throw new Error('invalid mode');
   if (opts.mode === 'enabled' && opts.dryRun) throw new Error('dryRun incompatible with enabled mode');
   const warnings: string[] = [];
 
   return await sql.begin(async (tx) => {
-    await assertIsolatedTestDbMarker(tx);
+    if (release) await assertRelease(tx,opts.mode,opts.releaseBoundary!);
+    else await assertIsolatedTestDbMarker(tx);
     let evaluationsInserted = 0, evaluationsUpdated = 0, correctionsInserted = 0;
     let performanceBaseEventsInserted = 0, performanceBaseEventsUpdated = 0, performanceBaseEventsSkipped = 0;
     let pointsAwardsInserted = 0, pointsAwardsSkipped = 0, scoreEventsInserted = 0, scoreEventsSkipped = 0;
@@ -322,7 +326,7 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
         if (e.awardedPoints >= beforeAwarded) {
           await tx`
             update public.player_performance_evaluations set
-              status=${e.status}, participated=${e.participated ?? null}, base_eligible_proven=${e.baseEligibleProven},
+              snapshot_id=coalesce(${e.snapshotId??null}::uuid,snapshot_id),status=${e.status}, participated=${e.participated ?? null}, base_eligible_proven=${e.baseEligibleProven},
               max_proven_level=${e.maxProvenLevel}, provisional_level=${e.provisionalLevel}, finalizable_now=${e.finalizableNow},
               possible_higher_blocked_by_unknown=${e.possibleHigherBlockedByUnknown}, blocked_levels=${tx.json((e.blockedLevels ?? []) as any)},
               unknown_reasons=${tx.json((e.unknownReasons ?? []) as any)}, matched_criteria=${tx.json((e.matchedCriteria ?? []) as any)}, level_evals=${tx.json((e.levelEvals ?? []) as any)},
@@ -347,7 +351,7 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
               before_awarded_points, after_awarded_points, reason, evidence, actor_user_id, approved_by, approved_at, status, idempotency_key
             ) values (
               ${prev.id}::uuid, ${e.seasonId}::uuid, ${e.profileId}::uuid, ${e.matchId}::uuid, ${e.lineupSlotId}::uuid, ${action}, ${delta},
-              ${beforeAwarded}, ${afterAwarded}, ${reason}, ${tx.json({ sourceEventKey: e.sourceEventKey, engineMode: e.engineMode, actor: opts.actor ?? null, autoNegativeBlocked: delta < 0 })},
+              ${beforeAwarded}, ${afterAwarded}, ${reason}, ${tx.json({ sourceEventKey: e.sourceEventKey, snapshotId:e.snapshotId??null, engineMode: e.engineMode, actor: opts.actor ?? null, autoNegativeBlocked: delta < 0 })},
               ${null}, ${null}, ${delta > 0 ? tx`now()` : null}, ${status}, ${idempotencyKey}
             ) on conflict (idempotency_key) do nothing returning id
           `;
@@ -610,6 +614,7 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
         join matches m on m.id=ls.match_id where ls.id=${e.lineupSlotId}`;
     }
 
+    if (opts.mode==='enabled' && (evaluationsInserted || evaluationsUpdated)) await opts.onEvaluation?.(tx);
     const afterRows = await tx<{ balance: number }[]>`
       select coalesce(sum(points),0)::int as balance from public.score_events where season_id=${seasonId}::uuid and profile_id=${profileId}::uuid
     `;

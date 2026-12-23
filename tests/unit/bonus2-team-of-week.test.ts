@@ -37,6 +37,11 @@ describe('team of week (вариант C)', () => {
     expect(scoreFor(45,['x2'])).toMatchObject({ score:83.33, scoreBreakdown:{performance:70,minutes:10,matches:3.33} });
     expect(scoreFor(90,['x1','x2']).score).toBe(79.17);
     expect(scoreFor(120,['x2','x2','x2','x2']).score).toBe(100);
+    const ok={approvedWeeks:new Set(['2026-11-30'])};
+    const complete=rows.slice(0,13);
+    expect(computeTeamOfWeekFromRows(complete,audit,'2026-12-07T05:59:59Z',ok).weeks[0]?.status).toBe('insufficient_data');
+    expect(computeTeamOfWeekFromRows(complete,audit,'2026-12-07T06:00:00Z',ok).weeks[0]?.status).toBe('final');
+    expect(computeTeamOfWeekFromRows(rows,audit,payload.generatedAt,ok).weeks[0]?.status).toBe('insufficient_data');
     expect(payload.weeks).toHaveLength(1);
     const week = payload.weeks[0]!;
     // 11 candidates exist, but coverage is incomplete => must NOT be published as final

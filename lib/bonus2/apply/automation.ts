@@ -1,3 +1,4 @@
+import { CLUB_COMPETITIONS } from '../../data/club-phase';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { TransactionSql } from 'postgres';
@@ -9,7 +10,8 @@ import { SstatsClient } from '../client';
 import { resolveBonus2FeatureFlags } from '../performance/feature_flags';
 import { normalizeLineupPlayer } from '../performance/normalize';
 import { validateLineupPayload } from '../performance/runtime_validation';
-import { computeNextRecheck } from '../performance/retry_schedule';
+import { claimCheck, digest, finishCheck, meaningful, observe, versionStats } from './stability';
+import { renderRelease, assertRelease, timeLeft } from './release';
 import { applyBonus2Package, assertIsolatedTestDbMarker, assertLocalTestDatabase } from './accrual-apply';
 import { isBonus2UnifiedAccrualEnabled } from './service';
 import { evaluateSlot } from './evaluate-slot';
@@ -22,8 +24,27 @@ type Slot = Parameters<typeof evaluateSlot>[0] & {
   identity: string[]; key: string; flash: string; player: string; team: string; side: number; previous: string | null;
 };
 
+const leagueIds:Record<string,number>={UNL:5,...Object.fromEntries(CLUB_COMPETITIONS.map(c=>[c.leagueCode,c.sstatsLeagueId]))};
+
+// Прямая связь только по исходному идентификатору SStats и полному протоколу.
+// Для Football-Data принимается лишь отдельно проверенная межсистемная связь.
+async function linkDirect(tx:TransactionSql,boundary:string) {
+  await tx`insert into bonus2_match_links(match_id,provider,external_id,league_code,kickoff,home_name,away_name,game,evidence)
+    select m.id,m.provider,m.external_id,m.league_code,m.kickoff_utc,m.home_name,m.away_name,m.raw,'sstats:direct'
+    from matches m where m.provider='sstats' and m.status='FT' and m.kickoff_utc>=${boundary}
+      and m.raw->>'statusName'='Finished' and m.raw->>'id'=m.external_id
+      and m.raw#>>'{season,league,id}'=(${tx.json(leagueIds)}::jsonb->>m.league_code)
+      and m.raw->>'homeResult'=m.home_score::text and m.raw->>'awayResult'=m.away_score::text
+      and m.raw->>'flashId'<>'' and m.raw#>>'{homeTeam,id}'<>m.raw#>>'{awayTeam,id}'
+      and m.raw#>>'{homeTeam,flashId}'<>m.raw#>>'{awayTeam,flashId}'
+      and m.raw->>'date' is not null and (m.raw->>'date')::timestamptz=m.kickoff_utc
+      and exists(select from lineup_slots l where l.match_id=m.id)
+      and not exists(select from bonus2_match_links b where b.match_id=m.id)
+    on conflict do nothing`;
+}
+
 // Repeat under row locks after HTTP. Never infer the country/team from the player name.
-async function eligible(sql: Db | TransactionSql, boundary: string, id?: string) {
+async function eligible(sql: Db | TransactionSql, boundary: string, mode: "enabled"|"shadow", id?: string) {
   const rows = await sql<Slot[]>`
     select l.id as "lineupSlotId",l.profile_id as "profileId",l.season_id as "seasonId",
       l.match_id as "matchId",l.matchday_id as "matchdayId",l.card_instance_id as "cardInstanceId",
@@ -31,9 +52,20 @@ async function eligible(sql: Db | TransactionSql, boundary: string, id?: string)
       s.id as "snapshotId",s.points_multiplier::float as multiplier, ls.internal_player_key as key,
       array[ls.canonical_player_key,sa.provider_player_id,ls.provider_player_id,sa.provider_team_id,
         coalesce(ls.provider_team_id,''),ls.provider_birth_date::text] as identity,
-      m.raw->>'flashId' as flash,ls.provider_player_id as player,
+      b.game->>'flashId' as flash,ls.provider_player_id as player,
       t.team->>'flashId' as team,t.side,e.evaluation_hash as previous
     from lineup_slots l join matches m on m.id=l.match_id
+    join bonus2_match_links b on b.match_id=m.id and b.revoked_at is null and b.provider=m.provider
+      and b.game#>>'{season,league,id}'=(${sql.json(leagueIds)}::jsonb->>m.league_code)
+      and (m.provider<>'sstats' or m.raw->>'flashId' is null or
+        (m.raw->>'flashId'=b.game->>'flashId' and m.raw->>'id'=b.game->>'id'
+         and m.raw#>>'{homeTeam,id}'=b.game#>>'{homeTeam,id}' and m.raw#>>'{awayTeam,id}'=b.game#>>'{awayTeam,id}'
+         and m.raw#>>'{homeTeam,flashId}'=b.game#>>'{homeTeam,flashId}'
+         and m.raw#>>'{awayTeam,flashId}'=b.game#>>'{awayTeam,flashId}'
+         and m.raw#>>'{season,league,id}'=b.game#>>'{season,league,id}'))
+      and b.external_id=m.external_id and b.kickoff=m.kickoff_utc and b.league_code=m.league_code
+      and b.home_name=m.home_name and b.away_name=m.away_name
+      and (b.game->>'homeResult')::int=m.home_score and (b.game->>'awayResult')::int=m.away_score
     join matchdays d on d.id=l.matchday_id and d.season_id=l.season_id
     join matchday_matches mm on mm.match_id=m.id and mm.matchday_id=d.id and mm.in_scope
     join card_instances ci on ci.id=l.card_instance_id
@@ -45,27 +77,29 @@ async function eligible(sql: Db | TransactionSql, boundary: string, id?: string)
     join player_provider_identities sa on sa.internal_player_key=ls.internal_player_key
       and sa.provider='sstats_sa' and sa.status in ('confirmed','auto_confirmed')
       and sa.canonical_player_key=ls.canonical_player_key and sa.provider_birth_date=ls.provider_birth_date
-    join lateral (values (1,m.raw->'homeTeam'),(2,m.raw->'awayTeam')) t(side,team)
+    join lateral (values (1,b.game->'homeTeam'),(2,b.game->'awayTeam')) t(side,team)
       on t.team->>'id'=sa.provider_team_id and (ls.provider_team_id is null or ls.provider_team_id=t.team->>'flashId')
     join catchup_daily_snapshots s on s.season_id=l.season_id and s.profile_id=l.profile_id
-      and s.game_date=d.game_date and s.engine_mode='enabled'
+      and s.game_date=d.game_date and s.engine_mode=${mode}
     left join player_performance_evaluations e on e.lineup_slot_id=l.id and e.engine_mode='enabled'
-    where m.status='FT' and m.provider='sstats' and m.external_id=m.raw->>'id'
-      and m.raw->>'statusName' ilike 'finished' and m.kickoff_utc>=${boundary}::timestamptz
-      and m.raw->>'flashId'<>'' and t.team->>'flashId'<>''
-      and m.raw#>>'{homeTeam,id}' <> m.raw#>>'{awayTeam,id}'
-      and m.raw#>>'{homeTeam,flashId}' <> m.raw#>>'{awayTeam,flashId}'
+    where m.status='FT' and m.kickoff_utc<=now()
+      and b.game->>'statusName' ilike 'finished' and m.kickoff_utc>=${boundary}::timestamptz
+      and b.game->>'flashId'<>'' and t.team->>'flashId'<>''
+      and b.game#>>'{homeTeam,id}' <> b.game#>>'{awayTeam,id}'
+      and b.game#>>'{homeTeam,flashId}' <> b.game#>>'{awayTeam,flashId}'
       and not exists (select from matches duplicate where duplicate.id<>m.id
-        and duplicate.provider='sstats' and duplicate.raw->>'flashId'=m.raw->>'flashId')
+        and duplicate.provider='sstats' and duplicate.raw->>'flashId'=b.game->>'flashId')
       and not exists (select from player_provider_identities other
         where other.status in ('confirmed','auto_confirmed')
           and ((other.provider=ls.provider and other.provider_player_id=ls.provider_player_id)
             or (other.provider=sa.provider and other.provider_player_id=sa.provider_player_id))
           and other.canonical_player_key is distinct from ls.canonical_player_key)
+      ${id ? sql`` : sql`and not exists(select from bonus2_checks bc where bc.slot_id=l.id
+        and bc.mode=${mode} and (bc.next_at is null or bc.next_at>now()))`}
       and not exists(select from lineup_card_results r where r.lineup_slot_id=l.id and r.method='manual')
       and (e.id is null or (e.status='resolved' and e.provider_player_id=ls.provider_player_id
-        and e.provider_match_id=m.raw->>'flashId' and (e.next_recheck_at<=now() or (e.next_recheck_at is null and e.recheck_attempt=0))))
-      ${id ? sql`and l.id=${id} for update of l for share of m,ls,sa,c,ci,s,mm` : sql`order by m.kickoff_utc,l.id`}`;
+        and e.provider_match_id=b.game->>'flashId' ))
+      ${id ? sql`and l.id=${id} for update of l for share of m,ls,sa,c,ci,s,mm,b` : sql`order by m.kickoff_utc,l.id`}`;
   return rows.filter(row => {
     const expected = approved.get(row.key);
     return expected && expected.length === row.identity.length && expected.every((v,i) => row.identity[i] === v);
@@ -73,6 +107,7 @@ async function eligible(sql: Db | TransactionSql, boundary: string, id?: string)
 }
 
 function statsFor(slot: Slot, payload: any) {
+  if (payload?.data?.isPartial===true || payload?.data?.isComplete===false) return;
   if (payload?.status!=='OK' || payload.data?.partial===true || payload.data?.complete===false) return;
   const sides = payload.data?.lineups;
   if (!Array.isArray(sides) || sides.length!==2 || ![1,2].every(n=>sides.some(s=>s?.side===n))) return;
@@ -95,7 +130,7 @@ function statsFor(slot: Slot, payload: any) {
   return normalizeLineupPlayer(raw,{provider:'sstats_ls',providerMatchId:slot.flash,teamId:slot.team});
 }
 
-async function achievements(sql: Db, profile: string, season: string, boundary: string) {
+async function achievements(sql: TransactionSql, profile: string, season: string, boundary: string) {
   if (!serverEnv().achievementsEnabled) return;
 
   const rows = await sql<(B6ConfirmedSlotEvent & {ready:boolean})[]>`
@@ -107,78 +142,71 @@ async function achievements(sql: Db, profile: string, season: string, boundary: 
     left join player_performance_evaluations e on e.lineup_slot_id=l.id and e.match_id=m.id and e.engine_mode='enabled'
     where l.profile_id=${profile} and l.season_id=${season} and m.kickoff_utc>=${boundary}::timestamptz
       and (m.status='FT' or (m.kickoff_utc<=now() and m.status in ('NS','LIVE','HT'))) order by m.kickoff_utc,l.id`;
-  await recordB6PerformanceAchievementsSafe({profileId:profile,seasonId:season,sql,
+  await recordB6PerformanceAchievementsSafe({profileId:profile,seasonId:season,transaction:sql,
     events:rows.filter(r=>r.ready),activationBoundaryIso:boundary,pendingEarlierMatchBlocksHotHand:rows.some(r=>!r.ready)});
-}
-
-// Claim before HTTP, so a crash or concurrent worker cannot restart the schedule.
-async function claimCheck(sql: Db, id: string) {
-  return sql.begin(async tx=>{
-    await tx`insert into sstats_slot_checks(slot_id) values(${id}) on conflict do nothing`;
-    const [row]=await tx`select first_at,attempts from sstats_slot_checks
-      where slot_id=${id} and next_at<=now() for update`;
-    if (!row) return;
-    const next=computeNextRecheck(row.first_at,row.attempts);
-    await tx`update sstats_slot_checks set attempts=attempts+1,
-      next_at=${next.nextRecheckAt},reason='incomplete' where slot_id=${id}`;
-    return row.attempts+1;
-  });
 }
 
 export async function runFinishedCardBonuses() {
   const flags=resolveBonus2FeatureFlags();
-  if (flags.mode!=='enabled' || !flags.allowBackgroundJobs || !flags.allowApiRequests ||
-      !flags.allowEngineWrites || !flags.allowAccrualIntegration || !isBonus2UnifiedAccrualEnabled()) return [];
+  const mode=flags.mode;
+  if (!timeLeft()) return [];
+  if (mode==='disabled' || !flags.allowBackgroundJobs || !flags.allowApiRequests ||
+      !flags.allowEngineWrites || (mode==='enabled' && (!flags.allowAccrualIntegration || !isBonus2UnifiedAccrualEnabled()))) return [];
   const databaseUrl=serverEnv().databaseUrl ?? '';
-  const {dbName}=assertLocalTestDatabase(databaseUrl);
+  const release=renderRelease(databaseUrl);
+  const dbName=release?'release':assertLocalTestDatabase(databaseUrl).dbName;
   const boundary=process.env.BONUS2_ACTIVATION_AT ?? '';
   if (!Number.isFinite(Date.parse(boundary))) throw new Error('Missing activation boundary');
   const sql=db();
-  await assertIsolatedTestDbMarker(sql);
+  if (release) await assertRelease(sql,mode,boundary);
+  else await assertIsolatedTestDbMarker(sql);
   const baseUrl=process.env.BONUS2_LOCAL_MOCK;
   if (baseUrl && !/^http:\/\/127\.0\.0\.1:\d+$/.test(baseUrl)) throw new Error('Invalid local mock');
   if (!baseUrl && process.env.SSTATS_ENABLED!=='true') return [];
   const client=new SstatsClient({baseUrl,usePersonalKey:!baseUrl,cacheDir:join(tmpdir(),'fr-b96',dbName)});
   const errors:string[]=[];
   const requests=new Map<string,Promise<unknown>>();
-  const profiles=new Map<string,Set<string>>();
-  const slots=await eligible(sql,boundary);
+  await sql.begin(async tx=>{
+    if (release) await assertRelease(tx,mode,boundary);
+    await linkDirect(tx,boundary);
+  });
+  const slots=await eligible(sql,boundary,mode);
   const counts=new Map<string,number>();
   for (const s of slots) counts.set(s.lineupSlotId,(counts.get(s.lineupSlotId)??0)+1);
   const seen=new Set<string>();
   for (const slot of slots) {
+    if (!timeLeft()) break;
     const id=slot.lineupSlotId;
     if (seen.has(id)) continue;
     seen.add(id);
     if (counts.get(id)!==1) { errors.push('snapshot:'+id); continue; }
     try {
-      const attempt=await claimCheck(sql,id);
-      if (!attempt) continue;
+      const {identity,key,flash,player,team,side,previous,...input}=slot;
+      const check=await claimCheck(sql,id,mode,digest([identity,key,flash,player,team,side,input]));
+      if (!check) continue;
+      if (release && !requests.has(slot.flash)) await assertRelease(sql,mode,boundary);
       if (!requests.has(slot.flash)) requests.set(slot.flash,
-        client.getJson('/Ls/GameLineups',{id:slot.flash},{cacheTtlMs:300000}).then(r=>r.data));
+        client.getJson('/Ls/GameLineups',{id:slot.flash},{force:true}).then(r=>r.fromCache?null:r.data));
       const payload=await requests.get(slot.flash);
       const stats=statsFor(slot,payload);
       if (!stats) { errors.push('stats:'+id); continue; }
-      const {identity,key,flash,player,team,side,previous,...input}=slot;
+      const hash=meaningful(stats,input.positionGroup);
+      if (!hash) { errors.push('stats:'+id); continue; }
       const pkg=evaluateSlot(input,stats);
       const ev=pkg.performanceEvaluations[0]!;
       if (!ev.finalizableNow || ev.status!=='resolved' || !ev.participated) { errors.push('pending:'+id); continue; }
-      // FT does not certify player statistics. Only isolated replay fixtures
-      // can simulate finality until a real provider guarantee is verified.
-      if (!baseUrl || (payload as {fixtureFinal?:boolean})?.fixtureFinal!==true) {
-        await sql`update sstats_slot_checks set next_at=null,reason='unverified_finality'
-          where slot_id=${id} and attempts=${attempt}`;
-        errors.push('review:'+id);
+      if (!await observe(sql,check,hash,stats,ev.provenMultiplier)) continue;
+      if (mode==='shadow') {
+        await sql.begin(async tx=>{ await finishCheck(tx,check); });
         continue;
       }
-      const result=await applyBonus2Package(sql,pkg,{databaseUrl,mode:'enabled',beforeApply:async tx=>{
-        const claimed=await tx`delete from sstats_slot_checks where slot_id=${id}
-          and attempts=${attempt} returning slot_id`;
-        if (!claimed.length) throw new Error('Check expired');
-        const current=await eligible(tx,boundary,id);
+      const result=await applyBonus2Package(sql,pkg,{databaseUrl,mode,releaseBoundary:boundary,beforeApply:async tx=>{
+        await finishCheck(tx,check);
+        const current=await eligible(tx,boundary,mode,id);
         if (current.length!==1 || JSON.stringify(current[0])!==JSON.stringify(slot) || !isBonus2UnifiedAccrualEnabled())
           throw new Error('Slot changed');
-      },onFirstAward:async tx=>{
+        ev.snapshotId=await versionStats(tx,check,stats);
+      },onEvaluation:tx=>achievements(tx,slot.profileId,slot.seasonId,boundary),onFirstAward:async tx=>{
         if (!serverEnv().achievementsEnabled) return;
         const scope={profileId:slot.profileId,seasonId:slot.seasonId};
         await recordAchievementProgressInTransaction(tx,{...scope,metric:'lineup_bonuses_received',value:1});
@@ -188,23 +216,7 @@ export async function runFinishedCardBonuses() {
         if (!missing) await recordAchievementProgressInTransaction(tx,{...scope,metric:'max_lineup_bonus_received',value:1});
       }});
       if (result.warnings.length) errors.push('review:'+id);
-      const pair=slot.profileId+':'+slot.seasonId;
-      if (!profiles.has(pair)) profiles.set(pair,new Set());
-      profiles.get(pair)!.add(id);
     } catch { errors.push('apply:'+id); }
-  }
-  for (const [pair,ids] of profiles) {
-    const profile=pair.split(':')[0]!;
-    const season=pair.split(':')[1]!;
-    await achievements(sql,profile,season,boundary);
-    const evaluations=await sql`select id, first_evaluated_at,recheck_attempt from player_performance_evaluations
-      where profile_id=${profile} and season_id=${season} and engine_mode='enabled' and provider='sstats_ls' and lineup_slot_id in ${sql([...ids])}
-      and (next_recheck_at<=now() or (next_recheck_at is null and recheck_attempt=0))`;
-    for (const e of evaluations) {
-      const next=computeNextRecheck(e.first_evaluated_at,e.recheck_attempt);
-      await sql`update player_performance_evaluations set next_recheck_at=${next.nextRecheckAt},
-        recheck_attempt=recheck_attempt+1 where id=${e.id} and recheck_attempt=${e.recheck_attempt}`;
-    }
   }
   return errors;
 }

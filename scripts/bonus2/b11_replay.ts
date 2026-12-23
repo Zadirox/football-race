@@ -1,4 +1,5 @@
-/** Only local HTTP playback of the B11 capture. No live fallback. */
+/** Only local HTTP playback of the архивного протокола B11. No live fallback. */
+import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { readFileSync,readdirSync,rmSync } from 'node:fs';
@@ -8,18 +9,19 @@ import { randomUUID } from 'node:crypto';
 import assert from 'node:assert/strict';
 import postgres from 'postgres';
 import { coordinated } from '../../lib/bonus2/sstatsCoordinator';
+import { loadBonusAnalytics } from '../../lib/repo/bonus2-analytics';
 import { db,closeDb } from '../../lib/db';
 import { advanceMatchdays } from '../../lib/repo/sync';
 import { getMyLineup } from '../../lib/repo/lineups';
 import { listCardBonusReportsForProfile } from '../../lib/repo/card-bonus-reports';
 
-const dir=join(tmpdir(),'fr-b11-verified');
+const dir=join(process.cwd(),'../audit_bonus_2_0/data/bonus2/cache');
 function capture(fragment:string) {
   const file=readdirSync(dir).find(f=>f.includes(fragment));
   assert(file);
   return JSON.parse(readFileSync(join(dir,file),'utf8')).data;
 }
-const game=capture('Games_1550218').data.game;
+const game=capture('Games_list_LeagueId=135_').data.find((g:{id:number})=>g.id===1550218);
 const protocol=capture('GameLineups_id=6JLye6uf');
 const roster=[
   ['mile-svilar','GK','GK',1.5,94],
@@ -33,18 +35,18 @@ async function main() {
   const host='postgresql://postgres@127.0.0.1:55491/';
   const name='footballrace_regression_b11_'+randomUUID().replaceAll('-','');
   const admin=postgres(host+'postgres');
-  let fixtureFinal=false,corrupt=true,requests=0;
+  let corrupt=true,requests=0;
   const server=createServer((req,res)=>{
     assert.equal(req.url,'/Ls/GameLineups?id=6JLye6uf');
     assert(!req.headers.apikey);
     requests++;
     const payload=structuredClone(protocol);
-    payload.fixtureFinal=fixtureFinal;
+
     if (corrupt) for (const team of payload.data.lineups) for(const player of team.players)
       if (player.statistics) player.statistics.tacklesWon=true;
     res.end(JSON.stringify(payload));
   });
-  await admin.unsafe('create database '+name+' template footballrace_identity_b941');
+  await admin.unsafe('create database '+name+' template footballrace_regression_b91');
   try {
     server.listen(0,'127.0.0.1');
     await once(server,'listening');
@@ -59,6 +61,13 @@ async function main() {
     const profiles=[randomUUID(),randomUUID()];
     assert.equal((await sql`select current_database() as name`)[0]?.name,name);
     await sql.unsafe(readFileSync('supabase/migrations/20261224_sstats_limits.sql','utf8'));
+    await sql.unsafe(readFileSync('supabase/migrations/20261225_bonus2_release.sql','utf8'));
+    await sql`insert into bonus2_engine_settings(key,value) values ('bonus2_isolated_test_contour','{"marker":"b7_isolated_test_only"}') on conflict do nothing`;
+    const registry=execFileSync('python',['-B','scripts/bonus2/b13_registry.py','--commit'],{encoding:'utf8',maxBuffer:4000000});
+    const session=await sql.reserve();
+    try { await session.unsafe(registry); await session.unsafe(registry); }
+    finally { await session.unsafe('rollback'); session.release(); }
+    assert.equal((await sql`select count(*)::int as n from player_provider_identities`)[0]?.n,1292);
     await sql`insert into seasons(id,slug,title,starts_on,ends_on,board_seed,route_version,status)
       values(${season},'proof11','Proof','2026-12-01','2026-12-31',1,'large-season-v1','active')`;
     await sql`insert into matchdays(id,season_id,game_date,opens_at,closes_at,status,resolved_at)
@@ -90,30 +99,20 @@ async function main() {
         values(${slots[i]!},${season},${day},${match},${profile},${instance},${slot})`;
     }
     const tick=async()=> (await advanceMatchdays()).errors.sort();
-    assert.deepEqual(await tick(),slots.map(id=>'stats:'+id).sort());
-    assert.equal((await sql`select id from player_performance_evaluations where match_id=${match}`).length,0);
-    await sql`update sstats_flights set expires=0`;
-    rmSync(join(tmpdir(),'fr-b96',name),{recursive:true,force:true});
-    corrupt=false;
     assert.deepEqual(await tick(),[]);
-    assert.equal(requests,1);
-    await sql`update sstats_slot_checks set next_at=now()`;
-    const pending=slots.map((id,i)=>(i===4?'stats:':'review:')+id).sort();
-    assert.deepEqual(await tick(),pending);
-    assert.equal((await sql`select id from player_performance_evaluations where match_id=${match}`).length,0);
-    assert.equal((await sql`select * from sstats_slot_checks where next_at is null and reason='unverified_finality'`).length,4);
-    // Simulate an independently certified fixture in this disposable clone.
-    fixtureFinal=true;
-    await sql`update sstats_flights set expires=0`;
-    rmSync(join(tmpdir(),'fr-b96',name),{recursive:true,force:true});
-    await sql`update sstats_slot_checks set next_at=now()`;
-    for(let i=0;i<5;i++){
+    assert.equal(requests,0);
+    const due=async()=>sql`update bonus2_checks set next_at=now() where next_at is not null and phase<>'late'`;
+    await due();
+    assert.deepEqual(await tick(),slots.map(id=>'stats:'+id).sort());
+    corrupt=false;
+    for(let i=0;i<6;i++) {
+      await due();
       assert.deepEqual(await tick(),['stats:'+slots[4]]);
-      await sql`update sstats_slot_checks set next_at=now() where next_at is not null`;
+      if (!i) assert.equal((await sql`select * from player_performance_evaluations`).length,0);
     }
     assert.deepEqual(await tick(),[]);
-    assert.equal((await sql`select * from sstats_slot_checks where next_at is null and attempts=7`).length,1);
-    assert.equal(requests,3);
+    assert.equal(requests,7);
+    assert.equal((await sql`select * from bonus2_checks where next_at is null and attempt=7`).length,1);
     for(const [i,[slug,role,slot,multiplier,total]] of roster.entries()){
       const profile=profiles[i<3?0:1]!;
       const row=(await getMyLineup(match,profile,season,sql)).find(r=>r.slot===slot);
@@ -149,7 +148,10 @@ async function main() {
     await sql`update sstats_budget set daily_starts[1]=0`;
     assert.equal((await reserve('c')).status,200);
     assert.equal(sends,2);
-    console.log('B12 quota and replay verified',grants.length);
+    const analytics=await loadBonusAnalytics(profiles[0],season);
+    assert.equal(analytics.teamOfWeek.weeks[0]?.totalConfirmedCandidates,4);
+    assert.equal(analytics.teamOfWeek.weeks[0]?.coverageStatus,'incomplete');
+    console.log('B13 quota, analytics and replay verified',grants.length);
   } finally {
     server.close();
     await closeDb();

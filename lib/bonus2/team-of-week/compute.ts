@@ -127,7 +127,7 @@ function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
 
-export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: AuditMatch[], nowIso = new Date().toISOString(), opts?: { demo?: boolean }): TeamOfWeekPayload {
+export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: AuditMatch[], nowIso = new Date().toISOString(), opts?: { demo?: boolean; approvedWeeks?: ReadonlySet<string> }): TeamOfWeekPayload {
   const auditByFlash = new Map<string, AuditMatch>();
   for (const m of auditMatches) {
     if (m.flashId) auditByFlash.set(m.flashId, m);
@@ -219,8 +219,10 @@ export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: Audit
     const completeByCandidates = slots.every((s) => s.player !== null);
     const totalConfirmedCandidates = candidates.length;
     // Coverage completeness is separate from "11 candidates exist".
-    const coverageStatus = (opts?.demo ? 'confirmed_complete' : 'incomplete') as TeamOfWeekWeek['coverageStatus'];
-    const coverageNote = opts?.demo
+    const approved=opts?.approvedWeeks?.has(weekKey)===true && bucket.unresolvedRows===0
+      && Date.parse(nowIso)>=Date.parse(bucket.meta.weekEnd+'T00:00:00Z')+30*3600000;
+    const coverageStatus = (opts?.demo || approved ? 'confirmed_complete' : 'incomplete') as TeamOfWeekWeek['coverageStatus'];
+    const coverageNote = approved ? "Полнота недели проверена, публикация подтверждена." : opts?.demo
       ? `Демо-режим локального стенда B8.3.1: состав собран из подтверждённых демонстрационных данных для визуальной проверки.`
       : `Покрытие данных неполное. Наличие 11 кандидатов не считается доказательством полноты. Полная 11-ка публикуется только при подтверждённом полном покрытии.`;
     const publishable = completeByCandidates && coverageStatus === 'confirmed_complete';

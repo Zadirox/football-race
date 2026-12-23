@@ -1,3 +1,5 @@
+## B13 • [Порядок выпуска](B13_RELEASE.md) • GitHub Actions → Render → Supabase. B12 Vercel отменён. Без разрешения не запускать внешний API, публикацию или запись в production.
+
 ## B13 • ТЗ чата и прогресс в docs/WORKING_STATE.md. Render, Supabase, GitHub. B12-инструкция Vercel отменена.
 
 ## B12 • ТЗ и прогресс в docs/WORKING_STATE.md, выпуск в docs/bonus-2.0/B12_RELEASE.md

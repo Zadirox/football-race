@@ -336,6 +336,15 @@ export async function grantPackToProfile(actorId: string, input: PackGrantInput)
 }
 
 /** Ручной бонус состава (любая позиция) с идемпотентной записью результата и score_events. */
+// Только явно переданный администратору слот без оценки Bonus 2.0.
+// Вызывается после блокировки lineup_slots. Повторный запуск движка этот слот не заберёт.
+async function reservedForEngine(tx: TransactionSql, slotId: string) {
+  if (!isBonus2UnifiedAccrualEnabled()) return false;
+  const [exception]=await tx`select 1 from bonus2_checks where slot_id=${slotId} and mode='enabled'
+    and phase='review' and next_at is null and claim is null and reason='manual_release'`;
+  return !exception;
+}
+
 export async function awardManualLineupBonus(
   actorId: string,
   input: LineupBonusManualInput,
@@ -376,9 +385,9 @@ export async function awardManualLineupBonus(
     if (!slot) throw new AppError('NOT_FOUND', 'Слот состава не найден');
 
     // B7.6: mutual exclusion of old/new accrual paths for one event.
-    // When unified bonus2 accrual is enabled, legacy manual lineup_bonus path is blocked.
+    // Ручное решение допускается только после явного снятия слота с автоматики.
     // When disabled (default), legacy path remains unchanged.
-    const bonus2Enabled = isBonus2UnifiedAccrualEnabled();
+    const bonus2Enabled = await reservedForEngine(tx,slot.id);
     const [b7Eval] = await (tx as any)`
       select id from public.player_performance_evaluations
       where lineup_slot_id = ${slot.id}::uuid and match_id = ${slot.match_id}::uuid and engine_mode = 'enabled'
@@ -550,7 +559,7 @@ export async function reviewManualLineupBonus(
     if (!slot) throw new AppError('NOT_FOUND', 'Слот состава не найден');
     const [existingEvaluation] = await tx`select id from player_performance_evaluations
       where lineup_slot_id=${slot.id} and engine_mode='enabled' limit 1`;
-    assertAccrualPathAllowed({ requested:'legacy_lineup_bonus', bonus2Enabled:isBonus2UnifiedAccrualEnabled(),
+    assertAccrualPathAllowed({ requested:'legacy_lineup_bonus', bonus2Enabled:await reservedForEngine(tx,slot.id),
       eventHasBonus2Applied:!!existingEvaluation });
     if (slot.match_status !== 'FT') {
       throw new AppError('CONFLICT', 'Подтвердить проверку можно только для завершённого матча (FT).');
@@ -659,7 +668,7 @@ export async function submitManualLineupBonusBatch(
       const slot = byId.get(slotId);
       if (!slot) throw new AppError('NOT_FOUND', 'Слот состава не найден');
       // B7.6: mutual exclusion - legacy batch lineup_bonus blocked when unified bonus2 accrual is enabled.
-      const bonus2Enabled = isBonus2UnifiedAccrualEnabled();
+      const bonus2Enabled = await reservedForEngine(tx,slot.id);
       const [b7Eval] = await (tx as any)`
         select id from public.player_performance_evaluations
         where lineup_slot_id = ${slot.id}::uuid and match_id = ${slot.match_id}::uuid and engine_mode = 'enabled'

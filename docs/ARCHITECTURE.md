@@ -1,3 +1,6 @@
+## B13 • Competitive Balance 2.0
+Отдельная задача Actions вызывает POST /api/cron/bonus2 на Render. В PostgreSQL хранятся аренда, допуски, версии статистики, сроки и снимки. Синхронизация матчей не зависит от задачи. См. [B13](bonus-2.0/B13_RELEASE.md).
+
 ## Bonus 2.0 • B9.6
 После advanceMatchdays запускается изолированная [обработка FT](../lib/bonus2/apply/automation.ts) через SstatsClient, v3 и Unified. Вход выключен по умолчанию. [Условия запуска и остановки](bonus-2.0/B9_6_AUTOMATION.md).
 

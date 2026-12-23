@@ -96,7 +96,8 @@ async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?:
     const evalRows = await sql<Array<{ profile_id: string; status: string; proven_multiplier: number | string | null }>>`
       select profile_id, status, proven_multiplier
       from player_performance_evaluations
-      where season_id = ${snapshot.season.id}::uuid
+      where season_id = ${snapshot.season.id}::uuid and engine_mode='enabled'
+        and finalizable_now and finalized_at is not null and status='resolved'
     `;
     const byProfile = new Map<string, ManagerSlotInput[]>();
     for (const row of evalRows) {
@@ -148,18 +149,19 @@ async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?:
   }));
   try {
     const sql = db();
-    const catalogRows = await sql<Array<{ canonical: string }>>`
-      select distinct coalesce(nullif(c.player_id::text, ''), nullif(c.id::text, '')) as canonical
-      from cards c
-      where coalesce(nullif(c.player_id::text, ''), nullif(c.id::text, '')) is not null
+    const catalogRows = await sql<Array<{id:string; canonical:string; key:string}>>`
+      select c.id,coalesce(c.player_id::text,c.id::text) as canonical,
+        (case cs.kind when 'club' then 'club:'||cl.slug else 'nation:'||nt.slug end)||':'||c.player_slug as key
+      from cards c join card_sets cs on cs.id=c.set_id
+      left join clubs cl on cl.id=c.club_id left join national_teams nt on nt.id=c.national_team_id
     `;
-    const catalog = catalogRows.map((r) => ({ canonicalPlayerKey: String(r.canonical) }));
-    const ownedRows = await sql<Array<{ owner_id: string; canonical: string | null }>>`
-      select ci.owner_id, coalesce(nullif(c.player_id::text, ''), nullif(c.id::text, '')) as canonical
-      from card_instances ci
-      join cards c on c.id = ci.card_id
-      where ci.season_id = ${snapshot.season.id}::uuid
+    const registry:Record<string,string[]>=(await import('@/lib/bonus2/apply/approved-identities.json')).default;
+    const canonicalById=new Map(catalogRows.map(r=>[r.id,registry[r.key]?.[0]??r.canonical]));
+    const catalog = Array.from(new Set(canonicalById.values()), canonicalPlayerKey=>({canonicalPlayerKey}));
+    const owned = await sql<Array<{owner_id:string; card_id:string}>>`
+      select owner_id,card_id from card_instances where season_id=${snapshot.season.id}::uuid
     `;
+    const ownedRows=owned.map(r=>({owner_id:r.owner_id,canonical:canonicalById.get(r.card_id)??null}));
     const ownedByProfile = new Map<string, Array<{ canonicalPlayerKey: string | null; owned: boolean }>>();
     for (const row of ownedRows) {
       const arr = ownedByProfile.get(row.owner_id) ?? [];

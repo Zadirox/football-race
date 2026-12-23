@@ -25,5 +25,28 @@ export async function loadBonusAnalytics(profileId?: string, seasonId?: string) 
     where e.season_id=${seasonId} and e.profile_id=${profileId} and e.engine_mode='enabled'
       and e.provider_player_id is not null order by m.kickoff_utc, m.id`;
   const matches = rows.map(r => ({ flashId:r.matchKey, home:r.home, away:r.away, dateUtc:r.dateUtc, statusName:'finished' }));
-  return { fixture: buildIntelligence(rows, matches, true), teamOfWeek: { ...computeTeamOfWeekFromRows(rows, matches), sourceLabel: 'Оценки состава. Полнота недели не подтверждена.' } };
+  // Личная история и сезонная выборка не смешиваются. Одно выступление
+  // футболиста учитывается один раз независимо от числа владельцев карты.
+  const seasonRows = !seasonId ? [] : await db()<(Row & {approved:string|null})[]>`
+    select distinct on (m.id,e.provider_player_id) m.id::text as "matchKey",
+      m.home_name as home,m.away_name as away,extract(epoch from m.kickoff_utc)::int as "dateUtc",
+      c.player_name as "playerName",coalesce(c.club_name,c.nationality) as "teamName",
+      e.position_group as position,e.provider_player_id as "providerPlayerId",
+      e.participated as played,(e.source_stats->>'minutesPlayed')::float as "minutesPlayed",
+      e.status,e.max_proven_level as "maxProvenLevel",e.finalizable_now as "finalizableNow",
+      pub.week_start::text as approved
+    from player_performance_evaluations e join matches m on m.id=e.match_id
+    join matchday_matches mm on mm.match_id=m.id and mm.matchday_id=e.matchday_id and mm.in_scope
+    join card_instances ci on ci.id=e.card_instance_id join cards c on c.id=ci.card_id
+    join bonus2_week_review w on w.season_id=e.season_id and w.week_start=date_trunc('week',m.kickoff_utc at time zone 'Europe/Moscow')::date
+    left join bonus2_week_publications pub on w.covered and pub.season_id=w.season_id
+      and pub.week_start=w.week_start and pub.approved_version=w.version and pub.approved_at<=now()
+    where e.season_id=${seasonId} and e.engine_mode='enabled' and e.finalized_at is not null
+      and e.status='resolved' and e.provider_player_id is not null
+    order by m.id,e.provider_player_id,c.id,e.id`;
+  const approvedWeeks=new Set(seasonRows.flatMap(r=>r.approved?[r.approved]:[]));
+  const weekMatches=seasonRows.map(r=>({flashId:r.matchKey,home:r.home,away:r.away,dateUtc:r.dateUtc,statusName:'finished'}));
+  const week=computeTeamOfWeekFromRows(seasonRows,weekMatches,new Date().toISOString(),{approvedWeeks});
+  return {fixture:buildIntelligence(rows,matches,true),teamOfWeek:{...week,
+    sourceLabel:'Оценки сезона. Публикация после проверки полноты недели.'}};
 }

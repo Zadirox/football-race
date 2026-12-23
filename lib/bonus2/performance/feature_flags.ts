@@ -22,16 +22,17 @@ function parseMode(v: string | undefined): Bonus2EngineMode {
 }
 
 /**
- * Safe by default. Production enable is intentionally blocked unless an explicit
- * external owner-approved gate is passed in code/config by a future change.
+ * По умолчанию выключено. Дополнительно проверяем выпуск в БД внутри транзакции.
  */
 export function resolveBonus2FeatureFlags(env: Record<string, string | undefined> = process.env): Bonus2FeatureFlags {
   const mode = parseMode(env.BONUS2_ENGINE_MODE);
   const prod = env.NODE_ENV === 'production' || env.VERCEL_ENV === 'production';
   const ownerGate = env.BONUS2_PROD_ENABLE_APPROVED === 'OWNER_APPROVED_B3_1';
 
-  if (mode === 'enabled' && (!ownerGate || prod)) {
-    // Enabled is blocked for production and also blocked without explicit owner gate.
+  const release = env.RENDER==='true' && !!env.RENDER_SERVICE_ID &&
+    env.BONUS2_RENDER_SERVICE===env.RENDER_SERVICE_ID && !env.BONUS2_LOCAL_MOCK &&
+    env.BONUS2_PROD_ENABLE_APPROVED==='OWNER_APPROVED_B13';
+  if (mode === 'enabled' && (prod ? !release : !ownerGate)) {
     return { ...DEFAULTS, mode: 'disabled' };
   }
 

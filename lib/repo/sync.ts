@@ -2004,6 +2004,12 @@ export async function advanceMatchdays(now = new Date()): Promise<AdvanceReport>
   const nowMs = now.getTime();
   const report: AdvanceReport = { ok: true, checked: 0, changed: 0, resolved: 0, errors: [] };
 
+  if (process.env.RENDER!=='true' && process.env.NODE_ENV!=='production' && process.env.BONUS2_ALLOW_BACKGROUND_JOBS === 'true') {
+    try {
+      const { runDailyBonus } = await import('../bonus2/apply/daily');
+      await runDailyBonus('open');
+    } catch { report.errors.push('bonus2: не удалось сохранить снимки дня'); }
+  }
   const days = await sql<DayRow[]>`
     select
       id,
@@ -2130,7 +2136,11 @@ export async function advanceMatchdays(now = new Date()): Promise<AdvanceReport>
     }
   }
 
-  if (process.env.BONUS2_ALLOW_BACKGROUND_JOBS === 'true') {
+  if (process.env.RENDER!=='true' && process.env.NODE_ENV!=='production' && process.env.BONUS2_ALLOW_BACKGROUND_JOBS === 'true') {
+    try {
+      const { runDailyBonus } = await import('../bonus2/apply/daily');
+      await runDailyBonus('settle');
+    } catch { report.errors.push('bonus2: компенсации не завершены'); }
     try {
       const { runFinishedCardBonuses } = await import('../bonus2/apply/automation');
       report.errors.push(...await runFinishedCardBonuses());

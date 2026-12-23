@@ -1,3 +1,4 @@
+import type { TransactionSql } from 'postgres';
 import { db } from '@/lib/db';
 
 type DbClient = ReturnType<typeof db>;
@@ -165,6 +166,7 @@ export async function recordB6PerformanceAchievementsSafe(input: {
   activationBoundaryIso?: string | null;
   pendingEarlierMatchBlocksHotHand?: boolean;
   sql?: DbClient;
+  transaction?: TransactionSql;
 }): Promise<RecordB6Result> {
   if (!hasDatabase() || !serverEnv().achievementsEnabled) return { recorded: false, reason: 'disabled_or_no_db', grantedCount: 0 };
   // Separate activation gate: no real rewards before explicit production permission.
@@ -182,7 +184,7 @@ export async function recordB6PerformanceAchievementsSafe(input: {
   if (filtered.length === 0) return { recorded: false, reason: 'no_confirmed_events_after_boundary', grantedCount: 0 };
 
   const progress = computeB6PerformanceProgress(filtered, { pendingEarlierMatchBlocksHotHand: input.pendingEarlierMatchBlocksHotHand });
-  const sql = input.sql ?? db();
+
   const seasonId = input.seasonId ?? null;
 
   const metrics: Array<{ metric: string; value: number }> = [
@@ -194,7 +196,7 @@ export async function recordB6PerformanceAchievementsSafe(input: {
   ];
 
   // One bounded write set. Do not reconcile unrelated pre-activation rewards.
-  const grantedCount = await sql.begin(async tx => {
+  const record = async (tx:TransactionSql) => {
     let count = 0;
     for (const { metric, value } of metrics) {
       const grants = await recordAchievementProgressInTransaction(tx, {
@@ -203,6 +205,7 @@ export async function recordB6PerformanceAchievementsSafe(input: {
       count += grants.length;
     }
     return count;
-  });
+  };
+  const grantedCount = input.transaction ? await record(input.transaction) : await (input.sql??db()).begin(record);
   return { recorded: true, progress, grantedCount };
 }

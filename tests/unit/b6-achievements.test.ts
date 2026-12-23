@@ -139,6 +139,8 @@ describe('normalizeB6Events', () => {
       slot({ sourceEventKey: 'a', multiplier: 2 }),
       slot({ sourceEventKey: '', multiplier: 2 }),
       slot({ sourceEventKey: 'b', multiplier: Number.NaN }),
+      slot({ sourceEventKey: 'compensation', multiplier: 1.75 }),
+      slot({ sourceEventKey: 'bad-date', matchAt: 'invalid' }),
     ] as any);
     expect(out).toHaveLength(1);
     expect(out[0]!.sourceEventKey).toBe('a');

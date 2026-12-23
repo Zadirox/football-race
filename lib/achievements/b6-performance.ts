@@ -38,7 +38,7 @@ export type B6PerformanceProgress = {
 };
 
 function isFiniteMultiplier(v: number): boolean {
-  return Number.isFinite(v) && v >= 0;
+  return v === 0 || v === 1 || v === 1.5 || v === 2;
 }
 
 /** Only confirmed final slot events. Caller must pass already-confirmed rows. */
@@ -47,7 +47,7 @@ export function normalizeB6Events(events: B6ConfirmedSlotEvent[]): B6ConfirmedSl
   for (const e of events) {
     if (!e.profileId || !e.matchId || !e.slotId || !e.sourceEventKey) continue;
     if (!isFiniteMultiplier(e.multiplier)) continue;
-    if (!e.matchAt || !e.finalizedAt) continue;
+    if (!Number.isFinite(Date.parse(e.matchAt)) || !Number.isFinite(Date.parse(e.finalizedAt))) continue;
     // dedupe by source event key (idempotent / adjustment-safe)
     if (!byKey.has(e.sourceEventKey)) byKey.set(e.sourceEventKey, e);
   }
@@ -172,11 +172,12 @@ export async function recordB6PerformanceAchievementsSafe(input: {
   }
 
   const boundaryMs = input.activationBoundaryIso ? Date.parse(input.activationBoundaryIso) : NaN;
-  const filtered = input.events.filter((e) => {
+  const filtered = normalizeB6Events(input.events.filter((e) => {
+    if (e.profileId !== input.profileId) return false;
     if (!Number.isFinite(boundaryMs)) return false; // no boundary => no retroactive / no activation
     const t = Date.parse(e.finalizedAt);
     return Number.isFinite(t) && t >= boundaryMs;
-  });
+  }));
   if (filtered.length === 0) return { recorded: false, reason: 'no_confirmed_events_after_boundary', grantedCount: 0 };
 
   const progress = computeB6PerformanceProgress(filtered);

@@ -89,6 +89,36 @@ test.skipIf(!connection)('B6 achievements: idempotent, no-retroactive, no grant 
     const grantsRetro = await sql<{ n: number }[]>`select count(*)::int as n from achievement_grants where profile_id = ${profile2}`;
     expect(grantsRetro[0]?.n ?? 0).toBe(0);
 
+    // Учитывается момент финализации, включая точную границу. Передаём полный набор.
+    const full = Array.from({ length: 45 }, (_, i) => slot({
+      profileId, seasonId, matchId: 'gold-' + Math.floor(i / 3),
+      slot: (['GK','OF1','OF2'] as const)[i % 3]!, multiplier: 2,
+      matchAt: new Date(Date.parse(boundary) - (45 - i) * 1000).toISOString(),
+      finalizedAt: boundary,
+    }));
+    const check = (batch: B6ConfirmedSlotEvent[]) => recordB6PerformanceAchievementsSafe({
+      profileId, seasonId, events:batch, activationBoundaryIso:boundary, sql,
+    });
+    expect((await check([{...full[0]!, finalizedAt:'2026-09-30T23:59:59.999Z'}])).recorded).toBe(false);
+    const rewards = {form_spark:20, match_of_life:30, hot_hand_manager:25, precise_choice:30, team_balance:30};
+    const firstFull = await check(full);
+    expect(firstFull.progress?.consideredSlotEvents).toBe(45);
+    expect((await check(full)).grantedCount).toBe(0);
+    const grants = await sql`select achievement_id,tier,reward_kind,reward_amount,reward_status
+      from achievement_grants where profile_id=${profileId}`;
+    expect(grants).toHaveLength(15);
+    for (const [id,amount] of Object.entries(rewards)) {
+      for (const tier of ['bronze','silver','gold']) {
+        const grant = grants.find(g=>g.achievement_id===id && g.tier===tier);
+        expect(grant).toMatchObject({reward_kind:tier==='gold'?'points':'badge',reward_status:'issued'});
+        if (tier==='gold') expect(grant?.reward_amount).toBe(amount);
+      }
+    }
+    const [balance] = await sql`select count(*)::int as n,sum(points)::int as total from score_events
+      where profile_id=${profileId} and season_id=${seasonId} and kind='achievement_reward'`;
+    expect(balance).toMatchObject({n:5,total:135});
+    expect((await check([{...full[0]!,profileId:profile2}])).recorded).toBe(false);
+
     // Disabled flag => no record
     vi.stubEnv('BONUS2_PERFORMANCE_ACHIEVEMENTS_ENABLED', 'false');
     const disabled = await recordB6PerformanceAchievementsSafe({ profileId, seasonId, events, activationBoundaryIso: boundary, sql });

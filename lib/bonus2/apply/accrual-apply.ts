@@ -1,3 +1,4 @@
+import { DICE_SIDES } from '@/lib/game/dice';
 import type { Sql } from 'postgres';
 import { computeCompensatedPoints, type PointsSourceKind } from '@/lib/bonus2/catchup/points';
 import { computeDistanceCatchupAward, type DistanceAnchor } from '@/lib/bonus2/catchup/distance';
@@ -497,24 +498,47 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
     }
 
     for (const d of pkg.distanceCompensations) {
-      const award = computeDistanceCatchupAward({
-        gameDate: d.gameDate,
-        playerPosition: d.playerPosition,
-        anchor: d.anchor,
-        availablePredictions: d.availablePredictions,
-        answeredPredictions: d.answeredPredictions,
-        unusedCompensationCubesBefore: d.unusedCompensationCubesBefore,
-        hasAnyAvailablePredictions: d.hasAnyAvailablePredictions,
-      });
       const existing = await tx<any[]>`
         select id from public.catchup_distance_awards
-        where season_id=${d.seasonId}::uuid and profile_id=${d.profileId}::uuid and game_date=${d.gameDate}::date and rules_version=${d.rulesVersion} and engine_mode=${d.engineMode}
+        where season_id=${d.seasonId}::uuid and profile_id=${d.profileId}::uuid and game_date=${d.gameDate}::date and engine_mode=${d.engineMode}
         limit 1
       `;
       if (existing.length) {
         distanceAwardsSkipped++;
         continue;
       }
+      if (!Number.isInteger(d.availablePredictions) || !Number.isInteger(d.answeredPredictions) ||
+          d.answeredPredictions < 0 || d.answeredPredictions > d.availablePredictions ||
+          d.hasAnyAvailablePredictions !== (d.availablePredictions > 0)) {
+        throw new Error('Некорректное число прогнозов');
+      }
+      let { playerPosition, anchor, snapshotId, unusedCompensationCubesBefore: bank } = d;
+      if (opts.mode === 'enabled') {
+        // Под общей транзакционной блокировкой берём исходную позицию и текущий остаток.
+        const snapshots = await tx`select id,player_position,anchor_top3_avg_position,anchor_active_count
+          from public.catchup_daily_snapshots
+          where profile_id=${d.profileId} and season_id=${d.seasonId} and game_date=${d.gameDate}::date
+            and engine_mode='enabled' and (${snapshotId ?? null}::uuid is null or id=${snapshotId ?? null}::uuid)
+          limit 2`;
+        const snapshot = snapshots[0];
+        if (!snapshot || snapshots.length !== 1) throw new Error('Нет однозначного снимка дистанции за игровой день');
+        snapshotId = snapshot.id;
+        playerPosition = Number(snapshot.player_position);
+        anchor = { top3AveragePosition: Number(snapshot.anchor_top3_avg_position),
+          activeCount: Number(snapshot.anchor_active_count), topProfileIds: [] };
+        const [stock] = await tx`select count(*)::int as unused from public.dice
+          where season_id=${d.seasonId} and profile_id=${d.profileId} and source='catchup' and consumed_at is null`;
+        bank = stock!.unused;
+      }
+      const award = computeDistanceCatchupAward({
+        gameDate: d.gameDate,
+        playerPosition,
+        anchor,
+        availablePredictions: d.availablePredictions,
+        answeredPredictions: d.answeredPredictions,
+        unusedCompensationCubesBefore: bank,
+        hasAnyAvailablePredictions: d.hasAnyAvailablePredictions,
+      });
       const idempotencyKey = `catchup_distance:${d.rulesVersion}:${d.seasonId}:${d.profileId}:${d.gameDate}:${d.engineMode}`;
       const awardRows = await tx<any[]>`
         insert into public.catchup_distance_awards (
@@ -524,7 +548,7 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
         ) values (
           ${d.seasonId}::uuid, ${d.profileId}::uuid, ${d.gameDate}::date, ${d.matchdayId ?? null}, ${d.availablePredictions}, ${d.answeredPredictions}, ${d.availablePredictions > 0 ? d.answeredPredictions / d.availablePredictions : 0},
           ${award.qualified}, ${award.gap.gapRatio}, ${award.reward.tier}, ${award.reward.wood}, ${award.reward.silver}, ${award.reward.total},
-          ${award.bankUnusedBefore}, ${award.bankUnusedAfter}, ${d.snapshotId ?? null}, ${d.rulesVersion}, ${d.engineMode}, ${opts.mode === 'enabled' ? 'awarded' : 'shadowed'}, ${idempotencyKey},
+          ${award.bankUnusedBefore}, ${award.bankUnusedAfter}, ${snapshotId ?? null}, ${d.rulesVersion}, ${d.engineMode}, ${opts.mode === 'enabled' ? 'awarded' : 'shadowed'}, ${idempotencyKey},
           ${tx.json({ actor: opts.actor ?? null, qualificationReason: award.qualificationReason, bankCapApplied: award.bankCapApplied })}
         ) returning id
       `;
@@ -534,11 +558,11 @@ export async function applyBonus2Package(sql: Sql, pkg: ApplyPackage, opts: { mo
       // Award dice only when apply mode and award is qualified with cubes; idempotent because award row is unique.
       if (opts.mode === 'enabled' && award.qualified && award.reward.total > 0) {
         for (let i = 0; i < award.reward.wood; i++) {
-          await tx`insert into public.dice (season_id, profile_id, tier, sides, source) values (${d.seasonId}::uuid, ${d.profileId}::uuid, 'wood', 3, 'catchup')`;
+          await tx`insert into public.dice (season_id, profile_id, tier, sides, source) values (${d.seasonId}::uuid, ${d.profileId}::uuid, 'wood', ${DICE_SIDES.wood}, 'catchup')`;
           diceInserted++;
         }
         for (let i = 0; i < award.reward.silver; i++) {
-          await tx`insert into public.dice (season_id, profile_id, tier, sides, source) values (${d.seasonId}::uuid, ${d.profileId}::uuid, 'silver', 4, 'catchup')`;
+          await tx`insert into public.dice (season_id, profile_id, tier, sides, source) values (${d.seasonId}::uuid, ${d.profileId}::uuid, 'silver', ${DICE_SIDES.silver}, 'catchup')`;
           diceInserted++;
         }
         await tx`update public.catchup_distance_awards set status='awarded', updated_at=now() where id=${awardId}::uuid`;

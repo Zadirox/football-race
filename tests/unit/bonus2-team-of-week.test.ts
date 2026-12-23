@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { computeTeamOfWeekFromRows } from '@/lib/bonus2/team-of-week';
 
-describe('team of week (informational, proposed criteria)', () => {
+describe('team of week (вариант C)', () => {
   it('selects candidates only from confirmed played rows, but does not publish final week when coverage is incomplete', () => {
     const audit = [
       { flashId: 'm1', home: 'A', away: 'B', dateUtc: Date.UTC(2026, 11, 1, 12, 0, 0) / 1000 }, // Tue 2026-12-01 UTC => 2026-12-01 MSK, week 2026-11-30
@@ -25,7 +25,18 @@ describe('team of week (informational, proposed criteria)', () => {
     push('BAD2', 'MID', 'x2', 90, 'id=m2', 'pending_unknown', false, true);
 
     const payload = computeTeamOfWeekFromRows(rows, audit as any, '2026-12-21T00:00:00Z');
-    expect(payload.criteriaStatus).toBe('proposed_pending_owner_approval');
+    expect(payload.criteriaStatus).toBe('approved');
+    expect(payload.criteriaVersion).toBe('totw-v2-C');
+    // Раскрываем состав только в тестовом режиме с полным покрытием.
+    const scoreFor = (minutes: number, levels: string[]) => {
+      const extra = levels.map((level, n) => ({ ...rows[0], matchKey: 'm'+(n+1), minutesPlayed: minutes, maxProvenLevel: level }));
+      const games = Array.from({length:4}, (_, n) => ({flashId:'m'+(n+1), dateUtc:audit[0]!.dateUtc + n*86400}));
+      const demo = computeTeamOfWeekFromRows([...rows.slice(2), ...extra], games, payload.generatedAt, {demo:true});
+      return demo.weeks[0]!.slots.find(s=>s.slot==='GK')!.player!;
+    };
+    expect(scoreFor(45,['x2'])).toMatchObject({ score:83.33, scoreBreakdown:{performance:70,minutes:10,matches:3.33} });
+    expect(scoreFor(90,['x1','x2']).score).toBe(79.17);
+    expect(scoreFor(120,['x2','x2','x2','x2']).score).toBe(100);
     expect(payload.weeks).toHaveLength(1);
     const week = payload.weeks[0]!;
     // 11 candidates exist, but coverage is incomplete => must NOT be published as final

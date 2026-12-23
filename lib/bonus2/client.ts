@@ -1,6 +1,6 @@
 ﻿/**
  * B2 SSTATS client (isolated). Rate limit + exponential backoff + jitter + Retry-After.
- * No production use. No secrets.
+ * Изолированный клиент. Персональный ключ только в заголовке при явном выборе.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,6 +9,7 @@ export type FetchLike = typeof fetch;
 
 export type ClientOptions = {
   baseUrl?: string;
+  usePersonalKey?: boolean;
   cacheDir: string;
   minIntervalMs?: number;
   maxRetries?: number;
@@ -32,11 +33,13 @@ export class SstatsClient {
   maxRetries: number;
   timeoutMs: number;
   fetchImpl: FetchLike;
+  private readonly usePersonalKey: boolean;
   private lastAt = 0;
   stats = { requests: 0, cacheHits: 0, retries: 0, rateLimited: 0, errors: 0 };
 
   constructor(opts: ClientOptions) {
     this.baseUrl = opts.baseUrl ?? 'https://api.sstats.net';
+    this.usePersonalKey = opts.usePersonalKey === true;
     this.cacheDir = opts.cacheDir;
     this.minIntervalMs = opts.minIntervalMs ?? 1400;
     this.maxRetries = opts.maxRetries ?? 5;
@@ -80,6 +83,16 @@ export class SstatsClient {
       }
     }
 
+    const headers: Record<string, string> = { accept: 'application/json' };
+    if (this.usePersonalKey) {
+      if (url.origin !== 'https://api.sstats.net' || process.env.SSTATS_ENABLED !== 'true') {
+        throw new Error('Запрос с персональным ключом SStats не разрешён');
+      }
+      const keyFromEnv = process.env.SSTATS_API_KEY?.trim();
+      if (!keyFromEnv) throw new Error('Не задан SSTATS_API_KEY');
+      headers.apikey = keyFromEnv;
+    }
+
     let attempt = 0;
     while (true) {
       attempt++;
@@ -89,7 +102,7 @@ export class SstatsClient {
       this.stats.requests++;
       let res: Response;
       try {
-        res = await this.fetchImpl(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(this.timeoutMs) });
+        res = await this.fetchImpl(url, { headers, redirect: this.usePersonalKey ? 'error' : 'follow', signal: AbortSignal.timeout(this.timeoutMs) });
       } catch (err) {
         this.stats.errors++;
         if (attempt <= this.maxRetries) {

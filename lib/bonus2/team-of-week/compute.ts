@@ -47,16 +47,16 @@ export const TEAM_OF_WEEK_CRITERIA_SUMMARY = [
   'Отбор внутри игрового каталога по позиции (GK/DEF/MID/FWD). Редкость карточки, владелец, компенсационные коэффициенты и количество начисленных игровых очков не влияют на отбор.',
   'Минимум для кандидата: минимум 1 подтверждённый матч в периоде с доказанным участием (сыграл, минуты > 0) и доказанным уровнем performance.',
   'Позиционно-зависимая объективная оценка: качество подтверждённого выступления (позиционные performance-критерии по позиции), игровое время, количество подтверждённых матчей в периоде.',
-  'Формула Score (0-100): 55% качество выступления + 30% игровое время + 15% количество подтверждённых матчей (кап 3).',
+  'Формула Score (0-100): 70% качество выступления + 20% игровое время + 10% количество подтверждённых матчей (кап 3).',
   'Качество выступления = средний подтверждённый множитель / 2.0 (x2 = максимум). Игровое время = min(сумма минут / (90 * число подтверждённых матчей), 1). Количество матчей = min(число подтверждённых матчей, 3) / 3.',
-  'Сортировка: выше итоговый Score, затем больше минут, затем больше подтверждённых матчей, затем имя/ключ (детерминированно).',
+  'Сортировка: выше итоговый Score, затем выше средний множитель, затем больше минут, затем больше подтверждённых матчей, затем имя/ключ (детерминированно).',
   'При недостатке подтверждённых кандидатов на позицию не заполнять позицию недостоверными игроками; полная команда недели не публикуется.',
   'Период: календарная неделя Пн–Вс (МСК). Предлагаемое время обновления: понедельник 09:00 МСК (требует согласования владельца).',
   'Полнота статистического покрытия недели проверяется отдельно. Наличие 11 кандидатов не является доказательством полноты данных; при неполном покрытии неделя не публикуется как финальная.',
 ];
 
 export const TEAM_OF_WEEK_CRITERIA_FORMULA =
-  'Score = 100 * (0.55 * avgMultiplier/2 + 0.30 * min(totalMinutes/(90*confirmedMatches),1) + 0.15 * min(confirmedMatches,3)/3)';
+  'Score = 100 * (0.70 * avgMultiplier/2 + 0.20 * min(totalMinutes/(90*confirmedMatches),1) + 0.10 * min(confirmedMatches,3)/3)';
 
 function safeReadJson<T>(filePath: string): T | null {
   try {
@@ -173,7 +173,7 @@ export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: Audit
       const perf = Math.min(1, Math.max(0, avgMult / 2));
       const minutesFactor = Math.min(1, Math.max(0, agg.totalMinutes / (90 * Math.max(1, agg.confirmedMatches))));
       const matchesFactor = Math.min(agg.confirmedMatches, 3) / 3;
-      const score = 100 * (0.55 * perf + 0.30 * minutesFactor + 0.15 * matchesFactor);
+      const score = 100 * (0.70 * perf + 0.20 * minutesFactor + 0.10 * matchesFactor);
       return {
         playerKey,
         canonicalPlayerId: agg.canonicalPlayerId,
@@ -184,7 +184,7 @@ export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: Audit
         totalMinutes: agg.totalMinutes,
         avgPerformanceMultiplier: round2(avgMult),
         score: round2(score),
-        scoreBreakdown: { performance: round2(100 * 0.55 * perf), minutes: round2(100 * 0.30 * minutesFactor), matches: round2(100 * 0.15 * matchesFactor) },
+        scoreBreakdown: { performance: round2(100 * 0.70 * perf), minutes: round2(100 * 0.20 * minutesFactor), matches: round2(100 * 0.10 * matchesFactor) },
         matchLabels: agg.matchLabels.slice(0, 5),
       };
     });
@@ -250,8 +250,8 @@ export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: Audit
     generatedAt: nowIso,
     source: 'cached_fixture',
     sourceLabel: 'Примерная тестовая выборка B3 dry-run (20 матчей, без новых запросов SSTATS). Не является полноценной реальной недельной выборкой; покрытие недели не подтверждено.',
-    criteriaVersion: 'totw-v1-proposed-A',
-    criteriaStatus: 'proposed_pending_owner_approval',
+    criteriaVersion: 'totw-v2-C',
+    criteriaStatus: 'approved',
     criteriaSummary: TEAM_OF_WEEK_CRITERIA_SUMMARY,
     criteriaFormula: TEAM_OF_WEEK_CRITERIA_FORMULA,
     weeks,

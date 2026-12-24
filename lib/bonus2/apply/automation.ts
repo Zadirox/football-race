@@ -10,6 +10,7 @@ import { SstatsClient } from '../client';
 import { resolveBonus2FeatureFlags } from '../performance/feature_flags';
 import { normalizeLineupPlayer } from '../performance/normalize';
 import { validateLineupPayload } from '../performance/runtime_validation';
+import type { NormalizedPlayerMatchStats } from '../performance/types';
 import { intervals, claimCheck, digest, finishCheck, meaningful, observe, releaseClaim, versionStats } from './stability';
 import { renderRelease, assertRelease, timeLeft } from './release';
 import { applyBonus2Package, assertIsolatedTestDbMarker, assertLocalTestDatabase } from './accrual-apply';
@@ -228,6 +229,38 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
       // Preliminary: store shadow evaluation immediately if missing (no accrual). Does not consume confirmation state.
       const hasShadowEval = mode==='shadow' ? await sql`select 1 from player_performance_evaluations where lineup_slot_id=${id} and match_id=${slot.matchId} and engine_mode='shadow' limit 1` : [];
       const needPreliminary = mode==='shadow' && hasShadowEval.length===0;
+
+      // B20: reuse already-confirmed shadow evaluation (2 independent observations, check done)
+      // to avoid re-fetching SStats and re-waiting 6/24 in enabled mode.
+      if (mode === 'enabled') {
+        const [shadowStable] = await sql<any[]>`
+          select e.source_stats, e.provider_player_id, e.provider_match_id
+          from player_performance_evaluations e
+          join bonus2_checks c on c.slot_id=e.lineup_slot_id and c.mode='shadow'
+          where e.lineup_slot_id=${id} and e.match_id=${slot.matchId}
+            and e.engine_mode='shadow' and e.status='resolved' and e.finalizable_now=true
+            and c.phase='done'
+          limit 1`;
+        if (shadowStable && shadowStable.provider_player_id === slot.player && shadowStable.provider_match_id === slot.flash && shadowStable.source_stats) {
+          const pkg = evaluateSlot(input, shadowStable.source_stats as NormalizedPlayerMatchStats, 'enabled');
+          const result = await applyBonus2Package(sql,pkg,{databaseUrl,mode,releaseBoundary:boundary,beforeApply:async tx=>{
+            const current=await eligible(tx,boundary,mode,id);
+            if (current.length!==1 || JSON.stringify(current[0])!==JSON.stringify(slot) || !isBonus2UnifiedAccrualEnabled())
+              throw new Error('Slot changed');
+          },onEvaluation:tx=>achievements(tx,slot.profileId,slot.seasonId,boundary),onFirstAward:async tx=>{
+            if (!serverEnv().achievementsEnabled) return;
+            const scope={profileId:slot.profileId,seasonId:slot.seasonId};
+            await recordAchievementProgressInTransaction(tx,{...scope,metric:'lineup_bonuses_received',value:1});
+            const [missing]=await tx`select 1 from lineup_slots l where l.match_id=${slot.matchId}
+              and l.profile_id=${slot.profileId} and not exists(select from lineup_card_results r
+                where r.lineup_slot_id=l.id and r.awarded) limit 1`;
+            if (!missing) await recordAchievementProgressInTransaction(tx,{...scope,metric:'max_lineup_bonus_received',value:1});
+          }});
+          if (result.warnings.length) errors.push('review:'+id+':'+result.warnings.join('|').slice(0,160));
+          evaluationsStored++;
+          continue;
+        }
+      }
 
       if (!requests.has(flash) && (processedMatchIds.size>=maxMatches || client.stats.requests>=maxExternalRequests)) {
         budgetStopped=true;

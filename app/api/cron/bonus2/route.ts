@@ -64,8 +64,10 @@ export async function POST(request:Request) {
     if (!releaseOk || !flags.allowEngineWrites || (flags.allowApiRequests && !env.sstatsApiKey)) {
       return Response.json({ ok: false, reason: 'guard_blocked', guards, diag: safeDiag() }, { status: 503, headers: { 'cache-control': 'no-store' } });
     }
-    const pending=await runBonusQueue(db());
-    return Response.json({ok:true,pending},{status:pending===null?202:200,headers:{'cache-control':'no-store'}});
+    const result=await runBonusQueue(db());
+    const pending = typeof result === 'number' ? result : (result as any)?.pending ?? 0;
+    const body = typeof result === 'object' && result !== null ? { ok:true, ...result } : { ok:true, pending };
+    return Response.json(body,{status:pending===null?202:200,headers:{'cache-control':'no-store'}});
   } catch (e) {
     return Response.json({ ok: false, reason: 'exception', error: safeErrorReason(e), diag: safeDiag() }, { status: 503, headers: { 'cache-control': 'no-store' } });
   }

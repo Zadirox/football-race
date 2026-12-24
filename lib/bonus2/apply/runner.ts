@@ -30,7 +30,7 @@ export function runBonusQueue(sql:Db) {
     const result=await runFinishedCardBonuses();
     const errors = (result as any).errors ?? [];
     if (errors.some((e:string)=>e.startsWith('apply:'))) throw new Error('Bonus 2.0 apply failed for a slot');
-    return errors.length;
+    return { pending: errors.length, errors: errors.slice(0, 10), stopReason: (result as any).stopReason, eligibleSlots: (result as any).eligibleSlots, processedMatches: (result as any).processedMatches, httpRequests: (result as any).httpRequests, skipped: (result as any).skipped, evaluationsStored: (result as any).evaluationsStored };
   });
 }
 

@@ -19,7 +19,7 @@ export type ArtPlayer = {
 };
 export type LedgerItem = {
   id: string; playerId: string; playerName: string; photo: string | null;
-  match: string; date: string; status: 'confirmed'|'review'|'noaward';
+  match: string; date: string; status: 'confirmed'|'review'|'noaward'|'pending';
   multiplier: number | null; points: number | null; reason: string;
   protocolId: string | null; source: 'demo'|'batch'|'historical';
 };

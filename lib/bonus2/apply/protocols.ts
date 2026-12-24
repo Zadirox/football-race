@@ -81,8 +81,12 @@ export async function processProtocol(sql:Db, job:Job, fetchData:()=>Promise<unk
         second_at=case when stage=2 and not ${incomplete} then now() else second_at end,
         next_at=case when ${incomplete} then case when ${retry.manualReview} then null
           else greatest(now()+interval '5 minutes',${retry.nextRecheckAt}::timestamptz) end
-          when stage=0 then greatest(b.verified_at+${first}*interval '1 minute',now()+interval '1 minute')
-          when stage=1 then greatest(b.verified_at+${second}*interval '1 minute',now()+${second-first}*interval '1 minute')
+          when stage=0 then case when (least(b.verified_at,b.kickoff+interval '210 minutes') + ${first}*interval '1 minute') <= now()
+            then now() + interval '1 minute'
+            else greatest(least(b.verified_at,b.kickoff+interval '210 minutes') + ${first}*interval '1 minute', now()+interval '1 minute') end
+          when stage=1 then case when (least(b.verified_at,b.kickoff+interval '210 minutes') + ${second}*interval '1 minute') <= now()
+            then now() + interval '1 minute'
+            else greatest(least(b.verified_at,b.kickoff+interval '210 minutes') + ${second}*interval '1 minute', now()+${second-first}*interval '1 minute') end
           else null end
         from bonus2_match_links b where q.match_id=b.match_id and q.lease=${token}`;
       return created;

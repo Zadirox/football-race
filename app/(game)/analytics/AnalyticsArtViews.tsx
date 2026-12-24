@@ -160,14 +160,14 @@ export function ArtHistory({realReports,demo}:{realReports:CardBonusReportView[]
   const items=records.filter(r=>(playerId==='all'||r.playerId===playerId)&&(status==='all'||r.status===status));
   const confirmed=items.filter(r=>r.status==='confirmed');
   const points=confirmed.reduce((n,r)=>n+(r.points??0),0);
-  const reviewing=items.filter(r=>r.status==='review').length;
+  const reviewing=items.filter(r=>r.status==='review'||r.status==='pending').length;
   const noaward=items.filter(r=>r.status==='noaward').length;
   return <article className="fr-match fr-match--history" aria-label="История выступлений и начислений" data-mc-entry="">
     <header className="mc-heading"><div><p className="mc-kicker">Футбольный эфир / 03</p><h1>Выступления и очки</h1><p className="mc-lead">Множители и очки по каждому выступлению.</p></div><div className="mc-nav"><Link className="mc-text-button" data-go="match" href="/matches?tab=overview">Match Center <Arrow/></Link><Link className="mc-text-button" data-go="archive" href="/matches?tab=archive">Архив матчей <Arrow/></Link></div></header>
     <div className="mc-ledger-hero"><div><p className="mc-kicker">Журнал · {demo?'Демо-данные':'Подтверждённые отчёты'}</p><div className="mc-ledger-value">{confirmed.length?<>+{points} <span>очков</span></>:'—'}</div><p>{confirmed.length?'Только подтверждённые начисления':'Нет подтверждённых начислений по фильтру'}</p></div>
-      <dl><div><dt>Подтверждено</dt><dd>{confirmed.length}</dd></div><div><dt>{demo?'Ожидают проверки':'Без начисления'}</dt><dd>{demo?reviewing:noaward}</dd></div></dl></div>
+      <dl><div><dt>Подтверждено</dt><dd>{confirmed.length}</dd></div><div><dt>{demo?'Ожидают проверки':'Без начисления'}</dt><dd>{demo?reviewing:noaward}</dd></div>{!demo&&reviewing>0&&<div><dt>??????? ?????????????</dt><dd>{reviewing}</dd></div>}</dl></div>
     <div className="mc-filter-row mc-ledger-filters"><label>Футболист<select aria-label="Футболист в журнале" data-history-player value={playerId} onChange={e=>setPlayer(e.target.value)}><option value="all">Все футболисты</option>{players.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
-      <label>Статус<select aria-label="Статус" data-history-status value={status} onChange={e=>setStatus(e.target.value)}><option value="all">Все статусы</option><option value="confirmed">Подтверждено</option>{demo?<option value="review">Ожидает проверки</option>:<option value="noaward">Без начисления</option>}</select></label></div>
+      <label>Статус<select aria-label="Статус" data-history-status value={status} onChange={e=>setStatus(e.target.value)}><option value="all">Все статусы</option><option value="confirmed">Подтверждено</option>{demo?<option value="review">Ожидает проверки</option>:<><option value="pending">??????? ?????????????</option><option value="noaward">Без начисления</option></>}</select></label></div>
     <div className="mc-list-heading"><span>Выступления / {demo?'Демо-данные':'Личные отчёты'}</span><span>Найдено: {items.length}</span></div>
     {items.length?<ul className="mc-ledger-list">{items.map(r=><li key={r.id}><details><summary>
       <span className="mc-ledger-name">{r.photo&&<img src={r.photo} alt="" loading="lazy"/>}<span><b>{r.playerName}</b><small>{r.match} / {r.date}</small></span></span>

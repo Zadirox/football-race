@@ -26,17 +26,23 @@ export function meaningful(stats:NormalizedPlayerMatchStats, position:Performanc
   return digest(values);
 }
 
+// Conservative completion anchor: if match was linked late (historical import), use kickoff+210min
+// (normal match definitely finished) instead of link/load time. Do not invent exact finish time;
+// this is only a scheduling bound so historical matches are not delayed artificially.
+const COMPLETION_ANCHOR_SQL = "least(b.verified_at, b.kickoff + interval '210 minutes')";
+
 export async function claimCheck(sql:Db,id:string,mode:Mode,context:string,preliminary=false) {
   const {first,second}=intervals();
   return sql.begin(async tx=>{
-    // First confirmation is due at +first minutes (default 6h). Preliminary analytics is stored separately.
-    await tx`insert into bonus2_checks(slot_id,mode,context_key,first_ft,next_at,second_at)
-      select ${id},${mode},${context},b.verified_at,
-        case when ${preliminary} then now() else b.verified_at+${first}*interval '1 minute' end,
-        b.verified_at+${second}*interval '1 minute'
+    // First confirmation is due at +first minutes (default 6h) from confirmed completion anchor.
+    // Preliminary analytics is stored separately and must not advance confirmation state.
+    await tx.unsafe(`insert into bonus2_checks(slot_id,mode,context_key,first_ft,next_at,second_at)
+      select $1,$2,$3,${COMPLETION_ANCHOR_SQL},
+        case when $4 then now() else ${COMPLETION_ANCHOR_SQL} + ($5 * interval '1 minute') end,
+        ${COMPLETION_ANCHOR_SQL} + ($6 * interval '1 minute')
       from lineup_slots l join bonus2_match_links b on b.match_id=l.match_id
-      where l.id=${id} and b.revoked_at is null
-      on conflict do nothing`;
+      where l.id=$1 and b.revoked_at is null
+      on conflict do nothing`, [id,mode,context,preliminary,first,second]);
     const [row]=await tx`select *,clock_timestamp() as stamp from bonus2_checks
       where slot_id=${id} and mode=${mode} and next_at<=now() for update skip locked`;
     if (!row || (preliminary && row.phase!=='first')) return;
@@ -46,7 +52,7 @@ export async function claimCheck(sql:Db,id:string,mode:Mode,context:string,preli
       return;
     }
     const token=randomUUID();
-    // До HTTP резервируем следующую попытку. Авария не сбрасывает лимит.
+    // Keep HTTP out of transaction; lease gives bounded retry window.
     const next=computeNextRecheck(row.retry_from??row.stamp,row.attempt);
     const due=next.nextRecheckAt;
     await tx`update bonus2_checks set claim=${token},attempt=attempt+1,
@@ -57,6 +63,7 @@ export async function claimCheck(sql:Db,id:string,mode:Mode,context:string,preli
     return {token,id,mode,phase:String(row.phase),sample:row.sample as string|null};
   });
 }
+
 type Claim=NonNullable<Awaited<ReturnType<typeof claimCheck>>>;
 
 export async function releaseClaim(sql:Db,check:Claim,reason:string) {
@@ -75,8 +82,13 @@ export async function observe(sql:Db,check:Claim,hash:string,stats:NormalizedPla
       values(${id},${mode},${token},${hash},${tx.json({...stats})},${multiplier},${phase})`;
     if (phase==='late' || (phase==='second' && check.sample===hash)) return true;
     if (phase==='first') {
+      // If the 24h-from-completion threshold already passed (historical match linked late),
+      // schedule the second independent observation immediately. For fresh matches keep the
+      // 18h minimum gap (second-first) so observations remain time-separated.
       await tx`update bonus2_checks set phase='second',sample=${hash},sampled_at=now(),
-        next_at=greatest(second_at,now()+${intervals().second-intervals().first}*interval '1 minute'),attempt=attempt-1,retry_from=null,claim=null,reason=null
+        next_at=case when second_at <= now() then now() + interval '1 minute'
+          else greatest(second_at,now()+${intervals().second-intervals().first}*interval '1 minute') end,
+        attempt=attempt-1,retry_from=null,claim=null,reason=null
         where slot_id=${id} and mode=${mode}`;
     } else {
       await tx`update bonus2_checks set sample=${hash},sampled_at=now(),claim=null,reason='changed'

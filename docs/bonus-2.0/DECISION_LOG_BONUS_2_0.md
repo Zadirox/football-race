@@ -91,3 +91,12 @@ B16 GO владельца на публикацию только b9ee5544d0236c0
 B16 • 24.12.2026 09:12 UTC. b9ee554 отправлен в frontend-finish. Render обслуживает B16, Live SHA отдельно не прочитан. Только shadow, Legacy работает. 173 ожидают, 0/519, 210/210, резерв 60. Защита B16_PILOT.sql активна. Ожидание в сессии отменено владельцем. Следующий шаг — читать журнал и БД после освобождения квоты, не запускать пробу вручную. См. docs/bonus-2.0/B16_FINAL_PRODUCTION_REPORT.md.
 B16 согласовано: официальное зеркало SStats EU, br/gzip, публикация исправления на Render, ещё 3 из 516 в пределах 519, после успеха 729 временно, постоянный лимит подобрать по потреблению. 100/мин. Legacy без изменений, начисления запрещены. Первая проба неуспешна, observe пока отключён.
 B16 • Решения владельца 24.12. Загрузка всех 173 прежде повторов, резерв независимых сравнений 6/24, повторы неполных отложены на время диагностики. Подтверждённые ID коллекции объединяют клуб и сборную, статистика без рейтинга видна отдельно от игровых событий. Без изменения формул, Legacy, баланса. Только shadow. После 519 возврат 10000/сутки с резервом 60 и 100/мин.
+
+
+## B19 - owner decision (2026-12-24)
+- 86 pairs profile+game day (265 slots) without trustworthy compensation snapshot: transitional compensation coefficient x1.
+- Performance bonuses calculated by full Bonus 2.0 rules; compensation coefficient is not performance multiplier.
+- Origin of x1 must be recorded in audit as transitional coefficient, not as restored historical snapshot.
+- If trustworthy historical coefficient is restored later, positive correction is allowed; original trustworthy snapshots unchanged.
+- Do not apply to new game days. Do not accrue compensation dice retroactively based on invented data.
+- Owner authorized publishing safe fixes to production (B19), keep Shadow, keep Bonus 2.0 auto accruals off until separate GO.

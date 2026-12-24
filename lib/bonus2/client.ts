@@ -17,7 +17,7 @@ export type ClientOptions = {
   maxRetries?: number;
   timeoutMs?: number;
   fetchImpl?: FetchLike;
-  lane?: 'sync' | 'observe';
+  lane?: 'sync' | 'observe' | 'totw';
 };
 
 function sleep(ms: number) { return new Promise((r) => setTimeout(r, ms)); }
@@ -34,7 +34,7 @@ export class SstatsClient {
   timeoutMs: number;
   fetchImpl: FetchLike;
   private readonly usePersonalKey: boolean;
-  private readonly lane: 'sync' | 'observe';
+  private readonly lane: 'sync' | 'observe' | 'totw';
   private lastAt = 0;
   stats = { attempts:[] as AttemptInfo[], requests: 0, cacheHits: 0, retries: 0, rateLimited: 0, errors: 0 };
 

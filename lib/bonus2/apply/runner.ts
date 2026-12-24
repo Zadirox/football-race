@@ -3,6 +3,8 @@ import type { Db } from '../../db';
 import { runDailyBonus } from './daily';
 import { runFinishedCardBonuses } from './automation';
 import { runnerContext } from './release';
+import { refreshAllTeamOfWeekPublications } from '../team-of-week/publish';
+import { collectMissingTeamOfWeekSnapshots } from '../team-of-week/collect';
 
 // One runner = one DB lease. No HTTP work is held under the lease.
 export async function withRunner<T>(sql:Db, task:()=>Promise<T>): Promise<T | null> {
@@ -30,7 +32,20 @@ export function runBonusQueue(sql:Db) {
     const result=await runFinishedCardBonuses();
     const errors = (result as any).errors ?? [];
     if (errors.some((e:string)=>e.startsWith('apply:'))) throw new Error('Bonus 2.0 apply failed for a slot');
-    return { pending: errors.length, errors: errors.slice(0, 10), stopReason: (result as any).stopReason, eligibleSlots: (result as any).eligibleSlots, processedMatches: (result as any).processedMatches, httpRequests: (result as any).httpRequests, skipped: (result as any).skipped, evaluationsStored: (result as any).evaluationsStored };
+    // B21: optional TOTW snapshot collection (gated by env + DB campaign limit). No-op by default.
+    let totwCollect: unknown = null;
+    try {
+      totwCollect = await collectMissingTeamOfWeekSnapshots();
+    } catch (e: any) {
+      errors.push(`totw_collect:${String(e?.message || e)}`);
+    }
+    let totw: unknown = null;
+    try {
+      totw = await refreshAllTeamOfWeekPublications();
+    } catch (e: any) {
+      errors.push(`totw:${String(e?.message || e)}`);
+    }
+    return { pending: errors.length, errors: errors.slice(0, 10), stopReason: (result as any).stopReason, eligibleSlots: (result as any).eligibleSlots, processedMatches: (result as any).processedMatches, httpRequests: (result as any).httpRequests, skipped: (result as any).skipped, evaluationsStored: (result as any).evaluationsStored, totwCollect, totw };
   });
 }
 

@@ -100,3 +100,8 @@ B16 • Решения владельца 24.12. Загрузка всех 173 �
 - If trustworthy historical coefficient is restored later, positive correction is allowed; original trustworthy snapshots unchanged.
 - Do not apply to new game days. Do not accrue compensation dice retroactively based on invented data.
 - Owner authorized publishing safe fixes to production (B19), keep Shadow, keep Bonus 2.0 auto accruals off until separate GO.
+
+## D-B21-001 — ToW публикация и кампания восстановления (2026-12-25)
+- Контекст: Команда недели не публиковалась (0/11) из-за суженного источника (только enabled lineup evals) + скрытия preview + неполного покрытия in-scope матчей. `bonus2_week_publications.approved_by` NOT NULL не позволял автозапись.
+- Решение: (1) источник ToW = подтверждённые valid/latest SStats snapshots (общий каталог сопоставленных игроков) + объективное покрытие in-scope; preview показывается, publish-gate строгий. (2) Миграция `20261229_b21_totw_publication_and_campaign.sql`: `publication_source` manual/automatic, `approved_by` nullable только для automatic (manual требует реального автора), history-таблица `bonus2_week_publication_history`, `payload_json/snapshot_hash`. (3) Отдельный счётчик кампании `sstats_budget.totw_reserved/totw_limit` (не трогает `b16_reserved`). (4) Сбор/публикация в cron gated: сбор только при `BONUS2_TOTW_COLLECT_ENABLED=true` и `totw_limit>0` (lane=totw), публикация идемпотентна и не перезаписывает manual.
+- Ограничения: бюджет восстановления не подтверждён владельцем; внешние SStats-запросы не запускались; миграция не применялась к production; деплой не выполнялся.

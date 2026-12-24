@@ -13,9 +13,9 @@ export function usable(data: any): boolean {
 }
 
 // Database clock only. Lock order is always budget, then flight.
-async function reserve(id: string, owner: string, personal: boolean, timeout: number, refresh: boolean, lane: 'sync'|'observe' = 'sync'): Promise<Slot> {
+async function reserve(id: string, owner: string, personal: boolean, timeout: number, refresh: boolean, lane: 'sync'|'observe'|'totw' = 'sync'): Promise<Slot> {
   return db().begin(async sql => {
-    const [budget] = await sql`select rpm, starts, cooldown, daily_limit, observe_reserved from public.sstats_budget where singleton for update`;
+    const [budget] = await sql`select rpm, starts, cooldown, daily_limit, observe_reserved, b16_reserved, totw_reserved, totw_limit from public.sstats_budget where singleton for update`;
     if (!budget) throw new Error('SStats quota unavailable');
     const [clock] = await sql`select floor(extract(epoch from clock_timestamp())*1000)::bigint as ms`;
     const now = Number(clock!.ms);
@@ -40,9 +40,14 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
     const reserveForObserve = Math.max(0, Number(budget.observe_reserved ?? 0));
     const effectiveLimit = lane === 'observe' ? Number(budget.daily_limit) : Math.max(0, Number(budget.daily_limit) - reserveForObserve);
     // Блокировка singleton уже взята. Отказ не расходует суточную квоту.
+    // B16 campaign cap (separate, do not mix with TOTW).
     if (lane==='observe') {
-      const [campaign]=await sql`select b16_reserved from public.sstats_budget where singleton`;
-      if (!campaign || campaign.b16_reserved>=519) return {status:429,body:null};
+      if (Number(budget.b16_reserved ?? 0) >= 519) return {status:429,body:null};
+    }
+    // B21 TOTW restoration campaign cap (separate, owner-confirmed budget).
+    if (lane==='totw') {
+      const lim = Math.max(0, Number(budget.totw_limit ?? 0));
+      if (lim === 0 || Number(budget.totw_reserved ?? 0) >= lim) return {status:429,body:null};
     }
     const charged = await sql`with windowed as (
         select array(select t from unnest(daily_starts) t where t > ${now - 86400000}) recent
@@ -53,6 +58,7 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
       from windowed where singleton and cardinality(recent)<least(10000,${effectiveLimit}::int) returning singleton`;
     if (!charged.length) return { status:429, body:null };
     if (lane==='observe') await sql`update public.sstats_budget set b16_reserved=b16_reserved+1 where singleton`;
+    if (lane==='totw') await sql`update public.sstats_budget set totw_reserved=totw_reserved+1 where singleton`;
     await sql`delete from public.sstats_flights where expires <= ${now}`;
     await sql`insert into public.sstats_flights(fingerprint,owner,expires)
       values(${id},${owner},${now + timeout + 10000})
@@ -67,7 +73,7 @@ function retryDelay(header: string | null, attempt: number) {
 }
 
 export async function coordinated(url: URL, headers: Record<string,string>, timeout: number,
-  retries: number, send: typeof fetch, stats?: Stats, refresh = false, lane: 'sync'|'observe' = 'sync') {
+  retries: number, send: typeof fetch, stats?: Stats, refresh = false, lane: 'sync'|'observe'|'totw' = 'sync') {
   const canonical = new URL(url);
   canonical.searchParams.sort();
   canonical.hash = '';

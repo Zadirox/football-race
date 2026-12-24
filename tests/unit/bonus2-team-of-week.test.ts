@@ -44,12 +44,14 @@ describe('team of week (вариант C)', () => {
     expect(computeTeamOfWeekFromRows(rows,audit,payload.generatedAt,ok).weeks[0]?.status).toBe('insufficient_data');
     expect(payload.weeks).toHaveLength(1);
     const week = payload.weeks[0]!;
-    // 11 candidates exist, but coverage is incomplete => must NOT be published as final
+    // 11 candidates exist, but coverage is incomplete => must NOT be published as final.
+    // Preview slots are shown for transparency, but status/coverage remain non-final.
     expect(week.totalConfirmedCandidates).toBe(13);
     expect(week.coverageStatus).toBe('incomplete');
     expect(week.status).toBe('insufficient_data');
     expect(week.slots).toHaveLength(11);
-    expect(week.slots.every((s) => s.player === null)).toBe(true);
+    expect(week.slots.every((s) => s.player !== null)).toBe(true);
+    expect(week.slots.find((s) => s.slot === 'GK')!.player!.playerName).toBe('GK1');
     expect(week.coverageNote).toContain('Наличие 11 кандидатов не считается доказательством полноты');
   });
 
@@ -59,8 +61,11 @@ describe('team of week (вариант C)', () => {
       { matchKey: 'id=m1', providerPlayerId: 'GK1', playerName: 'GK1', teamName: 'T', position: 'GK', mapped: true, played: true, minutesPlayed: 90, status: 'resolved', maxProvenLevel: 'x1', finalizableNow: true },
     ];
     const payload = computeTeamOfWeekFromRows(rows, audit as any, '2026-12-21T00:00:00Z');
-    expect(payload.weeks[0]!.status).toBe('insufficient_data');
-    expect(payload.weeks[0]!.coverageStatus).toBe('incomplete');
-    expect(payload.weeks[0]!.slots.every((s) => s.player === null)).toBe(true);
+    const week = payload.weeks[0]!;
+    expect(week.status).toBe('insufficient_data');
+    expect(week.coverageStatus).toBe('incomplete');
+    // Preview shows real candidate, but week is not publishable/final.
+    expect(week.slots.find((s) => s.slot === 'GK')!.player!.playerName).toBe('GK1');
+    expect(week.slots.filter((s) => s.player === null)).toHaveLength(10);
   });
 });

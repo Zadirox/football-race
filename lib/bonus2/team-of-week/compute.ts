@@ -235,13 +235,15 @@ export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: Audit
       proposedPublicationMsk: bucket.meta.publication,
       status: publishable ? 'final' : 'insufficient_data',
       formation: '4-3-3',
-      slots: publishable ? slots : slots.map((s) => ({ ...s, player: null })),
+      // Показываем реальный предварительный состав из подтверждённых данных.
+      // Публикация/финальный статус остаются заблокированы snapshot-гейтом до подтверждения полного покрытия.
+      slots,
       totalConfirmedCandidates,
       coverageStatus,
       coverageNote,
       note: publishable
         ? `Полная команда недели по подтверждённым данным (покрытие подтверждено). Подтверждённых кандидатов: ${totalConfirmedCandidates}.`
-        : `Неделя не публикуется как финальная: ${!completeByCandidates ? 'недостаточно подтверждённых кандидатов для схемы 4-3-3.' : 'покрытие статистики недели не подтверждено.'} ${coverageNote}`,
+        : `Предварительный состав по доступным подтверждённым данным (не опубликован). ${!completeByCandidates ? 'Недостаточно подтверждённых кандидатов для полной схемы 4-3-3.' : 'Покрытие статистики недели не подтверждено.'} ${coverageNote}`,
     };
     weeks.push(week);
   }

@@ -223,3 +223,11 @@ B16 • Локально 30 снимков / 4 оценки / 0 очков shado
 B16 • 24.12.2026 09:12 UTC. b9ee554 отправлен в frontend-finish. Render обслуживает B16, Live SHA отдельно не прочитан. Только shadow, Legacy работает. 173 ожидают, 0/519, 210/210, резерв 60. Защита B16_PILOT.sql активна. Ожидание в сессии отменено владельцем. Следующий шаг — читать журнал и БД после освобождения квоты, не запускать пробу вручную. См. docs/bonus-2.0/B16_FINAL_PRODUCTION_REPORT.md.
 B16 • [Отчёт](B16_FINAL_PRODUCTION_REPORT.md). 51581748223 — ответ EU 200 br ×3. Проверки b11_replay и b16_missing, 85 пар без дублей. Read-only SSR с 66 формами, 26 личными записями. Локальный тест подтвердил хранение статистики без рейтинга и неизменность личной истории при добавлении невыставленной карточки.
 24.12 12:50 UTC. Последний успешный 51588397366, Render evt-dcmh9vu1egvs73emvqa0. Сохранены 161/173. Подробнее B16_FINAL_PRODUCTION_REPORT.md, B16_PARSER_REFRESH.sql и B16_FINISH.sql уже применены.
+B18 • Production 85b9979b51701c72f82355781ec4c5ce9fe120d6, защищённый observe 51643682111 success 24.12.2026 18:27 UTC. FIC +31. 171/173, 5337 снимков, 358/519, осталось 161. Shadow. Legacy 211/3830, дублей 0. 0 стабильных, 176 ждут вторую проверку 25.12 с 06:09 UTC, 89 без достаточных данных. 186 без исходного enabled-снимка. NO-GO. Далее сверить плановые подтверждения, 2 TRC и подлинные исходные снимки. Порядок B18 в docs/bonus-2.0/B13_RELEASE.md.
+
+## B21 (2026-12-25, локально)
+- Код: `d683af9` (ToW snapshot catalog + preview + coverage facts) + текущий B21 commit (миграция публикаций/history, totw campaign counter, авто-публикация, gated collector).
+- Проверки: `npx tsc --noEmit -p tsconfig.json` PASS; `npx vitest run tests/unit/bonus2-team-of-week.test.ts tests/unit/bonus2-team-of-week-snapshot.test.ts` PASS (6/6); `npm run build` PASS.
+- DB-факты (read-only): 7 недель, 0 публикаций, covered=false; snapshot valid/latest 5337 (171 матч, 2634 игрока); missing in-scope 153 (145 FT). Неделя 07-13.12: 591 snapshot по 19 матчам недели, но только 3 in-scope покрыты из 50.
+- SStats: 0 запросов выполнено. Бюджет кампании B16 111 остаток (не трогался). totw_limit по умолчанию 0 (не подтверждён).
+- Не выполнено: деплой, применение миграции в production, UI browser smoke, дозагрузка missing матчей, новый подтверждённый cron-run после деплоя.

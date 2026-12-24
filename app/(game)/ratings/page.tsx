@@ -94,10 +94,11 @@ async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?:
   try {
     const sql = db();
     const evalRows = await sql<Array<{ profile_id: string; status: string; proven_multiplier: number | string | null }>>`
-      select profile_id, status, proven_multiplier
+      select distinct on (lineup_slot_id) profile_id, status, proven_multiplier
       from player_performance_evaluations
       where season_id = ${snapshot.season.id}::uuid and engine_mode='enabled'
-        and finalizable_now and finalized_at is not null and status='resolved'
+        and finalizable_now and finalized_at is not null and status='resolved' and lineup_slot_id is not null
+      order by lineup_slot_id,last_evaluated_at desc,id desc
     `;
     const byProfile = new Map<string, ManagerSlotInput[]>();
     for (const row of evalRows) {

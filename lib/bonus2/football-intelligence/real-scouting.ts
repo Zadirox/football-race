@@ -75,16 +75,16 @@ function reasonFor(form: PlayerFormSummary | null, card: OwnedCardView, availabl
     const confirmed = form.lastMatches.filter((m) => m.status === 'confirmed').length;
     const avg = avgMultiplier(form);
     if (confirmed === 0) {
-      parts.push('Нет подтверждённой истории формы в кэшированной выборке.');
+      parts.push('Пока доступны только предварительные данные.');
     } else {
       parts.push(`Подтверждённых матчей: ${confirmed}.`);
       if (avg !== null) parts.push(`Средний подтверждённый множитель ${avg.toFixed(2)}.`);
       parts.push(form.trend === 'up' ? 'Динамика положительная.' : form.trend === 'down' ? 'Динамика снижается.' : form.trend === 'stable' ? 'Динамика стабильная.' : 'Динамика не определена.');
     }
   } else {
-    parts.push('Для этой карточки нет подтверждённой истории формы в кэшированной выборке.');
+    parts.push('По этой карточке пока нет статистики.');
   }
-  parts.push(`Доступна для ${availableMatchCount} предстоящего матча(ей) из вашей коллекции.`);
+  parts.push(`Подходящих матчей: ${availableMatchCount}.`);
   if (nextLocked) parts.push('Ближайший подходящий матч уже заблокирован для изменения состава.');
   return parts.join(' ');
 }
@@ -131,7 +131,7 @@ export async function buildRealScoutingReport(
   now = new Date(),
 ): Promise<RealScoutingReport> {
   const [matches, ownedCards] = await Promise.all([
-    listLineupMatches(ctx.seasonId),
+    listLineupMatches(ctx.seasonId,{scouting:true}),
     listCollection(ctx.profileId, ctx.seasonId),
   ]);
 

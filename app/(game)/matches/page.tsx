@@ -1,3 +1,4 @@
+import { seasonMatchArchive } from '@/lib/repo/match-archive';
 import { MatchesClient } from './MatchesClient';
 import { loadCurrentPredictionSnapshot } from '@/lib/repo/season';
 import { getViewer } from '@/lib/auth/session';
@@ -16,7 +17,7 @@ async function getActiveSeasonId(): Promise<string | null> {
   }
 }
 
-export default async function MatchesPage() {
+export default async function MatchesPage({searchParams}:{searchParams:Promise<{tab?:string;match?:string}>}) {
   const snapshot = await loadCurrentPredictionSnapshot();
   if (process.env.NODE_ENV === 'production' && (snapshot.demo || snapshot.degraded || !hasDatabase())) {
     return <p>Данные сезона временно недоступны.</p>;
@@ -24,10 +25,18 @@ export default async function MatchesPage() {
   const viewer = await getViewer().catch(() => null);
   const seasonId = snapshot.season?.id ?? await getActiveSeasonId();
 
+  const params=await searchParams;
+  const archive=params.tab==='archive';
+  const requested=typeof params.match==='string'?params.match:'';
+  let matches=snapshot.matches;
+  if(seasonId && !snapshot.demo && hasDatabase() && (archive || (requested && !matches.some(m=>m.id===requested)))){
+    const extra=await seasonMatchArchive(seasonId,viewer?.profileId??null,archive?undefined:requested);
+    matches=archive?extra:[...extra,...matches];
+  }
   let lineupsByMatch: Record<string, LineupSlotView[]> = {};
-  if (viewer?.profileId && seasonId && hasDatabase() && snapshot.matches.length > 0) {
+  if (viewer?.profileId && seasonId && hasDatabase() && !archive && matches.length > 0) {
     const entries = await Promise.all(
-      snapshot.matches.map(async (m) => {
+      matches.map(async (m) => {
         try {
           const slots = await getMyLineup(m.id, viewer.profileId!, seasonId);
           return [m.id, slots] as const;
@@ -41,7 +50,7 @@ export default async function MatchesPage() {
 
   return (
     <MatchesClient
-        matches={snapshot.matches}
+        matches={matches}
         gameDate={snapshot.matchday?.gameDate}
         lineupsByMatch={lineupsByMatch}
         isAuthenticated={Boolean(viewer?.profileId)}

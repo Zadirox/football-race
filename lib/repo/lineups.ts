@@ -265,7 +265,7 @@ function emptySlots(matchId: string): LineupSlotView[] {
 
 export async function listLineupMatches(
   seasonId: string,
-  opts?: { date?: string },
+  opts?: { date?: string; scouting?: boolean },
   sql: DbClient = db(),
 ): Promise<MatchLineupView[]> {
   const targetDate = opts?.date ?? gameDateOf(new Date());
@@ -289,13 +289,13 @@ export async function listLineupMatches(
       join matchdays md on md.id = mm.matchday_id
       join matches m on m.id = mm.match_id
      where md.season_id = ${seasonId}
-       and md.game_date = ${targetDate}::date
+       and ${opts?.scouting ? sql`m.kickoff_utc>now() and m.status='NS'` : sql`md.game_date = ${targetDate}::date`}
        and mm.in_scope
      order by m.kickoff_utc asc, m.id asc
   `;
 
   // Fallback (option A): if no matches for today, show the nearest next open matchday with matches.
-  if (rows.length === 0 && !opts?.date) {
+  if (rows.length === 0 && !opts?.date && !opts?.scouting) {
     const [next] = await sql<{ game_date: string }[]>`
       select md.game_date::text as game_date
         from matchday_matches mm

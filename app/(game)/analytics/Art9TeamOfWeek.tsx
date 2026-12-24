@@ -67,7 +67,7 @@ function Portrait({player,compact}:{player:TeamOfWeekPlayer;compact:boolean}) {
   return source ? <img key={source} className={compact?undefined:'t-spotportrait'} src={source} width={compact?80:216} height={compact?100:270} alt="" decoding="async" onError={e=>{e.currentTarget.style.visibility='hidden';}}/> : null;
 }
 
-export function Art9TeamOfWeek({teamOfWeek, ownedCollection = []}: { teamOfWeek?: TeamOfWeekPayload | null; ownedCollection?: OwnedCard[] }) {
+export function Art9TeamOfWeek({teamOfWeek, ownedCollection = [], demo=false}: { demo?:boolean; teamOfWeek?: TeamOfWeekPayload | null; ownedCollection?: OwnedCard[] }) {
   const weeks = teamOfWeek?.weeks ?? [];
   const [weekKey,setWeekKey] = useState('');
   const [slot,setSlot] = useState<Slot>('ST');
@@ -123,7 +123,7 @@ export function Art9TeamOfWeek({teamOfWeek, ownedCollection = []}: { teamOfWeek?
       </div>
     </header>
     <div className="t-strip">
-      <div className="t-status" data-status={finalExample?'final':filled?'draft':'empty'}><i aria-hidden="true"/>{finalExample?'Состав в примере':filled?'Черновик · не опубликовано':'Нет данных'} <span className="t-demo">ДЕМО</span></div>
+      <div className="t-status" data-status={finalExample?'final':filled?'draft':'empty'}><i aria-hidden="true"/>{finalExample?(demo?'Состав в примере':'Состав опубликован'):filled?'Черновик · не опубликовано':'Нет данных'} {demo&&<span className="t-demo">ДЕМО</span>}</div>
       <span className="t-coverage">{filled}/11 позиций</span>
       {finalExample&&<><button type="button" disabled={alreadyPlayed} data-team-action="present" onClick={present}>{alreadyPlayed?'Состав уже представлен':<><svg className="t-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Представить состав</>}</button><button ref={skip} data-team-action="skip" type="button" hidden={!showing} onClick={()=>finish(true)}>Пропустить</button></>}
     </div>
@@ -146,7 +146,7 @@ export function Art9TeamOfWeek({teamOfWeek, ownedCollection = []}: { teamOfWeek?
       <aside className="t-detail" ref={detail} aria-label="Разбор футболиста" aria-live="polite">
         {p && active ? <>
           <div className="t-spot"><div className="t-spotbg" aria-hidden="true">{SLOT_LABELS[active.slot]}</div><Portrait player={p} compact={false}/><div className="t-spotid"><span className="t-eyebrow">{active.label}</span><h3>{p.playerName}</h3><span className="t-club">{p.teamName ?? 'Клуб не указан'}</span>{owned&&<span className="t-owned">В вашей коллекции</span>}</div></div>
-          <div className="t-breakdown"><h4>Выступление</h4><dl><div><dt>Средний множитель</dt><dd>×{number(p.avgPerformanceMultiplier)}</dd></div><div><dt>Игровое время, мин</dt><dd>{number(p.totalMinutes)}</dd></div>{teamOfWeek?.criteriaStatus==='approved'&&<div><dt>Оценка отбора</dt><dd>{number(p.score)}</dd></div>}</dl><h4>{finalExample?'Почему в составе примера':'Почему в черновике'}</h4><p>Подтверждённых матчей: {number(p.confirmedMatches)}. {p.matchLabels.length?'Матчи: '+p.matchLabels.join('; ')+'.':'Доступна подтверждённая статистика выступления.'}</p><small>{teamOfWeek?.criteriaStatus!=='approved'?'Критерии отбора не утверждены. Статистика демонстрационная.': 'Статистика демонстрационная.'}</small></div>
+          <div className="t-breakdown"><h4>Выступление</h4><dl><div><dt>Средний множитель</dt><dd>×{number(p.avgPerformanceMultiplier)}</dd></div><div><dt>Игровое время, мин</dt><dd>{number(p.totalMinutes)}</dd></div>{teamOfWeek?.criteriaStatus==='approved'&&<div><dt>Оценка отбора</dt><dd>{number(p.score)}</dd></div>}</dl><h4>{finalExample?'Почему в составе':'Почему в черновике'}</h4><p>Подтверждённых матчей: {number(p.confirmedMatches)}. {p.matchLabels.length?'Матчи: '+p.matchLabels.join('; ')+'.':'Доступна подтверждённая статистика выступления.'}</p><small>{!demo?'По подтверждённым выступлениям недели.':teamOfWeek?.criteriaStatus!=='approved'?'Критерии отбора не утверждены. Статистика демонстрационная.': 'Статистика демонстрационная.'}</small></div>
         </> : <div className="t-breakdown">Выберите футболиста на поле.</div>}
       </aside>
     </div> : <section className="t-empty"><TeamIcon/><span className="t-eyebrow">Состав недоступен</span><h3>На эту неделю нет состава</h3><p>Выберите другую неделю. Отсутствие данных не означает, что игроки не выступали.</p>{week?.coverageNote&&<p>{week.coverageNote}</p>}</section>}

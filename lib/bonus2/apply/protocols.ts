@@ -91,7 +91,9 @@ export async function processProtocol(sql:Db, job:Job, fetchData:()=>Promise<unk
   } catch(error) {
     const retry=computeNextRecheck(lock.retry_from??lock.stamp,lock.attempt);
     const paused=(error as {status?:number})?.status===429;
-    await sql`update bonus2_protocol_queue set lease=null,reason=${paused?'quota':'failed'},
+    const reason=error instanceof Error && ['invalid_side','missing_team_statistics','changed_match','cached_confirmation'].includes(error.message)
+      ? error.message : 'failed';
+    await sql`update bonus2_protocol_queue set lease=null,reason=${paused?'quota':reason},
       attempt=attempt+${paused?0:1}::int,retry_from=case when ${paused} then retry_from else coalesce(retry_from,now()) end,
       next_at=case when ${paused} then now()+interval '5 minutes' when ${retry.manualReview} then null
         else greatest(now()+interval '5 minutes',${retry.nextRecheckAt}::timestamptz) end where lease=${token}`;

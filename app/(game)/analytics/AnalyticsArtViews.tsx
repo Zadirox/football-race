@@ -45,7 +45,7 @@ function Graph({matches,index,onSelect}:GraphProps){
   const gradientId=useId().replace(/:/g,'');
   const root=useRef<HTMLDivElement>(null);
   const x=(i:number)=>10+(matches.length===1?40:i/(matches.length-1)*80);
-  const y=(n:number)=>Math.max(12,Math.min(87,87-(n-5.8)/2.8*75));
+  const y=(n:number)=>Math.max(32,Math.min(87,87-(n-5.8)/2.8*55));
   const coords=matches.map((m,i)=>m.rating===null?null:[x(i)*10,y(m.rating)*2.3]);
   const segments:number[][][]= [];
   let run:number[][]=[];
@@ -61,7 +61,7 @@ function Graph({matches,index,onSelect}:GraphProps){
     root.current?.querySelector<HTMLButtonElement>(`[data-form-point="${next}"]`)?.focus();
   };
   if(!segments.length){
-    return <div ref={root}><Empty heading="Нет оценок для графика" description="Появятся после первых матчей с доступной статистикой."/>
+    return <div ref={root}><Empty heading="Нет оценок для графика" description="Оценки появятся, когда их передаст поставщик."/>
       {onSelect&&matches.length>0&&<div className="art9-match-points" aria-label="Выбрать матч без оценки">{matches.map((m,i)=><button type="button" className="fra-link" key={m.id} data-form-point={i} tabIndex={i===index?0:-1} aria-pressed={i===index} onClick={()=>onSelect(i)} onKeyDown={e=>onKey(e,i)}>{m.date}</button>)}</div>}
     </div>;
   }
@@ -137,16 +137,16 @@ export function ArtScouting({fixture,catalogCards,demo,realScouting,onForm}:{rea
   };
   const selected=picks.find(p=>p?.id===choice);
   return <section className="fr-analysis fra-scout">
-    <div className="fra-heading"><div><p className="fra-kicker">Футбольная разведка <span>02</span></p><h1>Два кандидата.<br/>Твой выбор.</h1><p>Сравни форму и соперников, прежде чем выбрать игрока для состава.</p></div></div>
+    <div className="fra-heading"><div><p className="fra-kicker">Футбольная разведка <span>02</span></p><h1>{players.length>1?<>Два кандидата.<br/>Твой выбор.</>:players.length?'Один кандидат':'Скаутинг'}</h1><p>{players.length>1?'Сравни форму и соперников, прежде чем выбрать игрока для состава.':'Форма и ближайшие матчи футболистов коллекции.'}</p></div></div>
     {players.length?<>
-      <div className="fra-dual-picks">{picks.map((p,i)=><label className="fra-select" key={i}>{i?'Второй кандидат':'Первый кандидат'}<select data-scout-player={i} value={p?.id??''} aria-label={i?'Второй кандидат':'Первый кандидат'} onChange={e=>choose(i,e.target.value)}>{!p&&<option value="">Нет второго игрока</option>}{players.map(candidate=><option key={candidate.id} value={candidate.id}>{candidate.name}</option>)}</select></label>)}</div>
+      <div className="fra-dual-picks">{picks.map((p,i)=><label className="fra-select" key={i}>{i?'Второй кандидат':'Первый кандидат'}<select disabled={!p} data-scout-player={i} value={p?.id??''} aria-label={i?'Второй кандидат':'Первый кандидат'} onChange={e=>choose(i,e.target.value)}>{!p&&<option value="">Нет второго игрока</option>}{players.map(candidate=><option key={candidate.id} value={candidate.id}>{candidate.name}</option>)}</select></label>)}</div>
       <div className="fra-duel" data-scout-stage>{picks.map((p,i)=>p?<article className={`fra-candidate ${i?'away':'home'}`} key={i}>
         <Spotlight player={p} demo={demo}/><div className="fra-player-meta"><p className="fra-kicker">{p.club}</p><h2>{p.name}</h2><p>{p.position}</p></div>
         <div className="fra-candidate-form" aria-label={`Оценки пяти матчей: ${p.matches.length?p.matches.map(m=>m.date+': '+decimal(m.rating)).join('; '):'нет данных'}`}><div><h3>{!demo&&p.matches.some(m=>m.status==='preliminary')?'Форма · предварительно':'Форма'}</h3><span>{decimal(p.average)}</span></div><Graph matches={p.matches}/></div>
         <div className="fra-next"><span>Ближайший матч</span><strong>{p.next?.club??'Нет данных'}</strong><small>{p.next?`${p.next.date} · ${p.next.place}`:'Расписание пока не передано'}</small><Tag kind="pending">{p.next?.status??'Ожидает подтверждения'}</Tag></div>
         <button className="fra-choose" type="button" data-scout-note={p.id} aria-pressed={selected?.id===p.id} onClick={()=>setChoice(choice===p.id?'':p.id)}>{selected?.id===p.id?'Отмечен для сравнения':'Отметить кандидата'}</button>
       </article>:<div className="fra-candidate art9-candidate-empty" key={i}><Empty heading="Нет второго кандидата" description="Сравнение доступно при наличии двух карточек."/></div>)}</div>
-    </>:<Empty heading="Нет доступных кандидатов" description="Рекомендации появятся для доступных карточек вашей коллекции и матчей."/>}
+    </>:<Empty heading="Нет доступных кандидатов" description={!realScouting?'Не удалось получить календарь или коллекцию.':!realScouting.ownedCardsConsidered?'В коллекции пока нет карточек.':!realScouting.upcomingMatchesConsidered?'В календаре пока нет ближайших матчей.':'Для ближайших матчей нет подходящих карточек.'}/>}
     <div className="fra-tail"><p><Tag>{demo?'Демонстрационные данные · не влияют на игру':'Рекомендательный слой · состав не меняется'}</Tag></p><button className="fra-link" type="button" onClick={onForm}>Открыть аналитику <Arrow/></button></div>
     <div className="fra-local" role="status">{selected?`${selected.name} отмечен для сравнения. Состав не изменён.`:'Выбранный кандидат отмечается только здесь. Состав не меняется.'}</div>
     {!demo&&realScouting?.disclaimer&&<div className="fra-local">{realScouting.disclaimer}</div>}

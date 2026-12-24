@@ -135,7 +135,7 @@ export function scoutingPlayers(fixture:FootballIntelligencePayload, report:Real
     const form=fixture.forms.find(f=>f.playerKey===rec.playerKey) ?? fixture.forms.find(f=>!f.instanceIds&&matchesName(f.playerName,rec.playerName)&&normClub(f.teamName)===normClub(rec.teamName)&&f.position===rec.position);
     const owned=cards.find(c=>c.instanceId===rec.cardInstanceId)??null;
     const player:ArtPlayer=form?formToPlayer(form,cards):{id:rec.cardInstanceId,name:rec.playerName,club:rec.teamName??'Клуб не указан',position:pos(rec.position),card:referenceCard(rec.playerName,rec.teamName),ownedCard:owned,matches:[],average:null,next:null};
-    result.push({...player,id:rec.cardInstanceId,ownedCard:owned??player.ownedCard,next:rec.nextMatchLabel?{club:rec.nextMatchLabel,date:shortDate(rec.nextMatchKickoffUtc,true),place:`Доступно матчей: ${rec.availableMatchCount}`,status:rec.lockedForNextMatch?'Состав заблокирован':'Состав доступен'}:null});
+    result.push({...player,id:rec.cardInstanceId,ownedCard:owned??player.ownedCard,next:rec.nextMatchLabel?{club:rec.nextMatchLabel,date:shortDate(rec.nextMatchKickoffUtc,true),place:`Доступно матчей: ${rec.availableMatchCount}`,status:rec.lockedForNextMatch?'Состав заблокирован':'Подходящий матч'}:null});
   }
   return result;
 }
@@ -151,10 +151,10 @@ function demoLedger():LedgerItem[] {
 export function ledgerItems(reports:CardBonusReportView[], demo:boolean):LedgerItem[] {
   if(demo) return demoLedger();
   return reports.flatMap(report=>report.items.map(item=>({
-    id:`${item.reportId}:${item.lineupSlotId}`,playerId:`${item.cardName}|${item.cardTeamName??''}`,playerName:item.cardName,photo:item.cardPhotoUrl,
+    id:`${item.reportId}:${item.lineupSlotId}`,playerId:item.playerKey??`${item.cardName}|${item.cardTeamName??''}`,playerName:item.cardName,photo:item.cardPhotoUrl,
     match:`${item.homeTeamName} · ${item.awayTeamName}`,date:shortDate(item.kickoffAt,true),
     status:item.awarded?'confirmed' as const:'noaward' as const,multiplier:item.performanceMultiplier ?? null,points:item.awarded?finite(item.points):null,
-    reason:item.performanceMultiplier != null ? `Выступление ×${item.performanceMultiplier}. Компенсация ×${item.compensationMultiplier ?? '—'}. Итог включает компенсацию.` : item.source==='historical'?'Историческая запись подтверждённого отчёта. Основание и множитель не переданы.':'Фактический результат отчёта. Отдельное основание и множитель в текущем контракте не переданы.',
+    reason:!item.awarded?'По результатам проверки очки не начислены.':item.performanceMultiplier != null ? `База: ${item.basePoints??'—'} очков. Выступление ×${item.performanceMultiplier}. Компенсация ×${item.compensationMultiplier ?? '—'}. Итог включает компенсацию.` : 'Начисление по прежним правилам. Множитель не указан.',
     protocolId:item.matchId||null,source:item.source,
   })));
 }

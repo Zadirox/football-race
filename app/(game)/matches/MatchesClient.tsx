@@ -240,7 +240,7 @@ function Archive({ matches, metaById, demo }: { matches: MatchView[]; metaById: 
       <label className="mc-search"><span aria-hidden="true">⌕</span><input type="search" aria-label="Найти клуб или турнир" placeholder="Клуб или турнир" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
     </div>
     <div aria-live="polite">
-      <div className="mc-list-heading"><span>Матчи / {demo ? 'Демо-данные' : 'Текущий игровой день'}</span><span>Найдено: {filtered.length}</span></div>
+      <div className="mc-list-heading"><span>Матчи / {demo ? 'Демо-данные' : 'Текущий сезон'}</span><span>Найдено: {filtered.length}</span></div>
       {filtered.length ? <ul className="mc-fixture-list">{filtered.map(match => {
         const meta = metaById[match.id];
         return <li key={match.id}><Link className="mc-fixture" href={'/matches?tab=overview&' + new URLSearchParams({ match: match.id }).toString()}>

@@ -232,7 +232,7 @@ export function buildIntelligence(rows: DryRunRow[], matches: AuditMatch[], real
         performanceMultiplier: LEVEL_MULT[r.maxProvenLevel],
         performanceReason: reasonLabel(r),
         compensationMultiplier,
-        finalPoints: r.total ?? finalPoints ?? provisionalPoints,
+        finalPoints: real && status!=='confirmed' ? null : r.total ?? finalPoints ?? provisionalPoints,
         status: status === 'confirmed' ? 'final' : status === 'not_participated' ? 'not_participated' : status === 'missing' ? 'pending_unknown' : 'preliminary',
         correctionNote: r.topupPossible ? 'Возможна корректировка только как доначисление после подтверждения данных.' : null,
         source: real ? 'real' : 'cached_fixture',

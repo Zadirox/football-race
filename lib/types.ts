@@ -352,6 +352,8 @@ export type MatchLineupView = {
 export type CardBonusReportSource = 'batch' | 'historical';
 
 export type CardBonusReportItemView = {
+  basePoints?: number | null;
+  playerKey?: string;
   performanceMultiplier?: number | null;
   compensationMultiplier?: number | null;
   reportId: string;

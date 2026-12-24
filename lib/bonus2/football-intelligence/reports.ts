@@ -2,7 +2,7 @@ import type { CardAccrualHistoryItem, PersonalReports, PlayerFormSummary } from 
 
 const POS_ORDER = ['GK', 'DEF', 'MID', 'FWD'] as const;
 
-export function buildPersonalReports(forms: PlayerFormSummary[], history: CardAccrualHistoryItem[]): PersonalReports {
+export function buildPersonalReports(forms: PlayerFormSummary[], history: (Pick<CardAccrualHistoryItem,'playerKey'|'playerName'|'position'|'status'|'performanceMultiplier'|'finalPoints'> & {basePoints:number|null})[], personal=false): PersonalReports {
   const finalHistory = history.filter((h) => h.status === 'final');
 
   const byPlayer = new Map<string, { playerKey: string; playerName: string; position: PlayerFormSummary['position']; totalFinalPoints: number; multSum: number; multCount: number; confirmedMatches: number }>();
@@ -20,7 +20,7 @@ export function buildPersonalReports(forms: PlayerFormSummary[], history: CardAc
     .slice(0, 8);
 
   const finalizedSlots = finalHistory.length;
-  const totalBasePoints = finalHistory.reduce((s, h) => s + h.basePoints, 0);
+  const totalBasePoints = finalHistory.flatMap(h=>h.basePoints===null?[]:[h.basePoints]).reduce((s,n)=>s+n,0);
   const totalFinalPoints = finalHistory.reduce((s, h) => s + (h.finalPoints ?? 0), 0);
   const multVals = finalHistory.map((h) => h.performanceMultiplier).filter((v): v is number => typeof v === 'number');
   const avgMultiplier = multVals.length ? multVals.reduce((a, b) => a + b, 0) / multVals.length : null;
@@ -40,7 +40,8 @@ export function buildPersonalReports(forms: PlayerFormSummary[], history: CardAc
   const positionHistory = Array.from(byPos.values()).map((r) => ({ position: r.position, matches: r.matches, avgMultiplier: r.multCount ? r.multSum / r.multCount : null, totalPoints: r.points }));
 
   const distMap = new Map<string, number>();
-  for (const h of history) {
+  for (const h of personal?finalHistory:history) {
+    if(personal && h.performanceMultiplier==null)continue;
     const label = h.status === 'not_participated' ? 'нет участия' : h.status === 'pending_unknown' ? 'неизвестно' : h.status === 'preliminary' ? `предв. x${h.performanceMultiplier ?? 0}` : `x${h.performanceMultiplier ?? 0}`;
     distMap.set(label, (distMap.get(label) ?? 0) + 1);
   }
@@ -63,12 +64,12 @@ export function buildPersonalReports(forms: PlayerFormSummary[], history: CardAc
       totalBasePoints,
       totalFinalPoints,
       avgMultiplier,
-      note: 'Расчёт по кэшированной тестовой выборке. Фактические начисления в продукте не изменялись и не пересчитывались.',
+      note: personal?'Очки включают прежние начисления. База и множители учитываются только для выступлений с известными коэффициентами.':'Расчёт по кэшированной тестовой выборке. Фактические начисления в продукте не изменялись и не пересчитывались.',
     },
     bonusPointsByPosition,
     multiplierDistribution,
     stability,
     positionHistory,
-    factsLabel: 'Показаны фактические результаты кэшированной тестовой выборки (dry-run). Это не прогноз и не live-начисление.',
+    factsLabel: personal?'Ваши подтверждённые результаты за сезон.':'Показаны фактические результаты кэшированной тестовой выборки (dry-run). Это не прогноз и не live-начисление.',
   };
 }

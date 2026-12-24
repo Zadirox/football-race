@@ -15,6 +15,8 @@ type ReportItemDbRow = {
   match_id: string | null;
   awarded: boolean;
   points: number | string;
+  base_points?: number;
+  player_key?: string;
   card_name: string;
   card_photo_url: string | null;
   card_team_name: string | null;
@@ -53,6 +55,7 @@ function mapItem(row: ReportItemDbRow): CardBonusReportItemView {
     matchId: row.match_id ?? '',
     awarded: row.awarded,
     points: toNum(row.points),
+    basePoints: row.base_points ?? null, playerKey: row.player_key,
     performanceMultiplier: row.performance_multiplier ?? null,
     compensationMultiplier: row.compensation_multiplier ?? null,
     cardName: row.card_name,
@@ -72,7 +75,7 @@ function mapItem(row: ReportItemDbRow): CardBonusReportItemView {
   };
 }
 
-async function listHistoricalAwardedItems(profileId: string, seasonId: string, sql: DbClient): Promise<CardBonusReportItemView[]> {
+async function listHistoricalAwardedItems(profileId: string, seasonId: string, sql: DbClient, allResults=false): Promise<CardBonusReportItemView[]> {
   // Pre-feature/historical awarded bonuses not represented in report items.
   const rows = await sql<any[]>`
     select
@@ -80,8 +83,8 @@ async function listHistoricalAwardedItems(profileId: string, seasonId: string, s
       lcr.profile_id,
       lcr.lineup_slot_id::text as lineup_slot_id,
       lcr.match_id::text as match_id,
-      true as awarded,
-      lcr.points,
+      lcr.awarded,
+      lcr.points, c.id::text as player_key,
       c.player_name as card_name,
       c.photo_url as card_photo_url,
       coalesce(nt.name, c.nationality) as card_team_name,
@@ -103,12 +106,13 @@ async function listHistoricalAwardedItems(profileId: string, seasonId: string, s
     left join national_teams nt on nt.id = c.national_team_id
     where lcr.profile_id = ${profileId}
       and ls.season_id = ${seasonId}
-      and lcr.awarded = true
+      and (lcr.awarded or (${allResults} and lcr.method='manual'))
+      and ls.profile_id=lcr.profile_id and ls.match_id=lcr.match_id and ls.card_instance_id=lcr.card_instance_id
       and not exists (
         select 1 from card_bonus_report_items i where i.lineup_slot_id = lcr.lineup_slot_id and i.awarded = true
       )
     order by coalesce(lcr.awarded_at, lcr.created_at, m.kickoff_utc) desc
-    limit 200
+
   `;
   return rows.map((r) => mapItem(r as ReportItemDbRow));
 }
@@ -117,6 +121,7 @@ export async function listCardBonusReportsForProfile(
   profileId: string,
   seasonId: string,
   sql: DbClient = db(),
+  allResults=false,
 ): Promise<CardBonusReportView[]> {
   if (!hasDatabase()) return [];
   const rows = await sql<ReportItemDbRow[]>`
@@ -127,6 +132,7 @@ export async function listCardBonusReportsForProfile(
       i.match_id::text as match_id,
       i.awarded,
       i.points,
+      perf.base_points, coalesce('p:'||perf.provider_player_id, ci.card_id::text) as player_key,
       perf.multiplier as performance_multiplier, perf.compensation as compensation_multiplier,
       i.card_name,
       i.card_photo_url,
@@ -142,10 +148,11 @@ export async function listCardBonusReportsForProfile(
       i.created_at,
       s.seen_at
     from card_bonus_report_items i
+    left join card_instances ci on ci.id=i.card_instance_id
     join card_bonus_reports r on r.id = i.report_id
     left join lateral (
       select case when e.awarded_points=e.proven_points then e.proven_multiplier else e.provisional_multiplier end::float as multiplier,
-             a.multiplier::float as compensation, a.total_points
+             a.multiplier::float as compensation, a.total_points,e.base_points::int as base_points,e.provider_player_id
         from player_performance_evaluations e
         join catchup_points_awards a on a.profile_id=e.profile_id and a.season_id=e.season_id
           and a.source_event_key='card_bonus:' || e.lineup_slot_id::text and a.source_kind='card_bonus'
@@ -161,11 +168,14 @@ export async function listCardBonusReportsForProfile(
       -- Доначисление создаёт новую версию полного итога. В журнале показываем только действующую.
       and (r.summary->>'unified' is distinct from 'true' or i.points=perf.total_points)
     order by i.created_at desc, i.id desc
-    limit 500
+
   `;
 
   const byReport = new Map<string, CardBonusReportView>();
+  const seenSlots=new Set<string>();
   for (const row of rows) {
+    if(row.lineup_slot_id && seenSlots.has(row.lineup_slot_id))continue;
+    if(row.lineup_slot_id)seenSlots.add(row.lineup_slot_id);
     const item = mapItem(row);
     const existing = byReport.get(item.reportId);
     if (existing) {
@@ -185,14 +195,14 @@ export async function listCardBonusReportsForProfile(
     }
   }
 
-  const historical = await listHistoricalAwardedItems(profileId, seasonId, sql);
+  const historical = await listHistoricalAwardedItems(profileId, seasonId, sql,allResults);
   for (const item of historical) {
     byReport.set(item.reportId, {
       reportId: item.reportId,
       createdAt: item.createdAt,
       source: 'historical',
       totalPoints: item.points,
-      awardedCount: 1,
+      awardedCount: Number(item.awarded),
       items: [item],
     });
   }

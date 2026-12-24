@@ -46,7 +46,7 @@ export type TeamOfWeekWeek = {
 
 export type TeamOfWeekPayload = {
   generatedAt: string;
-  source: 'cached_fixture';
+  source: 'cached_fixture' | 'real';
   sourceLabel: string;
   criteriaVersion: string;
   criteriaStatus: 'proposed_pending_owner_approval' | 'approved' | 'rejected';

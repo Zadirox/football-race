@@ -187,7 +187,7 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
     if (release) await assertRelease(tx,mode,boundary);
     await linkDirect(tx,boundary);
   });
-  const jobs=opts?.observeOnly ? await dueProtocols(sql,leagueIds) : [];
+  const jobs=opts?.observeOnly ? await dueProtocols(sql,{...leagueIds,FIC:1168}) : [];
   if (opts?.observeOnly) {
     const [budget]=await sql`select b16_reserved, daily_limit,
       (select count(*) from unnest(daily_starts) t where t>extract(epoch from clock_timestamp())*1000-86400000) recent

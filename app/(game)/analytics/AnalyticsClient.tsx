@@ -97,8 +97,8 @@ export function AnalyticsClient({
         <div style={{ display: 'grid', gap: 16 }}>
           <ReportSection title="Сводка" subtitle={reports.factsLabel}>
             <div className={styles.kv}>
-              <div className={styles.kvItem}><span className={styles.kvLabel}>Финальных слотов</span><div className={styles.kvValue}>{reports.lineupEfficiency.finalizedSlots}</div></div>
-              <div className={styles.kvItem}><span className={styles.kvLabel}>Базовые очки</span><div className={styles.kvValue}>{reports.lineupEfficiency.totalBasePoints}</div></div>
+              <div className={styles.kvItem}><span className={styles.kvLabel}>Выступления</span><div className={styles.kvValue}>{reports.lineupEfficiency.finalizedSlots}</div></div>
+              <div className={styles.kvItem}><span className={styles.kvLabel}>Базовые очки</span><div className={styles.kvValue}>{!demo && reports.lineupEfficiency.avgMultiplier===null?'—':reports.lineupEfficiency.totalBasePoints}</div></div>
               <div className={styles.kvItem}><span className={styles.kvLabel}>Итоговые очки</span><div className={styles.kvValue}>{reports.lineupEfficiency.totalFinalPoints}</div></div>
               <div className={styles.kvItem}><span className={styles.kvLabel}>Средний множитель</span><div className={styles.kvValue}>{fmtNum(reports.lineupEfficiency.avgMultiplier, 2)}</div></div>
             </div>
@@ -106,7 +106,7 @@ export function AnalyticsClient({
           </ReportSection>
 
           <div className={styles.split}>
-            <ReportSection title="Лучшие футболисты выборки" subtitle="По итоговым очкам в подтверждённых записях кэшированной выборки.">
+            <ReportSection title="Лучшие футболисты" subtitle="По итоговым очкам за сезон.">
               <div className={styles.list}>
                 {reports.bestPlayers.map((p) => (
                   <div key={p.playerKey} className={styles.matchRow}>
@@ -121,7 +121,7 @@ export function AnalyticsClient({
               </div>
             </ReportSection>
 
-            <ReportSection title="Распределение множителей" subtitle="Как часто встречаются уровни выступлений в выборке.">
+            <ReportSection title="Распределение множителей" subtitle="Только подтверждённые множители.">
               <div className={styles.list}>
                 {reports.multiplierDistribution.map((m) => (
                   <div key={m.level} className={styles.metricRow}><span>{m.level}</span><strong>{m.count}</strong></div>
@@ -131,7 +131,7 @@ export function AnalyticsClient({
             </ReportSection>
           </div>
 
-          <ReportSection title="Результативность по позициям" subtitle="Фактические подтверждённые записи выборки.">
+          <ReportSection title="Результативность по позициям" subtitle="Подтверждённые результаты за сезон.">
             <div className={styles.tableWrap}>
               <table className={styles.table}>
                 <thead><tr><th>Позиция</th><th>Матчей</th><th>Средний множитель</th><th>Итоговые очки</th></tr></thead>
@@ -148,7 +148,7 @@ export function AnalyticsClient({
 
                         {tab === 'scouting' && <ArtScouting fixture={fixture} catalogCards={catalogCards} demo={demo} realScouting={realScouting} onForm={()=>setTab('form')}/>}
 
-{tab === 'totw' && <Art9TeamOfWeek teamOfWeek={teamOfWeek} ownedCollection={ownedCollection} />}
+{tab === 'totw' && <Art9TeamOfWeek demo={demo} teamOfWeek={teamOfWeek} ownedCollection={ownedCollection} />}
         </div>
       </div>
     </Panel>

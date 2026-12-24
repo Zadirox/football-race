@@ -233,6 +233,8 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
       // B20: reuse already-confirmed shadow evaluation (2 independent observations, check done)
       // to avoid re-fetching SStats and re-waiting 6/24 in enabled mode.
       if (mode === 'enabled') {
+        const [alreadyEnabled] = await sql<any[]>`select 1 from player_performance_evaluations where lineup_slot_id=${id} and match_id=${slot.matchId} and engine_mode='enabled' and status='resolved' and finalizable_now=true limit 1`;
+        if (alreadyEnabled) { skipped++; continue; }
         const [shadowStable] = await sql<any[]>`
           select e.source_stats, e.provider_player_id, e.provider_match_id
           from player_performance_evaluations e
@@ -260,6 +262,10 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
           evaluationsStored++;
           continue;
         }
+        // No confirmed shadow result: if shadow already marked no_stats/held, don't spend SStats budget.
+        const [shadowHeld] = await sql<any[]>`select 1 from bonus2_checks where slot_id=${id} and mode='shadow' and phase='first' and reason in ('no_stats','incomplete_stats') and (next_at='infinity'::timestamptz or next_at is null) limit 1`;
+        if (shadowHeld) { skipped++; continue; }
+        // Otherwise fall through to normal enabled processing (new/fresh matches).
       }
 
       if (!requests.has(flash) && (processedMatchIds.size>=maxMatches || client.stats.requests>=maxExternalRequests)) {

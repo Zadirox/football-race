@@ -121,6 +121,45 @@ async function main() {
       assert.equal(repeated.evaluationsStored,0);
       assert.equal((await sql`select count(*)::int n from player_match_stat_snapshots`)[0]?.n,30);
       assert.equal((await sql`select count(*)::int n from bonus2_checks where next_at<first_ft+interval '6 hours' and reason is null`)[0]?.n,0);
+      // Только изолированный PostgreSQL и подставной транспорт, без запросов в интернет.
+      if (process.argv.includes('--transport')) {
+        const {SstatsClient}=await import('../../lib/bonus2/client');
+        const key=randomUUID();
+        const saved={...process.env};
+        Object.assign(process.env,{RENDER:'true',SSTATS_ENABLED:'true',SSTATS_API_KEY:key});
+        try {
+          let sends=0;
+          const options={lane:'observe' as const,usePersonalKey:true,maxRetries:0,minIntervalMs:0,
+            cacheDir:join(tmpdir(),'fr-b96',name),fetchImpl:async(url:Parameters<typeof fetch>[0],init?:RequestInit)=>{
+              sends++;
+              const headers=new Headers(init?.headers);
+              assert.equal(headers.get('accept-encoding'),'br, gzip');
+              assert.equal(headers.get('apikey'),key);
+              assert.equal(init?.redirect,'error');
+              const target=new URL(String(url));
+              assert.equal(target.origin,'https://eu.api.sstats.net');
+              const id=target.searchParams.get('id');
+              if(id==='http') return new Response(null,{status:503});
+              if(id==='headers') throw new DOMException('timeout','TimeoutError');
+              if(id==='body') return new Response(new ReadableStream({start(c){c.error(new DOMException('timeout','TimeoutError'))}}));
+              if(id==='invalid') return new Response('invalid');
+              return Response.json(protocol);
+            }};
+          const client=new SstatsClient(options);
+          const route='/Ls/GameLineups';
+          await assert.rejects(client.getJson('/Account/Info',{}));
+          await assert.rejects(new SstatsClient({...options,baseUrl:'https://eu.api.sstats.net.invalid'}).getJson(route,{}));
+          assert.equal(sends,0);
+          for(const [id,code] of Object.entries({http:'provider_http_503',headers:'headers_timeout',body:'body_timeout',invalid:'invalid_json'}))
+            await assert.rejects(client.getJson(route,{id}),{code});
+          assert.equal((await client.getJson(route,{id:'valid'})).status,200);
+          assert.equal((await client.getJson(route,{id:'valid'})).fromCache,true);
+          assert.equal(sends,5);
+          assert.deepEqual(client.stats.attempts.map(a=>a.http),[503,null,200,200,200]);
+          assert.equal(JSON.stringify(client.stats.attempts).includes(key),false);
+          console.log('B16 transport OK');
+        } finally {process.env=saved}
+      }
       await sql`update sstats_budget set b16_reserved=519`;
       const exhausted=await run();
       assert.ok(exhausted.budgetExhausted && !exhausted.httpRequests);

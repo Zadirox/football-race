@@ -176,7 +176,7 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
   if (baseUrl && !/^http:\/\/127\.0\.0\.1:\d+$/.test(baseUrl)) throw new Error('Invalid local mock');
   if (!baseUrl && process.env.SSTATS_ENABLED!=='true') return empty;
   const maxMatches = Math.max(0, opts?.maxMatches ?? Number.POSITIVE_INFINITY);
-  const maxExternalRequests = Math.max(0, opts?.maxExternalRequests ?? Number.POSITIVE_INFINITY);
+  let maxExternalRequests = Math.max(0, opts?.maxExternalRequests ?? Number.POSITIVE_INFINITY);
   const maxRetries = Math.max(0, opts?.maxRetries ?? 2);
   const client=new SstatsClient({baseUrl,usePersonalKey:!baseUrl,cacheDir:join(tmpdir(),'fr-b96',dbName),maxRetries,lane:opts?.observeOnly?'observe':'sync'});
   const errors:string[]=[];
@@ -193,6 +193,9 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
     const [budget]=await sql`select b16_reserved, daily_limit,
       (select count(*) from unnest(daily_starts) t where t>extract(epoch from clock_timestamp())*1000-86400000) recent
       from sstats_budget where singleton`;
+    if (budget && budget.b16_reserved>=3 && budget.b16_reserved<6) {
+      maxExternalRequests=Math.min(maxExternalRequests,6-budget.b16_reserved);
+    }
     if (!budget || budget.b16_reserved>=519 || Number(budget.recent)>=budget.daily_limit) {
       const [progress]=await sql`select count(*)::int as total,count(protocol)::int as loaded,
         count(*) filter(where stage=3)::int as stable,count(*) filter(where next_at is not null)::int as pending,
@@ -382,5 +385,5 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
       from bonus2_protocol_queue`;
   }
   if (errors.length && stopReason==='completed') stopReason='error';
-  return { progress,errors, mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots: slots.length, processedMatches: processedMatchIds.size, httpRequests: client.stats.requests, retries: client.stats.retries, snapshotsStored, evaluationsStored, skipped, budgetStopped, budgetExhausted, stopReason };
+  return { transport:client.stats.attempts,progress,errors, mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots: slots.length, processedMatches: processedMatchIds.size, httpRequests: client.stats.requests, retries: client.stats.retries, snapshotsStored, evaluationsStored, skipped, budgetStopped, budgetExhausted, stopReason };
 }

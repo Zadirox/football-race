@@ -70,7 +70,9 @@ export async function POST(request: Request) {
       : (r.processedMatches === 0 && r.evaluationsStored === 0 && r.skipped === 0 ? 'skipped' : 'success');
     const ok = !hasErrors && !r.budgetExhausted && (status !== 'skipped' || r.eligibleSlots===0);
     const httpStatus = ok ? 200 : (status === 'budget_exhausted' || status === 'budget_stopped_with_errors' ? 409 : 500);
-    return Response.json({ ok, status, pending: r.progress?.pending ?? null, observeOnly: true, result }, { status: httpStatus, headers: { 'cache-control': 'no-store' } });
+    const sha=process.env.RENDER_GIT_COMMIT;
+    const revision=sha && /^[a-f0-9]{40}$/.test(sha)?sha:null;
+    return Response.json({ ok, status, revision, pending: r.progress?.pending ?? null, observeOnly: true, result }, { status: httpStatus, headers: { 'cache-control': 'no-store' } });
   } catch (e) {
     const msg = 'Ошибка серверной обработки';
     return Response.json({ ok: false, reason: 'exception', error: msg.slice(0, 200) }, { status: 503, headers: { 'cache-control': 'no-store' } });

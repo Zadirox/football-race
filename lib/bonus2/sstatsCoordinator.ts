@@ -2,7 +2,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { db } from '../db';
 
-type Stats = { requests: number; retries: number; rateLimited: number; errors: number; cacheHits: number };
+export type AttemptInfo = { result:string; http:number|null; encoding:string; elapsedMs:number; bytes:number|null };
+type Stats = { attempts?:AttemptInfo[]; requests: number; retries: number; rateLimited: number; errors: number; cacheHits: number };
 type Slot = { wait: number; joining?: boolean } | { status: number; body: string | null } | { granted: true };
 
 export function usable(data: any): boolean {
@@ -23,7 +24,7 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
       if (flight.owner) return { wait: 200, joining: true };
       if (!refresh || flight.status !== 200) return { status: Number(flight.status), body: flight.body };
     }
-    const rpm = Math.min(personal ? 150 : 30, budget.rpm);
+    const rpm = Math.min(personal ? 100 : 30, budget.rpm);
     const starts = budget.starts.map(Number).filter((t: number) => t > now - 60000);
     const next = Math.max(Number(budget.cooldown),
       starts.length >= rpm ? starts[starts.length - rpm] + 60000 : 0,
@@ -78,30 +79,48 @@ export async function coordinated(url: URL, headers: Record<string,string>, time
       const slot = await reserve(id, owner, !!headers.apikey, timeout, refresh, lane);
       if ('status' in slot) {
         if (stats && slot.status === 200) stats.cacheHits++;
-        return new Response(slot.body, { status: slot.status, headers: { 'x-sstats-cache': 'hit' } });
+        return new Response(slot.body, { status: slot.status, headers: {
+          'x-sstats-cache':'hit', 'x-sstats-result':slot.status===429?'local_quota':'cached'
+        } });
       }
       if ('granted' in slot) break;
       if (slot.joining) refresh = false;
-      if (Date.now() + slot.wait > deadline) return new Response(null, {status:429});
+      if (Date.now() + slot.wait > deadline) return new Response(null, {status:429,headers:{'x-sstats-result':'local_wait_limit'}});
       await sleep(slot.wait + Math.ceil(Math.random()*100));
     }
 
     if (stats) { stats.requests++; if (attempt) stats.retries++; }
+    const start=Date.now();
+    let http:number|null=null,encoding='none';
     let status = 503;
+    let result='network_error';
+    let phase='headers';
     let body: string | null = null;
     let header = null;
     try {
       const response = await send(url, { headers, cache:'no-store', redirect:'error', signal:AbortSignal.timeout(timeout) });
-      status = response.status;
+      status = http = response.status;
+      const enc=response.headers.get('content-encoding');
+      encoding=enc===null?'identity':['br','gzip','deflate'].includes(enc)?enc:'other';
+      result = 'provider_http_'+status;
       header = response.headers.get('retry-after');
       if (status === 200) {
+        phase='body';
         body = await response.text();
-        if ((headers.apikey && body.includes(headers.apikey)) || !usable(JSON.parse(body))) status = 502;
+        phase='json';
+        if ((headers.apikey && body.includes(headers.apikey)) || !usable(JSON.parse(body))) { status = 502; result='invalid_payload'; }
       } else {
         void response.body?.cancel().catch(() => {});
         if (response.ok) status = 502;
       }
-    } catch { status = 503; }
+    } catch (err) {
+      const timedOut=err instanceof Error && ['AbortError','TimeoutError'].includes(err.name);
+      result=phase==='json'?'invalid_json':phase+(timedOut?'_timeout':'_network_error');
+      const cause=(err as {cause?:{code?:string}})?.cause?.code;
+      if (phase==='body' && cause && ['Z_BUF_ERROR','Z_DATA_ERROR','ERR_PADDING_1','ERR_PADDING_2','ERR_DECOMPRESSION_FAILED'].includes(cause)) result='decompression_error';
+      status = 503;
+    }
+    stats?.attempts?.push({result,http,encoding,elapsedMs:Date.now()-start,bytes:body===null?null:Buffer.byteLength(body)});
     if (status !== 200) {
       body = null;
       if (stats) { stats.errors++; if (status === 429) stats.rateLimited++; }
@@ -120,7 +139,7 @@ export async function coordinated(url: URL, headers: Record<string,string>, time
           and expires > extract(epoch from clock_timestamp())*1000 returning fingerprint`;
     });
     if (!updated.length) throw new Error('SStats lease lost');
-    if (!retry) return new Response(body, {status});
+    if (!retry) return new Response(body, {status,headers:{'x-sstats-result':result}});
     await sleep(delay);
   }
 }

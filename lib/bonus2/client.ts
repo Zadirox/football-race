@@ -2,7 +2,7 @@
  * B2 SSTATS client (isolated). Rate limit + exponential backoff + jitter + Retry-After.
  * Изолированный клиент. Персональный ключ только в заголовке при явном выборе.
  */
-import { coordinated, usable } from './sstatsCoordinator';
+import { coordinated, usable, type AttemptInfo } from './sstatsCoordinator';
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,10 +36,12 @@ export class SstatsClient {
   private readonly usePersonalKey: boolean;
   private readonly lane: 'sync' | 'observe';
   private lastAt = 0;
-  stats = { requests: 0, cacheHits: 0, retries: 0, rateLimited: 0, errors: 0 };
+  stats = { attempts:[] as AttemptInfo[], requests: 0, cacheHits: 0, retries: 0, rateLimited: 0, errors: 0 };
 
   constructor(opts: ClientOptions) {
-    this.baseUrl = opts.baseUrl ?? 'https://api.sstats.net';
+    // Только серверное наблюдение. Прочие источники остаются на прежних адресах.
+    const useMirror = opts.lane==='observe' && opts.usePersonalKey && process.env.RENDER==='true';
+    this.baseUrl = opts.baseUrl ?? (useMirror ? 'https://eu.api.sstats.net' : 'https://api.sstats.net');
     this.usePersonalKey = opts.usePersonalKey === true;
     this.lane = opts.lane ?? 'sync';
     this.cacheDir = opts.cacheDir;
@@ -92,11 +94,14 @@ export class SstatsClient {
 
     const headers: Record<string, string> = { accept: 'application/json' };
     if (this.usePersonalKey) {
-      if (url.origin !== 'https://api.sstats.net' || process.env.SSTATS_ENABLED !== 'true') {
+      const mirror = this.lane==='observe' && process.env.RENDER==='true' &&
+        url.origin==='https://eu.api.sstats.net' && url.pathname==='/Ls/GameLineups';
+      if ((!mirror && url.origin !== 'https://api.sstats.net') || process.env.SSTATS_ENABLED !== 'true') {
         throw new Error('Запрос с персональным ключом SStats не разрешён');
       }
       const keyFromEnv = process.env.SSTATS_API_KEY?.trim();
       if (!keyFromEnv) throw new Error('Не задан SSTATS_API_KEY');
+      if (this.lane==='observe') headers['accept-encoding']='br, gzip';
       headers.apikey = keyFromEnv;
     }
 
@@ -104,7 +109,9 @@ export class SstatsClient {
     if (wait > 0) await sleep(wait);
     this.lastAt = Date.now();
     const response = await coordinated(url, headers, this.timeoutMs, this.maxRetries, this.fetchImpl, this.stats, opts.force || opts.cacheTtlMs === 0, this.lane);
-    if (!response.ok) throw Object.assign(new Error(`SStats HTTP ${response.status}`), { status: response.status });
+    if (!response.ok) throw Object.assign(new Error(`SStats HTTP ${response.status}`), {
+      status: response.status, code: response.headers.get('x-sstats-result') ?? 'cached_failure'
+    });
     const data = await response.json() as T;
     this.writeCache(key, { __cache: { url: url.href, fetchedAt: new Date().toISOString(), status: 200 }, data });
     return { data, status: 200, fromCache: response.headers.has('x-sstats-cache'), url: url.href };

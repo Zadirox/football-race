@@ -45,10 +45,12 @@ function formKey(name: string, position: string, team: string | null | undefined
 }
 
 function findForm(forms: PlayerFormSummary[], card: OwnedCardView): PlayerFormSummary | null {
+  const exact=forms.find(f=>f.instanceIds?.includes(card.instanceId));
+  if(exact)return exact;
   const pos = card.roleGroup;
   const team = card.clubName ?? card.nationalTeam ?? null;
   if (!team || !pos) return null;
-  const matches = forms.filter(f => formKey(f.playerName, f.position, f.teamName) === formKey(card.playerName, pos, team));
+  const matches = forms.filter(f => !f.instanceIds && formKey(f.playerName, f.position, f.teamName) === formKey(card.playerName, pos, team));
   return matches.length === 1 ? matches[0]! : null;
 }
 
@@ -156,7 +158,7 @@ export async function buildRealScoutingReport(
     const availableMatchCount = eligibleMatches.filter((m) => !m.locked).length;
 
     recs.push({
-      playerKey: `card:${card.instanceId}`,
+      playerKey: form?.playerKey ?? `card:${card.instanceId}`,
       playerName: card.playerName,
       teamName: card.clubName ?? card.nationalTeam ?? null,
       position: card.roleGroup,
@@ -188,9 +190,9 @@ export async function buildRealScoutingReport(
     bySlot,
     upcomingMatchesConsidered: upcomingWithSlots.length,
     ownedCardsConsidered: ownedCards.length,
-    disclaimer: 'Подсказки основаны на вашей реальной коллекции и ближайших доступных матчах. Форма/множители берутся из кэшированной подтверждённой выборки (без новых запросов к внешнему API). Состав автоматически не выставляется, результат не гарантируется.',
+    disclaimer: 'Подсказки основаны на вашей реальной коллекции и ближайших доступных матчах. Форма включает предварительную статистику матчей. Она не подтверждает начисление. Состав автоматически не выставляется, результат не гарантируется.',
     dataStatus: any ? (recs.some((r) => !r.hasConfirmedData) ? 'partial' : 'ok') : 'no_confirmed_data',
-    sourceLabel: 'Реальная коллекция и календарь матчей из БД + кэшированная история формы (тестовая выборка).',
+    sourceLabel: 'Коллекция, календарь и статистика матчей.',
   };
 }
 

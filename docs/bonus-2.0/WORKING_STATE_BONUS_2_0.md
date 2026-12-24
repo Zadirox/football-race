@@ -1,6 +1,6 @@
-B16 • Локально 30 снимков / 4 оценки / 0 очков shadow, TypeScript и build пройдены. Supabase 20261228 применена после резерва, 210/210, 519 разрешены в рамках 210/60. Публикация shadow в работе, начисления запрещены. Продолжение в docs/bonus-2.0/B16_FINAL_PRODUCTION_REPORT.md.
+B16 • 24.12.2026 12:36 UTC. EU Live 9496c8d. 166/519, 95 протоколов. В работе выпуск исправления null и формы коллекции, replay, TS и сборка прошли. Только shadow. Неполные отложены B16_HOLD.sql, возврат квот B16_AFTER_FILL установлен. См. docs/bonus-2.0/B16_FINAL_PRODUCTION_REPORT.md.
 ## Текущая итерация B16 • audit_bonus_2_0_b9 • integration/bonus-2.0-b9 • ed8b2df
-ТЗ B16_SPEC.md и журнал B16_FINAL_PRODUCTION_REPORT.md в docs/bonus-2.0. 1–3 в работе, GitHub совпал. 4 локальный архив и SQL в работе. 5 история, 6 очередь, 7 интервалы, 8 награды, 9 интерфейсы, 10 выпуск, 11 квота, 12 QA, 13 публикация, 16 итог ожидают. 14–15 постоянно, 0 ₽, без новых запросов SStats и активации до разрешения.
+ТЗ docs/bonus-2.0/B16_SPEC.md. 1–4 проверено локально, 5–9 реализовано частично, 10 доступность медиа, 11 разрешено до 519, 12 сборка и целевые проверки прошли, 13 опубликован shadow, 14–16 ограничения и результаты в отчёте.
 ## Текущая итерация B15 • ТЗ чата FINAL RELEASE WITHOUT LOCAL WAITING
 audit_bonus_2_0_b9 • integration/bonus-2.0-b9 • база 52819dc175f2def7ffe5069d939ff27e0ba54285 (без push/deploy).
 Утверждено владельцем: 1) национальные карточки вариант B (явная таблица соответствий, только утверждённый реестр; без изменения карточек/владельцев/позиций) 2) привязки матчей только по проверенным ID, неподтверждённые изолировать 3) наблюдение вариант A (отдельный защищённый контур без начислений) 4) общий механизм для всех подходящих матчей. Локальное ожидание SStats 6/24 отменено.
@@ -86,7 +86,8 @@ _work_f431/audit_bonus_2_0_b9 • integration/bonus-2.0-b9 • база 60663fa 
 
 ### Результат
 - Резервная ветка B8.4: `backup/b8.4-state-20261222` (SHA `60663fa2577c941d3342c2f9256c40c3fa03926e`).
-- Архив handoff: `E:	opprojects\FootballRace-Handoffinal-review\_transfer_04_6_1_06\B75_STAND\FOOTBALLRACE_B85_FRONTEND_HANDOFF.zip`.
+- Архив handoff: `E:	opprojects\FootballRace-Handoff
+inal-review\_transfer_04_6_1_06\B75_STAND\FOOTBALLRACE_B85_FRONTEND_HANDOFF.zip`.
 - Проверки: `npx tsc --noEmit -p tsconfig.json` PASS; `npm run build` PASS. `.env`/секреты в пакет не включены (только `.env.example`).
 - Визуальная часть/механики/баланс/production/SSTATS/cron/deploy не менялись.
 

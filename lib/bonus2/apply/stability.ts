@@ -16,11 +16,13 @@ export function intervals() {
 export function digest(data:unknown) {
   return createHash('sha256').update(JSON.stringify(data)).digest('hex');
 }
-export function meaningful(stats:NormalizedPlayerMatchStats, position:PerformancePosition) {
+export function meaningful(stats:NormalizedPlayerMatchStats, position:PerformancePosition, resolved=false) {
   const rule=getPerformanceRulesV3().positions[position];
   const fields=new Set(['minutesPlayed',...[...rule.x1,...rule.x1_5,...rule.x2].flatMap(c=>c.fields)]);
   const values=Array.from(fields).sort().map(k=>[k,stats[k as keyof NormalizedPlayerMatchStats]]);
-  if (values.some(pair=>!Number.isFinite(pair[1]))) return null;
+  // Только v3 определяет, может ли неизвестный показатель изменить уровень.
+  // null остаётся частью сравнения, появление значения меняет контрольную сумму.
+  if (values.some(pair=>!Number.isFinite(pair[1]) && !(resolved && pair[1]===null))) return null;
   return digest(values);
 }
 

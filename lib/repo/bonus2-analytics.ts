@@ -1,3 +1,4 @@
+import { collectionForms } from './bonus2-form';
 import { db } from '@/lib/db';
 import { buildIntelligence, type DryRunRow } from '@/lib/bonus2/football-intelligence/fixture';
 import { computeTeamOfWeekFromRows } from '@/lib/bonus2/team-of-week';
@@ -52,6 +53,8 @@ export async function loadBonusAnalytics(profileId?: string, seasonId?: string) 
   const approvedWeeks=new Set(seasonRows.flatMap(r=>r.approved?[r.approved]:[]));
   const weekMatches=seasonRows.map(r=>({flashId:r.matchKey,home:r.home,away:r.away,dateUtc:r.dateUtc,statusName:'finished'}));
   const week=computeTeamOfWeekFromRows(seasonRows,weekMatches,new Date().toISOString(),{approvedWeeks});
-  return {fixture:buildIntelligence(rows,matches,true),teamOfWeek:{...week,
+  const fixture=buildIntelligence(rows,matches,true);
+  if(profileId && seasonId) fixture.forms=await collectionForms(profileId,seasonId,fixture.forms);
+  return {fixture,teamOfWeek:{...week,
     sourceLabel:'Оценки сезона. Публикация после проверки полноты недели.'}};
 }

@@ -29,6 +29,7 @@ export type PositionEfficiencyIndicator = {
 };
 
 export type PlayerFormSummary = {
+  instanceIds?: string[];
   playerKey: string;
   playerName: string;
   teamName: string | null;

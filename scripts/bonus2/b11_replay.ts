@@ -108,8 +108,8 @@ async function main() {
       const run=()=>runFinishedCardBonuses({observeOnly:true,maxRetries:0});
       const result=await run();
       console.log(result);
-      assert.equal(result.evaluationsStored,4);
-      assert.equal(result.snapshotsStored,30);
+      assert.equal(result.evaluationsStored,5);
+      assert.equal(result.snapshotsStored,32);
       assert.equal(result.progress?.loaded,1);
       assert.equal(result.progress?.stable,0);
       const lineup=await getMyLineup(match,profiles[0]!,season,sql);
@@ -119,7 +119,7 @@ async function main() {
       const repeated=await run();
       assert.equal(repeated.snapshotsStored,0);
       assert.equal(repeated.evaluationsStored,0);
-      assert.equal((await sql`select count(*)::int n from player_match_stat_snapshots`)[0]?.n,30);
+      assert.equal((await sql`select count(*)::int n from player_match_stat_snapshots`)[0]?.n,32);
       assert.equal((await sql`select count(*)::int n from bonus2_checks where next_at<first_ft+interval '6 hours' and reason is null`)[0]?.n,0);
       // Только изолированный PostgreSQL и подставной транспорт, без запросов в интернет.
       if (process.argv.includes('--transport')) {
@@ -168,6 +168,19 @@ async function main() {
       assert.equal(fixture.forms.length,3);
       assert.ok(fixture.forms.every(f=>Number.isFinite(f.lastMatches[0]?.rating) && Number.isFinite(f.lastMatches[0]?.goals)));
       assert.ok(fixture.accrualHistory.every(r=>r.status==='preliminary'));
+      // Чужой выставленный футболист есть в личной коллекции без слота.
+      await sql`insert into card_instances(id,card_id,owner_id,season_id,obtained_from)
+        select gen_random_uuid(),ci.card_id,${profiles[0]!},ci.season_id,'admin'
+        from lineup_slots l join card_instances ci on ci.id=l.card_instance_id
+        where l.id=${slots[4]!}`;
+      const expanded=(await loadBonusAnalytics(profiles[0],season)).fixture;
+      assert.equal(expanded.forms.length,4);
+      const partial=expanded.forms.find(f=>f.instanceIds?.length && f.lastMatches[0]?.rating===null)!;
+      assert.equal(partial.lastMatches.length,1);
+      assert.equal(partial.lastMatches[0]?.rating,null);
+      assert.ok(partial.lastMatches[0]!.minutesPlayed!>0);
+      assert.equal(partial.lastMatches[0]?.performanceMultiplier,null);
+      assert.deepEqual(expanded.accrualHistory,fixture.accrualHistory);
       if (process.argv.includes('--render')) {
         const React=await import('react');
         const {renderToStaticMarkup}=await import('react-dom/server');
@@ -182,7 +195,9 @@ async function main() {
         writeFileSync(join(tmpdir(),'b16_form.html'),html);
       }
       console.log(await sql`select count(*) n,sum(awarded_points) points,count(snapshot_id) stats from player_performance_evaluations`);
-      assert.equal((await sql`select count(*)::int n from player_performance_evaluations where snapshot_id is not null and finalized_at is null and awarded_points=0`)[0]?.n,4);
+      assert.equal((await sql`select count(*)::int n from player_performance_evaluations where snapshot_id is not null and finalized_at is null and awarded_points=0`)[0]?.n,5);
+      assert.equal((await sql`select count(*)::int n from player_performance_evaluations where status='pending_unknown'
+        and source_stats->>'rating' is null and (source_stats->>'minutesPlayed')::int>0 and not finalizable_now`)[0]?.n,1);
       return;
     }
     const tick=async()=> (await advanceMatchdays()).errors.sort();
@@ -194,7 +209,7 @@ async function main() {
     corrupt=false;
     for(let i=0;i<6;i++) {
       await due();
-      assert.deepEqual(await tick(),['stats:'+slots[4]+':no_matching_player_stats']);
+      assert.deepEqual(await tick(),['pending:'+slots[4]+':evaluation_not_finalizable']);
       if (!i) assert.equal((await sql`select * from player_performance_evaluations`).length,0);
     }
     assert.deepEqual(await tick(),[]);

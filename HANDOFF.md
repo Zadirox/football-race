@@ -1,6 +1,6 @@
-B16 • Локально 30 снимков / 4 оценки / 0 очков shadow, TypeScript и build пройдены. Supabase 20261228 применена после резерва, 210/210, 519 разрешены в рамках 210/60. Публикация shadow в работе, начисления запрещены. Продолжение в docs/bonus-2.0/B16_FINAL_PRODUCTION_REPORT.md.
+B16 • 24.12.2026 12:36 UTC. EU Live 9496c8d. 166/519, 95 протоколов. В работе выпуск исправления null и формы коллекции, replay, TS и сборка прошли. Только shadow. Неполные отложены B16_HOLD.sql, возврат квот B16_AFTER_FILL установлен. См. docs/bonus-2.0/B16_FINAL_PRODUCTION_REPORT.md.
 ## Текущая итерация B16 • audit_bonus_2_0_b9 • integration/bonus-2.0-b9 • ed8b2df
-ТЗ B16_SPEC.md и журнал B16_FINAL_PRODUCTION_REPORT.md в docs/bonus-2.0. 1–3 в работе, GitHub совпал. 4 локальный архив и SQL в работе. 5 история, 6 очередь, 7 интервалы, 8 награды, 9 интерфейсы, 10 выпуск, 11 квота, 12 QA, 13 публикация, 16 итог ожидают. 14–15 постоянно, 0 ₽, без новых запросов SStats и активации до разрешения.
+ТЗ docs/bonus-2.0/B16_SPEC.md. 1–4 проверено локально, 5–9 реализовано частично, 10 доступность медиа, 11 разрешено до 519, 12 сборка и целевые проверки прошли, 13 опубликован shadow, 14–16 ограничения и результаты в отчёте.
 ## B14 • NO-GO. См. docs/bonus-2.0/B14_RELEASE.md. Проба запущена, не повторять. До любых вызовов сверить журнал и процесс.
 
 ## B13 • [Порядок выпуска](docs/bonus-2.0/B13_RELEASE.md) • GitHub Actions → Render → Supabase. B12 Vercel отменён. Без разрешения не запускать внешний API, публикацию или запись в production.
@@ -181,7 +181,8 @@ pm run build PASS. Prod SQL не проверялся (нет доступа). P
 ## 04.6.1-01 audit-fix (2026-12-17)
 
 - По ревизии Шмакадека (`FOOTBALLRACE_04_6_1_INITIAL_VISUAL_AUDIT/OPENCODE_REQUESTS.md`) подготовлен **маленький ZIP-патч** поверх уже переданной export-копии (полный 630MB архив не пересобирался).
-- Патч: `E:	opprojects\FootballRace-Handoffinal-review\_transfer_04_6_1_01\FootballRace_Visual_Workspace_patch_04_6_1_01_auditfix.zip` (166703 B, SHA256 `1c2dd21f7bec8b1445dca32c31f40e20b1c4f5f7d43ac92bd40e5bbe59e9d278`).
+- Патч: `E:	opprojects\FootballRace-Handoff
+inal-review\_transfer_04_6_1_01\FootballRace_Visual_Workspace_patch_04_6_1_01_auditfix.zip` (166703 B, SHA256 `1c2dd21f7bec8b1445dca32c31f40e20b1c4f5f7d43ac92bd40e5bbe59e9d278`).
 - В патче: фикс mock контрактов (open/select/confirm/result/pending/options/receipt), `pending.options[].playerName/cardId`, детерминированные receipts 6 наград, `winterBoard` chapter 2 + 8 events + `isPlayer`, чистая кодировка сценариев/доков, корректный `SHA256SUMS.txt` без self. Визуальные компоненты (GameHud и др.) не включены.
 - Причина 9 SHA-256 расхождений: manifest включал сам себя и не был пересчитан после 8 правок export-copy.
 - Проверка: tsc после применения патча (без новых ошибок в зоне патча) + smoke `upgrade-1-4` HTTP 200.

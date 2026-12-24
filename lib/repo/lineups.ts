@@ -6,6 +6,7 @@ import { teamDisplay } from '@/lib/data/team-names';
 import { gameDateOf } from '@/lib/time';
 import type { LineupSlotView, MatchLineupView, MatchView, OwnedCardView } from '@/lib/types';
 
+import { collectionForms } from './bonus2-form';
 type DbClient = ReturnType<typeof db>;
 
 type MatchRow = {
@@ -54,6 +55,7 @@ type SlotRow = {
   se_bonus_points: number | string | null;
   se_bonus_event_id: string | null;
   se_bonus_created_at: string | Date | null;
+  has_protocol: boolean;
   performance_stats: LineupSlotView['performanceStats'];
   eval_id: string | null;
   eval_proven_multiplier: number | string | null;
@@ -383,6 +385,7 @@ export async function getMyLineup(
            se.points as se_bonus_points,
            se.id::text as se_bonus_event_id,
            se.created_at as se_bonus_created_at,
+           exists(select from bonus2_protocol_queue q where q.match_id=ls.match_id and q.protocol is not null) as has_protocol,
            (select jsonb_build_object('rating',v.source_stats->'rating','minutes',v.source_stats->'minutesPlayed',
               'goals',v.source_stats->'goals','assists',v.source_stats->'assists','shots',v.source_stats->'shotsOnTarget',
               'stable',v.finalizable_now and v.finalized_at is not null)
@@ -438,6 +441,15 @@ export async function getMyLineup(
      order by case ls.slot when 'GK' then 1 when 'OF1' then 2 else 3 end
   `;
 
+  if(seasonId && rows.some(r=>r.has_protocol && !r.performance_stats)){
+    const forms=await collectionForms(profileId,seasonId,[],sql,matchId);
+    for(const row of rows){
+      if(row.performance_stats)continue;
+      const m=forms.find(f=>f.instanceIds?.includes(row.card_instance_id))?.lastMatches[0];
+      if(m)row.performance_stats={rating:m.rating,minutes:m.minutesPlayed,goals:m.goals??null,
+        assists:m.assists??null,shots:m.shots??null,stable:m.status==='confirmed'};
+    }
+  }
   const bySlot = new Map<LineupSlotKind, SlotRow>();
   for (const row of rows) bySlot.set(row.slot as LineupSlotKind, row);
 

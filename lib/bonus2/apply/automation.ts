@@ -110,7 +110,7 @@ async function eligible(sql: Db | TransactionSql, boundary: string, mode: "enabl
   });
 }
 
-function statsFor(slot: Pick<Slot,'flash'|'player'|'team'|'side'>, payload: any) {
+export function statsFor(slot: Pick<Slot,'flash'|'player'|'team'|'side'>, payload: any) {
   if (payload?.data?.isPartial===true || payload?.data?.isComplete===false) return;
   if (payload?.status!=='OK' || payload.data?.partial===true || payload.data?.complete===false) return;
   const sides = payload.data?.lineups;
@@ -123,10 +123,9 @@ function statsFor(slot: Pick<Slot,'flash'|'player'|'team'|'side'>, payload: any)
   const raw = players[0];
   const st = raw.statistics;
   if (!st || !Number.isFinite(st.minutesPlayed) || st.minutesPlayed<=0 ||
-      !Number.isFinite(st.rating) || st.rating<=0 || !Number.isInteger(st.goals) ||
-      !Number.isInteger(st.assists) || st.goals<0 || st.assists<0) return;
+      (st.rating!=null && (!Number.isFinite(st.rating) || st.rating<=0))) return;
   // The provider supplies integer counters. Never coerce a flag or string to a goal, save or tackle.
-  const counters = ['minutesPlayed','saves','goalsConceded','penaltiesSaved','tacklesWon','interceptions',
+  const counters = ['minutesPlayed','goals','assists','saves','goalsConceded','penaltiesSaved','tacklesWon','interceptions',
     'clearances','keyPasses','dribblesWon','shotsOnTarget','passesTotal','passesAccurate'];
   if (counters.some(key => st[key] != null && (!Number.isSafeInteger(st[key]) || st[key]<0)) ||
       (st.lineupPlayerId!=null && st.lineupPlayerId!==raw.id) ||
@@ -267,23 +266,28 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
 
       const stats=statsFor(slot,payload);
       if (!stats) { errors.push('stats:'+id+':no_matching_player_stats'); if (confirmationCheck) await releaseClaim(sql,confirmationCheck,'no_stats'); skipped++; continue; }
-      const hash=meaningful(stats,input.positionGroup);
-      if (!hash) { errors.push('stats:'+id+':incomplete_stats'); if (confirmationCheck) await releaseClaim(sql,confirmationCheck,'incomplete_stats'); skipped++; continue; }
       const pkg=evaluateSlot(input,stats,mode);
       const ev=pkg.performanceEvaluations[0]!;
-      if (!ev.finalizableNow || ev.status!=='resolved' || !ev.participated) {
-        errors.push('pending:'+id+':evaluation_not_finalizable');
-        if (confirmationCheck) await releaseClaim(sql,confirmationCheck,'not_finalizable');
-        skipped++; continue;
+      const ready=ev.finalizableNow && ev.status==='resolved' && ev.participated===true;
+      const hash=meaningful(stats,input.positionGroup,ready);
+      if (!hash || !ready) {
+        if (mode!=='shadow') errors.push('pending:'+id+':evaluation_not_finalizable');
+        if (mode!=='shadow' || !needPreliminary) {
+          await releaseClaim(sql,confirmationCheck,'incomplete_stats');
+          skipped++; continue;
+        }
       }
 
       // Confirmation observation (only when check was due).
-      const stable = !needPreliminary ? await observe(sql,confirmationCheck,hash,stats,ev.provenMultiplier) : false;
+      const stable = !needPreliminary && ready && hash ? await observe(sql,confirmationCheck,hash,stats,ev.provenMultiplier) : false;
 
       if (mode==='shadow') {
         // B15.1/B15.3: store preliminary/observed shadow evaluation for display (no accrual, no score events).
         const inserted=await sql.begin(async tx=>{
-          if (needPreliminary) {
+          if (needPreliminary && !ready) {
+            const held=await tx`update bonus2_checks set claim=null,reason='incomplete_stats' where slot_id=${id} and mode='shadow' and claim=${confirmationCheck.token} returning slot_id`;
+            if (!held.length) throw new Error('Expired partial claim');
+          } else if (needPreliminary) {
             const [locked]=await tx`update bonus2_checks set claim=null,attempt=0,retry_from=null,reason=null,
               next_at=greatest(first_ft+${intervals().first}*interval '1 minute',now()+interval '1 minute')
               where slot_id=${id} and mode='shadow' and claim=${confirmationCheck.token} returning slot_id`;

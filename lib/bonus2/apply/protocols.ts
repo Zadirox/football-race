@@ -1,3 +1,5 @@
+import { evaluatePerformance } from '../performance/evaluator';
+import { getPerformanceRulesV3 } from '../performance/config_v3';
 import { randomUUID } from 'node:crypto';
 import type { Db } from '../../db';
 import { computeNextRecheck } from '../performance/retry_schedule';
@@ -23,7 +25,7 @@ export async function dueProtocols(sql:Db, leagueIds:Record<string,number>) {
       and (m.provider<>'sstats' or m.raw->>'flashId' is null or m.raw->>'flashId'=b.game->>'flashId')
       and exists(select from seasons s where s.status='active'
         and (b.kickoff at time zone 'Europe/Moscow')::date between s.starts_on and s.ends_on)
-    order by q.next_at,b.kickoff,q.match_id`;
+    order by (q.protocol is null and q.attempt=0) desc,q.next_at,b.kickoff,q.match_id`;
 }
 
 // Короткая аренда переживает перезапуск. Во время HTTP соединение с БД свободно.
@@ -44,7 +46,12 @@ export async function processProtocol(sql:Db, job:Job, fetchData:()=>Promise<unk
       for(const player of side.players) {
         if(!player.statistics && !player.subInTime && player.kind!==0) continue;
         const row=extract({flash:job.flash,team,side:i+1,player:player.playerId},payload);
-        if(row && row.providerPlayerId) stats.push(row);
+        if(row && row.providerPlayerId) {
+          stats.push(row);
+          // Полнота протокола не блокирует отдельные подтверждённые выступления.
+          if(!row.positionGroup || !evaluatePerformance({stats:row,position:row.positionGroup,
+            rarity:'common',rules:getPerformanceRulesV3()}).finalizableNow) missing=true;
+        }
         else missing=true;
       }
       if (stats.length===n) throw new Error('missing_team_statistics');

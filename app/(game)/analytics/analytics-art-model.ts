@@ -108,7 +108,7 @@ export function demoPlayers(): ArtPlayer[] {
   });
 }
 function formToPlayer(f: PlayerFormSummary, cards:OwnedCardView[]): ArtPlayer {
-  const owned = ownedFor(f.playerName,f.teamName,f.position,cards);
+  const owned = cards.find(c=>f.instanceIds?.includes(c.instanceId)) ?? ownedFor(f.playerName,f.teamName,f.position,cards);
   // Actual owned card wins over static reference rendering in the game.
   const ref = referenceCard(f.playerName,f.teamName);
   return {id:f.playerKey,name:f.playerName,club:f.teamName??'Клуб не указан',position:pos(f.position),ownedCard:owned,card:ref,
@@ -130,9 +130,9 @@ export function scoutingPlayers(fixture:FootballIntelligencePayload, report:Real
   const seen=new Set<string>();
   const result:ArtPlayer[]=[];
   for(const rec of [...report.bySlot.GK,...report.bySlot.OF1,...report.bySlot.OF2]){
-    if(seen.has(rec.cardInstanceId))continue;
-    seen.add(rec.cardInstanceId);
-    const form=fixture.forms.find(f=>f.playerKey===rec.playerKey) ?? fixture.forms.find(f=>matchesName(f.playerName,rec.playerName)&&normClub(f.teamName)===normClub(rec.teamName)&&f.position===rec.position);
+    if(seen.has(rec.playerKey))continue;
+    seen.add(rec.playerKey);
+    const form=fixture.forms.find(f=>f.playerKey===rec.playerKey) ?? fixture.forms.find(f=>!f.instanceIds&&matchesName(f.playerName,rec.playerName)&&normClub(f.teamName)===normClub(rec.teamName)&&f.position===rec.position);
     const owned=cards.find(c=>c.instanceId===rec.cardInstanceId)??null;
     const player:ArtPlayer=form?formToPlayer(form,cards):{id:rec.cardInstanceId,name:rec.playerName,club:rec.teamName??'Клуб не указан',position:pos(rec.position),card:referenceCard(rec.playerName,rec.teamName),ownedCard:owned,matches:[],average:null,next:null};
     result.push({...player,id:rec.cardInstanceId,ownedCard:owned??player.ownedCard,next:rec.nextMatchLabel?{club:rec.nextMatchLabel,date:shortDate(rec.nextMatchKickoffUtc,true),place:`Доступно матчей: ${rec.availableMatchCount}`,status:rec.lockedForNextMatch?'Состав заблокирован':'Состав доступен'}:null});

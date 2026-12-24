@@ -38,6 +38,11 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
     // Shared global provider limit with reserved observe slice.
     const reserveForObserve = Math.max(0, Number(budget.observe_reserved ?? 0));
     const effectiveLimit = lane === 'observe' ? Number(budget.daily_limit) : Math.max(0, Number(budget.daily_limit) - reserveForObserve);
+    // Блокировка singleton уже взята. Отказ не расходует суточную квоту.
+    if (lane==='observe') {
+      const [campaign]=await sql`select b16_reserved from public.sstats_budget where singleton`;
+      if (!campaign || campaign.b16_reserved>=519) return {status:429,body:null};
+    }
     const charged = await sql`with windowed as (
         select array(select t from unnest(daily_starts) t where t > ${now - 86400000}) recent
         from public.sstats_budget where singleton
@@ -46,6 +51,7 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
         starts=array_append(array(select t from unnest(starts) t where t > ${now - 60000}), ${now}::bigint)
       from windowed where singleton and cardinality(recent)<least(10000,${effectiveLimit}::int) returning singleton`;
     if (!charged.length) return { status:429, body:null };
+    if (lane==='observe') await sql`update public.sstats_budget set b16_reserved=b16_reserved+1 where singleton`;
     await sql`delete from public.sstats_flights where expires <= ${now}`;
     await sql`insert into public.sstats_flights(fingerprint,owner,expires)
       values(${id},${owner},${now + timeout + 10000})

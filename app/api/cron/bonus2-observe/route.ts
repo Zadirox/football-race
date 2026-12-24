@@ -36,7 +36,7 @@ export async function POST(request: Request) {
   const flags = resolveBonus2FeatureFlags();
   // Observation runs only in shadow mode; no accruals.
   if (flags.mode !== 'shadow' || !flags.allowBackgroundJobs) {
-    return Response.json({ ok: false, reason: 'mode_or_background_disabled', mode: flags.mode, allowBackgroundJobs: flags.allowBackgroundJobs }, { status: 200, headers: { 'cache-control': 'no-store' } });
+    return Response.json({ ok: false, reason: 'mode_or_background_disabled', mode: flags.mode, allowBackgroundJobs: flags.allowBackgroundJobs }, { status: 409, headers: { 'cache-control': 'no-store' } });
   }
   try {
     const env = serverEnv();
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
       allowApiRequests: flags.allowApiRequests,
       hasSstatsApiKey: !!env.sstatsApiKey,
     };
-    if (!releaseOk || !flags.allowEngineWrites || !flags.allowApiRequests || !env.sstatsApiKey) {
+    if (process.env.SSTATS_ENABLED!=='true' || !releaseOk || !flags.allowEngineWrites || !flags.allowApiRequests || !env.sstatsApiKey) {
       return Response.json({ ok: false, reason: 'guard_blocked', guards, diag: safeDiag() }, { status: 503, headers: { 'cache-control': 'no-store' } });
     }
     const maxMatches = process.env.BONUS2_OBSERVE_MAX_MATCHES ? Number(process.env.BONUS2_OBSERVE_MAX_MATCHES) : undefined;
@@ -68,11 +68,11 @@ export async function POST(request: Request) {
       : r.budgetStopped ? 'partial_batch_limit'
       : hasErrors ? 'failed'
       : (r.processedMatches === 0 && r.evaluationsStored === 0 && r.skipped === 0 ? 'skipped' : 'success');
-    const ok = status === 'success' || status === 'skipped' || status === 'partial_batch_limit';
+    const ok = !hasErrors && !r.budgetExhausted && (status !== 'skipped' || r.eligibleSlots===0);
     const httpStatus = ok ? 200 : (status === 'budget_exhausted' || status === 'budget_stopped_with_errors' ? 409 : 500);
-    return Response.json({ ok, status, pending: ok ? 0 : 1, observeOnly: true, result }, { status: httpStatus, headers: { 'cache-control': 'no-store' } });
+    return Response.json({ ok, status, pending: r.progress?.pending ?? null, observeOnly: true, result }, { status: httpStatus, headers: { 'cache-control': 'no-store' } });
   } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
+    const msg = 'Ошибка серверной обработки';
     return Response.json({ ok: false, reason: 'exception', error: msg.slice(0, 200) }, { status: 503, headers: { 'cache-control': 'no-store' } });
   }
 }

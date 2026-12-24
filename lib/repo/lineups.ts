@@ -54,6 +54,7 @@ type SlotRow = {
   se_bonus_points: number | string | null;
   se_bonus_event_id: string | null;
   se_bonus_created_at: string | Date | null;
+  performance_stats: LineupSlotView['performanceStats'];
   eval_id: string | null;
   eval_proven_multiplier: number | string | null;
   eval_awarded_points: number | string | null;
@@ -382,6 +383,13 @@ export async function getMyLineup(
            se.points as se_bonus_points,
            se.id::text as se_bonus_event_id,
            se.created_at as se_bonus_created_at,
+           (select jsonb_build_object('rating',v.source_stats->'rating','minutes',v.source_stats->'minutesPlayed',
+              'goals',v.source_stats->'goals','assists',v.source_stats->'assists','shots',v.source_stats->'shotsOnTarget',
+              'stable',v.finalizable_now and v.finalized_at is not null)
+            from player_performance_evaluations v
+            where v.lineup_slot_id=ls.id and v.match_id=ls.match_id and v.profile_id=ls.profile_id
+              and v.card_instance_id=ls.card_instance_id and v.season_id=ls.season_id and v.engine_mode in ('shadow','enabled')
+            order by (v.engine_mode='enabled') desc,v.last_evaluated_at desc limit 1) as performance_stats,
            ppe.id::text as eval_id,
            ppe.proven_multiplier as eval_proven_multiplier,
            ppe.awarded_points as eval_awarded_points,
@@ -460,6 +468,7 @@ export async function getMyLineup(
       bonusPoints,
       bonusMethod: method ?? (unifiedAwarded ? 'auto' : null),
       bonusEventId,
+      performanceStats: row.performance_stats,
       performanceMultiplier: unifiedAwarded ? perfMult : null,
       compensationMultiplier: compMult,
       bonusAwardedAt,

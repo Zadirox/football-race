@@ -324,6 +324,7 @@ export type LineupSlotView = {
   bonusMethod?: 'auto' | 'manual' | null;
   /** Stable server event id for dedupe/notifications (lineup_card_results.id or score_event id). */
   bonusEventId?: string | null;
+  performanceStats?: { rating:number|null; minutes:number|null; goals:number|null; assists:number|null; shots:number|null; stable:boolean } | null;
   /** Confirmed performance multiplier from server evaluation (1/1.5/2). Separate from compensation. */
   performanceMultiplier?: number | null;
   /** Compensation coefficient from compensation award (separate from performance multiplier). */

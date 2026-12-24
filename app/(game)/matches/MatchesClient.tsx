@@ -162,7 +162,7 @@ function Contribution({ slots, meta, isAuthenticated, select }: {
     {filled.length ? filled.map(slot => {
       const p = meta?.players.find(x => x.id === slot.card?.id);
       return <button type="button" className="mc-contrib-row" key={slot.slot} onClick={() => select(playerKey(slot))}>
-        <span>{slot.card?.playerName}<small>{p ? goalLabel(p.goals) + ' · ' + assistLabel(p.assists) : (slot.bonusAwarded ? 'Начисление подтверждено' : SLOT_LABEL[slot.slot] + ' · ожидает данных')}</small></span>
+        <span>{slot.card?.playerName}<small>{p ? goalLabel(p.goals) + ' · ' + assistLabel(p.assists) : (slot.bonusAwarded ? 'Начисление подтверждено' : slot.performanceStats ? (slot.performanceStats.stable?'Статистика проверена':'Предварительные данные') : SLOT_LABEL[slot.slot] + ' · ожидает данных')}</small></span>
         <strong>{multiplierText(slot)}</strong><b aria-hidden="true"><Arrow /></b>
       </button>;
     }) : <Empty title={isAuthenticated || meta ? 'Состав в ожидании' : 'Ваш состав'}>{meta ? 'В этом матче ещё нет доступных выступлений.' : isAuthenticated ? <>На этот матч у вас не выставлен состав. <Link href="/lineups">Открыть составы</Link></> : 'Войдите, чтобы увидеть свой состав для матча.'}</Empty>}
@@ -179,8 +179,9 @@ function PlayerPane({ slots, meta, player, setPlayer, isAuthenticated }: {
   const p = meta?.players.find(x => x.id === card.id);
   const awarded = slot.bonusAwarded === true;
   const points = slot.bonusPoints;
-  const fields: [string, string | number][] = [['Оценка', p ? number.format(p.rating) : '—'], ['На поле', p ? p.minutes + '′' : '—'],
-    ['Голы', p?.goals ?? '—'], ['Ассисты', p?.assists ?? '—'], ['В створ', p?.shots ?? '—']];
+  const stats=p??slot.performanceStats;
+  const fields: [string, string | number][] = [['Оценка', stats?.rating!=null ? number.format(stats.rating) : '—'], ['На поле', stats?.minutes!=null ? stats.minutes + '′' : '—'],
+    ['Голы', stats?.goals ?? '—'], ['Ассисты', stats?.assists ?? '—'], ['В створ', stats?.shots ?? '—']];
   return <>
     <div className="mc-slots" role="group" aria-label="Футболисты в матче">
       {filled.map(s => <button key={s.slot} type="button" className="mc-pill" aria-pressed={s.slot === slot.slot} onClick={() => setPlayer(playerKey(s))}>{s.card?.playerName}</button>)}
@@ -195,7 +196,7 @@ function PlayerPane({ slots, meta, player, setPlayer, isAuthenticated }: {
         <p className="mc-dim">{card.clubName ?? card.nationalTeam} · {card.position ?? ROLE_LABEL_RU[card.roleGroup]}</p>
         <div className="mc-pstats">{fields.map(([label, value]) => <div className="mc-pstat" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
         {p ? <ul className="mc-timeline" aria-label="Эпизоды футболиста">{p.events.map(([minute, label]) => <li key={minute + label}><strong>{minute}</strong><span>{label}</span></li>)}</ul>
-          : <p className="mc-dim">Индивидуальный протокол недоступен. Рейтинг карточки не является оценкой за матч.</p>}
+          : <p className="mc-dim">{slot.performanceStats ? (slot.performanceStats.stable?'Статистика прошла проверку стабильности.':'Предварительная статистика. Проверка продолжается.') : 'Индивидуальный протокол недоступен. Рейтинг карточки не является оценкой за матч.'}</p>}
       </div>
       <div className={'mc-award' + (awarded ? ' mc-award--confirmed' : '')}>
         <span className="mc-kicker">Бонус за матч</span>

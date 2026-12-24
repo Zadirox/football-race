@@ -60,8 +60,8 @@ async function main() {
     const sql=db(),season=randomUUID(),day=randomUUID(),match=randomUUID(),club=randomUUID(),set=randomUUID();
     const profiles=[randomUUID(),randomUUID()];
     assert.equal((await sql`select current_database() as name`)[0]?.name,name);
-    await sql.unsafe(readFileSync('supabase/migrations/20261224_sstats_limits.sql','utf8'));
-    await sql.unsafe(readFileSync('supabase/migrations/20261225_bonus2_release.sql','utf8'));
+    await sql.unsafe(readFileSync('supabase/migrations/20261224_sstats_limits.sql','utf8').trim());
+    await sql.unsafe(readFileSync('supabase/migrations/20261225_bonus2_release.sql','utf8').trim());
     await sql`insert into bonus2_engine_settings(key,value) values ('bonus2_isolated_test_contour','{"marker":"b7_isolated_test_only"}') on conflict do nothing`;
     const registry=execFileSync('python',['-B','scripts/bonus2/b13_registry.py','--commit'],{encoding:'utf8',maxBuffer:4000000});
     const session=await sql.reserve();
@@ -84,7 +84,7 @@ async function main() {
       await sql`insert into catchup_daily_snapshots(season_id,profile_id,game_date,anchor_top3_avg_points,
         anchor_top3_avg_position,anchor_active_count,player_points,player_position,points_gap_ratio,distance_gap_ratio,
         points_multiplier,distance_reward_tier,rules_version,engine_mode,source,payload)
-        values(${season},${profile},'2026-12-04',100,1,3,50,50,0.5,0.5,1.25,'none','b4_catchup_points_v1','enabled','b11','{}')`;
+        values(${season},${profile},'2026-12-04',100,1,3,50,50,0.5,0.5,1.25,'none','b4_catchup_points_v1',${process.argv.includes('--observe')?'shadow':'enabled'},'b11','{}')`;
     }
     const slots=roster.map(()=>randomUUID());
     for (const [i,[slug,role,slot]] of roster.entries()) {
@@ -98,16 +98,64 @@ async function main() {
       await sql`insert into lineup_slots(id,season_id,matchday_id,match_id,profile_id,card_instance_id,slot)
         values(${slots[i]!},${season},${day},${match},${profile},${instance},${slot})`;
     }
+    await sql.unsafe(readFileSync('supabase/migrations/20261226_b15_card_key_map.sql','utf8').trim());
+    await sql.unsafe(readFileSync('supabase/migrations/20261227_b154_observe_budget_reserve.sql','utf8').trim());
+    await sql.unsafe(readFileSync('supabase/migrations/20261228_b16_protocols.sql','utf8').trim());
+    if (process.argv.includes('--observe')) {
+
+      corrupt=false;
+      const {runFinishedCardBonuses}=await import('../../lib/bonus2/apply/automation');
+      const run=()=>runFinishedCardBonuses({observeOnly:true,maxRetries:0});
+      const result=await run();
+      console.log(result);
+      assert.equal(result.evaluationsStored,4);
+      assert.equal(result.snapshotsStored,30);
+      assert.equal(result.progress?.loaded,1);
+      assert.equal(result.progress?.stable,0);
+      const lineup=await getMyLineup(match,profiles[0]!,season,sql);
+      assert.equal(lineup.filter(s=>s.performanceStats && !s.performanceStats.stable && !s.bonusAwarded).length,3);
+      assert.equal((await sql`select count(*)::int n from bonus2_observations`)[0]?.n,0);
+      assert.equal(requests,1);
+      const repeated=await run();
+      assert.equal(repeated.snapshotsStored,0);
+      assert.equal(repeated.evaluationsStored,0);
+      assert.equal((await sql`select count(*)::int n from player_match_stat_snapshots`)[0]?.n,30);
+      assert.equal((await sql`select count(*)::int n from bonus2_checks where next_at<first_ft+interval '6 hours' and reason is null`)[0]?.n,0);
+      await sql`update sstats_budget set b16_reserved=519`;
+      const exhausted=await run();
+      assert.ok(exhausted.budgetExhausted && !exhausted.httpRequests);
+      assert.equal(requests,1);
+      const {fixture}=await loadBonusAnalytics(profiles[0],season);
+      assert.equal(fixture.forms.length,3);
+      assert.ok(fixture.forms.every(f=>Number.isFinite(f.lastMatches[0]?.rating) && Number.isFinite(f.lastMatches[0]?.goals)));
+      assert.ok(fixture.accrualHistory.every(r=>r.status==='preliminary'));
+      if (process.argv.includes('--render')) {
+        const React=await import('react');
+        const {renderToStaticMarkup}=await import('react-dom/server');
+        const {SearchParamsContext}=await import('next/dist/shared/lib/hooks-client-context.shared-runtime.js');
+        require.extensions['.css']=mod=>{mod.exports=new Proxy({},{get:(_,key)=>key==='__esModule'?false:String(key)})};
+        Object.assign(globalThis,{React});
+        const {ArtForm}=await import('../../app/(game)/analytics/AnalyticsArtViews');
+        const html=renderToStaticMarkup(React.createElement(SearchParamsContext.Provider,{value:new URLSearchParams()},
+          React.createElement(ArtForm,{fixture,catalogCards:[],demo:false,onHistory:()=>{}})));
+        assert.ok(html.includes(fixture.forms[0]!.playerName));
+        const {writeFileSync}=await import('node:fs');
+        writeFileSync(join(tmpdir(),'b16_form.html'),html);
+      }
+      console.log(await sql`select count(*) n,sum(awarded_points) points,count(snapshot_id) stats from player_performance_evaluations`);
+      assert.equal((await sql`select count(*)::int n from player_performance_evaluations where snapshot_id is not null and finalized_at is null and awarded_points=0`)[0]?.n,4);
+      return;
+    }
     const tick=async()=> (await advanceMatchdays()).errors.sort();
     assert.deepEqual(await tick(),[]);
     assert.equal(requests,0);
     const due=async()=>sql`update bonus2_checks set next_at=now() where next_at is not null and phase<>'late'`;
     await due();
-    assert.deepEqual(await tick(),slots.map(id=>'stats:'+id).sort());
+    assert.deepEqual(await tick(),slots.map(id=>'stats:'+id+':no_matching_player_stats').sort());
     corrupt=false;
     for(let i=0;i<6;i++) {
       await due();
-      assert.deepEqual(await tick(),['stats:'+slots[4]]);
+      assert.deepEqual(await tick(),['stats:'+slots[4]+':no_matching_player_stats']);
       if (!i) assert.equal((await sql`select * from player_performance_evaluations`).length,0);
     }
     assert.deepEqual(await tick(),[]);
@@ -134,20 +182,23 @@ async function main() {
     const grants=await sql`select achievement_id from achievement_grants where profile_id=${profiles[0]!}
       and achievement_id in ('form_spark','match_of_life','team_balance')`;
     assert.equal(grants.length,3);
-    await sql`update sstats_budget set starts='{}',daily_starts=array_fill(
-      (extract(epoch from now())*1000)::bigint,array[9999])`;
+    await sql`update sstats_budget set daily_limit=210,observe_reserved=60,starts='{}',daily_starts=array_fill(
+      (extract(epoch from now())*1000)::bigint,array[149])`;
     let sends=0;
-    const reserve=(key:string)=>coordinated(new URL('http://127.0.0.1/'+key),{},1000,0,async()=>{
+    const reserve=(key:string,lane:'observe'|'sync'='sync')=>coordinated(new URL('http://127.0.0.1/'+key),{},1000,0,async()=>{
       sends++;
       return Response.json({status:'OK'});
-    });
+    },undefined,false,lane);
     const statuses=await Promise.all(['a','b'].map(async k=>(await reserve(k)).status));
     assert.deepEqual(statuses.sort(),[200,429]);
     assert.equal(sends,1);
-    assert.equal((await sql`select cardinality(daily_starts) n from sstats_budget`)[0]?.n,10000);
+    assert.equal((await sql`select cardinality(daily_starts) n from sstats_budget`)[0]?.n,150);
+    assert.equal((await reserve('reserved','observe')).status,200);
+    await sql`update sstats_budget set daily_starts=array_fill((extract(epoch from now())*1000)::bigint,array[210])`;
+    assert.equal((await reserve('exhausted','observe')).status,429);
     await sql`update sstats_budget set daily_starts[1]=0`;
-    assert.equal((await reserve('c')).status,200);
-    assert.equal(sends,2);
+    assert.equal((await reserve('c','observe')).status,200);
+    assert.equal(sends,3);
     const analytics=await loadBonusAnalytics(profiles[0],season);
     assert.equal(analytics.teamOfWeek.weeks[0]?.totalConfirmedCandidates,4);
     assert.equal(analytics.teamOfWeek.weeks[0]?.coverageStatus,'incomplete');

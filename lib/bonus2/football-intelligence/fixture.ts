@@ -16,6 +16,8 @@ export type DryRunRow = {
   rarity: CardRarity;
   providerPlayerId: string | null;
   played: boolean | null;
+  goals?: number | null; assists?: number | null; shots?: number | null;
+  rating?: number | null;
   minutesPlayed: number | null;
   status: string;
   maxProvenLevel: BonusLevel;
@@ -116,6 +118,7 @@ function statusFromRow(row: DryRunRow & {engineMode?: string}): FormStatus {
 
 function reasonLabel(row: DryRunRow): string {
   if (row.status === 'not_participated') return 'Участие в матче не подтверждено — бонус не начисляется.';
+  if (statusFromRow(row)==='preliminary') return 'Предварительные данные. Начисление не подтверждено.';
   if (row.maxProvenLevel === 'x2') return 'Подтверждён максимальный уровень выступления (x2).';
   if (row.maxProvenLevel === 'x1_5') return 'Подтверждён уровень выступления x1.5.';
   if (row.maxProvenLevel === 'x1') return 'Подтверждён базовый уровень выступления (x1).';
@@ -171,7 +174,7 @@ export function buildIntelligence(rows: DryRunRow[], matches: AuditMatch[], real
         playedAt: meta?.playedAt ?? null,
         status,
         minutesPlayed: typeof r.minutesPlayed === 'number' ? r.minutesPlayed : null,
-        rating: null, // no per-row rating in cached dry-run fixture
+        rating:r.rating??null, goals:r.goals??null, assists:r.assists??null, shots:r.shots??null,
         position: r.position,
         performanceLevel: r.maxProvenLevel,
         performanceMultiplier: mult,

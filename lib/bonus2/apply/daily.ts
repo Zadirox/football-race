@@ -59,9 +59,10 @@ export async function runDailyBonus(stage:'open'|'settle') {
     await sql.begin('isolation level repeatable read',async tx=>{
       await guard(tx);
       if (!(await tx`select pg_try_advisory_xact_lock(2026,1221) as ok`)[0]?.ok) return;
-      // Boundary is release guard only; historical current-season matchdays remain eligible.
+      // До установки триггеров позиция на открытие не доказана. Историю читаем только из сохранённых снимков.
       const days=await tx<Day[]>`select id,season_id as season,game_date::text as day from matchdays d
-        where opens_at<=now()
+        where opens_at<=now() and opens_at>=${boundary}::timestamptz
+          and exists(select from seasons s where s.id=d.season_id and s.status='active')
           and not exists(select from catchup_daily_snapshots s where s.season_id=d.season_id
             and s.game_date=d.game_date and s.engine_mode=${mode}) order by opens_at`;
       for (const day of days) await capture(tx,day,mode);

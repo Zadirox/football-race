@@ -118,7 +118,7 @@ export function ArtForm({fixture,catalogCards,demo,onHistory}:{onHistory:()=>voi
         <div data-point-detail="" aria-live="polite"><MatchDetail match={player.matches[index]} player={player} demo={demo}/></div>
       </div>
     </div>:<Empty heading="Нет футболистов для анализа" description="Появятся после получения доступной статистики."/>}
-    <div className="fra-tail"><p><Tag>{demo?'Демонстрационные матчи · не влияют на игру':'Кэшированная выборка формы · начисления в личном журнале'}</Tag></p><button className="fra-link" type="button" onClick={onHistory}>История начислений <Arrow/></button></div>
+    <div className="fra-tail"><p><Tag>{demo?'Демонстрационные матчи · не влияют на игру':fixture.source==='real'?'Статистика сезона · начисления в личном журнале':'Кэшированная выборка формы · начисления в личном журнале'}</Tag></p><button className="fra-link" type="button" onClick={onHistory}>История начислений <Arrow/></button></div>
   </section>;
 }
 export function ArtScouting({fixture,catalogCards,demo,realScouting,onForm}:{realScouting?:RealScoutingReport|null;onForm:()=>void}&ViewProps){

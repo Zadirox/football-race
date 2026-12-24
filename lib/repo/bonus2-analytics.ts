@@ -7,10 +7,12 @@ export async function loadBonusAnalytics(profileId?: string, seasonId?: string) 
   const rows = !profileId || !seasonId ? [] : await db()<Row[]>`
     select m.id::text as "matchKey", m.home_name as home, m.away_name as away,
       extract(epoch from m.kickoff_utc)::int as "dateUtc", c.player_name as "playerName",
-      coalesce(nt.name,c.nationality) as "teamName", e.position_group as position, e.card_rarity as rarity,
+      coalesce(nt.name,c.club_name,c.nationality) as "teamName", e.position_group as position, e.card_rarity as rarity,
       e.provider_player_id as "providerPlayerId", true as mapped, e.participated as played,
+      (e.source_stats->>'rating')::float as rating,(e.source_stats->>'goals')::int as goals,
+      (e.source_stats->>'assists')::int as assists,(e.source_stats->>'shotsOnTarget')::int as shots,
       (e.source_stats->>'minutesPlayed')::float as "minutesPlayed", e.status, e.max_proven_level as "maxProvenLevel",
-      e.provisional_level as "provisionalLevel", e.finalizable_now as "finalizableNow",
+      e.provisional_level as "provisionalLevel", (e.finalizable_now and e.finalized_at is not null) as "finalizableNow",
       e.possible_higher_blocked_by_unknown as "topupPossible", e.blocked_levels as "blockedLevels",
       e.unknown_reasons as "unknownReasons", e.base_points as "newBase", e.proven_points as "newProven",
       e.provisional_points as "newProvisional", a.total_points as total, a.multiplier::float as compensation,
@@ -24,6 +26,8 @@ export async function loadBonusAnalytics(profileId?: string, seasonId?: string) 
       and a.source_kind='card_bonus' and a.source_event_key='card_bonus:' || e.lineup_slot_id::text
       and a.engine_mode='enabled' and a.status='awarded'
     where e.season_id=${seasonId} and e.profile_id=${profileId} and e.engine_mode in ('enabled','shadow')
+      and (e.engine_mode='enabled' or not exists(select 1 from player_performance_evaluations paid
+        where paid.lineup_slot_id=e.lineup_slot_id and paid.match_id=e.match_id and paid.engine_mode='enabled'))
       and e.provider_player_id is not null order by m.kickoff_utc, m.id`;
   const matches = rows.map(r => ({ flashId:r.matchKey, home:r.home, away:r.away, dateUtc:r.dateUtc, statusName:'finished' }));
   // Личная история и сезонная выборка не смешиваются. Одно выступление

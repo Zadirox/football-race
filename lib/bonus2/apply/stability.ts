@@ -24,16 +24,20 @@ export function meaningful(stats:NormalizedPlayerMatchStats, position:Performanc
   return digest(values);
 }
 
-export async function claimCheck(sql:Db,id:string,mode:Mode,context:string) {
+export async function claimCheck(sql:Db,id:string,mode:Mode,context:string,preliminary=false) {
   const {first,second}=intervals();
   return sql.begin(async tx=>{
     // First confirmation is due at +first minutes (default 6h). Preliminary analytics is stored separately.
-    await tx`insert into bonus2_checks(slot_id,mode,context_key,next_at,second_at)
-      values(${id},${mode},${context},now()+${first}*interval '1 minute',now()+${second}*interval '1 minute')
+    await tx`insert into bonus2_checks(slot_id,mode,context_key,first_ft,next_at,second_at)
+      select ${id},${mode},${context},b.verified_at,
+        case when ${preliminary} then now() else b.verified_at+${first}*interval '1 minute' end,
+        b.verified_at+${second}*interval '1 minute'
+      from lineup_slots l join bonus2_match_links b on b.match_id=l.match_id
+      where l.id=${id} and b.revoked_at is null
       on conflict do nothing`;
     const [row]=await tx`select *,clock_timestamp() as stamp from bonus2_checks
       where slot_id=${id} and mode=${mode} and next_at<=now() for update skip locked`;
-    if (!row) return;
+    if (!row || (preliminary && row.phase!=='first')) return;
     if (row.context_key!==context) {
       await tx`update bonus2_checks set phase='review',next_at=null,claim=null,reason='context'
         where slot_id=${id} and mode=${mode}`;
@@ -54,7 +58,9 @@ export async function claimCheck(sql:Db,id:string,mode:Mode,context:string) {
 type Claim=NonNullable<Awaited<ReturnType<typeof claimCheck>>>;
 
 export async function releaseClaim(sql:Db,check:Claim,reason:string) {
-  await sql`update public.bonus2_checks set claim=null, reason=${reason}
+  await sql`update public.bonus2_checks set claim=null, reason=${reason},
+    attempt=case when ${reason}='quota' then greatest(0,attempt-1) else attempt end,
+    next_at=case when ${reason}='quota' then now()+interval '5 minutes' else next_at end
     where slot_id=${check.id} and mode=${check.mode} and claim=${check.token}`;
 }
 
@@ -68,7 +74,7 @@ export async function observe(sql:Db,check:Claim,hash:string,stats:NormalizedPla
     if (phase==='late' || (phase==='second' && check.sample===hash)) return true;
     if (phase==='first') {
       await tx`update bonus2_checks set phase='second',sample=${hash},sampled_at=now(),
-        next_at=greatest(second_at,now()+interval '1 minute'),attempt=attempt-1,retry_from=null,claim=null,reason=null
+        next_at=greatest(second_at,now()+${intervals().second-intervals().first}*interval '1 minute'),attempt=attempt-1,retry_from=null,claim=null,reason=null
         where slot_id=${id} and mode=${mode}`;
     } else {
       await tx`update bonus2_checks set sample=${hash},sampled_at=now(),claim=null,reason='changed'
@@ -93,15 +99,16 @@ export async function finishCheck(tx:TransactionSql,check:Claim) {
 
 // Отдельный снимок статистики, не путать со снимком компенсации.
 // Выполняется после блокировки пакета и повторной проверки привязок.
-export async function versionStats(tx:TransactionSql,check:Claim,stats:NormalizedPlayerMatchStats) {
+export async function versionStats(tx:TransactionSql,check:Claim|{matchId:string},stats:NormalizedPlayerMatchStats) {
   const match=stats.providerMatchId,player=stats.providerPlayerId;
   if (!match || !player || !stats.teamId) throw new Error('Нет привязки статистики');
   const hash=digest(stats);
+  await tx`select pg_advisory_xact_lock(hashtextextended(${JSON.stringify([stats.provider,match,player])},0))`;
   const [last]=await tx`select id,source_payload_hash,snapshot_version,provider_team_id
     from player_match_stat_snapshots where provider=${stats.provider} and provider_match_id=${match}
     and provider_player_id=${player} and is_latest for update`;
   if (last && last.provider_team_id!==stats.teamId) throw new Error('Изменилась команда');
-  if (last?.source_payload_hash===hash) return String(last.id);
+  if (last?.source_payload_hash===hash) return {id:String(last.id),created:false};
   if (last) await tx`update player_match_stat_snapshots set is_latest=false where id=${last.id}`;
   const [next]=await tx`insert into player_match_stat_snapshots
     (provider,provider_match_id,provider_player_id,provider_team_id,competition_id,match_date,
@@ -109,11 +116,11 @@ export async function versionStats(tx:TransactionSql,check:Claim,stats:Normalize
      source_payload_hash,fetched_at,snapshot_version,supersedes_snapshot_id)
     select ${stats.provider},${match},${player},${stats.teamId},b.game#>>'{season,league,id}',
       (b.kickoff at time zone 'Europe/Moscow')::date,b.game#>>'{homeTeam,flashId}',b.game#>>'{awayTeam,flashId}',
-      ${stats.positionRaw},${stats.positionGroup},${stats.played},${stats.minutesPlayed},o.stats,${hash},
-      o.observed_at,${(last?.snapshot_version??0)+1},${last?.id??null}
-    from bonus2_observations o join lineup_slots l on l.id=o.slot_id
-    join bonus2_match_links b on b.match_id=l.match_id and b.game->>'flashId'=${match}
-    where o.claim=${check.token} and o.slot_id=${check.id} and o.mode='enabled' returning id`;
+      ${stats.positionRaw},${stats.positionGroup},${stats.played},${stats.minutesPlayed},${tx.json({...stats})},${hash},
+      clock_timestamp(),${(last?.snapshot_version??0)+1},${last?.id??null}
+    from bonus2_match_links b where b.match_id=${'matchId' in check ? tx`${check.matchId}::uuid` : tx`(select match_id from lineup_slots where id=${check.id})`}
+      and b.game->>'flashId'=${match}
+    and b.revoked_at is null returning id`;
   if (!next) throw new Error('Снимок не сохранён');
-  return String(next.id);
+  return {id:String(next.id),created:true};
 }

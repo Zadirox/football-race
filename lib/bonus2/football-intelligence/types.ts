@@ -9,6 +9,7 @@ export type PlayerMatchFormEntry = {
   playedAt: string | null; // ISO
   status: FormStatus;
   minutesPlayed: number | null;
+  goals?: number | null; assists?: number | null; shots?: number | null;
   rating: number | null;
   position: PerformancePosition;
   performanceLevel: BonusLevel | null;

@@ -218,3 +218,4 @@ Chrome, локальная production-сборка, 1440×950 и 390×844, эм�
 - Состав пакета: `source/` (чистый снимок без .env/node_modules/.next), `reference_art75/` (04/05/06), `handoff_docs/*_RU.md`, `SHA256SUMS.txt`.
 - Проверки (исходный репозиторий): `npx tsc --noEmit -p tsconfig.json` PASS; `npm run build` PASS.
 - Безопасность: `.env*` исключены (кроме `.env.example`); production/SSTATS/реальные данные не включались.
+B16 • Локально 30 снимков / 4 оценки / 0 очков shadow, TypeScript и build пройдены. Supabase 20261228 применена после резерва, 210/210, 519 разрешены в рамках 210/60. Публикация shadow в работе, начисления запрещены. Продолжение в docs/bonus-2.0/B16_FINAL_PRODUCTION_REPORT.md.

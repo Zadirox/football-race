@@ -114,7 +114,7 @@ function formToPlayer(f: PlayerFormSummary, cards:OwnedCardView[]): ArtPlayer {
   return {id:f.playerKey,name:f.playerName,club:f.teamName??'Клуб не указан',position:pos(f.position),ownedCard:owned,card:ref,
     average:finite(f.averageRating),next:null,matches:[...f.lastMatches].slice(0,5).reverse().map(m=>({
       id:m.matchKey,date:shortDate(m.playedAt),club:m.opponent??m.matchLabel,score:null,rating:finite(m.rating),minutes:finite(m.minutesPlayed),
-      goals:null,assists:null,shots:null,status:m.status,
+      goals:finite(m.goals),assists:finite(m.assists),shots:finite(m.shots),status:m.status,
       multiplier:m.status==='confirmed'&&!m.provisional?finite(m.performanceMultiplier):null,
       base:null,points:null,note:m.note??f.dataNotice,
       // Fixture matchKey is not guaranteed to be an application match ID.

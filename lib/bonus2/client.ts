@@ -36,7 +36,8 @@ export class SstatsClient {
   private readonly usePersonalKey: boolean;
   private readonly lane: 'sync' | 'observe' | 'totw';
   private lastAt = 0;
-  stats = { attempts:[] as AttemptInfo[], requests: 0, cacheHits: 0, retries: 0, rateLimited: 0, errors: 0 };
+  stats = { attempts:[] as AttemptInfo[], requests: 0, cacheHits: 0, retries: 0, rateLimited: 0, errors: 0,
+    diag: { byEndpoint: {} as Record<string, number>, byResult: {} as Record<string, number>, byLane: {} as Record<string, number> } };
 
   constructor(opts: ClientOptions) {
     // Только серверное наблюдение. Прочие источники остаются на прежних адресах.
@@ -109,8 +110,13 @@ export class SstatsClient {
     if (wait > 0) await sleep(wait);
     this.lastAt = Date.now();
     const response = await coordinated(url, headers, this.timeoutMs, this.maxRetries, this.fetchImpl, this.stats, opts.force || opts.cacheTtlMs === 0, this.lane);
+    const endpointClass = pathname.split('/').filter(Boolean).slice(0,2).join('/') || 'unknown';
+    const result = response.headers.get('x-sstats-result') ?? (response.ok ? 'ok' : 'error');
+    this.stats.diag.byEndpoint[endpointClass] = (this.stats.diag.byEndpoint[endpointClass] || 0) + 1;
+    this.stats.diag.byResult[result] = (this.stats.diag.byResult[result] || 0) + 1;
+    this.stats.diag.byLane[this.lane] = (this.stats.diag.byLane[this.lane] || 0) + 1;
     if (!response.ok) throw Object.assign(new Error(`SStats HTTP ${response.status}`), {
-      status: response.status, code: response.headers.get('x-sstats-result') ?? 'cached_failure'
+      status: response.status, code: result
     });
     const data = await response.json() as T;
     this.writeCache(key, { __cache: { url: url.href, fetchedAt: new Date().toISOString(), status: 200 }, data });

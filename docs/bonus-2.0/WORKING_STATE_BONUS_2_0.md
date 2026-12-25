@@ -274,3 +274,21 @@ B21 FINAL SMOKE (2026-12-25): GH run 51694419403 (SHA 75ff836) bonus2 job succes
 - Скриншоты: `.tmp/portrait-compare-desktop.png`, `.tmp/portrait-compare-mobile.png` (до/после framing, desktop/mobile); `.tmp/portrait-react-desktop.png`, `.tmp/portrait-react-mobile.png` (фактический React FutCard: common/rare/epic/legend, winterTrim, кейсы Malen/Hojlund/Baris/Penders/O'Reilly/VVD/Vinicius/Rice). Auth-gated маршруты «Команда недели/Обзор и форма/Скаутинг/Коллекция» без кредов не открывались; FutCard — общий компонент этих экранов.
 - Проверки: `npx tsc --noEmit -p tsconfig.json` PASS; `npm run build` PASS. Глобальный функциональный регресс не запускался.
 - Ограничения соблюдены: ART-7.5/ART-9 дизайн не менялся, анимация открытия паков/музыка/эффекты/тайминги не трогались, механики/статистика/начисления/награды не менялись, B22 recovery не прерывался.
+
+
+## B22.2 — FACTUAL DATA RECOVERY (2026-12-25, завершена диагностика)
+
+- ТЗ: B22.2 (этот чат). Ограничения: не увеличивать квоту/не сбрасывать счётчики/не ослаблять достоверность; без глобального регресса; cron не останавливать; docs непрерывно.
+- Отчёт: `docs/bonus-2.0/B22_2_FACTUAL_DATA_RECOVERY_REPORT.md`.
+### Чек-лист
+1. [done/fact] Render SHA не подтверждён API. origin/frontend-finish=d053aa9 подтверждён. B22 код выполняется на Render (attempt rows 2026-12-25). Признак: B22.1-путь `/Games/{id}` для incomplete-raw sstats rows не сработал (напр. Реал Мадрид-Осасуна b90a7d18 остался no_unambiguous_candidate) => на Render вероятно не B22.1.
+2. [done] Реальные причины: 42/143 «без link» = alias-дубли уже покрытого реального матча (не реальный пробел). 101 реальный уникальный непокрытый: no_unambiguous_candidate/headers_network_error/invalid_identity (без team_mismatch/conflict). Часть — incomplete-raw sstats rows; B22.1 не подтверждён на Render.
+3. [done] Блокировки устранены: 42 alias-covered помечены skipped/alias_already_covered/infinity; 101 реальный непокрытый разблокирован (next_attempt_at=now) без сброса счётчиков. Код также исключает alias-covered.
+4. [done] Контрольная группа 5 матчей: Juve-Monza и ManCity-Chelsea = alias-covered, связанный матч имеет валидные snapshots (32/28). Napoli-Milan и Real-Osasuna = реальные непокрытые (incomplete raw, нужен B22.1 deploy + проход). MC-Leeds (8d9544d5) = дубль sstats row, связанный row имеет 31 snapshot.
+5. [done] player_match_stat_snapshots (prod): total=5337, valid_latest=5337, matches_with_valid=171, players=2634, last_fetched=2026-12-24T18:27:08Z. 2 linked без snapshot (TRC hIQpaiOE, WjfWDgYq). Новых снимков нет.
+6. [done] Канон покрытия (Пн-Вс, уникальные матчи, валидный актуальный snapshot по flashId): итого 231 уник / 95 linked / 93 covered / 138 missing / 247 сырых / 16 alias. Недельная таблица в отчёте. Отличие от B21/B22: раньше считали сырые строки без дедупа alias-дублей.
+7. [done] Расход API: daily_starts_24h=1840 (рост с 1009), причины ретроспективно только косвенно (нет per-endpoint лога) — повторные link-recovery проходы + network errors + alias-дубли. Добавлена минимальная диагностика `sstatsDiag` (endpoint class/result/lane, без секретов) в результат runner.
+8. [done/code+DB] Alias-covered исключены из recovery; backoff блокировки сняты. Остаточный внешний блокер: деплой Render с B22.1+/потомком.
+### Проверки
+- `npx tsc --noEmit -p tsconfig.json` PASS. `npm run build` PASS. Глобальный регресс не запускался.
+- Prod DB изменения (точечные, без счётчиков): bonus2_link_recovery_attempts — 42 alias_covered/skipped/infinity, 101 next_attempt_at=now.

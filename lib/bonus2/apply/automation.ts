@@ -181,6 +181,25 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
   let hasAttemptTable = true;
   try { await sql`select 1 from bonus2_link_recovery_attempts limit 1`; } catch { hasAttemptTable = false; }
   const teamMap = await loadConfirmedTeamNameMap(sql);
+  // B22.2: alias-linked rows (same real match already has active link via another provider row)
+  // must not be retried as "missing" and must not consume SStats budget.
+  if (hasAttemptTable) {
+    try {
+      await sql`
+        update bonus2_link_recovery_attempts a
+        set last_status='skipped', last_reason='alias_already_covered', next_attempt_at='infinity'::timestamptz, last_attempt_at=now()
+        where a.last_reason <> 'alias_already_covered'
+          and exists (
+            select 1
+            from matches m
+            join matches m2 on m2.id <> m.id and m2.league_code=m.league_code
+              and m2.home_score=m.home_score and m2.away_score=m.away_score
+              and abs(extract(epoch from (m2.kickoff_utc - m.kickoff_utc))) <= 120
+            join bonus2_match_links b2 on b2.match_id=m2.id and b2.revoked_at is null
+            where m.id = a.match_id
+          )`;
+    } catch { /* rollout-safe */ }
+  }
   const candidates = hasAttemptTable
     ? await sql<LocalMatchCandidate[]>`
     select m.id::text,m.provider,m.external_id,m.league_code,m.kickoff_utc,m.home_name,m.away_name,m.home_score,m.away_score
@@ -194,6 +213,13 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
       and m.league_code is not null and m.league_code <> ''
       and not exists(select 1 from bonus2_match_links b where b.match_id=m.id and b.revoked_at is null)
       and (a.next_attempt_at is null or a.next_attempt_at <= now())
+      and not exists (
+        select 1 from matches m2
+        join bonus2_match_links b2 on b2.match_id=m2.id and b2.revoked_at is null
+        where m2.id <> m.id and m2.league_code=m.league_code
+          and m2.home_score=m.home_score and m2.away_score=m.away_score
+          and abs(extract(epoch from (m2.kickoff_utc - m.kickoff_utc))) <= 120
+      )
     order by m.kickoff_utc desc, m.id
     limit 80`
     : await sql<LocalMatchCandidate[]>`
@@ -206,6 +232,13 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
     where m.status='FT' and m.home_score is not null and m.away_score is not null
       and m.league_code is not null and m.league_code <> ''
       and not exists(select 1 from bonus2_match_links b where b.match_id=m.id and b.revoked_at is null)
+      and not exists (
+        select 1 from matches m2
+        join bonus2_match_links b2 on b2.match_id=m2.id and b2.revoked_at is null
+        where m2.id <> m.id and m2.league_code=m.league_code
+          and m2.home_score=m.home_score and m2.away_score=m.away_score
+          and abs(extract(epoch from (m2.kickoff_utc - m.kickoff_utc))) <= 120
+      )
     order by m.kickoff_utc desc, m.id
     limit 40`;
 
@@ -769,5 +802,5 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
       from bonus2_protocol_queue`;
   }
   if (errors.length && stopReason==='completed') stopReason='error';
-  return { transport:client.stats.attempts,progress,errors, mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots: slots.length, processedMatches: processedMatchIds.size, httpRequests: client.stats.requests, retries: client.stats.retries, snapshotsStored, evaluationsStored, skipped, budgetStopped, budgetExhausted, stopReason, linksRecovered, linksAttempted };
+  return { transport:client.stats.attempts,progress,errors, mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots: slots.length, processedMatches: processedMatchIds.size, httpRequests: client.stats.requests, retries: client.stats.retries, snapshotsStored, evaluationsStored, skipped, budgetStopped, budgetExhausted, stopReason, linksRecovered, linksAttempted, sstatsDiag: client.stats.diag };
 }

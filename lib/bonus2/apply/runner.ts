@@ -47,7 +47,7 @@ export function runBonusQueue(sql:Db) {
     } catch (e: any) {
       errors.push(`totw:${String(e?.message || e)}`);
     }
-    return { pending: errors.length, errors: errors.slice(0, 10), stopReason: (result as any).stopReason, eligibleSlots: (result as any).eligibleSlots, processedMatches: (result as any).processedMatches, httpRequests: (result as any).httpRequests, skipped: (result as any).skipped, evaluationsStored: (result as any).evaluationsStored, totwCollect, totw };
+    return { pending: errors.length, errors: errors.slice(0, 10), stopReason: (result as any).stopReason, eligibleSlots: (result as any).eligibleSlots, processedMatches: (result as any).processedMatches, httpRequests: (result as any).httpRequests, skipped: (result as any).skipped, evaluationsStored: (result as any).evaluationsStored, totwCollect, totw, sstatsDiag: (result as any).sstatsDiag ?? null };
   });
 }
 

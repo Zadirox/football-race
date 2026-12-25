@@ -256,3 +256,10 @@ B18 • Production 85b9979b51701c72f82355781ec4c5ce9fe120d6, защищённы�
 - Winter pass code: boundary 09:00 MSK (06:00 UTC), 7 limited days then day 8 allowance=null (limit removed), cubes/roll inventory not deleted by pass; window depends on WINTER_PASS_START_DATE env (not readable from local env).
 - NY2027 code: curfew/start window 2026-12-31 00:00 MSK (repo constants). B13/Bonus2 boundary independent (same clock moment 09:00 MSK but different systems).
 - Bonus2 env flags on Render not readable by agent; DB shows totw_reserved=0 (campaign not started), achievements flag not enabled by agent, gate boundary 2026-12-26T06:00:00Z set.
+
+## HOTFIX 047.9 (2026-12-25)
+- Root cause: awardNewYearFoundation blocked by NY2027 disabled (env/cfg). Prod cfg ny2027.enabled=false.
+- Fix: bypass campaign gate only for secret_hunter in lib/repo/new-year-2027.ts.
+- Targeted tests: tests/integration/winter-trial-santa-8of8.postgres.test.ts PASS (2/2) on local PG; ad-hoc RCA test with NY2027 disabled PASS (foundation+chest created).
+- Prod recovery (owner-approved): dry-run 2 (Zahar, Malber) -> apply (chests 7abbee2e-3a78-40a2-b95d-5fdc345fe2ab, 21bbbab1-64e0-411f-af97-45a6f6cd24a6) -> dry-run 0. DB verified: 2 foundations, 2 available unopened santa_gift chests, no duplicates.
+- NY2027 readiness: curfew window 2026-12-31..2027-01-02 MSK, holiday 2027-01-01..2027-01-10 MSK, badge asset public/badges/achievements/.../new_year_2027_curfew_badge.png present, metric new_year_2027_curfew_visit in code. Campaign DB config enabled=false (needs owner enable by env/config when intended).

@@ -176,9 +176,13 @@ export async function awardNewYearFoundation(tx: Tx, args: {
   /** A4: when false, only fulfills an already-existing obligation (no retroaward). */
   createObligationIfMissing?: boolean;
 }): Promise<{ awarded: boolean; chestId: string | null; firstGift: boolean; blockedReason?: string; pendingDelivery?: boolean }> {
-  if (!newYear2027Enabled()) return { awarded: false, chestId: null, firstGift: false };
+  // secret_hunter is an already-earned winter-trial right (8/8). Its santa chest delivery
+  // must not be blocked by NY2027 campaign feature toggle (047.9 root cause: disabled campaign
+  // prevented 047.8 recovery/self-heal). Curfew/holiday campaign actions remain gated.
+  const bypassCampaignGate = args.foundation === 'secret_hunter';
+  if (!bypassCampaignGate && !newYear2027Enabled()) return { awarded: false, chestId: null, firstGift: false };
   const cfg = await getConfig(tx);
-  if (!cfg.enabled) return { awarded: false, chestId: null, firstGift: false };
+  if (!bypassCampaignGate && !cfg.enabled) return { awarded: false, chestId: null, firstGift: false };
 
   // Lock profile state first to decide "first received gift" atomically.
   const state = await lockProfileState(tx, args.profileId);

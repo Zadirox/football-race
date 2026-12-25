@@ -263,3 +263,10 @@ B18 • Production 85b9979b51701c72f82355781ec4c5ce9fe120d6, защищённы�
 - Targeted tests: tests/integration/winter-trial-santa-8of8.postgres.test.ts PASS (2/2) on local PG; ad-hoc RCA test with NY2027 disabled PASS (foundation+chest created).
 - Prod recovery (owner-approved): dry-run 2 (Zahar, Malber) -> apply (chests 7abbee2e-3a78-40a2-b95d-5fdc345fe2ab, 21bbbab1-64e0-411f-af97-45a6f6cd24a6) -> dry-run 0. DB verified: 2 foundations, 2 available unopened santa_gift chests, no duplicates.
 - NY2027 readiness: curfew window 2026-12-31..2027-01-02 MSK, holiday 2027-01-01..2027-01-10 MSK, badge asset public/badges/achievements/.../new_year_2027_curfew_badge.png present, metric new_year_2027_curfew_visit in code. Campaign DB config enabled=false (needs owner enable by env/config when intended).
+
+## NY2027 activation readiness (2026-12-25)
+- Time boundaries (code check, MSK): 26.12 08:59:59 => winter pass day 7 allowance 5 (limit active); 26.12 09:00:00 => day 8 allowance null (limit removed). Curfew window true only 2026-12-31 00:00:00 <= t < 2027-01-03 00:00:00 MSK. Holiday window true only 2027-01-01 00:00:00 <= t < 2027-01-11 00:00:00 MSK.
+- Early activation local DB test (WINTER_NEW_YEAR_2027_ENABLED=true + cfg.enabled=true): visit before 31.12 00:00 MSK recorded but curfewAwarded=false, no foundations, no task events/progress. Curfew awarded at 31.12 00:00 MSK. Task before 01.01 not counted; at 01.01 counted. After 03.01 no curfew award. After 11.01 task not counted.
+- 047.9 scope: with campaign disabled, secret_hunter award succeeds; curfew_battle and holiday_week awards blocked (no bypass).
+- Safe activation (owner action only): Render env WINTER_NEW_YEAR_2027_ENABLED=true; SQL: update public.new_year_campaign_config set enabled=true, updated_at=now() where campaign_id='ny2027'; Campaign not enabled by agent.
+- TOTW/achievements after owner activation: unchanged from smoke (TOTW not started, totw_reserved=0; achievements flag not enabled). No SStats calls.

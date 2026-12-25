@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { TeamOfWeekPayload, TeamOfWeekPlayer, TeamOfWeekSlot } from '@/lib/bonus2/team-of-week';
-import portraitCatalog from './art9-team-portraits.json';
+import { resolvePlayerPortrait, portraitSlug } from '@/lib/bonus2/player-portrait';
 import './art9-team.css';
 
 type Slot = TeamOfWeekSlot['slot'];
@@ -26,24 +26,22 @@ const aliases: Record<string,string> = {
  'вирджил-ван-дейк':'virgil-van-dijk','вильям-салиба':'william-saliba','юрриен-тимбер':'jurrien-timber',
  'майк-меньян':'mike-maignan','ламин-ямаль':'lamine-yamal'
 };
-const norm = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ё/g,'е').replace(/[^a-z0-9а-я]+/g,'-').replace(/^-|-$/g,'');
-const slugOf = (player: TeamOfWeekPlayer) => aliases[norm(player.playerName)] ?? norm(player.playerName);
-const clubAliases: Record<string,string> = { 'реал-мадрид':'real-madrid','манчестер-сити':'manchester-city','арсенал':'arsenal','барселона':'barcelona','ливерпуль':'liverpool','милан':'ac-milan','milan':'ac-milan' };
-const catalog = portraitCatalog as Record<string, string[]>;
+const legacyNorm = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ё/g,'е').replace(/[^a-z0-9а-я]+/g,'-').replace(/^-|-$/g,'');
+const slugOf = (player: TeamOfWeekPlayer) => aliases[legacyNorm(player.playerName)] ?? aliases[portraitSlug(player.playerName)] ?? portraitSlug(player.playerName) ?? legacyNorm(player.playerName);
 function portraitFor(player: TeamOfWeekPlayer, compact: boolean): string | null {
   const slug = slugOf(player);
+  // Approved ART-9 portraits stay as the curated design assets.
   if (Object.hasOwn(approvedNames,slug)) return PORTRAIT_DIR + (compact ? '/compact/' : '/') + slug + '.webp';
-  const options = Object.hasOwn(catalog,slug) ? (catalog[slug] ?? []) : [];
-  const clubKey = norm(player.teamName ?? '');
-  const club = clubAliases[clubKey] ?? clubKey;
-  // Use existing game card assets. Prefer exact club match; otherwise only unambiguous fallback.
-  const byClub = options.find(p => p.split('/')[3] === club);
-  const byClubToken = !byClub ? options.find(p => club && (p.includes('/' + club + '/') || club.includes((p.split('/')[3] ?? '').replace(/-/g,' ')))) : null;
-  const path = byClub ?? byClubToken ?? (options.length === 1 ? options[0] : null);
-  if (!path) return null;
-  // 5 дополнительных портретов из текущей B8.5 выборки оптимизированы без изменения исходника.
+  // 5 representative B8.5 portraits keep their optimized mobile cutouts.
   if (compact && ['thibaut-courtois','ruben-dias','antonio-rudiger','rodri','kylian-mbappe'].includes(slug)) return PORTRAIT_DIR + '/art9-compact/' + slug + '.webp';
-  return path;
+  // Unified catalog lookup: canonical identity + exact normalized name, full game catalog,
+  // independent from club/national context; no wrong-player fuzzy match.
+  return resolvePlayerPortrait({
+    canonicalPlayerId: player.canonicalPlayerId,
+    playerName: player.playerName,
+    teamName: player.teamName,
+    position: player.position,
+  });
 }
 function nameFor(player: TeamOfWeekPlayer) { const slug = slugOf(player); return names[slug] ?? player.playerName.trim().split(/\s+/).slice(-1)[0]; }
 const number = (value: number) => Number.isFinite(value) ? value.toLocaleString('ru-RU',{maximumFractionDigits:2}) : '—';

@@ -226,3 +226,14 @@ inal-review\_transfer_04_6_1_06\B75_STAND\FOOTBALLRACE_B85_FRONTEND_HANDOFF.zip`
 B21 PROD ROLLOUT (2026-12-25): backup prod on E OK (pg_restore --list). Migration 20261229 applied to prod OK. totw_limit=600 set; b16_reserved/observe_reserved/daily_limit/counters unchanged. Accrual/publication metrics unchanged. No historical load, no achievements, no deploy.
 
 B21 FINAL SMOKE (2026-12-25): GH run 51694419403 (SHA 75ff836) bonus2 job success; runner ok 00:31:23Z idle. Metrics unchanged (8045/328 lineup_bonus, 122/4215 enabled, no dupes). totw_reserved=0 totw_limit=600 starts_24h=729. Pubs 0, coverage unchanged. GO technical: achievements (owner flag, boundary 2026-12-26T06:00:00Z) and TOTW restore (owner envs) — no SStats calls made.
+
+
+## B22 follow-up: аудит/исправление портретов Команды недели (2026-12-25)
+
+- Причина: в «Команде недели» пропадали портреты у игроков с диакритикой (Højlund/ø, Groß/ß, Kadıoğlu/ı/ğ) и при несовпадении клуба; выбор портрета зависел от названия команды.
+- Исправление (единый механизм):
+  - `lib/bonus2/player-portrait.ts`: единый резолвер портрета. Приоритет — подтверждённая каноническая идентичность игрока (`canonicalPlayerId`) + точное совпадение нормализованного имени с существующим ассетом игрового каталога. Нормализация диакритики/транслита общая с `lib/bonus2/name-match.ts` (ø/ß/ğ/ı/ć/š/ł/İ и др.). Портрет независим от клуба/сборной, за которую игрок выступал в матче. Возвращается только существующий путь из каталога (без fuzzy и без подстановки чужого игрока).
+  - `app/(game)/analytics/art9-team-portraits.json`: каталог расширен до полного игрового каталога карточек (`public/cards/clubs` + `public/cards/national`), 575 игроков / 677 путей, все пути существуют на диске. Детерминированный выбор при нескольких ассетах одного игрока (клубовой/национальный) — без зависимости от команды матча.
+  - `app/(game)/analytics/Art9TeamOfWeek.tsx`: `Portrait` (поле и правая панель) использует единый резолвер; для 12 утверждённых ART-9 портретов сохранены курированные ассеты `/assets/art6/team-of-week/...` (дизайн не менялся). Убрана зависимость от клуба.
+- Проверено (факт): `Rasmus Højlund/Hojlund -> rasmus-hojlund -> /cards/clubs/napoli/rasmus-hojlund.webp` (есть club+national), `Pascal Groß/Gross -> pascal-gross -> /cards/clubs/brighton/pascal-gross.webp`, `Ferdi Kadıoğlu/Kadioglu -> ferdi-kadioglu -> /cards/clubs/brighton/ferdi-kadioglu.webp`; файлы существуют. Каталог: missing=0. `npx tsc --noEmit -p tsconfig.json` PASS.
+- Ограничения соблюдены: дизайн/позиции/статистика/начисления/критерии отбора не менялись; новые изображения не генерировались; B22 recovery/cron/env/deploy не трогались.

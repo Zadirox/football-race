@@ -189,3 +189,5 @@ inal-review\_transfer_04_6_1_06\B75_STAND\FOOTBALLRACE_B85_FRONTEND_HANDOFF.zip`
 - Split-пакеты: `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\B75_STAND\B8_5_HANDOFF_SPLIT\` (7 ZIP + README_MERGE_RU.txt + SPLIT_MANIFEST.json).
 - Проверка объединения: идентично оригиналу (5447 файлов, diff=0).
 - Проверка объединённого пакета: typecheck PASS, build PASS (после npm ci).
+
+B21 PROD ROLLOUT (2026-12-25): backup prod on E OK (pg_restore --list). Migration 20261229 applied to prod OK. totw_limit=600 set; b16_reserved/observe_reserved/daily_limit/counters unchanged. Accrual/publication metrics unchanged. No historical load, no achievements, no deploy.

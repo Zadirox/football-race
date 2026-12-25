@@ -231,3 +231,11 @@ B18 • Production 85b9979b51701c72f82355781ec4c5ce9fe120d6, защищённы�
 - DB-факты (read-only): 7 недель, 0 публикаций, covered=false; snapshot valid/latest 5337 (171 матч, 2634 игрока); missing in-scope 153 (145 FT). Неделя 07-13.12: 591 snapshot по 19 матчам недели, но только 3 in-scope покрыты из 50.
 - SStats: 0 запросов выполнено. Бюджет кампании B16 111 остаток (не трогался). totw_limit по умолчанию 0 (не подтверждён).
 - Не выполнено: деплой, применение миграции в production, UI browser smoke, дозагрузка missing матчей, новый подтверждённый cron-run после деплоя.
+
+## B21 production rollout (2026-12-25)
+- Backup: E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\_work_f431\backups\prod_before_b21_20261229_20261225_041235.dump (4,421,603 bytes), pg_restore --list EXIT:0 (TOC 1683).
+- Pre-check: bonus2_runner idle (owner null, lease_active false, last_status ok, last_finished 2026-12-25 00:11:05Z). No active sstats_flights, no leased protocol queue rows.
+- Control metrics before=after: enabled evals 122/4215, shadow 176/0, score_events lineup_bonus 328/8045, exact_score 109/4360, prediction_hit 2836/28360, achievement_reward 29/725, publications 0.
+- Migration 20261229 applied to production DB with ON_ERROR_STOP=1: PASS. Schema/constraints/indexes verified (author_check, source_check, history_dedupe unique index). Data preserved.
+- Budget after migration: daily_limit=729, observe_reserved=0, b16_reserved=408, totw_reserved=0, totw_limit=600, cooldown=0, starts_24h=729. (Only totw_limit changed 0->600.)
+- Historical SStats load NOT started. Achievements NOT enabled.

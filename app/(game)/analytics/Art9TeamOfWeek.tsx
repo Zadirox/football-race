@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { TeamOfWeekPayload, TeamOfWeekPlayer, TeamOfWeekSlot } from '@/lib/bonus2/team-of-week';
 import { resolvePlayerPortrait, portraitSlug } from '@/lib/bonus2/player-portrait';
+import { portraitImgStyle } from '@/lib/cards/portrait-frame';
 import './art9-team.css';
 
 type Slot = TeamOfWeekSlot['slot'];
@@ -28,12 +29,10 @@ const aliases: Record<string,string> = {
 };
 const legacyNorm = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ё/g,'е').replace(/[^a-z0-9а-я]+/g,'-').replace(/^-|-$/g,'');
 const slugOf = (player: TeamOfWeekPlayer) => aliases[legacyNorm(player.playerName)] ?? aliases[portraitSlug(player.playerName)] ?? portraitSlug(player.playerName) ?? legacyNorm(player.playerName);
-function portraitFor(player: TeamOfWeekPlayer, compact: boolean): string | null {
+function portraitFor(player: TeamOfWeekPlayer, _compact: boolean): string | null {
   const slug = slugOf(player);
-  // Approved ART-9 portraits stay as the curated design assets.
-  if (Object.hasOwn(approvedNames,slug)) return PORTRAIT_DIR + (compact ? '/compact/' : '/') + slug + '.webp';
-  // 5 representative B8.5 portraits keep their optimized mobile cutouts.
-  if (compact && ['thibaut-courtois','ruben-dias','antonio-rudiger','rodri','kylian-mbappe'].includes(slug)) return PORTRAIT_DIR + '/art9-compact/' + slug + '.webp';
+  // Approved ART-9 portraits stay as the curated design assets (full-res originals; no 220px compacts).
+  if (Object.hasOwn(approvedNames, slug)) return `${PORTRAIT_DIR}/${slug}.webp`;
   // Unified catalog lookup: canonical identity + exact normalized name, full game catalog,
   // independent from club/national context; no wrong-player fuzzy match.
   return resolvePlayerPortrait({
@@ -61,10 +60,22 @@ function TeamIcon() {
 function FieldMarkings() {
   return <svg className="t-markings" viewBox="0 0 560 440" preserveAspectRatio="none" focusable="false" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.25"><rect x="14" y="12" width="532" height="416" rx="2"/><path d="M14 220H546 M171 12V75h218V12 M230 12v24h100V12 M171 428v-63h218v63 M230 428v-24h100v24 M249 75a38 38 0 0 0 62 0 M249 365a38 38 0 0 1 62 0"/><circle cx="280" cy="220" r="44"/><circle cx="280" cy="220" r="2"/><circle cx="280" cy="57" r="2"/><circle cx="280" cy="383" r="2"/></g></svg>;
 }
-function Portrait({player,compact}:{player:TeamOfWeekPlayer;compact:boolean}) {
-  const source = portraitFor(player,compact);
-  // При отсутствии точного изображения остаются имя и позиция, без подмены другим игроком.
-  return source ? <img key={source} className={compact?undefined:'t-spotportrait'} src={source} width={compact?80:216} height={compact?100:270} alt="" decoding="async" onError={e=>{e.currentTarget.style.visibility='hidden';}}/> : null;
+function Portrait({ player, compact }: { player: TeamOfWeekPlayer; compact: boolean }) {
+  const source = portraitFor(player, compact);
+  // При отсутствии точного совпадения показываем пустой слот, а не чужого игрока.
+  return source ? (
+    <img
+      key={source}
+      className={compact ? undefined : 't-spotportrait'}
+      src={source}
+      alt=""
+      loading={compact ? 'lazy' : 'eager'}
+      decoding="async"
+      draggable={false}
+      style={portraitImgStyle(source, { mode: compact ? 'card' : 'contain', focusY: compact ? 10 : 12 })}
+      onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
+    />
+  ) : null;
 }
 
 export function Art9TeamOfWeek({teamOfWeek, ownedCollection = [], demo=false}: { demo?:boolean; teamOfWeek?: TeamOfWeekPayload | null; ownedCollection?: OwnedCard[] }) {

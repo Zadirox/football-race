@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { OwnedCardView } from '@/lib/types';
 import { RARITY_LABEL_RU, ROLE_LABEL_RU, teamFlag } from '@/lib/game/cards-ui';
+import { portraitImgStyle } from '@/lib/cards/portrait-frame';
 import styles from './fut-card.module.css';
 
 export type FutCardVariant = 'fut' | 'premium';
@@ -52,14 +53,13 @@ export function FutCard({
   winterTrim = false,
 }: Props) {
   const [flipped, setFlipped] = useState(false);
-  const [portraitRatio, setPortraitRatio] = useState<'tall' | 'square'>('tall');
   const isClub = card.setKind === 'club';
   const team = isClub
     ? (card.clubName || card.nationalTeam || 'Клуб')
-    : (card.nationalTeam || 'Сборная');
+    : (card.nationalTeam || 'Национальная');
   const flag = isClub ? null : teamFlag(card.nationalTeam, card.nationalTeamSlug);
   const pos = ROLE_LABEL_RU[card.roleGroup] ?? card.roleGroup;
-  const rarityLabel = RARITY_LABEL_RU[card.rarity];;
+  const rarityLabel = RARITY_LABEL_RU[card.rarity];
 
   const toggleFlip = () => {
     if (interactive) setFlipped((v) => !v);
@@ -124,13 +124,8 @@ export function FutCard({
                 alt=""
                 loading="lazy"
                 decoding="async"
-                data-ratio={portraitRatio}
-                onLoad={(e) => {
-                  const img = e.currentTarget;
-                  if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-                    setPortraitRatio(img.naturalHeight / img.naturalWidth < 1.2 ? 'square' : 'tall');
-                  }
-                }}
+                draggable={false}
+                style={portraitImgStyle(card.photoUrl)}
               />
             ) : (
               <div className={styles.portraitPlaceholder} aria-hidden="true" />

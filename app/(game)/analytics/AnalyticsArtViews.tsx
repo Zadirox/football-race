@@ -8,6 +8,7 @@ import type { FootballIntelligencePayload } from '@/lib/bonus2/football-intellig
 import type { RealScoutingReport } from '@/lib/bonus2/football-intelligence/real-scouting';
 import type { CardBonusReportView, OwnedCardView } from '@/lib/types';
 import { cardImage, formPlayers, ledgerItems, portrait, scoutingPlayers, type ArtMatch, type ArtPlayer } from './analytics-art-model';
+import { portraitImgStyle } from '@/lib/cards/portrait-frame';
 
 const decimal = (n: number | null) => n === null ? '—' : new Intl.NumberFormat('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1}).format(n);
 const mult = (n: number | null) => n===null?'—':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n);
@@ -31,7 +32,7 @@ function Spotlight({player,demo}:{player:ArtPlayer;demo:boolean}){
   const cutout=approved?portrait(approved.id):owned?.photoUrl;
   return <div className="fra-spotlight" data-art-player={player.id}>
     <div className="fra-light-pool" aria-hidden="true"/>
-    {cutout&&<img className="fra-cutout" src={cutout} alt="" aria-hidden="true"/>}
+    {cutout&&<img className="fra-cutout" src={cutout} alt="" aria-hidden="true" style={portraitImgStyle(cutout, { mode: 'contain' })} />}
     <span className="fra-card-index" aria-hidden="true">{rating??''}</span>
     <div className="fra-fut">
       {!demo&&owned?<FutCard card={owned} interactive={false} size="md"/>:

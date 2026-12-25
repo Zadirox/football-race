@@ -6,6 +6,7 @@ import { RARITY_LABEL_RU, ROLE_LABEL_RU, ROLE_TITLE_RU, positionTitleRu, teamFla
 import { preloadRevealSfx } from '@/lib/game/reveal-sfx';
 import { acquirePackAudio } from '@/lib/ui/pack-audio-ownership';
 import { FutCard, type FutCardPalette, type FutCardVariant } from './FutCard';
+import { portraitImgStyle } from '@/lib/cards/portrait-frame';
 
 type Phase = 'intro' | 'spin' | 'final';
 
@@ -599,7 +600,7 @@ export function PackOpenReveal({ card, collectionComplete, variant = 'fut', pale
           <div className={`pr__panel pr__panel--r pr__panel--player ${nameLocked ? 'is-locked' : step >= 1 ? 'is-active' : ''}`}>
             <div className="pr__plabel">Игрок</div>
             <div className="pr__pmedia">
-              {name.img ? <img src={name.img} alt="" className="pr__pavatar" /> : null}
+              {name.img ? <img src={name.img} alt="" className="pr__pavatar" style={portraitImgStyle(name.img, { focusY: 10 })} /> : null}
               <div className="pr__pval">{name.label}</div>
             </div>
           </div>
@@ -608,7 +609,7 @@ export function PackOpenReveal({ card, collectionComplete, variant = 'fut', pale
             {!revealed || !card ? (
               <div className={`pr__mysteryCard r-${rarityShown ? rarity : 'mystery'}`}>
                 <div className="pr__mcTop"><div><div className="pr__mcRating">{ratingLocked ? rating : '—'}</div><div className="pr__mcPos">{posLocked ? (data?.posShort ?? '—') : '—'}</div></div><div className="pr__mcTeam">{nationLocked ? nation.label : teamLabel}</div></div>
-                <div className="pr__mcPortrait">{nameLocked && name.img ? <img src={name.img} alt="" /> : <span>?</span>}</div>
+                <div className="pr__mcPortrait">{nameLocked && name.img ? <img src={name.img} alt="" style={portraitImgStyle(name.img, { focusY: 10 })} /> : <span>?</span>}</div>
                 <div className="pr__mcName">{nameLocked ? name.label : 'НЕИЗВЕСТНЫЙ ИГРОК'}</div>
                 {rarityShown && <div className={`pr__pill r-${rarity}`}>{rarityLabel}</div>}
               </div>
@@ -631,7 +632,7 @@ export function PackOpenReveal({ card, collectionComplete, variant = 'fut', pale
             <div className={`pr__iplaque pr__iplaque--player ${nameLocked ? 'is-locked' : ''}`}>
               <div className="pr__ilabel">Игрок</div>
               <div className="pr__ibody pr__ibody--player">
-                {name.img ? <img src={name.img} alt="" /> : <div className="pr__iavatar">?</div>}
+                {name.img ? <img src={name.img} alt="" style={portraitImgStyle(name.img, { focusY: 10 })} /> : <div className="pr__iavatar">?</div>}
                 <div className="pr__ival">{name.label}</div>
               </div>
             </div>

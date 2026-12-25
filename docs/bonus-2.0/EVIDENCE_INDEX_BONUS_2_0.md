@@ -248,3 +248,11 @@ B18 • Production 85b9979b51701c72f82355781ec4c5ce9fe120d6, защищённы�
 - TOTW data source intact (read-only): valid/latest snapshots 5337, matches 171, players 2634; week coverage unchanged (09-11.11 32/34 missing 2; 16-22.11 17/28 missing 11; 23-29.11 10/51 missing 41; 30.11-06.12 11/39 missing 28; 07-13.12 3/50 missing 47; 14-20.12 27/41 missing 14; 21-27.12 2/12 missing 10).
 - Gate b13_release: mode=enabled, service=srv-dcmiijeq1p3s73ddu5tg, boundary=2026-12-26T06:00:00Z. Achievements flag not enabled by agent.
 - GO/NO-GO: Achievements = GO (technical), enable only by owner flag after boundary; no retro rewards. TOTW restore campaign = GO (technical), owner sets BONUS2_TOTW_COLLECT_ENABLED=true + BONUS2_TOTW_RESTORE_CAMPAIGN=true; will auto-wait for quota window (starts_24h at cap). Regular future ToW uses sync lane independent of totw_limit.
+
+## B21 final winter+bonus acceptance (2026-12-25)
+- HOTFIX 047.8 (47b2472) is ancestor of deployed SHA 75ff836: YES.
+- Read-only prod audit (9 winter participants): wins 8/8 = ????? (7bd49b79, diamond aura, 4 grants, NO santa_foundation/chest) and ??????? (1709c007, diamond aura, 4 grants, NO santa_foundation/chest). ?????? 7/8 gold, ????? 6/8 gold, ?????? 4/8 silver, ????? 2/8 bronze, ?????? 2/8 bronze, ??????? 0/2 none, ???? 0/3 none. No duplicate secret_hunter foundations/grants; no santa_gift chests/foundations exist in prod.
+- Recovery (prepared, NOT executed): `npx tsx scripts/recover-winter-8of8-rewards.ts` (dry-run) then with owner permission `npx tsx scripts/recover-winter-8of8-rewards.ts --apply` (idempotent, uses ensureSecretHunterSantaReward/reconcileWinterTrialProgress). Targets missing 8/8 only.
+- Winter pass code: boundary 09:00 MSK (06:00 UTC), 7 limited days then day 8 allowance=null (limit removed), cubes/roll inventory not deleted by pass; window depends on WINTER_PASS_START_DATE env (not readable from local env).
+- NY2027 code: curfew/start window 2026-12-31 00:00 MSK (repo constants). B13/Bonus2 boundary independent (same clock moment 09:00 MSK but different systems).
+- Bonus2 env flags on Render not readable by agent; DB shows totw_reserved=0 (campaign not started), achievements flag not enabled by agent, gate boundary 2026-12-26T06:00:00Z set.

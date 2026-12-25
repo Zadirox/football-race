@@ -13,13 +13,13 @@ type PortraitFrameOpts = {
   focusY?: number;
 };
 
+const clampPct = (n: number) => Math.max(0, Math.min(100, n));
+
 /**
- * Единый механизм позиционирования портрета:
- * - object-view-box обрезает прозрачные поля исходника (по метаданным всех ассетов),
- * - card: cover + верхний фокус держат лицо в верхней части без пустоты сверху,
- * - contain: показывает весь видимый силуэт без прозрачных полей,
- * - без зависимости от клуба/страны/экрана и без per-screen костылей.
- * Для ассетов без метаданных возвращает безопасный fallback.
+ * Единый механизм позиционирования портрета.
+ * Универсальный CSS (без object-view-box): масштаб/смещение вычисляются по прозрачным
+ * границам ассета так, чтобы видимый силуэт заполнял рамку (или вписывался целиком).
+ * Работает одинаково во всех браузерах.
  */
 export function portraitImgStyle(
   src: string | null | undefined,
@@ -29,20 +29,38 @@ export function portraitImgStyle(
   const mode = opts?.mode ?? 'card';
   const focusY = opts?.focusY ?? 12;
   if (!b) {
+    // Fallback без метаданных: безопасное поведение без обрезки прозрачных полей.
     return mode === 'contain'
       ? { objectFit: 'contain', objectPosition: '50% 100%' }
       : { objectFit: 'cover', objectPosition: `50% ${focusY}%` };
   }
-  const [top, right, bottom, left] = b;
-  const base: CSSProperties & { objectViewBox?: string } = {
-    // Современный CSS (Chrome/FF/Safari): убирает прозрачные поля исходника.
-    // В браузерах без поддержки свойство игнорируется, остаётся fallback ниже.
-    objectViewBox: `inset(${top}% ${right}% ${bottom}% ${left}%)`,
-  };
+
+  const top = clampPct(b[0]);
+  const right = clampPct(b[1]);
+  const bottom = clampPct(b[2]);
+  const left = clampPct(b[3]);
+  const visW = Math.max(1, 100 - left - right);
+  const visH = Math.max(1, 100 - top - bottom);
+  const sW = 100 / visW;
+  const sH = 100 / visH;
+
   if (mode === 'contain') {
-    return { ...base, objectFit: 'contain', objectPosition: '50% 100%' };
+    const s = Math.min(sW, sH);
+    const w = s * 100;
+    const h = s * 100;
+    const l = -left * s + (100 - visW * s) / 2;
+    const t = -top * s + (100 - visH * s) / 2;
+    return { position: 'absolute', left: `${l}%`, top: `${t}%`, right: 'auto', bottom: 'auto', width: `${w}%`, height: `${h}%`, maxWidth: 'none', maxHeight: 'none' };
   }
-  return { ...base, objectFit: 'cover', objectPosition: `50% ${focusY}%` };
+
+  const s = Math.max(sW, sH);
+  const w = s * 100;
+  const h = s * 100;
+  const overflowX = visW * s - 100;
+  const overflowY = visH * s - 100;
+  const l = -left * s - overflowX / 2;
+  const t = -top * s - overflowY * (clampPct(focusY) / 100);
+  return { position: 'absolute', left: `${l}%`, top: `${t}%`, right: 'auto', bottom: 'auto', width: `${w}%`, height: `${h}%`, maxWidth: 'none', maxHeight: 'none' };
 }
 
 export function hasPortraitBounds(src: string | null | undefined): boolean {

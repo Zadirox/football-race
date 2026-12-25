@@ -222,9 +222,10 @@ export function computeTeamOfWeekFromRows(rows: DryRunRow[], auditMatches: Audit
     const approved=opts?.approvedWeeks?.has(weekKey)===true && bucket.unresolvedRows===0
       && Date.parse(nowIso)>=Date.parse(bucket.meta.weekEnd+'T00:00:00Z')+30*3600000;
     const coverageStatus = (opts?.demo || approved ? 'confirmed_complete' : 'incomplete') as TeamOfWeekWeek['coverageStatus'];
-    const coverageNote = approved ? "Полнота недели проверена, публикация подтверждена." : opts?.demo
-      ? `Демо-режим локального стенда B8.3.1: состав собран из подтверждённых демонстрационных данных для визуальной проверки.`
-      : `Покрытие данных неполное. Наличие 11 кандидатов не считается доказательством полноты. Полная 11-ка публикуется только при подтверждённом полном покрытии.`;
+    const coverageNote = approved ? "Статистика недели подтверждена полностью. Состав подтверждён." : opts?.demo
+      ? `Показательный состав для демонстрации: данные подтверждены для наглядного показа критерия.`
+      : `Статистика недели ещё собирается. Только 11 кандидатов не означают полную подтверждённую статистику. Полный состав публикуется только после подтверждения полной статистики недели.`;
+
     const publishable = completeByCandidates && coverageStatus === 'confirmed_complete';
 
     const week: TeamOfWeekWeek = {

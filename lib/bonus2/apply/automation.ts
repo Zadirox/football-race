@@ -33,6 +33,7 @@ const leagueIds:Record<string,number>={UNL:5,...Object.fromEntries(CLUB_COMPETIT
 async function linkDirect(tx:TransactionSql,_boundary:string) {
   // Business rule: all completed current-season matches not manually counted remain eligible
   // after official activation, regardless of match date. Boundary is release-guard only.
+  // SStats-provider local matches: strict direct link from verified local raw.
   await tx`insert into bonus2_match_links(match_id,provider,external_id,league_code,kickoff,home_name,away_name,game,evidence)
     select m.id,m.provider,m.external_id,m.league_code,m.kickoff_utc,m.home_name,m.away_name,m.raw,'sstats:direct'
     from matches m where m.provider='sstats' and m.status='FT'
@@ -46,8 +47,244 @@ async function linkDirect(tx:TransactionSql,_boundary:string) {
         (m.kickoff_utc at time zone 'Europe/Moscow')::date between s.starts_on and s.ends_on)
       and not exists(select from bonus2_match_links b where b.match_id=m.id)
     on conflict do nothing`;
+
+  // Football-Data / other local matches: link only when an unambiguous SStats local match
+  // exists for the same tournament+season+teams+start time+final score and that SStats row
+  // already has verified SStats game raw. No fuzzy matching (strict normalized equality).
+  await tx`insert into bonus2_match_links(match_id,provider,external_id,league_code,kickoff,home_name,away_name,game,evidence)
+    select m.id,m.provider,m.external_id,m.league_code,m.kickoff_utc,m.home_name,m.away_name,sm.raw,'sstats:cross_provider_confirmed'
+    from matches m
+    join matchday_matches mm on mm.match_id=m.id and mm.in_scope
+    join matchdays md on md.id=mm.matchday_id
+    join seasons s on s.id=md.season_id and s.status='active'
+      and (m.kickoff_utc at time zone 'Europe/Moscow')::date between s.starts_on and s.ends_on
+    join lateral (
+      select sm.*
+      from matches sm
+      where sm.provider='sstats' and sm.status='FT'
+        and sm.league_code=m.league_code
+        and sm.home_score=m.home_score and sm.away_score=m.away_score
+        and abs(extract(epoch from (sm.kickoff_utc - m.kickoff_utc))) <= 120
+        and lower(trim(regexp_replace(translate(sm.home_name,'ёЁ','еЕ'), '\s+', ' ', 'g'))) = lower(trim(regexp_replace(translate(m.home_name,'ёЁ','еЕ'), '\s+', ' ', 'g')))
+        and lower(trim(regexp_replace(translate(sm.away_name,'ёЁ','еЕ'), '\s+', ' ', 'g'))) = lower(trim(regexp_replace(translate(m.away_name,'ёЁ','еЕ'), '\s+', ' ', 'g')))
+        and sm.raw->>'statusName'='Finished' and sm.raw->>'id'=sm.external_id
+        and sm.raw#>>'{season,league,id}'=(${tx.json(leagueIds)}::jsonb->>sm.league_code)
+        and sm.raw->>'homeResult'=sm.home_score::text and sm.raw->>'awayResult'=sm.away_score::text
+        and sm.raw->>'flashId'<>'' and sm.raw#>>'{homeTeam,id}'<>sm.raw#>>'{awayTeam,id}'
+        and sm.raw#>>'{homeTeam,flashId}'<>sm.raw#>>'{awayTeam,flashId}'
+        and sm.raw->>'date' is not null and (sm.raw->>'date')::timestamptz=sm.kickoff_utc
+      limit 2
+    ) sm on true
+    where m.provider <> 'sstats' and m.status='FT'
+      and m.home_score is not null and m.away_score is not null
+      and not exists(select from bonus2_match_links b where b.match_id=m.id)
+      and not exists (
+        select 1 from matches sm2
+        where sm2.provider='sstats' and sm2.status='FT'
+          and sm2.league_code=m.league_code
+          and sm2.home_score=m.home_score and sm2.away_score=m.away_score
+          and abs(extract(epoch from (sm2.kickoff_utc - m.kickoff_utc))) <= 120
+          and lower(trim(regexp_replace(translate(sm2.home_name,'ёЁ','еЕ'), '\s+', ' ', 'g'))) = lower(trim(regexp_replace(translate(m.home_name,'ёЁ','еЕ'), '\s+', ' ', 'g')))
+          and lower(trim(regexp_replace(translate(sm2.away_name,'ёЁ','еЕ'), '\s+', ' ', 'g'))) = lower(trim(regexp_replace(translate(m.away_name,'ёЁ','еЕ'), '\s+', ' ', 'g')))
+          and sm2.id <> sm.id
+      )
+      and not exists(select 1 from bonus2_match_links bx where bx.game->>'id'=sm.raw->>'id')
+      and not exists(select 1 from bonus2_match_links bx where bx.game->>'flashId'=sm.raw->>'flashId')
+    on conflict do nothing`;
 }
 
+function normTeamStrict(s: string | null | undefined) {
+  return String(s ?? '')
+    .normalize('NFD').replace(/\p{Diacritic}+/gu, '')
+    .toLowerCase().replace(/ё/g, 'е')
+    .replace(/[^a-z0-9а-я]+/g, ' ').trim().replace(/\s+/g, ' ');
+}
+function sameTeamStrict(a: string | null | undefined, b: string | null | undefined) {
+  const na = normTeamStrict(a); const nb = normTeamStrict(b);
+  return !!na && !!nb && na === nb;
+}
+
+type LocalMatchCandidate = {
+  id:string; provider:string; external_id:string; league_code:string|null; kickoff_utc:Date;
+  home_name:string; away_name:string; home_score:number|null; away_score:number|null;
+};
+
+async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExternalRequests:number, errors:string[]) {
+  // B22 item 1+2: all completed in-scope active-season matches (any provider) without link.
+  // Unambiguous confirmation only: tournament(league_code)+season(active)+both teams+start time+final score.
+  // No unsafe fuzzy matching. Problematic matches get bounded backoff (no infinite retries).
+  let hasAttemptTable = true;
+  try { await sql`select 1 from bonus2_link_recovery_attempts limit 1`; } catch { hasAttemptTable = false; }
+  const candidates = hasAttemptTable
+    ? await sql<LocalMatchCandidate[]>`
+    select m.id::text,m.provider,m.external_id,m.league_code,m.kickoff_utc,m.home_name,m.away_name,m.home_score,m.away_score
+    from matches m
+    join matchday_matches mm on mm.match_id=m.id and mm.in_scope
+    join matchdays md on md.id=mm.matchday_id
+    join seasons s on s.id=md.season_id and s.status='active'
+      and (m.kickoff_utc at time zone 'Europe/Moscow')::date between s.starts_on and s.ends_on
+    left join bonus2_link_recovery_attempts a on a.match_id=m.id
+    where m.status='FT' and m.home_score is not null and m.away_score is not null
+      and m.league_code is not null and m.league_code <> ''
+      and not exists(select 1 from bonus2_match_links b where b.match_id=m.id and b.revoked_at is null)
+      and (a.next_attempt_at is null or a.next_attempt_at <= now())
+    order by m.kickoff_utc desc, m.id
+    limit 80`
+    : await sql<LocalMatchCandidate[]>`
+    select m.id::text,m.provider,m.external_id,m.league_code,m.kickoff_utc,m.home_name,m.away_name,m.home_score,m.away_score
+    from matches m
+    join matchday_matches mm on mm.match_id=m.id and mm.in_scope
+    join matchdays md on md.id=mm.matchday_id
+    join seasons s on s.id=md.season_id and s.status='active'
+      and (m.kickoff_utc at time zone 'Europe/Moscow')::date between s.starts_on and s.ends_on
+    where m.status='FT' and m.home_score is not null and m.away_score is not null
+      and m.league_code is not null and m.league_code <> ''
+      and not exists(select 1 from bonus2_match_links b where b.match_id=m.id and b.revoked_at is null)
+    order by m.kickoff_utc desc, m.id
+    limit 40`;
+
+  let recovered = 0;
+  let attempted = 0;
+  for (const row of candidates) {
+    if (client.stats.requests >= maxExternalRequests) break;
+    attempted++;
+    const mark = async (status: string, reason: string, retrySec: number | null) => {
+      if (!hasAttemptTable) return;
+      try {
+        await sql`insert into bonus2_link_recovery_attempts(match_id,attempts,last_attempt_at,next_attempt_at,last_reason,last_status)
+          values (${row.id}::uuid,1,now(),${retrySec==null ? sql`'infinity'::timestamptz` : sql`now() + (${retrySec}::int * interval '1 second')`},${reason.slice(0,300)},${status})
+          on conflict (match_id) do update set
+            attempts=bonus2_link_recovery_attempts.attempts+1,
+            last_attempt_at=now(),
+            next_attempt_at=${retrySec==null ? sql`'infinity'::timestamptz` : sql`now() + (${retrySec}::int * interval '1 second')`},
+            last_reason=excluded.last_reason,
+            last_status=excluded.last_status`;
+      } catch { /* attempt table may be missing during rollout */ }
+    };
+    try {
+      const expectedLeagueId = String((leagueIds as any)[row.league_code ?? ''] ?? '');
+      if (!expectedLeagueId) { await mark('skipped','league_not_mapped',null); errors.push(`link_recover:${row.id}:league_not_mapped`); continue; }
+
+      // 1) Local unambiguous SStats row (no API).
+      const local = await sql<any[]>`
+        select sm.id::text as local_id, sm.external_id, sm.provider, sm.kickoff_utc, sm.home_name, sm.away_name, sm.home_score, sm.away_score, sm.raw
+        from matches sm
+        where sm.provider='sstats' and sm.status='FT' and sm.league_code=${row.league_code}
+          and sm.home_score=${row.home_score} and sm.away_score=${row.away_score}
+          and abs(extract(epoch from (sm.kickoff_utc - ${row.kickoff_utc}::timestamptz))) <= 120
+        limit 10`;
+      const localMatches = local.filter(sm =>
+        sameTeamStrict(sm.home_name, row.home_name) && sameTeamStrict(sm.away_name, row.away_name) &&
+        sm.raw && typeof sm.raw === 'object' && String(sm.raw?.statusName ?? '') === 'Finished' &&
+        String(sm.raw?.id ?? '') === String(sm.external_id) &&
+        String(sm.raw?.homeResult ?? '') === String(row.home_score) &&
+        String(sm.raw?.awayResult ?? '') === String(row.away_score) &&
+        String(sm.raw?.season?.league?.id ?? '') === expectedLeagueId &&
+        String(sm.raw?.flashId ?? '') !== ''
+      );
+      let game: any = null;
+      let evidence = 'sstats:local_unambiguous';
+      if (localMatches.length === 1) {
+        game = localMatches[0].raw;
+      } else if (localMatches.length > 1) {
+        await mark('ambiguous','local_multiple_candidates',24*3600); errors.push(`link_recover:${row.id}:ambiguous_local`); continue;
+      } else {
+        // 2) Active SStats API search by tournament+season(year)+date window, then strict confirm.
+        const date = new Date(row.kickoff_utc);
+        const y = date.getUTCFullYear();
+        const day = date.toISOString().slice(0,10);
+        const from = day;
+        const to = day;
+        // Season can span years; try kickoff year then adjacent year (bounded).
+        const tryYears = [y, y - 1, y + 1];
+        let list: any[] = [];
+        for (const yr of tryYears) {
+          if (client.stats.requests >= maxExternalRequests) break;
+          try {
+            const res = await client.getJson<any>('/games/list', { LeagueId: expectedLeagueId, Year: yr, From: from, To: to, TimeZone: 3 }, { force: true, cacheTtlMs: 0 });
+            const payload = res.data;
+            const games: any[] = Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : Array.isArray(payload?.games) ? payload.games : [];
+            if (games.length) { list = games; break; }
+          } catch (e:any) {
+            errors.push(`link_recover:${row.id}:list:${String(e?.message||e).slice(0,120)}`);
+            if (/429|local_quota|local_wait_limit|global_budget_exhausted/i.test(String(e?.message||e))) { await mark('deferred','budget',600); return {recovered,attempted}; }
+          }
+        }
+        if (!list.length && client.stats.requests >= maxExternalRequests) { await mark('deferred','budget',600); break; }
+        const matches = list.filter(g => {
+          const gd = String(g?.date ?? '');
+          const kickoffOk = gd ? Math.abs(new Date(gd).getTime() - new Date(row.kickoff_utc).getTime()) <= 120000 : false;
+          return String(g?.statusName ?? '') === 'Finished'
+            && String(g?.season?.league?.id ?? '') === expectedLeagueId
+            && String(g?.homeResult ?? '') === String(row.home_score)
+            && String(g?.awayResult ?? '') === String(row.away_score)
+            && kickoffOk
+            && sameTeamStrict(g?.homeTeam?.name, row.home_name)
+            && sameTeamStrict(g?.awayTeam?.name, row.away_name)
+            && String(g?.flashId ?? '') !== '' && String(g?.id ?? '') !== '';
+        });
+        if (matches.length === 1) {
+          // fetch full game detail for canonical payload when possible
+          const gid = String(matches[0].id);
+          if (client.stats.requests < maxExternalRequests) {
+            try {
+              const det = await client.getJson<any>('/Games/' + gid, {}, { force: true, cacheTtlMs: 0 });
+              game = det.data?.data ?? det.data ?? matches[0];
+            } catch { game = matches[0]; }
+          } else {
+            game = matches[0];
+          }
+          evidence = 'sstats:api_unambiguous';
+        } else if (matches.length > 1) {
+          await mark('ambiguous','api_multiple_candidates',24*3600); errors.push(`link_recover:${row.id}:ambiguous_api`); continue;
+        } else {
+          // No unambiguous candidate found. Back off to avoid infinite requests.
+          await mark('not_found','no_unambiguous_candidate',6*3600); errors.push(`link_recover:${row.id}:no_unambiguous_candidate`); continue;
+        }
+      }
+
+      if (!game || typeof game !== 'object') { await mark('error','empty_game',3600); continue; }
+      const gameId = String((game as any).id ?? '');
+      const leagueId = String((game as any)?.season?.league?.id ?? '');
+      const flashId = String((game as any).flashId ?? '');
+      const homeId = String((game as any)?.homeTeam?.id ?? '');
+      const awayId = String((game as any)?.awayTeam?.id ?? '');
+      const homeFlash = String((game as any)?.homeTeam?.flashId ?? '');
+      const awayFlash = String((game as any)?.awayTeam?.flashId ?? '');
+      const statusName = String((game as any).statusName ?? '');
+      const dateStr = String((game as any).date ?? '');
+      const hs = (game as any).homeResult;
+      const as_ = (game as any).awayResult;
+      if (!gameId || !leagueId || leagueId !== expectedLeagueId || !flashId || !homeId || !awayId || homeId===awayId || !homeFlash || !awayFlash || homeFlash===awayFlash) { await mark('invalid','invalid_identity',24*3600); continue; }
+      if (!/^finished$/i.test(statusName)) { await mark('not_finished','not_finished',3600); continue; }
+      if (String(hs) !== String(row.home_score) || String(as_) !== String(row.away_score)) { await mark('mismatch','score_mismatch',24*3600); continue; }
+      if (!dateStr || Math.abs(new Date(dateStr).getTime() - new Date(row.kickoff_utc).getTime()) > 120000) { await mark('mismatch','kickoff_mismatch',24*3600); continue; }
+      if (!sameTeamStrict((game as any)?.homeTeam?.name, row.home_name) || !sameTeamStrict((game as any)?.awayTeam?.name, row.away_name)) { await mark('mismatch','team_mismatch',24*3600); continue; }
+
+      // Check unique conflicts before insert.
+      const conflict = await sql`select match_id::text as match_id from bonus2_match_links where (game->>'id'=${gameId} or game->>'flashId'=${flashId}) and match_id <> ${row.id}::uuid limit 1`;
+      if (conflict.length) { await mark('conflict','sstats_game_already_linked',null); errors.push(`link_recover:${row.id}:game_already_linked`); continue; }
+
+      const linkProvider = row.provider === 'sstats' ? 'sstats' : 'football-data';
+      const linkExternalId = row.provider === 'sstats' ? String(row.external_id) : String(row.external_id);
+      const ev = row.provider === 'sstats' ? evidence : `${evidence}:cross_provider`;
+      await sql`insert into bonus2_match_links(match_id,provider,external_id,league_code,kickoff,home_name,away_name,game,evidence)
+        values (${row.id}::uuid,${linkProvider},${linkExternalId},${row.league_code},${row.kickoff_utc},${row.home_name},${row.away_name},${sql.json(game)},${ev})
+        on conflict do nothing`;
+      await mark('linked','linked',null);
+      recovered++;
+    } catch (e:any) {
+      const msg = String(e?.code ?? e?.message ?? 'error').slice(0,180);
+      errors.push(`link_recover:${row.id}:${msg}`);
+      if (/429|local_quota|local_wait_limit|global_budget_exhausted/i.test(String(e?.message||e))) {
+        await mark('deferred','budget',600);
+        break;
+      }
+      await mark('error',msg,3600);
+    }
+  }
+  return { recovered, attempted };
+}
 // Repeat under row locks after HTTP. Never infer the country/team from the player name.
 async function eligible(sql: Db | TransactionSql, boundary: string, mode: "enabled"|"shadow", id?: string) {
   const rows = await sql<Slot[]>`
@@ -155,6 +392,8 @@ export type Bonus2RunResult = {
   eligibleSlots: number; processedMatches: number; httpRequests: number; retries: number;
   snapshotsStored: number; evaluationsStored: number; skipped: number;
   budgetStopped: boolean; budgetExhausted: boolean; stopReason: 'completed'|'max_matches'|'max_external_requests'|'global_budget_exhausted'|'time_budget'|'error';
+  linksRecovered?: number;
+  linksAttempted?: number;
 };
 
 export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; maxMatches?: number; maxExternalRequests?: number; maxRetries?: number }) {
@@ -188,15 +427,26 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
     if (release) await assertRelease(tx,mode,boundary);
     await linkDirect(tx,boundary);
   });
+  // B22 (1B+2): bounded unambiguous recovery of missing SStats links (all providers, active season, in-scope).
+  let linksRecovered = 0;
+  let linksAttempted = 0;
+  try {
+    const rec = await recoverMissingSstatsLinks(sql, client, Math.min(maxExternalRequests, Math.max(0, Math.min(30, maxExternalRequests - client.stats.requests))), errors);
+    linksRecovered = rec.recovered;
+    linksAttempted = rec.attempted;
+  } catch (e:any) {
+    errors.push(`link_recover:${String((e as any)?.message || e).slice(0,120)}`);
+  }
+  if (linksRecovered > 0) {
+    await sql.begin(async tx=>{ if (release) await assertRelease(tx,mode,boundary); await linkDirect(tx,boundary); });
+  }
   const jobs=opts?.observeOnly ? await dueProtocols(sql,{...leagueIds,FIC:1168}) : [];
   if (opts?.observeOnly) {
+    // B22: do not block on stale B16 reserve counter (completed campaign). Respect only actual global daily budget.
     const [budget]=await sql`select b16_reserved, daily_limit,
       (select count(*) from unnest(daily_starts) t where t>extract(epoch from clock_timestamp())*1000-86400000) recent
       from sstats_budget where singleton`;
-    if (budget && budget.b16_reserved>=3 && budget.b16_reserved<6) {
-      maxExternalRequests=Math.min(maxExternalRequests,6-budget.b16_reserved);
-    }
-    if (!budget || budget.b16_reserved>=519 || Number(budget.recent)>=budget.daily_limit) {
+    if (!budget || Number(budget.recent) >= Number(budget.daily_limit)) {
       const [progress]=await sql`select count(*)::int as total,count(protocol)::int as loaded,
         count(*) filter(where stage=3)::int as stable,count(*) filter(where next_at is not null)::int as pending,
         (select b16_reserved from sstats_budget where singleton) as reserved from bonus2_protocol_queue`;
@@ -428,5 +678,5 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
       from bonus2_protocol_queue`;
   }
   if (errors.length && stopReason==='completed') stopReason='error';
-  return { transport:client.stats.attempts,progress,errors, mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots: slots.length, processedMatches: processedMatchIds.size, httpRequests: client.stats.requests, retries: client.stats.retries, snapshotsStored, evaluationsStored, skipped, budgetStopped, budgetExhausted, stopReason };
+  return { transport:client.stats.attempts,progress,errors, mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots: slots.length, processedMatches: processedMatchIds.size, httpRequests: client.stats.requests, retries: client.stats.retries, snapshotsStored, evaluationsStored, skipped, budgetStopped, budgetExhausted, stopReason, linksRecovered, linksAttempted };
 }

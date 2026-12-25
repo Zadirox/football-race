@@ -47,7 +47,7 @@ export async function loadBonusAnalytics(profileId?: string, seasonId?: string) 
     if (cov) {
       const filled = w.slots.filter(s=>s.player).length;
       const missingPos = w.slots.filter(s=>!s.player).map(s=>s.slot);
-      const coverageFact = `Покрытие in-scope матчей: ${cov.covered}/${cov.in_scope} (без snapshot: ${cov.missing}). Кандидатов: ${w.totalConfirmedCandidates}. Слотов заполнено: ${filled}/11${missingPos.length?`. Нет кандидата: ${missingPos.join(', ')}`:''}.`;
+      const coverageFact = `Полнота статистики матчей недели: ${cov.covered}/${cov.in_scope} обработано, без подтверждённой статистики: ${cov.missing}. Кандидатов: ${w.totalConfirmedCandidates}. Слотов заполнено: ${filled}/11${missingPos.length?`. Нет кандидата: ${missingPos.join(', ')}`:''}.`;
       w.coverageNote = w.status === 'final' ? w.coverageNote : `${coverageFact} ${w.coverageNote}`;
       w.note = w.status === 'final' ? w.note : `${coverageFact} ${w.note}`;
     }
@@ -72,7 +72,7 @@ export async function loadBonusAnalytics(profileId?: string, seasonId?: string) 
   const fixture=buildIntelligence(rows,matches,true);
   if(profileId && seasonId) fixture.forms=await collectionForms(profileId,seasonId,fixture.forms);
   return {fixture,teamOfWeek:{...week,source:'real' as const,
-    sourceLabel:'Общий каталог футболистов игры: подтверждённые SStats snapshots из БД (без новых API-запросов). Публикация только при подтверждённом полном покрытии недели.'}};
+    sourceLabel:'Общий каталог футболистов игры: подтверждённые данные статистики из базы (без новых запросов к SStats). Публикация только при подтверждённой полной статистике недели.'}};
 }
 
 type SeasonRow = {
@@ -85,7 +85,7 @@ type SeasonRow = {
 export async function loadSeasonPerformances(seasonId?:string){
   if(!seasonId) return {seasonRows:[] as SeasonRow[], weekMatches:[] as {flashId:string;home:string;away:string;dateUtc:number;statusName:string}[], autoCoveredWeeks:new Set<string>(), coverageByWeek:new Map<string,{week_start:string;in_scope:number;covered:number;missing:number}>()};
 
-  // Источник: подтверждённые SStats snapshots (уже в БД) по всем матчам недели в scope.
+  // Источник: подтверждённые данные статистики SStats (уже в БД) по всем матчам недели в игровом охвате.
   // Каталог: игроки игры, сопоставленные с provider_player_id (через оценки/каталог карт),
   // не только карточки, выставленные участниками в конкретную неделю.
   const raw = await db()<Array<{
@@ -162,7 +162,7 @@ export async function loadSeasonPerformances(seasonId?:string){
   const seen=new Set<string>();
   const uniqMatches=weekMatches.filter(m=>{ if(seen.has(m.flashId)) return false; seen.add(m.flashId); return true; });
 
-  // Объективное покрытие: все in-scope матчи недели имеют подтверждённый snapshot.
+  // Объективная полнота: все матчи недели в игровом охвате имеют подтверждённую статистику.
   const coverageRows = await db()<Array<{week_start:string; in_scope:number; covered:number; missing:number}>>`
     select w.week_start::text,
       count(distinct m.id)::int as in_scope,

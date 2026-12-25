@@ -1,3 +1,30 @@
+## Текущая итерация — B22 FULL DATA RECOVERY (2026-12-25)
+
+- ТЗ: сообщение владельца «FOOTBALLRACE — B22 FULL DATA RECOVERY» (этот чат) + `AGENTS.md`.
+- Рабочая копия: `audit_bonus_2_0_b9`, ветка `integration/bonus-2.0-b9`, базовый коммит перед B22: `1b39fbc`.
+- Ограничения: без сброса БД/истории, без массового пересчёта, без тестовых начислений реальным пользователям, без ослабления RLS/защит, без публикации секретов; не менять начисленные очки/баланс/награды/ручные решения; не пересчитывать уже оплаченные выступления; не выдавать повторные очки/ретро-достижения; не подключать платные услуги; сохранить HOTFIX 047.9 и все предыдущие исправления; не менять архитектуру/работающие механики/баланс/ART-7.5/ART-9; production-деплой/SQL не применять из агента.
+- Согласование владельца (B22): **1B, 2A, 3A**. 1B — локальное восстановление связей + активный поиск недостающих связей через SStats только при однозначном совпадении (без ошибочных сопоставлений/бесконечных запросов). 2A — текущий cron каждые 5 минут, увеличить безопасные пачки, прогресс в БД, автопродолжение после перезапуска. 3A — не обнулять фактические счётчики расхода; поднять daily_limit=10000 и RPM=150; убрать отдельный лимит TOTW 600 и блокировки устаревших резервов завершённых кампаний в коде/конфиге. Первая пакетная обработка — сразу после безопасного внедрения (владелец/деплой). Дальнейшие технические решения — в рамках утверждённых требований без мелких согласований.
+
+### Чек-лист B22 (FINAL COMPLETION)
+1. [done/code+SQL prepared] Лимиты/блокировки: RPM cap 150 из DB (<=150); `totw_limit<=0` = без отдельного TOTW cap; b16 reserve не блокирует; фактические счётчики не сбрасываются. SQL `supabase/migrations/20261230_b22_full_data_recovery_budget.sql` (идемпотентный) подготовлен, в prod не применялся.
+2. [done/code] Полное восстановление: `linkDirect` покрывает FT in-scope active-season матчи (SStats + Football-Data/другие) при однозначном подтверждении; `recoverMissingSstatsLinks` делает локальный unambiguous match + активный SStats API поиск (`/games/list` + `/Games/{id}`) по турниру/сезону/обеим командам/времени начала/счёту. Только однозначно, без fuzzy. Bounded batch + DB backoff attempts.
+3. [done/code] Текущие недели не голодают: `collectMissingTeamOfWeekSnapshots` сначала regular (последние 21 дня, новые→старые, lane sync), затем restore (исторический backlog, старые→новые, lane totw) при `BONUS2_TOTW_RESTORE_CAMPAIGN=true`. Обычная обработка матчей в runner остаётся первой.
+4. [done/code] Проблемные матчи не блокируют очередь: backoff `bonus2_totw_collect_attempts` / `bonus2_link_recovery_attempts` (таблицы в миграции); при отсутствии таблиц rollout-safe continue.
+5. [done/fact+limit] SStats тариф: owner-authorized 10000/day, 150 RPM; код/DB поддерживают. Provider-side подтверждение из этой среды недоступно (нет секретов/API доступа) — зафиксировано в отчёте.
+6. [done/static+commands] Миграция: идемпотентность/сохранность счётчиков/static review подтверждены; фактический прогон на изолированной PG не выполнен (нет доступного DB URL) — команда приложена в отчёте. Безопасный порядок: SQL → env → deploy → ручной первый запуск cron.
+7. [done] Проверки: `npx tsc --noEmit -p tsconfig.json` PASS; `npm run build` PASS; `npx vitest run tests/unit/bonus2-team-of-week.test.ts tests/unit/bonus2-team-of-week-snapshot.test.ts tests/unit/sstats.test.ts` PASS (3 files, 14 tests). Глобальный регресс не запускался.
+8. [done/docs] Отчёт: `docs/bonus-2.0/B22_FULL_DATA_RECOVERY_REPORT.md`. HOTFIX 047.9 сохранён. NY2027 readiness не затронута.
+
+### Финальный статус B22
+- Код и миграция готовы к публикации. Production apply/deploy/первый cron — действия владельца (секреты/доступ вне агента).
+- Первый запуск: после SQL+env+deploy выполнить `Sync cron` (mode=all) или POST `/api/cron/bonus2` с `Authorization: Bearer $CRON_SECRET`.
+- Post-run "после" метрики снять SQL из `B22_FULL_DATA_RECOVERY_REPORT.md`.
+
+### Текущий факт (до изменений кода B22)
+- Production snapshot (последний smoke): daily_limit=729, observe_reserved=0, b16_reserved=408, totw_reserved=0, totw_limit=600, starts_24h=729, cooldown=0.
+- Код: coordinator блокирует observe при b16_reserved>=519 и totw при totw_reserved>=totw_limit/lim==0; automation observe hard-stop на b16_reserved>=519; TOTW collect gated env+малые пачки (5 матчей/10 запросов).
+- Первый безопасный запуск после внедрения: требует deploy+env/DB config+вызов cron (см. отчёт); агент не триггерит production без секретов.
+
 B21 (2026-12-25): ToW root cause fixed locally (d683af9+b21 commit), preview from real snapshots, auto-publish gated+idempotent, migration 20261229 prepared, TOTW campaign counter separate (totw_reserved/totw_limit). No SStats calls, no deploy, no DB apply. Budget confirm needed for 143 missing FT matches (est 286-429 req; remaining 111). See B21_TOTW_RESTORATION_REPORT.md.
 B18 • Production 85b9979b51701c72f82355781ec4c5ce9fe120d6, защищённый observe 51643682111 success 24.12.2026 18:27 UTC. FIC +31. 171/173, 5337 снимков, 358/519, осталось 161. Shadow. Legacy 211/3830, дублей 0. 0 стабильных, 176 ждут вторую проверку 25.12 с 06:09 UTC, 89 без достаточных данных. 186 без исходного enabled-снимка. NO-GO. Далее сверить плановые подтверждения, 2 TRC и подлинные исходные снимки. Порядок B18 в docs/bonus-2.0/B13_RELEASE.md.
 B18 • 24.12.2026. SSR PostgreSQL read-only на реальном профиле: 71 форма, средние верны, архив 247, 77 уникальных решений, 41 выплата на 780 совпадает с событиями и позициями, 8 матчей и 11 кандидатов. Typecheck и build прошли. B18_PENDING.sql и B13_RELEASE.md содержат порядок запуска. 186 без исходного enabled-снимка. Выпуск только shadow.

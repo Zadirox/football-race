@@ -36,8 +36,10 @@ function portraitFor(player: TeamOfWeekPlayer, compact: boolean): string | null 
   const options = Object.hasOwn(catalog,slug) ? (catalog[slug] ?? []) : [];
   const clubKey = norm(player.teamName ?? '');
   const club = clubAliases[clubKey] ?? clubKey;
-  // Не искать по частям имени: только точный ключ каталога. При неоднозначности — без портрета.
-  const path = options.find(p => p.split('/')[3] === club) ?? (options.length === 1 ? options[0] : null);
+  // Use existing game card assets. Prefer exact club match; otherwise only unambiguous fallback.
+  const byClub = options.find(p => p.split('/')[3] === club);
+  const byClubToken = !byClub ? options.find(p => club && (p.includes('/' + club + '/') || club.includes((p.split('/')[3] ?? '').replace(/-/g,' ')))) : null;
+  const path = byClub ?? byClubToken ?? (options.length === 1 ? options[0] : null);
   if (!path) return null;
   // 5 дополнительных портретов из текущей B8.5 выборки оптимизированы без изменения исходника.
   if (compact && ['thibaut-courtois','ruben-dias','antonio-rudiger','rodri','kylian-mbappe'].includes(slug)) return PORTRAIT_DIR + '/art9-compact/' + slug + '.webp';

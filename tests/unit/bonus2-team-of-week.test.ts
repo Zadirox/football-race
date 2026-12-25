@@ -52,7 +52,7 @@ describe('team of week (вариант C)', () => {
     expect(week.slots).toHaveLength(11);
     expect(week.slots.every((s) => s.player !== null)).toBe(true);
     expect(week.slots.find((s) => s.slot === 'GK')!.player!.playerName).toBe('GK1');
-    expect(week.coverageNote).toContain('Наличие 11 кандидатов не считается доказательством полноты');
+    expect(week.coverageNote).toContain('Только 11 кандидатов не означают полную подтверждённую статистику');
   });
 
   it('does not publish incomplete week when candidates are insufficient', () => {

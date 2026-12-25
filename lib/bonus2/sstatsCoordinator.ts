@@ -24,7 +24,8 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
       if (flight.owner) return { wait: 200, joining: true };
       if (!refresh || flight.status !== 200) return { status: Number(flight.status), body: flight.body };
     }
-    const rpm = Math.min(personal ? 100 : 30, budget.rpm);
+    // B22: owner-authorized tariff limit 150 req/min (DB rpm is the source of truth, capped at 150).
+    const rpm = Math.max(1, Math.min(150, Number(budget.rpm) || 150));
     const starts = budget.starts.map(Number).filter((t: number) => t > now - 60000);
     const next = Math.max(Number(budget.cooldown),
       starts.length >= rpm ? starts[starts.length - rpm] + 60000 : 0,
@@ -39,15 +40,12 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
     // Shared global provider limit with reserved observe slice.
     const reserveForObserve = Math.max(0, Number(budget.observe_reserved ?? 0));
     const effectiveLimit = lane === 'observe' ? Number(budget.daily_limit) : Math.max(0, Number(budget.daily_limit) - reserveForObserve);
-    // Блокировка singleton уже взята. Отказ не расходует суточную квоту.
-    // B16 campaign cap (separate, do not mix with TOTW).
-    if (lane==='observe') {
-      if (Number(budget.b16_reserved ?? 0) >= 519) return {status:429,body:null};
-    }
-    // B21 TOTW restoration campaign cap (separate, owner-confirmed budget).
-    if (lane==='totw') {
-      const lim = Math.max(0, Number(budget.totw_limit ?? 0));
-      if (lim === 0 || Number(budget.totw_reserved ?? 0) >= lim) return {status:429,body:null};
+    // B22: do not block on stale completed-campaign reserve counters; keep counters as accounting only.
+    // B16 observe reserve counter is historical and MUST NOT block new work.
+    // B21 TOTW separate cap: totw_limit <= 0 means "no separate cap" (global daily limit applies).
+    if (lane === 'totw') {
+      const lim = Number(budget.totw_limit ?? 0);
+      if (lim > 0 && Number(budget.totw_reserved ?? 0) >= lim) return { status: 429, body: null };
     }
     const charged = await sql`with windowed as (
         select array(select t from unnest(daily_starts) t where t > ${now - 86400000}) recent
@@ -56,9 +54,11 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
       update public.sstats_budget set daily_starts=array_append(recent,${now}::bigint),
         starts=array_append(array(select t from unnest(starts) t where t > ${now - 60000}), ${now}::bigint)
       from windowed where singleton and cardinality(recent)<least(10000,${effectiveLimit}::int) returning singleton`;
-    if (!charged.length) return { status:429, body:null };
-    if (lane==='observe') await sql`update public.sstats_budget set b16_reserved=b16_reserved+1 where singleton`;
-    if (lane==='totw') await sql`update public.sstats_budget set totw_reserved=totw_reserved+1 where singleton`;
+    if (!charged.length) return { status: 429, body: null };
+    // Keep factual spend counters untouched for stale campaigns; increment only when a real cap is active.
+    if (lane === 'totw' && Number(budget.totw_limit ?? 0) > 0) {
+      await sql`update public.sstats_budget set totw_reserved=totw_reserved+1 where singleton`;
+    }
     await sql`delete from public.sstats_flights where expires <= ${now}`;
     await sql`insert into public.sstats_flights(fingerprint,owner,expires)
       values(${id},${owner},${now + timeout + 10000})

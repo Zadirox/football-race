@@ -36,7 +36,7 @@
 - Файл: `supabase/migrations/20261230_b22_full_data_recovery_budget.sql` (идемпотентная).
 - Делает: снимает зависимость `totw_reserved<=totw_limit` при `totw_limit=0`; выставляет `daily_limit=10000,rpm=150,totw_limit=0,observe_reserved=0`; создаёт таблицы backoff-попыток. **Не** обнуляет `daily_starts/b16_reserved/totw_reserved/cooldown`.
 - Статическая проверка: SQL идемпотентен (`drop constraint if exists`, `create table if not exists`, `create index if not exists`, стабильный `update ... where singleton`), не трогает фактические счётчики расхода.
-- Изолированная PostgreSQL в этой среде недоступна (нет доступного DB URL/credentials; локальный 5432 требует пароль). Для выполнения проверки подготовлена команда ниже.
+- **Фактическая проверка выполнена (2026-12-25, локальный PG18.6, порт 55459, user postgres, отдельная тестовая БД `b22_migration_test` с pre-B22 схемой/счётчиками; БД удалена после проверки):** 1-е применение PASS; 2-е применение PASS (идемпотентно, COMMIT). Счётчики сохранены (`daily_starts_len=4, starts_len=3, b16_reserved=408, totw_reserved=0, cooldown=0`). Лимиты: `rpm=150,daily_limit=10000,observe_reserved=0,totw_limit=0`. Обе backoff-таблицы созданы. `totw_reserved=7, totw_limit=0` PASS (нет блока); `totw_limit=5` при `totw_reserved=7` FAIL `sstats_budget_totw_reserved_check`; `totw_limit=600` PASS. Production не изменялся.
 
 Проверка на изолированной PostgreSQL (выполнить владельцем/CI):
 ```bash

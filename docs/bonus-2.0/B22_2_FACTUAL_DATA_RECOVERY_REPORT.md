@@ -29,7 +29,7 @@
 До разблокировки: no_unambiguous_candidate=58 (next 21:06:04Z), headers_network_error=43 (next 17:31:15Z), team_mismatch=24 (next 2026-12-26 ~15:06-15:41Z, 24h), sstats_game_already_linked=15 (`infinity`), invalid_identity=3 (24h). TOTW attempts=0.
 
 Устранено (prod DB, без сброса счётчиков, 2026-12-25):
-- 42 alias-covered попытки помечены `skipped/alias_already_covered/next_attempt_at=infinity` (больше не ретраятся и не тратят API).
+- 42 alias-covered попытки были помечены skipped, но при safety-аудите 4 оказались ложными alias (совпали лига/счёт/время, но команды разные) и 1 — name-variant без строгого совпадения имён; эти 5 возвращены в retryable (`alias_check_reverted_needs_team_identity`). 37 подтверждены безопасно (обе команды совпали по lower(trim) home+away).
 - 101 реальная непокрытая попытка разблокирована (`next_attempt_at=now()`), причины/статусы сохранены для аудита. Это не сброс счётчиков SStats.
 
 Кодовая защита (в этом коммите): `recoverMissingSstatsLinks` исключает alias-covered rows из выборки и проставляет им skipped/infinity при запуске.
@@ -52,7 +52,7 @@
 
 ## 6) Единая методика покрытия недель (канон B22.2)
 
-Методика: **понедельник–воскресенье** (`date_trunc('week', (kickoff_utc at time zone 'Europe/Moscow') - interval '1 day')::date + 1`), **уникальные матчи утверждённого охвата** (in-scope FT active season, дедуп дублей same league + score + kickoff <= 120s), **валидный актуальный снимок** = есть активная link и `player_match_stat_snapshots.is_latest=true AND validation_status='valid'` по `game.flashId`.
+Методика (канон, строго Пн–Вс по МСК): неделя = `date_trunc('week', (m.kickoff_utc AT TIME ZONE 'Europe/Moscow'))::date` (Postgres week = Monday, МСК). **Уникальные матчи утверждённого охвата**: in-scope FT active season, дедуп дублей same league + same score + kickoff <= 120s (только для подсчёта покрытия; автоматический skip/link alias требует дополнительно подтверждения идентичности обеих команд). **Валидный актуальный снимок** = есть активная link и `player_match_stat_snapshots.is_latest=true AND validation_status='valid'` по `game.flashId`.
 
 | Неделя (Пн) | Уникальных | Связано | С валидным снимком | Нет снимка | Сырых строк | Alias-дублей |
 |---|---:|---:|---:|---:|---:|---:|
@@ -65,7 +65,7 @@
 | 2026-12-22 | 2 | 2 | 0 | 2 | 2 | 0 |
 | **Итого** | **231** | **95** | **93** | **138** | **247** | **16** |
 
-Сравнение с B21/B22: предыдущие отчёты считали сырые in-scope строки без дедупа alias-дублей и с другой группировкой недели/критерием (linked vs snapshot). Поэтому B22 давал «143 без link» по сырым строкам; канонический unique-pool = 231, из них реально не покрыто снимком 138.
+Сравнение с B21/B22: предыдущие отчёты считали сырые in-scope строки без дедупа alias-дублей и с другой группировкой недели/критерием (linked vs snapshot). Поэтому B22 давал «143 без link» по сырым строкам; канонический unique-pool = 231 (сырых 247), из них реально не покрыто снимком 138. Число 101 = реальные непокрытые уникальные матчи без link (после дедупа alias-linked строк); число 138 = unique missing snapshot (93 covered + 2 linked-without-snapshot + 101 без link = 138).
 
 ## 7) Расход API (факты + диагностика)
 
@@ -77,9 +77,9 @@
 ## 8) Что устранено / что осталось
 
 Устранено сейчас:
-- Alias-covered backoff-блокировки (42) сняты/помечены skipped.
+- 37 безопасно подтверждённых alias-covered помечены skipped/infinity; 4 ложных alias + 1 нестрогий name-variant возвращены в retryable.
 - Реальные 101 попытки разблокированы по расписанию (next_attempt_at=now), без сброса счётчиков.
-- Код: alias-covered пропуск + минимальная sstats diag.
+- Код: alias-covered пропуск ТОЛЬКО при строгом совпадении обеих команд (lower(trim) home+away) + league+score+kickoff; минимальная sstats diag.
 
 Осталось (внешнее/следующий шаг):
 - **Подтвердить/выполнить деплой Render с B22.1+ (frontend-finish=d053aa9 или новее)**. Без этого фикс RU/EN+`/Games/{id}` для incomplete-raw sstats rows не применяется в production.

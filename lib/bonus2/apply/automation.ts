@@ -183,6 +183,7 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
   const teamMap = await loadConfirmedTeamNameMap(sql);
   // B22.2: alias-linked rows (same real match already has active link via another provider row)
   // must not be retried as "missing" and must not consume SStats budget.
+  // SAFETY: require both team identities to match (case-insensitive normalized) in addition to league/score/kickoff.
   if (hasAttemptTable) {
     try {
       await sql`
@@ -195,6 +196,8 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
             join matches m2 on m2.id <> m.id and m2.league_code=m.league_code
               and m2.home_score=m.home_score and m2.away_score=m.away_score
               and abs(extract(epoch from (m2.kickoff_utc - m.kickoff_utc))) <= 120
+              and lower(trim(m2.home_name)) = lower(trim(m.home_name))
+              and lower(trim(m2.away_name)) = lower(trim(m.away_name))
             join bonus2_match_links b2 on b2.match_id=m2.id and b2.revoked_at is null
             where m.id = a.match_id
           )`;
@@ -219,6 +222,8 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
         where m2.id <> m.id and m2.league_code=m.league_code
           and m2.home_score=m.home_score and m2.away_score=m.away_score
           and abs(extract(epoch from (m2.kickoff_utc - m.kickoff_utc))) <= 120
+          and lower(trim(m2.home_name)) = lower(trim(m.home_name))
+          and lower(trim(m2.away_name)) = lower(trim(m.away_name))
       )
     order by m.kickoff_utc desc, m.id
     limit 80`
@@ -238,6 +243,8 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
         where m2.id <> m.id and m2.league_code=m.league_code
           and m2.home_score=m.home_score and m2.away_score=m.away_score
           and abs(extract(epoch from (m2.kickoff_utc - m.kickoff_utc))) <= 120
+          and lower(trim(m2.home_name)) = lower(trim(m.home_name))
+          and lower(trim(m2.away_name)) = lower(trim(m.away_name))
       )
     order by m.kickoff_utc desc, m.id
     limit 40`;

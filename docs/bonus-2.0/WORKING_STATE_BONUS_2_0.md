@@ -289,6 +289,15 @@ B21 FINAL SMOKE (2026-12-25): GH run 51694419403 (SHA 75ff836) bonus2 job succes
 6. [done] Канон покрытия (Пн-Вс, уникальные матчи, валидный актуальный snapshot по flashId): итого 231 уник / 95 linked / 93 covered / 138 missing / 247 сырых / 16 alias. Недельная таблица в отчёте. Отличие от B21/B22: раньше считали сырые строки без дедупа alias-дублей.
 7. [done] Расход API: daily_starts_24h=1840 (рост с 1009), причины ретроспективно только косвенно (нет per-endpoint лога) — повторные link-recovery проходы + network errors + alias-дубли. Добавлена минимальная диагностика `sstatsDiag` (endpoint class/result/lane, без секретов) в результат runner.
 8. [done/code+DB] Alias-covered исключены из recovery; backoff блокировки сняты. Остаточный внешний блокер: деплой Render с B22.1+/потомком.
+### B22.2 FINAL PRODUCTION ACCEPTANCE (2026-12-25T19:21:12Z, read-only срез)
+- 2da4b82 **не задеплоен** (push не выполнялся). На Render по-прежнему не подтверждён B22.1/B22.2.
+- Prod факт: `active_links=173`, `links_24h=0`, `last_verified=2026-12-23T21:23:24Z`. `player_match_stat_snapshots`: total=5337 valid_latest=5337 matches_with_valid=171 last_fetched=2026-12-24T18:27:08Z. Публикаций 0. Дублей начислений 0. Новых links/snapshots нет.
+- Budget: `daily_starts_24h=2789` (+949 с 17:14Z), `b16_reserved=408`, `cooldown=0`. Расход растёт без результата (cron работает).
+- Attempts: headers_network_error=90 (max 19:21:09Z, активно), alias_already_covered=37, no_unambiguous_candidate=8, invalid_identity=3, alias_check_reverted_needs_team_identity=5 (4 ложных alias + 1 name-variant).
+- Safety-аудит 42 alias: 4 ложных alias (совпали лига/счёт/время, команды разные: Malta-Moldova/Israel-Austria, Galatasaray-AV/BodoGlimt-LASK, BodoGlimt-LASK/Galatasaray-AV, Newcastle-ManUtd/AstonVilla-Everton) — возвращены в retryable. 1 name-variant (RB Leipzig-Mainz05/FSV Mainz 05) возвращён по строгому правилу. 37 безопасных подтверждено. Код исправлен: alias skip только при строгом совпадении обеих команд (lower(trim)) + league+score+kickoff.
+- Недели (строго Пн-Вс МСК, канон): 231 unique / 95 linked / 93 covered valid snapshot / 138 missing snapshot (247 сырых, 16 alias). 101 = unique без link; 138 = unique missing snapshot.
+- Приёмка: **НЕ достигнута** (нет фактических новых links/valid snapshots в prod; 2da4b82 не задеплоен).
+
 ### Проверки
 - `npx tsc --noEmit -p tsconfig.json` PASS. `npm run build` PASS. Глобальный регресс не запускался.
-- Prod DB изменения (точечные, без счётчиков): bonus2_link_recovery_attempts — 42 alias_covered/skipped/infinity, 101 next_attempt_at=now.
+- Prod DB изменения (точечные, без счётчиков): bonus2_link_recovery_attempts — 37 alias_covered/skipped/infinity, 5 reverted (4 false alias + 1 name-variant), 101 next_attempt_at=now (ранее).

@@ -104,6 +104,71 @@ function sameTeamStrict(a: string | null | undefined, b: string | null | undefin
   return !!na && !!nb && na === nb;
 }
 
+type TeamNameMap = {
+  byLeagueName: Map<string, string[]>; // key `${league}::${normLocalName}` -> sstats team ids
+  byLeagueId: Map<string, string[]>;   // key `${league}::${teamId}` -> norm local names
+};
+
+function teamMapKey(leagueCode: string, name: string) {
+  return `${leagueCode}::${normTeamStrict(name)}`;
+}
+function teamIdKey(leagueCode: string, teamId: string) {
+  return `${leagueCode}::${String(teamId)}`;
+}
+
+async function loadConfirmedTeamNameMap(sql: Db): Promise<TeamNameMap> {
+  const byLeagueName = new Map<string, string[]>();
+  const byLeagueId = new Map<string, string[]>();
+  try {
+    const rows = await sql<Array<{ league_code: string; local_home: string; local_away: string; home_id: string; away_id: string; home_en: string; away_en: string }>>`
+      select m.league_code,
+             m.home_name as local_home, m.away_name as local_away,
+             b.game->'homeTeam'->>'id' as home_id, b.game->'awayTeam'->>'id' as away_id,
+             coalesce(b.game->'homeTeam'->>'name','') as home_en, coalesce(b.game->'awayTeam'->>'name','') as away_en
+      from bonus2_match_links b
+      join matches m on m.id = b.match_id
+      where b.revoked_at is null and m.league_code is not null and m.league_code <> ''`;
+    const add = (league: string, local: string, id: string) => {
+      if (!league || !local || !id) return;
+      const k = teamMapKey(league, local);
+      const ids = byLeagueName.get(k) ?? [];
+      if (!ids.includes(id)) ids.push(id);
+      byLeagueName.set(k, ids);
+      const ik = teamIdKey(league, id);
+      const names = byLeagueId.get(ik) ?? [];
+      const nn = normTeamStrict(local);
+      if (nn && !names.includes(nn)) names.push(nn);
+      byLeagueId.set(ik, names);
+    };
+    for (const r of rows) {
+      add(r.league_code, r.local_home, String(r.home_id ?? ''));
+      add(r.league_code, r.local_away, String(r.away_id ?? ''));
+      add(r.league_code, r.home_en, String(r.home_id ?? ''));
+      add(r.league_code, r.away_en, String(r.away_id ?? ''));
+    }
+  } catch { /* no links table yet / rollout safe */ }
+  return { byLeagueName, byLeagueId };
+}
+
+function sameTeamSafe(
+  localName: string | null | undefined,
+  apiName: string | null | undefined,
+  leagueCode: string | null | undefined,
+  apiTeamId: string | null | undefined,
+  map: TeamNameMap,
+): boolean {
+  if (sameTeamStrict(localName, apiName)) return true;
+  const league = String(leagueCode ?? '');
+  const localNorm = normTeamStrict(localName);
+  const teamId = String(apiTeamId ?? '');
+  if (!league || !localNorm || !teamId) return false;
+  const ids = map.byLeagueName.get(teamMapKey(league, String(localName ?? ''))) ?? [];
+  if (ids.includes(teamId)) return true;
+  const names = map.byLeagueId.get(teamIdKey(league, teamId)) ?? [];
+  if (names.includes(localNorm)) return true;
+  return false;
+}
+
 type LocalMatchCandidate = {
   id:string; provider:string; external_id:string; league_code:string|null; kickoff_utc:Date;
   home_name:string; away_name:string; home_score:number|null; away_score:number|null;
@@ -115,6 +180,7 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
   // No unsafe fuzzy matching. Problematic matches get bounded backoff (no infinite retries).
   let hasAttemptTable = true;
   try { await sql`select 1 from bonus2_link_recovery_attempts limit 1`; } catch { hasAttemptTable = false; }
+  const teamMap = await loadConfirmedTeamNameMap(sql);
   const candidates = hasAttemptTable
     ? await sql<LocalMatchCandidate[]>`
     select m.id::text,m.provider,m.external_id,m.league_code,m.kickoff_utc,m.home_name,m.away_name,m.home_score,m.away_score
@@ -173,8 +239,11 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
           and sm.home_score=${row.home_score} and sm.away_score=${row.away_score}
           and abs(extract(epoch from (sm.kickoff_utc - ${row.kickoff_utc}::timestamptz))) <= 120
         limit 10`;
-      const localMatches = local.filter(sm =>
-        sameTeamStrict(sm.home_name, row.home_name) && sameTeamStrict(sm.away_name, row.away_name) &&
+      // Identity by local row: same league+score+kickoff+strict local names (Russian-vs-Russian).
+      const localNameMatches = local.filter(sm =>
+        sameTeamStrict(sm.home_name, row.home_name) && sameTeamStrict(sm.away_name, row.away_name)
+      );
+      const localFull = localNameMatches.filter(sm =>
         sm.raw && typeof sm.raw === 'object' && String(sm.raw?.statusName ?? '') === 'Finished' &&
         String(sm.raw?.id ?? '') === String(sm.external_id) &&
         String(sm.raw?.homeResult ?? '') === String(row.home_score) &&
@@ -184,9 +253,26 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
       );
       let game: any = null;
       let evidence = 'sstats:local_unambiguous';
-      if (localMatches.length === 1) {
-        game = localMatches[0].raw;
-      } else if (localMatches.length > 1) {
+      let localNamesConfirmed = false;
+      if (localFull.length === 1) {
+        game = localFull[0].raw;
+        localNamesConfirmed = true; // names validated against local sstats row above
+      } else if (localNameMatches.length === 1 && String(localNameMatches[0].external_id ?? '')) {
+        // Identity confirmed by local row (names/score/time/league). Raw incomplete -> fetch canonical game by known id.
+        const gid = String(localNameMatches[0].external_id);
+        if (client.stats.requests >= maxExternalRequests) { await mark('deferred','budget',600); break; }
+        try {
+          const det = await client.getJson<any>('/Games/' + gid, {}, { force: true, cacheTtlMs: 0 });
+          game = det.data?.data ?? det.data ?? null;
+          localNamesConfirmed = true;
+          evidence = 'sstats:local_id_confirmed';
+        } catch (e:any) {
+          errors.push(`link_recover:${row.id}:detail:${String(e?.message||e).slice(0,120)}`);
+          if (/429|local_quota|local_wait_limit|global_budget_exhausted/i.test(String(e?.message||e))) { await mark('deferred','budget',600); return {recovered,attempted}; }
+          await mark('error', String(e?.code ?? e?.message ?? 'detail_error').slice(0,180), 3600);
+          continue;
+        }
+      } else if (localNameMatches.length > 1 || localFull.length > 1) {
         await mark('ambiguous','local_multiple_candidates',24*3600); errors.push(`link_recover:${row.id}:ambiguous_local`); continue;
       } else {
         // 2) Active SStats API search by tournament+season(year)+date window, then strict confirm.
@@ -219,8 +305,8 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
             && String(g?.homeResult ?? '') === String(row.home_score)
             && String(g?.awayResult ?? '') === String(row.away_score)
             && kickoffOk
-            && sameTeamStrict(g?.homeTeam?.name, row.home_name)
-            && sameTeamStrict(g?.awayTeam?.name, row.away_name)
+            && sameTeamSafe(row.home_name, g?.homeTeam?.name, row.league_code, g?.homeTeam?.id, teamMap)
+            && sameTeamSafe(row.away_name, g?.awayTeam?.name, row.league_code, g?.awayTeam?.id, teamMap)
             && String(g?.flashId ?? '') !== '' && String(g?.id ?? '') !== '';
         });
         if (matches.length === 1) {
@@ -259,7 +345,12 @@ async function recoverMissingSstatsLinks(sql:Db, client:SstatsClient, maxExterna
       if (!/^finished$/i.test(statusName)) { await mark('not_finished','not_finished',3600); continue; }
       if (String(hs) !== String(row.home_score) || String(as_) !== String(row.away_score)) { await mark('mismatch','score_mismatch',24*3600); continue; }
       if (!dateStr || Math.abs(new Date(dateStr).getTime() - new Date(row.kickoff_utc).getTime()) > 120000) { await mark('mismatch','kickoff_mismatch',24*3600); continue; }
-      if (!sameTeamStrict((game as any)?.homeTeam?.name, row.home_name) || !sameTeamStrict((game as any)?.awayTeam?.name, row.away_name)) { await mark('mismatch','team_mismatch',24*3600); continue; }
+      // B22.1: local path already confirmed names against local sstats row (Russian names). Raw game may have English names.
+      if (!localNamesConfirmed) {
+        const homeNameOk = sameTeamSafe(row.home_name, (game as any)?.homeTeam?.name, row.league_code, homeId, teamMap);
+        const awayNameOk = sameTeamSafe(row.away_name, (game as any)?.awayTeam?.name, row.league_code, awayId, teamMap);
+        if (!homeNameOk || !awayNameOk) { await mark('mismatch','team_mismatch',24*3600); continue; }
+      }
 
       // Check unique conflicts before insert.
       const conflict = await sql`select match_id::text as match_id from bonus2_match_links where (game->>'id'=${gameId} or game->>'flashId'=${flashId}) and match_id <> ${row.id}::uuid limit 1`;

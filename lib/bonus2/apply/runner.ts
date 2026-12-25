@@ -29,16 +29,18 @@ export function runBonusQueue(sql:Db) {
   return withRunner(sql,async()=>{
     await runDailyBonus('open');
     await runDailyBonus('settle');
-    const result=await runFinishedCardBonuses();
-    const errors = (result as any).errors ?? [];
-    if (errors.some((e:string)=>e.startsWith('apply:'))) throw new Error('Bonus 2.0 apply failed for a slot');
-    // B21: optional TOTW snapshot collection (gated by env + DB campaign limit). No-op by default.
+    const errors: string[] = [];
+    // B22.1: load stats for already-linked matches FIRST (priority over new-link recovery).
     let totwCollect: unknown = null;
     try {
       totwCollect = await collectMissingTeamOfWeekSnapshots();
     } catch (e: any) {
       errors.push(`totw_collect:${String(e?.message || e)}`);
     }
+    const result=await runFinishedCardBonuses();
+    const applyErrors = (result as any).errors ?? [];
+    errors.push(...applyErrors);
+    if (applyErrors.some((e:string)=>e.startsWith('apply:'))) throw new Error('Bonus 2.0 apply failed for a slot');
     let totw: unknown = null;
     try {
       totw = await refreshAllTeamOfWeekPublications();

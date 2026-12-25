@@ -191,3 +191,5 @@ inal-review\_transfer_04_6_1_06\B75_STAND\FOOTBALLRACE_B85_FRONTEND_HANDOFF.zip`
 - Проверка объединённого пакета: typecheck PASS, build PASS (после npm ci).
 
 B21 PROD ROLLOUT (2026-12-25): backup prod on E OK (pg_restore --list). Migration 20261229 applied to prod OK. totw_limit=600 set; b16_reserved/observe_reserved/daily_limit/counters unchanged. Accrual/publication metrics unchanged. No historical load, no achievements, no deploy.
+
+B21 FINAL SMOKE (2026-12-25): GH run 51694419403 (SHA 75ff836) bonus2 job success; runner ok 00:31:23Z idle. Metrics unchanged (8045/328 lineup_bonus, 122/4215 enabled, no dupes). totw_reserved=0 totw_limit=600 starts_24h=729. Pubs 0, coverage unchanged. GO technical: achievements (owner flag, boundary 2026-12-26T06:00:00Z) and TOTW restore (owner envs) — no SStats calls made.

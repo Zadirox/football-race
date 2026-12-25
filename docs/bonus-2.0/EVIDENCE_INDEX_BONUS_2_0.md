@@ -239,3 +239,12 @@ B18 • Production 85b9979b51701c72f82355781ec4c5ce9fe120d6, защищённы�
 - Migration 20261229 applied to production DB with ON_ERROR_STOP=1: PASS. Schema/constraints/indexes verified (author_check, source_check, history_dedupe unique index). Data preserved.
 - Budget after migration: daily_limit=729, observe_reserved=0, b16_reserved=408, totw_reserved=0, totw_limit=600, cooldown=0, starts_24h=729. (Only totw_limit changed 0->600.)
 - Historical SStats load NOT started. Achievements NOT enabled.
+
+## B21 final production smoke (2026-12-25)
+- GH Actions Sync cron: run 51694419403 (workflow_dispatch, frontend-finish, SHA 75ff836) completed success; jobs: sync=success, bonus2=success (00:31:06Z-00:31:23Z "Обработать очередь Bonus 2.0 на Render"), bonus2-observe=skipped. Run 51693708899 (75ff836) completed success but bonus2 job skipped.
+- Prod DB runner after run: last_status=ok, last_finished=2026-12-25 00:31:23.140562Z, owner null, lease inactive.
+- Metrics unchanged (no new accruals): score_events lineup_bonus 328/8045, exact_score 109/4360, prediction_hit 2836/28360, achievement_reward 29/725. Evaluations enabled 122/4215, shadow 176/0. No duplicate lineup_bonus refs. Publications 0.
+- SStats/quota: daily_limit=729, observe_reserved=0, b16_reserved=408, totw_reserved=0, totw_limit=600, cooldown=0, starts_24h=729 (window full; no TOTW spend). No SStats calls made.
+- TOTW data source intact (read-only): valid/latest snapshots 5337, matches 171, players 2634; week coverage unchanged (09-11.11 32/34 missing 2; 16-22.11 17/28 missing 11; 23-29.11 10/51 missing 41; 30.11-06.12 11/39 missing 28; 07-13.12 3/50 missing 47; 14-20.12 27/41 missing 14; 21-27.12 2/12 missing 10).
+- Gate b13_release: mode=enabled, service=srv-dcmiijeq1p3s73ddu5tg, boundary=2026-12-26T06:00:00Z. Achievements flag not enabled by agent.
+- GO/NO-GO: Achievements = GO (technical), enable only by owner flag after boundary; no retro rewards. TOTW restore campaign = GO (technical), owner sets BONUS2_TOTW_COLLECT_ENABLED=true + BONUS2_TOTW_RESTORE_CAMPAIGN=true; will auto-wait for quota window (starts_24h at cap). Regular future ToW uses sync lane independent of totw_limit.

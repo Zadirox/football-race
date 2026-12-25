@@ -132,8 +132,16 @@ git push origin integration/bonus-2.0-b9
 # после deploy применить SQL миграцию B22 на production DB (psql/SQL editor), затем ручной первый запуск cron
 ```
 
+## Применение в production (2026-12-25, по разрешению владельца)
+- Precheck: runner свободен (`owner=null`, `lease_active=false`, `last_status=pending`), advisory locks 0, активных конфликтующих операций нет. `b13_release` enabled (не менялся). GH Actions cron агентом не отключался.
+- Backup (E:): `E:\topprojects\FootballRace-Handoff\final-review\_transfer_04_6_1_06\_work_f431\backups\prod_pre_b22_20261225_144720.dump` (4,326,340 bytes), `pg_restore --list` PASS (1414 lines).
+- Apply: `supabase/migrations/20261230_b22_full_data_recovery_budget.sql` с `ON_ERROR_STOP=1` — PASS, COMMIT.
+- Postcheck: `rpm=150,daily_limit=10000,totw_limit=0,observe_reserved=0,b16_reserved=408,totw_reserved=0,cooldown=0,daily_starts_len=729,starts_len=17`; backoff-таблицы созданы.
+- Сохранность: `valid_latest_snapshots=5337,matches_with_snapshots=171,active_links=173,published_weeks=0,score_events_sum=41490,score_events_count=3302,triumph_chests=8` (без изменений).
+- Сбор статистики не запускался. Git push / Render env не менялись.
+
 ## Ограничения / остаточные риски
-- Production DB/Render/GitHub secrets недоступны агенту: SQL не применён, env не переключены, деплой и первый боевой cron не запущены. Post-run факт «после» снимается владельцем SQL выше.
+- Миграция в production применена; код B22 ещё не опубликован (push/deploy не выполнялись). Сбор статистики не запускался до публикации нового кода.
 - Изолированная PostgreSQL для фактического прогона миграции в этой среде недоступна (нет кредов/доступного тестового URL). Миграция идемпотентна и проверена статически; команда проверки приложена.
 - SStats provider-side тариф не подтверждён API-ответом из этой среды; выставлены owner-authorized значения.
 - Для матчей, где SStats не отдаёт состав/статистику или нет однозначного соответствия, данные не выдумываются; матч уходит в backoff/ошибку с причиной.

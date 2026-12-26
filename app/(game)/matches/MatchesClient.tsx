@@ -163,9 +163,10 @@ function Contribution({ slots, meta, isAuthenticated, select,live }: {
   return <section className="mc-contribution"><div><span className="mc-kicker">Ваш состав{meta ? ' · демо' : ''}</span><h2>Личный вклад</h2></div>
     {filled.length ? filled.map(slot => {
       const p = meta?.players.find(x => x.id === slot.card?.id);
+      const update=live.find(i=>i.cardId===slot.card?.instanceId);
       return <button type="button" className="mc-contrib-row" key={slot.slot} onClick={() => select(playerKey(slot))}>
-        <span>{slot.card?.playerName}<small>{p ? goalLabel(p.goals) + ' · ' + assistLabel(p.assists) : (slot.bonusAwarded ? 'Начисление подтверждено' : slot.performanceStats ? (slot.performanceStats.stable?'Статистика проверена':'Предварительные данные') : SLOT_LABEL[slot.slot] + ' · ожидает данных')}</small>{live.filter(i=>i.cardId===slot.card?.instanceId).map(i=><small key={i.cardId}>{liveImpactLabel(i)}</small>)}</span>
-        <strong>{multiplierText(slot)}</strong><b aria-hidden="true"><Arrow /></b>
+        <span>{slot.card?.playerName}<small>{p ? goalLabel(p.goals) + ' · ' + assistLabel(p.assists) : (slot.bonusAwarded ? 'Начисление подтверждено' : update ? liveImpactLabel({...update,multiplier:null}) : slot.performanceStats ? (slot.performanceStats.stable?'Статистика проверена':'Предварительные данные') : SLOT_LABEL[slot.slot] + ' · ожидает данных')}</small></span>
+        <strong>{update?.multiplier!=null&&!slot.bonusAwarded?`×${number.format(update.multiplier)}`:multiplierText(slot)}</strong><b aria-hidden="true"><Arrow /></b>
       </button>;
     }) : <Empty title={isAuthenticated || meta ? 'Состав в ожидании' : 'Ваш состав'}>{meta ? 'В этом матче ещё нет доступных выступлений.' : isAuthenticated ? <>На этот матч у вас не выставлен состав. <Link href="/lineups">Открыть составы</Link></> : 'Войдите, чтобы увидеть свой состав для матча.'}</Empty>}
   </section>;

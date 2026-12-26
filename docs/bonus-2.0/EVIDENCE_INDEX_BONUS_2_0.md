@@ -271,3 +271,4 @@ B18 • Production 85b9979b51701c72f82355781ec4c5ce9fe120d6, защищённы�
 - Safe activation (owner action only): Render env WINTER_NEW_YEAR_2027_ENABLED=true; SQL: update public.new_year_campaign_config set enabled=true, updated_at=now() where campaign_id='ny2027'; Campaign not enabled by agent.
 - TOTW/achievements after owner activation: unchanged from smoke (TOTW not started, totw_reserved=0; achievements flag not enabled). No SStats calls.
 B23 • B23_LIVE_IMPACT.md. Реальные HTTP 3, 42P10 воспроизведён и исправлен, TS/build, локальный PG и Chromium 1360/390 PASS.
+B23 • Production 26.12.2026 19:35 UTC. Render Live fa1f89816040e872cc0d455a999cc02892bbbcc2, штатный запуск 51997990642 завершил B23 успешно. Миграция и RLS подтверждены. Суточная блокировка снята, в БД 10015 за 24 ч при 150/мин. 2 FT, 63 выступления, 0 проводок. LIVE→FT пройден изолированно. В окне выпуска 0 LIVE в игровом охвате, следующий старт в 20:00 UTC. Режим начислений B13 не менялся.

@@ -12,7 +12,7 @@ export const dynamic='force-dynamic';
 
 type Row = {
   id:string; status:string; fixture:string; kickoff:Date; card_id:string; position:PerformancePosition;
-  key:string; identity:string[]; stats:LivePlayer|null; observed_phase:string|null; last_error:boolean;
+  key:string|null; identity:(string|null)[]; stats:LivePlayer|null; observed_phase:string|null; last_error:boolean;
   fetched_at:Date|null; phase:string|null; stable:boolean|null; awarded:boolean|null; in_lineup:boolean;
 };
 
@@ -40,10 +40,10 @@ export async function GET(request:Request) {
           coalesce(ls.provider_team_id,''),ls.provider_birth_date::text] identity,
         st.stats,w.observed_phase,w.last_error,w.fetched_at,conf.phase,conf.stable,r.awarded,l.id is not null as in_lineup
       from card_instances ci join seasons se on se.id=ci.season_id and se.status='active'
-      join cards c on c.id=ci.card_id join bonus2_card_player_keys k on k.card_id=c.id
-      join player_provider_identities ls on ls.internal_player_key=k.internal_player_key
+      join cards c on c.id=ci.card_id left join bonus2_card_player_keys k on k.card_id=c.id
+      left join player_provider_identities ls on ls.internal_player_key=k.internal_player_key
         and ls.provider='sstats_ls' and ls.status in ('confirmed','auto_confirmed')
-      join player_provider_identities sa on sa.internal_player_key=k.internal_player_key
+      left join player_provider_identities sa on sa.internal_player_key=k.internal_player_key
         and sa.provider='sstats_sa' and sa.status in ('confirmed','auto_confirmed')
         and sa.canonical_player_key=ls.canonical_player_key and sa.provider_birth_date=ls.provider_birth_date
       join match_window w on (sa.provider_team_id in (w.binding->>3,w.binding->>4)
@@ -65,18 +65,19 @@ export async function GET(request:Request) {
       where ci.owner_id=${viewer.profileId}
       order by w.kickoff_utc,w.id,ci.id`;
     const items:LiveImpactView[]=rows.flatMap(row=>{
-      const expected=identities.get(row.key);
-      if(!expected || !expected.every((v,i)=>v===row.identity[i]))return [];
-      const stat=row.stats;
+      const expected=row.key?identities.get(row.key):undefined;
+      const linked=Boolean(expected?.every((v,i)=>v===row.identity[i]));
+      if(!linked && !(match && row.in_lineup))return [];
+      const stat=linked?row.stats:null;
       const live=row.status==='LIVE'||row.status==='HT';
       const current=live?row.observed_phase==='live':row.observed_phase==='ft';
       const multiplier=stat && current && !row.stable && !row.awarded?impact(stat,row.position):null;
       const stale=live && Boolean(row.fetched_at && Date.now()-new Date(row.fetched_at).getTime()>8*60_000);
-      const state=row.awarded?'awarded':row.stable?'confirmed':row.status==='NS'?'scheduled':
+      const state=row.awarded?'awarded':row.stable?'confirmed':row.status==='NS'?'scheduled':!linked?'unlinked':
         row.last_error||stale?'unavailable':row.phase==='second'?'confirming':
           live?(stat&&row.observed_phase==='live'?'live':'waiting'):
           row.status==='FT'&&stat&&row.observed_phase==='ft'?'ft':'waiting';
-      return [{id:row.id,kickoff:new Date(row.kickoff).toISOString(),fixture:row.fixture,cardId:row.card_id,playerId:expected[2]!,
+      return [{id:row.id,kickoff:new Date(row.kickoff).toISOString(),fixture:row.fixture,cardId:row.card_id,playerId:linked?expected![2]!:row.card_id,
         state,inLineup:row.in_lineup,updatedAt:stat&&row.fetched_at?new Date(row.fetched_at).toISOString():null,multiplier,
         rating:stat?.rating??null,minutes:stat?.minutesPlayed??null,goals:stat?.goals??null,assists:stat?.assists??null,
         shots:stat?.shotsOnTarget??null,shotsTotal:stat?.shots??null,keyPasses:stat?.keyPasses??null,

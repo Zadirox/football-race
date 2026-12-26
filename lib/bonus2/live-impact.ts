@@ -50,20 +50,24 @@ export async function collectLiveImpact(sql:Db, client=new SstatsClient({
   const deadline=Date.now()+22_000;
   let stored=0;
   let failed=0;
+  let catchupClaimed=false;
   for (let i=0;i<5 && Date.now()+7500<deadline;i++) {
     const lease=randomUUID();
-    const [job]=await sql<{id:string;binding:Binding;phase:Phase;attempts:number}[]>`
+    const [job]=await sql<{id:string;binding:Binding;phase:Phase;attempts:number;catchup:boolean}[]>`
       with candidate as (
         select c.id,c.binding,case when c.status='FT' then 'ft' else 'live' end phase
         from public.bonus2_live_candidates c
         left join public.bonus2_live_impact p on p.match_id=c.id
-        where c.kickoff_utc between now()-interval '5 hours' and now()
+        where c.kickoff_utc<=now() and (c.kickoff_utc>=now()-interval '5 hours'
+          or (not ${catchupClaimed} and c.status='FT' and c.has_slots
+            and c.kickoff_utc>=now()-interval '24 hours' and p.players is null))
           and (p.lease_until is null or p.lease_until<=now())
           and (p.match_id is null or p.binding<>c.binding or
             (c.status='FT' and p.attempted_phase is distinct from 'ft') or p.next_at<=now())
           and (c.status<>'FT' or not exists(select from public.bonus2_protocol_queue q
             where q.match_id=c.id and q.stage=3))
-        order by case when c.status<>'FT' and c.has_slots then 0 when c.status='FT' then 1 else 2 end,
+        order by case when c.kickoff_utc<now()-interval '5 hours' then 3
+          when c.status<>'FT' and c.has_slots then 0 when c.status='FT' then 1 else 2 end,
           p.next_at nulls first,c.kickoff_utc,c.id limit 1
       )
       insert into public.bonus2_live_impact(match_id,binding,attempted_phase,lease,lease_until)
@@ -78,8 +82,10 @@ export async function collectLiveImpact(sql:Db, client=new SstatsClient({
       where (bonus2_live_impact.lease_until is null or bonus2_live_impact.lease_until<=now())
         and (bonus2_live_impact.next_at<=now() or bonus2_live_impact.binding<>excluded.binding
           or bonus2_live_impact.attempted_phase is distinct from excluded.attempted_phase)
-      returning match_id as id,binding,attempted_phase phase,attempts`;
+      returning match_id as id,binding,attempted_phase phase,attempts,
+        (select c.kickoff_utc<now()-interval '5 hours' from public.bonus2_live_candidates c where c.id=match_id) catchup`;
     if (!job) break;
+    if (job.catchup) catchupClaimed=true;
     let players:LivePlayer[]=[];
     let complete=false;
     let unavailable=false;

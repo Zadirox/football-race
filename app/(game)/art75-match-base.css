@@ -341,3 +341,10 @@
 @media (max-width:620px){
  .fr74-content .mc-match-select{gap:4px}
  .fr74-content .mc-match-chip{padding-inline:8px}}
+/* Сохраняем место под 3 строки статуса, одну строку результата и пояснение. */
+.fr-match .mc-award-state{display:grid;min-block-size:8.25rem;align-content:start;gap:.32rem;padding-block:.3rem}
+.fr-match .mc-award-label{font-size:.875rem;line-height:1.25;color:var(--mc-ink);overflow-wrap:anywhere}
+.fr-match .mc-award-values{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fr-match .mc-award-values:empty{display:none}
+.fr-match .mc-award-values .mc-mult{font-size:clamp(1.25rem,3vw,2.25rem);white-space:nowrap}
+.fr-match .mc-award-state p{margin:0}

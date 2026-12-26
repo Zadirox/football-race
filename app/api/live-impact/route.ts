@@ -1,19 +1,22 @@
 import { createHash } from 'node:crypto';
 import { liveImpactEnabled } from '@/lib/bonus2/live-flags';
+import type { MatchView } from '@/lib/types';
 import { db } from '@/lib/db';
 import { getViewer } from '@/lib/auth/session';
-import { impact, type LivePlayer } from '@/lib/bonus2/live-impact';
+import { previewImpact } from '@/lib/bonus2/impact-preview';
+import { CATCHUP_SNAPSHOT_RULES_VERSION } from '@/lib/bonus2/catchup/snapshots';
+import { type LivePlayer } from '@/lib/bonus2/live-impact';
 import type { LiveImpactView } from '@/lib/bonus2/live-view';
-import type { PerformancePosition } from '@/lib/bonus2/performance/types';
+import type { CardRarity,PerformancePosition } from '@/lib/bonus2/performance/types';
 import manifest from '@/lib/bonus2/apply/approved-identities.json';
 
 const identities=new Map<string,string[]>(Object.entries(manifest));
 export const dynamic='force-dynamic';
 
 type Row = {
-  id:string; status:string; fixture:string; kickoff:Date; card_id:string; position:PerformancePosition;
+  id:string; status:MatchView['status']; fixture:string; kickoff:Date; card_id:string; position:PerformancePosition; rarity:CardRarity;
   key:string|null; identity:(string|null)[]; stats:LivePlayer|null; observed_phase:string|null; last_error:boolean;
-  fetched_at:Date|null; phase:string|null; stable:boolean|null; awarded:boolean|null; in_lineup:boolean;
+  fetched_at:Date|null; phase:string|null; stable:boolean|null; awarded:boolean|null; in_lineup:boolean; award_points:number|null; zero_confirmed:boolean|null; snapshot_multiplier:number|null;
 };
 
 export async function GET(request:Request) {
@@ -35,10 +38,13 @@ export async function GET(request:Request) {
           and m.kickoff_utc>=now()-interval '5 hours'`}
       )
       select w.id,w.status,w.kickoff_utc kickoff,w.home_name||' — '||w.away_name fixture,
-        ci.id card_id,c.role_group position,k.internal_player_key key,
+        ci.id card_id,c.role_group position,c.rarity,k.internal_player_key key,
         array[ls.canonical_player_key,sa.provider_player_id,ls.provider_player_id,sa.provider_team_id,
           coalesce(ls.provider_team_id,''),ls.provider_birth_date::text] identity,
-        st.stats,w.observed_phase,w.last_error,w.fetched_at,conf.phase,conf.stable,r.awarded,l.id is not null as in_lineup
+        st.stats,w.observed_phase,w.last_error,w.fetched_at,conf.phase,conf.stable,r.awarded,l.id is not null as in_lineup,
+        case when r.awarded then r.points::int end as award_points,
+        ((r.awarded=false and r.points=0) or conf.zero_confirmed) as zero_confirmed,
+        snap.multiplier as snapshot_multiplier
       from card_instances ci join seasons se on se.id=ci.season_id and se.status='active'
       join cards c on c.id=ci.card_id left join bonus2_card_player_keys k on k.card_id=c.id
       left join player_provider_identities ls on ls.internal_player_key=k.internal_player_key
@@ -57,7 +63,14 @@ export async function GET(request:Request) {
       left join lineup_slots l on l.match_id=w.id and l.card_instance_id=ci.id
         and l.profile_id=ci.owner_id and l.season_id=ci.season_id
       left join lineup_card_results r on r.lineup_slot_id=l.id and r.profile_id=ci.owner_id
-      left join lateral (select b.phase,e.finalizable_now and e.finalized_at is not null stable
+      left join matchdays d on d.id=l.matchday_id and d.season_id=l.season_id
+      left join lateral (
+        select case when count(*)=1 then min(s.points_multiplier)::float end multiplier
+        from catchup_daily_snapshots s where s.profile_id=l.profile_id and s.season_id=l.season_id
+          and s.game_date=d.game_date and s.engine_mode='enabled' and s.rules_version=${CATCHUP_SNAPSHOT_RULES_VERSION}
+      ) snap on true
+      left join lateral (select b.phase,e.finalizable_now and e.finalized_at is not null stable,
+          b.mode='enabled' and e.finalizable_now and e.finalized_at is not null and e.proven_multiplier=0 as zero_confirmed
         from bonus2_checks b left join player_performance_evaluations e on e.lineup_slot_id=b.slot_id
           and e.engine_mode=b.mode and e.provider_player_id=ls.provider_player_id
           and e.provider_match_id=w.binding->>0 and e.status='resolved'
@@ -71,14 +84,18 @@ export async function GET(request:Request) {
       const stat=linked?row.stats:null;
       const live=row.status==='LIVE'||row.status==='HT';
       const current=live?row.observed_phase==='live':row.observed_phase==='ft';
-      const multiplier=stat && current && !row.stable && !row.awarded?impact(stat,row.position):null;
+      const absent=current && stat?.played===false;
+      const preview=stat && current && !absent && !row.awarded && !row.zero_confirmed
+        ? previewImpact(stat,row.position,row.rarity,row.snapshot_multiplier) : null;
       const stale=live && Boolean(row.fetched_at && Date.now()-new Date(row.fetched_at).getTime()>8*60_000);
       const state=row.awarded?'awarded':row.stable?'confirmed':row.status==='NS'?'scheduled':!linked?'unlinked':
-        row.last_error||stale?'unavailable':row.phase==='second'?'confirming':
+        row.last_error||stale?'unavailable':absent&&row.status==='FT'?'not_played':absent&&live&&stat?.onBench?'on_bench':row.phase==='second'?'confirming':
           live?(stat&&row.observed_phase==='live'?'live':'waiting'):
           row.status==='FT'&&stat&&row.observed_phase==='ft'?'ft':'waiting';
       return [{id:row.id,kickoff:new Date(row.kickoff).toISOString(),fixture:row.fixture,cardId:row.card_id,playerId:linked?expected![2]!:row.card_id,
-        state,inLineup:row.in_lineup,updatedAt:stat&&row.fetched_at?new Date(row.fetched_at).toISOString():null,multiplier,
+        state,matchStatus:row.status,inLineup:row.in_lineup,updatedAt:stat&&row.fetched_at?new Date(row.fetched_at).toISOString():null,
+        multiplier:preview?.multiplier??null,previewPoints:preview?.points??null,partial:preview?.partial??false,
+        awardedPoints:row.award_points,zeroConfirmed:row.zero_confirmed===true,
         rating:stat?.rating??null,minutes:stat?.minutesPlayed??null,goals:stat?.goals??null,assists:stat?.assists??null,
         shots:stat?.shotsOnTarget??null,shotsTotal:stat?.shots??null,keyPasses:stat?.keyPasses??null,
         dribblesWon:stat?.dribblesWon??null,tacklesWon:stat?.tacklesWon??null,interceptions:stat?.interceptions??null,

@@ -5,41 +5,61 @@ import type { Db } from '../db';
 import { renderRelease } from './apply/release';
 import { statsFor } from './apply/automation';
 import { SstatsClient } from './client';
-import { evaluatePerformance } from './performance/evaluator';
-import { getPerformanceRulesV3 } from './performance/config_v3';
+import { previewImpact } from './impact-preview';
+import { normalizeLineupPlayer,type RawLineupPlayer } from './performance/normalize';
 import type { NormalizedPlayerMatchStats, PerformancePosition } from './performance/types';
 
 type Binding = [flash: string, home: string, away: string, homeSa: string, awaySa: string];
-export type LivePlayer = NormalizedPlayerMatchStats & { shots: number | null };
+export type LivePlayer = NormalizedPlayerMatchStats & { shots: number | null; onBench?:boolean };
 type Phase = 'live' | 'ft';
 
+export function didNotEnter(player:RawLineupPlayer):boolean {
+  if ((player.subInTime != null && player.subInTime!=='') ||
+      (player.subOutTime != null && player.subOutTime!=='')) return false;
+  const stats=player.statistics;
+  if (stats && (stats.minutesPlayed!==0 || stats.rating!=null ||
+      ['goals','assists','shotsOnTarget','saves','tacklesWon'].some(key=>stats[key]!=null && stats[key]!==0))) return false;
+  return player.kind===1 || ((player.kind===2 || player.kind===3) && Boolean(player.missingReason?.trim()));
+}
+
 export function impact(stats: LivePlayer, position: PerformancePosition) {
-  const evaluation = evaluatePerformance({stats, position, rules:getPerformanceRulesV3(), rarity:'common'});
-  return evaluation.status==='resolved' && evaluation.participated===true && evaluation.finalizableNow
-    ? evaluation.calculatedReward?.provenMultiplier ?? null : null;
+  const preview=previewImpact(stats,position,'common',null);
+  return preview && !preview.partial ? preview.multiplier : null;
 }
 
 export function readProtocol(binding: Binding, payload: any) {
   const [flash,home,away] = binding;
-  const sides = payload?.data?.lineups;
+  const data=payload?.data;
+  if(payload?.status!=='OK'||data?.partial===true||data?.complete===false||data?.isPartial===true||data?.isComplete===false)
+    throw Error('partial_protocol');
+  const sides=data?.lineups;
   if (!Array.isArray(sides) || sides.length!==2) throw Error('missing_lineups');
   const players:LivePlayer[]=[];
   let complete=true;
+  const ids=new Map<string,number>();
+  for(const side of sides)for(const p of Array.isArray(side?.players)?side.players:[]){
+    if(p?.playerId)ids.set(String(p.playerId),(ids.get(String(p.playerId))??0)+1);
+  }
   for (const [index,team] of [home,away].entries()) {
     const side=sides.find(s=>s.side===index+1 && s.teamId===team && s.gameId===flash);
     if (!Array.isArray(side?.players) || !side.players.length) throw Error('wrong_match_or_team');
-    const before=players.length;
+    let hasStats=false;
     for (const player of side.players) {
-      if (!player.statistics && player.kind!==0 && !player.subInTime) continue;
-      if (player.statistics?.minutesPlayed===0 && player.kind!==0 && !player.subInTime) continue;
+      if(!player?.playerId || ids.get(String(player.playerId))!==1){complete=false;continue;}
+      if(didNotEnter(player)){
+        const absent=normalizeLineupPlayer({...player,statistics:null},{provider:'sstats_ls',providerMatchId:flash,teamId:team});
+        players.push({...absent,played:false,shots:null,onBench:player.kind===1});
+        continue;
+      }
       const stats=statsFor({flash,player:player.playerId,team,side:index+1},payload);
       if (!stats?.providerPlayerId) { complete=false; continue; }
       const rawShots=player.statistics?.totalShots;
       const row={...stats,shots:Number.isSafeInteger(rawShots)&&rawShots>=0?rawShots:null};
       players.push(row);
+      hasStats=true;
       if (!row.positionGroup || impact(row,row.positionGroup)===null) complete=false;
     }
-    if (players.length===before) complete=false;
+    if (!hasStats) complete=false;
   }
   return {players,complete};
 }

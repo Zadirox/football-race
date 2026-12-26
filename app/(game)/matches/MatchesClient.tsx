@@ -9,6 +9,7 @@ import { formatRuDayMonth, formatRuTimeMsk } from '@/lib/format';
 import { teamDisplay } from '@/lib/data/team-names';
 import { ROLE_LABEL_RU } from '@/lib/game/cards-ui';
 import { useLiveImpact } from '@/lib/bonus2/use-live-impact';
+import { MatchBonusPanel } from './MatchBonusPanel';
 import { liveImpactLabel,type LiveImpactView } from '@/lib/bonus2/live-view';
 import type { LineupSlotView, MatchView } from '@/lib/types';
 import { EliteEnergyOverlay, type EliteEnergyEvent, type EliteEnergyLevel } from '@/components/effects/EliteEnergyOverlay';
@@ -146,7 +147,7 @@ function Scoreboard({ match, meta }: { match: MatchView; meta?: DemoMatchMeta })
 function multiplierText(slot: LineupSlotView) {
   // Источник значения — только подтверждённое поле server evaluation, отдельно от компенсации.
   return slot.bonusAwarded && slot.performanceMultiplier != null && Number.isFinite(slot.performanceMultiplier)
-    ? '×' + slot.performanceMultiplier : '—';
+    ? '×' + number.format(slot.performanceMultiplier) : null;
 }
 function levelFromPerformanceMultiplier(multiplier: number | null | undefined): EliteEnergyLevel | null {
   return multiplier === 2 ? 'x2' : multiplier === 1.5 ? 'x1_5' : multiplier === 1 ? 'x1' : null;
@@ -165,28 +166,26 @@ function Contribution({ slots, meta, isAuthenticated, select,live }: {
       const p = meta?.players.find(x => x.id === slot.card?.id);
       const update=live.find(i=>i.cardId===slot.card?.instanceId);
       return <button type="button" className="mc-contrib-row" key={slot.slot} onClick={() => select(playerKey(slot))}>
-        <span>{slot.card?.playerName}<small>{p ? goalLabel(p.goals) + ' · ' + assistLabel(p.assists) : (slot.bonusAwarded ? 'Начисление подтверждено' : update ? liveImpactLabel({...update,multiplier:null}) : slot.performanceStats ? (slot.performanceStats.stable?'Статистика проверена':'Предварительные данные') : SLOT_LABEL[slot.slot] + ' · ожидает данных')}</small></span>
+        <span>{slot.card?.playerName}<small>{p ? goalLabel(p.goals) + ' · ' + assistLabel(p.assists) : (slot.bonusAwarded ? 'Бонус начислен' : update ? liveImpactLabel({...update,multiplier:null}) : slot.performanceStats ? (slot.performanceStats.stable?'Статистика проверена':'Предварительные данные') : SLOT_LABEL[slot.slot] + ' · ожидает данных')}</small></span>
         <strong>{update?.multiplier!=null&&!slot.bonusAwarded?`×${number.format(update.multiplier)}`:multiplierText(slot)}</strong><b aria-hidden="true"><Arrow /></b>
       </button>;
     }) : <Empty title={isAuthenticated || meta ? 'Состав в ожидании' : 'Ваш состав'}>{meta ? 'В этом матче ещё нет доступных выступлений.' : isAuthenticated ? <>На этот матч у вас не выставлен состав. <Link href="/lineups">Открыть составы</Link></> : 'Войдите, чтобы увидеть свой состав для матча.'}</Empty>}
   </section>;
 }
 
-function PlayerPane({ slots, meta, player, setPlayer, isAuthenticated,live }: {
-  slots: LineupSlotView[]; meta?: DemoMatchMeta; player: string | null; setPlayer: (id: string) => void; isAuthenticated: boolean;live:LiveImpactView[];
+function PlayerPane({ slots, meta, player, setPlayer, isAuthenticated,live,status }: {
+  slots: LineupSlotView[]; meta?: DemoMatchMeta; player: string | null; setPlayer: (id: string) => void; isAuthenticated: boolean;live:LiveImpactView[];status:MatchView['status'];
 }) {
   const filled = slots.filter(s => s.card != null);
   const slot = filled.find(s => isRequested(s, player)) ?? filled[0];
   const card = slot?.card;
   if (!slot || !card) return <Empty title="Выступлений пока нет">{!isAuthenticated && !meta ? 'Войдите, чтобы увидеть свой состав.' : 'Когда появится протокол, здесь будут минуты, результат и начисление.'}</Empty>;
   const p = meta?.players.find(x => x.id === card.id);
-  const awarded = slot.bonusAwarded === true;
-  const points = slot.bonusPoints;
   const update=live.find(i=>i.cardId===card.instanceId);
   const stats=p??(update?.updatedAt?update:slot.performanceStats);
   const fields: [string, string | number][] = [['Оценка', stats?.rating!=null ? number.format(stats.rating) : '—'], ['На поле', stats?.minutes!=null ? stats.minutes + '′' : '—'],
     ['Голы', stats?.goals ?? '—'], ['Ассисты', stats?.assists ?? '—'], ['В створ', stats?.shots ?? '—']];
-  if(update?.updatedAt && stats===update)fields.push(['Удары',update.shotsTotal??'—'],['Ключевые передачи',update.keyPasses??'—'],['Обводки',update.dribblesWon??'—'],['Отборы',update.tacklesWon??'—'],['Перехваты',update.interceptions??'—'],['Выносы',update.clearances??'—'],['Сейвы',update.saves??'—'],['Отражённые пенальти',update.penaltiesSaved??'—']);
+  const additional: [string,number|string][] = [['Удары',update?.shotsTotal??'—'],['Ключевые передачи',update?.keyPasses??'—'],['Обводки',update?.dribblesWon??'—'],['Отборы',update?.tacklesWon??'—'],['Перехваты',update?.interceptions??'—'],['Выносы',update?.clearances??'—'],['Сейвы',update?.saves??'—'],['Отражённые пенальти',update?.penaltiesSaved??'—']];
   return <>
     <div className="mc-slots" role="group" aria-label="Футболисты в матче">
       {filled.map(s => <button key={s.slot} type="button" className="mc-pill" aria-pressed={s.slot === slot.slot} onClick={() => setPlayer(playerKey(s))}>{s.card?.playerName}</button>)}
@@ -202,20 +201,11 @@ function PlayerPane({ slots, meta, player, setPlayer, isAuthenticated,live }: {
         <div className="mc-pstats">{fields.map(([label, value]) => <div className="mc-pstat" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
         {p ? <ul className="mc-timeline" aria-label="Эпизоды футболиста">{p.events.map(([minute, label]) => <li key={minute + label}><strong>{minute}</strong><span>{label}</span></li>)}</ul>
           : <p className="mc-dim" aria-live="polite">{update?liveImpactLabel(update):slot.performanceStats ? (slot.performanceStats.stable?'Статистика прошла проверку стабильности.':'Предварительная статистика. Проверка продолжается.') : 'Индивидуальный протокол недоступен. Рейтинг карточки не является оценкой за матч.'}</p>}
+        {!p&&<details className={styles.details}><summary>Подробная статистика</summary>
+          <div className="mc-pstats">{additional.map(([label,value])=><div className="mc-pstat" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
+        </details>}
       </div>
-      <div className={'mc-award' + (awarded ? ' mc-award--confirmed' : '')}>
-        <span className="mc-kicker">Бонус за матч</span>
-        <div className={'mc-mult' + (multiplierText(slot) === '—' ? ' mc-dim' : '')}>{multiplierText(slot)}</div>
-        {awarded && typeof points === 'number' && Number.isFinite(points)
-          ? <strong className="mc-credit">{points >= 0 ? '+' : ''}{points}<span> очков</span></strong>
-          : <strong className="mc-credit mc-credit--muted">—</strong>}
-        {slot.compensationMultiplier != null && Number.isFinite(slot.compensationMultiplier)
-          ? <p>Коэффициент компенсации: ×{slot.compensationMultiplier}</p> : null}
-        <p>{p?.reason ?? (awarded
-          ? 'Показано подтверждённое начисление. Множитель берётся из оценки выступления.'
-          : 'Результат появится после подтверждения статистики матча.')}</p>
-        <Link href="/analytics?tab=history" className="mc-text-button">В журнал начислений <span aria-hidden="true"><Arrow /></span></Link>
-      </div>
+      <MatchBonusPanel slot={slot} status={status} impact={update}/>
     </div>
     {!meta && <details className={styles.details}><summary>Как подтверждаются множители?</summary><p>Базовый ×1: рейтинг ≥ 5,9 или гол, или ассист, или сейвы ≥ 3, или отборы ≥ 2 при подтверждённых данных. ×1,5 и ×2 зависят от позиции и подтверждённых показателей. Отсутствие данных не означает ноль; итоговый расчёт выполняет сервер.</p></details>}
   </>;
@@ -376,7 +366,7 @@ export function MatchesClient({ matches: suppliedMatches, gameDate, lineupsByMat
                   <Contribution slots={selectedLineup} meta={selectedMeta} isAuthenticated={isAuthenticated} select={showPlayer} live={live} />
                 </div>}
                 {pane === 'team' && <section className="mc-comparison"><div className="mc-pane-title"><div><span className="mc-kicker">Командное сравнение</span><h2>Статистика команд</h2></div><small>{demo ? 'Демо-статистика' : selected.status === 'LIVE' || selected.status === 'HT' ? 'Предварительные данные' : 'Протокол матча'}</small></div><StatGrid match={selected} meta={selectedMeta} expanded /></section>}
-                {pane === 'player' && <PlayerPane slots={selectedLineup} meta={selectedMeta} player={selectedPlayer} setPlayer={setSelectedPlayer} isAuthenticated={isAuthenticated} live={live} />}
+                {pane === 'player' && <PlayerPane slots={selectedLineup} meta={selectedMeta} player={selectedPlayer} setPlayer={setSelectedPlayer} isAuthenticated={isAuthenticated} live={live} status={selected.status} />}
               </div>
             </> : <div className={styles.wideEmpty}><Empty title="Расписание ещё не опубликовано">Матчи появятся здесь, когда будут доступны.</Empty></div>}
           </>}

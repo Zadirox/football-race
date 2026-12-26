@@ -114,6 +114,6 @@ export async function collectLiveImpact(sql:Db, client=new SstatsClient({
 }
 
 export function canCollectLiveImpact(databaseUrl:string) {
-  return process.env.BONUS2_LIVE_IMPACT_ENABLED==='true' && process.env.SSTATS_ENABLED==='true' &&
+  return process.env.SSTATS_ENABLED==='true' &&
     Boolean(process.env.SSTATS_API_KEY?.trim()) && renderRelease(databaseUrl);
 }

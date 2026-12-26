@@ -27,7 +27,7 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
     // B22: owner-authorized tariff limit 150 req/min (DB rpm is the source of truth, capped at 150).
     // Оставляем ресурс поминутно. Суточная история служит для учёта.
     const historical=lane==='totw'||lane==='recovery';
-    const ceiling=process.env.BONUS2_LIVE_IMPACT_ENABLED==='true'?(historical?120:lane==='live'?135:150):150;
+    const ceiling=historical?120:lane==='live'?135:150;
     const rpm=Math.max(1,Math.min(ceiling,Number(budget.rpm)||150));
     const starts = budget.starts.map(Number).filter((t: number) => t > now - 60000);
     const next = Math.max(Number(budget.cooldown),

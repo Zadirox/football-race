@@ -1,3 +1,4 @@
+import { liveImpactEnabled } from '../live-flags';
 import { randomUUID } from 'node:crypto';
 import type { Db } from '../../db';
 import { runDailyBonus } from './daily';
@@ -31,7 +32,7 @@ export function runBonusQueue(sql:Db) {
     await runDailyBonus('settle');
     const errors: string[] = [];
     // B22.1: load stats for already-linked matches FIRST (priority over new-link recovery).
-    const liveEnabled=process.env.BONUS2_LIVE_IMPACT_ENABLED==='true';
+    const liveEnabled=await liveImpactEnabled(sql);
     let totwCollect: unknown = null;
     try {
       if(!liveEnabled)totwCollect = await collectMissingTeamOfWeekSnapshots();

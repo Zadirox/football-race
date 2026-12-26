@@ -1,5 +1,6 @@
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { liveImpactEnabled } from '../live-flags';
 import { db } from '@/lib/db';
 import { SstatsClient } from '../client';
 import { normalizeLineupPlayer } from '../performance/normalize';
@@ -181,7 +182,7 @@ export async function collectMissingTeamOfWeekSnapshots(opts?: { maxMatches?: nu
     const remainingReq = Math.max(0, maxExternalRequests - requestsUsed);
     const remainingMatches = Math.max(0, maxMatches - results.length);
     if (remainingReq <= 0 || remainingMatches <= 0) { stopReason = 'max_external_requests'; break; }
-    const client = new SstatsClient({ cacheDir: join(tmpdir(), 'fr-b22-totw-' + pass.campaign), usePersonalKey: true, lane: process.env.BONUS2_LIVE_IMPACT_ENABLED==='true' && pass.lane==='sync'?'recovery':pass.lane, maxRetries: 2, timeoutMs: 20000 });
+    const client = new SstatsClient({ cacheDir: join(tmpdir(), 'fr-b22-totw-' + pass.campaign), usePersonalKey: true, lane: (await liveImpactEnabled(sql)) && pass.lane==='sync'?'recovery':pass.lane, maxRetries: 2, timeoutMs: 20000 });
     const r = await collectLane({ sql, client, maxMatches: remainingMatches, maxExternalRequests: remainingReq, campaign: pass.campaign, attemptsEnabled });
     requestsUsed += client.stats.requests;
     totalOk += r.ok; totalSkipped += r.skipped; totalErrors += r.errors;

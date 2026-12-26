@@ -1,3 +1,4 @@
+import { liveImpactEnabled } from '../live-flags';
 import { CLUB_COMPETITIONS } from '../../data/club-phase';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -558,7 +559,7 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
     if (release) await assertRelease(tx,mode,boundary);
     await linkDirect(tx,boundary);
   });
-  const liveEnabled=process.env.BONUS2_LIVE_IMPACT_ENABLED==='true';
+  const liveEnabled=await liveImpactEnabled(sql);
   // B22 (1B+2): bounded unambiguous recovery of missing SStats links (all providers, active season, in-scope).
   let linksRecovered = 0;
   let linksAttempted = 0;

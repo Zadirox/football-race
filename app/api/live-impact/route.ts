@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { liveImpactEnabled } from '@/lib/bonus2/live-flags';
 import { db } from '@/lib/db';
 import { getViewer } from '@/lib/auth/session';
 import { impact, type LivePlayer } from '@/lib/bonus2/live-impact';
@@ -16,13 +17,13 @@ type Row = {
 };
 
 export async function GET(request:Request) {
-  if(process.env.BONUS2_LIVE_IMPACT_ENABLED!=='true')return new Response(null,{status:204});
   const viewer=await getViewer();
   if(!viewer?.profileId)return new Response(null,{status:401});
   const match=new URL(request.url).searchParams.get('match');
   if(match && !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(match))return new Response(null,{status:400});
   const sql=db();
   try {
+    if(!await liveImpactEnabled(sql))return new Response(null,{status:204});
     const rows=await sql<Row[]>`
       with match_window as (
         select m.id,m.kickoff_utc,m.status,m.home_name,m.away_name,b.binding,p.players,p.fetched_at,p.observed_phase,p.last_error,

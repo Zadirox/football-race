@@ -698,7 +698,7 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
               shotsOnTargetHome: detail.stats.shotsOnTargetHome ?? row.shots_on_target_home,
               shotsOnTargetAway: detail.stats.shotsOnTargetAway ?? row.shots_on_target_away,
             },
-            raw: { refresh: 'early-detail', externalId: row.external_id, at: now.toISOString() },
+            raw: detail.game ?? { refresh: 'early-detail', externalId: row.external_id, at: now.toISOString() },
           };
           sstatsGroups.push([nm]);
           await quickUpdateInScopeMatch(nm);
@@ -1158,7 +1158,7 @@ export async function syncFixtures(options: SyncFixturesOptions = {}): Promise<S
               shotsOnTargetHome: detail.stats.shotsOnTargetHome ?? row.shots_on_target_home,
               shotsOnTargetAway: detail.stats.shotsOnTargetAway ?? row.shots_on_target_away,
             },
-            raw: { refresh: 'detail', externalId: row.external_id, at: now.toISOString() },
+            raw: detail.game ?? { refresh: 'detail', externalId: row.external_id, at: now.toISOString() },
           };
           normalized.push(nm);
           if (nm.leagueCode === 'UNL') inScopeNormalized.push(nm);

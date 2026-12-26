@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { Db } from '../../db';
 import { runDailyBonus } from './daily';
 import { runFinishedCardBonuses } from './automation';
-import { runnerContext } from './release';
+import { runnerContext,timeLeft } from './release';
 import { refreshAllTeamOfWeekPublications } from '../team-of-week/publish';
 import { collectMissingTeamOfWeekSnapshots } from '../team-of-week/collect';
 
@@ -31,9 +31,10 @@ export function runBonusQueue(sql:Db) {
     await runDailyBonus('settle');
     const errors: string[] = [];
     // B22.1: load stats for already-linked matches FIRST (priority over new-link recovery).
+    const liveEnabled=process.env.BONUS2_LIVE_IMPACT_ENABLED==='true';
     let totwCollect: unknown = null;
     try {
-      totwCollect = await collectMissingTeamOfWeekSnapshots();
+      if(!liveEnabled)totwCollect = await collectMissingTeamOfWeekSnapshots();
     } catch (e: any) {
       errors.push(`totw_collect:${String(e?.message || e)}`);
     }
@@ -41,6 +42,10 @@ export function runBonusQueue(sql:Db) {
     const applyErrors = (result as any).errors ?? [];
     errors.push(...applyErrors);
     if (applyErrors.some((e:string)=>e.startsWith('apply:'))) throw new Error('Bonus 2.0 apply failed for a slot');
+    if(liveEnabled && timeLeft()){
+      try{totwCollect=await collectMissingTeamOfWeekSnapshots();}
+      catch{errors.push('totw_collect:unavailable');}
+    }
     let totw: unknown = null;
     try {
       totw = await refreshAllTeamOfWeekPublications();

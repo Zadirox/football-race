@@ -110,3 +110,4 @@ B16 • Решения владельца 24.12. Загрузка всех 173 �
 - Owner GO: backup production DB on disk E and apply checked migration 20261229. Historical load not started; achievements not enabled.
 - Выполнено: backup создан и проверен (pg_restore --list). Контрольные метрики зафиксированы. Миграция применена (ON_ERROR_STOP=1), схема/ограничения/индексы проверены, данные сохранены. totw_limit=600 установлен; остальные лимиты/счётчики не менялись.
 - Ожидает владельца: push/deploy SHA 6475f81, подтверждение Render Live SHA, базовый smoke, затем решение о запуске restore-кампании (BONUS2_TOTW_RESTORE_CAMPAIGN=true) и о включении достижений.
+B23 • Владелец выбрал 15–30 с polling приложения с паузой в скрытой вкладке, просит убрать суточную блокировку. Реализованы 20 с, ETag, независимый сбор и поминутная квота.

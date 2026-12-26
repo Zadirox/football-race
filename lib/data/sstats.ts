@@ -409,7 +409,7 @@ export async function fetchSstatsGameDetail(input: {
   apiKey?: string | null;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
-}): Promise<{ stats: MatchStats; core: Pick<NormalizedMatch, 'status' | 'minute' | 'homeScore' | 'awayScore' | 'htHomeScore' | 'htAwayScore'> | null; requestsUsed: number }> {
+}): Promise<{ stats: MatchStats; core: Pick<NormalizedMatch, 'status' | 'minute' | 'homeScore' | 'awayScore' | 'htHomeScore' | 'htAwayScore'> | null; requestsUsed: number; game?: SstatsGame }> {
   const url = new URL(`${BASE_URL}/games/${encodeURIComponent(String(input.id))}`);
   const headers: Record<string, string> = { accept: 'application/json' };
   if (input.apiKey) {
@@ -423,7 +423,9 @@ export async function fetchSstatsGameDetail(input: {
     throw new AppError('SYNC_PROVIDER_DOWN', `Детали матча недоступны: ${response.status}`);
   }
   const payload = await response.json();
-  return { stats: extractSstatsMatchStats(payload), core: extractSstatsMatchCore(payload), requestsUsed: 1 };
+  const game=payload?.data?.game??payload?.data;
+  return { stats: extractSstatsMatchStats(payload), core: extractSstatsMatchCore(payload), requestsUsed: 1,
+    game:String(game?.id)===String(input.id)?game:undefined };
 }
 export async function enrichSstatsMatchesWithStats(input: {
   matches: NormalizedMatch[];

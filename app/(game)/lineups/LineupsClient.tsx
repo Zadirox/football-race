@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { removeLineupSlotAction, saveLineupSlotAction } from '@/lib/actions/lineups';
+import { useLiveImpact } from '@/lib/bonus2/use-live-impact';
+import { liveImpactLabel } from '@/lib/bonus2/live-view';
 import { CardTile } from '@/components/cards/CardTile';
 import league from './league-lineup.module.css';
 import { Notice } from '@/components/ui/Panel';
@@ -66,6 +68,7 @@ export function LineupsClient({ matches, ownedCards, reviewSave }: Props) {
   const [editing,setEditing]=useState<{matchId:string;slot:LineupSlotKind}|null>(null);
   const picker=useRef<HTMLDialogElement>(null),returnTo=useRef<HTMLButtonElement|null>(null);
   const shown=matches.find(x=>x.matchId===activeMatch)??matches[0];
+  const live=useLiveImpact(!reviewSave&&Boolean(shown),shown?.matchId);
   const [clock,setClock]=useState(0);
   useEffect(()=>{
     if(!shown||shown.locked)return;
@@ -283,6 +286,7 @@ export function LineupsClient({ matches, ownedCards, reviewSave }: Props) {
         const saving=rt?.state==='saving';
         const options=eligibleCards(shown,slot);
         const empty=card===null||card===undefined;
+        const impact=live.find(i=>i.cardId===card?.instanceId && i.state!=='scheduled');
         const note=rt?.error??(saving?'Сохраняем…':rt?.state==='saved'?'Сохранено':slotState?.bonusAwarded?`Начислено +${slotState.bonusPoints??0}`:slotState?.bonusMethod?'Бонус не начислен':card?`До +${LINEUP_POINTS[card.rarity]} очков`:options.length?`${options.length} в запасе`:'Нет подходящих карт');
         return <div className={league.position} key={slot} data-slot={slot}>
          <span className={league.positionName}>{stance.title}</span>
@@ -294,7 +298,7 @@ export function LineupsClient({ matches, ownedCards, reviewSave }: Props) {
             {locked?'Слот пуст':'Выбрать карту'}
           </span>}
          </button>
-         <span className={league.saveNote} data-state={rt?.state} aria-live="polite">{note}</span>
+         <span className={league.saveNote} data-state={rt?.state} aria-live="polite">{impact&&!saving&&!rt?.error?liveImpactLabel(impact):note}</span>
         </div>;
        })}
       </div>

@@ -2,6 +2,8 @@ import type { FootballIntelligencePayload, PlayerFormSummary, PlayerMatchFormEnt
 import type { RealScoutingReport } from '@/lib/bonus2/football-intelligence/real-scouting';
 import type { CardBonusReportView, OwnedCardView } from '@/lib/types';
 
+import { liveImpactLabel,type LiveImpactView } from '@/lib/bonus2/live-view';
+
 type Position = PlayerFormSummary['position'];
 type ArtStatus = PlayerMatchFormEntry['status'];
 export type ArtMatch = {
@@ -121,6 +123,35 @@ function formToPlayer(f: PlayerFormSummary, cards:OwnedCardView[]): ArtPlayer {
     })),
   };
 }
+export function mergeLiveForms(fixture:FootballIntelligencePayload,cards:OwnedCardView[],live:LiveImpactView[]):FootballIntelligencePayload {
+  if(!live.length)return fixture;
+  const forms=new Map(fixture.forms.map(f=>[f.playerKey,f]));
+  const grouped=Object.groupBy(live,row=>'p:'+row.playerId);
+  for(const [key,rows] of Object.entries(grouped)){
+    const card=cards.find(c=>rows?.some(r=>r.cardId===c.instanceId));
+    if(!card||!rows)continue;
+    const prev=forms.get(key);
+    const entries=new Map(prev?.lastMatches.map(m=>[m.matchKey,m]));
+    for(const row of rows){
+      const old=entries.get(row.id);
+      if(old?.status==='confirmed'||(!row.updatedAt && old))continue;
+      entries.set(row.id,{matchKey:row.id,matchLabel:row.fixture,opponent:null,playedAt:row.kickoff,status:'preliminary',
+        minutesPlayed:row.minutes,rating:row.rating,goals:row.goals,assists:row.assists,shots:row.shots,
+        position:card.roleGroup,performanceLevel:null,performanceMultiplier:null,provisional:true,note:liveImpactLabel(row)});
+    }
+    const lastMatches=[...entries.values()].sort((a,b)=>(b.playedAt??'').localeCompare(a.playedAt??'')).slice(0,5);
+    const ratings=lastMatches.flatMap(m=>m.rating===null?[]:[m.rating]);
+    const avg=ratings.length?ratings.reduce((sum,n)=>sum+n,0)/ratings.length:null;
+    forms.set(key,{...prev,playerKey:key,playerName:prev?.playerName??card.playerName,teamName:prev?.teamName??card.clubName??card.nationalTeam??null,
+      position:prev?.position??card.roleGroup,rarity:prev?.rarity??card.rarity,lastMatches,
+      instanceIds:[...new Set([...(prev?.instanceIds??[]),...rows.map(r=>r.cardId)])],averageRating:avg,
+      ratingMatchesCount:ratings.length,trend:prev?.trend??'unknown',trendLabel:prev?.trendLabel??'',
+      multipliersHistory:prev?.multipliersHistory??[],positionIndicators:prev?.positionIndicators??[],
+      dataNotice:prev?.dataNotice??'Предварительная статистика матча.',dataStatus:prev?.dataStatus??'no_confirmed_data'});
+  }
+  return {...fixture,forms:[...forms.values()]};
+}
+
 export function formPlayers(fixture:FootballIntelligencePayload, cards:OwnedCardView[], demo:boolean):ArtPlayer[] {
   return demo?demoPlayers():fixture.forms.map(f=>formToPlayer(f,cards));
 }

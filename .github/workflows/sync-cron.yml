@@ -121,3 +121,23 @@ jobs:
           echo "Bonus 2.0 observe unavailable, HTTP $code"
           cat "$body_file" || true
           exit 1
+
+  live-impact:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/frontend-finish' && vars.BONUS2_LIVE_IMPACT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency:
+      group: bonus2-live-impact
+      cancel-in-progress: false
+    steps:
+      - name: Обновить индивидуальную статистику
+        env:
+          RENDER_ORIGIN: ${{ vars.BONUS2_RENDER_ORIGIN }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        shell: bash
+        run: |
+          set -eu
+          [[ "$RENDER_ORIGIN" =~ ^https://[a-z0-9-]+[.]onrender[.]com$ ]]
+          [[ -n "$CRON_SECRET" ]]
+          curl --silent --show-error --fail --connect-timeout 20 --max-time 100 --request POST \
+            --header "Authorization: Bearer $CRON_SECRET" "$RENDER_ORIGIN/api/cron/live-impact"

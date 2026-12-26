@@ -270,3 +270,4 @@ B18 • Production 85b9979b51701c72f82355781ec4c5ce9fe120d6, защищённы�
 - 047.9 scope: with campaign disabled, secret_hunter award succeeds; curfew_battle and holiday_week awards blocked (no bypass).
 - Safe activation (owner action only): Render env WINTER_NEW_YEAR_2027_ENABLED=true; SQL: update public.new_year_campaign_config set enabled=true, updated_at=now() where campaign_id='ny2027'; Campaign not enabled by agent.
 - TOTW/achievements after owner activation: unchanged from smoke (TOTW not started, totw_reserved=0; achievements flag not enabled). No SStats calls.
+B23 • B23_LIVE_IMPACT.md. Реальные HTTP 3, 42P10 воспроизведён и исправлен, TS/build, локальный PG и Chromium 1360/390 PASS.

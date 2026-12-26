@@ -13,19 +13,22 @@ export function usable(data: any): boolean {
 }
 
 // Database clock only. Lock order is always budget, then flight.
-async function reserve(id: string, owner: string, personal: boolean, timeout: number, refresh: boolean, lane: 'sync'|'observe'|'totw' = 'sync'): Promise<Slot> {
+async function reserve(id: string, owner: string, personal: boolean, timeout: number, refresh: boolean, lane: 'sync'|'observe'|'totw'|'live'|'recovery' = 'sync'): Promise<Slot> {
   return db().begin(async sql => {
-    const [budget] = await sql`select rpm, starts, cooldown, daily_limit, observe_reserved, b16_reserved, totw_reserved, totw_limit from public.sstats_budget where singleton for update`;
+    const [budget] = await sql`select rpm, starts, cooldown, totw_reserved, totw_limit from public.sstats_budget where singleton for update`;
     if (!budget) throw new Error('SStats quota unavailable');
     const [clock] = await sql`select floor(extract(epoch from clock_timestamp())*1000)::bigint as ms`;
     const now = Number(clock!.ms);
     const [flight] = await sql`select * from public.sstats_flights where fingerprint=${id} for update`;
     if (flight && Number(flight.expires) > now && flight.owner !== owner) {
       if (flight.owner) return { wait: 200, joining: true };
-      if (!refresh || flight.status !== 200) return { status: Number(flight.status), body: flight.body };
+      if (lane==='live' || !refresh || flight.status !== 200) return { status: Number(flight.status), body: flight.body };
     }
     // B22: owner-authorized tariff limit 150 req/min (DB rpm is the source of truth, capped at 150).
-    const rpm = Math.max(1, Math.min(150, Number(budget.rpm) || 150));
+    // Оставляем ресурс поминутно. Суточная история служит для учёта.
+    const historical=lane==='totw'||lane==='recovery';
+    const ceiling=process.env.BONUS2_LIVE_IMPACT_ENABLED==='true'?(historical?120:lane==='live'?135:150):150;
+    const rpm=Math.max(1,Math.min(ceiling,Number(budget.rpm)||150));
     const starts = budget.starts.map(Number).filter((t: number) => t > now - 60000);
     const next = Math.max(Number(budget.cooldown),
       starts.length >= rpm ? starts[starts.length - rpm] + 60000 : 0,
@@ -37,11 +40,6 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
       return { wait: next - now };
     }
 
-    // Shared global provider limit with reserved observe slice.
-    const reserveForObserve = Math.max(0, Number(budget.observe_reserved ?? 0));
-    const effectiveLimit = lane === 'observe' ? Number(budget.daily_limit) : Math.max(0, Number(budget.daily_limit) - reserveForObserve);
-    // B22: do not block on stale completed-campaign reserve counters; keep counters as accounting only.
-    // B16 observe reserve counter is historical and MUST NOT block new work.
     // B21 TOTW separate cap: totw_limit <= 0 means "no separate cap" (global daily limit applies).
     if (lane === 'totw') {
       const lim = Number(budget.totw_limit ?? 0);
@@ -53,7 +51,7 @@ async function reserve(id: string, owner: string, personal: boolean, timeout: nu
       )
       update public.sstats_budget set daily_starts=array_append(recent,${now}::bigint),
         starts=array_append(array(select t from unnest(starts) t where t > ${now - 60000}), ${now}::bigint)
-      from windowed where singleton and cardinality(recent)<least(10000,${effectiveLimit}::int) returning singleton`;
+      from windowed where singleton returning singleton`;
     if (!charged.length) return { status: 429, body: null };
     // Keep factual spend counters untouched for stale campaigns; increment only when a real cap is active.
     if (lane === 'totw' && Number(budget.totw_limit ?? 0) > 0) {
@@ -73,13 +71,13 @@ function retryDelay(header: string | null, attempt: number) {
 }
 
 export async function coordinated(url: URL, headers: Record<string,string>, timeout: number,
-  retries: number, send: typeof fetch, stats?: Stats, refresh = false, lane: 'sync'|'observe'|'totw' = 'sync') {
+  retries: number, send: typeof fetch, stats?: Stats, refresh = false, lane: 'sync'|'observe'|'totw'|'live'|'recovery' = 'sync') {
   const canonical = new URL(url);
   canonical.searchParams.sort();
   canonical.hash = '';
   const id = createHash('sha256').update((headers.apikey ? 'personal:' : 'public:') + canonical.href).digest('hex');
   const owner = randomUUID();
-  const deadline = Date.now() + 90000;
+  const deadline = Date.now() + (lane==='live'?2000:90000);
   for (let attempt = 0; ; attempt++) {
     for (;;) {
       const slot = await reserve(id, owner, !!headers.apikey, timeout, refresh, lane);

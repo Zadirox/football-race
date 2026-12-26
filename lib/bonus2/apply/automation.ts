@@ -558,11 +558,13 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
     if (release) await assertRelease(tx,mode,boundary);
     await linkDirect(tx,boundary);
   });
+  const liveEnabled=process.env.BONUS2_LIVE_IMPACT_ENABLED==='true';
   // B22 (1B+2): bounded unambiguous recovery of missing SStats links (all providers, active season, in-scope).
   let linksRecovered = 0;
   let linksAttempted = 0;
+  const recover=async(recoveryClient:SstatsClient,limit:number)=>{
   try {
-    const rec = await recoverMissingSstatsLinks(sql, client, Math.min(maxExternalRequests, Math.max(0, Math.min(30, maxExternalRequests - client.stats.requests))), errors);
+    const rec = await recoverMissingSstatsLinks(sql, recoveryClient, limit, errors);
     linksRecovered = rec.recovered;
     linksAttempted = rec.attempted;
   } catch (e:any) {
@@ -571,13 +573,12 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
   if (linksRecovered > 0) {
     await sql.begin(async tx=>{ if (release) await assertRelease(tx,mode,boundary); await linkDirect(tx,boundary); });
   }
+  };
+  if(!liveEnabled)await recover(client,Math.min(30,maxExternalRequests));
   const jobs=opts?.observeOnly ? await dueProtocols(sql,{...leagueIds,FIC:1168}) : [];
   if (opts?.observeOnly) {
-    // B22: do not block on stale B16 reserve counter (completed campaign). Respect only actual global daily budget.
-    const [budget]=await sql`select b16_reserved, daily_limit,
-      (select count(*) from unnest(daily_starts) t where t>extract(epoch from clock_timestamp())*1000-86400000) recent
-      from sstats_budget where singleton`;
-    if (!budget || Number(budget.recent) >= Number(budget.daily_limit)) {
+    const [budget]=await sql`select singleton from sstats_budget where singleton`;
+    if (!budget) {
       const [progress]=await sql`select count(*)::int as total,count(protocol)::int as loaded,
         count(*) filter(where stage=3)::int as stable,count(*) filter(where next_at is not null)::int as pending,
         (select b16_reserved from sstats_budget where singleton) as reserved from bonus2_protocol_queue`;
@@ -809,5 +810,11 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
       from bonus2_protocol_queue`;
   }
   if (errors.length && stopReason==='completed') stopReason='error';
-  return { transport:client.stats.attempts,progress,errors, mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots: slots.length, processedMatches: processedMatchIds.size, httpRequests: client.stats.requests, retries: client.stats.retries, snapshotsStored, evaluationsStored, skipped, budgetStopped, budgetExhausted, stopReason, linksRecovered, linksAttempted, sstatsDiag: client.stats.diag };
+  let recoveryRequests=0;
+  if(liveEnabled && !budgetExhausted && timeLeft() && client.stats.requests<maxExternalRequests){
+    const recovery=new SstatsClient({baseUrl,usePersonalKey:!baseUrl,cacheDir:client.cacheDir,maxRetries:0,timeoutMs:4000,lane:'recovery'});
+    await recover(recovery,Math.min(2,maxExternalRequests-client.stats.requests));
+    recoveryRequests=recovery.stats.requests;
+  }
+  return { transport:client.stats.attempts,progress,errors, mode: mode as any, observeOnly: !!opts?.observeOnly, eligibleSlots: slots.length, processedMatches: processedMatchIds.size, httpRequests: client.stats.requests+recoveryRequests, retries: client.stats.retries, snapshotsStored, evaluationsStored, skipped, budgetStopped, budgetExhausted, stopReason, linksRecovered, linksAttempted, sstatsDiag: client.stats.diag };
 }

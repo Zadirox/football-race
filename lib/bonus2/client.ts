@@ -17,7 +17,7 @@ export type ClientOptions = {
   maxRetries?: number;
   timeoutMs?: number;
   fetchImpl?: FetchLike;
-  lane?: 'sync' | 'observe' | 'totw';
+  lane?: 'sync' | 'observe' | 'totw' | 'live' | 'recovery';
 };
 
 function sleep(ms: number) { return new Promise((r) => setTimeout(r, ms)); }
@@ -34,14 +34,14 @@ export class SstatsClient {
   timeoutMs: number;
   fetchImpl: FetchLike;
   private readonly usePersonalKey: boolean;
-  private readonly lane: 'sync' | 'observe' | 'totw';
+  private readonly lane: 'sync' | 'observe' | 'totw' | 'live' | 'recovery';
   private lastAt = 0;
   stats = { attempts:[] as AttemptInfo[], requests: 0, cacheHits: 0, retries: 0, rateLimited: 0, errors: 0,
     diag: { byEndpoint: {} as Record<string, number>, byResult: {} as Record<string, number>, byLane: {} as Record<string, number> } };
 
   constructor(opts: ClientOptions) {
     // Только серверное наблюдение. Прочие источники остаются на прежних адресах.
-    const useMirror = opts.lane==='observe' && opts.usePersonalKey && process.env.RENDER==='true';
+    const useMirror = (opts.lane==='observe' || opts.lane==='live') && opts.usePersonalKey && process.env.RENDER==='true';
     this.baseUrl = opts.baseUrl ?? (useMirror ? 'https://eu.api.sstats.net' : 'https://api.sstats.net');
     this.usePersonalKey = opts.usePersonalKey === true;
     this.lane = opts.lane ?? 'sync';
@@ -95,14 +95,14 @@ export class SstatsClient {
 
     const headers: Record<string, string> = { accept: 'application/json' };
     if (this.usePersonalKey) {
-      const mirror = this.lane==='observe' && process.env.RENDER==='true' &&
+      const mirror = (this.lane==='observe' || this.lane==='live') && process.env.RENDER==='true' &&
         url.origin==='https://eu.api.sstats.net' && url.pathname==='/Ls/GameLineups';
       if ((!mirror && url.origin !== 'https://api.sstats.net') || process.env.SSTATS_ENABLED !== 'true') {
         throw new Error('Запрос с персональным ключом SStats не разрешён');
       }
       const keyFromEnv = process.env.SSTATS_API_KEY?.trim();
       if (!keyFromEnv) throw new Error('Не задан SSTATS_API_KEY');
-      if (this.lane==='observe') headers['accept-encoding']='br, gzip';
+      if ((this.lane==='observe' || this.lane==='live')) headers['accept-encoding']='br, gzip';
       headers.apikey = keyFromEnv;
     }
 

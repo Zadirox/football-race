@@ -37,6 +37,8 @@ function ReportSection({title, subtitle, children}:{title:string;subtitle?:strin
   return <section className="fr74-original-reports"><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}{children}</section>;
 }
 
+import { useLiveImpact } from '@/lib/bonus2/use-live-impact';
+
 export function AnalyticsClient({
   fixture,
   realReports,
@@ -77,6 +79,7 @@ export function AnalyticsClient({
     } catch { setShortIntro(false); }
     setShowCinematic(true);
   }, []);
+  const live=useLiveImpact(!demo&&Boolean(meName)&&['form','history','scouting'].includes(tab));
   const reports = fixture.reports;
 
   const screen = tab === 'form' ? 'analytics' : tab === 'scouting' ? 'scout' : tab === 'totw' ? 'team' : tab;
@@ -90,8 +93,8 @@ export function AnalyticsClient({
         </nav>
         <span className="fr74-demo">{demo ? 'Демонстрационные данные · не связаны с игрой' : fixture.sourceLabel}</span>
         <div className="fr74-content" data-art-screen={screen}>
-      {tab === 'form' && <ArtForm fixture={fixture} catalogCards={catalogCards} demo={demo} onHistory={()=>setTab('history')}/>}
-      {tab === 'history' && <ArtHistory realReports={realReports} demo={demo}/>}
+      {tab === 'form' && <ArtForm live={live} fixture={fixture} catalogCards={catalogCards} demo={demo} onHistory={()=>setTab('history')}/>}
+      {tab === 'history' && <ArtHistory live={live} catalogCards={catalogCards} realReports={realReports} demo={demo}/>}
 
 {tab === 'reports' && (
         <div style={{ display: 'grid', gap: 16 }}>
@@ -146,7 +149,7 @@ export function AnalyticsClient({
         </div>
       )}
 
-                        {tab === 'scouting' && <ArtScouting fixture={fixture} catalogCards={catalogCards} demo={demo} realScouting={realScouting} onForm={()=>setTab('form')}/>}
+                        {tab === 'scouting' && <ArtScouting live={live} fixture={fixture} catalogCards={catalogCards} demo={demo} realScouting={realScouting} onForm={()=>setTab('form')}/>}
 
 {tab === 'totw' && <Art9TeamOfWeek demo={demo} teamOfWeek={teamOfWeek} ownedCollection={ownedCollection} />}
         </div>

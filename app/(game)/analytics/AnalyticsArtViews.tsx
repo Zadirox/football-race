@@ -7,7 +7,8 @@ import { FutCard } from '@/components/cards/FutCard';
 import type { FootballIntelligencePayload } from '@/lib/bonus2/football-intelligence/types';
 import type { RealScoutingReport } from '@/lib/bonus2/football-intelligence/real-scouting';
 import type { CardBonusReportView, OwnedCardView } from '@/lib/types';
-import { cardImage, formPlayers, ledgerItems, portrait, scoutingPlayers, type ArtMatch, type ArtPlayer } from './analytics-art-model';
+import { liveImpactLabel,type LiveImpactView } from '@/lib/bonus2/live-view';
+import { cardImage, mergeLiveForms, formPlayers, ledgerItems, portrait, scoutingPlayers, type ArtMatch, type ArtPlayer } from './analytics-art-model';
 
 const decimal = (n: number | null) => n === null ? '—' : new Intl.NumberFormat('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1}).format(n);
 const mult = (n: number | null) => n===null?'—':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n);
@@ -100,8 +101,8 @@ function MatchDetail({match,player,demo}:{match:ArtMatch|undefined;player:ArtPla
     {match.protocolId&&<Link className="fra-link fr74-protocol" href={matchHref(match.protocolId,demo?player.id:undefined)}>Открыть протокол матча ↗</Link>}
   </>;
 }
-export function ArtForm({fixture,catalogCards,demo,onHistory}:{onHistory:()=>void}&ViewProps){
-  const players=useMemo(()=>formPlayers(fixture,catalogCards,demo),[fixture,catalogCards,demo]);
+export function ArtForm({fixture,catalogCards,demo,onHistory,live=[]}:{onHistory:()=>void;live?:LiveImpactView[]}&ViewProps){
+  const players=useMemo(()=>formPlayers(mergeLiveForms(fixture,catalogCards,live),catalogCards,demo),[fixture,catalogCards,demo,live]);
   const searchParams=useSearchParams();
   const [playerId,setPlayerId]=useState(searchParams.get('player')??'');
   const [point,setPoint]=useState<number|null>(null);
@@ -121,8 +122,8 @@ export function ArtForm({fixture,catalogCards,demo,onHistory}:{onHistory:()=>voi
     <div className="fra-tail"><p><Tag>{demo?'Демонстрационные матчи · не влияют на игру':fixture.source==='real'?'Статистика сезона · начисления в личном журнале':'Кэшированная выборка формы · начисления в личном журнале'}</Tag></p><button className="fra-link" type="button" onClick={onHistory}>История начислений <Arrow/></button></div>
   </section>;
 }
-export function ArtScouting({fixture,catalogCards,demo,realScouting,onForm}:{realScouting?:RealScoutingReport|null;onForm:()=>void}&ViewProps){
-  const players=useMemo(()=>scoutingPlayers(fixture,realScouting,catalogCards,demo),[fixture,realScouting,catalogCards,demo]);
+export function ArtScouting({fixture,catalogCards,demo,realScouting,onForm,live=[]}:{live?:LiveImpactView[];realScouting?:RealScoutingReport|null;onForm:()=>void}&ViewProps){
+  const players=useMemo(()=>scoutingPlayers(mergeLiveForms(fixture,catalogCards,live),realScouting,catalogCards,demo),[fixture,realScouting,catalogCards,demo,live]);
   const [ids,setIds]=useState<[string,string]>(['','']);
   const [choice,setChoice]=useState('');
   const first=players.find(p=>p.id===ids[0])??players[0];
@@ -152,8 +153,19 @@ export function ArtScouting({fixture,catalogCards,demo,realScouting,onForm}:{rea
     {!demo&&realScouting?.disclaimer&&<div className="fra-local">{realScouting.disclaimer}</div>}
   </section>;
 }
-export function ArtHistory({realReports,demo}:{realReports:CardBonusReportView[];demo:boolean}){
-  const records=useMemo(()=>ledgerItems(realReports,demo),[realReports,demo]);
+export function ArtHistory({realReports,demo,live=[],catalogCards=[]}:{realReports:CardBonusReportView[];demo:boolean;live?:LiveImpactView[];catalogCards?:OwnedCardView[]}){
+  const records=useMemo(()=>{
+    const existing=ledgerItems(realReports,demo);
+    if(demo)return existing;
+    const pending=live.filter(r=>r.inLineup&&r.state!=='awarded'&&r.state!=='scheduled').flatMap(row=>{
+      const card=catalogCards.find(c=>c.instanceId===row.cardId);
+      if(!card||realReports.some(r=>r.items.some(i=>i.matchId===row.id&&i.cardName===card.playerName)))return [];
+      return [{id:'live:'+row.id+':'+row.cardId,playerId:'p:'+row.playerId,playerName:card.playerName,photo:card.photoUrl,
+        match:row.fixture,date:new Date(row.kickoff).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'}),
+        status:'pending' as const,multiplier:row.multiplier,points:null,reason:liveImpactLabel(row),protocolId:row.id,source:'batch' as const}];
+    });
+    return [...pending,...existing];
+  },[realReports,demo,live,catalogCards]);
   const [playerId,setPlayer]=useState('all');
   const [status,setStatus]=useState('all');
   const players=[...new Map(records.map(r=>[r.playerId,r.playerName])).entries()];
@@ -165,13 +177,13 @@ export function ArtHistory({realReports,demo}:{realReports:CardBonusReportView[]
   return <article className="fr-match fr-match--history" aria-label="История выступлений и начислений" data-mc-entry="">
     <header className="mc-heading"><div><p className="mc-kicker">Футбольный эфир / 03</p><h1>Выступления и очки</h1><p className="mc-lead">Множители и очки по каждому выступлению.</p></div><div className="mc-nav"><Link className="mc-text-button" data-go="match" href="/matches?tab=overview">Match Center <Arrow/></Link><Link className="mc-text-button" data-go="archive" href="/matches?tab=archive">Архив матчей <Arrow/></Link></div></header>
     <div className="mc-ledger-hero"><div><p className="mc-kicker">Журнал · {demo?'Демо-данные':'Подтверждённые отчёты'}</p><div className="mc-ledger-value">{confirmed.length?<>+{points} <span>очков</span></>:'—'}</div><p>{confirmed.length?'Только подтверждённые начисления':'Нет подтверждённых начислений по фильтру'}</p></div>
-      <dl><div><dt>Подтверждено</dt><dd>{confirmed.length}</dd></div><div><dt>{demo?'Ожидают проверки':'Без начисления'}</dt><dd>{demo?reviewing:noaward}</dd></div>{!demo&&reviewing>0&&<div><dt>??????? ?????????????</dt><dd>{reviewing}</dd></div>}</dl></div>
+      <dl><div><dt>Подтверждено</dt><dd>{confirmed.length}</dd></div><div><dt>{demo?'Ожидают проверки':'Без начисления'}</dt><dd>{demo?reviewing:noaward}</dd></div>{!demo&&reviewing>0&&<div><dt>Ожидают подтверждения</dt><dd>{reviewing}</dd></div>}</dl></div>
     <div className="mc-filter-row mc-ledger-filters"><label>Футболист<select aria-label="Футболист в журнале" data-history-player value={playerId} onChange={e=>setPlayer(e.target.value)}><option value="all">Все футболисты</option>{players.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
-      <label>Статус<select aria-label="Статус" data-history-status value={status} onChange={e=>setStatus(e.target.value)}><option value="all">Все статусы</option><option value="confirmed">Подтверждено</option>{demo?<option value="review">Ожидает проверки</option>:<><option value="pending">??????? ?????????????</option><option value="noaward">Без начисления</option></>}</select></label></div>
+      <label>Статус<select aria-label="Статус" data-history-status value={status} onChange={e=>setStatus(e.target.value)}><option value="all">Все статусы</option><option value="confirmed">Подтверждено</option>{demo?<option value="review">Ожидает проверки</option>:<><option value="pending">Ожидает подтверждения</option><option value="noaward">Без начисления</option></>}</select></label></div>
     <div className="mc-list-heading"><span>Выступления / {demo?'Демо-данные':'Личные отчёты'}</span><span>Найдено: {items.length}</span></div>
     {items.length?<ul className="mc-ledger-list">{items.map(r=><li key={r.id}><details><summary>
       <span className="mc-ledger-name">{r.photo&&<img src={r.photo} alt="" loading="lazy"/>}<span><b>{r.playerName}</b><small>{r.match} / {r.date}</small></span></span>
-      <span className={`mc-badge mc-badge--${r.status==='confirmed'?'confirmed':'review'}`}><span/>{r.status==='confirmed'?'Подтверждён':r.status==='review'?'Ожидает подтверждения':'Без начисления'}</span>
+      <span className={`mc-badge mc-badge--${r.status==='confirmed'?'confirmed':'review'}`}><span/>{r.status==='confirmed'?'Подтверждён':r.status==='review'||r.status==='pending'?'Ожидает подтверждения':'Без начисления'}</span>
       <strong className="mc-ledger-mult">{r.multiplier===null?'—':`×${mult(r.multiplier)}`}</strong>
       {r.points===null?<strong className="mc-credit mc-credit--muted">—</strong>:<strong className="mc-credit">+{r.points}<span> очков</span></strong>}
       <span className="mc-expand" aria-hidden="true">+</span>

@@ -40,7 +40,8 @@ async function collectLane(opts: {
   const minWeek = campaign === 'restore' ? '2000-01-01' : new Date(Date.now() - 21 * 24 * 3600 * 1000).toISOString().slice(0, 10);
   const missing = attemptsEnabled
     ? await sql<Array<{ match_id: string; flash_id: string }>>`
-      select distinct m.id::text as match_id, l.game->>'flashId' as flash_id
+      select distinct m.id::text as match_id, l.game->>'flashId' as flash_id,
+        w.week_start,m.kickoff_utc
       from bonus2_week_review w
       join matchdays md on md.season_id = w.season_id
       join matchday_matches mm on mm.matchday_id = md.id and mm.in_scope
@@ -56,10 +57,11 @@ async function collectLane(opts: {
           where s.provider_match_id = l.game->>'flashId' and s.is_latest and s.validation_status = 'valid'
         )
         and (a.next_attempt_at is null or a.next_attempt_at <= now())
-      order by ${campaign === 'restore' ? sql`w.week_start asc` : sql`w.week_start desc`}, m.kickoff_utc ${campaign === 'restore' ? sql`asc` : sql`desc`}, m.id
+      order by ${campaign === 'restore' ? sql`w.week_start asc` : sql`w.week_start desc`}, m.kickoff_utc ${campaign === 'restore' ? sql`asc` : sql`desc`}, match_id
       limit ${maxMatches}`
     : await sql<Array<{ match_id: string; flash_id: string }>>`
-      select distinct m.id::text as match_id, l.game->>'flashId' as flash_id
+      select distinct m.id::text as match_id, l.game->>'flashId' as flash_id,
+        w.week_start,m.kickoff_utc
       from bonus2_week_review w
       join matchdays md on md.season_id = w.season_id
       join matchday_matches mm on mm.matchday_id = md.id and mm.in_scope
@@ -73,7 +75,7 @@ async function collectLane(opts: {
           select 1 from player_match_stat_snapshots s
           where s.provider_match_id = l.game->>'flashId' and s.is_latest and s.validation_status = 'valid'
         )
-      order by ${campaign === 'restore' ? sql`w.week_start asc` : sql`w.week_start desc`}, m.kickoff_utc ${campaign === 'restore' ? sql`asc` : sql`desc`}, m.id
+      order by ${campaign === 'restore' ? sql`w.week_start asc` : sql`w.week_start desc`}, m.kickoff_utc ${campaign === 'restore' ? sql`asc` : sql`desc`}, match_id
       limit ${maxMatches}`;
 
   const results: CollectResult[] = [];
@@ -179,7 +181,7 @@ export async function collectMissingTeamOfWeekSnapshots(opts?: { maxMatches?: nu
     const remainingReq = Math.max(0, maxExternalRequests - requestsUsed);
     const remainingMatches = Math.max(0, maxMatches - results.length);
     if (remainingReq <= 0 || remainingMatches <= 0) { stopReason = 'max_external_requests'; break; }
-    const client = new SstatsClient({ cacheDir: join(tmpdir(), 'fr-b22-totw-' + pass.campaign), usePersonalKey: true, lane: pass.lane, maxRetries: 2, timeoutMs: 20000 });
+    const client = new SstatsClient({ cacheDir: join(tmpdir(), 'fr-b22-totw-' + pass.campaign), usePersonalKey: true, lane: process.env.BONUS2_LIVE_IMPACT_ENABLED==='true' && pass.lane==='sync'?'recovery':pass.lane, maxRetries: 2, timeoutMs: 20000 });
     const r = await collectLane({ sql, client, maxMatches: remainingMatches, maxExternalRequests: remainingReq, campaign: pass.campaign, attemptsEnabled });
     requestsUsed += client.stats.requests;
     totalOk += r.ok; totalSkipped += r.skipped; totalErrors += r.errors;

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'all | sync | observe'
+        description: 'all | sync | observe | live-impact'
         required: false
         default: 'all'
         type: choice
@@ -123,7 +123,7 @@ jobs:
           exit 1
 
   live-impact:
-    if: (github.event_name == 'schedule' || inputs.mode == 'live-impact') && github.ref == 'refs/heads/frontend-finish' && vars.BONUS2_LIVE_IMPACT_ENABLED == 'true'
+    if: (github.event_name == 'schedule' || inputs.mode == 'live-impact' || inputs.mode == 'all') && github.ref == 'refs/heads/frontend-finish' && vars.BONUS2_LIVE_IMPACT_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     concurrency:

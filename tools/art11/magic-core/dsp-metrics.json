@@ -1,0 +1,130 @@
+[
+  {
+    "file": "phase-1.ogg",
+    "duration": 24.0,
+    "bytes": 286970,
+    "peakDb": -6.02,
+    "rmsDb": -19.79,
+    "loop": true
+  },
+  {
+    "file": "phase-2.ogg",
+    "duration": 20.0,
+    "bytes": 247941,
+    "peakDb": -6.02,
+    "rmsDb": -19.84,
+    "loop": true
+  },
+  {
+    "file": "phase-3.ogg",
+    "duration": 16.0,
+    "bytes": 197358,
+    "peakDb": -6.02,
+    "rmsDb": -20.01,
+    "loop": true
+  },
+  {
+    "file": "ring-bed.ogg",
+    "duration": 6.0,
+    "bytes": 83198,
+    "peakDb": -10.46,
+    "rmsDb": -18.67,
+    "loop": true
+  },
+  {
+    "file": "heartbeat.ogg",
+    "duration": 1.28,
+    "bytes": 6034,
+    "peakDb": -7.54,
+    "rmsDb": -20.76,
+    "loop": true
+  },
+  {
+    "file": "hit.ogg",
+    "duration": 0.85,
+    "bytes": 14646,
+    "peakDb": -7.13,
+    "rmsDb": -22.81,
+    "loop": false
+  },
+  {
+    "file": "perfect.ogg",
+    "duration": 1.32,
+    "bytes": 20760,
+    "peakDb": -7.13,
+    "rmsDb": -22.27,
+    "loop": false
+  },
+  {
+    "file": "error.ogg",
+    "duration": 1.02,
+    "bytes": 16004,
+    "peakDb": -7.13,
+    "rmsDb": -21.13,
+    "loop": false
+  },
+  {
+    "file": "parry.ogg",
+    "duration": 1.5,
+    "bytes": 23633,
+    "peakDb": -7.13,
+    "rmsDb": -21.22,
+    "loop": false
+  },
+  {
+    "file": "overdrive.ogg",
+    "duration": 2.2,
+    "bytes": 28611,
+    "peakDb": -7.13,
+    "rmsDb": -20.65,
+    "loop": false
+  },
+  {
+    "file": "pulse.ogg",
+    "duration": 0.8,
+    "bytes": 13295,
+    "peakDb": -7.13,
+    "rmsDb": -20.44,
+    "loop": false
+  },
+  {
+    "file": "glitch.ogg",
+    "duration": 0.7,
+    "bytes": 15202,
+    "peakDb": -7.13,
+    "rmsDb": -25.43,
+    "loop": false
+  },
+  {
+    "file": "transition.ogg",
+    "duration": 1.85,
+    "bytes": 27242,
+    "peakDb": -7.13,
+    "rmsDb": -21.11,
+    "loop": false
+  },
+  {
+    "file": "win.ogg",
+    "duration": 3.5,
+    "bytes": 50103,
+    "peakDb": -5.51,
+    "rmsDb": -17.5,
+    "loop": false
+  },
+  {
+    "file": "lose.ogg",
+    "duration": 2.8,
+    "bytes": 28919,
+    "peakDb": -5.51,
+    "rmsDb": -16.96,
+    "loop": false
+  },
+  {
+    "file": "perfect-win.ogg",
+    "duration": 4.5,
+    "bytes": 63781,
+    "peakDb": -5.51,
+    "rmsDb": -17.43,
+    "loop": false
+  }
+]

@@ -25,7 +25,7 @@ const defs = normalizeEggs(source);
 export type MasterOpeningId = 'grinch' | 'snowman' | 'magic' | 'chimneySanta';
 export type MasterCityCue = 'plaza' | 'stadium' | 'fire';
 const revealAt = { magic: 2.45, chimneySanta: 4.12 } as const;
-const titles: Record<MasterOpeningId, string> = { grinch: 'Украденное Рождество', snowman: 'Снежная дуэль', magic: 'Сердце города', chimneySanta: 'Спасательная операция' };
+const titles: Record<MasterOpeningId, string> = { grinch: 'Украденное Рождество', snowman: 'Снежная дуэль', magic: 'Магическое ядро', chimneySanta: 'Спасательная операция' };
 
 export type MasterOpeningAudioProps = {
   muted?: boolean;

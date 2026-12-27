@@ -1,0 +1,579 @@
+{
+  "base": "f23858131575b8db4391c6b33ad274907801e103",
+  "files": [
+    {
+      "path": "components/winter-eggs/WinterEggsLayer.tsx",
+      "status": "modified",
+      "beforeSha256": "9d81b73b3251e36aec5d415fb523c5a0cdcdf06a33162e3001a5f338e87bcfb8",
+      "afterSha256": "645a89731014a3e2ecb19f8f9d4d6a7da1b7ce0e8a8bb4b7cd9c5d7e0f3a7625",
+      "sizeBytes": 13418
+    },
+    {
+      "path": "components/winter-eggs/trial-adapters/MagicChanceMeter.tsx",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "405533d9f3573bfdb041e8ab2b63cc707437d901371e3c115977f198f7c56fd3",
+      "sizeBytes": 4718
+    },
+    {
+      "path": "components/winter-eggs/trial-adapters/MagicCoreArena.tsx",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "7b45c4cb8ddb1a26a81cad68561823d5e1f2acc4596cc1d577e0dd14d51398c2",
+      "sizeBytes": 20251
+    },
+    {
+      "path": "components/winter-eggs/trial-adapters/MagicCoreHotspot.tsx",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "23578f64f8d5dab229a1205b706c5c79722df1539774896f2b223457dbd3a0a5",
+      "sizeBytes": 30595
+    },
+    {
+      "path": "components/winter-eggs/trial-adapters/MagicCoreThree.tsx",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "305ae2b80e49162460ac8cf087da9f043b8fea73d0cbabea6428e7fd1ee3a2a8",
+      "sizeBytes": 15314
+    },
+    {
+      "path": "components/winter-eggs/trial-adapters/magic-core-audio.ts",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "09b61db13b14477df3a4755fc89fe1129151c2b218d4011c50c8d694fe922302",
+      "sizeBytes": 16362
+    },
+    {
+      "path": "components/winter-eggs/trial-adapters/magic-core-hotspot.module.css",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "1b9a13d4ac406bd03832f27a423eee2c7620d2ddbe8aad18ce528b0fb3434ac9",
+      "sizeBytes": 11651
+    },
+    {
+      "path": "components/winter-eggs/trial-adapters/magic-core.module.css",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "2d80ee003fe9b2614873c6a00b67338e35ad2302dbf636a7309fe5f1c07fc0b8",
+      "sizeBytes": 19138
+    },
+    {
+      "path": "components/winter-scenes/MasterOpeningReveal.tsx",
+      "status": "modified",
+      "beforeSha256": "9b8104932f85540128ad085b45bec6e14c283d8596bbfc822af1134f5b647dd7",
+      "afterSha256": "cd3405769a6c9063913526fba7d899ca7832c493a566e4c5faad7f77c20dfa18",
+      "sizeBytes": 8429
+    },
+    {
+      "path": "lib/actions/winter-trials.ts",
+      "status": "modified",
+      "beforeSha256": "5a69b2e42f959a30ebec045922bd8af80b7bb66429ddd5b0fff760e1b25de425",
+      "afterSha256": "9485b5c3c15ffa6484b6ce50095d7f03c189f40e188c0ee1e8b5731e61c1d368",
+      "sizeBytes": 17692
+    },
+    {
+      "path": "lib/repo/trials/attempt.ts",
+      "status": "modified",
+      "beforeSha256": "ae2e601877f660b4dec68b95d0e73b70e5165dce6303a6b9f66c7fd2db608eea",
+      "afterSha256": "6c576b1eeb0b739ab963a71d353e1ab316470ad6abb02baa602b582a8bd1e700",
+      "sizeBytes": 17721
+    },
+    {
+      "path": "lib/repo/trials/cooldown.ts",
+      "status": "modified",
+      "beforeSha256": "1dc689a0df4a330f89055c72365235f80df1322112c508f7b6ad86d5973747c5",
+      "afterSha256": "1b3f9aa3064bd9a1faf887e9ebed52860a3e0f8ae63fd1e8387ea8f57e386cec",
+      "sizeBytes": 3119
+    },
+    {
+      "path": "lib/repo/trials/magic-attempt.ts",
+      "status": "modified",
+      "beforeSha256": "ccaa43eed138ad7ad7dc6d780877245b4d2276d0269527f8bdb10cac5c16088e",
+      "afterSha256": "ec4264d3eec3d3d43d1705f9470eee9945dfa00ec7d0189e36d31bc0a0843744",
+      "sizeBytes": 2770
+    },
+    {
+      "path": "lib/repo/trials/magic-core-chances.ts",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "5fbd080bfe95327534de8cf2776a5a84600d96af7eb353075cc31d713a6e8864",
+      "sizeBytes": 7483
+    },
+    {
+      "path": "lib/repo/trials/magic-core.ts",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "7bdf57ae935017cc96c1f769209bb26b3a9cc1b7f750d50bc026e87bedf95be0",
+      "sizeBytes": 11042
+    },
+    {
+      "path": "public/audio/magic-core/error.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "a8d7fe5487f439fca256e1a80ee2fe1f0ccd9858b222ff7179b7ece35d742184",
+      "sizeBytes": 13056
+    },
+    {
+      "path": "public/audio/magic-core/error.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "9daf9aa54b7815cc3a7947c1f0c098a55e13aef54fc678cf58d285a2bcb0c27d",
+      "sizeBytes": 16004
+    },
+    {
+      "path": "public/audio/magic-core/glitch.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "e451bf54e3228da3ca99c4a96d5742c50edd4b0d9c08fccf1fe4dcfdef942038",
+      "sizeBytes": 9260
+    },
+    {
+      "path": "public/audio/magic-core/glitch.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "ffa7c70e0317e9694fd22f692543046e9975ecd2987cea3b37fd0a77224fe700",
+      "sizeBytes": 15202
+    },
+    {
+      "path": "public/audio/magic-core/heartbeat.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "e02cf4222b1dce245eae8597fef7c6e12f8471bd2ad22aa0a97f9308ee1474ec",
+      "sizeBytes": 8071
+    },
+    {
+      "path": "public/audio/magic-core/heartbeat.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "e8a4474b8e7b8f6d19db2ddbc55aedba99dc07ef8e0b283b8e61ba39a2ad85fd",
+      "sizeBytes": 6034
+    },
+    {
+      "path": "public/audio/magic-core/hit.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "f1c16c8e94060ecb337df2d0147a847acaeaaf6cc58925253a9d1e0eb5250975",
+      "sizeBytes": 11239
+    },
+    {
+      "path": "public/audio/magic-core/hit.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "468ba0c500c40fc0aa98ab9726f4c0921be8e3325ba600d13552f109d624370f",
+      "sizeBytes": 14646
+    },
+    {
+      "path": "public/audio/magic-core/lose.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "6e0f2eb53d099c7be10cc25b7f13ca8e341652cb850a1921e8221ee666571e6a",
+      "sizeBytes": 36339
+    },
+    {
+      "path": "public/audio/magic-core/lose.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "fa8bb7cedc3bf58e3bf6d75a72ce2d50024a162ded50d950227e840cd8c4e9f1",
+      "sizeBytes": 28919
+    },
+    {
+      "path": "public/audio/magic-core/overdrive.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "612c7c104bc6d861f950f549d0e3799139dbcd16526eb639b8165e3d9aff3f6a",
+      "sizeBytes": 27914
+    },
+    {
+      "path": "public/audio/magic-core/overdrive.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "7c65650f65ca28ee5b70899f93e918a897174ba2d66b92a773b35b9ee6e654f0",
+      "sizeBytes": 28611
+    },
+    {
+      "path": "public/audio/magic-core/parry.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "a85703f18b7a74fc39d663ad4ee6231bc65d51d336415dd111271bcd3760d385",
+      "sizeBytes": 19189
+    },
+    {
+      "path": "public/audio/magic-core/parry.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "d491a8a46e204f27537a22c50f042b0e68b4ce526ac71e68dcb1bcba076fb8aa",
+      "sizeBytes": 23633
+    },
+    {
+      "path": "public/audio/magic-core/perfect-win.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "5bcdfdf8c9e55db3dec13a6fc87d3a78e679858402792031d5f711b853bc41bb",
+      "sizeBytes": 57251
+    },
+    {
+      "path": "public/audio/magic-core/perfect-win.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "329aa42f0874086cf59458b32717c963336d9cccbbe4d4a8d3b4d14897bdcac7",
+      "sizeBytes": 63781
+    },
+    {
+      "path": "public/audio/magic-core/perfect.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "534fdfee7d46ca76fd3024206afb5ea91421dd8953a51419ca933acca4d40807",
+      "sizeBytes": 16903
+    },
+    {
+      "path": "public/audio/magic-core/perfect.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "5cc0a2f7bf12d12e6b0f9bd338cecdd633fbca2135a66b6ccd825b881859e1cf",
+      "sizeBytes": 20760
+    },
+    {
+      "path": "public/audio/magic-core/phase-1.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "d80d2a15298eef552d08872ee6a52ac7d4c8c16677d94d7f591efb55687fc58e",
+      "sizeBytes": 294700
+    },
+    {
+      "path": "public/audio/magic-core/phase-1.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "5ff04569bd63df045e2ced6be5f32b392ff26e1d58e0df329d1d93202dd3f18c",
+      "sizeBytes": 286970
+    },
+    {
+      "path": "public/audio/magic-core/phase-2.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "363853dfe7173684cb5d750a899aabd32b28ae8a1f3dd70313c49aedf64eed2e",
+      "sizeBytes": 246124
+    },
+    {
+      "path": "public/audio/magic-core/phase-2.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "30817788151064f979da61daf3f7bfa13d7c6aeb9f01da906e97cef53b06d748",
+      "sizeBytes": 247941
+    },
+    {
+      "path": "public/audio/magic-core/phase-3.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "32067818ce948ee46d5f3a240ff97d1d0d3b89aee0d5ee27f61f9a6892262f82",
+      "sizeBytes": 196695
+    },
+    {
+      "path": "public/audio/magic-core/phase-3.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "c9b6ca12f04ba45ae1ef84762c48eb03b7c6cdfea6029ac03d8b636046f77f7b",
+      "sizeBytes": 197358
+    },
+    {
+      "path": "public/audio/magic-core/pulse.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "5b0810c5929bf3de471da2e9c82d4f6c39a14b0b440bbc2b3bae7437228b0ed3",
+      "sizeBytes": 10992
+    },
+    {
+      "path": "public/audio/magic-core/pulse.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "1b50ad37a9e3b019bc0c59cd291e7668167903fd7ba0f1b6373e62f3f43160f4",
+      "sizeBytes": 13295
+    },
+    {
+      "path": "public/audio/magic-core/ring-bed.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "8cce90ff3e8dca3560e1d75e942414722fb935061cd3574b6ec5f4ed9f1d840a",
+      "sizeBytes": 73866
+    },
+    {
+      "path": "public/audio/magic-core/ring-bed.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "e18e8f785275bdce3cc1b90890e5f9b45c6fcba9faefedea4d37e1be908df9bf",
+      "sizeBytes": 83198
+    },
+    {
+      "path": "public/audio/magic-core/transition.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "a9d26ab023b45f4b4bf9d760b53d590b3fb24db1b0b2ae001e6cc074ed5aa00d",
+      "sizeBytes": 23232
+    },
+    {
+      "path": "public/audio/magic-core/transition.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "2e36cead3e6dc50318dcc4ac6cb5154965b161440e3094a33e63172ab6034fa5",
+      "sizeBytes": 27242
+    },
+    {
+      "path": "public/audio/magic-core/voice-1.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "1ef2587e5729d919273e888837a239824c8bb8c22d8641cea8c9b585161777b4",
+      "sizeBytes": 25644
+    },
+    {
+      "path": "public/audio/magic-core/voice-1.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "06561f45eb63f0f806fc3e6e853e2682747488a079e4c9c77d4b4ba8a38484fd",
+      "sizeBytes": 27025
+    },
+    {
+      "path": "public/audio/magic-core/voice-2.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "eda833ed91d98957f648e927490b0ae12a6e88464f274b1d7dbd160ace9c600d",
+      "sizeBytes": 30042
+    },
+    {
+      "path": "public/audio/magic-core/voice-2.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "bf3b6e1012aeccf7e40df72136735adbc7b893863f0b491179be8c4f15f00f5c",
+      "sizeBytes": 33465
+    },
+    {
+      "path": "public/audio/magic-core/voice-3.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "f6ccd0dc0dcb94b36c68c4791e1c923ff321bd4e968458aaee888fa994a8c029",
+      "sizeBytes": 24838
+    },
+    {
+      "path": "public/audio/magic-core/voice-3.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "986a6f4e868abd2c8123d9a54fa3c25bbba4c81ac3bd1fff3f7eccd47bc9c85c",
+      "sizeBytes": 27098
+    },
+    {
+      "path": "public/audio/magic-core/voice-4.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "07b8f1f8c4db0f3b46e3e4ea83da2dffca7628678a4c3c14a944712f0aceca6b",
+      "sizeBytes": 29344
+    },
+    {
+      "path": "public/audio/magic-core/voice-4.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "e70af9a4d0cd9682bf4118bf0d5099fbbda1a7ac1b0f43319acc2c88ae93d298",
+      "sizeBytes": 33284
+    },
+    {
+      "path": "public/audio/magic-core/voice-cooldown-lose.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "0be2487bd4f6553fa454804c6cb34a94397d76752bf6adce0ce93d6091ec93cc",
+      "sizeBytes": 40327
+    },
+    {
+      "path": "public/audio/magic-core/voice-cooldown-lose.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "7118aa1ef3da8d1ee97d4ebd7625631fa45d5959de018b1a1bf4989f60b7f650",
+      "sizeBytes": 43424
+    },
+    {
+      "path": "public/audio/magic-core/voice-lose.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "8e39e29b23df6babf305e36d31dac6f805123fc1bf5a9f6756b6ac27385dc8c0",
+      "sizeBytes": 28633
+    },
+    {
+      "path": "public/audio/magic-core/voice-lose.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "6791e971e94962a3cb8c0741994ff435a3801a2d0d876a52f7d20198ab96d05e",
+      "sizeBytes": 31326
+    },
+    {
+      "path": "public/audio/magic-core/voice-perfect.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "966aa6893708b02680b95ff490f52a1fd5cfc255d38b3e59115b9af43dfb1bab",
+      "sizeBytes": 31544
+    },
+    {
+      "path": "public/audio/magic-core/voice-perfect.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "6ca933551f11e41b5126d5c9afe2932c298a9540c1919b26889868d898cc6e23",
+      "sizeBytes": 34828
+    },
+    {
+      "path": "public/audio/magic-core/voice-win.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "d7313fee3a050bcf443df52439436d8a8496d45d59f9b22272f307b4d97244de",
+      "sizeBytes": 27310
+    },
+    {
+      "path": "public/audio/magic-core/voice-win.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "cf3ea95271a8cf51497d30b551d08fc2b9ab01ac0a20dcd5dba3110367690939",
+      "sizeBytes": 28951
+    },
+    {
+      "path": "public/audio/magic-core/win.m4a",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "00ff32ceaeb9448baa36df23368f671817b661e262ee8b83aef9d485eea4bc98",
+      "sizeBytes": 44885
+    },
+    {
+      "path": "public/audio/magic-core/win.ogg",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "d0ac9e137021e4dfb8eb8643ec058f34371fe329b8ca24686c55a3729f0049c9",
+      "sizeBytes": 50103
+    },
+    {
+      "path": "supabase/migrations/20270101_art11_magic_core.sql",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "3de02cc9db4431f148565dbceaaed1c283d64b874e9ab472f781afeedf089217",
+      "sizeBytes": 856
+    },
+    {
+      "path": "supabase/migrations/20270102_art11_1_magic_triple_chance.sql",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "137b59ca9f9247ad6617f2661366648011a72ee41f01590c1b8536ca60e1ce0b",
+      "sizeBytes": 1015
+    },
+    {
+      "path": "tests/integration/magic-attempt.postgres.test.ts",
+      "status": "modified",
+      "beforeSha256": "65a8edecca0c7547740db3302fc520039a64d395e2c8083e0113eabdd89ae73e",
+      "afterSha256": "7da2ae8885ea8889934c22fa555c0966b8cec40f7ead208a40c6e4fd6fcd42be",
+      "sizeBytes": 27281
+    },
+    {
+      "path": "tests/integration/winter-trial-loss-matrix.postgres.test.ts",
+      "status": "modified",
+      "beforeSha256": "8f6f2578b0366ee754baccea3f1a3b7dd87007d0c1aba5b598922bdc215ce76d",
+      "afterSha256": "4359be17cdd9ab14f4ae4b871dccf9de00b007c20c7b348fa1f27fb346ce7f81",
+      "sizeBytes": 5900
+    },
+    {
+      "path": "tests/unit/magic-core-audio.test.ts",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "95b9a90353d69c046a28806ce0fd5e937f9fdf848de9042ce479c61747e098eb",
+      "sizeBytes": 9983
+    },
+    {
+      "path": "tests/unit/winter-magic-core-chances.test.ts",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "b44fd55b8e05d96c0048dba60b463c82ba935859467d503c3dbb4d375aee179e",
+      "sizeBytes": 2358
+    },
+    {
+      "path": "tests/unit/winter-magic-core.test.ts",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "5f319746adf5d26b69cdb79522026b0da5eb018023031f6e296bafa5ec1b81af",
+      "sizeBytes": 10633
+    },
+    {
+      "path": "tools/art11/magic-core/AUDIO_README.md",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "23402ec4d6c42b1ea563386434ac7b49f40afe83d3b415bdc2b49843b0204bc5",
+      "sizeBytes": 15472
+    },
+    {
+      "path": "tools/art11/magic-core/browser-audio-111-evidence.json",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "3f7e401363d8ce92a19abd57c3e868bdf3e209c01589dd55d7837fdd869260ca",
+      "sizeBytes": 2075
+    },
+    {
+      "path": "tools/art11/magic-core/browser-audio-111-qa.py",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "334be396ee60a27a56621f9d7186a7bbe30b690d2a4d16da43fbc559e86cc967",
+      "sizeBytes": 4169
+    },
+    {
+      "path": "tools/art11/magic-core/browser-audio-entry.ts",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "3410164e24913186aa97465b974444bd1f8890208e7cbf2d24a8c2bdbc2372fb",
+      "sizeBytes": 1928
+    },
+    {
+      "path": "tools/art11/magic-core/browser-audio-evidence.json",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "26057afe5a756652abeefce71ff012d53bae873c77c211e86f77f2d32a35956b",
+      "sizeBytes": 3883
+    },
+    {
+      "path": "tools/art11/magic-core/browser-audio-qa.py",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "ae426a1aec3e37ef3642b89b65503a0dc7e7a0e15da3b56d080b5ca275a4ff41",
+      "sizeBytes": 5967
+    },
+    {
+      "path": "tools/art11/magic-core/decoded-metrics.json",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "c6cd387fe153d9598303c44797e11ac53c95a68295a9ba1dd75db5d7b14e8b6c",
+      "sizeBytes": 14603
+    },
+    {
+      "path": "tools/art11/magic-core/dsp-metrics.json",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "450a7a03db630ddab88d5ca2244f111ec71c13af1f78c502e6a871f1a349ba73",
+      "sizeBytes": 2194
+    },
+    {
+      "path": "tools/art11/magic-core/encode_compat.sh",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "f2321002d32bd4c8b440930066c7f036c7acc720accdb7b0e3389430a4b00d18",
+      "sizeBytes": 315
+    },
+    {
+      "path": "tools/art11/magic-core/generate_audio.py",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "6bd47b12dae39dbf065f904ac55e415495f29183f822c01c86221d6c7d25e882",
+      "sizeBytes": 10995
+    },
+    {
+      "path": "tools/art11/magic-core/generate_voice.py",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "b600ee37723ef80aeb362a92344f4338dd2804e50150eed3f9cfccf011d5fa25",
+      "sizeBytes": 2583
+    },
+    {
+      "path": "tools/art11/magic-core/measure_audio.py",
+      "status": "added",
+      "beforeSha256": null,
+      "afterSha256": "d45692352776f33ac3ed0a618324359ee02ad7c9a6a5624edc9b9574adc27a08",
+      "sizeBytes": 1797
+    }
+  ]
+}

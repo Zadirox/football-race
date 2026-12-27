@@ -377,3 +377,4 @@ pm run build — PASS (Next 15.5.9). Лог: E:\topprojects\football\tmp\hotfix-
   - `HOTFIX 047.8: 8/8 where win row already inserted by 047.6 atomic CTE still awards santa chest (idempotent recovery)` PASS (includes no-duplicate check after already received gift)
 - Log: `E:\topprojects\football\tmp\hotfix-0478-pg-vitest4.txt`
 - Production DB not used.
+ART-11.1 • Манифест и результаты PostgreSQL, Chromium, TS/build в docs/art-11.1/RELEASE.md. Нативный прогон локальный, без production.

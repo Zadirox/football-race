@@ -2,7 +2,8 @@ import type { Sql, TransactionSql } from 'postgres';
 import { WINTER_TRIAL_COOLDOWN_MS, WINTER_TRIAL_VERSION } from '@/lib/game/winter-trials';
 import { advanceGrinchState } from './grinch';
 import { advanceSnowmanState } from './snowman';
-import { advanceMagicState } from './magic';
+import { advanceMagicCoreState } from './magic-core';
+import { projectMagicCoreCooldown } from './magic-core-chances';
 import { advanceChimneyState } from './chimney-santa';
 import { advanceGiftState } from './gift';
 import { advancePassengerState } from './passenger';
@@ -22,7 +23,7 @@ function project<State extends { result: { won: boolean; at: number } | null }>(
 const engines = {
   grinch: project(advanceGrinchState),
   snowman: project(advanceSnowmanState),
-  magic: project(advanceMagicState),
+  magic: project(advanceMagicCoreState),
   chimneySanta: project(advanceChimneyState),
   gift: project((state: any, elapsed: number) => advanceGiftState(state, elapsed)),
   fan: project((state: any, elapsed: number) => advanceFootballState('fan', state, elapsed)),
@@ -34,6 +35,7 @@ export type LiveTrialId = keyof typeof engines;
 // A closed tab may leave an active attempt past a phase deadline. Advance only
 // the query's private copy. Only begin/play can persist results or grant wins.
 export async function readTrialCooldown(sql: Sql | TransactionSql, player: string, id: LiveTrialId) {
+  if (id === 'magic') return projectMagicCoreCooldown(sql, player);
   const [row] = await sql<{
     server_time: Date; finished_at: Date | null; play_at: Date; rules_version: string;
     game_state: unknown;

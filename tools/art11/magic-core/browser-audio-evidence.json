@@ -1,0 +1,249 @@
+{
+  "browser": "158.0.8127.0",
+  "results": {
+    "phase1": {
+      "music": 0.021756306290626526,
+      "sfx": 0.015018586069345474,
+      "voice": 0.3368266224861145
+    },
+    "hit": {
+      "music": 0.015817182138562202,
+      "sfx": 0.09117373079061508,
+      "voice": 0.26790934801101685
+    },
+    "music-muted": {
+      "music": 0,
+      "sfx": 0.021854490041732788,
+      "voice": 0.0005767634720541537
+    },
+    "phase2": {
+      "music": 0.023013869300484657,
+      "sfx": 0.08846758306026459,
+      "voice": 0.27847716212272644
+    },
+    "voice-volume-zero": {
+      "music": 0.014220427721738815,
+      "sfx": 0.014283059164881706,
+      "voice": 2.979477540066e-05
+    },
+    "phase3": {
+      "music": 0.026676010340452194,
+      "sfx": 0.08448171615600586,
+      "voice": 0.2638378143310547
+    },
+    "sfx-volume-zero": {
+      "music": 0.017170500010252,
+      "sfx": 1.1225677098991582e-06,
+      "voice": 0.23484854400157928
+    },
+    "heartbeat": {
+      "music": 0,
+      "sfx": 0.12106510251760483,
+      "voice": 0.26160717010498047
+    },
+    "pack-reward-held": {
+      "music": 0,
+      "sfx": 0,
+      "voice": 0
+    },
+    "reward-only-held": {
+      "music": 0,
+      "sfx": 0,
+      "voice": 0
+    },
+    "hidden": {
+      "music": 0,
+      "sfx": 0,
+      "voice": 0
+    },
+    "resumed": {
+      "music": 0,
+      "sfx": 0.1287061721086502,
+      "voice": 0
+    },
+    "perfect-win": {
+      "music": 0,
+      "sfx": 0.1920945644378662,
+      "voice": 0.29063424468040466
+    },
+    "disposed": {
+      "music": 0,
+      "sfx": 0,
+      "voice": 0
+    },
+    "loss": {
+      "music": 0,
+      "sfx": 0.15353935956954956,
+      "voice": 0.29741379618644714
+    },
+    "ordinary-win": {
+      "music": 0,
+      "sfx": 0.17659825086593628,
+      "voice": 0.270833283662796
+    },
+    "repeat-disposed": {
+      "music": 0,
+      "sfx": 0,
+      "voice": 0
+    }
+  },
+  "requests_before_start": 0,
+  "requests": [
+    [
+      "phase-1.ogg",
+      200
+    ],
+    [
+      "voice-1.ogg",
+      200
+    ],
+    [
+      "ring-bed.ogg",
+      200
+    ],
+    [
+      "hit.ogg",
+      200
+    ],
+    [
+      "perfect.ogg",
+      200
+    ],
+    [
+      "error.ogg",
+      200
+    ],
+    [
+      "transition.ogg",
+      200
+    ],
+    [
+      "lose.ogg",
+      200
+    ],
+    [
+      "voice-lose.ogg",
+      200
+    ],
+    [
+      "parry.ogg",
+      200
+    ],
+    [
+      "overdrive.ogg",
+      200
+    ],
+    [
+      "pulse.ogg",
+      200
+    ],
+    [
+      "glitch.ogg",
+      200
+    ],
+    [
+      "voice-2.ogg",
+      200
+    ],
+    [
+      "phase-2.ogg",
+      200
+    ],
+    [
+      "phase-3.ogg",
+      200
+    ],
+    [
+      "voice-3.ogg",
+      200
+    ],
+    [
+      "voice-4.ogg",
+      200
+    ],
+    [
+      "heartbeat.ogg",
+      200
+    ],
+    [
+      "win.ogg",
+      200
+    ],
+    [
+      "perfect-win.ogg",
+      200
+    ],
+    [
+      "voice-win.ogg",
+      200
+    ],
+    [
+      "voice-perfect.ogg",
+      200
+    ],
+    [
+      "phase-1.ogg",
+      200
+    ],
+    [
+      "ring-bed.ogg",
+      200
+    ],
+    [
+      "voice-1.ogg",
+      200
+    ],
+    [
+      "lose.ogg",
+      200
+    ],
+    [
+      "voice-lose.ogg",
+      200
+    ],
+    [
+      "phase-1.ogg",
+      200
+    ],
+    [
+      "ring-bed.ogg",
+      200
+    ],
+    [
+      "voice-1.ogg",
+      200
+    ],
+    [
+      "win.ogg",
+      200
+    ],
+    [
+      "voice-win.ogg",
+      200
+    ]
+  ],
+  "errors": [],
+  "stats": {
+    "initialized": true,
+    "state": "running",
+    "enabled": true,
+    "decoded": 8,
+    "decodedBytes": 1864064,
+    "loading": 0,
+    "loops": 0,
+    "localAmbient": 0,
+    "localAmbientStarts": 0,
+    "oneShots": 0,
+    "pending": 0,
+    "pool": 0,
+    "sceneLevels": {
+      "eggs": 0.45,
+      "automaticDialogue": 1
+    },
+    "trialDucks": 0,
+    "duckGain": 1,
+    "trialDuckGain": 1
+  },
+  "nodes_after_dispose": 0,
+  "test": "PASS"
+}

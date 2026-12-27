@@ -6,7 +6,8 @@ import { db } from '@/lib/db';
 import { serverEnv } from '@/lib/env';
 import { AppError, isAppError } from '@/lib/errors';
 import { actOnGrinchAttempt, beginGrinchAttempt } from '@/lib/repo/trials/grinch-attempt';
-import { actOnMagicAttempt, beginMagicAttempt, voidInterruptedMagicDemoAttempt } from '@/lib/repo/trials/magic-attempt';
+import { actOnMagicCoreAttempt, beginMagicCoreAttempt, readMagicCoreChanceStatus } from '@/lib/repo/trials/magic-attempt';
+import type { actOnMagicAttempt, beginMagicAttempt, voidInterruptedMagicDemoAttempt } from '@/lib/repo/trials/magic-attempt';
 import { actOnSnowmanAttempt, beginSnowmanAttempt } from '@/lib/repo/trials/snowman-attempt';
 import { actOnChimneyAttempt, beginChimneyAttempt } from '@/lib/repo/trials/chimney-santa-attempt';
 import { actOnFanAttempt, beginFanAttempt } from '@/lib/repo/trials/fan-attempt';
@@ -89,56 +90,87 @@ export async function answerGrinchTrialAction(input: unknown) {
   }
 }
 
-const magicInput = z.object({
+// ART-11: old deployed tabs and cached client bundles may still call these
+// Server Actions. Keep their return contract for migration, but never execute
+// obsolete gameplay or the old interruption/void path.
+type LegacyMagicActionResult<T> = ReturnType<AppError['toJSON']> | { ok: true; data: T };
+function obsoleteMagicClient() {
+  return new AppError('CONFLICT', 'Испытание обновилось. Перезагрузи страницу — старый прогресс сохранён.').toJSON();
+}
+
+export async function beginMagicTrialAction(): Promise<LegacyMagicActionResult<Awaited<ReturnType<typeof beginMagicAttempt>>>> {
+  return obsoleteMagicClient();
+}
+
+export async function playMagicTrialAction(_input: unknown): Promise<LegacyMagicActionResult<Awaited<ReturnType<typeof actOnMagicAttempt>>>> {
+  return obsoleteMagicClient();
+}
+
+export async function voidMagicInterruptedDemoAction(_input: unknown): Promise<LegacyMagicActionResult<Awaited<ReturnType<typeof voidInterruptedMagicDemoAttempt>>>> {
+  return obsoleteMagicClient();
+}
+
+const magicCoreSlot = z.number().int().min(0).max(64);
+const magicCoreInput = z.object({
   attemptId: z.uuid(),
-  action: z.object({
-    round: z.number().int().min(0).max(2),
-    position: z.number().int().min(0).max(7),
-    rune: z.number().int().min(0).max(5),
-  }).strict().optional(),
+  action: z.discriminatedUnion('type', [
+    z.object({ slot: magicCoreSlot, type: z.literal('hit'), ring: z.number().int().min(0).max(2) }).strict(),
+    z.object({ slot: magicCoreSlot, type: z.literal('parry') }).strict(),
+  ]).optional(),
 }).strict();
 
-export async function beginMagicTrialAction() {
+// Per-process admission cap shields the DB pool against burst spam. Persistent
+// game correctness still relies on the database lock + per-slot resolution.
+const magicCoreInFlight = new Map<string, number>();
+async function admittedMagicCoreRequest<T>(profileId: string, operation: () => Promise<T>): Promise<T> {
+  const count = magicCoreInFlight.get(profileId) ?? 0;
+  if (count >= 8) throw new AppError('CONFLICT_RETRY', 'Слишком много одновременных запросов. Попробуй ещё раз.');
+  magicCoreInFlight.set(profileId, count + 1);
+  try { return await operation(); }
+  finally {
+    const remaining = (magicCoreInFlight.get(profileId) ?? 1) - 1;
+    if (remaining > 0) magicCoreInFlight.set(profileId, remaining);
+    else magicCoreInFlight.delete(profileId);
+  }
+}
+
+export async function beginMagicCoreTrialAction() {
+  const received = performance.now();
   try {
     const profileId = await requireTrialPlayer();
-    const data = await db().begin((tx) => beginMagicAttempt(tx, profileId));
-    return { ok: true as const, data };
+    const data = await admittedMagicCoreRequest(profileId, () => db().begin((tx) => beginMagicCoreAttempt(tx, profileId)));
+    return { ok: true as const, data: { ...data, processingMs: Math.max(0, Math.round(performance.now()-received)) } };
   } catch (error) {
     if (isAppError(error)) return error.toJSON();
-    console.error('[winter-trials] begin Magic failed', error);
+    console.error('[winter-trials] begin Magic Core failed', error);
     return new AppError('CONFLICT_RETRY').toJSON();
   }
 }
 
-const magicVoidInput = z.object({
-  attemptId: z.uuid(),
-}).strict();
-
-export async function playMagicTrialAction(input: unknown) {
+export async function playMagicCoreTrialAction(input: unknown) {
+  const received = performance.now();
   try {
-    const profileId = await requireTrialPlayer();
-    const parsed = magicInput.safeParse(input);
+    const parsed = magicCoreInput.safeParse(input);
     if (!parsed.success) throw new AppError('INVALID_INPUT');
+    const profileId = await requireTrialPlayer();
     const { attemptId, action } = parsed.data;
-    const data = await db().begin((tx) => actOnMagicAttempt(tx, profileId, attemptId, action));
-    return { ok: true as const, data };
+    const data = await admittedMagicCoreRequest(profileId, () => db().begin((tx) => actOnMagicCoreAttempt(tx, profileId, attemptId, action, received)));
+    return { ok: true as const, data: { ...data, processingMs: Math.max(0, Math.round(performance.now()-received)) } };
   } catch (error) {
     if (isAppError(error)) return error.toJSON();
-    console.error('[winter-trials] Magic action failed', error);
+    console.error('[winter-trials] Magic Core action failed', error);
     return new AppError('CONFLICT_RETRY').toJSON();
   }
 }
 
-export async function voidMagicInterruptedDemoAction(input: unknown) {
+export async function getMagicCoreChanceStatusAction() {
   try {
     const profileId = await requireTrialPlayer();
-    const parsed = magicVoidInput.safeParse(input);
-    if (!parsed.success) throw new AppError('INVALID_INPUT');
-    const data = await db().begin((tx) => voidInterruptedMagicDemoAttempt(tx, profileId, parsed.data.attemptId));
+    const data = await admittedMagicCoreRequest(profileId, () => db().begin((tx) => readMagicCoreChanceStatus(tx, profileId)));
     return { ok: true as const, data };
   } catch (error) {
     if (isAppError(error)) return error.toJSON();
-    console.error('[winter-trials] Magic demo void failed', error);
+    console.error('[winter-trials] Magic Core status failed', error);
     return new AppError('CONFLICT_RETRY').toJSON();
   }
 }

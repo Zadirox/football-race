@@ -8,7 +8,6 @@ import { readTrialCooldown } from '@/lib/repo/trials/cooldown';
 import { actOnFanAttempt, beginFanAttempt } from '@/lib/repo/trials/fan-attempt';
 import { actOnGiftAttempt, beginGiftAttempt } from '@/lib/repo/trials/gift-attempt';
 import { actOnGrinchAttempt, beginGrinchAttempt } from '@/lib/repo/trials/grinch-attempt';
-import { actOnMagicAttempt, beginMagicAttempt } from '@/lib/repo/trials/magic-attempt';
 import { actOnManholeUltraAttempt, beginManholeUltraAttempt } from '@/lib/repo/trials/manhole-ultra-attempt';
 import { actOnPassengerAttempt, beginPassengerAttempt } from '@/lib/repo/trials/passenger-attempt';
 import { actOnSnowmanAttempt, beginSnowmanAttempt } from '@/lib/repo/trials/snowman-attempt';
@@ -21,7 +20,7 @@ const cases = [
   { id: 'fan', begin: beginFanAttempt, tick: actOnFanAttempt },
   { id: 'passenger', begin: beginPassengerAttempt, tick: actOnPassengerAttempt },
   { id: 'manholeUltra', begin: beginManholeUltraAttempt, tick: actOnManholeUltraAttempt },
-  { id: 'magic', begin: beginMagicAttempt, tick: actOnMagicAttempt },
+  // ART-11.1 magic is covered by its dedicated three-chance cycle integration tests.
   { id: 'chimneySanta', begin: beginChimneyAttempt, tick: actOnChimneyAttempt },
 ] as const;
 

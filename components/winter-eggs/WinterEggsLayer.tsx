@@ -26,6 +26,7 @@ import { DecorativeMasterEggs } from '../winter-scenes/DecorativeMasterEggs';
 import type { EggActivation } from '../winter-master/easter-eggs/types';
 import type { WinterSceneControls, WinterEggId } from './WinterEggOverlay';
 import { MasterTrialHotspot } from './trial-adapters/MasterTrialHotspot';
+import { MagicCoreHotspot } from './trial-adapters/MagicCoreHotspot';
 import { MasterModuleTrial } from './trial-adapters/MasterModuleTrial';
 import { WinterGrinchEgg } from './WinterGrinchEgg';
 import { WinterSnowmanEgg } from './WinterSnowmanEgg';
@@ -190,7 +191,7 @@ export function WinterEggsLayer({ discoveries, transform, muted, moving, routeMo
         {moduleTrial && <MasterModuleTrial id={moduleTrial} open={!!moduleTrial} muted={muted} getWarehouseAudioHost={getWarehouseAudioHost} onClose={() => setModuleTrial(null)} onReward={onReward} onRewardUnlocked={rewardUnlocked} />}
         <WinterGrinchEgg discovered={known.includes('grinch')} onPresentation={grinchOpen} onDiscovered={grinchFound} onReward={onReward} onRewardUnlocked={rewardUnlocked} onHover={grinchHover} onMasterScene={grinchScene} muted={muted} audioOutput={audioOutput} blocked={blocked} />
         <WinterSnowmanEgg discovered={known.includes('snowman')} onPresentation={snowmanOpen} onDiscovered={snowmanFound} onReward={onReward} onRewardUnlocked={rewardUnlocked} onHover={snowmanHover} onMasterScene={snowmanScene} muted={muted} audioOutput={audioOutput} blocked={blocked} />
-        <MasterTrialHotspot id="magic" discovered={known.includes('magic')} onPresentation={magicOpen} onDiscovered={magicFound} muted={muted} onReward={onReward} onRewardUnlocked={rewardUnlocked} onHover={magicHover} onMasterScene={magicScene} audioOutput={audioOutput} onCue={cue} blocked={blocked} />
+        <MagicCoreHotspot getAudioHost={getWarehouseAudioHost} discovered={known.includes('magic')} onPresentation={magicOpen} onDiscovered={magicFound} muted={muted} onReward={onReward} onRewardUnlocked={rewardUnlocked} onHover={magicHover} onMasterScene={magicScene} audioOutput={audioOutput} onCue={cue} blocked={blocked} />
         <MasterTrialHotspot id="chimneySanta" discovered={known.includes('chimneySanta')} onPresentation={santaOpen} onDiscovered={santaFound} muted={muted} onReward={onReward} onRewardUnlocked={rewardUnlocked} onHover={santaHover} onMasterScene={santaScene} audioOutput={audioOutput} blocked={blocked} />
         <WinterSecretCollection request={secretCollectionRequest} returnFocus={secretCollectionReturnRef} discovered={known} busy={blocked}
           onReplay={replay} replayRemaining={replayRemaining} lastGiftVariant={lastGiftVariant} />

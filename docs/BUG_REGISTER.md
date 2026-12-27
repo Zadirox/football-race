@@ -360,3 +360,4 @@ Control commit (integrated immersive delivery): `ac02e8f`
 - Восстановление: self-heal после деплоя при открытии прогресса/повторном входе в испытания; подготовлен `scripts/recover-winter-8of8-rewards.ts --dry-run/--apply` для массового идемпотентного восстановления (только с разрешения владельца).
 - Дубликаты: нет (idempotent foundation/chest/receipt).
 - Перенос в B12: обязательно.
+ART-11.1 • Базовые четыре FAIL и два дополнительных исходных сбоя воспроизведены, см. docs/art-11.1/RELEASE.md. Интеграционный ENOENT устранён переносом поставленного SQL отката.

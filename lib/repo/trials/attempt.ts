@@ -3,6 +3,8 @@ import type { JSONValue, TransactionSql } from 'postgres';
 import { AppError } from '@/lib/errors';
 import { SECRET_HUNTER_ID, WINTER_TRIAL_COOLDOWN_MS, WINTER_TRIAL_COUNTDOWN_MS, WINTER_TRIAL_VERSION, type WinterTrialId } from '@/lib/game/winter-trials';
 import { creditVerifiedTrialWin, reconcileWinterTrialProgress } from '@/lib/repo/winter-trial-progress';
+import { MAGIC_CORE_RULES_VERSION } from './magic-core';
+import { MAGIC_CORE_ATTEMPT_VERSION, readMagicCoreCycle, projectMagicCoreChances, prepareMagicCoreCycle, recordMagicCoreLoss, magicCoreChancesAt } from './magic-core-chances';
 
 
 type TrialState = JSONValue & { result: { at: number; won: boolean } | null };
@@ -10,6 +12,9 @@ type TrialState = JSONValue & { result: { at: number; won: boolean } | null };
 export type TrialEngine<State extends TrialState, Action, View> = {
   id: WinterTrialId;
   maxPlayMs: number;
+  /** Optional per-trial version: other engines keep the shared legacy version. */
+  rulesVersion?: string;
+  retirePriorActive?: boolean;
   createState: (seed: string) => State;
   advance: (state: State, elapsedMs: number, action?: Action) => boolean;
   view: (state: State, playAt: number, now: number) => View;
@@ -20,7 +25,7 @@ type TrialRow<State> = {
   profile_id: string;
   rules_version: string;
   play_at: Date;
-  status: 'active' | 'won' | 'lost' | 'expired';
+  status: 'active' | 'won' | 'lost' | 'expired' | 'voided';
   game_state: State;
 };
 
@@ -99,22 +104,89 @@ async function finalizeWonAttemptAtomically(
   return creditWonAttemptIfNeeded(tx, profileId, attemptId);
 }
 
+// Version compatibility is deliberately confined to magic. ART-11.1 changes
+// retry economics, not the state-machine data or timer of a running core trial.
+function isTripleMagic(engine: { id: WinterTrialId; rulesVersion?: string }) {
+  return engine.id === 'magic' && engine.rulesVersion === MAGIC_CORE_ATTEMPT_VERSION;
+}
+
+async function adoptPreviousCoreActive<State>(engine: { id: WinterTrialId; rulesVersion?: string }, tx: TransactionSql, row: TrialRow<State>) {
+  if (isTripleMagic(engine) && row.status === 'active' && row.rules_version === MAGIC_CORE_RULES_VERSION) {
+    await tx`
+      update winter_trial_attempts set rules_version = ${MAGIC_CORE_ATTEMPT_VERSION}
+       where id = ${row.id} and status = 'active' and rules_version = ${MAGIC_CORE_RULES_VERSION}
+    `;
+    return { ...row, rules_version: MAGIC_CORE_ATTEMPT_VERSION };
+  }
+  return row;
+}
+
+/** Existing ART-11 retirement for old rune-game active attempts, plus lossless adoption
+ * of an ART-11.0 core attempt. Called under the same profile/row locks. */
+async function activeForEngine<State>(
+  engine: { id: WinterTrialId; rulesVersion?: string; retirePriorActive?: boolean },
+  tx: TransactionSql, row: TrialRow<State>, now: number,
+) {
+  const active = await adoptPreviousCoreActive(engine, tx, row);
+  if (engine.id === 'magic' && engine.retirePriorActive && engine.rulesVersion &&
+      active.rules_version !== engine.rulesVersion) {
+    const [confirmed] = await tx<{ won: boolean }[]>`
+      select true as won from winter_trial_wins where attempt_id = ${active.id}
+    `;
+    if (!confirmed) {
+      await tx`
+        update winter_trial_attempts
+           set status = 'voided', finished_at = greatest(play_at, ${new Date(now).toISOString()}::timestamptz)
+         where id = ${active.id} and status = 'active'
+      `;
+    }
+    return null;
+  }
+  return active;
+}
+
 async function updateAttempt<State extends TrialState, Action, View>(
   engine: TrialEngine<State, Action, View>,
   tx: TransactionSql,
   row: TrialRow<State>,
   now: number,
   action?: Action,
+  actionAt?: number,
 ) {
-  if (row.rules_version !== WINTER_TRIAL_VERSION) throw new AppError('CONFLICT');
+  if (row.rules_version !== (engine.rulesVersion ?? WINTER_TRIAL_VERSION) || row.status === 'voided') {
+    throw new AppError('CONFLICT', engine.id === 'magic' && engine.rulesVersion ? 'Версия испытания изменилась. Обнови страницу.' : undefined);
+  }
   const state = row.game_state;
   const playAt = row.play_at.getTime();
   let secretHunterRewardUnlocked = false;
-  if (row.status === 'active' && engine.advance(state, now - playAt, action)) {
+  let changed = false;
+  if (row.status === 'active') {
+    // Only ART-11 supplies an actionAt derived from server monotonic timing.
+    // Validate the action at receipt before catching the state up to DB time.
+    // A previous committed slot cannot be rewound by a concurrent late request.
+    if (action !== undefined && actionAt !== undefined) {
+      changed = engine.advance(state, actionAt - playAt, action);
+      changed = engine.advance(state, now - playAt) || changed;
+    } else {
+      changed = engine.advance(state, now - playAt, action);
+    }
+  }
+  if (changed) {
     const status = state.result ? (state.result.won ? 'won' : 'lost') : 'active';
     const finishedAt = state.result ? new Date(playAt + state.result.at).toISOString() : null;
     if (status === 'won' && finishedAt) {
       secretHunterRewardUnlocked = await finalizeWonAttemptAtomically(tx, row.id, row.profile_id, state, finishedAt);
+    } else if (isTripleMagic(engine) && status === 'lost' && finishedAt) {
+      // The persisted active→lost transition is the only debit trigger.
+      // Both writes are in the same transaction, under the profile lock.
+      const rows = await tx<{ id: string }[]>`
+        update winter_trial_attempts
+           set game_state = ${tx.json(state)}, status = 'lost', finished_at = ${finishedAt}::timestamptz
+         where id = ${row.id} and status = 'active' and rules_version = ${MAGIC_CORE_ATTEMPT_VERSION}
+         returning id
+      `;
+      if (rows.length === 1) await recordMagicCoreLoss(tx, row.profile_id, playAt + state.result!.at);
+      else throw new AppError('CONFLICT_RETRY');
     } else {
       await tx`
         update winter_trial_attempts
@@ -137,7 +209,7 @@ async function updateAttempt<State extends TrialState, Action, View>(
       serverTime: now,
       trial: engine.view(state, playAt, now),
       ...(state.result ? { secretHunterProgress: await trialWinCount(tx, row.profile_id),
-        ...(!state.result.won ? { cooldownAvailableAt: playAt + state.result.at + WINTER_TRIAL_COOLDOWN_MS } : {}) } : {}),
+        ...(!state.result.won && !isTripleMagic(engine) ? { cooldownAvailableAt: playAt + state.result.at + WINTER_TRIAL_COOLDOWN_MS } : {}) } : {}),
       ...(secretHunterRewardUnlocked ? { secretHunterRewardUnlocked: true as const } : {}),
     },
   };
@@ -157,8 +229,11 @@ export async function beginTrialAttempt<State extends TrialState, Action, View>(
      for update
   `;
   if (active) {
-    const current = await updateAttempt(engine, tx, active, now);
-    if (!current.result || current.result.won) return current.view;
+    const compatible = await activeForEngine(engine, tx, active, now);
+    if (compatible) {
+      const current = await updateAttempt(engine, tx, compatible, now);
+      if (!current.result || current.result.won) return current.view;
+    }
   }
 
   const [won] = await tx<{ won: boolean }[]>`
@@ -185,14 +260,22 @@ export async function beginTrialAttempt<State extends TrialState, Action, View>(
     return { serverTime: now, secretHunterProgress: await trialWinCount(tx, profileId), trial: { phase: 'completed' as const } };
   }
 
-  const [failure] = await tx<{ finished_at: Date }[]>`
-    select finished_at from winter_trial_attempts
-     where profile_id = ${profileId} and trial_id = ${engine.id} and status in ('lost', 'expired')
-     order by finished_at desc
-     limit 1
-  `;
-  const availableAt = failure ? failure.finished_at.getTime() + WINTER_TRIAL_COOLDOWN_MS : 0;
-  if (availableAt > now) return { serverTime: now, secretHunterProgress: await trialWinCount(tx, profileId), trial: { phase: 'cooldown' as const, availableAt } };
+  if (isTripleMagic(engine)) {
+    const chances = projectMagicCoreChances(await readMagicCoreCycle(tx, profileId), now);
+    if (chances.availableAt !== null) {
+      return { serverTime: now, secretHunterProgress: await trialWinCount(tx, profileId), trial: { phase: 'cooldown' as const, availableAt: chances.availableAt } };
+    }
+    await prepareMagicCoreCycle(tx, profileId, now);
+  } else {
+    const [failure] = await tx<{ finished_at: Date }[]>`
+      select finished_at from winter_trial_attempts
+       where profile_id = ${profileId} and trial_id = ${engine.id} and status in ('lost', 'expired')
+       order by finished_at desc
+       limit 1
+    `;
+    const availableAt = failure ? failure.finished_at.getTime() + WINTER_TRIAL_COOLDOWN_MS : 0;
+    if (availableAt > now) return { serverTime: now, secretHunterProgress: await trialWinCount(tx, profileId), trial: { phase: 'cooldown' as const, availableAt } };
+  }
 
   const seed = randomUUID();
   const state = engine.createState(seed);
@@ -200,7 +283,7 @@ export async function beginTrialAttempt<State extends TrialState, Action, View>(
   const [attempt] = await tx<{ id: string }[]>`
     insert into winter_trial_attempts (profile_id, trial_id, rules_version, seed, started_at, play_at, expires_at, game_state)
     values (
-      ${profileId}, ${engine.id}, ${WINTER_TRIAL_VERSION}, ${seed}, ${new Date(now).toISOString()},
+      ${profileId}, ${engine.id}, ${engine.rulesVersion ?? WINTER_TRIAL_VERSION}, ${seed}, ${new Date(now).toISOString()},
       ${new Date(playAt).toISOString()}, ${new Date(playAt + engine.maxPlayMs).toISOString()}, ${tx.json(state)}
     )
     returning id
@@ -214,6 +297,7 @@ export async function actOnTrialAttempt<State extends TrialState, Action, View>(
   profileId: string,
   attemptId: string,
   action?: Action,
+  receivedMono?: number,
 ) {
   await lockEligiblePlayer(tx, profileId, engine.id);
   const [attempt] = await tx<TrialRow<State>[]>`
@@ -223,7 +307,45 @@ export async function actOnTrialAttempt<State extends TrialState, Action, View>(
      for update
   `;
   if (!attempt) throw new AppError('NOT_FOUND');
-  return (await updateAttempt(engine, tx, attempt, await databaseTime(tx), action)).view;
+  const now = await databaseTime(tx);
+  // A verified server entry timestamp avoids charging Supabase auth and row
+  // lock processing against a real player's input. Never trust a client timestamp.
+  const processing = engine.id === 'magic' && engine.rulesVersion && receivedMono !== undefined
+    ? Math.max(0, Math.min(3_000, Math.round(performance.now() - receivedMono))) : 0;
+  const compatible = await adoptPreviousCoreActive(engine, tx, attempt);
+  return (await updateAttempt(engine, tx, compatible, now, action, processing > 0 ? now - processing : undefined)).view;
+}
+
+/** Status never creates a new attempt. Resolve unavoidable timeouts under lock;
+ * old confirmed/orphan wins are preserved by the same verification repair path. */
+export async function readTripleMagicAttemptStatus<State extends TrialState, Action, View>(
+  engine: TrialEngine<State, Action, View>, tx: TransactionSql, profileId: string,
+) {
+  if (!isTripleMagic(engine)) throw new AppError('INVALID_INPUT');
+  await lockEligiblePlayer(tx, profileId, engine.id);
+  const now = await databaseTime(tx);
+  const [active] = await tx<TrialRow<State>[]>`
+    select id, profile_id, rules_version, play_at, status, game_state
+      from winter_trial_attempts
+     where profile_id = ${profileId} and trial_id = 'magic' and status = 'active'
+     for update
+  `;
+  if (active) {
+    const compatible = await activeForEngine(engine, tx, active, now);
+    if (compatible) await updateAttempt(engine, tx, compatible, now);
+  }
+  const status = await magicCoreChancesAt(tx, profileId, now);
+  if (status.completed) return status;
+  const [orphanWon] = await tx<{ id: string }[]>`
+    select id from winter_trial_attempts
+     where profile_id = ${profileId} and trial_id = 'magic' and status = 'won'
+     order by finished_at desc nulls last limit 1 for update
+  `;
+  if (orphanWon) {
+    await creditWonAttemptIfNeeded(tx, profileId, orphanWon.id);
+    return magicCoreChancesAt(tx,profileId,now);
+  }
+  return status;
 }
 
 /** Safe void for a technically interrupted demo (no input yet). No reward, no cooldown. */

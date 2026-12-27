@@ -1,0 +1,146 @@
+{
+  "browser": "158.0.8127.0",
+  "results": {
+    "confirmed-third-defeat": {
+      "music": 0,
+      "sfx": 0.15353935956954956,
+      "voice": 0.3270958960056305
+    },
+    "pack-held": {
+      "music": 0,
+      "sfx": 0,
+      "voice": 0
+    },
+    "after-priority-resume": {
+      "music": 0,
+      "sfx": 0,
+      "voice": 0
+    },
+    "disposed": {
+      "music": 0,
+      "sfx": 0,
+      "voice": 0
+    },
+    "ordinary-loss": {
+      "music": 0,
+      "sfx": 0.15353935956954956,
+      "voice": 0.29741379618644714
+    },
+    "repeat-disposed": {
+      "music": 0,
+      "sfx": 0,
+      "voice": 0
+    }
+  },
+  "requests_before_start": 0,
+  "requests": [
+    [
+      "phase-1.ogg",
+      200
+    ],
+    [
+      "ring-bed.ogg",
+      200
+    ],
+    [
+      "voice-1.ogg",
+      200
+    ],
+    [
+      "hit.ogg",
+      200
+    ],
+    [
+      "perfect.ogg",
+      200
+    ],
+    [
+      "error.ogg",
+      200
+    ],
+    [
+      "transition.ogg",
+      200
+    ],
+    [
+      "lose.ogg",
+      200
+    ],
+    [
+      "voice-lose.ogg",
+      200
+    ],
+    [
+      "voice-cooldown-lose.ogg",
+      200
+    ],
+    [
+      "parry.ogg",
+      200
+    ],
+    [
+      "overdrive.ogg",
+      200
+    ],
+    [
+      "pulse.ogg",
+      200
+    ],
+    [
+      "glitch.ogg",
+      200
+    ],
+    [
+      "voice-2.ogg",
+      200
+    ],
+    [
+      "phase-2.ogg",
+      200
+    ],
+    [
+      "phase-1.ogg",
+      200
+    ],
+    [
+      "ring-bed.ogg",
+      200
+    ],
+    [
+      "voice-1.ogg",
+      200
+    ],
+    [
+      "lose.ogg",
+      200
+    ],
+    [
+      "voice-lose.ogg",
+      200
+    ]
+  ],
+  "errors": [],
+  "stats": {
+    "initialized": true,
+    "state": "running",
+    "enabled": true,
+    "decoded": 8,
+    "decodedBytes": 1864064,
+    "loading": 0,
+    "loops": 0,
+    "localAmbient": 0,
+    "localAmbientStarts": 0,
+    "oneShots": 0,
+    "pending": 0,
+    "pool": 0,
+    "sceneLevels": {
+      "eggs": 0.45,
+      "automaticDialogue": 1
+    },
+    "trialDucks": 0,
+    "duckGain": 1,
+    "trialDuckGain": 1
+  },
+  "nodes_after_dispose": 0,
+  "test": "PASS"
+}

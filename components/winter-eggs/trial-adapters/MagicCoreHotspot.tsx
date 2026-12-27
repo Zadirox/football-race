@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
-import { beginMagicCoreTrialAction, playMagicCoreTrialAction, discoverWinterTrialAction, getMagicCoreChanceStatusAction } from '@/lib/actions/winter-trials';
+import { beginMagicCoreTrialAction, discoverWinterTrialAction, getMagicCoreChanceStatusAction } from '@/lib/actions/winter-trials';
+import type { playMagicCoreTrialAction } from '@/lib/actions/winter-trials';
 import { createMagicCoreState, advanceMagicCoreState, viewMagicCoreState, type MagicCoreAction, type MagicCoreView } from '@/lib/repo/trials/magic-core';
 import { winterSecretHitPercent } from '../../winter-master/easter-eggs/concealment';
 import config from '@/public/art/map/easter-eggs/config.json';
@@ -20,6 +21,17 @@ type Snapshot = Extract<Awaited<ReturnType<typeof beginMagicCoreTrialAction>>, {
 type Mode = 'intro' | 'practice' | 'live';
 const def = config.eggs.find(egg => egg.id === 'magic')!;
 const monotonic = () => performance.now();
+async function playMagicCore(attemptId: string, action?: MagicCoreAction): ReturnType<typeof playMagicCoreTrialAction> {
+  const response = await fetch('/api/winter-trials/magic-core/play', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ attemptId, action }),
+  });
+  if (!response.ok) throw new Error('Magic Core request failed');
+  return response.json();
+}
+
 const duration = (ms: number) => {
   const s = Math.max(0, Math.ceil(ms / 1000));
   return [Math.floor(s/3600), Math.floor(s/60)%60, s%60].map(n=>String(n).padStart(2,'0')).join(':');
@@ -76,7 +88,7 @@ export function MagicCoreHotspot({ discovered, muted = false, blocked = false, o
   const requestId = useRef(0);
   const requestTimer = useRef<number | null>(null);
   const attempt = useRef<string | null>(null);
-  const clockSample = useRef({ server: 0, received: 0, roundtrip: 0 });
+  const clockSample = useRef({ server: 0, received: 0, roundtrip: 0, starting: false });
   const finalSeen = useRef(new Set<string>());
   const lastEventKey = useRef<string>('');
   const lastPulseSlot = useRef(-1);
@@ -194,13 +206,15 @@ export function MagicCoreHotspot({ discovered, muted = false, blocked = false, o
     lastEventKey.current = ''; lastPulseSlot.current = -1; lastStage.current = null;
   };
 
-  const apply = useCallback((data: Snapshot, sentAt: number) => {
+  const apply = useCallback((data: Snapshot, sentAt: number, starting: boolean) => {
     const received = monotonic();
     const old = clockSample.current;
     const processing = 'processingMs' in data && typeof data.processingMs === 'number' && Number.isFinite(data.processingMs) ? Math.max(0, data.processingMs) : 0;
     const measured = Math.max(0, Math.min(500, received - sentAt - processing));
-    const same = 'attemptId' in data && data.attemptId === attempt.current;
-    clockSample.current = { server: data.serverTime, received, roundtrip: same ? old.roundtrip * .6 + measured * .4 : measured };
+    // The start action and the play route have different middleware and
+    // serialization costs. Never carry the start delay into the hit window.
+    const same = 'attemptId' in data && data.attemptId === attempt.current && starting === old.starting;
+    clockSample.current = { server: data.serverTime, received, roundtrip: same ? old.roundtrip * .6 + measured * .4 : measured, starting };
     if ('attemptId' in data) attempt.current = data.attemptId;
     if ('chances' in data) { stopChanceStatus(); applyChance(data.chances); }
     if (data.trial.phase === 'cooldown' || data.trial.phase === 'completed') {
@@ -216,7 +230,8 @@ export function MagicCoreHotspot({ discovered, muted = false, blocked = false, o
   }, [onReward, onRewardUnlocked, router, applyChance, stopChanceStatus]);
 
   const run = useCallback(async (starting: boolean, action?: MagicCoreAction) => {
-    if (busy.current || (!starting && !attempt.current)) return;
+    const attemptId = attempt.current;
+    if (busy.current || (!starting && !attemptId)) return;
     const token = ticket.current;
     const sentAt = monotonic();
     const seq = ++requestId.current;
@@ -230,11 +245,12 @@ export function MagicCoreHotspot({ discovered, muted = false, blocked = false, o
       setPending(false); setNotice('Сервер долго не отвечает. Проверь сохранённую попытку.');
     }, 7500);
     try {
-      const result = starting ? await beginMagicCoreTrialAction()
-        : await playMagicCoreTrialAction({ attemptId: attempt.current, ...(action ? { action } : {}) });
+      const result = !starting && attemptId
+        ? await playMagicCore(attemptId, action)
+        : await beginMagicCoreTrialAction();
       if (!isCurrent()) return;
       if (!result.ok) { setNotice(result.message || 'Сервер не подтвердил запрос. Проверь попытку.'); return; }
-      apply(result.data, sentAt);
+      apply(result.data, sentAt, starting);
     } catch { if (isCurrent()) setNotice('Связь прервалась. Проверь попытку: ввод не будет отправлен повторно.'); }
     finally { if (isCurrent()) { if (requestTimer.current !== null) clearTimeout(requestTimer.current); requestTimer.current = null; busy.current = false; setPending(false); } }
   }, [apply]);

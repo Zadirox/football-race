@@ -105,6 +105,7 @@ export function MagicCoreArena({view,now,onAct,pending=false,reducedMotion=false
     if(e.button!==0)return;e.preventDefault();send(kind,i);
   };
   const disabled=!active||active.slotResolved||pending;
+  const checkingInput=!!active&&!active.slotResolved&&pending&&localLock.current===active.slot;
   const flash=active?eventFlash(active.lastEvent):restored?'good':perfect?'perfect':won?'good':lost?'bad':'none';
   const mood:CoreMood={stage,color:restored?'#83efff':perfect?'#ffcd76':lost?(exhausted?'#54465a':'#ad465e'):stage===3?'#e93656':stage===4?'#e5e9f4':meta.color,flash,intensity:pulse,won:!!won,lost:!!lost&&!restored,perfect:!!perfect,overdrive:active?.overdrive,parryActive:active?.kind==='parry'&&!active.slotResolved};
   const ringCount=active?.rings.length??(stage===1?1:stage===2?2:3);
@@ -149,7 +150,7 @@ export function MagicCoreArena({view,now,onAct,pending=false,reducedMotion=false
         </svg>
       </div>
       {active?.overdrive&&<span className={styles.overdrive}>OVERDRIVE <small>ФОРСАЖ</small></span>}
-      <div className={styles.feedback} data-event={flash} data-pulse={pulse>.04?'true':'false'} aria-live="polite">{active?.lastEvent==='overdrive'?'ФОРСАЖ АКТИВИРОВАН':active?.slotResolved?EVENT_TEXT[active.lastEvent]:active?.kind==='parry'?'ПОДГОТОВЬ ПАРИРОВАНИЕ':active?status:null}</div>
+      <div className={styles.feedback} data-event={checkingInput?'none':flash} data-pulse={pulse>.04?'true':'false'} aria-live="polite">{checkingInput?'СВЕРЯЕМ ДЕЙСТВИЕ…':active?.lastEvent==='overdrive'?'ФОРСАЖ АКТИВИРОВАН':active?.slotResolved?EVENT_TEXT[active.lastEvent]:active?.kind==='parry'?'ПОДГОТОВЬ ПАРИРОВАНИЕ':active?status:null}</div>
       {(!view||view.phase==='countdown')&&<div className={styles.countdown}><span>ЯДРО ПРОБУЖДАЕТСЯ</span><strong>{view?.phase==='countdown'&&clock?Math.max(1,Math.ceil((view.playAt-clock)/1000)):'…'}</strong><small>Смотри на кольца</small></div>}
       {showOutcome&&<div className={styles.outcome} role="status" data-testid="magic-core-outcome"><small>{restored?'МАГИЯ ВЕРНУЛАСЬ':perfect?'БЕЗУПРЕЧНОЕ ПРОХОЖДЕНИЕ':won?'ЯДРО СТАБИЛИЗИРОВАНО':'ЯДРО РАЗРУШЕНО'}</small><strong>{restored?'Ядро восстановлено':perfect?'Золотой резонанс':won?'Город пробудился':exhausted?'Ядро исчерпано':'Энергия потеряна'}</strong>{perfect&&<blockquote>«Так… А ты точно кубокрут? Или тебя из другой игры занесло?» <cite>Кубыч</cite></blockquote>}<span>{restored?'Три новых шанса ждут тебя.':view?.phase==='done'?view.result.score:''}</span>{lost&&!restored&&<small className={styles.lossReason}>{view?.phase==='done'?view.result.reason:''}</small>}</div>}
       <div className={styles.cornerTL}/><div className={styles.cornerBR}/>

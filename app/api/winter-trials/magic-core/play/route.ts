@@ -5,7 +5,8 @@ const responseHeaders = { 'Cache-Control': 'no-store' };
 function isSameOrigin(request: Request) {
   const site = request.headers.get('sec-fetch-site');
   if (site !== null) return site === 'same-origin';
-  return request.headers.get('origin') === new URL(request.url).origin;
+  const publicUrl = process.env.RENDER_EXTERNAL_URL || request.url;
+  return request.headers.get('origin') === new URL(publicUrl).origin;
 }
 
 export async function POST(request: Request) {

@@ -86,14 +86,12 @@ export function WinterEggsLayer({ discoveries, transform, muted, moving, routeMo
     try { localStorage.setItem(giftArtworkPreference, variant); } catch { /* optional visual preference */ }
   }, []);
   const sceneRef = useRef<EggActivation | null>(null);
-  const replayUntil = useRef(new Map<string, number>());
   const updateScene = useCallback((owner: EggId | 'decorative', scene: EggActivation | null) => {
     const old = sceneRef.current;
     if (!scene && old) {
       const current = old.definition.id;
       const owns = owner === current || (owner === 'decorative' && ['gift', 'fan', 'passenger', 'manholeUltra'].includes(current));
       if (!owns) return;
-      replayUntil.current.set(current, performance.now() + old.definition.cooldown * 1000);
     }
     sceneRef.current = scene;
     setDecorativeScene(scene);
@@ -172,15 +170,14 @@ export function WinterEggsLayer({ discoveries, transform, muted, moving, routeMo
     window.addEventListener('storage', onStorage);
     return () => { cancelled = true; window.removeEventListener('storage', onStorage); if (retry) window.clearTimeout(retry); };
   }, [rewardCinemaPending, presentation, decorativeScene, rewardCinemaOpen]);
-  const replayRemaining = useCallback((id: EggId) => Math.max(0, Math.ceil(((replayUntil.current.get(id) ?? 0) - performance.now()) / 1000)), []);
   const replay = useCallback((id: EggId) => {
-    if (!known.includes(id) || blocked || replayRemaining(id)) return false;
+    if (!known.includes(id) || blocked) return false;
     const target = document.querySelector<HTMLButtonElement>(`[data-secret-trigger="${id}"]`);
     if (!target || target.disabled) return false;
     target.focus({ preventScroll: true });
     target.click();
     return true;
-  }, [blocked, known, replayRemaining]);
+  }, [blocked, known]);
 
   return (
     <>
@@ -194,7 +191,7 @@ export function WinterEggsLayer({ discoveries, transform, muted, moving, routeMo
         <MagicCoreHotspot getAudioHost={getWarehouseAudioHost} discovered={known.includes('magic')} onPresentation={magicOpen} onDiscovered={magicFound} muted={muted} onReward={onReward} onRewardUnlocked={rewardUnlocked} onHover={magicHover} onMasterScene={magicScene} audioOutput={audioOutput} onCue={cue} blocked={blocked} />
         <MasterTrialHotspot id="chimneySanta" discovered={known.includes('chimneySanta')} onPresentation={santaOpen} onDiscovered={santaFound} muted={muted} onReward={onReward} onRewardUnlocked={rewardUnlocked} onHover={santaHover} onMasterScene={santaScene} audioOutput={audioOutput} blocked={blocked} />
         <WinterSecretCollection request={secretCollectionRequest} returnFocus={secretCollectionReturnRef} discovered={known} busy={blocked}
-          onReplay={replay} replayRemaining={replayRemaining} lastGiftVariant={lastGiftVariant} />
+          onReplay={replay} lastGiftVariant={lastGiftVariant} />
         {rewardCinemaOpen && <ChristmasThiefCinema muted={muted} onContinue={() => void closeRewardCinema()} onPersonalize={() => void closeRewardCinema(true)} />}
       </>}
     </>

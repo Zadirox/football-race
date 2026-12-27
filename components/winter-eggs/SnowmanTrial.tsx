@@ -60,6 +60,8 @@ export function SnowmanTrial({ onClose, onWon, onRewardUnlocked, muted = false }
   const [fx, setFx] = useState<{ kind: 'hit' | 'intercept' | 'damage'; id: number; at: number } | null>(null);
   const dataRef = useRef<TrialData | null>(null);
   const sending = useRef(0);
+  const starting = useRef(false);
+  const [startingAttempt, setStartingAttempt] = useState(false);
   const rewardUnlockSeen = useRef(false);
 
   const serverNow = () => Date.now() + offset;
@@ -96,21 +98,32 @@ export function SnowmanTrial({ onClose, onWon, onRewardUnlocked, muted = false }
   }, [onRewardUnlocked]);
 
   const begin = useCallback(async () => {
+    if (starting.current) return;
+    starting.current = true;
+    setStartingAttempt(true);
     setError(null);
     try {
       const result = (await beginSnowmanTrialAction()) as ActionResult;
+      if (result.ok) {
+        setLocalHitIds([]);
+        setLocalInterceptIds([]);
+        setFx(null);
+      }
       apply(result);
     } catch {
       setError('Не удалось получить ход испытания. Попробуй ещё раз.');
+    } finally {
+      starting.current = false;
+      setStartingAttempt(false);
     }
   }, [apply]);
 
   const sync = useCallback(async () => {
     const current = dataRef.current;
-    if (!current?.attemptId) return;
+    if (starting.current || !current?.attemptId) return;
     try {
       const result = (await playSnowmanTrialAction({ attemptId: current.attemptId })) as ActionResult;
-      apply(result);
+      if (!starting.current && dataRef.current?.attemptId === current.attemptId) apply(result);
     } catch {
       // silent: next action/timer will retry
     }
@@ -158,11 +171,11 @@ export function SnowmanTrial({ onClose, onWon, onRewardUnlocked, muted = false }
 
   const sendAction = useCallback(async (action: { type: 'hit'; id: number } | { type: 'intercept'; id: number }) => {
     const current = dataRef.current;
-    if (!current?.attemptId || current.trial.phase !== 'arena') return;
+    if (starting.current || !current?.attemptId || current.trial.phase !== 'arena') return;
     sending.current += 1;
     try {
       const result = (await playSnowmanTrialAction({ attemptId: current.attemptId, action })) as ActionResult;
-      apply(result);
+      if (!starting.current && dataRef.current?.attemptId === current.attemptId) apply(result);
     } catch {
       // keep optimistic UI; safety sync will reconcile
     } finally {
@@ -379,7 +392,7 @@ export function SnowmanTrial({ onClose, onWon, onRewardUnlocked, muted = false }
             <p>{trial.result.reason}</p>
             <p className="winter-trial__score">Результат: {trial.result.score}</p>
           </div>
-          {trial.result.won ? <button type="button" className="winter-trial__action" onClick={onWon}>Забрать награду</button> : <button type="button" className="winter-trial__action" onClick={onClose}>Понятно</button>}
+          {trial.result.won ? <button type="button" className="winter-trial__action" onClick={onWon}>Забрать награду</button> : <button type="button" className="winter-trial__action" disabled={startingAttempt} onClick={() => void begin()}>Попробовать снова</button>}
         </article>
       )}
       {trial?.phase === 'completed' && (
@@ -390,18 +403,6 @@ export function SnowmanTrial({ onClose, onWon, onRewardUnlocked, muted = false }
             <p>Испытание пройдено, награда уже в коллекции.</p>
           </div>
           <button type="button" className="winter-trial__action" onClick={onClose}>Закрыть</button>
-        </article>
-      )}
-      {trial?.phase === 'cooldown' && (
-        <article className="memory-file memory-v67 memory-interview winter-trial__result">
-          <div className="memory-question">
-            <span className="memory-kicker">ПЕРЕРЫВ</span>
-            <h2 tabIndex={-1}>Снеговик отдыхает</h2>
-            <p>{trial.availableAt > sNow
-              ? `Новая попытка будет доступна через ${Math.ceil((trial.availableAt - sNow) / 60000)} мин.`
-              : 'Перезарядка закончилась. Вернись на карту, чтобы начать новую попытку.'}</p>
-          </div>
-          <button type="button" className="winter-trial__action" onClick={onClose}>Вернуться на карту</button>
         </article>
       )}
     </div>

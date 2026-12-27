@@ -38,16 +38,11 @@ test.skipIf(!connection)('Chimney records one verified solution and keeps its sh
     if (!stale.ok || !('attemptId' in stale.data)) throw Error('Missing test attempt');
     await sql`update winter_trial_attempts set started_at=now()-interval '124 seconds',
       play_at=now()-interval '121 seconds',expires_at=now()-interval '1 second' where id=${stale.data.attemptId}`;
-    const projected = await trialCooldownAction('chimneySanta');
-    if (!projected.ok || !projected.cooldown) throw Error('Missing projected cooldown');
-    expect(Object.keys(projected.cooldown).sort()).toEqual(['availableAt', 'serverTime']);
-    const until = projected.cooldown.availableAt;
-    expect(until - projected.cooldown.serverTime).toBeGreaterThan(14380000);
+    expect(await trialCooldownAction('chimneySanta')).toEqual({ ok: true, cooldown: null });
     expect(await sql`select status from winter_trial_attempts where profile_id=${second}`).toMatchObject([{status:'active'}]);
-    for (let i = 0; i < 2; i++) {
-      expect(await beginChimneyTrialAction()).toMatchObject({ ok: true, data: { trial: { phase: 'cooldown', availableAt: until } } });
-      expect(await trialCooldownAction('chimneySanta')).toMatchObject({ ok: true, cooldown: { availableAt: until } });
-    }
+    const retry = await beginChimneyTrialAction();
+    expect(retry).toMatchObject({ ok: true, data: { trial: { phase: 'countdown' } } });
+    expect(await sql`select status from winter_trial_attempts where id=${stale.data.attemptId}`).toMatchObject([{status:'lost'}]);
     login.profileId = first;
     expect(await trialCooldownAction('chimneySanta')).toEqual({ ok: true, cooldown: null });
     const begin = await beginChimneyTrialAction();

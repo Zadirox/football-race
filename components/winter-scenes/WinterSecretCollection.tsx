@@ -27,7 +27,6 @@ type Props = {
   discovered: readonly string[];
   busy: boolean;
   onReplay: (id: EggId) => boolean;
-  replayRemaining: (id: EggId) => number;
   lastGiftVariant?: string;
 };
 
@@ -43,7 +42,7 @@ const CLUES = {
   manholeUltra: 'Городская тишина не всегда означает, что вокруг никого нет.',
 } as const;
 
-export function WinterSecretCollection({ request, returnFocus, discovered, busy, onReplay, replayRemaining, lastGiftVariant }: Props) {
+export function WinterSecretCollection({ request, returnFocus, discovered, busy, onReplay, lastGiftVariant }: Props) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -57,14 +56,12 @@ export function WinterSecretCollection({ request, returnFocus, discovered, busy,
   const [status, setStatus] = useState('');
   const [progress, setProgress] = useState<number>();
   const [auraEarned, setAuraEarned] = useState(false);
-  const [, pulse] = useState(0);
 
   const discoveries = new Set(discovered.filter(isEggId));
   const active = selected && discoveries.has(selected) ? selected : null;
   const rank = progress === undefined ? undefined : getEggTier(progress);
-  const remaining = active ? replayRemaining(active) : 0;
-  const blocked = busy || remaining > 0;
-  const reason = busy ? 'Сначала закрой текущую сценку.' : remaining > 0 ? `Повтор через ${remaining} с.` : status;
+  const blocked = busy;
+  const reason = busy ? 'Сначала закрой текущую сценку.' : status;
 
   useEffect(() => {
     if (request === undefined || request === completedRequest.current) return;
@@ -100,8 +97,6 @@ export function WinterSecretCollection({ request, returnFocus, discovered, busy,
   useEffect(() => {
     if (!open || !active) return;
     detailTitle.current?.focus({ preventScroll: true });
-    const timer = window.setInterval(() => pulse(value => value + 1), 300);
-    return () => clearInterval(timer);
   }, [open, active]);
 
   const restore = () => {

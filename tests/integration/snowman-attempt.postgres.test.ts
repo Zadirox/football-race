@@ -12,7 +12,7 @@ vi.mock('@/lib/auth/session', () => ({
 
 const connection = process.env.WINTER_CAPITAL_TEST_DB;
 
-test.skipIf(!connection)('Snowman shootout validates timing, idempotency, full match and independent cooldown', async () => {
+test.skipIf(!connection)('Snowman shootout validates timing, idempotency, full match and immediate retry', async () => {
   const local = new URL(connection!);
   expect(local.hostname).toBe('127.0.0.1');
   expect(local.pathname.startsWith('/footballrace_regression')).toBe(true);
@@ -92,7 +92,7 @@ test.skipIf(!connection)('Snowman shootout validates timing, idempotency, full m
     await setElapsed(loser.data.attemptId, 40000);
     expect(await playSnowmanTrialAction({ attemptId: loser.data.attemptId }))
       .toMatchObject({ ok: true, data: { trial: { phase: 'done', result: { won: false } } } });
-    expect(await beginSnowmanTrialAction()).toMatchObject({ ok: true, data: { trial: { phase: 'cooldown' } } });
+    expect(await beginSnowmanTrialAction()).toMatchObject({ ok: true, data: { trial: { phase: 'countdown' } } });
     expect(await sql`select profile_id, trial_id from winter_trial_wins where profile_id in (${first}, ${second})`)
       .toEqual([{ profile_id: first, trial_id: 'snowman' }]);
   } finally {

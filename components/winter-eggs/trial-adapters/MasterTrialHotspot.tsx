@@ -20,7 +20,6 @@ import { createChimneyInput } from './chimney-input';
 import { createMagicInput } from './magic-input';
 import { traceDirectTrialInput } from './input-trace';
 import styles from './master-trial.module.css';
-import { useTrialCooldown } from '@/components/winter-scenes/TrialCooldown';
 import { MasterOpeningReveal, type MasterOpeningAudioProps, type MasterCityCue } from '@/components/winter-scenes/MasterOpeningReveal';
 import { nextMasterWarning, isLowTime, type WarningHistory } from './master-timer-warning';
 
@@ -136,7 +135,6 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
 
   useEffect(() => { if (discovered) setLocalDiscovery(true); }, [discovered]);
   const presenting = open || opening;
-  const cooldown = useTrialCooldown(id as any, open && mode === 'intro');
   useEffect(() => { if (presenting) { onPresentation?.(true); return () => onPresentation?.(false); } }, [onPresentation, presenting]);
   const close = useCallback(() => {
     liveRef.current = false;
@@ -352,7 +350,7 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
   useEffect(() => {
     if (!sample || mode !== 'live') return;
     const next = deadlineFor(sample.data.trial);
-    if (next === undefined && sample.data.trial.phase !== 'cooldown') return;
+    if (next === undefined) return;
     const tick = () => {
       const t = serverNow(sample);
       setClock(t);
@@ -378,7 +376,7 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
     if (!sample || mode !== 'live' || error) return;
     const next = deadlineFor(sample.data.trial);
     const phase = sample.data.trial.phase;
-    if (next === undefined && phase !== 'cooldown') return;
+    if (next === undefined) return;
     const demoPhase = phase === 'prepare' || phase === 'show' || phase === 'gap';
     const schedule = () => {
       if (document.hidden) return;
@@ -664,7 +662,7 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
   const displayedDeadline = displayAt ?? deadline;
   const introImage = entryArt?.art;
   const phase = !ready && !error ? 'loading' : mode === 'intro' ? 'ready' : mode === 'practice' ? 'tutorial'
-    : mode === 'review' ? 'review' : trial?.phase === 'done' || trial?.phase === 'cooldown' || trial?.phase === 'completed'
+    : mode === 'review' ? 'review' : trial?.phase === 'done' || trial?.phase === 'completed'
       ? 'result' : trial?.phase === 'countdown' || !trial ? 'countdown' : 'playing';
   useEffect(() => {
     if (!open || document.hidden) return;
@@ -704,7 +702,7 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
           data-trial-id={id} data-phase={phase} data-shell="stable" data-stage-clock-layout data-testid="trial-overlay" aria-labelledby="fr-trial-title"
           style={shellStyle} onCancel={(event) => { event.preventDefault(); close(); }}>
           {mode === 'intro' && ready && entryArt
-            ? <MasterTrialEntry cooldown={cooldown} art={entryArt} close={closeButton} disabled={!ready || busy} onStart={() => void run(true)}
+            ? <MasterTrialEntry art={entryArt} close={closeButton} disabled={!ready || busy} onStart={() => void run(true)}
                 onPractice={() => { void audio.current?.ready(); setMode('practice'); }} />
             : mode === 'intro'
               ? <>{closeButton}<div className="ft2-sheet fr69-loading-sheet">
@@ -740,7 +738,7 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
             )}
           </div>
           {mode === 'practice' && <footer className="ft2-playfoot">
-            <span>Тренировка не тратит попытку.</span>
+            <span>Тренировка не выдаёт награды.</span>
             <button type="button" className="ft2-secondary" onClick={() => setMode('intro')}>К испытанию</button>
           </footer>}
           {mode === 'live' && phase !== 'result' && <footer className="ft2-playfoot">
@@ -752,16 +750,6 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
             <button type="button" className="ft2-secondary" onClick={close}>Вернуться на карту</button>
           </footer>}
           <div className={`ft2-body-scroll ${styles.serverTrialHidden}`} hidden={phase !== 'result' && mode !== 'review' && !error}>
-            {trial?.phase === 'cooldown' && <div className={styles.status} data-testid="trial-live-cooldown">
-              <strong>На перезарядке</strong>
-              {trial.availableAt > clock
-                ? <p>До следующей попытки: {fmt(trial.availableAt - clock)}</p>
-                : <p>Перезарядка закончилась. Новая попытка начнётся только по нажатию.</p>}
-              <div className={styles.resultActions}>
-                {trial.availableAt <= clock && <button className="ft2-primary" type="button" disabled={busy} onClick={() => void run(true)}>Начать новую попытку</button>}
-                <button className="ft2-secondary" type="button" onClick={close}>Вернуться на карту</button>
-              </div>
-            </div>}
             {trial?.phase === 'completed' && <div className={styles.status}>Испытание уже пройдено.
               <div className={styles.resultActions}><button type="button" className="ft2-primary" onClick={close}>Вернуться на карту</button></div>
             </div>}
@@ -773,8 +761,8 @@ export function MasterTrialHotspot({ id, discovered, muted = false, blocked = fa
                   ? trial.result.won ? 'Сердце города пробудилось' : 'Механизм погас'
                   : trial.result.won ? 'Санта спасён' : 'Доставка задерживается'}</strong>
                 <p>{trial.result.reason}</p><p>{trial.result.score}</p>
-                {!trial.result.won && <p>Следующая попытка будет доступна через 4 часа.</p>}
                 <div className={styles.resultActions}>
+                  {!trial.result.won && <button className="ft2-secondary" type="button" disabled={busy} onClick={() => void run(true)}>Начать новую попытку</button>}
                   {review && <button className="ft2-secondary" type="button" onClick={() => setMode('review')}>Разобрать попытку</button>}
                   <button className="ft2-primary" type="button" onClick={close}>Вернуться на карту</button>
                 </div>

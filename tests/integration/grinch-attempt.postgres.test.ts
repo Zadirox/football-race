@@ -2,7 +2,6 @@ import { strict as assert } from 'node:assert';
 import { randomUUID } from 'node:crypto';
 import { test } from 'vitest';
 import postgres from 'postgres';
-import { WINTER_TRIAL_COOLDOWN_MS } from '@/lib/game/winter-trials';
 import { actOnGrinchAttempt, beginGrinchAttempt } from '@/lib/repo/trials/grinch-attempt';
 import type { GrinchState } from '@/lib/repo/trials/grinch-master.mjs';
 
@@ -46,19 +45,6 @@ test.skipIf(!connection)('Grinch sessions resume, reject forged access, enforce 
          set started_at = now() - interval '100 sec',
              play_at = now() - interval '97 sec',
              expires_at = now() - interval '34 sec'
-       where id = ${first.attemptId}
-    `;
-    const cooldown = await sql.begin((tx) => beginGrinchAttempt(tx, player));
-    assert.equal(cooldown.trial.phase, 'cooldown');
-    assert(cooldown.trial.availableAt <= cooldown.serverTime + WINTER_TRIAL_COOLDOWN_MS);
-    assert(cooldown.trial.availableAt > cooldown.serverTime);
-
-    await sql`
-      update winter_trial_attempts
-         set started_at = started_at - interval '5 hours',
-             play_at = play_at - interval '5 hours',
-             expires_at = expires_at - interval '5 hours',
-             finished_at = finished_at - interval '5 hours'
        where id = ${first.attemptId}
     `;
     const second = await sql.begin((tx) => beginGrinchAttempt(tx, player));

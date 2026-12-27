@@ -47,8 +47,8 @@ export function MasterNightMark({ art, size }: { art: MasterTrialEntryArt; size:
     <g transform="translate(24 24) scale(2)" dangerouslySetInnerHTML={{ __html: art.icon(art.sigil, 24) }} />
   </svg>;
 }
-export function MasterTrialEntry({ cooldown, art, onStart, onPractice, disabled, close }:
-  { cooldown: string | null; art: MasterTrialEntryArt; onStart: () => void; onPractice: () => void; disabled: boolean; close: ReactNode }) {
+export function MasterTrialEntry({ art, onStart, onPractice, disabled, close }:
+  { art: MasterTrialEntryArt; onStart: () => void; onPractice: () => void; disabled: boolean; close: ReactNode }) {
   return <>{close}<div className="ft2-body-scroll" data-t2-scroll>
     <section className="fr66-entry">
       <div className="fr66-poster" style={{ backgroundImage: `url("${art.art}")` }} aria-hidden="true">
@@ -66,8 +66,8 @@ export function MasterTrialEntry({ cooldown, art, onStart, onPractice, disabled,
         {art.timing && <small className="fr68-timing">{art.timing}</small>}
         <p className="fr68-tip"><MasterTrialIcon art={art} name="detect" size={16} /> <span>{art.copy.tip}</span></p>
         <div className="ft2-actions">
-          <button type="button" className="ft2-primary" data-t2="confirm" disabled={disabled || !!cooldown} onClick={onStart}>
-            {cooldown ? <span data-testid="entry-cooldown">Следующая попытка через <span role="timer">{cooldown}</span></span> : art.copy.start} <MasterTrialIcon art={art} name="arrow" size={18} />
+          <button type="button" className="ft2-primary" data-t2="confirm" disabled={disabled} onClick={onStart}>
+            {art.copy.start} <MasterTrialIcon art={art} name="arrow" size={18} />
           </button>
           <button type="button" className="ft2-secondary" data-t2="tutorial" disabled={disabled} onClick={onPractice}>{art.tutorial}</button>
         </div>

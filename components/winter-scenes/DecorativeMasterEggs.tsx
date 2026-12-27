@@ -40,7 +40,6 @@ export function DecorativeMasterEggs({ discoveries, muted, moving, busy, onScene
   const sceneRef = useRef<EggActivation | null>(null);
   const focus = useRef<HTMLButtonElement | null>(null);
   const timers = useRef<number[]>([]);
-  const cooldown = useRef(new Map<string, number>());
   const variants = useRef(new Map<string, number>());
   const [discovered, setDiscovered] = useState<readonly string[]>(discoveries);
   const [sheet, setSheet] = useState<EggActivation | null>(null);
@@ -71,9 +70,6 @@ export function DecorativeMasterEggs({ discoveries, muted, moving, busy, onScene
   }, []);
   useEffect(() => { if (muted) audio.current?.stop(); }, [muted]);
   const settle = useCallback((dismiss: boolean) => {
-    if (sceneRef.current) {
-      cooldown.current.set(sceneRef.current.definition.id, performance.now() / 1000 + sceneRef.current.definition.cooldown);
-    }
     sceneRef.current = null;
     onScene(null);
     setLive(false);
@@ -87,7 +83,7 @@ export function DecorativeMasterEggs({ discoveries, muted, moving, busy, onScene
     const now = performance.now() / 1000;
     const replay = discovered.includes(def.id);
     if (!canActivate(replay ? { ...def, condition: 'always' } : def, {
-      enabled: true, active: false, until: cooldown.current.get(def.id) ?? 0, now, isMoving: moving, found: discovered.length,
+      enabled: true, active: false, until: 0, now, isMoving: moving, found: discovered.length,
     })) return;
     opening.current = true;
     setNotice('');

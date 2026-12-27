@@ -339,7 +339,7 @@ export function GrinchTrial({
           {trial.result.won ? (
             <button type="button" className="winter-trial__action" onClick={onWon}>Забрать награду</button>
           ) : (
-            <button type="button" className="winter-trial__action" onClick={onClose}>Понятно</button>
+            <button type="button" className="winter-trial__action" onClick={() => { setData(null); setRetry(n => n + 1); }}>Попробовать снова</button>
           )}
         </article>
       )}
@@ -351,18 +351,6 @@ export function GrinchTrial({
             <p>Пасхалка открыта, награда в коллекции.</p>
           </div>
           <button type="button" className="winter-trial__action" onClick={onClose}>Закрыть досье</button>
-        </article>
-      )}
-      {trial?.phase === 'cooldown' && (
-        <article className="memory-file memory-v67 memory-interview winter-trial__result">
-          <div className="memory-question">
-            <span className="memory-kicker">Повторная попытка</span>
-            <h2 tabIndex={-1}>Гринч спрятался</h2>
-            <p>{trial.availableAt > now + offset
-              ? `Новая попытка будет доступна через ${Math.ceil((trial.availableAt - (now + offset)) / 60000)} мин.`
-              : 'Перезарядка закончилась. Вернись к сценке, чтобы начать новую попытку.'}</p>
-          </div>
-          <button type="button" className="winter-trial__action" onClick={onClose}>Вернуться на карту</button>
         </article>
       )}
     </div>

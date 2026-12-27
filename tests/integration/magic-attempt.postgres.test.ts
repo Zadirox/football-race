@@ -7,7 +7,7 @@ import {
   beginGrinchTrialAction, beginMagicTrialAction, playMagicTrialAction, voidMagicInterruptedDemoAction,
   beginMagicCoreTrialAction, playMagicCoreTrialAction, getMagicCoreChanceStatusAction,
 } from '@/lib/actions/winter-trials';
-import { WINTER_TRIAL_VERSION, WINTER_TRIAL_IDS, WINTER_TRIAL_COOLDOWN_MS } from '@/lib/game/winter-trials';
+import { WINTER_TRIAL_VERSION, WINTER_TRIAL_IDS } from '@/lib/game/winter-trials';
 import { createMagicState } from '@/lib/repo/trials/magic';
 import { MAGIC_CORE_RULES_VERSION, MAGIC_CORE_MAX_PLAY_MS, createMagicCoreState, advanceMagicCoreState, viewMagicCoreState, type MagicCoreState, type MagicCoreAction } from '@/lib/repo/trials/magic-core';
 import { readTrialCooldown } from '@/lib/repo/trials/cooldown';
@@ -144,10 +144,10 @@ test.skipIf(!safeDb)('ART-11 legacy incomplete attempt voided without penalty, o
       .toMatchObject({ok:true,data:{trial:{phase:'core',slot:1,hits:1,slotResolved:false}}});
     await shiftTestClock(attemptId,40_000);
     expect(await readTrialCooldown(sql,first,'magic')).toBeNull();
-    expect(await playMagicCoreTrialAction({attemptId})).toMatchObject({ok:true,data:{trial:{phase:'done',result:{won:false}},chances:{remaining:2,availableAt:null}}});
-    expect(await playMagicCoreTrialAction({attemptId})).toMatchObject({ok:true,data:{trial:{phase:'done',result:{won:false}},chances:{remaining:2,availableAt:null}}});
-    expect(await getMagicCoreChanceStatusAction()).toMatchObject({ok:true,data:{remaining:2,active:false}});
-    expect(await beginMagicCoreTrialAction()).toMatchObject({ok:true,data:{trial:{phase:'countdown'},chances:{remaining:2,active:true,availableAt:null}}});
+    expect(await playMagicCoreTrialAction({attemptId})).toMatchObject({ok:true,data:{trial:{phase:'done',result:{won:false}},chances:{remaining:3,availableAt:null}}});
+    expect(await playMagicCoreTrialAction({attemptId})).toMatchObject({ok:true,data:{trial:{phase:'done',result:{won:false}},chances:{remaining:3,availableAt:null}}});
+    expect(await getMagicCoreChanceStatusAction()).toMatchObject({ok:true,data:{remaining:3,active:false}});
+    expect(await beginMagicCoreTrialAction()).toMatchObject({ok:true,data:{trial:{phase:'countdown'},chances:{remaining:3,active:true,availableAt:null}}});
     expect(await beginGrinchTrialAction()).toMatchObject({ok:true,data:{trial:{phase:'countdown'}}});
     expect(await sql`select * from winter_trial_wins where profile_id=${first}`).toHaveLength(0);
     expect(await sql`select * from achievement_grants where profile_id=${first}`).toHaveLength(0);
@@ -185,10 +185,10 @@ test.skipIf(!safeDb).each([1,2,3])('ART-11.1 7/8 → 8/8 victory on chance %i, a
     for(let lost=0;lost<chance-1;lost++) {
       const bad=getAttempt(await beginMagicCoreTrialAction());
       await shiftTestClock(bad,40_000);
-      expect(await playMagicCoreTrialAction({attemptId:bad})).toMatchObject({ok:true,data:{trial:{phase:'done',result:{won:false}},chances:{remaining:2-lost,availableAt:null}}});
+      expect(await playMagicCoreTrialAction({attemptId:bad})).toMatchObject({ok:true,data:{trial:{phase:'done',result:{won:false}},chances:{remaining:3,availableAt:null}}});
     }
     const start=await beginMagicCoreTrialAction();
-    expect(start).toMatchObject({ok:true,data:{chances:{remaining:4-chance,active:true}}});
+    expect(start).toMatchObject({ok:true,data:{chances:{remaining:3,active:true}}});
     const id=getAttempt(start);
     let lastAction: MagicCoreAction | undefined;
     for(let i=0;i<18;i++) {
@@ -247,7 +247,7 @@ test.skipIf(!safeDb)('ART-11.1 rollback preserves active core timer/state and al
     login.profileId=id;
     const failed=getAttempt(await beginMagicCoreTrialAction());
     await shiftTestClock(failed,40_000);
-    expect(await playMagicCoreTrialAction({attemptId:failed})).toMatchObject({ok:true,data:{chances:{remaining:2}}});
+    expect(await playMagicCoreTrialAction({attemptId:failed})).toMatchObject({ok:true,data:{chances:{remaining:3}}});
     const pending=getAttempt(await beginMagicCoreTrialAction());
     const completed=await legacy(won,'magic','won',true);
     await sql`update winter_trial_attempts set rules_version=${MAGIC_CORE_ATTEMPT_VERSION} where id=${completed}`;
@@ -269,86 +269,41 @@ test.skipIf(!safeDb)('ART-11.1 rollback preserves active core timer/state and al
     const upgrade=readFileSync('supabase/migrations/20270102_art11_1_magic_triple_chance.sql','utf8');
     const upgrader=postgres(connection!,{max:1,onnotice(){}});
     try { await upgrader.unsafe(upgrade); await upgrader.unsafe(upgrade); } finally { await upgrader.end(); }
-    expect(await beginMagicCoreTrialAction()).toMatchObject({ok:true,data:{attemptId:pending,chances:{remaining:2,active:true}}});
+    expect(await beginMagicCoreTrialAction()).toMatchObject({ok:true,data:{attemptId:pending,chances:{remaining:3,active:true}}});
   } finally { await cleanup([id,won]); }
 }, 30_000);
 
-test.skipIf(!safeDb)('ART-11.1 cycles: 3→2→1→0, historical losses ignored, exact four hours, no bypass from duplicates or F5', async () => {
-  configure(); const id=randomUUID(), second=randomUUID(); const sql=db();
+test.skipIf(!safeDb)('ignores active historical cooldown, permits five losses and resumes one active attempt', async () => {
+  configure();
+  const id = randomUUID();
+  const sql = db();
   try {
-    await player(id);await player(second); login.profileId=id;
-    // Historical loss of the rune game and previous core version is not a debit.
-    const priorRune=await legacy(id,'magic','lost');
-    const priorCore=await legacy(id,'magic','lost');
-    await sql`update winter_trial_attempts set rules_version=${MAGIC_CORE_RULES_VERSION} where id=${priorCore}`;
-    expect(await readTrialCooldown(sql,id,'magic')).toBeNull();
-    expect(await getMagicCoreChanceStatusAction()).toMatchObject({ok:true,data:{remaining:3,max:3,active:false,availableAt:null}});
-    expect(await sql`select * from winter_magic_attempt_cycles where profile_id=${id}`).toHaveLength(0);
-    const attempts: string[]=[];
-    for(let i=0;i<3;i++) {
-      const begin=await beginMagicCoreTrialAction(); const attemptId=getAttempt(begin);attempts.push(attemptId);
-      expect(begin).toMatchObject({ok:true,data:{chances:{remaining:3-i,active:true,availableAt:null}}});
-      const [a,b]=await Promise.all([beginMagicCoreTrialAction(),beginMagicCoreTrialAction()]);
-      expect(getAttempt(a)).toBe(attemptId); expect(getAttempt(b)).toBe(attemptId);
-      expect(await getMagicCoreChanceStatusAction()).toMatchObject({ok:true,data:{remaining:3-i,active:true,activeAttemptId:attemptId}});
-      // Closing/F5 cannot discard the active attempt. Status must actually seal loss;
-      // read-only legacy cooldown endpoint must project the third loss alone.
-      await shiftTestClock(attemptId,40_000);
-      const advisory=await readTrialCooldown(sql,id,'magic');
-      if(i<2) expect(advisory).toBeNull(); else expect(advisory).not.toBeNull();
-      const resolved=await Promise.all([getMagicCoreChanceStatusAction(),playMagicCoreTrialAction({attemptId}),playMagicCoreTrialAction({attemptId})]);
-      expect(resolved[0]).toMatchObject({ok:true,data:{remaining:2-i,active:false,activeAttemptId:null}});
-      for(const result of resolved.slice(1)) expect(result).toMatchObject({ok:true,data:{trial:{phase:'done',result:{won:false}},chances:{remaining:2-i,active:false}}});
-      const [cycle]=await sql<{losses:number;cooldown_until:Date|null}[]>`select losses,cooldown_until from winter_magic_attempt_cycles where profile_id=${id}`;
-      expect(cycle?.losses).toBe(i+1);
-      const [lost]=await sql<{status:string;finished_at:Date}[]>`select status,finished_at from winter_trial_attempts where id=${attemptId}`;
-      expect(lost?.status).toBe('lost');
-      if(i<2) expect(cycle?.cooldown_until).toBeNull();
-      else {
-        expect(cycle!.cooldown_until!.getTime()-lost!.finished_at.getTime()).toBe(WINTER_TRIAL_COOLDOWN_MS);
-        expect(advisory!.availableAt).toBe(cycle!.cooldown_until!.getTime());
-        expect(await beginMagicCoreTrialAction()).toMatchObject({ok:true,data:{trial:{phase:'cooldown',availableAt:advisory!.availableAt},chances:{remaining:0,active:false,availableAt:advisory!.availableAt}}});
-      }
+    await player(id);
+    login.profileId = id;
+    await sql`insert into winter_magic_attempt_cycles (profile_id, losses, cooldown_until)
+      values (${id}, 3, clock_timestamp() + interval '4 hours')`;
+    const cycleBefore = await sql`select * from winter_magic_attempt_cycles where profile_id=${id}`;
+    const prior = await legacy(id, 'magic', 'lost');
+    const attempts = new Set<string>();
+    for (let n = 0; n < 5; n++) {
+      const current = getAttempt(await beginMagicCoreTrialAction());
+      expect(attempts.has(current)).toBe(false);
+      attempts.add(current);
+      expect(getAttempt(await beginMagicCoreTrialAction())).toBe(current);
+      expect(await getMagicCoreChanceStatusAction()).toMatchObject({ ok: true, data: { activeAttemptId: current, availableAt: null } });
+      await shiftTestClock(current, 40_000);
+      const lost = await Promise.all([playMagicCoreTrialAction({ attemptId: current }), playMagicCoreTrialAction({ attemptId: current })]);
+      for (const result of lost) expect(result).toMatchObject({ ok: true, data: { trial: { phase: 'done', result: { won: false } }, chances: { active: false, availableAt: null } } });
+      expect(await readTrialCooldown(sql, id, 'magic')).toBeNull();
     }
-    expect(await sql`select id from winter_trial_attempts where profile_id=${id} and rules_version=${MAGIC_CORE_ATTEMPT_VERSION}`).toHaveLength(3);
-    expect(await sql`select id from winter_trial_attempts where id in (${priorRune},${priorCore}) and status='lost'`).toHaveLength(2);
+    const next = getAttempt(await beginMagicCoreTrialAction());
+    expect(attempts.has(next)).toBe(false);
+    expect(await sql`select * from winter_magic_attempt_cycles where profile_id=${id}`).toEqual(cycleBefore);
+    expect(await sql`select id from winter_trial_attempts where profile_id=${id} and status='lost'`).toHaveLength(6);
+    expect(await sql`select id from winter_trial_attempts where id=${prior} and status='lost'`).toHaveLength(1);
     expect(await sql`select * from winter_trial_wins where profile_id=${id}`).toHaveLength(0);
-    // Controlled DB clock boundary, never alter client timestamps.
-    await sql`update winter_magic_attempt_cycles set cooldown_until=clock_timestamp()+interval '1 second' where profile_id=${id}`;
-    const before=await getMagicCoreChanceStatusAction();
-    expect(before).toMatchObject({ok:true,data:{remaining:0}});
-    if(!before.ok || before.data.availableAt===null) throw Error('Expected cooldown');
-    expect(before.data.availableAt-before.data.serverTime).toBeGreaterThan(0);
-    expect(before.data.availableAt-before.data.serverTime).toBeLessThanOrEqual(1000);
-    const blocked=await beginMagicCoreTrialAction();
-    expect(blocked).toMatchObject({ok:true,data:{trial:{phase:'cooldown',availableAt:before.data.availableAt},chances:{remaining:0,active:false}}});
-    if(!blocked.ok || blocked.data.chances.availableAt===null) throw Error('Expected blocked start');
-    expect(blocked.data.chances.availableAt-blocked.data.serverTime).toBeGreaterThan(0);
-    expect(blocked.data.chances.availableAt-blocked.data.serverTime).toBeLessThanOrEqual(1000);
-    await sql`update winter_magic_attempt_cycles set cooldown_until=clock_timestamp() where profile_id=${id}`;
-    expect(await getMagicCoreChanceStatusAction()).toMatchObject({ok:true,data:{remaining:3,active:false,availableAt:null}});
-    expect(await readTrialCooldown(sql,id,'magic')).toBeNull();
-    const restarted=getAttempt(await beginMagicCoreTrialAction());
-    expect(restarted).not.toBe(attempts[2]);
-    expect(await getMagicCoreChanceStatusAction()).toMatchObject({ok:true,data:{remaining:3,active:true}});
-    // A very old terminal retry cannot debit the fresh cycle.
-    expect(await playMagicCoreTrialAction({attemptId:attempts[0]})).toMatchObject({ok:true,data:{chances:{remaining:3,active:true}}});
-    await shiftTestClock(restarted,40_000);
-    expect(await playMagicCoreTrialAction({attemptId:restarted})).toMatchObject({ok:true,data:{chances:{remaining:2}}});
-    for(let i=0;i<2;i++) {
-      const current=getAttempt(await beginMagicCoreTrialAction());
-      await shiftTestClock(current,40_000);
-      const lost=await playMagicCoreTrialAction({attemptId:current});
-      expect(lost).toMatchObject({ok:true,data:{chances:{remaining:1-i,active:false}}});
-    }
-    const [repeated]=await sql<{losses:number;cooldown_until:Date|null}[]>`select losses,cooldown_until from winter_magic_attempt_cycles where profile_id=${id}`;
-    expect(repeated?.losses).toBe(3);expect(repeated?.cooldown_until).not.toBeNull();
-    expect(await beginMagicCoreTrialAction()).toMatchObject({ok:true,data:{trial:{phase:'cooldown'},chances:{remaining:0}}});
-    // Another account starts with a separate three chances.
-    login.profileId=second;
-    expect(await getMagicCoreChanceStatusAction()).toMatchObject({ok:true,data:{remaining:3,active:false}});
-    expect(await playMagicCoreTrialAction({attemptId:restarted})).toMatchObject({ok:false,code:'NOT_FOUND'});
-  } finally { await cleanup([id,second]); }
+    expect(await sql`select * from achievement_grants where profile_id=${id}`).toHaveLength(0);
+  } finally { await cleanup([id]); }
 }, 30_000);
 
 test.skipIf(!safeDb)('ART-11.0 running core is adopted without reset; trusted technical void never debits', async () => {
@@ -371,9 +326,9 @@ test.skipIf(!safeDb)('ART-11.0 running core is adopted without reset; trusted te
     const next=getAttempt(await beginMagicCoreTrialAction());expect(next).not.toBe(pending);
     expect(await getMagicCoreChanceStatusAction()).toMatchObject({ok:true,data:{remaining:3,active:true,activeAttemptId:next}});
     await shiftTestClock(next,40_000);
-    expect(await playMagicCoreTrialAction({attemptId:next})).toMatchObject({ok:true,data:{chances:{remaining:2,active:false}}});
+    expect(await playMagicCoreTrialAction({attemptId:next})).toMatchObject({ok:true,data:{chances:{remaining:3,active:false}}});
     const technical=getAttempt(await beginMagicCoreTrialAction());
     await sql`update winter_trial_attempts set status='voided',finished_at=greatest(play_at,clock_timestamp()) where id=${technical}`;
-    expect(await getMagicCoreChanceStatusAction()).toMatchObject({ok:true,data:{remaining:2,active:false,availableAt:null}});
+    expect(await getMagicCoreChanceStatusAction()).toMatchObject({ok:true,data:{remaining:3,active:false,availableAt:null}});
   } finally { await cleanup([id]); }
 },30_000);

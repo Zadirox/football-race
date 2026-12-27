@@ -14,14 +14,13 @@ const engine = {
 export async function beginFanAttempt(tx: TransactionSql, profileId: string) {
   const snapshot = await beginTrialAttempt(engine as any, tx, profileId);
   const trial = snapshot.trial as { phase?: unknown };
-  const phase = trial.phase;
-  if (phase !== 'completed' && phase !== 'cooldown') return snapshot;
+  if (trial.phase !== 'completed') return snapshot;
   // Read only: reopening a terminal attempt does not call the verifier or
   // replay awards. Old rules/archives without a compatible review stay opaque.
   const [previous] = await tx<{ play_at: Date; game_state: Parameters<typeof viewFootballState>[1] }[]>`
     select play_at, game_state from winter_trial_attempts
       where profile_id = ${profileId} and trial_id = 'fan' and rules_version = ${WINTER_TRIAL_VERSION}
-        and (case when ${phase === 'completed'} then status = 'won' else status in ('lost','expired') end)
+        and status = 'won'
       order by finished_at desc limit 1
   `;
   if (!previous?.game_state?.result) return snapshot;

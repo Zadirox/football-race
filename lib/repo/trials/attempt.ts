@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import type { JSONValue, TransactionSql } from 'postgres';
 import { AppError } from '@/lib/errors';
-import { SECRET_HUNTER_ID, WINTER_TRIAL_COOLDOWN_MS, WINTER_TRIAL_COUNTDOWN_MS, WINTER_TRIAL_VERSION, type WinterTrialId } from '@/lib/game/winter-trials';
+import { SECRET_HUNTER_ID, WINTER_TRIAL_COUNTDOWN_MS, WINTER_TRIAL_VERSION, type WinterTrialId } from '@/lib/game/winter-trials';
 import { creditVerifiedTrialWin, reconcileWinterTrialProgress } from '@/lib/repo/winter-trial-progress';
 import { MAGIC_CORE_RULES_VERSION } from './magic-core';
-import { MAGIC_CORE_ATTEMPT_VERSION, readMagicCoreCycle, projectMagicCoreChances, prepareMagicCoreCycle, recordMagicCoreLoss, magicCoreChancesAt } from './magic-core-chances';
+import { MAGIC_CORE_ATTEMPT_VERSION, magicCoreChancesAt } from './magic-core-chances';
 
 
 type TrialState = JSONValue & { result: { at: number; won: boolean } | null };
@@ -176,17 +176,6 @@ async function updateAttempt<State extends TrialState, Action, View>(
     const finishedAt = state.result ? new Date(playAt + state.result.at).toISOString() : null;
     if (status === 'won' && finishedAt) {
       secretHunterRewardUnlocked = await finalizeWonAttemptAtomically(tx, row.id, row.profile_id, state, finishedAt);
-    } else if (isTripleMagic(engine) && status === 'lost' && finishedAt) {
-      // The persisted active→lost transition is the only debit trigger.
-      // Both writes are in the same transaction, under the profile lock.
-      const rows = await tx<{ id: string }[]>`
-        update winter_trial_attempts
-           set game_state = ${tx.json(state)}, status = 'lost', finished_at = ${finishedAt}::timestamptz
-         where id = ${row.id} and status = 'active' and rules_version = ${MAGIC_CORE_ATTEMPT_VERSION}
-         returning id
-      `;
-      if (rows.length === 1) await recordMagicCoreLoss(tx, row.profile_id, playAt + state.result!.at);
-      else throw new AppError('CONFLICT_RETRY');
     } else {
       await tx`
         update winter_trial_attempts
@@ -208,8 +197,7 @@ async function updateAttempt<State extends TrialState, Action, View>(
       attemptId: row.id,
       serverTime: now,
       trial: engine.view(state, playAt, now),
-      ...(state.result ? { secretHunterProgress: await trialWinCount(tx, row.profile_id),
-        ...(!state.result.won && !isTripleMagic(engine) ? { cooldownAvailableAt: playAt + state.result.at + WINTER_TRIAL_COOLDOWN_MS } : {}) } : {}),
+      ...(state.result ? { secretHunterProgress: await trialWinCount(tx, row.profile_id) } : {}),
       ...(secretHunterRewardUnlocked ? { secretHunterRewardUnlocked: true as const } : {}),
     },
   };
@@ -258,23 +246,6 @@ export async function beginTrialAttempt<State extends TrialState, Action, View>(
   if (orphanWon) {
     await creditWonAttemptIfNeeded(tx, orphanWon.profile_id, orphanWon.id);
     return { serverTime: now, secretHunterProgress: await trialWinCount(tx, profileId), trial: { phase: 'completed' as const } };
-  }
-
-  if (isTripleMagic(engine)) {
-    const chances = projectMagicCoreChances(await readMagicCoreCycle(tx, profileId), now);
-    if (chances.availableAt !== null) {
-      return { serverTime: now, secretHunterProgress: await trialWinCount(tx, profileId), trial: { phase: 'cooldown' as const, availableAt: chances.availableAt } };
-    }
-    await prepareMagicCoreCycle(tx, profileId, now);
-  } else {
-    const [failure] = await tx<{ finished_at: Date }[]>`
-      select finished_at from winter_trial_attempts
-       where profile_id = ${profileId} and trial_id = ${engine.id} and status in ('lost', 'expired')
-       order by finished_at desc
-       limit 1
-    `;
-    const availableAt = failure ? failure.finished_at.getTime() + WINTER_TRIAL_COOLDOWN_MS : 0;
-    if (availableAt > now) return { serverTime: now, secretHunterProgress: await trialWinCount(tx, profileId), trial: { phase: 'cooldown' as const, availableAt } };
   }
 
   const seed = randomUUID();

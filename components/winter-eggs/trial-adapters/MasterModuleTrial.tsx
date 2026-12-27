@@ -13,7 +13,6 @@ import {
 } from '@/lib/actions/winter-trials';
 import styles from './master-trial.module.css';
 import terminalStyles from './trial-terminal.module.css';
-import { useTrialCooldown } from '@/components/winter-scenes/TrialCooldown';
 import { nextMasterWarning, isLowTime, isModulePlayClock, type WarningHistory } from './master-timer-warning';
 
 import {
@@ -25,7 +24,7 @@ type TrialId = ModuleId;
 type MasterAudio = { open: (id: TrialId, options?: { deferUnlock: boolean }) => void; playVoice: (url: string, options?: { terminal?: boolean; opening?: boolean }) => Promise<boolean>; warmWarehouseIntro: () => void; setArrangement: (stage: number) => boolean; refreshMusicGate: () => void; setMute: (muted: boolean) => void; setSuspended: (hidden: boolean) => void; setPhase: (phase: string) => void; ready: () => Promise<boolean>; sound: (kind: string, value?: number) => boolean; dispose: () => Promise<void>; };
 type MasterApi = { reduced: boolean; send: (action: ModuleAction) => boolean | void; pending?: () => readonly ModuleAction[]; projectFootball?: () => { pairs: string[]; order: string[] } | undefined; sound: MasterAudio['sound']; now: () => number; timer?: (deadline: number, label: string) => void; done?: () => void; preflight?: boolean; record?: (...args: any[]) => void; playVoice?: MasterAudio["playVoice"]; arrange?: MasterAudio["setArrangement"]; isMuted?: () => boolean; freshShift?: () => boolean; };
 type MasterGame = { assets?: readonly string[]; start?: (...args: any[]) => any; view: (host: HTMLElement, state: unknown, api: MasterApi) => void; animate?: (host: HTMLElement, state: unknown, now: number, api: MasterApi) => void; tutorial?: (host: HTMLElement, api: MasterApi) => (() => void) | void; dispose?: (host: HTMLElement) => void; suspend?: (host: HTMLElement) => void; review?: (...args: any[]) => unknown; present?: (state: any) => boolean; resultReaction?: (result: { won: boolean }, api: Pick<MasterApi, "isMuted" | "playVoice">, host: HTMLElement) => (() => void) | void; };
-type Snapshot = { attemptId?: string; serverTime: number; secretHunterRewardUnlocked?: boolean; secretHunterProgress?: number; cooldownAvailableAt?: number; lastReview?: unknown; trial: any };
+type Snapshot = { attemptId?: string; serverTime: number; secretHunterRewardUnlocked?: boolean; secretHunterProgress?: number; lastReview?: unknown; trial: any };
 
 const META: Record<TrialId, { title: string; styles: string; module: string; countdownLabel: string; clockLabel: string }> = {
   gift: { title: 'Захват подарков', styles: '/trials/games/puzzles.css', module: '/trials/chaos/claw.js', countdownLabel: 'До старта', clockLabel: 'Время' },
@@ -120,7 +119,6 @@ export function MasterModuleTrial({ id, open, muted = false, onClose, onReward, 
   const countTick = useRef(0);
   const lastResult = useRef<string | null>(null);
   const router = useRouter();
-  const cooldown = useTrialCooldown(id as any, open && mode === 'intro');
   const mutedRef = useRef(muted); mutedRef.current = muted;
   const retainBody = useCallback((node: HTMLDivElement | null) => {
     if (node === null && bodyRef.current) {
@@ -336,7 +334,7 @@ export function MasterModuleTrial({ id, open, muted = false, onClose, onReward, 
     const trial = sample.data.trial;
     if (trial?.phase === 'done' || trial?.phase === 'completed') return;
     const absDeadline = trial?.deadlineAt ?? (trial?.phase === 'countdown' ? trial.playAt : undefined);
-    if (absDeadline === undefined && trial?.phase !== 'cooldown' && trial?.phase !== 'done' && trial?.phase !== 'completed') return;
+    if (absDeadline === undefined && trial?.phase !== 'done' && trial?.phase !== 'completed') return;
     const tick = () => {
       const t = serverNow(sample); setClock(t);
       if (trial?.phase === 'countdown') {
@@ -353,14 +351,14 @@ export function MasterModuleTrial({ id, open, muted = false, onClose, onReward, 
       }
     };
     tick();
-    const timer = window.setInterval(tick, trial?.phase === 'cooldown' ? 1000 : 100);
+    const timer = window.setInterval(tick, 100);
     return () => window.clearInterval(timer);
   }, [sample, mode, id]);
 
   useEffect(() => {
     if (!sample || mode !== 'live' || error) return;
     const trial = sample.data.trial;
-    if (['done', 'completed', 'cooldown'].includes(trial?.phase)) return;
+    if (['done', 'completed'].includes(trial?.phase)) return;
     const deadline = trial?.deadlineAt ?? (trial?.phase === 'countdown' ? trial.playAt : undefined);
     if (deadline === undefined) return;
     const timer = window.setTimeout(() => { if (!document.hidden) void run(); }, Math.max(35, deadline - serverNow(sample) + 35));
@@ -373,7 +371,7 @@ export function MasterModuleTrial({ id, open, muted = false, onClose, onReward, 
   useEffect(() => {
     if (!sample || mode !== 'live' || error) return;
     const trial = sample.data.trial;
-    if (!trial || trial.phase === 'done' || trial.phase === 'completed' || trial.phase === 'cooldown') return;
+    if (!trial || trial.phase === 'done' || trial.phase === 'completed') return;
     const poll = window.setInterval(() => { if (!document.hidden && !inflight.current) void run(); }, 700);
     return () => window.clearInterval(poll);
   }, [sample, mode, error, run]);
@@ -416,7 +414,7 @@ export function MasterModuleTrial({ id, open, muted = false, onClose, onReward, 
 
   const stage = sample?.data.trial?.phase;
   const mountedPlay = mode === 'live' && ready && stage !== undefined &&
-    !['done', 'cooldown', 'completed', 'countdown'].includes(stage);
+    !['done', 'completed', 'countdown'].includes(stage);
   useLayoutEffect(() => {
     const host = bodyRef.current; const master = game.current; const trial = sample?.data.trial;
     if (!host || !master || !ready || mode !== 'live') return;
@@ -474,7 +472,7 @@ export function MasterModuleTrial({ id, open, muted = false, onClose, onReward, 
   const trial = sample?.data.trial;
   const review = trial?.review ?? sample?.data.lastReview;
   const result = trial?.phase === 'done' ? trial.result : undefined;
-  const terminal = mode === 'review' || mode === 'live' && ['done', 'cooldown', 'completed'].includes(trial?.phase);
+  const terminal = mode === 'review' || mode === 'live' && ['done', 'completed'].includes(trial?.phase);
   useEffect(() => {
     if (terminal) resultTitle.current?.focus({ preventScroll: true });
   }, [terminal, mode, trial?.phase]);
@@ -490,7 +488,7 @@ export function MasterModuleTrial({ id, open, muted = false, onClose, onReward, 
   }, [id, mode, review]);
 
   if (!open) return null;
-  const phase = !ready && !error ? 'loading' : mode === 'intro' ? 'ready' : mode === 'practice' ? 'tutorial' : mode === 'review' ? 'review' : trial?.phase === 'done' || trial?.phase === 'cooldown' || trial?.phase === 'completed' ? 'result' : trial?.phase === 'countdown' || !trial ? 'countdown' : 'playing';
+  const phase = !ready && !error ? 'loading' : mode === 'intro' ? 'ready' : mode === 'practice' ? 'tutorial' : mode === 'review' ? 'review' : trial?.phase === 'done' || trial?.phase === 'completed' ? 'result' : trial?.phase === 'countdown' || !trial ? 'countdown' : 'playing';
   const shellStyle = { ...masterShellBox, ...(terminal ? { height: 'min(810px,calc(100dvh - clamp(12px,3vh,36px)))' } : {}),
     '--accent': entryArt?.accent, '--scene': terminal ? '#101a28' : entryArt?.dark } as CSSProperties;
   const closeButton = <button type="button" className="ft2-close" onClick={onClose} aria-label="Закрыть">{entryArt ? <MasterTrialIcon art={entryArt} name="close" size={22} /> : '×'}</button>;
@@ -503,15 +501,8 @@ export function MasterModuleTrial({ id, open, muted = false, onClose, onReward, 
   const progress = typeof confirmedProgress === 'number' && Number.isInteger(confirmedProgress) && confirmedProgress >= 0 && confirmedProgress <= 8
     ? confirmedProgress : undefined;
   const resultHeading = result?.won || trial?.phase === 'completed' ? 'Испытание пройдено'
-    : result?.timedOut ? 'Время вышло' : trial?.phase === 'cooldown' ? 'На перезарядке'
+    : result?.timedOut ? 'Время вышло'
       : result ? 'Испытание не пройдено' : 'Итог пока недоступен';
-  const retake = trial?.phase === 'cooldown' && trial.availableAt <= clock;
-  const availableAt = sample?.data.cooldownAvailableAt;
-  const availableLabel = typeof availableAt === 'number' && Number.isFinite(availableAt) &&
-    Math.abs(availableAt) < 8.64e15
-    ? new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(availableAt)
-    : null;
-
   return createPortal(
     <dialog ref={panel} className={`fr-trial-dialog fr-editorial67 fr-editorial68 fr-night69 fr-director-shell ${reducedMotion ? 'fr-trial-quiet' : ''} ${!shellReady ? styles.loadingFallback : ''}`.trim()}
       data-trial-id={id} data-phase={phase} data-shell="stable" data-stage-clock-layout data-testid="trial-overlay" aria-labelledby="fr-trial-title"
@@ -527,8 +518,7 @@ export function MasterModuleTrial({ id, open, muted = false, onClose, onReward, 
           </header>
           <div ref={reviewRoot} className={`${terminalStyles.reviewBody} r53-content fr691-review-content`} />
           <div className={terminalStyles.actions}><button type="button" className="ft2-secondary" onClick={() => setMode('live')}>К результату</button></div>
-        </section> : <div className={terminalStyles.center} data-won={result?.won} ref={reactionRoot}
-          data-testid={trial?.phase === 'cooldown' ? 'trial-live-cooldown' : undefined}>
+        </section> : <div className={terminalStyles.center} data-won={result?.won} ref={reactionRoot}>
           {entryArt && <span className={terminalStyles.plate}><MasterNightMark art={entryArt} size={100} /></span>}
           <p className={terminalStyles.eyebrow}>{descriptor.title}</p>
           <h2 className={terminalStyles.title} id="fr-trial-title" tabIndex={-1} ref={resultTitle}>{resultHeading}</h2>
@@ -542,28 +532,24 @@ export function MasterModuleTrial({ id, open, muted = false, onClose, onReward, 
           {result?.reason && result.reason !== resultHeading && !footballResult && <p className={terminalStyles.explanation}>{result.reason}</p>}
           {progress !== undefined && <p className={terminalStyles.progress}>Тайны Зимней столицы: {progress} из 8 испытаний пройдено.</p>}
           {result?.won && sample?.data.secretHunterRewardUnlocked && <p className={terminalStyles.reward}>Аура «Похититель Рождества» добавлена в коллекцию.</p>}
-          {trial?.phase === 'cooldown' && <p className={terminalStyles.explanation}>{retake
-            ? 'Можно начать новую попытку.' : `До следующей попытки: ${fmt(trial.availableAt - clock)}`}</p>}
-          {result && !result.won && <p className={terminalStyles.explanation}>{availableLabel
-            ? `Новая попытка: ${availableLabel}.` : 'Новая попытка доступна через 4 часа после завершения.'}</p>}
           {trial?.phase === 'done' && !result && <p className={terminalStyles.explanation} role="status">Не удалось показать итог попытки. Можно прочитать его ещё раз.</p>}
           <div className={terminalStyles.actions} data-wh-result-actions={id === 'passenger' ? '' : undefined}>
             <button type="button" className="ft2-primary" data-primary onClick={onClose}>Вернуться на карту</button>
             {review && <button className="ft2-secondary" type="button" aria-label="Разобрать попытку" onClick={() => setMode('review')}>Разбор</button>}
-            {retake && <button className="ft2-secondary" type="button" disabled={busy} onClick={() => void run(undefined, true)}>Начать новую попытку</button>}
+            {result && !result.won && <button className="ft2-secondary" type="button" disabled={busy} onClick={() => void run(undefined, true)}>Начать новую попытку</button>}
             {trial?.phase === 'done' && !result && <button className="ft2-secondary" type="button" disabled={busy} onClick={() => void run()}>Обновить итог</button>}
           </div>
         </div>}
       </div> : <>
       {mode === 'intro' && ready && entryArt
-        ? <MasterTrialEntry cooldown={cooldown} art={entryArt} close={closeButton} disabled={!ready || busy} onStart={() => void run(undefined, true)} onPractice={() => { void audio.current?.ready(); setMode('practice'); }} />
+        ? <MasterTrialEntry art={entryArt} close={closeButton} disabled={!ready || busy} onStart={() => void run(undefined, true)} onPractice={() => { void audio.current?.ready(); setMode('practice'); }} />
         : mode === 'intro'
           ? <>{closeButton}<div className="ft2-sheet fr69-loading-sheet"><h2 id="fr-trial-title" tabIndex={-1}>{descriptor.title}</h2>{!error && <><p role="status">Готовим площадь. Секунду.</p><div className="ft2-loader" /></>}</div></>
           : <header className="ft2-bar">
               <div className="ft2-bar-title">{entryArt && <MasterTrialIcon art={entryArt} name={entryArt.sigil} size={25} />}<div><p className="ft2-eyebrow">{mode === 'practice' ? 'Тренировка' : entryArt?.kind}</p><h2 tabIndex={-1} id="fr-trial-title">{descriptor.title}</h2></div></div>
               {closeButton}
             </header>}
-      {mode === 'practice' && <div className="ft2-tutorial-note">Тренировка не тратит попытку и не даёт награду.</div>}
+      {mode === 'practice' && <div className="ft2-tutorial-note">Тренировка не даёт награду.</div>}
       <div className={`ft2-stage-reserve ${styles.serverTrialHidden}`} hidden={mode === 'intro'}>
         <div className="ft2-body-scroll" data-t2-scroll>
           <div className="ft2-board-clock-anchor">
@@ -578,7 +564,7 @@ export function MasterModuleTrial({ id, open, muted = false, onClose, onReward, 
         </div>
         {mode === 'live' && trial?.phase === 'countdown' && <div className="ft2-count">{entryArt && <i className="fr68-count-sigil"><MasterNightMark art={entryArt} size={86} /></i>}<span>{entryArt?.copy.count ?? 'Старт'}</span><strong role="timer" aria-label="До старта">{Math.max(1, Math.ceil((trial.playAt - clock) / 1000))}</strong></div>}
       </div>
-      {mode === 'practice' && <footer className="ft2-playfoot"><span>Тренировка не тратит попытку.</span><button type="button" className="ft2-secondary" onClick={() => setMode('intro')}>К правилам</button></footer>}
+      {mode === 'practice' && <footer className="ft2-playfoot"><span>Тренировка не выдаёт награды.</span><button type="button" className="ft2-secondary" onClick={() => setMode('intro')}>К правилам</button></footer>}
       {mode === 'live' && phase !== 'result' && <footer className="ft2-playfoot"><span role="status">{notice ?? 'Не давай ответу потеряться.'}</span><button type="button" className="ft2-secondary" onClick={onClose}>Вернуться на карту</button></footer>}
       <div className={`ft2-body-scroll ${styles.serverTrialHidden}`} hidden={!error}>
         {error && <div className={styles.status} role="alert"><p>{error}</p><button type="button" className="ft2-secondary" onClick={() => { if (!ready) setRetryKey((k) => k + 1); else void run(undefined, !sample?.data.attemptId); }}>{ready ? 'Попробовать ещё раз' : 'Загрузить ещё раз'}</button></div>}

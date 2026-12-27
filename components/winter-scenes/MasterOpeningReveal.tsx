@@ -10,7 +10,6 @@ import type { EggActivation } from '../winter-master/easter-eggs/types';
 import source from '@/public/art/map/easter-eggs/config.json';
 import klykSource from '@/public/art/map/easter-eggs/grinch/klyk/config.json';
 import { cityArtURL, prepareHero } from './ArtAssets';
-import { useTrialCooldown } from './TrialCooldown';
 import { CityReveal } from './CityReveal';
 import { KlykReveal } from './KlykReveal';
 import { MasterSnowImpact } from './MasterSnowImpact';
@@ -54,7 +53,6 @@ export function MasterOpeningReveal({ id, onClose, onPlay, origin, muted = false
 }) {
   const [scene] = useState(() => makeScene(id));
   const [live, setLive] = useState(true);
-  const cooldown = useTrialCooldown(id, true);
   const [snowImpact, setSnowImpact] = useState(false);
   const [revealed, setRevealed] = useState(id === 'grinch' || id === 'snowman');
   const [reduced, setReduced] = useState(false);
@@ -137,20 +135,14 @@ export function MasterOpeningReveal({ id, onClose, onPlay, origin, muted = false
     <div>
       <span className="fr68-invite-kicker">СЕКРЕТНОЕ ИСПЫТАНИЕ</span>
       <strong>{titles[id]}</strong>
-      {cooldown ? <small className="fr68-invite-cooldown" data-testid="egg-cooldown">
-        Следующая попытка через <span role="timer">{cooldown}</span>
-      </small> : <small className="fr68-invite-teaser">{EGG_COPY68[id].title}</small>}
+      <small className="fr68-invite-teaser">{EGG_COPY68[id].title}</small>
     </div>
     <button type="button" className="master-invite-enter" data-testid="trial-enter" onClick={onPlay}>
-      {cooldown ? 'Перезарядка' : 'Раскрыть тайну'} <i aria-hidden="true">→</i>
+      Раскрыть тайну <i aria-hidden="true">→</i>
     </button>
   </div>;
-  const notice = live && cooldown ? <div className="winter-cd-notice" data-testid="opening-cooldown">
-    Следующая попытка через <span role="timer">{cooldown}</span>
-  </div> : null;
   if (!revealed) return createPortal(<>
     <span hidden data-winter-opening-reserved />
-    {notice}
   </>, document.body);
   const host = id === 'snowman' && live ? <div className="winter-reveal-host">
     <MasterSnowImpact play={scene} origin={origin} reduced={reduced} />
@@ -161,5 +153,5 @@ export function MasterOpeningReveal({ id, onClose, onPlay, origin, muted = false
           onClose={onClose} onSkip={settle} offer={offer} />
       : <CityReveal play={scene} base={ROOT} reduced={reduced} live={id === 'snowman' ? false : live} onClose={onClose} offer={offer} />}
   </div>;
-  return createPortal(<>{host}{notice}</>, document.body);
+  return createPortal(host, document.body);
 }

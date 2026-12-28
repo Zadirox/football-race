@@ -21,7 +21,7 @@ export type Role = 'admin' | 'player' | 'spectator';
 export type CardRarity = 'common' | 'rare' | 'epic' | 'legend';
 export type CardRoleGroup = 'GK' | 'DEF' | 'MID' | 'FWD';
 export type LineupSlotKind = 'GK' | 'OF1' | 'OF2';
-export type PackGrantSource = 'admin' | 'matchday' | 'cell' | 'triumph_chest';
+export type PackGrantSource = 'admin' | 'matchday' | 'cell' | 'triumph_chest' | 'secret_wish';
 
 export type QuestionOptionView = { key: string; label: string };
 
@@ -46,6 +46,8 @@ export type PlayerView = {
   dice: Record<DiceTier, number>;
   /** Optional server-verified equipped renderer keys; no client mutator. */
   winterCosmetics?: WinterMapCosmeticLoadout;
+  /** Optional server-verified equipped ART-12 collection; never inferred from wish/fixture. */
+  christmasEquipment?: import('@/lib/secret-wish/identity').ChristmasEquipment;
   /** Что игрок сделал последним — для мини-профиля. */
   lastAction: string | null;
   isMe: boolean;
@@ -294,6 +296,8 @@ export type CardTemplateView = {
 export type OwnedCardView = CardTemplateView & {
   instanceId: string;
   obtainedAt: string;
+  /** ART-12: read-only cosmetic edition; does not change rarity, template or stats. */
+  christmasIcon?: { ownerLabel: string; date: string };
 };
 
 export type PackGrantView = {

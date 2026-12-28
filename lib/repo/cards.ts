@@ -1,3 +1,4 @@
+import type { TransactionSql } from 'postgres';
 import { db } from '@/lib/db';
 import { serverEnv } from '@/lib/env';
 import { AppError, isAppError } from '@/lib/errors';
@@ -244,7 +245,7 @@ export async function getActiveNationalPack(
 
 export async function getActiveClubPack(
   seasonId: string,
-  sql: DbClient = db(),
+  sql: DbClient | TransactionSql = db(),
 ): Promise<PackRow | null> {
   const [row] = await sql<PackRow[]>`
     select p.id, p.set_id, p.title, p.is_active, p.odds
@@ -802,7 +803,17 @@ export async function listCollection(
        and ci.season_id = ${seasonId}
      order by ci.created_at desc, ci.id desc
   `;
-  return rows.map(mapOwnedCard);
+  const collection=rows.map(mapOwnedCard);
+  if (process.env.ART12_SECRET_WISH_ENABLED!=='true' || collection.length===0) return collection;
+  const icons=await sql<{card_instance_id:string; nickname:string}[]>`
+    select i.card_instance_id, p.nickname from public.secret_wish_icon_grants i
+    join public.profiles p on p.id=i.profile_id
+    where i.profile_id=${profileId}::uuid and i.card_instance_id is not null`;
+  const editions=new Map(icons.map(icon=>[icon.card_instance_id,{ownerLabel:icon.nickname,date:'01.01.2027'}]));
+  return collection.map(card=>{
+    const christmasIcon=editions.get(card.instanceId);
+    return christmasIcon?{...card,christmasIcon}:card;
+  });
 }
 
 export type CollectionProgressView = {

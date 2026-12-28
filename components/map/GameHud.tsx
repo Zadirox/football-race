@@ -239,17 +239,18 @@ function eventKind(code: string | null): ActivityView['kind'] {
   return 'system';
 }
 
+const SecretWishLiveMapMarker = dynamic(() => import('@/components/art12/SecretWishLiveMapMarker').then((module) => module.SecretWishLiveMapMarker), { ssr: false });
 const WinterRollSkin = dynamic(() => import('../winter-cosmetics/WinterRollSkin'), { ssr: false });
 
-type GameHudProps = { snapshot: SeasonSnapshot; visualTrialQA?: boolean; triumphChestsEnabled?: boolean };
+type GameHudProps = { snapshot: SeasonSnapshot; visualTrialQA?: boolean; triumphChestsEnabled?: boolean; secretWishEnabled?: boolean };
 export function GameHud(props: GameHudProps) {
   // The club room is its own page, not another overlay above a running map.
   // Leave the map and its WebGL/audio lifecycles unmounted while fitting gear.
   const path = usePathname();
-  return path === '/personalization' ? null : <MountedGameHud {...props} />;
+  return (path === '/personalization' || path === '/secret-wish') ? null : <MountedGameHud {...props} />;
 }
 
-function MountedGameHud({ snapshot, visualTrialQA = false, triumphChestsEnabled = false }: GameHudProps) {
+function MountedGameHud({ snapshot, visualTrialQA = false, triumphChestsEnabled = false, secretWishEnabled = false }: GameHudProps) {
   const promotionJourney = useRef<RewardJourneyHandle>(null);
   const promotionOffer = snapshot.myPromotionOffers?.[0];
   const promotionStoryKey = promotionOffer ? `${promotionOffer.seasonId}:${promotionOffer.chapter}` : null;
@@ -1176,6 +1177,7 @@ function MountedGameHud({ snapshot, visualTrialQA = false, triumphChestsEnabled 
                 play('click');
               }}
             />
+            {showingWinter && secretWishEnabled && me && !snapshot.demo && <SecretWishLiveMapMarker key={me.profileId} onOpen={() => router.push('/secret-wish')} />}
             {showingWinter && snapshot.winterBoard && (
               <WinterEggsLayer
                 key={me?.profileId ?? 'guest'}

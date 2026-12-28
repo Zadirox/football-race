@@ -1,3 +1,5 @@
+import { ChristmasEquipmentPanel } from '@/components/art12/ChristmasEquipmentPanel';
+import { getMyChristmasEquipmentAction } from '@/lib/actions/secret-wish-equipment';
 import { Panel, Notice } from '@/components/ui/Panel';
 import { getMyWinterEquipmentAction } from '@/lib/actions/winter-cosmetics';
 import { serverEnv } from '@/lib/env';
@@ -18,7 +20,7 @@ export default async function PersonalizationPage() {
     );
   }
 
-  const state = await getMyWinterEquipmentAction();
+  const [state,christmas]=await Promise.all([getMyWinterEquipmentAction(),getMyChristmasEquipmentAction()]);
   if (!state.ok) {
     return (
       <Panel title="Персонализация" subtitle="Коллекция индивидуальности.">
@@ -27,5 +29,5 @@ export default async function PersonalizationPage() {
     );
   }
 
-  return <main className={styles.pageScroll}><PersonalizationClient snapshot={state.snapshot} catalog={projectOwnedCollection(state.snapshot)} /></main>;
+  return <main className={styles.pageScroll}><PersonalizationClient snapshot={state.snapshot} catalog={projectOwnedCollection(state.snapshot)} />{christmas&&<ChristmasEquipmentPanel initial={christmas}/>}</main>;
 }

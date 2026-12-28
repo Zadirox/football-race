@@ -1,0 +1,36 @@
+/* ART-12.5 • recipient-only memories. No global styling. */
+.sw-memory-postcard{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.82fr);align-items:center;gap:clamp(16px,3vw,34px);padding:clamp(15px,2.4vw,27px);background:radial-gradient(ellipse at 18% 0%,#38524b,#142b2e 54%,#102329);border:1px solid #d5bd805c;border-radius:8px;isolation:isolate;overflow:hidden}
+.sw-memory-print{position:relative;aspect-ratio:3/2;box-shadow:0 12px 30px #0006,0 0 0 1px #e2c3816e,0 0 0 5px #11282c;overflow:hidden;background:#142e31}
+.sw-memory-print canvas{display:block;width:100%;height:auto}.sw-memory-print-status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;font-size:12px;color:#edce9b}.sw-memory-print-status[hidden]{display:none}
+.sw-memory-postcard-copy{display:grid;gap:11px;justify-items:start}.sw-memory-postcard-copy h3,.sw-memory-envelope-copy h3{font-size:clamp(26px,3vw,40px);color:#fff1d2;overflow-wrap:anywhere}.sw-memory-postcard-copy p,.sw-memory-envelope-copy>p{font-size:14px;line-height:1.55;color:#d0dfd8}.sw-memory-postcard-copy small{color:#dacaac;font-size:12px;line-height:1.45}.sw-memory-postcard-copy .sw-btn{margin-top:5px}
+.sw-memory-envelope{display:grid;grid-template-columns:minmax(225px,.9fr) minmax(0,1.25fr);align-items:center;gap:clamp(15px,3vw,38px);padding:clamp(18px,3vw,32px);border:1px solid #d6bd805e;border-radius:8px;background:linear-gradient(90deg,#0d2429a8,#0b2127fa),url('/art/secret-wish/post-office.webp') 36% 46%/cover;isolation:isolate;overflow:hidden}
+.sw-memory-envelope-stage{position:relative;width:min(100%,310px);aspect-ratio:1.42;justify-self:center;perspective:700px;filter:drop-shadow(0 12px 13px #0008);transform:rotate(-4deg);margin:13px 10px 0}
+.sw-memory-envelope-body{position:absolute;inset:12% 0 4%;background:linear-gradient(145deg,#c7a46d,#a57545);border:1px solid #f8deb4;border-radius:3px;box-shadow:inset 0 0 9px #46290b7a}
+.sw-memory-envelope-left,.sw-memory-envelope-right,.sw-memory-envelope-fold,.sw-memory-envelope-flap{position:absolute;inset:0;display:block}
+.sw-memory-envelope-left{background:linear-gradient(120deg,#f3d9a1,#c49b62);clip-path:polygon(0 0,58% 65%,0 100%)}
+.sw-memory-envelope-right{background:linear-gradient(210deg,#f7dfb0,#d4ad74);clip-path:polygon(100% 0,42% 65%,100% 100%)}
+.sw-memory-envelope-fold{background:linear-gradient(25deg,#bf945d,#e6cca1);clip-path:polygon(0 100%,50% 40%,100% 100%)}
+.sw-memory-envelope-flap{background:linear-gradient(175deg,#e1bc80,#f5dba5 72%,#a97944);clip-path:polygon(0 0,100% 0,50% 63%);transform-origin:top;transition:transform .65s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 3px 4px #5c3714)}
+.sw-memory-wax{position:absolute;z-index:3;top:44%;left:50%;translate:-50% -50%;width:clamp(33px,4vw,47px);aspect-ratio:1;display:grid;place-items:center;border-radius:48% 52% 46% 54%;background:radial-gradient(circle at 40% 32%,#a9554c,#791e29 65%,#4a0e17);color:#e5a892;border:2px solid #bc6152;box-shadow:0 3px 7px #48221e88,inset 0 0 0 4px #822b2a;font:25px Georgia}
+.sw-memory-envelope-paper{position:absolute;inset:17% 9% 9%;background:linear-gradient(145deg,#fff1ce,#dfc79c);border:1px solid #a47746;color:#795332;padding:12px;display:grid;grid-template-columns:1fr 50px;align-content:start;gap:2px;font:12px Georgia;text-align:left;transform:translateY(0);transition:transform .7s ease}
+.sw-memory-envelope-paper b,.sw-memory-envelope-paper i{grid-column:1;letter-spacing:.07em}.sw-memory-envelope-paper>span{font-size:33px;color:#b48645}.sw-memory-envelope-stamp{grid-column:2;grid-row:1/4;display:grid;text-align:center;color:#8f442e;padding:3px;border:1px dashed #aa7b51;font-size:25px;line-height:1.1}.sw-memory-envelope-stamp small{font-size:8px}
+.sw-memory-envelope-open .sw-memory-envelope-flap{transform:rotateX(170deg);opacity:.85}
+.sw-memory-envelope-open .sw-memory-wax{transform:scale(.3);opacity:0}
+.sw-memory-envelope-open .sw-memory-envelope-paper{z-index:2;transform:translateY(-28%);box-shadow:0 -4px 15px #271b0f4a}
+.sw-memory-envelope-animated .sw-memory-envelope-paper{animation:sw-memory-paper .95s both}
+.sw-memory-envelope-animated .sw-memory-envelope-flap{animation:sw-memory-flap .55s both}
+.sw-memory-envelope-animated .sw-memory-wax{animation:sw-memory-seal .4s both}
+@keyframes sw-memory-paper{0%,34%{transform:translateY(0);z-index:0}100%{transform:translateY(-28%);z-index:2}}
+@keyframes sw-memory-flap{from{transform:rotateX(0)}to{transform:rotateX(170deg)}}
+@keyframes sw-memory-seal{0%{opacity:1;transform:scale(1)}60%{transform:scale(1.13) rotate(15deg)}100%{opacity:0;transform:scale(.3)}}
+.sw-memory-envelope-copy{display:grid;gap:10px;justify-items:start}.sw-memory-envelope-copy>p{max-width:570px}
+.sw-memory-sender{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:15px;width:100%;text-align:left}.sw-memory-sender .sw-profile-medallion .sw-profile-art{width:85px;height:85px}.sw-memory-sender .sw-profile-medallion>span{display:none}.sw-memory-sender h3{font-size:clamp(25px,3vw,38px)}.sw-memory-sender p{font-size:13px;color:#e5d7b6}
+.sw-memory-letter-paper{background:linear-gradient(115deg,#f5e5bb,#cfb183);color:#513820;padding:18px 20px;width:100%;border:1px solid #c49457;border-radius:3px;box-shadow:0 9px 22px #0005}.sw-memory-letter-paper small{font-size:10px;letter-spacing:.13em;color:#846139;font-weight:bold}.sw-memory-letter-paper p{font:17px/1.5 Georgia;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px;color:#513820}
+.sw-memory-envelope-animated .sw-memory-letter-paper,.sw-memory-envelope-animated .sw-memory-sender{animation:sw-memory-letter-in .45s .55s both}@keyframes sw-memory-letter-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.sw-archive-letters>.sw-memory-envelope{grid-column:1/-1}
+@media(max-width:720px){.sw-memory-postcard,.sw-memory-envelope{grid-template-columns:1fr;gap:17px}.sw-memory-envelope-stage{width:min(230px,88%);margin:0 4px}.sw-memory-envelope-open .sw-memory-envelope-stage{margin-top:32px}.sw-memory-postcard-copy h3,.sw-memory-envelope-copy h3{font-size:29px}.sw-memory-postcard-copy .sw-btn,.sw-memory-envelope-copy>.sw-btn{width:100%}.sw-memory-sender{grid-template-columns:76px 1fr;gap:10px}.sw-memory-sender .sw-profile-medallion .sw-profile-art{width:70px;height:70px}.sw-memory-letter-paper{padding:14px}.sw-memory-letter-paper p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.sw-memory-envelope-paper,.sw-memory-envelope-flap,.sw-memory-wax,.sw-memory-envelope-animated .sw-memory-envelope-paper,.sw-memory-envelope-animated .sw-memory-envelope-flap,.sw-memory-envelope-animated .sw-memory-wax,.sw-memory-envelope-animated .sw-memory-letter-paper,.sw-memory-envelope-animated .sw-memory-sender{animation:none!important;transition:none!important}}
+/* The opened flap needs physical clearance; crop neither wax nor paper. */
+.sw-memory-envelope-open .sw-memory-envelope-stage{margin-top:52px;margin-bottom:12px}
+.sw-memory-sender .sw-profile-medallion .sw-profile-detail{display:none}
+@media(max-width:720px){.sw-memory-envelope-open .sw-memory-envelope-stage{margin-top:43px;margin-bottom:8px}}

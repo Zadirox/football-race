@@ -35,7 +35,7 @@ const ORDINARY_ITEM_IDS = new Set<WinterEquipmentId>([
 ]);
 
 export type WinterCosmeticGrantSource = {
-  kind: 'promotion_reward' | 'santa_gift_bonus' | 'test_fixture';
+  kind: 'promotion_reward' | 'santa_gift_bonus' | 'test_fixture' | 'secret_wish';
   id: string;
 };
 
@@ -189,7 +189,7 @@ export async function grantWinterCosmeticItem(
   const slot = winterEquipmentSlot(itemId);
   const sourceId = source.id.trim();
   if (!sourceId || sourceId.length > 200) throw new AppError('INVALID_INPUT', 'Источник выдачи недействителен.');
-  if (source.kind !== 'promotion_reward' && source.kind !== 'santa_gift_bonus' && source.kind !== 'test_fixture') {
+  if (source.kind !== 'promotion_reward' && source.kind !== 'santa_gift_bonus' && source.kind !== 'test_fixture' && source.kind !== 'secret_wish') {
     throw new AppError('INVALID_INPUT', 'Unsupported cosmetic grant source kind.');
   }
   if (source.kind === 'test_fixture' && process.env.NODE_ENV !== 'test' && process.env.VITEST !== 'true') {

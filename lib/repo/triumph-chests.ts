@@ -452,7 +452,7 @@ async function getTacticalCapacity(tx: TransactionSql, seasonId: string, profile
   return { used, freeSlots, counts, rows };
 }
 
-async function deliverOneTactical(tx: TransactionSql, args: { seasonId: string; profileId: string; item: TacticalItem; now: Date; sourceChestId?: string | null; note?: string | null; }) {
+export async function deliverOneTactical(tx: TransactionSql, args: { seasonId: string; profileId: string; item: TacticalItem; now: Date; sourceChestId?: string | null; note?: string | null; }) {
   const state = await getTacticalCapacity(tx, args.seasonId, args.profileId);
   const current = state.counts.get(args.item) ?? 0;
   if (current >= 2 || state.freeSlots <= 0) return { delivered: false as const };
@@ -649,6 +649,7 @@ async function loadOwnedChestForMutation(tx: TransactionSql, chestId: string, pr
 }
 
 function ensureFamilyChoiceAllowed(chest: TriumphChestRow, family: TriumphChestFamily) {
+  if (chest.source_kind==='secret_wish' && family!=='scout_draft') throw new AppError('FORBIDDEN');
   const code = family === 'scout_draft' ? 'DRAFT_STATE_STALE' : 'CONFLICT';
   if (chest.status === 'pending_choice' && chest.selected_family && chest.selected_family !== family) {
     throw new AppError(code, 'Для этого сундука уже выбран другой путь награды.');
@@ -1111,6 +1112,7 @@ export async function listTriumphChestFamilyOptions(tx: TransactionSql, args: { 
   const level = chestLevel(chest);
   const options: TriumphChestFamilyOption[] = [];
   for (const family of TRIUMPH_CHEST_CONFIG.families) {
+    if (chest.source_kind==='secret_wish' && family!=='scout_draft') continue;
     const base = { family, label: CHEST_FAMILY_LABEL[family], requiresCollectionChoice: family === 'promotion_pack' || family === 'scout_draft' };
     if (chest.status === 'earned' || chest.status === 'cancelled') {
       options.push({ ...base, available: false, reasonCode: 'chest_not_available', reason: 'Сундук ещё не готов к выдаче.' });

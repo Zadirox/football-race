@@ -72,7 +72,7 @@ function gal(c:Chest):RewardGalleryItem|null {
  const level=levelOf(c.status==='available'?(c.levelEarned??c.level):(c.levelFinal??c.level??c.levelEarned));
  const date=c.status==='completed'?c.completedAt:c.earnedAt;
  const validDate=typeof date==='string'&&Number.isFinite(Date.parse(date))?new Date(date):null;
- const source=c.sourceKind==='promotion'?'Повышение дивизиона':c.sourceKind==='achievement_threshold'?'Достижение':santa?'Сезонный подарок':undefined;
+ const source=c.sourceKind==='promotion'?'Повышение дивизиона':c.sourceKind==='achievement_threshold'?'Достижение':santa?'Сезонный подарок':c.sourceKind==='secret_wish'?'Тайное желание · набор скаута':undefined;
  const reward=familyOf(c.selectedFamily);
  return {id:c.id,title:santa?'Подарок Санты':level?TIER_TITLE[tierArt(level)]:'Сундук триумфа',kind:santa?'santa':'triumph',tier:level,status:c.status,
   source,dateTime:validDate?.toISOString(),dateLabel:validDate?new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Moscow'}).format(validDate):undefined,

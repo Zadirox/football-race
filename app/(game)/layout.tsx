@@ -16,11 +16,13 @@ import { NewYearVisitTracker } from '@/components/new-year/NewYearVisitTracker';
 import { hasDatabase, serverEnv } from '@/lib/env';
 import { winterPresentationEnabled } from '@/lib/game/winter-presentation-qa';
 import { loadSeasonSnapshot } from '@/lib/repo/season';
+import { NewYearShowGate } from '@/components/art12/NewYearShowGate';
+import { getMySecretWishMapStatusAction } from '@/lib/actions/secret-wish-map';
 
 export const dynamic = 'force-dynamic';
 
 async function AsyncHeader() {
-  const [snapshot, releases] = await Promise.all([loadSeasonSnapshot(), loadVisibleGameUpdatesForViewer()]);
+  const [snapshot, releases, wish] = await Promise.all([loadSeasonSnapshot(), loadVisibleGameUpdatesForViewer(), getMySecretWishMapStatusAction()]);
   const { cardsEnabled, achievementsEnabled } = serverEnv();
   return (
     <Header
@@ -35,6 +37,7 @@ async function AsyncHeader() {
       gameUpdateReleases={releases}
       demoGameUpdates={snapshot.demo && !hasDatabase()}
       unopenedPacks={0}
+      secretWishEnabled={wish.ok && wish.stage !== 'closed' && !!snapshot.me && !snapshot.demo}
     />
   );
 }
@@ -42,7 +45,7 @@ async function AsyncHeader() {
 async function AsyncHud() {
   const snapshot = await loadSeasonSnapshot();
   const { winterTriumphChestsEnabled } = serverEnv();
-  return <GameHud snapshot={snapshot} visualTrialQA={winterPresentationEnabled(process.env)} triumphChestsEnabled={winterTriumphChestsEnabled} />;
+  return <><GameHud snapshot={snapshot} visualTrialQA={winterPresentationEnabled(process.env)} triumphChestsEnabled={winterTriumphChestsEnabled} secretWishEnabled={process.env.ART12_SECRET_WISH_ENABLED === 'true'} />{process.env.ART12_SECRET_WISH_ENABLED === 'true' && <NewYearShowGate nickname={snapshot.me?.nickname} />}</>;
 }
 
 async function AsyncDayResults() {

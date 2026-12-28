@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { christmasIdentityAssets } from '@/lib/secret-wish/identity';
 import { Panel, Notice, SectionTitle } from '@/components/ui/Panel';
 import { PlayerDice, PlayerMedallion, PlayerRole } from '../participants/PlayerDisplay';
 import { EditFavorites } from '../participants/EditFavorites';
@@ -81,6 +82,8 @@ export default async function ProfileCabinet({ profileId: id, verifiedViewer }: 
   const recentCards = collection.slice(0, 12);
   const lastClosed = isMe ? snapshot.myLastClosedDayResult : null;
   const earnedAchievements = achievementsState.achievements.filter((a) => a.highestTier != null);
+  const christmasIdentity = christmasIdentityAssets(player.christmasEquipment?.background);
+  const christmasEmblem = christmasIdentityAssets(player.christmasEquipment?.emblem);
   const canShowAchievementsSection = achievementsEnabled && (isMe || achievementsState.canView);
 
   return (
@@ -93,10 +96,10 @@ export default async function ProfileCabinet({ profileId: id, verifiedViewer }: 
       }
     >
       <div className={styles.cabinet}>
-        <section className={styles.hero} aria-label="Игрок и положение в сезоне">
+        <section className={styles.hero} data-christmas-profile={christmasIdentity?.id} style={christmasIdentity?{backgroundImage:`linear-gradient(90deg,#0b1426ee 0%,#0b1426bd 43%,#0b142632 100%),linear-gradient(0deg,#0b1426d9,transparent 55%),url(${christmasIdentity.background})`}:undefined} aria-label="Игрок и положение в сезоне">
           <PlayerMedallion player={player} large/>
           <div className={styles.identity}>
-            <div className={styles.nameLine}><h2>{player.nickname}</h2><PlayerRole role={player.role}/></div>
+            <div className={styles.nameLine}><h2>{player.nickname}</h2><PlayerRole role={player.role}/>{christmasEmblem&&<span className={styles.christmasLabel}><img src={christmasEmblem.emblem} alt="" loading="lazy" decoding="async"/>{christmasEmblem.label}</span>}</div>
             {rank>0&&<p className={styles.rank}><CabinetIcon icon="trophy"/>{rank}-е место в сезоне</p>}
             <div className={styles.track}>
               <span>Клетка {player.position}{routeLimit!=null?` из ${routeLimit}`:''}</span>
@@ -199,7 +202,7 @@ export default async function ProfileCabinet({ profileId: id, verifiedViewer }: 
           <div className="profile-cards-grid">
             {recentCards.map((card) => (
               <div key={card.instanceId} className="profile-card-mini">
-                <div className="profile-card-mini__name">{card.playerName}</div>
+                <div className="profile-card-mini__name">{card.playerName}{card.christmasIcon&&<span className={styles.christmasLabel} title={`${card.christmasIcon.ownerLabel} · ${card.christmasIcon.date}`}>NY 2027</span>}</div>
                 <div className="profile-card-mini__meta">{card.nationalTeam || '—'} · {ROLE_LABEL_RU[card.roleGroup]} · {RARITY_LABEL_RU[card.rarity]}</div>
                 <div className="profile-card-mini__rating">{card.rating}</div>
               </div>

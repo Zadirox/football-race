@@ -23,6 +23,7 @@ export type AppErrorCode =
   | 'SYNC_PROVIDER_DOWN'
   | 'CONFIG_MISSING'
   | 'CONFLICT_RETRY'
+  | 'DELIVERY_PENDING'
   | 'DRAFT_POOL_UNAVAILABLE'
   | 'DRAFT_STATE_STALE'
   | 'DRAFT_RIGHT_UNAVAILABLE'
@@ -50,6 +51,7 @@ const MESSAGES: Record<AppErrorCode, string> = {
   SYNC_PROVIDER_DOWN: 'Провайдер данных не отвечает, показываем сохранённое',
   CONFIG_MISSING: 'Не хватает настроек окружения',
   CONFLICT_RETRY: 'Кто-то успел раньше. Попробуй ещё раз',
+  DELIVERY_PENDING: 'Выдача подарка пока ожидает проверки',
   DRAFT_POOL_UNAVAILABLE: 'В этой коллекции пока недостаточно новых футболистов. Выбери другую коллекцию или награду.',
   DRAFT_STATE_STALE: 'Состояние драфта изменилось. Проверь сохранённый результат.',
   DRAFT_RIGHT_UNAVAILABLE: 'Для этого сундука не подтверждён вход в главу. Вернись к списку наград.',

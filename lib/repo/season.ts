@@ -1,3 +1,4 @@
+import { readChristmasEquipment } from '@/lib/repo/secret-wish-equipment';
 /**
  * Единственная точка, откуда экраны берут состояние сезона.
  *
@@ -594,6 +595,10 @@ async function loadFromDatabase(viewer: SeasonViewer): Promise<SeasonSnapshot> {
     : [];
 
   const players = toPlayerViews(playerRows, effectRows, viewerId);
+  if (process.env.ART12_SECRET_WISH_ENABLED==='true') {
+    const equipment=await readChristmasEquipment(sql,players.map(player=>player.profileId));
+    for (const player of players) player.christmasEquipment=equipment.get(player.profileId);
+  }
   const cells = maskSecretCells(chapterOneCells(toCellViews(cellRows)), players);
 
   const withSoftTimeout = async <T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> => {

@@ -210,6 +210,7 @@ async function RatingsContent({ searchParams }: { searchParams?: Promise<{ day?:
       managerRows={demoPresentation?.manager ?? manager}
       collectorRows={demoPresentation?.collector ?? collector}
       ownedCards={ownedCards}
+      christmasEquipmentByProfile={Object.fromEntries(snapshot.players.map(p=>[p.profileId,p.christmasEquipment]))}
       demo={demo}
       catchupPreview={buildCatchupPreview(snapshot)}
     />

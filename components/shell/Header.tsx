@@ -29,6 +29,7 @@ type HeaderProps = {
   achievementActivity?: string;
   /** Deprecated: badge count is fetched client-side to avoid layout DB load. */
   unopenedPacks?: number;
+  secretWishEnabled?: boolean;
 };
 
 type Tab = { href: string; label: string; icon: string; adminOnly?: boolean };
@@ -39,6 +40,7 @@ const LEFT_TABS: Tab[] = [
   { href: '/collection', label: 'Коллекция', icon: '🃏' },
   { href: '/lineups', label: 'Составы', icon: '▦' },
   { href: '/achievements', label: 'Достижения', icon: '🏅' },
+  { href: '/secret-wish', label: 'Новогоднее чудо 2027', icon: '✉' },
 ];
 
 const RIGHT_TABS: Tab[] = [
@@ -52,6 +54,7 @@ const RIGHT_TABS: Tab[] = [
 
 const iconLines:Record<string,string>={
  '/effects':'M12 2l2 7 7 3-7 2-2 8-2-8-7-2 7-3Z', '/rules':'M5 4h14v16H5z M8 8h8m-8 4h8m-8 4h5',
+ '/secret-wish':'M3 6h18v13H3z M3 6l9 7 9-7 M12 2v3',
  '/collection':'M7 3h12v15H7z M5 7H3v14h12v-1', '/lineups':'M3 4h18v16H3z M12 4v16 M3 9h3v6H3m18-6h-3v6h3',
  '/achievements':'M8 3h8v8a4 4 0 0 1-8 0z M8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 3v5m-4 0h8',
  '/matches':'M4 5h16v13H4z M8 9v5m4-5v5m4-5v5', '/predictions':'M5 19l3-1L19 7l-3-3L5 15z M4 21h16',
@@ -67,7 +70,7 @@ function markMapChapterSlot(node: HTMLDivElement | null) {
   node?.setAttribute('data-map-chapter-ready', '');
 }
 
-export function Header({ me, meAvatarUrl, initialTime, closesAt, demo, cardsEnabled, gameUpdateReleases, demoGameUpdates = false, achievementsEnabled, achievementActivity }: HeaderProps) {
+export function Header({ me, meAvatarUrl, initialTime, closesAt, demo, cardsEnabled, gameUpdateReleases, demoGameUpdates = false, achievementsEnabled, achievementActivity, secretWishEnabled = false }: HeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
   const previousAudioPath = useRef(pathname);
@@ -171,9 +174,10 @@ export function Header({ me, meAvatarUrl, initialTime, closesAt, demo, cardsEnab
       LEFT_TABS.filter((tab) => {
         if (!cardsEnabled && (tab.href === '/collection' || tab.href === '/lineups')) return false;
         if (!achievementsEnabled && tab.href === '/achievements') return false;
+        if (!secretWishEnabled && tab.href === '/secret-wish') return false;
         return true;
       }),
-    [achievementsEnabled, cardsEnabled],
+    [achievementsEnabled, cardsEnabled, secretWishEnabled],
   );
 
   const tabs = useMemo(

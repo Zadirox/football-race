@@ -60,6 +60,8 @@ export function FutCard({
   const flag = isClub ? null : teamFlag(card.nationalTeam, card.nationalTeamSlug);
   const pos = ROLE_LABEL_RU[card.roleGroup] ?? card.roleGroup;
   const rarityLabel = RARITY_LABEL_RU[card.rarity];
+  const edition = card.christmasIcon;
+  const positionLabel = edition && card.position && card.position.length <= 6 ? card.position : pos;
 
   const toggleFlip = () => {
     if (interactive) setFlipped((v) => !v);
@@ -75,11 +77,15 @@ export function FutCard({
         SIZE_CLASS[size],
         interactive ? styles.interactive : '',
         flipped ? styles.flipped : '',
+        card.christmasIcon ? styles.christmasIcon : '',
         className ?? '',
       ]
         .filter(Boolean)
         .join(' ')}
-      aria-label={`${card.playerName}, ${team}, ${rarityLabel}, рейтинг ${card.rating}`}
+      aria-label={edition&&flipped?`CHRISTMAS ICONS 2027, для ${edition.ownerLabel}, ${edition.date}`:`${card.playerName}, ${team}, ${rarityLabel}, рейтинг ${card.rating}${edition ? ", CHRISTMAS ICONS 2027" : ""}${edition&&!interactive?`, для ${edition.ownerLabel}, ${edition.date}`:""}`}
+      title={edition&&!interactive?`Для ${edition.ownerLabel} · ${edition.date}`:undefined}
+      data-christmas-icon={edition ? "true" : undefined}
+      data-christmas-side={edition ? (flipped ? "back" : "front") : undefined}
       onClick={toggleFlip}
       onKeyDown={(e) => {
         if (!interactive) return;
@@ -92,17 +98,20 @@ export function FutCard({
       tabIndex={interactive ? 0 : undefined}
     >
       <div className={styles.flipWrap}>
-        <div className={styles.inner}>
+        <div className={styles.inner} aria-hidden={edition&&flipped?true:undefined}>
           <div className={styles.texture} aria-hidden="true" />
           <div className={styles.glowOrb} aria-hidden="true" />
           <div className={styles.shine} aria-hidden="true" />
           <div className={styles.frame} aria-hidden="true" />
           <div className={styles.ornament} aria-hidden="true" />
           {winterTrim && <span className={styles.winterTrim} aria-hidden="true" />}
+          {edition && <div className={styles.iconSeal} title="CHRISTMAS ICONS 2027">
+            <strong>ICONS</strong><small>2027</small>
+          </div>}
 
           <div className={styles.top}>
             <div className={styles.rating}>{card.rating}</div>
-            <div className={styles.pos}>{pos}</div>
+            <div className={styles.pos} title={edition ? card.position ?? pos : undefined}>{positionLabel}</div>
             <div className={styles.divider} aria-hidden="true" />
             <div className={styles.flag} title={team} aria-label={team}>
               {isClub ? (
@@ -136,23 +145,32 @@ export function FutCard({
             <div className={styles.name} title={card.playerName}>{card.playerName}</div>
             <div className={styles.meta} title={`${team} · ${rarityLabel}`}>
               <span className={styles.teamName}>{team}</span>
-              <span className={styles.metaSep} aria-hidden="true"> · </span>
-              <span className={styles.rarityText}>{rarityLabel}</span>
+              {edition?<span className={styles.iconRarity} role="img" aria-label={rarityLabel} title={rarityLabel}/>:<>
+                <span className={styles.metaSep} aria-hidden="true"> · </span>
+                <span className={styles.rarityText}>{rarityLabel}</span>
+              </>}
             </div>
           </div>
         </div>
 
-        <div className={styles.back} aria-hidden="true">
+        <div className={styles.back} aria-hidden={edition?!flipped:true}>
           <div className={styles.backPattern} />
           <div className={styles.backGlow} />
           <div className={styles.backFrame} />
-          <div className={styles.backCenter}>
+          {edition ? <div className={styles.iconReverseContent}>
+            <div className={styles.iconReverseTitle}><strong>CHRISTMAS<br/>ICONS</strong></div>
+            <div className={styles.iconSignature}>
+              <small>Для</small>
+              <strong title={edition.ownerLabel}>{edition.ownerLabel}</strong>
+              <time dateTime="2027-01-01">{edition.date}</time>
+            </div>
+          </div> : <div className={styles.backCenter}>
             <div className={styles.backEmblem}>FR</div>
             <div className={styles.backTitle}>FOOTBALL RACE</div>
             <div className={styles.backSub}>{rarityLabel}</div>
             <div className={styles.backTeam}>{team}</div>
             <div className={styles.backOvr}>{card.rating}</div>
-          </div>
+          </div>}
         </div>
       </div>
     </article>

@@ -4,6 +4,8 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { FutCard } from '@/components/cards/FutCard';
+import { ChristmasIdentityLayers } from '@/components/art12/ChristmasIdentityLayers';
+import type { ChristmasEquipment } from '@/lib/secret-wish/identity';
 import { dayResultDieLabel, formatDayAccuracy } from '@/lib/game/day-results';
 import { formatAccuracy, type RatingRow } from '@/lib/game/scoring';
 import type { ClosedMatchdayOption } from '@/lib/repo/matchday-results';
@@ -30,7 +32,7 @@ export type CatchupPreview = {
   activeCount: number; preview: boolean;
 };
 type Standing = {
-  profileId: string; nickname: string; avatarUrl?: string | null;
+  profileId: string; nickname: string; avatarUrl?: string | null; christmasEquipment?: ChristmasEquipment;
   rank: number | null; value: number | null; status: 'confirmed' | 'preliminary' | 'insufficient';
   detail: string;
 };
@@ -38,7 +40,7 @@ type Props = {
   rows: RatingRow[]; meId: string | null; closedDays: ClosedMatchdayOption[]; selectedDayId: string | null;
   dayResults: MatchdayResultView[]; preferDay?: boolean; accuracy2ById?: Record<string, Accuracy2View>;
   managerRows?: ManagerRatingView[]; collectorRows?: CollectorRatingView[]; catchupPreview?: CatchupPreview | null;
-  ownedCards?: OwnedCardView[] | null; demo?: boolean;
+  ownedCards?: OwnedCardView[] | null; demo?: boolean; christmasEquipmentByProfile?:Record<string,ChristmasEquipment|undefined>;
 };
 
 const MODES = [
@@ -79,8 +81,8 @@ function score(n: number | null, unit: string) {
 function Score({ row, unit }: { row: Standing; unit: string }) {
   return <>{score(row.value, unit)} {finite(row.value) && unit !== '%' && <small>{unit}</small>}</>;
 }
-function Avatar({ row }: { row: Pick<Standing, 'avatarUrl' | 'nickname'> }) {
-  return <span className="frl-avatar" aria-hidden="true"><span className="frl-person" />{row.avatarUrl && <img src={row.avatarUrl} alt="" width={256} height={256} decoding="async" className="frl-photo" onError={e => { e.currentTarget.hidden = true; }} />}</span>;
+function Avatar({ row }: { row: Pick<Standing, 'avatarUrl' | 'nickname' | 'christmasEquipment'> }) {
+  return <span className="frl-avatar" aria-hidden="true"><span className="frl-person" />{row.avatarUrl && <img src={row.avatarUrl} alt="" width={256} height={256} decoding="async" className="frl-photo" onError={e => { e.currentTarget.hidden = true; }} />}<ChristmasIdentityLayers equipment={row.christmasEquipment}/></span>;
 }
 function PersonLink({ row, children, className }: { row: Standing; children: React.ReactNode; className?: string }) {
   return <Link href={`/profile/${encodeURIComponent(row.profileId)}`} className={className}>{children}</Link>;
@@ -151,7 +153,7 @@ function CatchupDetails({ data }: { data: CatchupPreview }) {
   </dl><p>Множитель применяется только к правильным прогнозам, точным счетам и бонусам карточек. Достижения не умножаются. Значения показаны как предварительный расчёт по текущему снимку.</p></details>;
 }
 
-export function RatingsClient({rows, meId, closedDays,selectedDayId,dayResults,preferDay=false,accuracy2ById={},managerRows=[],collectorRows=[],catchupPreview=null,ownedCards=null,demo=false}: Props) {
+export function RatingsClient({rows, meId, closedDays,selectedDayId,dayResults,preferDay=false,accuracy2ById={},managerRows=[],collectorRows=[],catchupPreview=null,ownedCards=null,demo=false,christmasEquipmentByProfile={}}: Props) {
   const params=useSearchParams(),router=useRouter(),pathname=usePathname();
   const rawMode=params.get('mode');
   const mode: Mode=rawMode==='collection'?'collector':MODES.some(x=>x.key===rawMode)?rawMode as Mode:preferDay?'day':'distance';
@@ -175,13 +177,14 @@ export function RatingsClient({rows, meId, closedDays,selectedDayId,dayResults,p
     if(next<0 || !MODES[next])return;
     e.preventDefault();navigate(MODES[next]!.key);tabs.current[next]?.focus();
   }
-  const collectorStandings:Standing[]=[...collectorRows].sort((a,b)=>(b.collectorScore??-1)-(a.collectorScore??-1)||b.uniqueOwned-a.uniqueOwned||a.profileId.localeCompare(b.profileId)).map((r,i)=>({...r,rank:i+1,value:r.collectorScore,status:r.collectorScore===null?'insufficient':r.preliminary?'preliminary':'confirmed',detail:`${r.uniqueOwned} / ${r.uniqueCatalog || '—'} футболистов${r.unresolvedOwned?` · ${r.unresolvedOwned} не сопоставлено`:''}`}));
+  const collectorStandings:Standing[]=[...collectorRows].sort((a,b)=>(b.collectorScore??-1)-(a.collectorScore??-1)||b.uniqueOwned-a.uniqueOwned||a.profileId.localeCompare(b.profileId)).map((r,i)=>({...r,christmasEquipment:christmasEquipmentByProfile[r.profileId],rank:i+1,value:r.collectorScore,status:r.collectorScore===null?'insufficient':r.preliminary?'preliminary':'confirmed',detail:`${r.uniqueOwned} / ${r.uniqueCatalog || '—'} футболистов${r.unresolvedOwned?` · ${r.unresolvedOwned} не сопоставлено`:''}`}));
   let standings: Standing[];
   if(mode==='collector') standings=collectorStandings;
   else if(mode==='manager') standings=[...managerRows].sort((a,b)=>(b.managerScore??-1)-(a.managerScore??-1)||b.finalizedSlots-a.finalizedSlots||a.profileId.localeCompare(b.profileId)).map((r,i)=>({...r,rank:i+1,value:r.managerScore,status:r.managerScore===null?'insufficient':r.preliminary||r.calibration?'preliminary':'confirmed',detail:`${r.finalizedSlots} слотов · сумма × ${RU.format(r.sumFinalizedMultipliers)}${r.calibration?' · калибровка':''}`}));
   else if(mode==='day') standings=dayResults.map(r=>({...r,rank:r.rank??null,value:r.correct,status:r.rank===undefined?'insufficient':'confirmed',detail:`${r.correct}/${r.total} · ${formatDayAccuracy(r.correct,r.total)} · ${dayResultDieLabel(r.dieTier)??'без кубика'}${r.bonusHit?' (+бонус)':''}`}));
   else if(mode==='accuracy') standings=[...rows].sort((a,b)=>(accuracy2ById[b.profileId]?.adjustedAccuracy??-1)-(accuracy2ById[a.profileId]?.adjustedAccuracy??-1)||b.answered-a.answered||b.correct-a.correct).map((r,i)=>{const a=accuracy2ById[r.profileId];return {...r,rank:i+1,value:finite(a?.adjustedAccuracy)?a.adjustedAccuracy*100:null,status:!finite(a?.adjustedAccuracy)?'insufficient':a?.calibration?'preliminary':'confirmed',detail:`${r.correct}/${r.answered} · обычная ${formatAccuracy(r.accuracy)}${a?.calibration?` · калибровка до ${a.minAnswers}`:''}`};});
   else standings=(mode==='points'?[...rows].sort((a,b)=>a.pointsRank-b.pointsRank):rows).map(r=>({...r,rank:mode==='points'?r.pointsRank:r.distanceRank,value:mode==='points'?r.points:r.position,status:'confirmed',detail:mode==='points'?`Клетка ${r.position}`:r.finishedAt?`Финиш ${new Date(r.finishedAt).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'})}`:'В пути'}));
+  standings=standings.map(r=>({...r,christmasEquipment:christmasEquipmentByProfile[r.profileId]}));
   const own=standings.find(r=>r.profileId===meId);
   const selected=picks[mode]??(own?[own.profileId]:[]);
   const compared=selected.flatMap(id=>{const r=standings.find(x=>x.profileId===id);return r?[r]:[];});

@@ -83,6 +83,7 @@ const PACK_SOURCE: Record<PackGrantView['source'], string> = {
   matchday: 'За игровой день',
   cell: 'За клетку карты',
   triumph_chest: 'Из сундука триумфа',
+  secret_wish: 'Тайное желание',
 };
 
 function DeskMark({ kind }: { kind: CardSetKind }) {

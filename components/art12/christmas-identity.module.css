@@ -1,0 +1,29 @@
+/* The host reserves the original avatar footprint. The Christmas images have
+ * transparent holes about 43–48% of their 512px source canvas, so the portrait
+ * and decorative images need separate scaling around their shared centre. */
+:has(> .layers){overflow:visible!important}
+:has(> .layers)>:not(.layers,svg){
+  scale:.66;
+  transform-origin:center;
+}
+.layers{
+  position:absolute!important;inset:-22%!important;display:block!important;
+  pointer-events:none;z-index:3;isolation:isolate;border-radius:0!important;
+  overflow:visible!important;
+}
+.layers>img,.layers>picture{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;border-radius:0!important;pointer-events:none;display:block;
+}
+.layers>picture>img{display:block;width:100%;height:100%;object-fit:contain;border-radius:0!important}
+.layers>.aura{
+  inset:-8%!important;width:116%!important;height:116%!important;
+  opacity:.9;
+}
+.layers>.frame{z-index:1}
+.layers[data-large=true]>.aura{
+  animation:swIdentityPulse 5.2s ease-in-out infinite alternate;
+  transform-origin:center;
+}
+@keyframes swIdentityPulse{to{transform:scale(1.035);opacity:.78}}
+@media(prefers-reduced-motion:reduce){.layers[data-large=true]>.aura{animation:none}}

@@ -26,7 +26,7 @@ export type TriumphChestFamily =
   | 'racer_pack';
 
 export type TriumphChestStatus = 'earned' | 'available' | 'pending_choice' | 'completed' | 'cancelled';
-export type TriumphChestSourceKind = 'promotion' | 'achievement_threshold' | 'manual_test' | 'santa_gift';
+export type TriumphChestSourceKind = 'promotion' | 'achievement_threshold' | 'manual_test' | 'santa_gift' | 'secret_wish';
 
 export const TRIUMPH_CHEST_FAMILIES: readonly TriumphChestFamily[] = [
   'promotion_pack',

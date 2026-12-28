@@ -1,0 +1,80 @@
+/* One composited scene: the approved artwork is the hero, effects merely guide the eye. */
+.ceremony{position:relative;min-width:0;width:100%;max-width:620px;isolation:isolate;border:1px solid color-mix(in srgb,var(--ceremony-accent) 46%,#142030);border-radius:16px;box-shadow:0 12px 35px #02070caa;background:#07101c;overflow:hidden;color:#f5eee2;font-family:inherit;--hero-size:clamp(174px,24vw,240px)}
+.stage{height:clamp(286px,42vh,372px);min-height:0;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:3px;isolation:isolate;overflow:hidden;padding:15px 16px 10px;background:radial-gradient(ellipse at 50% 45%,#202c3b,#080f1c 70%)}
+.background{position:absolute;inset:0;z-index:-3;opacity:0;transition:opacity 1s ease-out;overflow:hidden}
+.background[data-show=true]{opacity:1;animation:backgroundEnter 1.45s cubic-bezier(.15,.65,.25,1) both}
+.background img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.86;transform:scale(1.04)}
+.background span{position:absolute;inset:0;background:linear-gradient(180deg,#040c1bc9,transparent 30%,#06101b44 57%,#040b15e8 100%),radial-gradient(ellipse at 50% 46%,#060f1833,transparent 60%)}
+.atmosphere{position:absolute;inset:0;z-index:-2;opacity:.8;background:radial-gradient(ellipse at 50% 52%,color-mix(in srgb,var(--ceremony-accent) 24%,transparent),transparent 53%);pointer-events:none}
+.title{z-index:3;position:relative;text-align:center;display:grid;gap:2px;justify-items:center;line-height:1.04;text-shadow:0 2px 6px #000b}
+.title>span{font-size:clamp(8px,1.8vw,10px);font-weight:700;letter-spacing:.18em;color:#e5dfd3}
+.title>strong{font-size:clamp(24px,4.4vw,36px);font-family:Georgia,'Times New Roman',serif;letter-spacing:.075em;font-weight:600;color:var(--ceremony-accent)}
+.pedestal{position:absolute;z-index:-1;top:66%;left:13%;width:74%;height:12%;border-radius:50%;border:1px solid color-mix(in srgb,var(--ceremony-accent) 24%,transparent);box-shadow:0 0 36px color-mix(in srgb,var(--ceremony-accent) 10%,transparent);background:radial-gradient(ellipse,var(--ceremony-accent) 0%,transparent 60%);opacity:.11;transform:perspective(220px) rotateX(56deg);pointer-events:none}
+.hero{position:relative;isolation:isolate;display:grid;place-items:center;min-height:0;min-width:0;container-type:size}
+.avatarAnchor{position:relative;display:block;width:min(var(--hero-size),100%,100cqh);height:auto;aspect-ratio:1;isolation:isolate;flex:none}
+.avatarDisc{position:absolute;z-index:2;left:50%;top:50%;width:45.8%;height:45.8%;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#54718a,#192633 67%);color:white;box-shadow:0 6px 25px #000b;border:1px solid #fff3;font-weight:800;font-size:clamp(18px,4vw,28px)}
+.avatarDisc>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.aura,.frame{display:block;position:absolute;pointer-events:none;opacity:0;transform-origin:50% 50%}
+.aura{z-index:1;inset:-13.333%;width:126.666%;height:126.666%;transform:scale(.69);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--ceremony-accent) 75%,transparent))}
+.aura img,.aura picture{display:block;width:100%;height:100%;object-fit:contain}
+.aura[data-show=true]{opacity:1;transform:scale(1);animation:auraRise 1.25s cubic-bezier(.16,.76,.21,1) both}
+.frame{z-index:3;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.16);filter:drop-shadow(0 4px 9px #0008)}
+.frame[data-show=true]{opacity:1;transform:scale(1);animation:frameLock .95s cubic-bezier(.21,.82,.16,1) both}
+.halo{position:absolute;pointer-events:none;z-index:-1;left:50%;top:50%;width:90%;height:90%;transform:translate(-50%,-50%);opacity:0;background:radial-gradient(ellipse,color-mix(in srgb,var(--ceremony-accent) 21%,transparent),transparent 71%)}
+.halo[data-show=true]{animation:haloBloom 1.3s ease-out both;opacity:.8}
+.emblem{position:absolute;z-index:4;right:4%;bottom:3%;width:clamp(72px,21%,104px);max-width:24%;display:grid;justify-items:center;gap:1px;opacity:0;transform:translate(25px,-12px) scale(.8);pointer-events:none}
+.emblem img{width:100%;height:auto;display:block;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 4px 10px #000c)}
+.emblem span{text-align:center;white-space:nowrap;font-size:clamp(6px,1.5vw,8px);font-weight:800;letter-spacing:.035em;color:var(--ceremony-accent);text-shadow:0 2px 4px #000}
+.emblem[data-show=true]{opacity:1;transform:none;animation:emblemDock 1.25s cubic-bezier(.2,.8,.2,1) both}
+.identity{z-index:3;position:relative;min-width:0;text-align:center;display:grid;justify-items:center;gap:1px;font-size:13px;font-weight:600;text-shadow:0 2px 6px #000b}
+.identity strong{font-size:clamp(16px,3.8vw,22px);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15;color:#fff4db}
+.identity span{color:#f3e5bf;font-size:clamp(10px,2.4vw,12px)}
+.caption{position:relative;z-index:2;min-height:20px;line-height:20px;text-align:center;color:var(--ceremony-accent);font-size:clamp(10px,2.4vw,12px);font-weight:700;letter-spacing:.055em;text-shadow:0 2px 5px #000}
+.lightPass{position:absolute;inset:-35%;z-index:5;pointer-events:none;opacity:0;transform:translateX(-70%) rotate(-24deg);background:linear-gradient(90deg,transparent 43%,color-mix(in srgb,var(--ceremony-accent) 30%,transparent) 50%,transparent 57%)}
+.lightPass[data-pulse=true]{animation:lightSweep .92s ease-out both}
+.spark{position:absolute;left:var(--x);top:var(--y);height:3px;width:3px;pointer-events:none;opacity:0;border-radius:50%;background:var(--ceremony-secondary);box-shadow:0 0 6px var(--ceremony-accent);z-index:0}
+.spark[data-show=true]{animation:sparkAscend 2.1s var(--delay) ease-out 1 both}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border-top:1px solid #e8dcc125;background:linear-gradient(180deg,#111e2c,#09111b);}
+.parts li{display:grid;justify-items:center;align-content:center;min-width:0;min-height:61px;gap:3px;padding:3px 1px 5px;text-align:center;color:#8da0b4;position:relative;border-inline-end:1px solid #f4e3bf14}
+.parts li:last-child{border-inline-end:0}
+.parts li[data-unlocked=true]{color:var(--ceremony-accent);background:linear-gradient(180deg,color-mix(in srgb,var(--ceremony-accent) 9%,transparent),transparent)}
+.parts li[aria-current=step]::before{content:'';position:absolute;top:0;inset-inline:11%;height:2px;background:var(--ceremony-accent);box-shadow:0 0 7px var(--ceremony-accent)}
+.parts li>span{width:35px;height:35px;display:grid;place-items:center;overflow:hidden;border-radius:4px}
+.parts li>span img{width:100%;height:100%;display:block;object-fit:contain;animation:partAppear .4s ease-out both}
+.parts li>span small{font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.parts b{font-size:clamp(9px,2.25vw,11px);font-weight:700;line-height:1}
+/* Distinct light languages: dawn, orbital pull, phoenix flight. */
+.ceremony[data-collection=divinity] .stage{background:radial-gradient(ellipse at 50% 12%,#79664455,transparent 50%),radial-gradient(ellipse at 50% 56%,#293141,#07111b 72%)}
+.ceremony[data-collection=divinity] .atmosphere{background:linear-gradient(105deg,transparent 30%,#ffe8a90c 50%,transparent 70%),radial-gradient(ellipse at 50% 33%,#ffe8a928,transparent 54%)}
+.ceremony[data-collection=divinity] .aura[data-show=true]{animation-name:divinityRise}
+.ceremony[data-collection=singularity] .stage{background:radial-gradient(ellipse at 50% 48%,#36216d,#0b0c23 52%,#030711 90%)}
+.ceremony[data-collection=singularity] .atmosphere{background:radial-gradient(ellipse at 42% 52%,#9a65fa42,transparent 30%),radial-gradient(ellipse at 56% 45%,#2cd9ea20,#08071966 46%,transparent 63%)}
+.ceremony[data-collection=singularity] .aura[data-show=true]{animation-name:singularityPull;animation-duration:1.45s}
+.ceremony[data-collection=singularity] .frame[data-show=true]{animation-name:singularityFrame}
+.ceremony[data-collection=singularity] .lightPass{background:radial-gradient(ellipse,transparent 26%,#b49aff33 34%,transparent 43%);transform:none}
+.ceremony[data-collection=singularity] .lightPass[data-pulse=true]{animation:gravityWave 1.15s ease-out both}
+.ceremony[data-collection=rebirth] .stage{background:radial-gradient(ellipse at 50% 85%,#782717,#210e15 47%,#080d17 74%)}
+.ceremony[data-collection=rebirth] .atmosphere{background:radial-gradient(ellipse at 50% 75%,#ff7d342f,transparent 63%)}
+.ceremony[data-collection=rebirth] .aura[data-show=true]{animation-name:rebirthIgnite;animation-duration:1.05s}
+.ceremony[data-collection=rebirth] .frame[data-show=true]{animation-name:rebirthFrame}
+.ceremony[data-collection=rebirth] .lightPass{background:linear-gradient(180deg,transparent 40%,#ffb25d35 51%,transparent 68%);transform:translateY(60%)}
+.ceremony[data-collection=rebirth] .lightPass[data-pulse=true]{animation:phoenixSweep .9s ease-out both}
+@keyframes auraRise{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@keyframes divinityRise{0%{opacity:0;transform:scale(1.28) translateY(-12%)}60%{opacity:1}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes singularityPull{0%{opacity:0;transform:rotate(-60deg) scale(1.5)}70%{opacity:1;transform:rotate(5deg) scale(.94)}100%{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes rebirthIgnite{0%{opacity:0;transform:scale(.65) translateY(16%)}65%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes frameLock{0%{opacity:0;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
+@keyframes singularityFrame{0%{opacity:0;transform:rotate(14deg) scale(.86)}100%{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes rebirthFrame{0%{opacity:0;transform:scale(.9) translateY(13%)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes backgroundEnter{0%{opacity:0;transform:scale(1.14)}100%{opacity:1;transform:scale(1)}}
+@keyframes emblemDock{0%{opacity:0;transform:translate(-20%,-30%) scale(1.6)}60%{opacity:1;transform:translate(-2%,-2%) scale(1.07)}100%{opacity:1;transform:none}}
+@keyframes lightSweep{0%{opacity:0;transform:translateX(-60%) rotate(-24deg)}40%{opacity:.9}100%{opacity:0;transform:translateX(65%) rotate(-24deg)}}
+@keyframes gravityWave{0%{opacity:0;transform:scale(.32)}32%{opacity:.75}100%{opacity:0;transform:scale(1.55)}}
+@keyframes phoenixSweep{0%{opacity:0;transform:translateY(60%)}45%{opacity:.75}100%{opacity:0;transform:translateY(-60%)}}
+@keyframes haloBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.66)}100%{opacity:.8;transform:translate(-50%,-50%) scale(1)}}
+@keyframes sparkAscend{0%{opacity:0;transform:translateY(15px)}25%{opacity:.8}100%{opacity:0;transform:translateY(calc(-1 * var(--lift))) scale(.45)}}
+@keyframes partAppear{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:scale(1)}}
+@media(max-width:600px){.ceremony{--hero-size:clamp(146px,49vw,205px);border-radius:12px}.stage{height:clamp(258px,38vh,316px);padding:11px 9px 7px}.emblem{right:1%;bottom:1%;width:24%}.title>strong{font-size:clamp(22px,6vw,29px)}.parts li{min-height:54px}.parts li>span{width:31px;height:31px}}
+@media(max-width:360px){.ceremony{--hero-size:clamp(136px,49vw,174px)}.stage{height:252px}.emblem{max-width:22%;bottom:2%}.caption{font-size:10px}}
+.ceremony[data-reduced=true] *, .ceremony[data-reduced=true] *::before,.ceremony[data-reduced=true] *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.ceremony *, .ceremony *::before,.ceremony *::after{animation:none!important;transition:none!important}}

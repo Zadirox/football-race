@@ -5,7 +5,8 @@ import {acquireRewardCinematicAudio,isMuted as globalMuted,subscribeMuted} from 
 import {isPackAudioHeld,subscribePackAudio} from '../../lib/ui/pack-audio-ownership';
 import {readWinterMixer,winterMixerEvent} from '../winter-eggs/winter-mixer-levels';
 
-export const SECRET_WISH_CUES=['paper','seal','transition','recipient','chimes','fireworks','icons','transfer','jackpot','jackpot-major','jackpot-land','jackpot-music-7','jackpot-music-10','jackpot-music-13','gold','collection','miracle','sender','finale','voice-midnight','voice-post','voice-wait','new-year-show','new-year-train'] as const;
+import {SECRET_WISH_CUES} from '@/lib/secret-wish/audio-assets';
+export {SECRET_WISH_CUES};
 export type SecretWishCue=typeof SECRET_WISH_CUES[number];
 export function jackpotMusicCue(count:number):'jackpot-music-7'|'jackpot-music-10'|'jackpot-music-13'{return count<=7?'jackpot-music-7':count<=10?'jackpot-music-10':'jackpot-music-13';}
 const musicCue=(cue:SecretWishCue)=>cue==='transfer'||cue==='new-year-show'||cue.startsWith('jackpot-music-');

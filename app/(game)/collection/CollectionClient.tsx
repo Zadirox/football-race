@@ -8,7 +8,7 @@ import { preloadRevealSfx, playRevealStart } from '@/lib/game/reveal-sfx';
 import { acquirePackAudio } from '@/lib/ui/pack-audio-ownership';
 import { CardTile } from '@/components/cards/CardTile';
 import type { FutCardPalette, FutCardVariant } from '@/components/cards/FutCard';
-import { PackOpenReveal } from '@/components/cards/PackOpenReveal';
+import { PackOpenReveal } from '@/components/cards/walkout/PackOpenRevealEntry';
 import { Notice } from '@/components/ui/Panel';
 import { RARITY_LABEL_RU, ROLE_TITLE_RU } from '@/lib/game/cards-ui';
 import type { CollectionProgressView } from '@/lib/repo/cards';
@@ -132,6 +132,7 @@ export function CollectionClient({ packs, cards, progresses, rewardGallery, init
   const [preopen, setPreopen] = useState<SetTab | null>(null);
   const [preopenImgError, setPreopenImgError] = useState(false);
   const [revealQueue, setRevealQueue] = useState<OwnedCardView[]>([]);
+  const [useLegacyReveal, setUseLegacyReveal] = useState(false);
   const [revealIndex, setRevealIndex] = useState(0);
   const [revealComplete, setRevealComplete] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -351,6 +352,7 @@ export function CollectionClient({ packs, cards, progresses, rewardGallery, init
         }
         setPackList((prev) => prev.filter((p) => p.id !== grant.id));
         const result: PackOpenResultView = res.result;
+        setUseLegacyReveal(grant.source === 'triumph_chest' || grant.source === 'secret_wish');
         if (result.cards && result.cards.length > 0) {
           setRevealQueue(result.cards);
           setRevealIndex(0);
@@ -611,6 +613,7 @@ export function CollectionClient({ packs, cards, progresses, rewardGallery, init
       {(currentRevealCard || revealComplete) && (
         <PackOpenReveal
           card={revealComplete ? null : currentRevealCard}
+          forceLegacy={useLegacyReveal}
           collectionComplete={revealComplete}
           variant={variant}
           palette={palette}

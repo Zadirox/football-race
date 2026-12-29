@@ -1151,7 +1151,7 @@ function MountedGameHud({ snapshot, visualTrialQA = false, triumphChestsEnabled 
           tabIndex={0}
           aria-label={showingWinter ? 'Зимняя столица. Перетаскивай мышью, зум колёсиком' : 'Карта сезона. Перетаскивай мышью, зум колёсиком'}
           onClickCapture={(event) => {
-            if (event.currentTarget.contains(event.target as Node) && panZoom.wasDrag()) {
+            if (event.detail > 0 && event.currentTarget.contains(event.target as Node) && panZoom.wasDrag()) {
               event.stopPropagation();
               event.preventDefault();
             }

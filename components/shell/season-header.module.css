@@ -50,6 +50,13 @@
 .strip :global(.tab__icon) { color:#e8c887; display:grid; place-items:center; min-width:0; }
 .strip :global(.tab__icon svg) { width:15px; height:15px; }
 .strip :global(.tab__label) { display:inline; }
+/* Let the seasonal shortcut yield space to the adjacent chapter switch. */
+.primary:has(:global([data-primary-tab="/secret-wish"])) { flex:0 1 auto; }
+.primary :global(.tab[data-primary-tab="/secret-wish"]) { flex:0 1 auto; min-width:36px; }
+.primary :global([data-primary-tab="/secret-wish"] .tab__icon) { flex-shrink:0; }
+.primary :global([data-primary-tab="/secret-wish"] .tab__label) {
+  overflow:hidden; text-overflow:ellipsis;
+}
 .strip .drawer :global(.tab) { min-height:43px; padding:0 7px; justify-content:flex-start; font-size:.84rem; }
 .strip :global(.icon-btn) { width:35px; height:36px; padding:0; flex:none; }
 .profile { overflow:hidden; }
@@ -109,6 +116,11 @@
   .crest { width:24px; height:29px; }
   .actions { gap:2px; }
   .strip :global(.icon-btn) { width:27px; }
+}
+@media (max-width:340px) {
+  .strip:has(.chapter:not(:empty)) {
+    grid-template-columns:minmax(82px,1fr) max-content minmax(0,1fr);
+  }
 }
 
 @media (max-width:640px) {

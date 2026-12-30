@@ -22,6 +22,7 @@ export type AuditLetter = Pick<AuditRawLetter,'status'|'category'|'collection'|'
   card: Omit<AuditCard,'key'> | null;
 };
 export type AuditIssue = 'same_player'|'same_collection'|'own_invalid_card'|'incoming_invalid_card'|'own_already_owned'|'incoming_already_owned'|'spectator'|'no_same_rarity_alternative';
+export type OrganizerIncoming = {category:WishCategory;potentialConflict:boolean};
 export type AuditRawRow = {
   profileId: string;
   nickname: string;
@@ -30,6 +31,7 @@ export type AuditRawRow = {
   incoming: AuditRawLetter;
   outgoingStatus: Exclude<AuditStatus,'hidden'>;
   sameRarityAlternates: number | null;
+  organizerIncoming?: OrganizerIncoming | null;
 };
 export type AuditRow = {
   profileId: string;
@@ -39,6 +41,7 @@ export type AuditRow = {
   outgoingStatus: AuditRawRow['outgoingStatus'];
   issues: AuditIssue[];
   sameRarityAlternates: number | null;
+  organizerIncoming?: OrganizerIncoming;
 };
 export type AuditSnapshot = {
   now: string;
@@ -81,7 +84,9 @@ export function projectAuditRow(row: AuditRawRow, actorId: string): AuditRow {
     }
     if (own.category === 'collection' && incoming.category === 'collection' && own.collection && own.collection === incoming.collection) issues.push('same_collection');
   }
-  return {profileId:row.profileId,nickname:row.nickname,own,incoming,outgoingStatus:row.outgoingStatus,issues,sameRarityAlternates};
+  const preview = hidden && row.role==='admin' ? row.organizerIncoming : undefined;
+  return {profileId:row.profileId,nickname:row.nickname,own,incoming,outgoingStatus:row.outgoingStatus,issues,sameRarityAlternates,
+    ...(preview?{organizerIncoming:{category:preview.category,potentialConflict:preview.potentialConflict}}:{})};
 }
 
 /** A privileged audit is not a way to open the organizer's own incoming slot. */

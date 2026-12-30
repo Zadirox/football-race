@@ -2,7 +2,7 @@
 import { useMemo,useRef,useState } from 'react';
 import { getSecretWishAdminAuditAction,getSecretWishAdminLetterBodyAction } from '@/lib/actions/secret-wish-admin-audit';
 import { WISH_CATEGORIES, type WishSlot } from '@/lib/secret-wish/model';
-import type { AuditIssue,AuditLetter,AuditStatus,AuditRow } from '@/lib/secret-wish/admin-audit';
+import type { AuditIssue,AuditLetter,AuditStatus,AuditRow,OrganizerIncoming } from '@/lib/secret-wish/admin-audit';
 import styles from './audit.module.css';
 
 type Result = Awaited<ReturnType<typeof getSecretWishAdminAuditAction>>;
@@ -30,10 +30,14 @@ function BodyReveal({recipientId,slot}:{recipientId:string;slot:WishSlot}){
     {error&&<p role="alert" className={styles.error}>{error}</p>}
   </div>;
 }
-function Letter({recipientId,slot,letter}:{recipientId:string;slot:WishSlot;letter:AuditLetter}){
+function Letter({recipientId,slot,letter,organizerIncoming}:{recipientId:string;slot:WishSlot;letter:AuditLetter;organizerIncoming?:OrganizerIncoming}){
   return <div className={styles.letter}>
     <div className={styles.topline}><h4>{slot==='own'?'Своё желание':'Подарок от тайного Санты'}</h4><Badge status={letter.status}/></div>
-    {letter.status==='hidden'?<p className={styles.muted}>Категория, футболист, текст и отправитель не выдаются этой страницей.</p>:letter.status==='sent'?<>
+    {letter.status==='hidden'?<>
+      {organizerIncoming&&<p className={styles.category}>{WISH_CATEGORIES[organizerIncoming.category].name}</p>}
+      {organizerIncoming?.potentialConflict&&<ul className={styles.issues}><li data-critical="true">Возможен конфликт с собственным желанием.</li></ul>}
+      <p className={styles.muted}>Отправитель, футболист, коллекция и текст письма скрыты.</p>
+    </>:letter.status==='sent'?<>
       <p className={styles.category}>{letter.category?WISH_CATEGORIES[letter.category]?.name??letter.category:'Категория не указана'}</p>
       {letter.card&&<div className={styles.card}><strong>{letter.card.name}</strong><span>{[letter.card.club,letter.card.rating==null?null:String(letter.card.rating),rarityLabels[letter.card.rarity]??letter.card.rarity].filter(Boolean).join(' · ')}</span></div>}
       {letter.collection&&<p>{letter.collection.toUpperCase()}</p>}
@@ -47,20 +51,20 @@ function Person({row}:{row:AuditRow}){
     <header className={styles.topline}><h3>{row.nickname}</h3><span className={styles.outgoing}>Письмо для другого участника: <Badge status={row.outgoingStatus}/></span></header>
     {row.issues.length>0&&<ul className={styles.issues}>{row.issues.map(issue=><li key={issue} data-critical={issues[issue].critical}>{issues[issue].text}</li>)}</ul>}
     {row.sameRarityAlternates!==null&&<p className={styles.muted}>Свободных альтернатив той же редкости на момент снимка: {row.sameRarityAlternates}. Исключены совпавший футболист и уже коллекционируемые игроком карточки.</p>}
-    <div className={styles.letters}><Letter recipientId={row.profileId} slot="own" letter={row.own}/><Letter recipientId={row.profileId} slot="incoming" letter={row.incoming}/></div>
+    <div className={styles.letters}><Letter recipientId={row.profileId} slot="own" letter={row.own}/><Letter recipientId={row.profileId} slot="incoming" letter={row.incoming} organizerIncoming={row.organizerIncoming}/></div>
   </article>;
 }
 export default function SecretWishAuditClient({initial}:{initial:Result}){
   const [result,setResult]=useState(initial),[refreshing,setRefreshing]=useState(false),[generation,setGeneration]=useState(0),[filter,setFilter]=useState<'all'|'issues'|'incomplete'>('all');
   async function refresh(){setRefreshing(true);setGeneration(n=>n+1);try{setResult(await getSecretWishAdminAuditAction());}catch{setResult({ok:false,code:'CONFLICT_RETRY',message:'Не удалось обновить сведения.'});}finally{setRefreshing(false);}}
-  const rows=useMemo(()=>!result.ok?[]:result.data.rows.filter(row=>filter==='all'||(filter==='issues'&&row.issues.length>0)||(filter==='incomplete'&&(row.own.status!=='sent'||row.outgoingStatus!=='sent'))),[result,filter]);
+  const rows=useMemo(()=>!result.ok?[]:result.data.rows.filter(row=>filter==='all'||(filter==='issues'&&(row.issues.length>0||row.organizerIncoming?.potentialConflict))||(filter==='incomplete'&&(row.own.status!=='sent'||row.outgoingStatus!=='sent'))),[result,filter]);
   const data=result.ok?result.data:null;
   return <section className={styles.audit}>
     <div className={styles.toolbar}><div><strong>Проверка отправленных писем и выбранных подарков</strong><p className={styles.muted}>Отправители и схема жеребьёвки скрыты. Тексты открываются по одному вручную; черновики не читаются.</p></div><button className="btn" type="button" disabled={refreshing} onClick={refresh}>{refreshing?'Обновляем…':'Обновить'}</button></div>
     {!result.ok?<p role="alert" className={styles.error}>{result.message}</p>:data&&<>
       <div className={styles.metrics}>
         <div><small>Письма отправлены</small><strong>{data.submitted} / {data.expected}</strong><span>{data.rows.length} участников</span></div>
-        <div><small>Внимание требуется</small><strong>{data.rows.filter(row=>row.issues.some(i=>issues[i].critical)).length}</strong><span>участников (без твоего входящего)</span></div>
+        <div><small>Внимание требуется</small><strong>{data.rows.filter(row=>row.issues.some(i=>issues[i].critical)||row.organizerIncoming?.potentialConflict).length}</strong><span>участников</span></div>
         <div><small>Кампания</small><strong>{data.campaignEnabled&&data.applicationEnabled?'Включена':'Неактивна'}</strong><span>БД: {data.campaignEnabled?'вкл.':'выкл.'}; приложение: {data.applicationEnabled?'вкл.':'выкл.'}</span></div>
       </div>
       <p className={styles.muted}>Жеребьёвка: {data.rosterLockedAt?`зафиксирована ${msk(data.rosterLockedAt)}`:'не зафиксирована'}. Снимок: {msk(data.now)}.</p>

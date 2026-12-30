@@ -13,8 +13,8 @@ export async function readSecretWishAdminAudit(sql: Query, actorId: string, appl
       (select count(*)::int*2 from public.secret_wish_participants p where p.campaign_id=c.campaign_id) as expected
     from public.secret_wish_campaigns c where c.campaign_id=${WISH_EVENT_ID}`;
   if (!campaign) throw new AppError('NOT_FOUND','Кампания не найдена. Проверь миграцию Волшебной почты.');
-  // No body fields, sender IDs, or draw-map are selected. Incoming columns for
-  // this admin are withheld at the join boundary as well as in the projector.
+  // The organizer's own incoming slot has a separate category-only projection.
+  // Full incoming metadata, bodies and sender IDs stay outside that projection.
   // Canonical identity is the same as readPlayers(): player_id, falling back
   // to template id when a legacy row has no linked player_id.
   const rows = await sql<AuditRawRow[]>`
@@ -25,6 +25,9 @@ export async function readSecretWishAdminAudit(sql: Query, actorId: string, appl
       order by coalesce(c.player_id::text,c.id::text),c.rating desc nulls last,c.id
     )
     select p.profile_id::text as "profileId", a.nickname, a.role,
+      case when preview.category is not null then jsonb_build_object(
+        'category',preview.category,'potentialConflict',preview.potential_conflict
+      ) end as "organizerIncoming",
       case when own.submitted and incoming.submitted and own.category='icons' and incoming.category='icons' and owncard.id is not null and incard.id is not null
           and coalesce(owncard.player_id::text,owncard.id::text)=coalesce(incard.player_id::text,incard.id::text)
         then (select count(*)::int from active_club_cards ac where ac.rarity=incard.rarity and ac.canonical_key<>coalesce(owncard.player_id::text,owncard.id::text)
@@ -63,6 +66,27 @@ export async function readSecretWishAdminAudit(sql: Query, actorId: string, appl
     left join public.secret_wish_letters incoming on incoming.campaign_id=p.campaign_id and incoming.profile_id=donor.profile_id and incoming.kind='other'
     left join public.cards owncard on owncard.id=own.player_card_id and own.submitted
     left join public.cards incard on incard.id=incoming.player_card_id and incoming.submitted
+    left join public.secret_wish_late_draw_audit organizer
+      on organizer.campaign_id=p.campaign_id and organizer.actor_id=p.profile_id
+      and p.profile_id=${actorId}::uuid and a.role='admin'
+    left join lateral (
+      select sent_to_organizer.category,
+        coalesce(case
+          when own.submitted and own.category='icons' and sent_to_organizer.category='icons'
+            then coalesce(owncard.player_id,owncard.id)=coalesce(organizer_card.player_id,organizer_card.id)
+          when own.submitted and own.category='collection' and sent_to_organizer.category='collection'
+            then own.collection_key=sent_to_organizer.collection_key
+          when own.submitted and own.category='miracle' and sent_to_organizer.category='miracle'
+            then true
+          else false end,false) as potential_conflict
+      from public.secret_wish_participants organizer_donor
+      join public.secret_wish_letters sent_to_organizer
+        on sent_to_organizer.campaign_id=organizer_donor.campaign_id
+        and sent_to_organizer.profile_id=organizer_donor.profile_id
+        and sent_to_organizer.kind='other' and sent_to_organizer.submitted
+      left join public.cards organizer_card on organizer_card.id=sent_to_organizer.player_card_id
+      where organizer_donor.campaign_id=organizer.campaign_id and organizer_donor.recipient_id=organizer.actor_id
+    ) preview on true
     where p.campaign_id=${WISH_EVENT_ID}
     order by a.nickname,p.profile_id`;
   return {now:campaign.now.toISOString(),campaignEnabled:campaign.enabled,applicationEnabled,rosterLockedAt:campaign.roster_locked_at?.toISOString()??null,submitted:campaign.submitted,expected:campaign.expected,rows:rows.map(row=>projectAuditRow(row,actorId))};

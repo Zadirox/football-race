@@ -1,0 +1,17 @@
+import {describe,expect,it} from 'vitest';
+import {mayReadAuditBody,projectAuditRow,type AuditRawLetter,type AuditRawRow,type AuditCard} from '@/lib/secret-wish/admin-audit';
+const card=(extra:Partial<AuditCard>={}):AuditCard=>({key:'canonical-1',name:'Футболист QA',club:'Клуб QA',rating:90,rarity:'legend',active:true,owned:false,...extra});
+const letter=(extra:Partial<AuditRawLetter>={}):AuditRawLetter=>({status:'sent',category:'icons',collection:null,updatedAt:'2026-12-29T00:00:00Z',card:card(),...extra});
+const row=(extra:Partial<AuditRawRow>={}):AuditRawRow=>({profileId:'recipient-1',nickname:'QA',role:'player',own:letter(),incoming:letter(),outgoingStatus:'sent',sameRarityAlternates:2,...extra});
+describe('ART-12 админский аудит: редактирование не предусмотрено',()=>{
+ it('находит совпадение канонической личности и скрывает внутренние идентификаторы',()=>{const r=projectAuditRow(row(),'admin');expect(r.issues).toEqual(['same_player']);expect(r.sameRarityAlternates).toBe(2);expect(JSON.stringify(r)).not.toContain('canonical-1');});
+ it('показывает исчерпание альтернатив',()=>{const r=projectAuditRow(row({sameRarityAlternates:0}),'admin');expect(r.issues).toEqual(['same_player','no_same_rarity_alternative']);});
+ it('не считает конфликтом двух разных легендарок',()=>{const r=projectAuditRow(row({incoming:letter({card:card({key:'canonical-2'})})}),'admin');expect(r.issues).toEqual([]);expect(r.sameRarityAlternates).toBeNull();});
+ it('помечает владение отдельно от недоступного шаблона',()=>{const r=projectAuditRow(row({own:letter({card:card({owned:true})}),incoming:letter({card:card({key:'2',active:false})})}),'admin');expect(r.issues).toEqual(['own_already_owned','incoming_invalid_card']);});
+ it('отсутствующий шаблон в отправленном письме является ошибкой',()=>{const r=projectAuditRow(row({own:letter({card:null})}),'admin');expect(r.issues).toContain('own_invalid_card');});
+ it('актер не получает даже статус собственного входящего письма или диагностический конфликт',()=>{const r=projectAuditRow(row({profileId:'ADMIN',incoming:letter({card:card({name:'PRIVATE-PLAYER'})}),sameRarityAlternates:0}),'admin');expect(r.incoming).toEqual({status:'hidden',category:null,collection:null,updatedAt:null,card:null});expect(r.issues).toEqual([]);expect(r.sameRarityAlternates).toBeNull();expect(JSON.stringify(r)).not.toContain('PRIVATE-PLAYER');});
+ it('не раскрывает черновик, включая категорию/карту/дату',()=>{const r=projectAuditRow(row({incoming:letter({status:'draft',card:card({name:'PRIVATE-DRAFT'})})}),'admin');expect(r.incoming).toEqual({status:'draft',category:null,collection:null,updatedAt:null,card:null});expect(r.issues).toEqual([]);expect(JSON.stringify(r)).not.toContain('PRIVATE-DRAFT');});
+ it('коллекции сравниваются только по двум отправленным фиксированным выборам',()=>{const l=letter({category:'collection',collection:'divinity',card:null});expect(projectAuditRow(row({own:l,incoming:l}),'admin').issues).toEqual(['same_collection']);expect(projectAuditRow(row({own:l,incoming:{...l,collection:null}}),'admin').issues).toEqual([]);});
+ it('помечает зрителя в roster',()=>{expect(projectAuditRow(row({role:'spectator'}),'admin').issues).toContain('spectator');});
+ it('явное раскрытие текста разрешено для всех кроме своего входящего',()=>{expect(mayReadAuditBody('ADMIN','admin','incoming')).toBe(false);expect(mayReadAuditBody('ADMIN','admin','own')).toBe(true);expect(mayReadAuditBody('ADMIN','user','incoming')).toBe(true);});
+});

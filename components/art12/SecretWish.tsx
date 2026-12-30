@@ -135,7 +135,10 @@ function GiftCards({view,busy,onOpen,onSelect}: {view:WishView;busy:boolean;onOp
   const otherOpened=view.gifts.find(g=>g.opened&&g.slot!==select?.slot);
   const excludePlayers=otherOpened?.playerId?[otherOpened.playerId]:[];
   const excludeCollections=Array.from(new Set([...(view.profile.collections||[]),...(otherOpened?.collection?[otherOpened.collection]:[])]));
-  const selectedValid=select?.needsPlayer?!!selection.playerId:select?.needsCollection?!!selection.collection:true;
+  // Use fresh server projection so a stale dialog cannot keep an invalid candidate after refresh.
+  const currentSelect=select?view.gifts.find(g=>g.slot===select.slot)??select:null;
+  const eligible=currentSelect?.eligiblePlayerIds;
+  const selectedValid=currentSelect?.needsPlayer?!currentSelect.selectionBlocked&&!!selection.playerId&&(eligible===undefined||eligible.includes(selection.playerId)):currentSelect?.needsCollection?!!selection.collection:true;
   return <div className="sw-gifts-grid">{(['own','incoming'] as WishSlot[]).map(slot=>{
     const gift=view.gifts.find(g=>g.slot===slot);
     return gift?<article className={'sw-gift sw-gift-'+slot+(gift.opened?' sw-gift-open':'')} key={gift.id} style={{'--sw-gift-cover':`url("${A}${gift.opened?gift.category:'midnight'}.webp")`} as React.CSSProperties}>
@@ -147,9 +150,11 @@ function GiftCards({view,busy,onOpen,onSelect}: {view:WishView;busy:boolean;onOp
     </article>:<article className="sw-gift sw-gift-empty" key={slot}><div className="sw-gift-top"><span className="sw-eyebrow">ПОДАРОК {slot==='own'?'I':'II'}</span></div><span className="sw-empty-seal">✧</span><h3>{slot==='own'?'Собственное желание не отправлено':'Подарок пока недоступен'}</h3><p>{slot==='own'?'Почта не создаёт желания без твоего письма.':'Уточни статус в волшебной почте.'}</p></article>;
   })}
   {select&&<div className="sw-dialog-backdrop"><section role="dialog" aria-modal="true" className="sw-dialog sw-dialog-selection"><h3>Выбери своё чудо</h3><p>Повторные подарки не должны создавать бесполезные дубликаты.</p>
-    {select.needsPlayer&&<PlayerChooser players={view.players} exclude={excludePlayers} owned={view.profile.ownedPlayerIds} value={selection.playerId} onChange={playerId=>setSelection(s=>({...s,playerId}))}/>}
+    {currentSelect?.needsPlayer&&currentSelect.replacementRarity&&<p className="sw-selection-info">Твой первоначальный футболист сохранён за другим подарком. Выбери нового футболиста той же редкости.</p>}
+    {currentSelect?.selectionBlocked&&<p className="sw-help" role="status">Подходящих футболистов пока нет. Право на подарок сохраняется. Обратись к организатору.</p>}
+    {currentSelect?.needsPlayer&&!currentSelect.selectionBlocked&&<PlayerChooser players={eligible===undefined?view.players:view.players.filter(p=>eligible.includes(p.id))} exclude={excludePlayers} owned={view.profile.ownedPlayerIds} value={selection.playerId} onChange={playerId=>setSelection(s=>({...s,playerId}))}/>}
     {select.needsCollection&&<CollectionChooser p={view.profile} exclude={excludeCollections} value={selection.collection} onChange={collection=>setSelection(s=>({...s,collection}))}/>}
-    <div className="sw-dialog-actions"><button className="sw-btn sw-btn-secondary" onClick={()=>setSelect(null)}>Позже</button><button className="sw-btn sw-btn-gold" data-testid="wish-gift-select-confirm" disabled={busy||!selectedValid} onClick={()=>{onSelect(select,selection);setSelect(null);}}>Подтвердить выбор</button></div></section></div>}
+    <div className="sw-dialog-actions"><button className="sw-btn sw-btn-secondary" onClick={()=>setSelect(null)}>Позже</button><button className="sw-btn sw-btn-gold" data-testid="wish-gift-select-confirm" disabled={busy||!selectedValid} onClick={()=>{if(currentSelect&&!currentSelect.opened&&!currentSelect.deliveryPending)onSelect(currentSelect,selection);setSelect(null);}}>Подтвердить выбор</button></div></section></div>}
   </div>;
 }
 function ArchivePanel({view,onReplay,onSaved,onReveal,busy}:{view:WishView;onReplay:(gift:WishGift)=>void;onSaved:()=>void;onReveal:()=>void;busy:boolean}){

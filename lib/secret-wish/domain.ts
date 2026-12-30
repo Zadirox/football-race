@@ -1,3 +1,4 @@
+import { chooseIconPlayer, type IconChoicePolicy } from './icon-conflict';
 import { WISH_CATEGORIES, WISH_MIDNIGHT_AT, wishPhase, type WishCategory, type WishCollection, type WishGift, type WishGiftOverride, type WishJackpot, type WishLetter, type WishMiracle, type WishMultiplier, type WishPlayer, type WishProfile, type WishRewardKind, type WishRewardLine, type WishSelection, type WishSlot } from './model';
 
 export const COLLECTIONS = ['divinity','singularity','rebirth'] as const;
@@ -43,25 +44,30 @@ export function chooseMiracle(profile:WishProfile,prior?:WishMiracle):WishMiracl
  return stable.find(x=>x!==prior)??'collector';
 }
 export function rewardLines(counts:Counts):WishRewardLine[]{return Object.entries(counts).filter(([,n])=>Number.isSafeInteger(n)&&n!>0).map(([kind,amount])=>({kind:kind as WishRewardKind,label:rewardLabels[kind as WishRewardKind],amount:amount!}));}
-export interface WishGiftParams { id:string;slot:WishSlot;letter?:WishLetter;fallback?:boolean;profile:WishProfile;players:readonly WishPlayer[];prior?:WishGift;selection?:WishSelection;forced?:WishGiftOverride;random:()=>number }
+export interface WishGiftParams { id:string;slot:WishSlot;letter?:WishLetter;fallback?:boolean;profile:WishProfile;players:readonly WishPlayer[];prior?:WishGift;iconPolicy?:IconChoicePolicy;selection?:WishSelection;forced?:WishGiftOverride;random:()=>number }
 export function sealedGift(args:Omit<WishGiftParams,'random'>):WishGift {
  const category=args.forced?.category??args.letter?.category??'miracle';
  const fixedPlayer=args.forced?.playerId??args.letter?.playerId;
  const fixedCollection=args.forced?.collection??args.letter?.collection;
  const priorPlayer=args.prior?.opened?args.prior.playerId:undefined;
  const ownedCollection=new Set([...(args.profile.collections??[]),...(args.prior?.opened&&args.prior.collection?[args.prior.collection]:[])]);
- const needsPlayer=category==='icons'&&(!fixedPlayer||fixedPlayer===priorPlayer||!args.players.some(p=>p.id===fixedPlayer));
+ const policy=category==='icons'?args.iconPolicy:undefined;
+ const projectedPlayer=policy?policy.fixedPlayerId:fixedPlayer;
+ const needsPlayer=category==='icons'&&(policy?!policy.fixedPlayerId:(!fixedPlayer||fixedPlayer===priorPlayer||!args.players.some(p=>p.id===fixedPlayer)));
  const needsCollection=category==='collection'&&(!fixedCollection||ownedCollection.has(fixedCollection));
- return {id:args.id,slot:args.slot,category,rewards:[],opened:false,fallback:!!(args.forced?.fallback??args.fallback),...(category==='icons'&&fixedPlayer&&!needsPlayer?{playerId:fixedPlayer}:{}),...(category==='collection'&&fixedCollection&&!needsCollection?{collection:fixedCollection}:{}),...(needsPlayer?{needsPlayer:true}:{}),...(needsCollection?{needsCollection:true}:{})};
+ return {id:args.id,slot:args.slot,category,rewards:[],opened:false,fallback:!!(args.forced?.fallback??args.fallback),...(category==='icons'&&projectedPlayer&&!needsPlayer?{playerId:projectedPlayer}:{}),...(category==='collection'&&fixedCollection&&!needsCollection?{collection:fixedCollection}:{}),...(needsPlayer?{needsPlayer:true,...(policy?{eligiblePlayerIds:policy.eligiblePlayerIds,replacementRarity:policy.replacementRarity,selectionBlocked:!!policy.block}:{})}:{}),...(needsCollection?{needsCollection:true}:{})};
 }
 export function formWishGift(args:WishGiftParams):WishGift {
  const basic=sealedGift(args); const base={...basic,opened:true};const r=args.random;
  if(basic.category==='icons'){
   const fixed=basic.needsPlayer?undefined:basic.playerId;
   if(fixed&&args.selection?.playerId&&args.selection.playerId!==fixed)throw Error('Выбранного в письме футболиста нельзя заменить без конфликта.');
-  const playerId=fixed??args.selection?.playerId;if(!playerId||!args.players.some(p=>p.id===playerId)||args.prior?.playerId===playerId)throw Error('Выбери другого доступного футболиста.');
-  const alreadyOwned=!!args.profile.ownedPlayerIds?.includes(playerId);
-  return {...base,playerId,needsPlayer:false,alreadyOwned,rewards:[{kind:'icon',label:alreadyOwned?'Оформление существующей карточки':'Карточка CHRISTMAS ICONS 2027',amount:1,playerId}]};
+  const playerId=args.iconPolicy?chooseIconPlayer(args.iconPolicy,args.selection?.playerId):fixed??args.selection?.playerId;if(!playerId||!args.players.some(p=>p.id===playerId)||args.prior?.playerId===playerId)throw Error('Выбери другого доступного футболиста.');
+  const alreadyOwned=args.iconPolicy?args.iconPolicy.ownedTemplateIds.includes(playerId):!!args.profile.ownedPlayerIds?.includes(playerId);
+  // Keep the original icon-only plan contract here. The production adapter adds
+  // the approved two bonus players through planUniqueIconBonusRows before commit.
+  const {eligiblePlayerIds: _eligible,replacementRarity: _rarity,selectionBlocked: _blocked,...committed}=base;
+  return {...committed,playerId,needsPlayer:false,alreadyOwned,rewards:[{kind:'icon',label:alreadyOwned?'Оформление существующей карточки':'Карточка CHRISTMAS ICONS 2027',amount:1,playerId}]};
  }
  if(basic.category==='collection'){
   const fixed=basic.needsCollection?undefined:basic.collection;

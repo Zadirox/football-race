@@ -6,10 +6,24 @@ import { db } from '@/lib/db';
 import { secretWishDiagnostics } from '@/lib/repo/secret-wish';
 import { WISH_CLOSE_AT, WISH_OPEN_AT } from '@/lib/secret-wish/model';
 import { SecretWishDrawForm } from './SecretWishDrawForm';
+import Link from 'next/link';
+import { getSecretWishAdminAuditAction } from '@/lib/actions/secret-wish-admin-audit';
+import SecretWishAuditClient from './SecretWishAuditClient';
 
 export const dynamic='force-dynamic';
 export default async function SecretWishAdminPage(){
   if (process.env.ART12_SECRET_WISH_ENABLED!=='true'||!hasDatabase()||(await getViewer())?.role!=='admin') notFound();
+  if (process.env.ART12_SECRET_WISH_ADMIN_AUDIT_ENABLED==='true') {
+    const initial = await getSecretWishAdminAuditAction();
+    if (initial.ok && initial.data.rosterLockedAt) {
+      return <Panel title="Аудит Волшебной почты" subtitle="Организатор · только чтение" size="wide" actions={<Link href="/admin" className="btn btn--sm">В админку</Link>}>
+        <SecretWishAuditClient initial={initial}/>
+      </Panel>;
+    }
+    if (!initial.ok && initial.code!=='NOT_FOUND') {
+      return <Panel title="Аудит Волшебной почты" size="wide"><SecretWishAuditClient initial={initial}/></Panel>;
+    }
+  }
   const sql=db();
   const [diagnostics,profiles,[clock]]=await Promise.all([
     secretWishDiagnostics(sql),

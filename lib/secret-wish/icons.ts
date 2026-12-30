@@ -4,6 +4,7 @@ import { AppError } from '@/lib/errors';
 import type { WishDeliveryAdapter, WishPlanResolver } from '@/lib/repo/secret-wish';
 import type {CardRarity} from '@/lib/types';
 import { WISH_EVENT_ID } from './model';
+import { planUniqueIconBonusRows } from './icon-conflict';
 
 type Template = { id: string; canonical: string; club_id: string | null; rarity: CardRarity };
 const pending = () => new AppError('DELIVERY_PENDING', 'Выдача карточек ожидает проверки.');
@@ -33,19 +34,39 @@ export async function ownedTemplates(tx: TransactionSql, profileId: string, seas
     order by ci.created_at, ci.id`;
 }
 
-export const resolveSecretWishIcons: WishPlanResolver = async (tx, {profileId,plan,prior}) => {
+export const resolveSecretWishIcons: WishPlanResolver = async (tx, {profileId,plan,prior,iconPolicy}) => {
   if (plan.category !== 'icons') return plan;
   const season = await lockOwner(tx,profileId);
   const catalog = await activeTemplates(tx);
   const main = catalog.find(card=>card.id===plan.playerId);
   if (!main) throw pending();
   const owned = await ownedTemplates(tx,profileId,season);
+  const alreadyOwned=owned.some(card=>card.canonical===main.canonical);
+  if (iconPolicy?.replacementRarity && alreadyOwned) {
+    throw new AppError('CONFLICT_RETRY','Футболист уже появился в твоей коллекции. Обнови список и выбери другого той же редкости.');
+  }
   const reserved = new Set(prior?.rewards.flatMap(row=>{
     const card=catalog.find(candidate=>candidate.id===row.playerId);
     return card?[card.canonical]:[];
   }));
   if (reserved.has(main.canonical)) throw new AppError('CONFLICT','Выбери другого доступного футболиста.');
   const excluded = new Set([main.canonical,...reserved,...owned.map(card=>card.canonical)]);
+  if (iconPolicy) {
+    const bonus = planUniqueIconBonusRows({
+      mainId:main.id,
+      policy:{...iconPolicy,forbiddenBonusKeys:[...iconPolicy.forbiddenBonusKeys,...excluded]},
+      players:catalog.map(card=>({id:card.id,club:card.club_id??'',rarity:card.rarity,name:'',position:'',rating:0})),
+      identities:Object.fromEntries(catalog.map(card=>[card.id,card.canonical])),
+      randomIndex:randomInt,
+    });
+    return {
+      ...plan,resolvedSeasonId:season,alreadyOwned,
+      rewards:[
+        {...plan.rewards[0]!,label:alreadyOwned?'Оформление существующей карточки':'Карточка CHRISTMAS ICONS 2027'},
+        ...bonus.map(row=>({...row,label:'Новый футболист'})),
+      ],
+    };
+  }
   const clubs = new Map<string,Map<string,Template>>();
   for(const card of catalog) {
     if (!card.club_id || excluded.has(card.canonical)) continue;
@@ -58,7 +79,6 @@ export const resolveSecretWishIcons: WishPlanResolver = async (tx, {profileId,pl
   const pool=[...pools[randomInt(pools.length)]!.values()];
   const [first]=pool.splice(randomInt(pool.length),1);
   const second=pool[randomInt(pool.length)]!;
-  const alreadyOwned=owned.some(card=>card.canonical===main.canonical);
   return {...plan,resolvedSeasonId:season,alreadyOwned,rewards:[
     {...plan.rewards[0]!,label:alreadyOwned?'Оформление существующей карточки':'Карточка CHRISTMAS ICONS 2027'},
     ...[first!,second].map(card=>({kind:'player' as const,label:'Новый футболист',amount:1,playerId:card.id})),

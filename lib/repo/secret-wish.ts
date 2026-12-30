@@ -4,12 +4,18 @@ import {WISH_EVENT_ID,WISH_OPEN_AT,WISH_CLOSE_AT,WISH_MIDNIGHT_AT,wishPhase,type
 import {assertMidnight,assertWriting,createWishDraw,formWishGift,sealedGift,validateWishLetter} from '@/lib/secret-wish/domain';
 import {AppError,isAppError} from '@/lib/errors';
 import {getWinterOrdinaryCosmeticEntry} from '@/lib/game/winter-cosmetic-catalog';
+import {buildIconChoicePolicy,type IconChoicePolicy,type IconIdentity} from '@/lib/secret-wish/icon-conflict';
 
 type Query=Sql|TransactionSql;
 type PersonRow={profile_id:string;recipient_id:string;recipient_seen_at:Date|null;sender_revealed_at:Date|null};
 type LetterRow={profile_id:string;kind:WishLetterKind;category:WishLetter['category'];body:string;player_card_id:string|null;collection_key:WishLetter['collection']|null;submitted:boolean};
 type GiftRow={slot:WishSlot;gift_id:string;plan:WishGift;delivered_at:Date|null;delivery_receipt:string|null};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const iconConflictEnabled=()=>process.env.ART12_SECRET_WISH_ICON_CONFLICT_POLICY==='true';
+async function readIconIdentities(sql:Query):Promise<IconIdentity>{
+ const rows=await sql<{id:string;identity_key:string}[]>`select id,coalesce(player_id::text,id::text) as identity_key from public.cards`;
+ return Object.fromEntries(rows.map(row=>[row.id,row.identity_key]));
+}
 /** Never uses client time. Optional test clock only on repo methods, not actions. */
 async function serverNow(sql:Query,testNow?:number):Promise<number>{if(testNow!==undefined)return testNow;const [r]=await sql<{now:Date}[]>`select clock_timestamp() as now`;return r!.now.getTime();}
 async function campaign(sql:Query){const [row]=await sql<{enabled:boolean;roster_locked_at:Date|null}[]>`select enabled,roster_locked_at from public.secret_wish_campaigns where campaign_id=${WISH_EVENT_ID}`;return row;}
@@ -76,11 +82,13 @@ export async function readSecretWish(sql:Query,profileId:string,testNow?:number)
  let gifts:WishGift[]=[],receivedLetter:string|undefined,sender:WishProfile|undefined;
  if(phase==='midnight'){
   const [incoming,receipts]=await Promise.all([inboundLetter(sql,profileId),savedGifts(sql,profileId)]);const input=projectLetter(incoming);
+  const identities=iconConflictEnabled()&&(own?.category==='icons'||input?.category==='icons')?await readIconIdentities(sql):undefined;
   for(const slot of ['own','incoming'] as const){
    const l=slot==='own'?(own?.submitted?own:undefined):input;const existing=receipts.find(x=>x.slot===slot),prior=receipts.find(x=>x.slot!==slot)?.plan;
    if(slot==='own'&&!l&&!existing)continue;
    if(existing?.delivered_at){gifts.push(safeReceipt(existing));continue;}
-   gifts.push({...sealedGift({id:existing?.gift_id??assuredId(profileId,slot),slot,letter:l,fallback:slot==='incoming'&&!l,players,profile,prior}),...(existing?{deliveryPending:true,...(existing.plan.category==='icons'?{playerId:existing.plan.playerId,needsPlayer:false}:{}),...(existing.plan.category==='collection'?{collection:existing.plan.collection,needsCollection:false}:{})}:{})});
+   const iconPolicy=!existing&&identities&&l?.category==='icons'?buildIconChoicePolicy({slot,own,incoming:input,players,ownedIds:profile.ownedPlayerIds??[],prior,identities}):undefined;
+   gifts.push({...sealedGift({id:existing?.gift_id??assuredId(profileId,slot),slot,letter:l,fallback:slot==='incoming'&&!l,players,profile,prior,iconPolicy}),...(existing?{deliveryPending:true,...(existing.plan.category==='icons'?{playerId:existing.plan.playerId,needsPlayer:false}:{}),...(existing.plan.category==='collection'?{collection:existing.plan.collection,needsCollection:false}:{})}:{})});
   }
   const delivered=receipts.find(x=>x.slot==='incoming'&&x.delivered_at);
   if(delivered&&p.sender_revealed_at){if(incoming&&!delivered.plan.fallback)receivedLetter=incoming.body;sender=delivered.plan.fallback?{id:'santa',nickname:'Дед Мороз'}:incoming?await readProfile(sql,incoming.profile_id):undefined;}
@@ -95,19 +103,27 @@ export async function saveSecretWishLetter(tx:TransactionSql,profileId:string,ki
 }
 /** Real adapter must write actual resources and return durable unique receipt in SAME tx. No adapter currently approved. */
 export type WishDeliveryAdapter=(tx:TransactionSql,input:{profileId:string;giftId:string;sourceKey:string;plan:WishGift})=>Promise<string|{receipt:string;resources:Record<string,string|string[]>}>;
-export type WishPlanResolver=(tx:TransactionSql,input:{profileId:string;plan:WishGift;prior?:WishGift})=>Promise<WishGift>;
+export type WishPlanResolver=(tx:TransactionSql,input:{profileId:string;plan:WishGift;prior?:WishGift;iconPolicy?:IconChoicePolicy})=>Promise<WishGift>;
 export async function claimSecretWish(tx:TransactionSql,profileId:string,slot:WishSlot,selection:WishSelection={},delivery?:WishDeliveryAdapter,testNow?:number,resolvePlan?:WishPlanResolver):Promise<{pending:boolean;view:WishView}>{
  await assertEnabled(tx);await lockAccount(tx,profileId);const now=await serverNow(tx,testNow);assertMidnight(now);if(slot!=='own'&&slot!=='incoming')throw new AppError('INVALID_INPUT');
  const receipts=await savedGifts(tx,profileId);let existing=receipts.find(r=>r.slot===slot);const hadCommittedPlan=!!existing;
  if(existing?.delivered_at)return {pending:false,view:await readSecretWish(tx,profileId,now)};
  if(!existing){
-  const source=slot==='own'?(await letters(tx,profileId)).find(x=>x.kind==='own'&&x.submitted):await inboundLetter(tx,profileId);const l=projectLetter(source);
+  const policyEnabled=iconConflictEnabled();
+  const [mine,inbound]=await Promise.all([
+   slot==='own'||policyEnabled?letters(tx,profileId):[],
+   slot==='incoming'||policyEnabled?inboundLetter(tx,profileId):undefined,
+  ]);
+  const own=projectLetter(mine.find(row=>row.kind==='own'&&row.submitted)),incoming=projectLetter(inbound);
+  const l=slot==='own'?own:incoming;
   if(slot==='own'&&!l)throw new AppError('FORBIDDEN','Собственное письмо не было отправлено.');
   const profile=await readProfile(tx,profileId,true),players=await readPlayers(tx),giftId=randomUUID();
   const prior=receipts.find(x=>x.slot!==slot)?.plan;
-  const draft=formWishGift({id:giftId,slot,letter:l,fallback:slot==='incoming'&&!l,profile,players,prior,selection,random:()=>randomInt(0,10000)/10000});
+  const identities=policyEnabled&&(own?.category==='icons'||incoming?.category==='icons')?await readIconIdentities(tx):undefined;
+  const iconPolicy=identities?buildIconChoicePolicy({slot,own,incoming,players,ownedIds:profile.ownedPlayerIds??[],prior,identities}):undefined;
+  const draft=formWishGift({id:giftId,slot,letter:l,fallback:slot==='incoming'&&!l,profile,players,prior,selection,iconPolicy,random:()=>randomInt(0,10000)/10000});
   let plan=draft;
-  try { if (resolvePlan) plan=await resolvePlan(tx,{profileId,plan:draft,prior}); }
+  try { if (resolvePlan) plan=await resolvePlan(tx,{profileId,plan:draft,prior,iconPolicy}); }
   catch(error) {
    if (!isAppError(error)||error.code!=='DELIVERY_PENDING') throw error;
    // Freeze the rolled tier even when the exact inventory cannot be selected.

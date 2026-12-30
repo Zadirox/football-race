@@ -1,0 +1,13 @@
+.audit {display:grid;gap:12px;min-width:0;font:inherit}
+.toolbar,.topline{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;min-width:0}
+.toolbar p,.topline h3,.topline h4,.person p{margin:0}
+.muted {font-size:.875rem;opacity:.82;line-height:1.45;overflow-wrap:anywhere;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}
+.metrics>div,.person,.letter{border:1px solid rgba(148,185,208,.26);background:rgba(12,27,42,.35);border-radius:11px;padding:12px;min-width:0}
+.metrics>div{display:grid;gap:4px}.metrics strong{font-size:clamp(1.05rem,3vw,1.42rem);line-height:1.13}.metrics small,.metrics span{font-size:.83rem;opacity:.82}
+.people,.letter{display:grid;gap:10px}.letters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.person{display:grid;gap:10px}.person h3{font-size:1.15rem;overflow-wrap:anywhere}.person h4{font-size:.98rem;line-height:1.25}.outgoing{font-size:.86rem;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.status{display:inline-block;font-size:.78rem;font-weight:650;border:1px solid #6f879c;line-height:1.2;padding:4px 7px;border-radius:20px;max-width:100%;overflow-wrap:anywhere}
+.status[data-status='sent']{color:#c6f7ce;background:#20452d;border-color:#52865d}.status[data-status='draft']{color:#fff2b0;background:#4b3b22;border-color:#aa864d}.status[data-status='missing']{color:#eaf1f8;background:#2c3542}.status[data-status='hidden']{color:#dcd3ff;background:#352d55;border-color:#887db5}
+.category{font-weight:700;color:#e6d3a6}.card{display:grid;gap:3px;overflow-wrap:anywhere}.card span{font-size:.9rem;opacity:.86}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-pressed='true']{outline:2px solid #b8d7ed;outline-offset:1px}
+.issues{list-style:none;padding:0;margin:0;display:grid;gap:5px}.issues li{font-size:.88rem;line-height:1.35;padding:7px 10px;border-left:3px solid #aebdd4;background:rgba(113,131,152,.12)}.issues li[data-critical='true']{background:#533337;color:#fff4e9;border-color:#edb780}.bodyReveal{display:grid;gap:7px;min-width:0;justify-items:start}.letterBody{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #a88d60;padding:8px 10px;margin:0;line-height:1.5}.error{color:#ffd4d4;overflow-wrap:anywhere}
+@media (max-width:650px){.letters{grid-template-columns:1fr}.metrics>div,.person,.letter{padding:10px}.toolbar{align-items:center}.toolbar button{min-height:44px}.bodyReveal button,.tabs button{min-height:40px}}

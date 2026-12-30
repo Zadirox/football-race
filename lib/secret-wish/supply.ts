@@ -22,7 +22,7 @@ async function getCosmetics(tx:TransactionSql,profileId:string) {
 }
 
 export const resolveSecretWishPlan:WishPlanResolver=async(tx,input)=>{
-  const {plan,profileId,prior}=input;
+  const {plan,profileId,prior,iconPolicy}=input;
   if (plan.category==='gold') return {...plan,resolvedSeasonId:await lockOwner(tx,profileId)};
   if (plan.category!=='jackpot'&&plan.category!=='miracle') return resolveSecretWishIcons(tx,input);
   const season=await lockOwner(tx,profileId);
@@ -30,6 +30,7 @@ export const resolveSecretWishPlan:WishPlanResolver=async(tx,input)=>{
   if (!pack) throw pending();
   const catalog=await activeTemplates(tx);
   const excluded=new Set((await ownedTemplates(tx,profileId,season)).map(card=>card.canonical));
+  for(const canonical of iconPolicy?.forbiddenBonusKeys??[]) excluded.add(canonical);
   for(const reward of prior?.rewards??[]) {
     const card=catalog.find(candidate=>candidate.id===reward.playerId);
     if (card) excluded.add(card.canonical);

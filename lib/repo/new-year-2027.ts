@@ -84,6 +84,25 @@ export function holidayWindowLabel(): { start: string; endInclusive: string } {
   return { start: '2027-01-01', endInclusive: '2027-01-10' };
 }
 
+export async function claimHolidayNotice(tx: Tx, profileId: string, now: Date) {
+  if (!newYear2027Enabled()) return { claimed: false, retryAfterMs: null };
+  if (now.getTime() < HOLIDAY_START_MS) {
+    return { claimed: false, retryAfterMs: Math.min(86_400_000, HOLIDAY_START_MS - now.getTime()) };
+  }
+  if (!isWithinHolidayWindow(now) || !(await getConfig(tx)).enabled) {
+    return { claimed: false, retryAfterMs: null };
+  }
+  await ensureProfileState(tx, profileId);
+  const rows = await tx`
+    update public.new_year_campaign_profiles
+       set holiday_notice_shown_at = ${now}
+     where campaign_id = ${NY2027_CAMPAIGN_ID} and profile_id = ${profileId}
+       and holiday_notice_shown_at is null
+    returning profile_id
+  `;
+  return { claimed: rows.length === 1, retryAfterMs: null };
+}
+
 export function curfewWindowLabel(): { start: string; endInclusive: string } {
   return { start: '2026-12-31', endInclusive: '2027-01-02' };
 }
@@ -191,7 +210,10 @@ export async function awardNewYearFoundation(tx: Tx, args: {
      where campaign_id = ${NY2027_CAMPAIGN_ID} and profile_id = ${args.profileId} and foundation_key = ${args.foundation}
      limit 1
   `;
-  if (existing[0]?.chest_id) return { awarded: false, chestId: existing[0].chest_id ?? null, firstGift: state.first_gift_chest_id === existing[0].chest_id };
+  if (existing[0]?.chest_id) {
+    if (args.foundation === 'curfew_battle') await ensureCurfewBadge(tx, args.profileId);
+    return { awarded: false, chestId: existing[0].chest_id, firstGift: state.first_gift_chest_id === existing[0].chest_id };
+  }
 
   // P3.2: block ONLY holiday_week start/award when fewer than 5 sources are KNOWN available.
   // Do not touch curfew_battle/secret_hunter or already earned rights/progress.
@@ -265,16 +287,7 @@ export async function awardNewYearFoundation(tx: Tx, args: {
     return { awarded: false, chestId: null, firstGift: false, blockedReason: 'delivery_pending', pendingDelivery: true };
   }
 
-  if (args.foundation === 'curfew_battle') {
-    // Commemorative badge "С Новым 2027 годом!" — one-time, through regular achievement system.
-    await recordAchievementProgressInTransaction(tx as any, {
-      profileId: args.profileId,
-      seasonId: null,
-      metric: 'new_year_2027_curfew_visit',
-      value: 1,
-      absolute: true,
-    });
-  }
+  if (args.foundation === 'curfew_battle') await ensureCurfewBadge(tx, args.profileId);
 
   await tx`
     update public.new_year_campaign_profiles set updated_at = now()
@@ -282,6 +295,16 @@ export async function awardNewYearFoundation(tx: Tx, args: {
   `;
 
   return { awarded: true, chestId, firstGift: isFirstGift };
+}
+
+async function ensureCurfewBadge(tx: Tx, profileId: string) {
+  await recordAchievementProgressInTransaction(tx, {
+    profileId,
+    seasonId: null,
+    metric: 'new_year_2027_curfew_visit',
+    value: 1,
+    absolute: true,
+  });
 }
 
 export async function recordNewYearVisit(tx: Tx, args: { profileId: string; now: Date; source?: string }): Promise<{
@@ -349,6 +372,8 @@ export async function recordTaskEvent(tx: Tx, args: {
   }
 
   const mskDate = mskDateString(args.occurredAt);
+  // Different tasks completing together must see each other's committed progress.
+  await lockProfileState(tx, args.profileId);
   const inserted = await tx<{ id: string }[]>`
     insert into public.new_year_campaign_task_events (campaign_id, profile_id, task_key, event_key, occurred_at, msk_date, payload)
     values (${NY2027_CAMPAIGN_ID}, ${args.profileId}, ${args.taskKey}, ${args.eventKey}, ${args.occurredAt.toISOString()}::timestamptz, ${mskDate}::date, ${tx.json((args.payload ?? {}) as any)})
@@ -742,8 +767,9 @@ export async function ingestNewYearMatchdayExactScores(tx: Tx, args: { matchdayI
       join public.questions q on q.id = a.question_id
      where q.matchday_id = ${args.matchdayId}
        and q.status = 'resolved'
-       and q.is_bonus = true
+       and q.kind = 'exact_score'
        and a.is_correct is true
+     order by a.profile_id, q.id
   `;
   let counted = 0;
   for (const row of rows) {

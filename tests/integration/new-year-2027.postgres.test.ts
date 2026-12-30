@@ -9,6 +9,9 @@ import {
   ensureSantaMandatoryBonusApplied,
   getHolidayWeekStartBlockReason,
   recordNewYearStepsProgress,
+  claimHolidayNotice,
+  ingestNewYearMatchdayExactScores,
+  recordTaskEvent,
 } from '@/lib/repo/new-year-2027';
 import { creditVerifiedTrialWin } from '@/lib/repo/winter-trial-progress';
 import { openTriumphChest, listOwnTriumphChests, getOwnTriumphChestResult, listTriumphChestFamilyOptions, selectTriumphChestFamily } from '@/lib/repo/triumph-chests';
@@ -65,6 +68,9 @@ test.skipIf(!connection)('NY2027 P2/P3 PostgreSQL checks (isolated)', async () =
     const snap1 = await getNewYearCampaignSnapshot(sql, { profileId, now: nowCurfew });
     assert.equal(snap1.foundations.curfew_battle.earned, true);
     assert.equal(snap1.tasks.find((t: any) => t.key === 'visits_5')?.count, 1);
+    const [badge] = await sql<{ count: number }[]>`select count(*)::int as count from public.achievement_grants
+      where profile_id=${profileId} and achievement_id='new_year_2027_curfew_badge'`;
+    assert.equal(badge?.count, 1);
 
     // visits_5: 4 more distinct Moscow dates => 5/5
     for (const d of [nowHoliday2, nowHoliday3, nowHoliday4, nowHoliday5]) {
@@ -90,11 +96,12 @@ test.skipIf(!connection)('NY2027 P2/P3 PostgreSQL checks (isolated)', async () =
     const profile8 = randomUUID();
     await sql.begin(async (tx) => { await seedBase(tx, { profileId: profile8, seasonId }); });
     const trialIds = ['grinch', 'snowman', 'gift', 'fan', 'passenger', 'magic', 'chimneySanta', 'manholeUltra'];
-    const insertWon = async (tx: any, pid: string, trialId: string) => {
+    const insertWon = async (tx: any, pid: string, trialId: string, credit = true) => {
       const attemptId = randomUUID();
       await tx`insert into public.winter_trial_attempts (id, profile_id, trial_id, rules_version, seed, started_at, play_at, expires_at, finished_at, status, game_state)
         values (${attemptId}, ${pid}, ${trialId}, 1, ${attemptId}, now(), now(), now() + interval '5 minutes', now(), 'won', '{}'::jsonb)`;
-      await creditVerifiedTrialWin(tx, pid, attemptId);
+      if (credit) await creditVerifiedTrialWin(tx, pid, attemptId);
+      else await tx`insert into public.winter_trial_wins(profile_id,trial_id,attempt_id,won_at) values(${pid},${trialId},${attemptId},now())`;
       return attemptId;
     };
     for (const trialId of trialIds) {
@@ -106,7 +113,7 @@ test.skipIf(!connection)('NY2027 P2/P3 PostgreSQL checks (isolated)', async () =
     const chestCount8 = await sql<{ n: number }[]>`select count(*)::int as n from public.triumph_chests where profile_id=${profile8} and source_kind='santa_gift'`;
     assert.equal(chestCount8[0]?.n, 1);
 
-    // P3.3 old 8/8 before enabling: no retroaward on repeat after enabling.
+    // A new 8/8 earns the winter gift independently of NY2027. A repeat must not duplicate it.
     const old8 = randomUUID();
     await sql.begin(async (tx) => { await seedBase(tx, { profileId: old8, seasonId }); });
     process.env.WINTER_NEW_YEAR_2027_ENABLED = 'false';
@@ -114,10 +121,10 @@ test.skipIf(!connection)('NY2027 P2/P3 PostgreSQL checks (isolated)', async () =
       await sql.begin(async (tx) => { await insertWon(tx, old8, trialId); });
     }
     process.env.WINTER_NEW_YEAR_2027_ENABLED = 'true';
-    // Repeat a win after enabling (same trial) - no new unique win, so no retroaward.
+    // Repeat the same trial after enabling.
     await sql.begin(async (tx) => { await insertWon(tx, old8, 'grinch'); });
     const old8Chests = await sql<{ n: number }[]>`select count(*)::int as n from public.triumph_chests where profile_id=${old8} and source_kind='santa_gift'`;
-    assert.equal(old8Chests[0]?.n, 0);
+    assert.equal(old8Chests[0]?.n, 1);
 
     // P2: reverse opening must NOT transfer bonus. First RECEIVED gift (A) owns bonus.
     const pRev = randomUUID();
@@ -205,7 +212,7 @@ test.skipIf(!connection)('NY2027 P2/P3 PostgreSQL checks (isolated)', async () =
     await sql.begin(async (tx) => { await seedBase(tx, { profileId: pRec, seasonId }); });
     process.env.WINTER_NEW_YEAR_2027_ENABLED = 'false';
     for (const trialId of trialIds) {
-      await sql.begin(async (tx) => { await insertWon(tx, pRec, trialId); });
+      await sql.begin(async (tx) => { await insertWon(tx, pRec, trialId, false); });
     }
     process.env.WINTER_NEW_YEAR_2027_ENABLED = 'true';
     // Simulate persisted obligation from win tx but failed chest delivery.
@@ -232,7 +239,7 @@ test.skipIf(!connection)('NY2027 P2/P3 PostgreSQL checks (isolated)', async () =
     await sql.begin(async (tx) => { await seedBase(tx, { profileId: oldNo, seasonId }); });
     process.env.WINTER_NEW_YEAR_2027_ENABLED = 'false';
     for (const trialId of trialIds) {
-      await sql.begin(async (tx) => { await insertWon(tx, oldNo, trialId); });
+      await sql.begin(async (tx) => { await insertWon(tx, oldNo, trialId, false); });
     }
     process.env.WINTER_NEW_YEAR_2027_ENABLED = 'true';
     const noRetro = await sql.begin((tx) => awardNewYearFoundation(tx, { profileId: oldNo, foundation: 'secret_hunter', now: nowHoliday5, details: { distinctTrialsWon: 8, source: 'recovery' }, createObligationIfMissing: false }));
@@ -352,6 +359,66 @@ test.skipIf(!connection)('NY2027 A3 holiday_week progression real operations (is
   }
 });
 
+
+test.skipIf(!connection)('holiday notice and threshold are atomic; late exact scores retain acceptance time', async () => {
+  const local = new URL(connection!);
+  assert.equal(local.hostname, '127.0.0.1');
+  assert.match(local.pathname, /^\/footballrace_regression/);
+  const sql = postgres(connection!, { max: 4 });
+  const profileId = randomUUID();
+  const seasonId = randomUUID();
+  const dayId = randomUUID();
+  const during = new Date('2027-01-10T23:59:59+03:00');
+  const after = new Date('2027-01-11T00:00:00+03:00');
+  const start = new Date('2027-01-01T00:00:00+03:00');
+  const previous = process.env.WINTER_NEW_YEAR_2027_ENABLED;
+  process.env.WINTER_NEW_YEAR_2027_ENABLED = 'true';
+  try {
+    await sql.begin(tx => seedBase(tx, { profileId, seasonId }));
+    await sql`update public.new_year_campaign_config set enabled=true where campaign_id='ny2027'`;
+    const claim = (now: Date) => sql.begin(tx => claimHolidayNotice(tx, profileId, now));
+    assert.deepEqual(await claim(new Date(+start - 1)), { claimed: false, retryAfterMs: 1 });
+    assert.deepEqual(await claim(after), { claimed: false, retryAfterMs: null });
+    assert.equal((await Promise.all([claim(start), claim(start)])).filter(result => result.claimed).length, 1);
+    assert.equal((await claim(during)).claimed, false);
+
+    for (const [key, count] of [['predictions_10', 10], ['steps_20', 20], ['visits_5', 5], ['packs_3', 2], ['tactics_2', 1]] as const) {
+      await sql`insert into public.new_year_campaign_task_events (campaign_id,profile_id,task_key,event_key,occurred_at,msk_date)
+        select 'ny2027',${profileId},${key},${key}||n,${start},'2027-01-01' from generate_series(1,${count}::int) n`;
+    }
+    await Promise.all([
+      sql.begin(tx => recordTaskEvent(tx, { profileId, taskKey: 'packs_3', eventKey: 'pack:final', occurredAt: during })),
+      sql.begin(tx => recordTaskEvent(tx, { profileId, taskKey: 'tactics_2', eventKey: 'tactic:final', occurredAt: during })),
+    ]);
+    const middle = await getNewYearCampaignSnapshot(sql, { profileId, now: during });
+    assert.equal(middle.completedTasks, 5);
+    assert.ok(middle.foundations.holiday_week.earned);
+
+    await sql`insert into matchdays(id,season_id,game_date,opens_at,closes_at,status)
+      values(${dayId},${seasonId},'2027-01-10',${start},${after},'closed')`;
+    for (const kind of ['exact_score', 'exact_score', 'choice']) {
+      const matchId = randomUUID();
+      const questionId = randomUUID();
+      await sql`insert into matches(id,provider,external_id,league_code,league_title,home_name,away_name,kickoff_utc,status)
+        values(${matchId},'mock',${matchId},'TEST','TEST','A','B',${during},'FT')`;
+      await sql`insert into questions(id,matchday_id,match_id,kind,prompt,options,locks_at,is_bonus,status)
+        values(${questionId},${dayId},${matchId},${kind},'TEST','[]',${after},true,'resolved')`;
+      await sql`insert into answers(question_id,profile_id,choice,is_correct,submitted_at)
+        values(${questionId},${profileId},'1:0',true,${during})`;
+    }
+    const resolve = () => sql.begin(tx => ingestNewYearMatchdayExactScores(tx, { matchdayId: dayId, now: after }));
+    assert.equal((await resolve()).counted, 2);
+    assert.equal((await resolve()).counted, 0);
+    const final = await getNewYearCampaignSnapshot(sql, { profileId, now: after });
+    assert.equal(final.completedTasks, 6);
+    assert.ok('chestId' in final.foundations.holiday_week && 'chestId' in middle.foundations.holiday_week);
+    assert.equal(final.foundations.holiday_week.chestId, middle.foundations.holiday_week.chestId);
+  } finally {
+    if (previous === undefined) delete process.env.WINTER_NEW_YEAR_2027_ENABLED;
+    else process.env.WINTER_NEW_YEAR_2027_ENABLED = previous;
+    await sql.end();
+  }
+});
 
 test.skipIf(!connection).each([22, 23, 24])('Santa A owns one bonus with %i/24 cosmetics, even when B is opened first', async (owned) => {
   const local = new URL(connection!);

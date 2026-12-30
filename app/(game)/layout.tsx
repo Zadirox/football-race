@@ -64,7 +64,7 @@ export default function GameLayout({ children }: { children: React.ReactNode }) 
         <AsyncHud />
       </Suspense>
       <Snowfall />
-      <NewYearVisitTracker />
+      {serverEnv().winterNewYear2027Enabled && <NewYearVisitTracker />}
       <Suspense fallback={<HeaderFallback />}>
         <AsyncHeader />
       </Suspense>

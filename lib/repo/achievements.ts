@@ -649,7 +649,11 @@ async function applyAchievementProgress(
     const nextProgress = absolute ? Math.max(0, Math.floor(delta)) : Math.max(0, currentProgress + Math.floor(delta));
 
     const thresholds = def.tiers.map((t) => t.threshold);
-    const nextHighest = highestTierForProgress(thresholds, nextProgress);
+    // This commemorative badge is a single gold tier, not a bronze-first ladder.
+    // Keep the legacy evaluation of unrelated achievements outside this correction.
+    const nextHighest = def.id === 'new_year_2027_curfew_badge'
+      ? def.tiers.find(tier => nextProgress >= tier.threshold)?.tier ?? null
+      : highestTierForProgress(thresholds, nextProgress);
     const currentHighest = (current?.highest_tier as AchievementTier | null) ?? null;
     const finalHighest =
       nextHighest && (!currentHighest || shouldReplaceTier(currentHighest, nextHighest))

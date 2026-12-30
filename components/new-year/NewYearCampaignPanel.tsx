@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { HolidayNotice, HOLIDAY_TASK_LABELS } from './HolidayNotice';
 import { getMyNewYearCampaignAction, markMyNewYearGreetingSeenAction, getNewYearOrganizerDiagnosticsAction } from '@/lib/actions/new-year-2027';
 
 type Snapshot = {
@@ -25,15 +27,6 @@ type Snapshot = {
   firstGift: { claimed: boolean; chestId: string | null; claimedAt: string | null };
 };
 
-const TASK_LABELS: Record<string, { title: string; hint: string }> = {
-  predictions_10: { title: 'Сделать 10 прогнозов', hint: '10 разных принятых прогнозов в окне каникул' },
-  exact_2: { title: 'Угадать 2 точных счёта', hint: '2 подтверждённых точных счёта по разным результатам' },
-  steps_20: { title: 'Пройти 20 клеток', hint: '20 фактически пройденных вперёд клеток своими ходами' },
-  packs_3: { title: 'Открыть 3 пака', hint: '3 разных реальных открытия (включая сохранённые)' },
-  visits_5: { title: 'Зайти в игру 5 дней', hint: '5 разных календарных дат по Москве' },
-  tactics_2: { title: 'Использовать 2 тактики', hint: '2 успешных расхода тактик (включая автощит)' },
-};
-
 function fmtMsk(iso: string | null | undefined) {
   if (!iso) return '—';
   const d = new Date(iso);
@@ -42,13 +35,16 @@ function fmtMsk(iso: string | null | undefined) {
 }
 
 export function NewYearCampaignPanel() {
+  const linkedProgress = useSearchParams().get('holiday') === '1';
   const [snap, setSnap] = useState<Snapshot | null>(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(linkedProgress);
   const [showGreeting, setShowGreeting] = useState(false);
   const [pending, startTransition] = useTransition();
   const [msg, setMsg] = useState<string | null>(null);
   const [diag, setDiag] = useState<any | null>(null);
   const [diagErr, setDiagErr] = useState<string | null>(null);
+
+  useEffect(() => { if (linkedProgress) setOpen(true); }, [linkedProgress]);
 
   useEffect(() => {
     let cancelled = false;
@@ -131,7 +127,11 @@ export function NewYearCampaignPanel() {
         </div>
       )}
       {open && (
-        <div style={{ marginTop: 14, display: 'grid', gap: 14 }}>
+        <div id="holiday-progress" style={{ marginTop: 14, display: 'grid', gap: 14 }}>
+          <details>
+            <summary>Условия «Новогодних каникул»</summary>
+            <HolidayNotice />
+          </details>
           <div className="grid grid--three" style={{ gap: 10 }}>
             <div className="stat" style={{ minWidth: 0 }}>
               <div className="stat__label">Бой курантов</div>
@@ -140,7 +140,7 @@ export function NewYearCampaignPanel() {
             </div>
             <div className="stat" style={{ minWidth: 0 }}>
               <div className="stat__label">Новогодние каникулы</div>
-              <div className="stat__value" style={{ fontSize: 18 }}>{goalReached ? '5/5 выполнено' : `${snap.completedTasks} / 5`}</div>
+              <div className="stat__value" style={{ fontSize: 18 }}>{snap.completedTasks} / {snap.totalTasks}</div>
               <div className="card__meta">01.01–10.01.2027 (МСК), нужно 5 заданий из 6</div>
             </div>
             <div className="stat" style={{ minWidth: 0 }}>
@@ -154,7 +154,7 @@ export function NewYearCampaignPanel() {
             <div style={{ fontWeight: 700, marginBottom: 8 }}>Задания каникул</div>
             <div style={{ display: 'grid', gap: 8 }}>
               {snap.tasks.map((t) => {
-                const meta = TASK_LABELS[t.key] ?? { title: t.key, hint: '' };
+                const meta = HOLIDAY_TASK_LABELS[t.key] ?? { title: t.key, hint: '' };
                 const pct = Math.max(0, Math.min(100, Math.round((t.count / t.target) * 100)));
                 return (
                   <div key={t.key} style={{ display: 'grid', gap: 4 }}>
@@ -173,7 +173,7 @@ export function NewYearCampaignPanel() {
               })}
             </div>
             <p className="card__meta" style={{ marginTop: 10 }}>
-              Итог: {snap.completedTasks} / 5 для подарка {goalReached ? '— цель достигнута.' : '— цель пока не достигнута.'} Подарок можно открыть позже в Коллекции.
+              {goalReached ? 'Цель достигнута. Подарок можно открыть в Коллекции.' : 'Для подарка выполни любые 5 из 6 заданий.'}
             </p>
           </div>
         </div>

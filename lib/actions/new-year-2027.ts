@@ -5,7 +5,7 @@ import { db } from '@/lib/db';
 import { getViewer } from '@/lib/auth/session';
 import { AppError, isAppError } from '@/lib/errors';
 import { hasDatabase } from '@/lib/env';
-import { getNewYearCampaignSnapshot, markGreetingSeen, recordNewYearVisit, updateNewYearGreetingConfig, getNewYearOrganizerDiagnostics } from '@/lib/repo/new-year-2027';
+import { claimHolidayNotice, getNewYearCampaignSnapshot, markGreetingSeen, recordNewYearVisit, updateNewYearGreetingConfig, getNewYearOrganizerDiagnostics } from '@/lib/repo/new-year-2027';
 
 export type NewYearActionResult<T = undefined> =
   | { ok: true; data?: T; message?: string }
@@ -57,6 +57,22 @@ export async function markMyNewYearGreetingSeenAction(): Promise<NewYearActionRe
     });
     revalidatePath('/', 'layout');
     return { ok: true };
+  } catch (error) {
+    return toResult(error);
+  }
+}
+
+export async function claimMyHolidayNoticeAction(): Promise<NewYearActionResult<{ claimed: boolean; retryAfterMs: number | null }>> {
+  if (!hasDatabase()) return { ok: true };
+  try {
+    const viewer = await getViewer();
+    if (!viewer || viewer.role === 'spectator') return { ok: true };
+    const data = await db().begin(async tx => {
+      const [clock] = await tx<{ now: Date }[]>`select clock_timestamp() as now`;
+      if (!clock) throw new AppError('CONFIG_MISSING');
+      return claimHolidayNotice(tx, viewer.profileId, clock.now);
+    });
+    return { ok: true, data };
   } catch (error) {
     return toResult(error);
   }

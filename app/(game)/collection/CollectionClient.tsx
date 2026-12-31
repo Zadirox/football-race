@@ -132,7 +132,6 @@ export function CollectionClient({ packs, cards, progresses, rewardGallery, init
   const [preopen, setPreopen] = useState<SetTab | null>(null);
   const [preopenImgError, setPreopenImgError] = useState(false);
   const [revealQueue, setRevealQueue] = useState<OwnedCardView[]>([]);
-  const [useLegacyReveal, setUseLegacyReveal] = useState(false);
   const [revealIndex, setRevealIndex] = useState(0);
   const [revealComplete, setRevealComplete] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -352,8 +351,6 @@ export function CollectionClient({ packs, cards, progresses, rewardGallery, init
         }
         setPackList((prev) => prev.filter((p) => p.id !== grant.id));
         const result: PackOpenResultView = res.result;
-        // Club promotion and nested packs use the same entry as other club packs.
-        setUseLegacyReveal(grant.source === 'secret_wish');
         if (result.cards && result.cards.length > 0) {
           setRevealQueue(result.cards);
           setRevealIndex(0);
@@ -614,7 +611,6 @@ export function CollectionClient({ packs, cards, progresses, rewardGallery, init
       {(currentRevealCard || revealComplete) && (
         <PackOpenReveal
           card={revealComplete ? null : currentRevealCard}
-          forceLegacy={useLegacyReveal}
           collectionComplete={revealComplete}
           variant={variant}
           palette={palette}

@@ -1,11 +1,13 @@
 import {formWishGift,JACKPOT_COUNTS,MIRACLE_COUNTS} from '@/lib/secret-wish/domain';
 import {resolveSecretWishPlan} from '@/lib/secret-wish/supply';
-import {listTriumphChestFamilyOptions,selectTriumphChestFamily} from '@/lib/repo/triumph-chests';
+import {applyTacticalPendingDelivery,confirmTriumphChestScoutDraft,getOwnTriumphChestResult,listOwnTriumphChests,listTriumphChestFamilyOptions,selectTriumphChestFamily} from '@/lib/repo/triumph-chests';
 import {changeChristmasEquipment} from '@/lib/repo/secret-wish-equipment';
 import {expect,test} from 'vitest';
 import {issueSecretWishGoldReceipt,issueSecretWishReceipt} from '@/lib/secret-wish/grants';
 import {resolveSecretWishIcons} from '@/lib/secret-wish/icons';
-import {listCollection} from '@/lib/repo/cards';
+import {winterEquipmentSlot} from '@/lib/game/winter-equipment-contract';
+import {applyWinterEquipmentIntent,loadWinterCosmeticSnapshot} from '@/lib/repo/winter-cosmetics';
+import {listCollection,listUnopenedPacks,openPackGrant} from '@/lib/repo/cards';
 import postgres from 'postgres';
 import {randomUUID} from 'node:crypto';
 import {WISH_EVENT_ID,WISH_OPEN_AT,WISH_CLOSE_AT,WISH_MIDNIGHT_AT,type WishLetter} from '@/lib/secret-wish/model';
@@ -146,6 +148,13 @@ test.skipIf(!connection)('ART-12 real PostgreSQL: frozen assignment, gates, anon
   const removed=await sql.begin(tx=>changeChristmasEquipment(tx,fallbackPlayer,'frame',null));
   expect(removed).toEqual({collections:['divinity'],slots:{aura:'divinity',background:'divinity',emblem:'divinity'}});
 
+  // The actual scout projection requires a club with a registered competition.
+  await sql`update public.clubs set slug='arsenal',name='Arsenal' where id=${club}::uuid`;
+  await sql`update public.cards set club_id=${club}::uuid where id in (${card1}::uuid,${card2}::uuid)`;
+  for(let index=0;index<4;index++){
+   await sql`insert into public.cards(set_id,player_name,position,overall,rating,rarity,role_group,club_id) values
+    (${clubSet}::uuid,${'QA Draft Extra '+index},'ST',76,76,'common','FWD',${club}::uuid)`;
+  }
   const variants=['premium','elite','jackpot','collector','manager','aesthete'] as const;
   const pack=randomUUID();
   await sql`insert into public.packs(id,set_id,title,odds) values(${pack}::uuid,${clubSet}::uuid,'QA Club Pack','{}'::jsonb)`;
@@ -178,20 +187,63 @@ test.skipIf(!connection)('ART-12 real PostgreSQL: frozen assignment, gates, anon
    expect(delivered.opened).toBe(true);
    expect(await sql`select points from public.score_events where ref_id=${delivered.id}::uuid`).toEqual([{points:expected.points}]);
    expect(await sql`select id from public.pack_grants where secret_wish_gift_id=${delivered.id}::uuid`).toHaveLength(expected.pack!);
-   expect(await sql`select id from public.dice where profile_id=${profileId}::uuid and tier='gold' and sides=6`).toHaveLength(expected.dice!);
+   expect(await sql`select id from public.dice where profile_id=${profileId}::uuid and tier='gold' and sides=6 and consumed_at is null`).toHaveLength(expected.dice!);
    expect(await sql`select id from public.card_instances where owner_id=${profileId}::uuid`).toHaveLength(expected.player!);
    expect(await sql`select item_id from public.winter_cosmetic_grants where profile_id=${profileId}::uuid and source_kind='secret_wish'`).toHaveLength(expected.cosmetic!);
    const scouts=await sql<{id:string;level_final:number}[]>`select id,level_final from public.triumph_chests where secret_wish_gift_id=${delivered.id}::uuid`;
    expect(scouts).toHaveLength(expected.scout!);
    expect(scouts.every(row=>row.level_final===1)).toBe(true);
    if(index===0) {
-    expect(await sql`select item from public.season_tactical_pending where secret_wish_gift_id=${delivered.id}::uuid`).toHaveLength(1);
-    const chestId=scouts[0]!.id;
-    const options=await sql.begin(tx=>listTriumphChestFamilyOptions(tx,{chestId,profileId}));
-    expect(options.options.map(option=>option.family)).toEqual(['scout_draft']);
-    await expect(sql.begin(tx=>selectTriumphChestFamily(tx,{chestId,profileId,family:'tactical_set'}))).rejects.toThrow();
-    const offer=await sql.begin(tx=>selectTriumphChestFamily(tx,{chestId,profileId,family:'scout_draft',collection:'club'}));
-    expect(offer.state).toBe('pending_choice');
+    const queued=await sql<{item:string;created_at:Date}[]>`select item,created_at from public.season_tactical_pending where secret_wish_gift_id=${delivered.id}::uuid`;
+    expect(queued).toHaveLength(1);
+    const now=new Date(queued[0]!.created_at.getTime()+1_000);
+    const deliver=()=>sql.begin(tx=>applyTacticalPendingDelivery(tx,{profileId,seasonId:season,now}));
+    expect((await deliver()).delivered).toHaveLength(0);
+    // Model a slot freed by play, including the per-item cap.
+    await sql`delete from public.season_tactical_items where season_id=${season} and profile_id=${profileId}
+     and slot=(select slot from public.season_tactical_items where season_id=${season} and profile_id=${profileId} order by (item::text=${queued[0]!.item}) desc,slot limit 1)`;
+    expect((await deliver()).delivered).toMatchObject([{item:queued[0]!.item,mode:'slot'}]);
+    expect((await deliver()).delivered).toHaveLength(0);
+    const cosmetics=await loadWinterCosmeticSnapshot(sql,profileId);
+    expect(cosmetics.ownedIds).toHaveLength(expected.cosmetic!);
+    const itemId=cosmetics.ownedIds[0]!;
+    const slot=winterEquipmentSlot(itemId);
+    expect((await sql.begin(tx=>applyWinterEquipmentIntent(tx,profileId,{revision:cosmetics.revision,slot,op:'equip',itemId}))).active[slot]).toBe(itemId);
+    const [availablePack]=await listUnopenedPacks(profileId,season,sql);
+    expect(availablePack?.source).toBe('secret_wish');
+    const opened=await openPackGrant({grantId:availablePack!.id,profileId,seasonId:season,random:()=>0},sql);
+    expect(opened.cards.length).toBeGreaterThan(0);
+    expect(await openPackGrant({grantId:availablePack!.id,profileId,seasonId:season},sql)).toEqual(opened);
+   }
+   if(index===0||index===2) {
+    // Same calls as the standalone Collection entry, with no chest-open step.
+    const all=(await listOwnTriumphChests(sql,profileId)).filter(chest=>chest.sourceKind==='secret_wish');
+    expect(all).toHaveLength(index===0?1:3);
+    const before=(await listCollection(profileId,season,sql)).length;
+    for(const {id:chestId} of scouts){
+     const options=await sql.begin(tx=>listTriumphChestFamilyOptions(tx,{chestId,profileId}));
+     expect(options.options.map(option=>option.family)).toEqual(['scout_draft']);
+     await expect(sql.begin(tx=>selectTriumphChestFamily(tx,{chestId,profileId,family:'tactical_set'}))).rejects.toMatchObject({code:'FORBIDDEN'});
+     expect(await getOwnTriumphChestResult(sql,outsider,chestId)).toBeNull();
+     const start=()=>sql.begin(tx=>selectTriumphChestFamily(tx,{chestId,profileId,family:'scout_draft',collection:'club'}));
+     const [first,otherTab]=await Promise.all([start(),start()]);
+     expect(first.state).toBe('pending_choice');
+     expect(otherTab.pending).toEqual(first.pending);
+     const saved=await getOwnTriumphChestResult(sql,profileId,chestId);
+     expect(saved?.pending).toEqual(first.pending);
+     const keys=(saved?.pending?.options as {optionKey:string}[]).map(option=>option.optionKey);
+     expect(keys).toHaveLength(3);
+     const confirm=(key:string)=>sql.begin(tx=>confirmTriumphChestScoutDraft(tx,{chestId,profileId,pickOptionKeys:[key]}));
+     const results=await Promise.allSettled([confirm(keys[0]!),confirm(keys[1]!)]);
+     expect(results.filter(result=>result.status==='fulfilled')).toHaveLength(1);
+     expect(results.find(result=>result.status==='rejected')).toMatchObject({reason:{code:'DRAFT_STATE_STALE'}});
+     const recovered=await getOwnTriumphChestResult(sql,profileId,chestId);
+     expect(recovered?.chest.status).toBe('completed');
+     const winningIndex=results.findIndex(result=>result.status==='fulfilled');
+     expect((await confirm(keys[winningIndex]!)).receipt?.details.picks).toEqual(recovered?.receipt?.details.picks);
+    }
+    const after=(await listCollection(profileId,season,sql)).length;
+    expect(after-before).toBe(scouts.length);
    }
   }
 

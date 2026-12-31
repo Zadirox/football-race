@@ -31,7 +31,7 @@ const LIVE:RewardJourneyTransport={openPromotion:ensureAndOpenPromotionTriumphCh
  readEquipment:getMyWinterEquipmentAction,equipEquipment:equipWinterEquipmentAction};
 type Chest = Partial<TriumphChestPublicView>&Pick<TriumphChestPublicView,'id'|'status'>;
 type SceneProps={base:ChestTier;final:ChestTier;context:AudioContext|null;replay?:boolean};
-type Run={id:string; key:number; origin?:'map'; level:1|2|3|4|null; base:ChestTier; final:ChestTier; kind:'open'|'resume'|'history'|'cinema'; scene:SceneProps|null; phase:'opening'|'choice'|'result'; receipt?:TriumphChestReceiptView; pendingOffer?:Record<string,unknown>; casePresented?:boolean; lockedFamily?:TriumphChestFamily; choices?:RewardChoice[]; santaBonus?:RewardDetails; error?:string;};
+type Run={id:string; key:number; origin?:'map'; level:1|2|3|4|null; base:ChestTier; final:ChestTier; kind:'open'|'direct'|'resume'|'history'|'cinema'; directScout?:boolean; scene:SceneProps|null; phase:'opening'|'choice'|'result'; receipt?:TriumphChestReceiptView; pendingOffer?:Record<string,unknown>; casePresented?:boolean; lockedFamily?:TriumphChestFamily; choices?:RewardChoice[]; santaBonus?:RewardDetails; error?:string;};
 const obj=(x:unknown):Record<string,unknown>=>x&&typeof x==='object'&&!Array.isArray(x)?x as Record<string,unknown>:{};
 const familyOf=(x:unknown):TriumphChestFamily|undefined=>typeof x==='string'&&REWARD_FAMILIES.includes(x as TriumphChestFamily)?x as TriumphChestFamily:undefined;
 const levelOf=(x:unknown):1|2|3|4|null=>x===1||x===2||x===3||x===4?x:null;
@@ -69,12 +69,13 @@ const safeError=(r:Record<string,unknown>,fallback:string)=>typeof r.message==='
 function gal(c:Chest):RewardGalleryItem|null {
  if(c.status!=='available'&&c.status!=='pending_choice'&&c.status!=='completed')return null;
  const santa=c.sourceKind==='santa_gift';
+ const scout=c.sourceKind==='secret_wish';
  const level=levelOf(c.status==='available'?(c.levelEarned??c.level):(c.levelFinal??c.level??c.levelEarned));
  const date=c.status==='completed'?c.completedAt:c.earnedAt;
  const validDate=typeof date==='string'&&Number.isFinite(Date.parse(date))?new Date(date):null;
- const source=c.sourceKind==='promotion'?'Повышение дивизиона':c.sourceKind==='achievement_threshold'?'Достижение':santa?'Сезонный подарок':c.sourceKind==='secret_wish'?'Тайное желание · набор скаута':undefined;
+ const source=c.sourceKind==='promotion'?'Повышение дивизиона':c.sourceKind==='achievement_threshold'?'Достижение':santa?'Сезонный подарок':scout?'Тайное желание':undefined;
  const reward=familyOf(c.selectedFamily);
- return {id:c.id,title:santa?'Подарок Санты':level?TIER_TITLE[tierArt(level)]:'Сундук триумфа',kind:santa?'santa':'triumph',tier:level,status:c.status,
+ return {id:c.id,title:scout?'Набор скаута':santa?'Подарок Санты':level?TIER_TITLE[tierArt(level)]:'Сундук триумфа',kind:scout?'scout':santa?'santa':'triumph',tier:level,status:c.status,
   source,dateTime:validDate?.toISOString(),dateLabel:validDate?new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Moscow'}).format(validDate):undefined,
   rewardFamily:c.status==='completed'?reward:undefined,rewardLabel:c.status==='completed'&&reward?REWARD_LABELS[reward]:undefined};
 }
@@ -106,7 +107,7 @@ export function RewardJourney({chests,triumphEnabled,localReview,mapRef,onPromot
   const final=kind==='open'?base:tierArt(c.levelFinal??c.level??c.levelEarned,c.sourceKind==='santa_gift');
   const key=++seq.current;
   const r:Run={id:c.id,key,base,final,kind,origin,level:levelOf(kind==='open'?(c.levelEarned??c.level):(c.levelFinal??c.level??c.levelEarned)),scene:kind==='cinema'?{base,final,replay:true,context:audio.current}:null,
-   phase:kind==='resume'?'choice':kind==='history'?'result':'opening',lockedFamily:kind==='resume'?familyOf(c.selectedFamily):undefined};
+   directScout:c.sourceKind==='secret_wish',phase:kind==='resume'||kind==='direct'?'choice':kind==='history'?'result':'opening',lockedFamily:kind==='resume'?familyOf(c.selectedFamily):undefined};
   current.current=r;setRun(r);return r;
  }
  async function loadChoices(r:Run){
@@ -174,7 +175,11 @@ export function RewardJourney({chests,triumphEnabled,localReview,mapRef,onPromot
  }
  async function open(id:string){
   const c=items.find(x=>x.id===id&&x.status==='available');if(!c||!triumphEnabled)return;
-  const r=start(c,'open');if(!r)return;
+  const r=start(c,c.sourceKind==='secret_wish'?'direct':'open');if(!r)return;
+  if(r.directScout){
+   await loadChoices(r).catch(()=>change(r.key,{choices:[],error:'Не удалось загрузить варианты драфта.'}));
+   return;
+  }
   try{await acceptOpened(r,await api.open({chestId:id}),id);}
   catch{openingError(r,'Не удалось загрузить открытие. Попробуй ещё раз.');}
  }
@@ -285,7 +290,7 @@ export function RewardJourney({chests,triumphEnabled,localReview,mapRef,onPromot
  return <>
   {chests&&<RewardGallery items={gallery} enabled={triumphEnabled} onOpen={id=>void open(id)} onResume={resume} onReplay={history} onReplayCinema={replayCinema}/>}
   {notice&&<p role="status">{notice}</p>}
-  {run&&<RewardJourneyDialog key={run.key} onDismiss={()=>{if(!busy)dismiss();}} label={run.phase==='result'?'Полученная награда':'Сундук триумфа'} qa={qa}>
+  {run&&<RewardJourneyDialog key={run.key} onDismiss={()=>{if(!busy)dismiss();}} label={run.phase==='result'?'Полученная награда':run.directScout?'Скаутский драфт':'Сундук триумфа'} qa={qa}>
    {run.phase==='choice'&&run.lockedFamily?
     <div className={styles.receipt}>
     {run.lockedFamily==='scout_draft'?
@@ -310,6 +315,12 @@ export function RewardJourney({chests,triumphEnabled,localReview,mapRef,onPromot
        {run.error&&<p role="alert">{run.error}</p>}
       </div>}
     </div>:
+    run.phase==='choice'&&run.directScout?
+      <div className={styles.receipt}>
+       {run.choices===undefined?<p role="status">Готовим варианты драфта…</p>:
+        <RewardChoiceEmblems scoutOnly choices={run.choices} tier={run.final} pending={busy} message={run.error}
+         onConfirm={(family,collection)=>void submit(run,()=>api.select({chestId:run.id,family,collection:collection??null}),family)}/>}
+      </div>:
     run.phase!=='result'?
       <RewardJourneyStage base={run.base} reveal={run.final} readyScene={run.scene} settled={run.phase==='choice'} openedArt={run.kind==='resume'}
         onChoice={()=>change(run.key,{phase:'choice'})} onReplayEnd={dismiss}>

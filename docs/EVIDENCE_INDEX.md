@@ -378,3 +378,5 @@ pm run build — PASS (Next 15.5.9). Лог: E:\topprojects\football\tmp\hotfix-
 - Log: `E:\topprojects\football\tmp\hotfix-0478-pg-vitest4.txt`
 - Production DB not used.
 ART-11.1 • Манифест и результаты PostgreSQL, Chromium, TS/build в docs/art-11.1/RELEASE.md. Нативный прогон локальный, без production.
+
+- ART-12, самостоятельное использование наград: [проверки PostgreSQL, Chrome и карта доступа](art-12/REWARD_ACCESS.md). Только синтетическая выдача, production-каталог в READ ONLY.

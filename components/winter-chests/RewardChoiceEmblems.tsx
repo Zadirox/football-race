@@ -38,11 +38,11 @@ export function rewardEmblemArt(family:TriumphChestFamily,tier:ChestTier) {
 const SCOPE:Record<ChestTier,string>={professional:'Сундук Профессионала · I',master:'Сундук Мастера · II',elite:'Сундук Элиты · III',legend:'Сундук Легенды · IV',santa:'Подарок Санты · выбор уровня II'};
 const unavailable='Этот вариант сейчас недоступен.';
 
-export function RewardChoiceEmblems({choices,tier,pending,message,onConfirm,santaBonus}:{
-  choices:readonly RewardChoice[];tier:ChestTier;pending:boolean;message?:string|null;santaBonus?:RewardDetails;
+export function RewardChoiceEmblems({choices,tier,pending,message,onConfirm,santaBonus,scoutOnly=false}:{
+  choices:readonly RewardChoice[];tier:ChestTier;pending:boolean;message?:string|null;santaBonus?:RewardDetails;scoutOnly?:boolean;
   onConfirm(family:TriumphChestFamily,collection?:RewardCollection):void;
 }) {
-  const [selected,setSelected]=useState<TriumphChestFamily|null>(null);
+  const [selected,setSelected]=useState<TriumphChestFamily|null>(scoutOnly?'scout_draft':null);
   const [preview,setPreview]=useState<TriumphChestFamily|null>(null);
   const [details,setDetails]=useState<TriumphChestFamily|'santa'|null>(null);
   const [collection,setCollection]=useState<RewardCollection>();
@@ -72,12 +72,12 @@ export function RewardChoiceEmblems({choices,tier,pending,message,onConfirm,sant
    requestAnimationFrame(()=>button?.isConnected&&button.focus({preventScroll:true}));
   }
   return <section className={styles.choose} aria-labelledby="triumph-choose-title">
-    <div className={styles.chooseIntro}><p>{tier==='santa'?'ПОДАРОК САНТЫ · ВЫБОР УРОВНЯ II':'ОДИН СУНДУК · ОДНА НАГРАДА'}</p><h3 id="triumph-choose-title" tabIndex={-1} ref={heading}>Выбери награду</h3></div>
+    <div className={styles.chooseIntro}><p>{scoutOnly?'НАБОР СКАУТА':tier==='santa'?'ПОДАРОК САНТЫ · ВЫБОР УРОВНЯ II':'ОДИН СУНДУК · ОДНА НАГРАДА'}</p><h3 id="triumph-choose-title" tabIndex={-1} ref={heading}>{scoutOnly?'Выбери коллекцию':'Выбери награду'}</h3></div>
     {tier==='santa'&&santaBonus&&<div className={styles.santaBonus}>
      <span><strong>Бонус первого подарка</strong><small>Отдельно от выбранной награды</small></span>
      <button type="button" className={styles.detailLink} onClick={e=>openDetails('santa',e.currentTarget)}>О бонусе <span aria-hidden="true">↗︎</span></button>
     </div>}
-    <div className={styles.emblems} role="group" aria-label="Шесть наград" aria-describedby="reward-choice-keys">
+    {!scoutOnly&&<div className={styles.emblems} role="group" aria-label="Шесть наград" aria-describedby="reward-choice-keys">
       <span className={styles.choiceHint} id="reward-choice-keys">Переключай эмблемы стрелками и выбирай клавишей Enter.</span>
       {REWARD_FAMILIES.map((family,index)=>{
         const option=choices.find(x=>x.family===family);
@@ -104,7 +104,7 @@ export function RewardChoiceEmblems({choices,tier,pending,message,onConfirm,sant
           <span className={styles.emblemLabel}>{REWARD_LABELS[family]}</span>
         </button>;
       })}
-    </div>
+    </div>}
     <div className={styles.choiceBottom}>
       <div className={styles.choiceRead}>
         <div className={styles.description} aria-live="polite">
@@ -133,7 +133,7 @@ export function RewardChoiceEmblems({choices,tier,pending,message,onConfirm,sant
     </div>
     {details==='santa'&&santaBonus&&<RewardDetailsDialog title="Бонус первого подарка" scope="Подарок Санты · отдельно от выбора"
      art="/art/reward/chest-shelves/f43/santa.webp" tier={tier} description="Этот бонус не расходует выбор награды." details={santaBonus} onBack={closeDetails}/>}
-    {details&&details!=='santa'&&<RewardDetailsDialog title={REWARD_LABELS[details]} scope={SCOPE[tier]} tier={tier}
+    {details&&details!=='santa'&&<RewardDetailsDialog title={REWARD_LABELS[details]} scope={scoutOnly?'Набор скаута':SCOPE[tier]} tier={tier}
      art={rewardEmblemArt(details,tier)} summary={details==='individuality_set'?undefined:shownDetails?.publicContents}
      description={details==='individuality_set'?undefined:SUB[details]} illustration={details==='individuality_set'}
      details={shownDetails?.publicDetails} reason={shownDetails?.available?undefined:shownDetails?.reason||unavailable} onBack={closeDetails}/>}

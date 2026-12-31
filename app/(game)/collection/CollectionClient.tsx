@@ -352,7 +352,8 @@ export function CollectionClient({ packs, cards, progresses, rewardGallery, init
         }
         setPackList((prev) => prev.filter((p) => p.id !== grant.id));
         const result: PackOpenResultView = res.result;
-        setUseLegacyReveal(grant.source === 'triumph_chest' || grant.source === 'secret_wish');
+        // Club promotion and nested packs use the same entry as other club packs.
+        setUseLegacyReveal(grant.source === 'secret_wish');
         if (result.cards && result.cards.length > 0) {
           setRevealQueue(result.cards);
           setRevealIndex(0);

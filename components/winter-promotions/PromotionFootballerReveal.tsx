@@ -1,6 +1,6 @@
 'use client';
 
-import { PackOpenReveal } from '@/components/cards/PackOpenReveal';
+import { PackOpenReveal } from '@/components/cards/walkout/PackOpenRevealEntry';
 import type { OwnedCardView } from '@/lib/types';
 import styles from './promotion-footballer-reveal.module.css';
 

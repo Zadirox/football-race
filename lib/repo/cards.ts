@@ -1,5 +1,7 @@
 import type { TransactionSql } from 'postgres';
 import { db } from '@/lib/db';
+import {decorateConfirmedDreamTransferCard} from '@/lib/server/dream-transfer-secret/ready-auth';
+import { lockDreamTransferPackScope, readDreamTransferPackExclusions, filterDreamTransferPackTemplates, type GuardQuery } from '@/lib/repo/dream-transfer-pack-guard';
 import { serverEnv } from '@/lib/env';
 import { AppError, isAppError } from '@/lib/errors';
 import {
@@ -532,6 +534,7 @@ async function openPackGrantOnClient(opts: {
   seasonId: string;
   random: () => number;
 }, client: DbClient): Promise<PackOpenResultView> {
+    await lockDreamTransferPackScope(client as unknown as GuardQuery, opts.profileId);
     const [grant] = await client<GrantRow[]>`
       select id, season_id, profile_id, pack_id, source, matchday_id, cell_event_id, grant_index, granted_at, opened_at, opened_opening_id,
              triumph_chest_id, odds_override, cards_count_override
@@ -558,7 +561,7 @@ async function openPackGrantOnClient(opts: {
     `;
     if (!pack) throw new AppError('NOT_FOUND', 'Pack not found');
 
-    const templates = await client<CardTemplateRow[]>`
+    const unfilteredTemplates = await client<CardTemplateRow[]>`
       select c.id, c.set_id, c.player_name, c.nationality, c.club_name, c.club_id, c.role_group,
              c.position, c.rating, c.photo_url, c.rarity, nt.slug as national_team_slug, ${pack.set_kind}::text as set_kind,
              c.national_team_id
@@ -572,6 +575,9 @@ async function openPackGrantOnClient(opts: {
               and ci.card_id = c.id
          )
     `;
+
+    const transferExclusions = await readDreamTransferPackExclusions(client as unknown as GuardQuery, opts.profileId);
+    const templates = filterDreamTransferPackTemplates(unfilteredTemplates, transferExclusions);
 
     const parsed = parseOdds(grant.odds_override ?? pack.odds);
     const defaultBonus = pack.set_kind === 'club' ? CLUB_BONUS_SECOND_CHANCE : 0;
@@ -810,10 +816,10 @@ export async function listCollection(
     join public.profiles p on p.id=i.profile_id
     where i.profile_id=${profileId}::uuid and i.card_instance_id is not null`;
   const editions=new Map(icons.map(icon=>[icon.card_instance_id,{ownerLabel:icon.nickname,date:'01.01.2027'}]));
-  return collection.map(card=>{
+  return Promise.all(collection.map(card=>{
     const christmasIcon=editions.get(card.instanceId);
-    return christmasIcon?{...card,christmasIcon}:card;
-  });
+    return christmasIcon?decorateConfirmedDreamTransferCard(profileId,{...card,christmasIcon}):card;
+  }));
 }
 
 export type CollectionProgressView = {

@@ -297,7 +297,7 @@ export type OwnedCardView = CardTemplateView & {
   instanceId: string;
   obtainedAt: string;
   /** ART-12: read-only cosmetic edition; does not change rarity, template or stats. */
-  christmasIcon?: { ownerLabel: string; date: string };
+  christmasIcon?: { ownerLabel: string; date: string; dreamTransferArt?: {schema:1;assetKey:string;effect:'secret'} };
 };
 
 export type PackGrantView = {

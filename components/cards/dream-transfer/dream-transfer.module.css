@@ -1,0 +1,30 @@
+
+.overlay{position:absolute;inset:0;display:block;z-index:30;pointer-events:none;isolation:isolate;overflow:hidden;border-radius:inherit;color:#fff;container-type:inline-size}
+.overlay[data-art=loading]{opacity:0}
+.poster,.clip,.clipReady{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.clip{opacity:0}.clipReady{opacity:1}
+.position{position:absolute;right:6%;top:12%;padding:1px 5px;background:#101217cc;border:1px solid #e8c98670;border-radius:2px;color:#f5e6bf;font-size:clamp(7px,5.4cqw,18px);font-weight:750;line-height:1.15;z-index:3;letter-spacing:.03em}
+.genericTrim{position:absolute;inset:3%;z-index:25;border:1px solid #e9c985aa;clip-path:polygon(10% 0,90% 0,100% 10%,100% 93%,90% 100%,10% 100%,0 93%,0 10%);box-shadow:inset 0 0 10px #e9c98525;pointer-events:none}
+/* Personal loop effects - run only when the corresponding portrait is on screen. */
+.signatureHost{position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;clip-path:polygon(10% 1.8%,33% 1.8%,35% 2.8%,65% 2.8%,67% 1.8%,90% 1.8%,98.3% 7.8%,98.3% 91.6%,90% 98.3%,10% 98.3%,1.5% 91.6%,1.5% 7.8%)}
+
+.signatureHost :global(.sig-svg){width:100%;height:100%;display:block;--period:5s}
+.signatureHost :global(.sig-trail),.signatureHost :global(.sig-ring),.signatureHost :global(.sig-spark),.signatureHost :global(.web-pulse){opacity:0}
+.signatureHost :global(.sig-trail){fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.signatureHost :global(.sig-halo){filter:none;stroke-opacity:.18}
+.signatureHost :global(.sig-core){stroke-opacity:.94}
+.signatureHost :global(.sig-ring){stroke:var(--line);stroke-width:6;fill:none;transform-box:fill-box;transform-origin:center}
+.signatureHost :global(.sig-spark){fill:var(--line);transform-box:fill-box;transform-origin:center}
+.signatureHost :global(.web-pulse){transform-box:fill-box;transform-origin:center}
+.signatureHost[data-cycling=true] :global(.sig-trail){animation:sig-draw var(--period) cubic-bezier(.16,.68,.32,1) var(--delay,0s) infinite both}
+.signatureHost[data-cycling=true] :global(.sig-ring){animation:sig-ring var(--period) ease-out var(--delay,0s) infinite both}
+.signatureHost[data-cycling=true] :global(.sig-spark){animation:sig-spark var(--period) ease-out var(--delay,0s) infinite both}
+.signatureHost[data-cycling=true] :global(.web-pulse){animation:web-pulse 4s ease-out infinite both}
+.signatureHost[data-cycling=true] :global(.sig-web) :global(.sig-trail){animation-name:web-cast}
+@keyframes web-cast{0%,10%{stroke-dashoffset:1;opacity:0}12%{opacity:1}22%{stroke-dashoffset:0;opacity:1}29%{stroke-dashoffset:0;opacity:.85}43%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes web-pulse{0%,9%{opacity:0;transform:scale(.3)}13%{opacity:1;transform:scale(.7)}25%{opacity:0;transform:scale(1.7)}100%{opacity:0}}
+@keyframes sig-draw{0%,12%{stroke-dashoffset:1;opacity:0}17%{opacity:.9}28%{stroke-dashoffset:0;opacity:.85}46%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes sig-ring{0%,15%{transform:scale(.77);opacity:0}21%{opacity:.8}44%{transform:scale(1.35);opacity:0}100%{opacity:0}}
+@keyframes sig-spark{0%,14%{opacity:0;transform:translate(0,0) scale(.5)}22%{opacity:.9;transform:translate(2px,-4px) scale(1.0)}44%,100%{opacity:0;transform:translate(6px,-20px) scale(.3)}}
+
+@media(prefers-reduced-motion:reduce){.signatureHost *{animation:none!important;opacity:0!important}}

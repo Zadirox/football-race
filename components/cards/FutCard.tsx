@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { DreamTransferFace } from './dream-transfer/DreamTransferFace';
 import type { OwnedCardView } from '@/lib/types';
 import { RARITY_LABEL_RU, ROLE_LABEL_RU, teamFlag } from '@/lib/game/cards-ui';
 import { portraitImgStyle } from '@/lib/cards/portrait-frame';
@@ -151,6 +152,9 @@ export function FutCard({
               </>}
             </div>
           </div>
+          {process.env.NEXT_PUBLIC_FR_DREAM_TRANSFERS_2027 === '1' && edition ? (
+            <DreamTransferFace card={card} active={!flipped} size={size} />
+          ) : null}
         </div>
 
         <div className={styles.back} aria-hidden={edition?!flipped:true}>

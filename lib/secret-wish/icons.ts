@@ -4,6 +4,7 @@ import { AppError } from '@/lib/errors';
 import type { WishDeliveryAdapter, WishPlanResolver } from '@/lib/repo/secret-wish';
 import type {CardRarity} from '@/lib/types';
 import { WISH_EVENT_ID } from './model';
+import { findOwnedDreamTransferInstance, readDreamTransferIdentityGroups, type GuardQuery } from '@/lib/repo/dream-transfer-pack-guard';
 import { planUniqueIconBonusRows } from './icon-conflict';
 
 type Template = { id: string; canonical: string; club_id: string | null; rarity: CardRarity };
@@ -41,7 +42,7 @@ export const resolveSecretWishIcons: WishPlanResolver = async (tx, {profileId,pl
   const main = catalog.find(card=>card.id===plan.playerId);
   if (!main) throw pending();
   const owned = await ownedTemplates(tx,profileId,season);
-  const alreadyOwned=owned.some(card=>card.canonical===main.canonical);
+  const alreadyOwned=!!await findOwnedDreamTransferInstance(tx as unknown as GuardQuery,profileId,season,main.id);
   if (iconPolicy?.replacementRarity && alreadyOwned) {
     throw new AppError('CONFLICT_RETRY','Футболист уже появился в твоей коллекции. Обнови список и выбери другого той же редкости.');
   }
@@ -50,13 +51,16 @@ export const resolveSecretWishIcons: WishPlanResolver = async (tx, {profileId,pl
     return card?[card.canonical]:[];
   }));
   if (reserved.has(main.canonical)) throw new AppError('CONFLICT','Выбери другого доступного футболиста.');
-  const excluded = new Set([main.canonical,...reserved,...owned.map(card=>card.canonical)]);
+  const identities=await readDreamTransferIdentityGroups(tx as unknown as GuardQuery);
+  const identity=(card:Template)=>identities.get(card.id)??card.canonical;
+  const priorIds=new Set(prior?.rewards.flatMap(row=>row.playerId?[identities.get(row.playerId)??row.playerId]:[]));
+  const excluded = new Set([identity(main),...priorIds,...owned.map(card=>identities.get(card.card_id)??card.canonical)]);
   if (iconPolicy) {
     const bonus = planUniqueIconBonusRows({
       mainId:main.id,
       policy:{...iconPolicy,forbiddenBonusKeys:[...iconPolicy.forbiddenBonusKeys,...excluded]},
       players:catalog.map(card=>({id:card.id,club:card.club_id??'',rarity:card.rarity,name:'',position:'',rating:0})),
-      identities:Object.fromEntries(catalog.map(card=>[card.id,card.canonical])),
+      identities:Object.fromEntries(catalog.map(card=>[card.id,identity(card)])),
       randomIndex:randomInt,
     });
     return {
@@ -69,9 +73,9 @@ export const resolveSecretWishIcons: WishPlanResolver = async (tx, {profileId,pl
   }
   const clubs = new Map<string,Map<string,Template>>();
   for(const card of catalog) {
-    if (!card.club_id || excluded.has(card.canonical)) continue;
+    if (!card.club_id || excluded.has(identity(card))) continue;
     const pool=clubs.get(card.club_id)??new Map<string,Template>();
-    if (!pool.has(card.canonical)) pool.set(card.canonical,card);
+    if (!pool.has(identity(card))) pool.set(identity(card),card);
     clubs.set(card.club_id,pool);
   }
   const pools=[...clubs.values()].filter(pool=>pool.size>=2);
@@ -99,14 +103,18 @@ export const issueSecretWishIconReceipt: WishDeliveryAdapter = async (tx,{profil
   const two=catalog.find(card=>card.id===second.playerId);
   if (!main || !one?.club_id || !two || one.club_id!==two.club_id ||
       new Set([main.canonical,one.canonical,two.canonical]).size!==3) throw pending();
+  const guard=tx as unknown as GuardQuery;
+  const identities=await readDreamTransferIdentityGroups(guard);
+  const identity=(id:string)=>identities.get(id)??id;
+  if (new Set([main.id,one.id,two.id].map(identity)).size!==3) throw pending();
   const owned=await ownedTemplates(tx,profileId,season);
-  const existing=owned.find(card=>card.card_id===main.id)??owned.find(card=>card.canonical===main.canonical);
-  if (Boolean(existing)!==plan.alreadyOwned || owned.some(card=>card.canonical===one.canonical||card.canonical===two.canonical)) throw pending();
+  const existing=await findOwnedDreamTransferInstance(guard,profileId,season,main.id);
+  if ((plan.alreadyOwned && !existing) || owned.some(card=>[identity(one.id),identity(two.id)].includes(identity(card.card_id)))) throw pending();
   const additions=existing?[one,two]:[main,one,two];
   const inserted=await tx<{id:string;card_id:string}[]>`
     insert into public.card_instances ${tx(additions.map(card=>({card_id:card.id,owner_id:profileId,season_id:season,obtained_from:'reward'})))}
     on conflict (owner_id,season_id,card_id) do nothing returning id,card_id`;
-  const instance=existing?.id??inserted.find(card=>card.card_id===main.id)?.id;
+  const instance=existing?.instance_id??inserted.find(card=>card.card_id===main.id)?.id;
   if (inserted.length!==additions.length || !instance) throw pending();
   const [grant]=await tx<{gift_id:string}[]>`
     insert into public.secret_wish_icon_grants(profile_id,canonical_key,card_instance_id,gift_id)

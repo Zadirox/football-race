@@ -1,8 +1,11 @@
 import {randomUUID,randomInt} from 'node:crypto';
+import {decorateConfirmedDreamTransferCard} from '@/lib/server/dream-transfer-secret/ready-auth';
+import type {OwnedCardView} from '@/lib/types';
 import type {Sql,TransactionSql} from 'postgres';
 import {WISH_EVENT_ID,WISH_OPEN_AT,WISH_CLOSE_AT,WISH_MIDNIGHT_AT,wishPhase,type WishGift,type WishLetter,type WishLetterKind,type WishPlayer,type WishProfile,type WishSelection,type WishSlot,type WishView} from '@/lib/secret-wish/model';
 import {assertMidnight,assertWriting,createWishDraw,formWishGift,sealedGift,validateWishLetter} from '@/lib/secret-wish/domain';
 import {AppError,isAppError} from '@/lib/errors';
+import { lockDreamTransferPackScope, readDreamTransferIdentityGroups, type GuardQuery } from '@/lib/repo/dream-transfer-pack-guard';
 import {getWinterOrdinaryCosmeticEntry} from '@/lib/game/winter-cosmetic-catalog';
 import {buildIconChoicePolicy,type IconChoicePolicy,type IconIdentity} from '@/lib/secret-wish/icon-conflict';
 
@@ -13,8 +16,7 @@ type GiftRow={slot:WishSlot;gift_id:string;plan:WishGift;delivered_at:Date|null;
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const iconConflictEnabled=()=>process.env.ART12_SECRET_WISH_ICON_CONFLICT_POLICY==='true';
 async function readIconIdentities(sql:Query):Promise<IconIdentity>{
- const rows=await sql<{id:string;identity_key:string}[]>`select id,coalesce(player_id::text,id::text) as identity_key from public.cards`;
- return Object.fromEntries(rows.map(row=>[row.id,row.identity_key]));
+ return Object.fromEntries(await readDreamTransferIdentityGroups(sql as unknown as GuardQuery));
 }
 /** Never uses client time. Optional test clock only on repo methods, not actions. */
 async function serverNow(sql:Query,testNow?:number):Promise<number>{if(testNow!==undefined)return testNow;const [r]=await sql<{now:Date}[]>`select clock_timestamp() as now`;return r!.now.getTime();}
@@ -24,7 +26,7 @@ async function account(sql:Query,profileId:string):Promise<PersonRow>{const [row
 async function lockAccount(tx:TransactionSql,profileId:string){await tx`select profile_id from public.secret_wish_participants where campaign_id=${WISH_EVENT_ID} and profile_id=${profileId}::uuid for update`;return account(tx,profileId);}
 async function readProfile(sql:Query,id:string,privateData=false):Promise<WishProfile>{const [row]=await sql<{id:string;nickname:string;avatar_url:string|null;aura_item_id:string|null}[]>`select p.id,p.nickname,p.avatar_url,l.aura_item_id from public.profiles p left join public.winter_cosmetic_loadout l on l.profile_id=p.id where p.id=${id}::uuid`;if(!row)throw new AppError('NOT_FOUND');const p:WishProfile={id:row.id,nickname:row.nickname,avatar:row.avatar_url??undefined,aura:row.aura_item_id==='christmas-thief'?'Похититель Рождества':row.aura_item_id?getWinterOrdinaryCosmeticEntry(row.aura_item_id)?.nameRu:undefined};if(privateData){const owned=await sql<{card_id:string}[]>`select distinct card_id from public.card_instances where owner_id=${id}::uuid`;p.ownedPlayerIds=owned.map(a=>a.card_id);const ownedCollections=await sql<{collection_key:NonNullable<WishProfile['collections']>[number]}[]>`select collection_key from public.secret_wish_collection_grants where profile_id=${id}::uuid order by collection_key`;p.collections=ownedCollections.map(row=>row.collection_key);const [stats]=await sql<{players:number;scouting:number;cosmetics:number;catalog_size:number}[]>`select (select count(distinct ci.card_id)::int from public.card_instances ci join public.cards c on c.id=ci.card_id join public.card_sets s on s.id=c.set_id where ci.owner_id=${id}::uuid and s.kind='club' and s.is_active) players,(select count(*)::int from public.triumph_chests where profile_id=${id}::uuid and selected_family='scout_draft' and status='completed') scouting,(select count(distinct item_id)::int from public.winter_cosmetic_grants where profile_id=${id}::uuid) cosmetics,(select count(distinct coalesce(c.player_id::text,c.id::text))::int from public.cards c join public.card_sets s on s.id=c.set_id where s.kind='club' and s.is_active) catalog_size`;if(stats&&stats.catalog_size>0)p.stats={players:stats.players,scouting:stats.scouting,cosmetics:stats.cosmetics,catalogSize:stats.catalog_size};}return p;}
 /** Active club templates only; canonical player_id dedup. Integration must approve ownership mapping across sets. */
-async function readPlayers(sql:Query):Promise<WishPlayer[]>{const rows=await sql<{id:string;player_name:string;club_name:string|null;position:string|null;rating:number|null;overall:number|null;rarity:string;photo_url:string|null}[]>`select distinct on (coalesce(c.player_id::text,c.id::text)) c.id,c.player_name,c.club_name,c.position,c.rating,c.overall,c.rarity,c.photo_url from public.cards c join public.card_sets s on s.id=c.set_id where s.is_active and s.kind='club' order by coalesce(c.player_id::text,c.id::text),c.rating desc nulls last,c.id`;return rows.map(r=>({id:r.id,name:r.player_name,club:r.club_name??'',position:r.position??'',rating:r.rating??r.overall??0,rarity:r.rarity,portrait:r.photo_url?.startsWith('cards/')?`/${r.photo_url}`:r.photo_url??undefined}));}
+async function readPlayers(sql:Query):Promise<WishPlayer[]>{const rows=await sql<{id:string;player_name:string;club_name:string|null;position:string|null;rating:number|null;overall:number|null;rarity:string;photo_url:string|null;role_group:string|null}[]>`select distinct on (coalesce(c.player_id::text,c.id::text)) c.id,c.player_name,c.club_name,c.position,c.rating,c.overall,c.rarity,c.photo_url,c.role_group from public.cards c join public.card_sets s on s.id=c.set_id where s.is_active and s.kind='club' order by coalesce(c.player_id::text,c.id::text),c.rating desc nulls last,c.id`;return rows.map(r=>({id:r.id,name:r.player_name,club:r.club_name??'',position:r.position??'',roleGroup:r.role_group??undefined,rating:r.rating??r.overall??0,rarity:r.rarity,portrait:r.photo_url?.startsWith('cards/')?`/${r.photo_url}`:r.photo_url??undefined}));}
 function projectLetter(row?:LetterRow):WishLetter|undefined{return row?{category:row.category,text:row.body,submitted:row.submitted,...(row.player_card_id?{playerId:row.player_card_id}:{}),...(row.collection_key?{collection:row.collection_key}:{})}:undefined;}
 async function letters(sql:Query,id:string){return sql<LetterRow[]>`select profile_id,kind,category,body,player_card_id,collection_key,submitted from public.secret_wish_letters where campaign_id=${WISH_EVENT_ID} and profile_id=${id}::uuid`;}
 async function inboundLetter(sql:Query,id:string){const [row]=await sql<LetterRow[]>`select l.profile_id,l.kind,l.category,l.body,l.player_card_id,l.collection_key,l.submitted from public.secret_wish_participants p join public.secret_wish_letters l on l.campaign_id=p.campaign_id and l.profile_id=p.profile_id and l.kind='other' and l.submitted where p.campaign_id=${WISH_EVENT_ID} and p.recipient_id=${id}::uuid`;return row;}
@@ -86,7 +88,25 @@ export async function readSecretWish(sql:Query,profileId:string,testNow?:number)
   for(const slot of ['own','incoming'] as const){
    const l=slot==='own'?(own?.submitted?own:undefined):input;const existing=receipts.find(x=>x.slot===slot),prior=receipts.find(x=>x.slot!==slot)?.plan;
    if(slot==='own'&&!l&&!existing)continue;
-   if(existing?.delivered_at){gifts.push(safeReceipt(existing));continue;}
+   if(existing?.delivered_at){
+    const receipt=safeReceipt(existing);
+    if(receipt.category==='icons'&&existing.delivery_receipt===`icons:${existing.gift_id}`){
+     const [icon]=await sql<{instance_id:string}[]>`
+      select ci.id as instance_id from public.secret_wish_icon_grants i
+      join public.card_instances ci on ci.id=i.card_instance_id and ci.owner_id=i.profile_id
+      where i.gift_id=${existing.gift_id}::uuid and i.profile_id=${profileId}::uuid`;
+     const player=players.find(candidate=>candidate.id===receipt.playerId);
+     if(icon&&player){
+      const decorated=await decorateConfirmedDreamTransferCard(profileId,{
+       id:player.id,instanceId:icon.instance_id,playerName:player.name,clubName:player.club,
+       rating:player.rating,rarity:player.rarity as OwnedCardView['rarity'],position:player.position,
+       setKind:'club',christmasIcon:{ownerLabel:profile.nickname,date:'01.01.2027'},
+      },sql);
+      receipt.confirmedIcon={instanceId:icon.instance_id,...(decorated.christmasIcon?.dreamTransferArt?{dreamTransferArt:decorated.christmasIcon.dreamTransferArt}:{})};
+     }
+    }
+    gifts.push(receipt);continue;
+   }
    const iconPolicy=!existing&&identities&&l?.category==='icons'?buildIconChoicePolicy({slot,own,incoming:input,players,ownedIds:profile.ownedPlayerIds??[],prior,identities}):undefined;
    gifts.push({...sealedGift({id:existing?.gift_id??assuredId(profileId,slot),slot,letter:l,fallback:slot==='incoming'&&!l,players,profile,prior,iconPolicy}),...(existing?{deliveryPending:true,...(existing.plan.category==='icons'?{playerId:existing.plan.playerId,needsPlayer:false}:{}),...(existing.plan.category==='collection'?{collection:existing.plan.collection,needsCollection:false}:{})}:{})});
   }
@@ -105,6 +125,7 @@ export async function saveSecretWishLetter(tx:TransactionSql,profileId:string,ki
 export type WishDeliveryAdapter=(tx:TransactionSql,input:{profileId:string;giftId:string;sourceKey:string;plan:WishGift})=>Promise<string|{receipt:string;resources:Record<string,string|string[]>}>;
 export type WishPlanResolver=(tx:TransactionSql,input:{profileId:string;plan:WishGift;prior?:WishGift;iconPolicy?:IconChoicePolicy})=>Promise<WishGift>;
 export async function claimSecretWish(tx:TransactionSql,profileId:string,slot:WishSlot,selection:WishSelection={},delivery?:WishDeliveryAdapter,testNow?:number,resolvePlan?:WishPlanResolver):Promise<{pending:boolean;view:WishView}>{
+ await lockDreamTransferPackScope(tx as unknown as GuardQuery,profileId);
  await assertEnabled(tx);await lockAccount(tx,profileId);const now=await serverNow(tx,testNow);assertMidnight(now);if(slot!=='own'&&slot!=='incoming')throw new AppError('INVALID_INPUT');
  const receipts=await savedGifts(tx,profileId);let existing=receipts.find(r=>r.slot===slot);const hadCommittedPlan=!!existing;
  if(existing?.delivered_at)return {pending:false,view:await readSecretWish(tx,profileId,now)};

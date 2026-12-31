@@ -3,11 +3,11 @@
 import {useState} from 'react';
 import {FutCard} from '../cards/FutCard';
 import type {OwnedCardView} from '../../lib/types';
-import type {WishCollection} from '../../lib/secret-wish/model';
+import type {WishCollection,WishGift} from '../../lib/secret-wish/model';
 import styles from './reward-previews.module.css';
 
 export type ChristmasPlayer={
-  id?:string;name:string;portrait?:string;club?:string;position?:string;roleGroup?:string;rating?:number;rarity?:string;alreadyOwned?:boolean;
+  id?:string;name:string;portrait?:string;club?:string;position?:string;roleGroup?:string;rating?:number;rarity?:string;alreadyOwned?:boolean;confirmedIcon?:WishGift['confirmedIcon'];
 };
 export const SECRET_WISH_ART='/art/secret-wish';
 export const COLLECTIONS:Record<WishCollection,{name:string;caption:string;description:string;color:string;secondary:string;}> = {
@@ -98,11 +98,11 @@ export function ChristmasIconCard({player,nickname='Твой профиль',siz
  if(complete){
   // This is a read-only projection of an existing catalogue record, never a new stored card.
   const key=player.id!;
-  const card:OwnedCardView={id:key,instanceId:'art12-visual:'+key,obtainedAt:'2027-01-01T00:00:00+03:00',
+  const card:OwnedCardView={id:key,instanceId:player.confirmedIcon?.instanceId??'art12-visual:'+key,obtainedAt:'2027-01-01T00:00:00+03:00',
     playerName:player.name,nationalTeam:player.club||'',clubName:player.club||null,setId:'art12-visual',setKind:'club',
     roleGroup:player.roleGroup as OwnedCardView['roleGroup'],position:player.position??null,rating:player.rating!,
     photoUrl:player.portrait??null,rarity:player.rarity as OwnedCardView['rarity'],
-    christmasIcon:{ownerLabel:nickname,date:'01.01.2027'}};
+    christmasIcon:{ownerLabel:nickname,date:'01.01.2027',dreamTransferArt:player.confirmedIcon?.dreamTransferArt}};
   return <div className={styles.nativeCardWrap} data-testid="christmas-icon-card" data-size={size} data-rarity={player.rarity}>
    <FutCard card={card} variant="premium" palette="lux" size={size} interactive={true}/>
   </div>;

@@ -4,6 +4,10 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type MouseEvent }
 import type { MainSlot, OutfieldSlot, SelectionSlot, SquadCard, SquadDraft, SquadMatch, SquadSnapshot, SquadSaveRequest, SquadSaveResult, SquadReadResult, SquadProtocolEntry } from './types';
 import { MAIN_SLOTS, OUTFIELD_SLOTS, SLOT_NAMES, acceptsRole, availableTargets, cloneDraft, draftFingerprint, duplicateCard, selectedCard, validateDraft, normalizePrimary, emptySquad } from './types';
 import css from './squad-expansion.module.css';
+import { teamDisplay } from '@/lib/data/team-names';
+import { kickoffLabel } from '@/app/(game)/lineups/lineup-time';
+import { autoFillSquad } from './auto-fill';
+import league from '@/app/(game)/lineups/league-lineup.module.css';
 
 export type SquadExpansionProps = {
   match: SquadMatch;
@@ -25,18 +29,17 @@ const ROLE_SHORT: Record<SelectionSlot,string>={GK:'ВР',DEF:'ЗАЩ',MID:'ПЗ
 const RARITY: Record<SquadCard['rarity'],string>={common:'Обычная',rare:'Редкая',epic:'Эпическая',legend:'Легендарная'};
 const AVAILABILITY: Record<NonNullable<SquadCard['availability']>,string>={available:'Доступен',uncertain:'Под вопросом',unavailable:'Не ожидается',unknown:'Нет данных'};
 const STATUS: Record<SquadMatch['status'],string>={NS:'Ожидается',LIVE:'В игре',HT:'Перерыв',FT:'Завершён',PST:'Перенесён',CANC:'Отменён',ABD:'Прерван'};
-function timeLabel(value:string) {
-  const date=new Date(value);
-  return Number.isNaN(date.getTime()) ? 'Время уточняется' : new Intl.DateTimeFormat('ru-RU',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Moscow'}).format(date)+' МСК';
-}
 function freshRequestId():string {
   if(typeof crypto==='undefined') throw new Error('Безопасный идентификатор запроса недоступен.');
   if(typeof crypto.randomUUID==='function')return crypto.randomUUID();
   const bytes=crypto.getRandomValues(new Uint8Array(16)); bytes[6]=(bytes[6]!&15)|64; bytes[8]=(bytes[8]!&63)|128;
   const h=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
 }
-function Team({name,logo}:{name:string;logo?:string|null}){
-  return <div className={css.team}>{logo?<img src={logo} alt="" decoding="async" onError={e=>{e.currentTarget.hidden=true;}}/>:null}<span>{name}</span></div>;
+function TeamBadge({ name, logo }: { name:string; logo?:string | null }) {
+  const [unavailable, setUnavailable] = useState(false);
+  return logo && !unavailable
+    ? <img src={logo} className="team-badge" alt="" decoding="async" onError={() => setUnavailable(true)} />
+    : <span className="team-badge team-badge--fallback" aria-hidden="true">{name.slice(0,1)}</span>;
 }
 function Portrait({card,context,renderCard}:{card:SquadCard;context:'field'|'picker';renderCard?:SquadExpansionProps['renderCard']}){
   if(renderCard)return <div className={css.originalCard}>{renderCard(card,context)}</div>;
@@ -112,6 +115,20 @@ function MatchSquad({match,cards,snapshot,save,read,protocol,renderCard,onOpenCo
     setDraft(current=>{const next=cloneDraft(current);fn(next);normalizePrimary(next);return next;});
     pendingRequest.current=null;setWithdrawing(false);setNotice('');if(operation==='error')setOperation('idle');
   }
+  function autoFill() {
+    if (!canEdit || activeRequest.current || Date.now() >= deadline) return;
+    const next = autoFillSquad(draft, allCards);
+    if (draftFingerprint(next) === draftFingerprint(draft)) {
+      setNotice('Для свободных мест нет подходящих карточек.');
+      return;
+    }
+    setDraft(next);
+    pendingRequest.current = null;
+    setWithdrawing(false);
+    if (operation === 'error') setOperation('idle');
+    setNotice('Черновик заполнен. Проверь состав и подтверди его.');
+  }
+
   function openPicker(slot:SelectionSlot,event?:MouseEvent<HTMLElement>){
     if(!canEdit||Date.now()>=deadline)return;returnTo.current=event?.currentTarget??null;setQuery('');setSide('all');setRole('all');setEditing(slot);
   }
@@ -176,17 +193,53 @@ function MatchSquad({match,cards,snapshot,save,read,protocol,renderCard,onOpenCo
   }
   function useRemote(){if(remote)acceptServer(remote,'Загружен состав с сервера.');}
   function keepLocal(){if(!remote||remote.locked||locked||Date.now()>=deadline)return;setBase({...remote,draft:cloneDraft(remote.draft)});setRemote(null);setOperation('idle');pendingRequest.current=null;setNotice('Твой черновик сохранён. Подтверди его поверх новой версии.');}
-  function slotCard(slot:MainSlot){const id=draft.main[slot];const c=id?allCards.get(id):undefined;const key=match.paid||slot==='GK'||draft.primaryOutfield.includes(slot as OutfieldSlot);return <button key={slot} type="button" className={`${css.position} ${c?css.positionFilled:css.positionEmpty}`} disabled={!canEdit} onClick={e=>openPicker(slot,e)} aria-label={`${SLOT_NAMES[slot]}, ${c?.playerName??(id?'карточка недоступна':'выбрать футболиста')}`}>
-      <span className={css.positionType}>{ROLE_SHORT[slot]}<span className={key?css.primaryDot:css.extraDot}>{key?'ОСН':'ДОП'}</span></span>
-      {c?<><Portrait card={c} context="field" renderCard={renderCard}/><span className={css.playerName}>{c.playerName}</span></>:<><span className={css.add} aria-hidden="true">{id?'!':'+'}</span><span className={css.emptyLabel}>{id?'Недоступен':SLOT_NAMES[slot]}</span></>}
-    </button>;}
+  function slotCard(slot:MainSlot) {
+    const id = draft.main[slot];
+    const card = id ? allCards.get(id) : undefined;
+    const full = slot === 'GK' || draft.primaryOutfield.includes(slot as OutfieldSlot);
+
+    return <div key={slot} className={css.winterSlot}>
+      <span className={league.positionName}>{SLOT_NAMES[slot]}</span>
+      <button type="button" className={`${css.position} ${card ? css.positionFilled : css.positionEmpty}`}
+        disabled={!canEdit} onClick={event => openPicker(slot,event)} aria-haspopup={canEdit ? 'dialog' : undefined}
+        aria-label={`${SLOT_NAMES[slot]}, ${card?.playerName ?? (id ? 'карточка недоступна' : 'выбрать футболиста')}`}>
+        {card ? <>
+          <Portrait card={card} context="field" renderCard={renderCard} />
+          {!renderCard && <span className={css.playerName}>{card.playerName}</span>}
+        </> : <>
+          <span className={css.add} aria-hidden="true">{id ? '!' : '+'}</span>
+          <span className={css.emptyLabel}>{id ? 'Недоступен' : canEdit ? 'Выбрать карту' : 'Слот пуст'}</span>
+        </>}
+      </button>
+      {!match.paid && <small className={css.slotCredit}>{full ? 'Полный зачёт' : 'Доп. вклад'}</small>}
+    </div>;
+  }
   const remaining=clock!==null&&Number.isFinite(deadline)?Math.max(0,deadline-clock):null;
-  const deadlineShort=remaining===null?timeLabel(match.deadlineUtc):remaining<=0?'Дедлайн прошёл':remaining<3600000?`${Math.floor(remaining/60000)} мин ${Math.floor((remaining%60000)/1000)} с до закрытия`:timeLabel(match.deadlineUtc);
+  const deadlineShort = locked ? STATUS[match.status]
+    : remaining !== null && remaining < 3600000
+      ? `${Math.floor(remaining / 60000)} мин ${Math.floor((remaining % 60000) / 1000)} с до закрытия`
+      : null;
   return <section className={css.root} aria-label="Состав на матч 5+2">
-    <header className={css.hero}><div className={css.eyebrow}>Состав 5+2</div><div className={css.heroGrid}><div><div className={css.match}><Team name={match.homeName} logo={match.homeLogo}/><span className={css.vs}>VS</span><Team name={match.awayName} logo={match.awayLogo}/></div><div className={css.meta}>{match.leagueTitle&&<span>{match.leagueTitle} · </span>}Начало: {timeLabel(match.kickoffUtc)}</div></div><div className={css.deadline}><span className={locked?css.closed:css.live}>{locked?'Закрыто':'Подача состава'}</span><strong>{locked?STATUS[match.status]:deadlineShort}</strong></div></div></header>
+    <header className={league.match}>
+      <span className={league.team}>{teamDisplay(match.homeName).name}<TeamBadge name={match.homeName} logo={match.homeLogo} /></span>
+      <span className={league.matchInfo}><strong>{match.leagueTitle || 'Клубный матч'}</strong>
+        <time dateTime={match.kickoffUtc}>{kickoffLabel(match.kickoffUtc)} МСК</time>
+        {deadlineShort && <span>{deadlineShort}</span>}
+      </span>
+      <span className={league.team}><TeamBadge name={match.awayName} logo={match.awayLogo} />{teamDisplay(match.awayName).name}</span>
+    </header>
     <div className={css.tabbar} role="group" aria-label="Раздел состава">{([['formation','Расстановка'],['bench','Запас'],['protocol','Протокол']] as [Tab,string][]).map(([id,label])=><button type="button" key={id} aria-pressed={tab===id} className={tab===id?css.tabActive:undefined} onClick={()=>setTab(id)}>{label}{id==='bench'&&<small>{benchCount}/2</small>}</button>)}</div>
     <div className={css.content}>
-    {tab==='formation'&&<div className={css.layout}><div className={css.fieldBox}><div className={css.sectionHeading}><div><div className={css.eyebrow}>МАТЧЕВАЯ ЗАЯВКА</div><h2 tabIndex={-1} ref={fieldHead}>Основной состав</h2></div><span className={css.badge}><b>{mainCount}</b>/5</span></div><div className={css.pitch}><div className={css.pitchLines} aria-hidden="true"><i/><i/><i/><i/><i/></div><div className={css.pitchRow}>{slotCard('FWD')}</div><div className={css.pitchRow}>{slotCard('MID')}{slotCard('FLEX')}</div><div className={css.pitchRow}>{slotCard('DEF')}</div><div className={css.pitchRow}>{slotCard('GK')}</div></div><div className={css.keyLegend}><span><i className={css.primaryDot}/> {match.paid?'Обычный бонус за каждое занятое место':'Полный зачёт'}</span>{!match.paid&&<span><i className={css.extraDot}/> Доп. вклад</span>}</div></div>
+    {tab==='formation'&&<div className={css.layout}><div className={css.fieldBox}><div className={css.sectionHeading}><div><div className={css.eyebrow}>МАТЧЕВАЯ ЗАЯВКА</div><h2 tabIndex={-1} ref={fieldHead}>Основной состав</h2></div><div className={css.fieldActions}>
+      {!locked && <button type="button" className={css.secondary} onClick={autoFill}
+        disabled={!canEdit || !eligibleCount || (mainCount === 5 && benchCount === 2)}>Автоподбор</button>}
+      <span className={css.badge}><b>{mainCount}</b>/5</span>
+    </div></div>
+    <div className={`${league.stadium} ${css.pitch}`} aria-label="Позиции на поле">
+      <div className={css.pitchRow}>{slotCard('FWD')}{slotCard('FLEX')}</div>
+      <div className={css.pitchRow}>{slotCard('DEF')}{slotCard('MID')}</div>
+      <div className={css.pitchRow}>{slotCard('GK')}</div>
+    </div><div className={css.keyLegend}><span><i className={css.primaryDot}/> {match.paid?'Обычный бонус за каждое занятое место':'Полный зачёт'}</span>{!match.paid&&<span><i className={css.extraDot}/> Доп. вклад</span>}</div></div>
     <aside className={css.sidebar}><section className={css.panel}><div className={css.sectionHeading}><h3>Готовность к матчу</h3><span className={css.count}>{eligibleCount}</span></div><div className={css.meta}>Доступных карточек</div><div className={css.progress} aria-label={`Выбрано ${mainCount} из 5`}><span style={{width:`${mainCount/5*100}%`}}/></div><p>{mainCount===0?'Начни с любой доступной позиции.':mainCount<5?'Не обязательно заполнять все позиции. Можно подтвердить неполный состав.':'Все позиции основы заняты.'}</p>{eligibleCount===0&&onOpenCollection&&<button type="button" className={css.secondary} onClick={onOpenCollection}>Открыть коллекцию</button>}</section><section className={css.panel}><h3>Расчётные роли</h3><p>{match.paid?'Все пять мест приносят обычные бонусы. Запасной получает бонус только вместо подтверждённо не сыгравшего основного.':'Вратарь и две выбранные полевые позиции — полный зачёт. Другие две — доп. вклад. Начисления для 5+2 пока выключены.'}</p>{!match.paid&&([0,1] as const).map(index=><label key={index} className={css.selectLabel}>Полный зачёт {index+1}<select disabled={!canEdit} value={draft.primaryOutfield[index]} onChange={e=>primary(index,e.target.value as OutfieldSlot)}>{OUTFIELD_SLOTS.map(s=><option key={s} value={s} disabled={draft.primaryOutfield[1-index]===s||(OUTFIELD_SLOTS.filter(x=>draft.main[x]).length>=2&&!draft.main[s])}>{SLOT_NAMES[s]}</option>)}</select></label>)}</section><section className={css.panel}><h3>Скамейка · {benchCount}/2</h3><p>Заранее выбери замену на случай подтверждённого неучастия основного футболиста.</p><button type="button" className={css.secondary} onClick={()=>setTab('bench')}>Настроить запасных →</button></section></aside></div>}
     {tab==='bench'&&<div className={css.benchPage}><div className={css.sectionHeading}><div><div className={css.eyebrow}>ПЛАН Б</div><h2 tabIndex={-1} ref={fieldHead}>Запасные игроки</h2></div><span className={css.badge}><b>{benchCount}</b>/2</span></div><p className={css.intro}>Сначала проверяется первый запасной, затем второй. Каждый заменяет только заранее назначенную позицию, если основной игрок официально не вышел.</p><div className={css.benchGrid}>{draft.bench.map((b,index)=>{const slot:SelectionSlot=index===0?'B1':'B2';const c=b.cardId?allCards.get(b.cardId):undefined;const targets=c?availableTargets(draft,c):[];return <article key={slot} className={css.panel}><div className={css.eyebrow}>ПРИОРИТЕТ {index+1}</div><button type="button" className={css.benchButton} disabled={!canEdit} onClick={e=>openPicker(slot,e)} aria-label={`${SLOT_NAMES[slot]} ${c?.playerName??'выбрать'}`}>{c?<><Portrait card={c} context="field" renderCard={renderCard}/><strong>{c.playerName}</strong></>:<><span className={css.add}>+</span><span>{b.cardId?'Карточка недоступна':'Выбрать запасного'}</span></>}</button>{c&&<label className={css.selectLabel}>Кого заменить<select disabled={!canEdit} value={b.target??''} onChange={e=>localChange(d=>{const v=e.target.value as MainSlot;d.bench[index===0?0:1].target=targets.includes(v)?v:null;})}><option value="">Выбрать позицию</option>{b.target&&!targets.includes(b.target)&&<option value={b.target} disabled>{SLOT_NAMES[b.target]} · недоступно</option>}{targets.map(t=><option key={t} value={t}>{SLOT_NAMES[t]} · {allCards.get(draft.main[t]??'')?.playerName??'Игрок'}</option>)}</select></label>}</article>;})}</div><button className={css.secondary} type="button" onClick={()=>setTab('formation')}>← К расстановке</button></div>}
     {tab==='protocol'&&<div className={css.protocolPage}><h2 tabIndex={-1} ref={fieldHead}>Протокол выступлений</h2>{!protocol?.length?<div className={css.panel}><strong>Данные уточняются</strong><p>После подтверждения статистики здесь появятся оценки выступлений и объяснения замен.</p></div>:<ul className={css.protocol}>{protocol.map((p,index)=><li key={`${p.slot}:${index}`}><div><span className={css.eyebrow}>{SLOT_NAMES[p.slot]}</span><strong>{p.playerName}</strong>{p.replacedPlayerName&&<small>Выход вместо: {p.replacedPlayerName}</small>}{p.detail&&<small>{p.detail}</small>}</div><div className={css.protocolAmount}>{p.status==='confirmed'&&p.points!=null&&Number.isFinite(p.points)?`${p.points>0?'+':''}${p.points}`:p.status==='evaluated'?'Выступление подтверждено':p.status==='no_points'?'0 за выступление':p.status==='no_minutes'?'Не вышел':p.status==='unused'?'Не использован':'Ожидает подтверждения'}</div></li>)}</ul>}</div>}

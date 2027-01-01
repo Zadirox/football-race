@@ -14,7 +14,7 @@ import type { MatchLineupView } from '@/lib/types';
 import { LineupsClient } from './LineupsClient';
 import { Squad52Panel } from './Squad52Panel';
 import { z } from 'zod';
-import { formatMskLong } from '@/lib/time';
+import { LineupMatchPicker } from './LineupMatchPicker';
 
 async function getActiveSeasonId(): Promise<string | null> {
   const rows = await db()<{ id: string }[]>`
@@ -34,7 +34,7 @@ function confidenceLabel(c: 'low' | 'medium' | 'high') {
   return c === 'high' ? 'высокая уверенность' : c === 'medium' ? 'средняя уверенность' : 'низкая уверенность';
 }
 
-export default async function LineupsPage({ searchParams }: { searchParams: Promise<{ squad?: string; view?: string }> }) {
+export default async function LineupsPage({ searchParams }: { searchParams: Promise<{ squad?: string; match?: string; view?: string }> }) {
   const { cardsEnabled } = serverEnv();
   if (!cardsEnabled) {
     return (
@@ -70,52 +70,55 @@ export default async function LineupsPage({ searchParams }: { searchParams: Prom
     );
   }
 
-  const requestedSeason = savedSeason ?? (seasonId && selected.success &&
-    (await listSquad52Matches(seasonId,[selected.data])).has(selected.data) ? seasonId : null);
-  if (selected.success && requestedSeason) {
+  const [matches, ownedCards] = seasonId ? await Promise.all([
+    listLineupMatches(seasonId),
+    listCollection(profileId, seasonId),
+  ]) : [[], []];
+  const squadMatches = seasonId
+    ? await listSquad52Matches(seasonId, [...matches.map(match => match.matchId), ...(selected.success ? [selected.data] : [])])
+    : new Set<string>();
+
+  const options = matches.flatMap(match => {
+    const squad = squadMatches.has(match.matchId);
+    if (!squad && !ownedCards.some(card => canLineupCardPlayMatch(card, match))) return [];
+    return [{ matchId: match.matchId, homeName: match.homeName, awayName: match.awayName,
+      kickoffUtc: match.kickoffUtc, squad }];
+  });
+  const requestedSquad = selected.success && (savedSeason || squadMatches.has(selected.data))
+    ? selected.data : null;
+  const active = options.find(match => !match.squad && match.matchId === params.match) ?? options[0];
+  const squadId = requestedSquad ?? (active?.squad ? active.matchId : null);
+  const squadSeason = requestedSquad ? savedSeason ?? seasonId : seasonId;
+
+  if (squadId && squadSeason) {
     try {
-      const [{ cards, ...squad }, ownedCards] = await Promise.all([
-        readSquad52({ profileId, seasonId:requestedSeason, matchId:selected.data }),
-        listCollection(profileId,requestedSeason),
+      const [{ cards, ...squad }, squadOwnedCards] = await Promise.all([
+        readSquad52({ profileId, seasonId:squadSeason, matchId:squadId }),
+        squadSeason === seasonId ? ownedCards : listCollection(profileId,squadSeason),
       ]);
-      const originals = new Map(ownedCards.map(card => [card.instanceId,card]));
-      return <Panel title="Составы" size="wide">
-        <p><Link className="btn" href="/lineups">← К матчам</Link></p>
+      const originals = new Map(squadOwnedCards.map(card => [card.instanceId,card]));
+      const pickerOptions = options.some(match => match.matchId === squadId) ? options : [
+        { ...squad.match, squad:true }, ...options,
+      ];
+      return <Panel title="Составы" subtitle="Состав можно менять до дедлайна матча." size="wide">
+        <LineupMatchPicker options={pickerOptions} activeId={squadId} />
         <Squad52Panel {...squad} initialTab={params.view === 'protocol' ? 'protocol' : 'formation'} cards={cards.map(card => ({
           ...card, display:{ ...card.display, christmasIcon:originals.get(card.instanceId)?.christmasIcon },
         }))} />
       </Panel>;
     } catch (error) {
       if (!isAppError(error)) throw error;
-      return <Panel title="Составы" size="wide"><Notice>{error.message}</Notice>
+      return <Panel title="Составы" size="wide">
+        <LineupMatchPicker options={options} activeId={squadId} />
+        <Notice>{error.message}</Notice>
         <p><Link href="/lineups">← К матчам</Link></p>
       </Panel>;
     }
   }
   if (!seasonId) return null;
-
-  const [matches, ownedCards] = await Promise.all([
-    listLineupMatches(seasonId),
-    listCollection(profileId, seasonId),
-  ]);
-  const squadMatches = await listSquad52Matches(seasonId,matches.map(match => match.matchId));
-
-  const matchesWithSlots: MatchLineupView[] = await Promise.all(
-    matches.filter(match => !squadMatches.has(match.matchId)).map(async (match) => {
-      const slots = await getMyLineup(match.matchId, profileId, seasonId);
-      return { ...match, slots };
-    }),
-  );
-
-  const eligibleMatches = matchesWithSlots.filter((match) =>
-    ownedCards.some((card) =>
-      canLineupCardPlayMatch(card, {
-        homeName: match.homeName,
-        awayName: match.awayName,
-        leagueCode: match.leagueCode ?? null,
-      }),
-    ),
-  );
+  const legacyIds = new Set(options.filter(match => !match.squad).map(match => match.matchId));
+  const eligibleMatches: MatchLineupView[] = await Promise.all(matches.filter(match => legacyIds.has(match.matchId))
+    .map(async match => ({ ...match, slots: await getMyLineup(match.matchId, profileId, seasonId) })));
 
   // B5 scouting hint (advisory only, no auto-pick). Real collection + real upcoming matches + cached form history.
   let scoutingHints: Array<{ slot: 'GK' | 'OF1' | 'OF2'; name: string; reason: string; confidence: 'low' | 'medium' | 'high'; nextMatchLabel?: string | null }> = [];
@@ -152,20 +155,16 @@ export default async function LineupsPage({ searchParams }: { searchParams: Prom
         </div>
       )}
 
-      {matches.filter(match => squadMatches.has(match.matchId)).map(match =>
-        <p key={match.matchId}>
-          <Link className="btn btn--primary" href={`/lineups?squad=${match.matchId}`}>
-            {formatMskLong(new Date(match.kickoffUtc))} · {match.homeName} — {match.awayName} · Состав 5+2
-          </Link>
-        </p>,
-      )}
-      {eligibleMatches.length === 0 && squadMatches.size === 0 ? (
+      {eligibleMatches.length === 0 ? (
         <Notice tone="info">
           Нет матчей, где у вас есть хотя бы одна подходящая карточка игрока-командника. Добавьте карточки в коллекцию, чтобы выставлять состав.
         </Notice>
-      ) : eligibleMatches.length > 0 ? (
-        <LineupsClient matches={eligibleMatches} ownedCards={ownedCards} />
-      ) : null}
+      ) : (
+        <>
+          <LineupMatchPicker options={options} activeId={active?.matchId} />
+          <LineupsClient matches={eligibleMatches} ownedCards={ownedCards} selectedMatchId={active?.matchId} />
+        </>
+      )}
     </Panel>
   );
 }

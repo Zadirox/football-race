@@ -1,5 +1,7 @@
 ## Составы 5+2
 
+Поле и автоподбор: `tests/squad52-auto-fill.test.ts` (3/3), Chrome с локальными GoTrue и PostgreSQL проверил переходы между старым форматом и зачётным 5+2, прямой вход в протокол, F5 и отсутствие автосохранения. Разметка проверена на 1440, 390 и 320 px. Скриншоты находятся рядом с рабочей копией в `.tmp/squad52-winter-evidence`.
+
 [Отчёт, доказательства и план выпуска](squad-expansion/REPORT.md). [Покрытие исторической выборки](squad-expansion/HISTORICAL_COVERAGE.json).
 
 # EVIDENCE_INDEX — Stage 02 Owner Acceptance Fixes

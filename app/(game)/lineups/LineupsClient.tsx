@@ -6,6 +6,7 @@ import { useLiveImpact } from '@/lib/bonus2/use-live-impact';
 import { liveImpactLabel } from '@/lib/bonus2/live-view';
 import { CardTile } from '@/components/cards/CardTile';
 import league from './league-lineup.module.css';
+import { kickoffLabel } from './lineup-time';
 import { Notice } from '@/components/ui/Panel';
 import { teamDisplay } from '@/lib/data/team-names';
 import { LINEUP_POINTS } from '@/lib/game/cards';
@@ -17,6 +18,7 @@ import type { LineupSlotKind, MatchLineupView, OwnedCardView } from '@/lib/types
 type Props = {
   matches: MatchLineupView[];
   ownedCards: OwnedCardView[];
+  selectedMatchId?: string;
   reviewSave?: (matchId:string, slot:LineupSlotKind, cardId:string|null)=>Promise<{ok:boolean;message:string}>;
 };
 
@@ -27,16 +29,6 @@ const SLOT_META: Record<LineupSlotKind, { title: string }> = {
   OF1: { title: 'Полевой 1' },
   OF2: { title: 'Полевой 2' },
 };
-
-function kickoffLabel(iso: string): string {
-  return new Date(iso).toLocaleString('ru-RU', {
-    day: '2-digit',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'Europe/Moscow',
-  });
-}
 
 function cardShort(card: OwnedCardView): string {
   const team = lineupCardTeamLabel(card);
@@ -63,11 +55,11 @@ type SlotRuntime = {
   error: string | null;
 };
 
-export function LineupsClient({ matches, ownedCards, reviewSave }: Props) {
+export function LineupsClient({ matches, ownedCards, selectedMatchId, reviewSave }: Props) {
   const [activeMatch,setActiveMatch]=useState(matches[0]?.matchId);
   const [editing,setEditing]=useState<{matchId:string;slot:LineupSlotKind}|null>(null);
   const picker=useRef<HTMLDialogElement>(null),returnTo=useRef<HTMLButtonElement|null>(null);
-  const shown=matches.find(x=>x.matchId===activeMatch)??matches[0];
+  const shown=matches.find(x=>x.matchId===(selectedMatchId??activeMatch))??matches[0];
   const live=useLiveImpact(!reviewSave&&Boolean(shown),shown?.matchId);
   const [clock,setClock]=useState(0);
   useEffect(()=>{
@@ -261,14 +253,14 @@ export function LineupsClient({ matches, ownedCards, reviewSave }: Props) {
   }
   return <div className={league.clubhouse}>
     {feedback&&!feedback.ok&&<Notice tone="danger">{feedback.message}</Notice>}
-    <div className={league.ticker}>
+    {!selectedMatchId&&<div className={league.ticker}>
       {matches.length>1&&<label>Матч<select value={shown.matchId} onChange={e=>setActiveMatch(e.target.value)}>
        {matches.map(m=><option key={m.matchId} value={m.matchId}>{kickoffLabel(m.kickoffUtc)} · {teamDisplay(m.homeName).name} — {teamDisplay(m.awayName).name}</option>)}
       </select></label>}
       <details className={league.terms}><summary>Как начисляется бонус</summary>
        <p>Один вратарь и до двух полевых. Бонус за игрока: 10, 20, 30 или 40 очков в зависимости от редкости и выполнения условия бонуса. Изменения сохраняются автоматически.</p>
       </details>
-    </div>
+    </div>}
     <section className={league.arena} aria-label="Состав на выбранный матч">
       <header className={league.match}>
        <span className={league.team}>{home.name}{isClub?<TeamBadge name={home.name} logo={shown.homeLogo??null}/>:<span aria-hidden="true">{teamFlag(home.name,null)}</span>}</span>
@@ -276,7 +268,7 @@ export function LineupsClient({ matches, ownedCards, reviewSave }: Props) {
         <time dateTime={shown.kickoffUtc}>{kickoffLabel(shown.kickoffUtc)} МСК</time></span>
        <span className={league.team}>{isClub?<TeamBadge name={away.name} logo={shown.awayLogo??null}/>:<span aria-hidden="true">{teamFlag(away.name,null)}</span>}{away.name}</span>
       </header>
-      <div className={league.pitch} aria-label="Слоты состава">
+      <div className={`${league.pitch} ${league.stadium}`} aria-label="Слоты состава">
        {SLOTS.map((slot)=>{
         const slotState=shown.slots.find(x=>x.slot===slot);
         const rt=runtime[makeLineupSlotKey(shown.matchId,slot)];

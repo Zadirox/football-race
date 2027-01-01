@@ -1,3 +1,11 @@
+## Выпуск 5+2 и составы на завтра
+
+ТЗ в чате. Ветка integration/squad-expansion-52, база кандидата d5c82ad, frontend-finish fc385a7. Владелец разрешил миграцию, push и deploy. Начисления и перевод реальных матчей в shadow не согласованы.
+
+1. В работе: проверить расписание на завтра и открыть подачу в штатных «Составах».
+2. Не начато: проверка одного завтрашнего состава на локальной БД, typecheck и сборка Render.
+3. Не начато: additive-миграция, push, фактический Live SHA и read-only проверка.
+
 ## Текущая итерация • SQUAD EXPANSION 5+2
 
 ТЗ в чате, пакет FOOTBALLRACE_SQUAD_52_RC01.zip, его README, аудит и матрица docs/QA_MANUAL.md лежат в соседней .tmp/squad52-rc01. Копия .tmp/squad52, ветка integration/squad-expansion-52, база fc385a7 совпадает с frontend-finish. Production только read-only для replay. Выплаты и новые флаги там запрещены.

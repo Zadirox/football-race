@@ -263,7 +263,7 @@ export function LineupsClient({ matches, ownedCards, reviewSave }: Props) {
     {feedback&&!feedback.ok&&<Notice tone="danger">{feedback.message}</Notice>}
     <div className={league.ticker}>
       {matches.length>1&&<label>Матч<select value={shown.matchId} onChange={e=>setActiveMatch(e.target.value)}>
-       {matches.map(m=><option key={m.matchId} value={m.matchId}>{teamDisplay(m.homeName).name} · {teamDisplay(m.awayName).name}</option>)}
+       {matches.map(m=><option key={m.matchId} value={m.matchId}>{kickoffLabel(m.kickoffUtc)} · {teamDisplay(m.homeName).name} — {teamDisplay(m.awayName).name}</option>)}
       </select></label>}
       <details className={league.terms}><summary>Как начисляется бонус</summary>
        <p>Один вратарь и до двух полевых. Бонус за игрока: 10, 20, 30 или 40 очков в зависимости от редкости и выполнения условия бонуса. Изменения сохраняются автоматически.</p>

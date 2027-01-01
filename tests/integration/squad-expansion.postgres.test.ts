@@ -2,10 +2,11 @@ import { randomUUID } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import postgres, { type Sql } from 'postgres';
 import { expect, test, vi } from 'vitest';
-import { getMyLineup, upsertLineupSlot } from '@/lib/repo/lineups';
+import { getMyLineup, listLineupMatches, upsertLineupSlot } from '@/lib/repo/lineups';
 import { listSquad52Matches, readSquad52, saveSquad52, SQUAD_52_RULE } from '@/lib/repo/squad-expansion';
 import { blankDraft, type SquadDraft, type Role } from '@/lib/squad-expansion/engine';
 import { keepSquad52Absences } from '@/lib/squad-expansion/official-absences';
+import { gameDayWindow, mskParts, shiftGameDate } from '@/lib/time';
 
 const url = process.env.SQUAD_52_TEST_DB;
 const clubSet = '00000000-0000-0000-0000-00000000c002';
@@ -172,6 +173,30 @@ test.skipIf(!url)('PostgreSQL: a request waiting on the match lock cannot save p
     expect(saved).toMatchObject({ok:false,revision:1,status:'locked'});
     expect((await readSquad52(scope,sql)).snapshot.draft).toEqual(partial);
   } finally { vi.unstubAllEnvs(); await sql.end(); }
+});
+
+test.skipIf(!url)('PostgreSQL: tomorrow’s published fixture accepts a lineup before its matchday opens', async () => {
+  const address = new URL(url!);
+  expect(address.hostname).toBe('127.0.0.1');
+  expect(address.pathname).toMatch(/^\/footballrace_regression_squad52/);
+  const sql = postgres(address.href,{max:3});
+  try {
+    const {scope,draft,legacy,matchday} = await fixture(sql);
+    const {year,month,day} = mskParts(new Date());
+    const tomorrow = shiftGameDate(new Date(Date.UTC(year,month-1,day)).toISOString().slice(0,10),1);
+    const {opensAt,closesAt} = gameDayWindow(tomorrow);
+    const kickoff = new Date(opensAt.getTime()+4*3600_000);
+    const nextDay = randomUUID();
+    await sql`insert into public.matchdays(id,season_id,game_date,opens_at,closes_at)
+      values(${nextDay},${scope.seasonId},${tomorrow},${opensAt},${closesAt})`;
+    await sql`update public.matchday_matches set matchday_id=${nextDay}
+      where match_id=${legacy} and matchday_id=${matchday}`;
+    await sql`update public.matches set kickoff_utc=${kickoff} where id=${legacy}`;
+    const listed = await listLineupMatches(scope.seasonId,undefined,sql);
+    expect(listed.find(match=>match.matchId===legacy)).toMatchObject({locked:false,matchdayId:nextDay});
+    const saved = await upsertLineupSlot({ ...scope,matchId:legacy,slot:'GK',cardInstanceId:draft.main.GK! },sql);
+    expect(saved.find(slot=>slot.slot==='GK')?.card?.instanceId).toBe(draft.main.GK);
+  } finally { await sql.end(); }
 });
 
 test.skipIf(!url)('PostgreSQL: a substitute requires two matching confirmed protocols', async () => {

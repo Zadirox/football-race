@@ -3,7 +3,7 @@ import { AppError } from '@/lib/errors';
 import { canSlotCard, type LineupSlotKind } from '@/lib/game/cards';
 import { getLineupCardMatchSide, isClubContestMatch } from '@/lib/game/lineup-eligibility';
 import { teamDisplay } from '@/lib/data/team-names';
-import { gameDateOf } from '@/lib/time';
+import { gameDateOf, mskParts, shiftGameDate } from '@/lib/time';
 import type { LineupSlotView, MatchLineupView, MatchView, OwnedCardView } from '@/lib/types';
 
 import { collectionForms } from './bonus2-form';
@@ -268,7 +268,11 @@ export async function listLineupMatches(
   opts?: { date?: string; scouting?: boolean },
   sql: DbClient = db(),
 ): Promise<MatchLineupView[]> {
-  const targetDate = opts?.date ?? gameDateOf(new Date());
+  const now = new Date();
+  const targetDate = opts?.date ?? gameDateOf(now);
+  const { year, month, day } = mskParts(now);
+  const calendarDate = new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10);
+  const tomorrow = shiftGameDate(calendarDate, 1);
   let rows = await sql<MatchRow[]>`
     select distinct
            m.id,
@@ -289,7 +293,13 @@ export async function listLineupMatches(
       join matchdays md on md.id = mm.matchday_id
       join matches m on m.id = mm.match_id
      where md.season_id = ${seasonId}
-       and ${opts?.scouting ? sql`m.kickoff_utc>now() and m.status='NS'` : sql`md.game_date = ${targetDate}::date`}
+       and ${opts?.scouting ? sql`m.kickoff_utc>now() and m.status='NS'`
+         : opts?.date ? sql`md.game_date = ${targetDate}::date`
+         : sql`(md.game_date = ${targetDate}::date or (
+             md.game_date > ${targetDate}::date and md.game_date <= ${tomorrow}::date
+             and m.status='NS' and m.kickoff_utc > now()
+             and (m.kickoff_utc at time zone 'Europe/Moscow')::date <= ${tomorrow}::date
+           ))`}
        and mm.in_scope
      order by m.kickoff_utc asc, m.id asc
   `;

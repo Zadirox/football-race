@@ -14,6 +14,7 @@ import type { MatchLineupView } from '@/lib/types';
 import { LineupsClient } from './LineupsClient';
 import { Squad52Panel } from './Squad52Panel';
 import { z } from 'zod';
+import { formatMskLong } from '@/lib/time';
 
 async function getActiveSeasonId(): Promise<string | null> {
   const rows = await db()<{ id: string }[]>`
@@ -154,7 +155,7 @@ export default async function LineupsPage({ searchParams }: { searchParams: Prom
       {matches.filter(match => squadMatches.has(match.matchId)).map(match =>
         <p key={match.matchId}>
           <Link className="btn btn--primary" href={`/lineups?squad=${match.matchId}`}>
-            {match.homeName} — {match.awayName} · Состав 5+2
+            {formatMskLong(new Date(match.kickoffUtc))} · {match.homeName} — {match.awayName} · Состав 5+2
           </Link>
         </p>,
       )}

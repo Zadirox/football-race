@@ -45,6 +45,15 @@ export type RawLineupPlayer = {
   statistics?: Record<string, unknown> | null;
 };
 
+export function didNotEnter(player: RawLineupPlayer): boolean {
+  if ((player.subInTime != null && player.subInTime !== '') ||
+      (player.subOutTime != null && player.subOutTime !== '')) return false;
+  const stats = player.statistics;
+  if (stats && (stats.minutesPlayed !== 0 || stats.rating != null ||
+      ['goals','assists','shotsOnTarget','saves','tacklesWon'].some(key => stats[key] != null && stats[key] !== 0))) return false;
+  return player.kind === 1 || ((player.kind === 2 || player.kind === 3) && Boolean(player.missingReason?.trim()));
+}
+
 export type NormalizeContext = {
   provider?: string;
   providerMatchId?: string | null;

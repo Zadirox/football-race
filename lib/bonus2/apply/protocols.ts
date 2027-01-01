@@ -5,6 +5,7 @@ import type { Db } from '../../db';
 import { computeNextRecheck } from '../performance/retry_schedule';
 import { digest, intervals, versionStats } from './stability';
 import type { NormalizedPlayerMatchStats } from '../performance/types';
+import { keepSquad52Absences } from '@/lib/squad-expansion/official-absences';
 
 type Job={id:string;flash:string;home:string;away:string;stage:number};
 export async function dueProtocols(sql:Db, leagueIds:Record<string,number>) {
@@ -71,6 +72,7 @@ export async function processProtocol(sql:Db, job:Job, fetchData:()=>Promise<unk
       if(!valid) throw new Error('changed_match');
       let created=0;
       for(const row of stats) if((await versionStats(tx,{matchId:job.id},row)).created) created++;
+      if (!incomplete) await keepSquad52Absences(tx,job,payload,hash);
       await tx`update bonus2_protocol_queue q set lease=null,updated_at=now(),
         protocol=${tx.json(stats as any)},reason=${missing?'incomplete':conflict?'changed':null},
         stage=stage+${incomplete?0:1}::int,attempt=${incomplete?lock.attempt+1:0},

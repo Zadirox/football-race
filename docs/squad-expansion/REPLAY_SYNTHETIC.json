@@ -1,0 +1,512 @@
+{
+  "selectionMethod": "Синтетический тест формата, не исторический replay",
+  "policy": {
+    "version": "squad-52-shadow-v1",
+    "cap": 300,
+    "extraBps": 1000,
+    "maxIndividual": 100
+  },
+  "total": 3,
+  "comparable": 2,
+  "excluded": [
+    {
+      "key": "[\"demo-profile\",\"demo-2\"]",
+      "reason": "official data pending"
+    }
+  ],
+  "overall": {
+    "rows": 2,
+    "legacyMean": 150,
+    "legacyPercentiles": {
+      "p10": 150,
+      "p50": 150,
+      "p90": 150,
+      "p99": 150
+    },
+    "meanFilled": 5,
+    "meanBench": 0.5,
+    "fullFive": 1,
+    "fullSeven": 0,
+    "variants": [
+      {
+        "extraBps": 0,
+        "mean": 145,
+        "deltaPercent": -3.3333333333333326,
+        "p10": 140,
+        "p50": 150,
+        "p90": 150,
+        "p99": 150,
+        "total": 290,
+        "noReserveMean": 125,
+        "reserveEffect": 20,
+        "lowerThanLegacy": 1
+      },
+      {
+        "extraBps": 500,
+        "mean": 150,
+        "deltaPercent": 0,
+        "p10": 145,
+        "p50": 155,
+        "p90": 155,
+        "p99": 155,
+        "total": 300,
+        "noReserveMean": 130,
+        "reserveEffect": 20,
+        "lowerThanLegacy": 1
+      },
+      {
+        "extraBps": 1000,
+        "mean": 155,
+        "deltaPercent": 3.3333333333333437,
+        "p10": 150,
+        "p50": 160,
+        "p90": 160,
+        "p99": 160,
+        "total": 310,
+        "noReserveMean": 135,
+        "reserveEffect": 20,
+        "lowerThanLegacy": 0
+      },
+      {
+        "extraBps": 1500,
+        "mean": 160,
+        "deltaPercent": 6.666666666666665,
+        "p10": 155,
+        "p50": 165,
+        "p90": 165,
+        "p99": 165,
+        "total": 320,
+        "noReserveMean": 140,
+        "reserveEffect": 20,
+        "lowerThanLegacy": 0
+      },
+      {
+        "extraBps": 2500,
+        "mean": 170,
+        "deltaPercent": 13.33333333333333,
+        "p10": 165,
+        "p50": 175,
+        "p90": 175,
+        "p99": 175,
+        "total": 340,
+        "noReserveMean": 150,
+        "reserveEffect": 20,
+        "lowerThanLegacy": 0
+      }
+    ]
+  },
+  "byProfile": [
+    {
+      "profileKey": "demo-profile",
+      "rows": 2,
+      "legacyMean": 150,
+      "legacyPercentiles": {
+        "p10": 150,
+        "p50": 150,
+        "p90": 150,
+        "p99": 150
+      },
+      "meanFilled": 5,
+      "meanBench": 0.5,
+      "fullFive": 1,
+      "fullSeven": 0,
+      "variants": [
+        {
+          "extraBps": 0,
+          "mean": 145,
+          "deltaPercent": -3.3333333333333326,
+          "p10": 140,
+          "p50": 150,
+          "p90": 150,
+          "p99": 150,
+          "total": 290,
+          "noReserveMean": 125,
+          "reserveEffect": 20,
+          "lowerThanLegacy": 1
+        },
+        {
+          "extraBps": 500,
+          "mean": 150,
+          "deltaPercent": 0,
+          "p10": 145,
+          "p50": 155,
+          "p90": 155,
+          "p99": 155,
+          "total": 300,
+          "noReserveMean": 130,
+          "reserveEffect": 20,
+          "lowerThanLegacy": 1
+        },
+        {
+          "extraBps": 1000,
+          "mean": 155,
+          "deltaPercent": 3.3333333333333437,
+          "p10": 150,
+          "p50": 160,
+          "p90": 160,
+          "p99": 160,
+          "total": 310,
+          "noReserveMean": 135,
+          "reserveEffect": 20,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 1500,
+          "mean": 160,
+          "deltaPercent": 6.666666666666665,
+          "p10": 155,
+          "p50": 165,
+          "p90": 165,
+          "p99": 165,
+          "total": 320,
+          "noReserveMean": 140,
+          "reserveEffect": 20,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 2500,
+          "mean": 170,
+          "deltaPercent": 13.33333333333333,
+          "p10": 165,
+          "p50": 175,
+          "p90": 175,
+          "p99": 175,
+          "total": 340,
+          "noReserveMean": 150,
+          "reserveEffect": 20,
+          "lowerThanLegacy": 0
+        }
+      ]
+    }
+  ],
+  "byCollectionSize": [
+    {
+      "label": "0–25",
+      "rows": 0,
+      "legacyMean": null,
+      "legacyPercentiles": {
+        "p10": null,
+        "p50": null,
+        "p90": null,
+        "p99": null
+      },
+      "meanFilled": null,
+      "meanBench": null,
+      "fullFive": null,
+      "fullSeven": null,
+      "variants": [
+        {
+          "extraBps": 0,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 500,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 1000,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 1500,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 2500,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        }
+      ]
+    },
+    {
+      "label": "26–50",
+      "rows": 2,
+      "legacyMean": 150,
+      "legacyPercentiles": {
+        "p10": 150,
+        "p50": 150,
+        "p90": 150,
+        "p99": 150
+      },
+      "meanFilled": 5,
+      "meanBench": 0.5,
+      "fullFive": 1,
+      "fullSeven": 0,
+      "variants": [
+        {
+          "extraBps": 0,
+          "mean": 145,
+          "deltaPercent": -3.3333333333333326,
+          "p10": 140,
+          "p50": 150,
+          "p90": 150,
+          "p99": 150,
+          "total": 290,
+          "noReserveMean": 125,
+          "reserveEffect": 20,
+          "lowerThanLegacy": 1
+        },
+        {
+          "extraBps": 500,
+          "mean": 150,
+          "deltaPercent": 0,
+          "p10": 145,
+          "p50": 155,
+          "p90": 155,
+          "p99": 155,
+          "total": 300,
+          "noReserveMean": 130,
+          "reserveEffect": 20,
+          "lowerThanLegacy": 1
+        },
+        {
+          "extraBps": 1000,
+          "mean": 155,
+          "deltaPercent": 3.3333333333333437,
+          "p10": 150,
+          "p50": 160,
+          "p90": 160,
+          "p99": 160,
+          "total": 310,
+          "noReserveMean": 135,
+          "reserveEffect": 20,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 1500,
+          "mean": 160,
+          "deltaPercent": 6.666666666666665,
+          "p10": 155,
+          "p50": 165,
+          "p90": 165,
+          "p99": 165,
+          "total": 320,
+          "noReserveMean": 140,
+          "reserveEffect": 20,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 2500,
+          "mean": 170,
+          "deltaPercent": 13.33333333333333,
+          "p10": 165,
+          "p50": 175,
+          "p90": 175,
+          "p99": 175,
+          "total": 340,
+          "noReserveMean": 150,
+          "reserveEffect": 20,
+          "lowerThanLegacy": 0
+        }
+      ]
+    },
+    {
+      "label": "51–100",
+      "rows": 0,
+      "legacyMean": null,
+      "legacyPercentiles": {
+        "p10": null,
+        "p50": null,
+        "p90": null,
+        "p99": null
+      },
+      "meanFilled": null,
+      "meanBench": null,
+      "fullFive": null,
+      "fullSeven": null,
+      "variants": [
+        {
+          "extraBps": 0,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 500,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 1000,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 1500,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 2500,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        }
+      ]
+    },
+    {
+      "label": "101+",
+      "rows": 0,
+      "legacyMean": null,
+      "legacyPercentiles": {
+        "p10": null,
+        "p50": null,
+        "p90": null,
+        "p99": null
+      },
+      "meanFilled": null,
+      "meanBench": null,
+      "fullFive": null,
+      "fullSeven": null,
+      "variants": [
+        {
+          "extraBps": 0,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 500,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 1000,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 1500,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        },
+        {
+          "extraBps": 2500,
+          "mean": null,
+          "deltaPercent": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "total": null,
+          "noReserveMean": null,
+          "reserveEffect": null,
+          "lowerThanLegacy": 0
+        }
+      ]
+    }
+  ]
+}

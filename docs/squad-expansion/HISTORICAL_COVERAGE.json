@@ -1,0 +1,182 @@
+{
+  "extractedAt": "2027-01-01T18:09:48.201Z",
+  "counts": {
+    "submitted_profile_matches": 515,
+    "matches": 139,
+    "profiles": 9,
+    "legacy_complete": 340,
+    "bonus2_complete": 51
+  },
+  "sources": {
+    "current_inventory_rows": 766,
+    "current_stat_rows": 5424,
+    "second_observations": 176,
+    "candidate_history_tables": [
+      "bonus2_week_publication_history",
+      "catchup_daily_snapshots",
+      "player_club_memberships",
+      "player_match_stat_snapshots",
+      "player_national_team_memberships",
+      "season_snapshot_cache"
+    ],
+    "inventory_columns": [
+      "id",
+      "card_id",
+      "owner_id",
+      "season_id",
+      "obtained_from",
+      "is_locked",
+      "created_at"
+    ],
+    "template_columns": [
+      "id",
+      "set_id",
+      "external_player_id",
+      "player_name",
+      "position",
+      "nationality",
+      "club_name",
+      "club_logo",
+      "photo_url",
+      "overall",
+      "rarity",
+      "pace",
+      "shooting",
+      "passing",
+      "dribbling",
+      "defending",
+      "physical",
+      "trigger_action",
+      "points_on_trigger",
+      "bonus_die_tier",
+      "national_team_id",
+      "player_id",
+      "role_group",
+      "rating",
+      "club_id",
+      "player_slug",
+      "main_pos"
+    ]
+  },
+  "history": {
+    "club_membership_columns": [
+      "id",
+      "player_id",
+      "club_id",
+      "position",
+      "role_group",
+      "note",
+      "created_at"
+    ],
+    "season_cache_columns": [
+      "cache_key",
+      "payload",
+      "updated_at"
+    ],
+    "complete_match_protocols": 13
+  },
+  "baseline": [
+    {
+      "profile": "Все",
+      "matches": 51,
+      "mean": 59.71,
+      "p10": 30,
+      "p50": 50,
+      "p90": 100,
+      "p99": 140,
+      "total": 3045
+    },
+    {
+      "profile": "Профиль 1",
+      "matches": 3,
+      "mean": 56.67,
+      "p10": 30,
+      "p50": 50,
+      "p90": 90,
+      "p99": 90,
+      "total": 170
+    },
+    {
+      "profile": "Профиль 2",
+      "matches": 7,
+      "mean": 60.71,
+      "p10": 20,
+      "p50": 60,
+      "p90": 130,
+      "p99": 130,
+      "total": 425
+    },
+    {
+      "profile": "Профиль 3",
+      "matches": 5,
+      "mean": 65,
+      "p10": 50,
+      "p50": 60,
+      "p90": 100,
+      "p99": 100,
+      "total": 325
+    },
+    {
+      "profile": "Профиль 4",
+      "matches": 2,
+      "mean": 47.5,
+      "p10": 45,
+      "p50": 45,
+      "p90": 50,
+      "p99": 50,
+      "total": 95
+    },
+    {
+      "profile": "Профиль 5",
+      "matches": 7,
+      "mean": 49.29,
+      "p10": 20,
+      "p50": 45,
+      "p90": 80,
+      "p99": 80,
+      "total": 345
+    },
+    {
+      "profile": "Профиль 6",
+      "matches": 12,
+      "mean": 59.17,
+      "p10": 30,
+      "p50": 45,
+      "p90": 90,
+      "p99": 125,
+      "total": 710
+    },
+    {
+      "profile": "Профиль 7",
+      "matches": 9,
+      "mean": 76.67,
+      "p10": 20,
+      "p50": 80,
+      "p90": 140,
+      "p99": 140,
+      "total": 690
+    },
+    {
+      "profile": "Профиль 8",
+      "matches": 1,
+      "mean": 45,
+      "p10": 45,
+      "p50": 45,
+      "p90": 45,
+      "p99": 45,
+      "total": 45
+    },
+    {
+      "profile": "Профиль 9",
+      "matches": 5,
+      "mean": 48,
+      "p10": 30,
+      "p50": 30,
+      "p90": 100,
+      "p99": 100,
+      "total": 240
+    }
+  ],
+  "comparable": 0,
+  "exclusion": "Не найден полный проверяемый снимок владения, каталога и выбора на дедлайн"
+}

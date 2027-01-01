@@ -29,6 +29,7 @@ type Props = {
   matches: MatchView[];
   gameDate?: string;
   lineupsByMatch?: Record<string, LineupSlotView[]>;
+  squadMatchIds?: string[];
   isAuthenticated?: boolean;
   /** Только явный no-DB режим, переданный серверной страницей. */
   demo?: boolean;
@@ -157,6 +158,16 @@ function isRequested(slot: LineupSlotView, key: string | null) {
   return key !== null && (key === playerKey(slot) || key === slot.card?.id || key === slot.slot);
 }
 
+function SquadContribution({ matchId, finished }: { matchId: string; finished: boolean }) {
+  return <section className="mc-contribution">
+    <div><span className="mc-kicker">Ваш состав</span><h2>Состав 5+2</h2></div>
+    <p>Начисления для этого формата выключены.</p>
+    <Link className="btn btn--primary" href={`/lineups?squad=${matchId}${finished ? '&view=protocol' : ''}`}>
+      {finished ? 'Протокол выступлений' : 'Открыть состав'}
+    </Link>
+  </section>;
+}
+
 function Contribution({ slots, meta, isAuthenticated, select,live }: {
   slots: LineupSlotView[]; meta?: DemoMatchMeta; isAuthenticated: boolean; select: (id: string) => void;live:LiveImpactView[];
 }) {
@@ -262,7 +273,7 @@ function keyboardTab(event: KeyboardEvent<HTMLElement>) {
 const NO_META: Record<string, DemoMatchMeta> = {};
 const NO_LINEUPS: Record<string, LineupSlotView[]> = {};
 
-export function MatchesClient({ matches: suppliedMatches, gameDate, lineupsByMatch: suppliedLineups = NO_LINEUPS, isAuthenticated = false, demo = false }: Props) {
+export function MatchesClient({ matches: suppliedMatches, gameDate, lineupsByMatch: suppliedLineups = NO_LINEUPS, squadMatchIds = [], isAuthenticated = false, demo = false }: Props) {
   const router = useRouter();
   const search = useSearchParams();
   const archive = search.get('tab') === 'archive';
@@ -363,10 +374,12 @@ export function MatchesClient({ matches: suppliedMatches, gameDate, lineupsByMat
               <div className="mc-pane" data-match-pane={pane}>
                 {pane === 'overview' && <div className="mc-split">
                   <section className="mc-comparison"><div className="mc-pane-title"><div><span className="mc-kicker">Матч в цифрах</span><h2>Преимущество</h2></div><small>{demo ? 'Демо-статистика' : 'Статистика команд'}</small></div><StatGrid match={selected} meta={selectedMeta} /></section>
-                  <Contribution slots={selectedLineup} meta={selectedMeta} isAuthenticated={isAuthenticated} select={showPlayer} live={live} />
+                  {squadMatchIds.includes(selected.id) ? <SquadContribution matchId={selected.id} finished={selected.status === 'FT'} /> :
+                    <Contribution slots={selectedLineup} meta={selectedMeta} isAuthenticated={isAuthenticated} select={showPlayer} live={live} />}
                 </div>}
                 {pane === 'team' && <section className="mc-comparison"><div className="mc-pane-title"><div><span className="mc-kicker">Командное сравнение</span><h2>Статистика команд</h2></div><small>{demo ? 'Демо-статистика' : selected.status === 'LIVE' || selected.status === 'HT' ? 'Предварительные данные' : 'Протокол матча'}</small></div><StatGrid match={selected} meta={selectedMeta} expanded /></section>}
-                {pane === 'player' && <PlayerPane slots={selectedLineup} meta={selectedMeta} player={selectedPlayer} setPlayer={setSelectedPlayer} isAuthenticated={isAuthenticated} live={live} status={selected.status} />}
+                {pane === 'player' && (squadMatchIds.includes(selected.id) ? <SquadContribution matchId={selected.id} finished={selected.status === 'FT'} /> :
+                  <PlayerPane slots={selectedLineup} meta={selectedMeta} player={selectedPlayer} setPlayer={setSelectedPlayer} isAuthenticated={isAuthenticated} live={live} status={selected.status} />)}
               </div>
             </> : <div className={styles.wideEmpty}><Empty title="Расписание ещё не опубликовано">Матчи появятся здесь, когда будут доступны.</Empty></div>}
           </>}

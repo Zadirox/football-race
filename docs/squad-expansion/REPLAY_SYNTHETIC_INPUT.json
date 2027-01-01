@@ -1,0 +1,303 @@
+{
+  "selectionMethod": "Синтетический тест формата, не исторический replay",
+  "selectionUsesPostMatchData": false,
+  "policy": {
+    "version": "squad-52-shadow-v1",
+    "cap": 300,
+    "extraBps": 1000,
+    "maxIndividual": 100
+  },
+  "records": [
+    {
+      "fixtureId": "demo-1",
+      "profileKey": "demo-profile",
+      "collectionCount": 50,
+      "deadline": "2027-01-02T18:00:00Z",
+      "selectionAt": "2027-01-02T17:00:00Z",
+      "legacyBasePoints": 150,
+      "snapshot": {
+        "draft": {
+          "main": {
+            "GK": "g",
+            "DEF": "d",
+            "MID": "m",
+            "FWD": "f",
+            "FLEX": "x"
+          },
+          "bench": [
+            {
+              "cardId": null,
+              "target": null
+            },
+            {
+              "cardId": null,
+              "target": null
+            }
+          ],
+          "primaryOutfield": [
+            "DEF",
+            "FWD"
+          ]
+        },
+        "cards": [
+          {
+            "instanceId": "g",
+            "canonicalId": "g",
+            "role": "GK",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "d",
+            "canonicalId": "d",
+            "role": "DEF",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "m",
+            "canonicalId": "m",
+            "role": "MID",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "f",
+            "canonicalId": "f",
+            "role": "FWD",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "x",
+            "canonicalId": "x",
+            "role": "FWD",
+            "owned": true,
+            "eligible": true
+          }
+        ],
+        "revision": 1,
+        "ruleVersion": "squad-52-shadow-v1"
+      },
+      "outcomes": {
+        "g": {
+          "status": "played",
+          "points": 50
+        },
+        "d": {
+          "status": "played",
+          "points": 50
+        },
+        "m": {
+          "status": "played",
+          "points": 50
+        },
+        "f": {
+          "status": "played",
+          "points": 50
+        },
+        "x": {
+          "status": "played",
+          "points": 50
+        }
+      }
+    },
+    {
+      "fixtureId": "demo-2",
+      "profileKey": "demo-profile",
+      "collectionCount": 50,
+      "deadline": "2027-01-02T18:00:00Z",
+      "selectionAt": "2027-01-02T17:00:00Z",
+      "legacyBasePoints": 150,
+      "snapshot": {
+        "draft": {
+          "main": {
+            "GK": "g",
+            "DEF": "d",
+            "MID": "m",
+            "FWD": "f",
+            "FLEX": "x"
+          },
+          "bench": [
+            {
+              "cardId": null,
+              "target": null
+            },
+            {
+              "cardId": null,
+              "target": null
+            }
+          ],
+          "primaryOutfield": [
+            "DEF",
+            "FWD"
+          ]
+        },
+        "cards": [
+          {
+            "instanceId": "g",
+            "canonicalId": "g",
+            "role": "GK",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "d",
+            "canonicalId": "d",
+            "role": "DEF",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "m",
+            "canonicalId": "m",
+            "role": "MID",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "f",
+            "canonicalId": "f",
+            "role": "FWD",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "x",
+            "canonicalId": "x",
+            "role": "FWD",
+            "owned": true,
+            "eligible": true
+          }
+        ],
+        "revision": 1,
+        "ruleVersion": "squad-52-shadow-v1"
+      },
+      "outcomes": {
+        "g": {
+          "status": "pending"
+        },
+        "d": {
+          "status": "played",
+          "points": 50
+        },
+        "m": {
+          "status": "played",
+          "points": 50
+        },
+        "f": {
+          "status": "played",
+          "points": 50
+        },
+        "x": {
+          "status": "played",
+          "points": 50
+        }
+      }
+    },
+    {
+      "fixtureId": "demo-dnp",
+      "profileKey": "demo-profile",
+      "collectionCount": 50,
+      "deadline": "2027-01-02T18:00:00Z",
+      "selectionAt": "2027-01-02T17:00:00Z",
+      "legacyBasePoints": 150,
+      "snapshot": {
+        "draft": {
+          "main": {
+            "GK": "g",
+            "DEF": "d",
+            "MID": "m",
+            "FWD": "f",
+            "FLEX": "x"
+          },
+          "bench": [
+            {
+              "cardId": "def-reserve",
+              "target": "DEF"
+            },
+            {
+              "cardId": null,
+              "target": null
+            }
+          ],
+          "primaryOutfield": [
+            "DEF",
+            "FWD"
+          ]
+        },
+        "cards": [
+          {
+            "instanceId": "g",
+            "canonicalId": "g",
+            "role": "GK",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "d",
+            "canonicalId": "d",
+            "role": "DEF",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "m",
+            "canonicalId": "m",
+            "role": "MID",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "f",
+            "canonicalId": "f",
+            "role": "FWD",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "x",
+            "canonicalId": "x",
+            "role": "FWD",
+            "owned": true,
+            "eligible": true
+          },
+          {
+            "instanceId": "def-reserve",
+            "canonicalId": "demo-def-reserve",
+            "role": "DEF",
+            "eligible": true,
+            "owned": true
+          }
+        ],
+        "revision": 1,
+        "ruleVersion": "squad-52-shadow-v1"
+      },
+      "outcomes": {
+        "g": {
+          "status": "played",
+          "points": 50
+        },
+        "d": {
+          "status": "not_played"
+        },
+        "m": {
+          "status": "played",
+          "points": 50
+        },
+        "f": {
+          "status": "played",
+          "points": 50
+        },
+        "x": {
+          "status": "played",
+          "points": 50
+        },
+        "def-reserve": {
+          "status": "played",
+          "points": 40
+        }
+      }
+    }
+  ]
+}

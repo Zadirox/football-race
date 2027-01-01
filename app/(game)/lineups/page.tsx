@@ -8,8 +8,12 @@ import { loadFootballIntelligenceFixture } from '@/lib/bonus2/football-intellige
 import { buildRealScoutingHints } from '@/lib/bonus2/football-intelligence/real-scouting';
 import { listCollection } from '@/lib/repo/cards';
 import { getMyLineup, listLineupMatches } from '@/lib/repo/lineups';
+import { findSavedSquadSeason, listSquad52Matches, readSquad52 } from '@/lib/repo/squad-expansion';
+import { isAppError } from '@/lib/errors';
 import type { MatchLineupView } from '@/lib/types';
 import { LineupsClient } from './LineupsClient';
+import { Squad52Panel } from './Squad52Panel';
+import { z } from 'zod';
 
 async function getActiveSeasonId(): Promise<string | null> {
   const rows = await db()<{ id: string }[]>`
@@ -29,7 +33,7 @@ function confidenceLabel(c: 'low' | 'medium' | 'high') {
   return c === 'high' ? 'высокая уверенность' : c === 'medium' ? 'средняя уверенность' : 'низкая уверенность';
 }
 
-export default async function LineupsPage() {
+export default async function LineupsPage({ searchParams }: { searchParams: Promise<{ squad?: string; view?: string }> }) {
   const { cardsEnabled } = serverEnv();
   if (!cardsEnabled) {
     return (
@@ -50,8 +54,11 @@ export default async function LineupsPage() {
   const viewer = await getViewer();
   const profileId = viewer?.profileId ?? null;
   const seasonId = await getActiveSeasonId();
+  const params = await searchParams;
+  const selected = z.string().uuid().safeParse(params.squad);
+  const savedSeason = profileId && selected.success ? await findSavedSquadSeason(selected.data,profileId) : null;
 
-  if (!profileId || !seasonId) {
+  if (!profileId || (!seasonId && !savedSeason)) {
     return (
       <Panel title="Составы" subtitle="Выставляйте карточки клубов на матчи." size="wide">
         <Notice tone="info">Войдите в аккаунт и выберите сезон, чтобы выставлять составы.</Notice>
@@ -62,13 +69,38 @@ export default async function LineupsPage() {
     );
   }
 
+  const requestedSeason = savedSeason ?? (seasonId && selected.success &&
+    (await listSquad52Matches(seasonId,[selected.data])).has(selected.data) ? seasonId : null);
+  if (selected.success && requestedSeason) {
+    try {
+      const [{ cards, ...squad }, ownedCards] = await Promise.all([
+        readSquad52({ profileId, seasonId:requestedSeason, matchId:selected.data }),
+        listCollection(profileId,requestedSeason),
+      ]);
+      const originals = new Map(ownedCards.map(card => [card.instanceId,card]));
+      return <Panel title="Составы" size="wide">
+        <p><Link className="btn" href="/lineups">← К матчам</Link></p>
+        <Squad52Panel {...squad} initialTab={params.view === 'protocol' ? 'protocol' : 'formation'} cards={cards.map(card => ({
+          ...card, display:{ ...card.display, christmasIcon:originals.get(card.instanceId)?.christmasIcon },
+        }))} />
+      </Panel>;
+    } catch (error) {
+      if (!isAppError(error)) throw error;
+      return <Panel title="Составы" size="wide"><Notice>{error.message}</Notice>
+        <p><Link href="/lineups">← К матчам</Link></p>
+      </Panel>;
+    }
+  }
+  if (!seasonId) return null;
+
   const [matches, ownedCards] = await Promise.all([
     listLineupMatches(seasonId),
     listCollection(profileId, seasonId),
   ]);
+  const squadMatches = await listSquad52Matches(seasonId,matches.map(match => match.matchId));
 
   const matchesWithSlots: MatchLineupView[] = await Promise.all(
-    matches.map(async (match) => {
+    matches.filter(match => !squadMatches.has(match.matchId)).map(async (match) => {
       const slots = await getMyLineup(match.matchId, profileId, seasonId);
       return { ...match, slots };
     }),
@@ -96,7 +128,7 @@ export default async function LineupsPage() {
   return (
     <Panel
       title="Составы"
-      subtitle="До 3 карточек на матч: 1 вратарь + 2 полевых. Состав можно менять до начала матча."
+      subtitle={squadMatches.size ? 'Состав можно менять до дедлайна матча.' : 'До 3 карточек на матч: 1 вратарь + 2 полевых. Состав можно менять до начала матча.'}
       size="wide"
     >
       {scoutingHints.length > 0 && (
@@ -119,13 +151,20 @@ export default async function LineupsPage() {
         </div>
       )}
 
-      {eligibleMatches.length === 0 ? (
+      {matches.filter(match => squadMatches.has(match.matchId)).map(match =>
+        <p key={match.matchId}>
+          <Link className="btn btn--primary" href={`/lineups?squad=${match.matchId}`}>
+            {match.homeName} — {match.awayName} · Состав 5+2
+          </Link>
+        </p>,
+      )}
+      {eligibleMatches.length === 0 && squadMatches.size === 0 ? (
         <Notice tone="info">
           Нет матчей, где у вас есть хотя бы одна подходящая карточка игрока-командника. Добавьте карточки в коллекцию, чтобы выставлять состав.
         </Notice>
-      ) : (
+      ) : eligibleMatches.length > 0 ? (
         <LineupsClient matches={eligibleMatches} ownedCards={ownedCards} />
-      )}
+      ) : null}
     </Panel>
   );
 }

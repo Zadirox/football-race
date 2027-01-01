@@ -1,4 +1,8 @@
-﻿# EVIDENCE_INDEX — Stage 02 Owner Acceptance Fixes
+## Составы 5+2
+
+[Отчёт, доказательства и план выпуска](squad-expansion/REPORT.md). [Покрытие исторической выборки](squad-expansion/HISTORICAL_COVERAGE.json).
+
+# EVIDENCE_INDEX — Stage 02 Owner Acceptance Fixes
 
 Date: 2026-12-15
 

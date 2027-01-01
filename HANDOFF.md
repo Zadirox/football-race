@@ -1,3 +1,7 @@
+## Составы 5+2
+
+[Текущая итерация](docs/WORKING_STATE.md#текущая-итерация--squad-expansion-52). Материалы и ТЗ указаны там.
+
 ## Dream Transfers 2027 RC2
 
 [Состояние и чек-лист](docs/WORKING_STATE.md#текущая-итерация--dream-transfers-2027-rc2). ТЗ в чате.

@@ -6,21 +6,14 @@ import { renderRelease } from './apply/release';
 import { statsFor } from './apply/automation';
 import { SstatsClient } from './client';
 import { previewImpact } from './impact-preview';
-import { normalizeLineupPlayer,type RawLineupPlayer } from './performance/normalize';
+import { didNotEnter, normalizeLineupPlayer } from './performance/normalize';
 import type { NormalizedPlayerMatchStats, PerformancePosition } from './performance/types';
 
 type Binding = [flash: string, home: string, away: string, homeSa: string, awaySa: string];
 export type LivePlayer = NormalizedPlayerMatchStats & { shots: number | null; onBench?:boolean };
 type Phase = 'live' | 'ft';
 
-export function didNotEnter(player:RawLineupPlayer):boolean {
-  if ((player.subInTime != null && player.subInTime!=='') ||
-      (player.subOutTime != null && player.subOutTime!=='')) return false;
-  const stats=player.statistics;
-  if (stats && (stats.minutesPlayed!==0 || stats.rating!=null ||
-      ['goals','assists','shotsOnTarget','saves','tacklesWon'].some(key=>stats[key]!=null && stats[key]!==0))) return false;
-  return player.kind===1 || ((player.kind===2 || player.kind===3) && Boolean(player.missingReason?.trim()));
-}
+export { didNotEnter } from './performance/normalize';
 
 export function impact(stats: LivePlayer, position: PerformancePosition) {
   const preview=previewImpact(stats,position,'common',null);

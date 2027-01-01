@@ -3,6 +3,7 @@ import { MatchesClient } from './MatchesClient';
 import { loadCurrentPredictionSnapshot } from '@/lib/repo/season';
 import { getViewer } from '@/lib/auth/session';
 import { getMyLineup } from '@/lib/repo/lineups';
+import { listSquad52Matches } from '@/lib/repo/squad-expansion';
 import { db } from '@/lib/db';
 import { hasDatabase } from '@/lib/env';
 import type { LineupSlotView } from '@/lib/types';
@@ -34,9 +35,11 @@ export default async function MatchesPage({searchParams}:{searchParams:Promise<{
     matches=archive?extra:[...extra,...matches];
   }
   let lineupsByMatch: Record<string, LineupSlotView[]> = {};
+  let squadMatches = new Set<string>();
   if (viewer?.profileId && seasonId && hasDatabase() && !archive && matches.length > 0) {
+    squadMatches = await listSquad52Matches(seasonId,matches.map(match => match.id));
     const entries = await Promise.all(
-      matches.map(async (m) => {
+      matches.filter(match => !squadMatches.has(match.id)).map(async (m) => {
         try {
           const slots = await getMyLineup(m.id, viewer.profileId!, seasonId);
           return [m.id, slots] as const;
@@ -53,6 +56,7 @@ export default async function MatchesPage({searchParams}:{searchParams:Promise<{
         matches={matches}
         gameDate={snapshot.matchday?.gameDate}
         lineupsByMatch={lineupsByMatch}
+        squadMatchIds={[...squadMatches]}
         isAuthenticated={Boolean(viewer?.profileId)}
         demo={snapshot.demo && !hasDatabase()}
     />

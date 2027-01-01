@@ -7,8 +7,11 @@ import { AppError } from '@/lib/errors';
 import { getLineupCardMatchSide } from '@/lib/game/lineup-eligibility';
 import { readDreamTransferIdentityGroups } from '@/lib/repo/dream-transfer-pack-guard';
 import { blankDraft, MAIN, validateDraft, type Card, type SquadDraft, type Role } from '@/lib/squad-expansion/engine';
-import { confirmedSquadProtocol, describeSquadProtocol, type FrozenCard } from '@/lib/squad-expansion/protocol';
+import { confirmedSquadProtocol, describeSquadProtocol, squadParticipation, type FrozenCard } from '@/lib/squad-expansion/protocol';
+import { paidSquadSeats, SQUAD_52_PAID_RULE } from '@/lib/squad-expansion/paid';
 import type { OwnedCardView } from '@/lib/types';
+import type { SquadProtocolEntry } from '@/components/squad-expansion/types';
+import type { MainSlot } from '@/lib/squad-expansion/engine';
 
 export const SQUAD_52_RULE = 'squad-52-shadow-v1';
 export const squadPreviewEnabled = () => process.env.SQUAD_52_PREVIEW_ENABLED === 'true';
@@ -19,7 +22,7 @@ type Query = Db | TransactionSql;
 type Fixture = {
   id: string; home_name: string; away_name: string; home_logo: string | null; away_logo: string | null;
   league_code: string | null; league_title: string | null; status: string;
-  kickoff_utc: Date; deadline_at: Date; rule_version: string;
+  kickoff_utc: Date; deadline_at: Date; rule_version: string; mode: 'shadow' | 'enabled';
 };
 type SquadOption = FrozenCard & { display: OwnedCardView };
 type Current = { id: string; revision: number; draft: SquadDraft; cards: SquadOption[] };
@@ -42,12 +45,16 @@ async function hasSquadSchema(sql: Db) {
 }
 
 export async function listSquad52Matches(seasonId: string, matchIds: string[], sql = db()) {
-  if (!matchIds.length || !await hasSquadSchema(sql)) return new Set<string>();
-  const rows = await sql<{ match_id: string }[]>`
-    select match_id from public.match_squad_mode_v2
+  return new Set((await listSquad52Modes(seasonId,matchIds,sql)).keys());
+}
+
+export async function listSquad52Modes(seasonId: string, matchIds: string[], sql = db()) {
+  if (!matchIds.length || !await hasSquadSchema(sql)) return new Map<string,Fixture['mode']>();
+  const rows = await sql<{ match_id: string; mode: Fixture['mode'] }[]>`
+    select match_id,mode from public.match_squad_mode_v2
     where season_id=${seasonId} and match_id=any(${matchIds}::uuid[])
   `;
-  return new Set(rows.map(({ match_id }) => match_id));
+  return new Map(rows.map(({ match_id,mode }) => [match_id,mode]));
 }
 
 export async function findSavedSquadSeason(matchId: string, profileId: string, sql = db()) {
@@ -58,12 +65,31 @@ export async function findSavedSquadSeason(matchId: string, profileId: string, s
   return roster?.season_id ?? null;
 }
 
+export async function listPaidSquadAwardEvents(profileId:string,seasonId:string,matchIds:string[],sql=db()) {
+  if(!matchIds.length) return [];
+  return sql<{id:string;multiplier:number;playerName:string;awardedAt:string}[]>`
+    select lcr.id, (case when e.awarded_points=e.proven_points then e.proven_multiplier
+      else e.provisional_multiplier end)::float as multiplier,
+      c.player_name as "playerName",lcr.awarded_at::text as "awardedAt"
+    from public.match_squad_award_sources_v2 a join public.lineup_slots l on l.id=a.seat_id
+    join public.lineup_card_results lcr on lcr.lineup_slot_id=l.id and lcr.awarded and lcr.awarded_at is not null
+    join public.card_instances ci on ci.id=l.card_instance_id join public.cards c on c.id=ci.card_id
+    join lateral (select e.* from public.player_performance_evaluations e
+      where e.lineup_slot_id=l.id and e.match_id=l.match_id and e.profile_id=l.profile_id
+      and e.engine_mode='enabled' and e.finalizable_now and e.finalized_at is not null and e.awarded_points>0
+      order by e.last_evaluated_at desc limit 1) e on true
+    where l.profile_id=${profileId} and l.season_id=${seasonId} and l.match_id=any(${matchIds}::uuid[])
+  `;
+}
+
 async function fixtureFor(sql: Query, scope: MatchScope, lock = false): Promise<Fixture> {
   const [fixture] = await sql<Fixture[]>`
     select m.id,m.home_name,m.away_name,m.home_logo,m.away_logo,m.league_code,m.league_title,
-      m.status,m.kickoff_utc,v.deadline_at,v.rule_version
+      m.status,m.kickoff_utc,v.deadline_at,v.rule_version,v.mode
     from public.matches m join public.match_squad_mode_v2 v on v.match_id=m.id
-    where m.id=${scope.matchId} and v.season_id=${scope.seasonId} and v.rule_version=${SQUAD_52_RULE}
+    where m.id=${scope.matchId} and v.season_id=${scope.seasonId}
+      and ((v.mode='shadow' and v.rule_version=${SQUAD_52_RULE})
+        or (v.mode='enabled' and v.rule_version=${SQUAD_52_PAID_RULE}))
       and exists (select 1 from public.profiles p where p.id=${scope.profileId} and p.role in ('player','admin'))
       and (exists (select 1 from public.season_players sp join public.seasons s on s.id=sp.season_id
         where sp.season_id=v.season_id and sp.profile_id=${scope.profileId} and sp.is_active and s.status='active')
@@ -87,7 +113,7 @@ async function canEdit(sql: Query, scope: MatchScope, fixture: Fixture) {
         where sp.season_id=${scope.seasonId} and sp.profile_id=${scope.profileId}
         and sp.is_active and s.status='active' and p.role in ('player','admin')) as editable
   `;
-  return squadPreviewEnabled() && row?.editable === true;
+  return (fixture.mode === 'enabled' || squadPreviewEnabled()) && row?.editable === true;
 }
 
 async function availableCards(sql: Query, scope: MatchScope, fixture: Fixture, ids?: string[]) {
@@ -170,17 +196,23 @@ export async function readSquad52(scope: MatchScope, sql = db()) {
     matchId: fixture.id, homeName: fixture.home_name, awayName: fixture.away_name,
     homeLogo: fixture.home_logo, awayLogo: fixture.away_logo, leagueTitle: fixture.league_title ?? undefined,
     kickoffUtc: fixture.kickoff_utc.toISOString(),deadlineUtc: fixture.deadline_at.toISOString(), status, locked: !editable,
+    paid: fixture.mode === 'enabled',
   };
-  const protocol = status === 'FT' && saved ? describeSquadProtocol(saved.draft,saved.cards,saved.revision,fixture.rule_version,
-    await confirmedSquadProtocol(sql,scope.seasonId,scope.matchId)) : undefined;
+  const protocol = status === 'FT' && saved
+    ? fixture.mode==='enabled' ? await readPaidProtocol(sql,saved)
+      : describeSquadProtocol(saved.draft,saved.cards,saved.revision,fixture.rule_version,
+        await confirmedSquadProtocol(sql,scope.seasonId,scope.matchId))
+    : undefined;
   return { match, cards: [...cards.values()].map(({provider: _provider,...card}) => card), snapshot, protocol };
 }
 
-export async function saveSquad52(scope: MatchScope, request: {
-  requestId: string; expectedRevision: number; draft: SquadDraft;
-}, sql = db()): Promise<SquadSaveResult> {
+type Request = { requestId: string; expectedRevision: number; draft: SquadDraft };
+export async function saveSquad52(scope: MatchScope, request: Request, sql = db()): Promise<SquadSaveResult> {
+  return sql.begin(tx=>saveSquad52OnTransaction(tx,scope,request));
+}
+
+export async function saveSquad52OnTransaction(tx: TransactionSql, scope: MatchScope, request: Request): Promise<SquadSaveResult> {
   const payload = createHash('sha256').update(JSON.stringify([request.expectedRevision, request.draft])).digest('hex');
-  return sql.begin(async tx => {
     const fixture = await fixtureFor(tx, scope, true);
     const saved = await current(tx, scope);
     const revision = saved?.revision ?? 0;
@@ -250,5 +282,100 @@ export async function saveSquad52(scope: MatchScope, request: {
     await tx`insert into public.match_squad_mutation_receipts_v2(roster_id,request_id,payload_sha256,revision,response)
       values(${rosterId},${request.requestId},${payload},${next},${tx.json({...response})})`;
     return response;
+}
+
+async function readPaidProtocol(sql: Db, saved: Current): Promise<SquadProtocolEntry[]> {
+  const sources = await sql<{
+    slot:MainSlot; effective_instance_id:string|null; awarded:boolean|null; points:number|null; evaluation_zero:boolean;
+  }[]>`
+    select p.slot,a.effective_instance_id,r.awarded,r.points,
+      exists(select from public.player_performance_evaluations e
+        where e.lineup_slot_id=p.id and e.engine_mode='enabled' and e.finalizable_now
+          and e.finalized_at is not null and e.proven_points=0) as evaluation_zero
+    from public.match_squad_paid_seats_v2 p
+    join public.match_squad_award_sources_v2 a on a.seat_id=p.id
+    left join public.lineup_card_results r on r.lineup_slot_id=p.id
+    where p.roster_id=${saved.id} and a.revision=${saved.revision}
+  `;
+  const cards=new Map(saved.cards.map(c=>[c.instanceId,c.playerName]));
+  return MAIN.flatMap<SquadProtocolEntry>(slot=>{
+    const starter=saved.draft.main[slot];
+    if(!starter) return [];
+    const name=cards.get(starter) ?? 'Футболист';
+    const applied=sources.find(row=>row.slot===slot);
+    if(!applied) return [{slot,playerName:name,status:'pending'}];
+    const selected=applied.effective_instance_id;
+    if(!selected) return [{slot,playerName:name,status:'no_minutes'}];
+    return [{
+      slot,playerName:cards.get(selected) ?? name,
+      replacedPlayerName:selected!==starter ? name : undefined,
+      status:applied.awarded ? 'confirmed' : applied.evaluation_zero ? 'no_points' : 'pending',
+      points:applied.awarded ? applied.points : null,
+    }];
   });
+}
+
+// Expose the resolved seats to the existing writer using the UUIDs allocated
+// at first submit. Only the existing writer can insert balance entries.
+export async function projectPaidSquads(sql: Db, shouldContinue:()=>boolean) {
+  const [schema]=await sql<{ready:boolean}[]>`select to_regclass('public.match_squad_award_sources_v2') is not null as ready`;
+  if(!schema?.ready)return 0;
+  const fixtures=await sql<{matchId:string;seasonId:string;matchdayId:string}[]>`
+    select v.match_id as "matchId",v.season_id as "seasonId",v.matchday_id as "matchdayId"
+    from public.match_squad_mode_v2 v
+    join public.matches m on m.id=v.match_id and m.status='FT'
+    join public.bonus2_protocol_queue q on q.match_id=m.id and q.stage=3
+    where v.mode='enabled' and exists(
+      select from public.match_squad_rosters_v2 r
+      join public.match_squad_entries_v2 e on e.roster_id=r.id and e.revision=r.revision and e.slot<>'B1' and e.slot<>'B2'
+      join public.match_squad_paid_seats_v2 p on p.roster_id=r.id and p.slot=e.slot
+      where r.season_id=v.season_id and r.match_id=v.match_id and
+        not exists(select from public.match_squad_award_sources_v2 a where a.seat_id=p.id)
+    ) order by m.kickoff_utc,m.id
+  `;
+  let inserted=0;
+  for(const scope of fixtures){
+    if(!shouldContinue()) break;
+    inserted+=await sql.begin(async tx=>{
+      await tx`select id from public.matches where id=${scope.matchId} for update`;
+      const evidence=await confirmedSquadProtocol(tx,scope.seasonId,scope.matchId);
+      if(!evidence) return 0;
+      const rosters=await tx<{profile_id:string}[]>`
+        select r.profile_id from public.match_squad_rosters_v2 r
+        where r.match_id=${scope.matchId} and r.season_id=${scope.seasonId}
+      `;
+      let total=0;
+      for(const {profile_id:profileId} of rosters){
+        const saved=await current(tx,{...scope,profileId});
+        if(!saved) continue;
+        const seats=await tx<{id:string;slot:MainSlot}[]>`
+          select p.id,p.slot from public.match_squad_paid_seats_v2 p where p.roster_id=${saved.id}
+          and not exists(select from public.match_squad_award_sources_v2 a where a.seat_id=p.id)
+        `;
+        const selected=paidSquadSeats(saved.draft,squadParticipation(saved.cards,evidence))
+          .filter(row=>row.effective!==undefined && seats.some(s=>s.slot===row.slot));
+        if(!selected.length) continue;
+        const effective=selected.flatMap(row=>row.effective ? [row.effective] : []);
+        const actual=await tx<{id:string;card_id:string}[]>`
+          select id,card_id from public.card_instances where id=any(${effective}::uuid[]) for share
+        `;
+        if(actual.length!==effective.length || actual.some(row=>saved.cards.find(card=>card.instanceId===row.id)?.display.id!==row.card_id))
+          continue;
+        const hash=createHash('sha256').update(JSON.stringify([evidence.flash,selected])).digest('hex');
+        for(const row of selected) {
+          const seat=seats.find(s=>s.slot===row.slot);
+          if(!seat) throw new AppError('CONFIG_MISSING','Не найдено зачётное место 5+2');
+          await tx`insert into public.match_squad_award_sources_v2(seat_id,roster_id,revision,effective_instance_id,evidence_hash)
+            values(${seat.id},${saved.id},${saved.revision},${row.effective??null},${hash})`;
+          if(row.effective) {
+            await tx`insert into public.lineup_slots(id,season_id,matchday_id,match_id,profile_id,card_instance_id,slot)
+              values(${seat.id},${scope.seasonId},${scope.matchdayId},${scope.matchId},${profileId},${row.effective},${row.slot})`;
+            total++;
+          }
+        }
+      }
+      return total;
+    });
+  }
+  return inserted;
 }

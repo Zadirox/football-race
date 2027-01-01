@@ -43,6 +43,7 @@ export type SquadMatch = {
   leagueTitle?: string;
   status: 'NS' | 'LIVE' | 'HT' | 'FT' | 'PST' | 'CANC' | 'ABD';
   locked: boolean;
+  paid?: boolean;
 };
 export type SquadSnapshot = { revision: number; draft: SquadDraft; locked?: boolean };
 export type SquadSaveRequest = { matchId: string; expectedRevision: number; requestId: string; draft: SquadDraft };

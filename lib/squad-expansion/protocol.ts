@@ -4,15 +4,34 @@ import { getPerformanceRulesV3 } from '@/lib/bonus2/performance/config_v3';
 import { evaluatePerformance } from '@/lib/bonus2/performance/evaluator';
 import { BASE_POINTS, LEVEL_MULTIPLIER, type NormalizedPlayerMatchStats } from '@/lib/bonus2/performance/types';
 import { type Db } from '@/lib/db';
+import type { TransactionSql } from 'postgres';
 import { MAIN, settle, type Outcome, type SquadDraft } from './engine';
+import type { Participation } from './paid';
 
 export type ProviderRef = { player: string; teamSa: string; teamLs: string | null };
 export type FrozenCard = SquadCard & { provider: ProviderRef | null };
-type Protocol = {
+export type Protocol = {
   flash: string; home: string; away: string; home_sa: string; away_sa: string;
   played: NormalizedPlayerMatchStats[];
   absences: { player: string; team: string }[] | null;
 };
+
+export function squadParticipation(cards: FrozenCard[], evidence: Protocol) {
+  const result = new Map<string, Participation>();
+  if (!Array.isArray(evidence.played)) return result;
+  for (const card of cards) {
+    const ref=card.provider;
+    const team=card.side==='home' ? evidence.home : evidence.away;
+    const sa=card.side==='home' ? evidence.home_sa : evidence.away_sa;
+    if(!ref || ref.teamSa!==sa || (ref.teamLs!==null && ref.teamLs!==team)) continue;
+    const rows=evidence.played.filter(row=>row.providerPlayerId===ref.player);
+    if(rows.length===1 && rows[0]?.providerMatchId===evidence.flash && rows[0].teamId===team
+      && rows[0].played===true && (rows[0].minutesPlayed??0)>0) result.set(card.instanceId,'played');
+    else if(rows.length===0 && evidence.absences?.some(row=>row.player===ref.player&&row.team===team))
+      result.set(card.instanceId,'not_played');
+  }
+  return result;
+}
 
 export function describeSquadProtocol(draft: SquadDraft, cards: FrozenCard[], revision: number, version: string, evidence?: Protocol) {
   const byId = new Map(cards.map(card => [card.instanceId,card]));
@@ -65,7 +84,7 @@ export function describeSquadProtocol(draft: SquadDraft, cards: FrozenCard[], re
   });
 }
 
-export async function confirmedSquadProtocol(sql: Db, seasonId: string, matchId: string) {
+export async function confirmedSquadProtocol(sql: Db | TransactionSql, seasonId: string, matchId: string) {
   const {first,second} = intervals();
   const [protocol] = await sql<Protocol[]>`
     select b.game->>'flashId' as flash,b.game#>>'{homeTeam,flashId}' as home,b.game#>>'{awayTeam,flashId}' as away,

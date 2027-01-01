@@ -19,6 +19,7 @@ import { isBonus2UnifiedAccrualEnabled } from './service';
 import { evaluateSlot } from './evaluate-slot';
 
 import { dueProtocols, processProtocol } from './protocols';
+import { projectPaidSquads } from '../../repo/squad-expansion';
 import manifest from './approved-identities.json';
 
 // Fail closed even when the historical DB still says auto_confirmed (e.g. Diao).
@@ -508,15 +509,42 @@ async function achievements(sql: TransactionSql, profile: string, season: string
 
   const rows = await sql<(B6ConfirmedSlotEvent & {ready:boolean})[]>`
     select l.profile_id as "profileId",l.season_id as "seasonId",l.match_id as "matchId",
-      l.id as "slotId",l.slot,e.id as "sourceEventKey",e.proven_multiplier::float as multiplier,
+      l.id as "slotId",case when a.seat_id is null or l.slot='GK' then l.slot
+        when l.slot=rev.primary_outfield[1] then 'OF1' else 'OF2' end as slot,
+      e.id as "sourceEventKey",e.proven_multiplier::float as multiplier,
       m.kickoff_utc::text as "matchAt",e.finalized_at::text as "finalizedAt",
       (e.status='resolved' and e.finalizable_now and e.finalized_at is not null) as ready
     from lineup_slots l join matches m on m.id=l.match_id
+    left join match_squad_award_sources_v2 a on a.seat_id=l.id
+    left join match_squad_revisions_v2 rev on rev.roster_id=a.roster_id and rev.revision=a.revision
     left join player_performance_evaluations e on e.lineup_slot_id=l.id and e.match_id=m.id and e.engine_mode='enabled'
     where l.profile_id=${profile} and l.season_id=${season} and m.kickoff_utc>=${boundary}::timestamptz
+      and (a.seat_id is null or l.slot='GK' or l.slot=any(rev.primary_outfield))
       and (m.status='FT' or (m.kickoff_utc<=now() and m.status in ('NS','LIVE','HT'))) order by m.kickoff_utc,l.id`;
   await recordB6PerformanceAchievementsSafe({profileId:profile,seasonId:season,transaction:sql,
     events:rows.filter(r=>r.ready),activationBoundaryIso:boundary,pendingEarlierMatchBlocksHotHand:rows.some(r=>!r.ready)});
+}
+
+async function firstCardAward(tx: TransactionSql, slot: Slot) {
+  if (!serverEnv().achievementsEnabled) return;
+  const [paid]=await tx<{counted:boolean;missing:boolean}[]>`
+    select p.slot='GK' or p.slot=any(rev.primary_outfield) as counted,
+      exists(select from public.match_squad_entries_v2 e
+        join public.match_squad_paid_seats_v2 seat on seat.roster_id=e.roster_id and seat.slot=e.slot
+        where e.roster_id=a.roster_id and e.revision=a.revision
+          and (e.slot='GK' or e.slot=any(rev.primary_outfield))
+          and not exists(select from public.lineup_card_results r where r.lineup_slot_id=seat.id and r.awarded)) as missing
+    from public.match_squad_award_sources_v2 a join public.match_squad_paid_seats_v2 p on p.id=a.seat_id
+    join public.match_squad_revisions_v2 rev on rev.roster_id=a.roster_id and rev.revision=a.revision
+    where a.seat_id=${slot.lineupSlotId}
+  `;
+  if (paid && !paid.counted) return;
+  const scope={profileId:slot.profileId,seasonId:slot.seasonId};
+  await recordAchievementProgressInTransaction(tx,{...scope,metric:'lineup_bonuses_received',value:1});
+  const missing=paid?.missing ?? (await tx`select 1 from lineup_slots l where l.match_id=${slot.matchId}
+    and l.profile_id=${slot.profileId} and not exists(select from lineup_card_results r
+      where r.lineup_slot_id=l.id and r.awarded) limit 1`).length>0;
+  if (!missing) await recordAchievementProgressInTransaction(tx,{...scope,metric:'max_lineup_bonus_received',value:1});
 }
 
 export type Bonus2RunResult = {
@@ -576,7 +604,12 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
   }
   };
   if(!liveEnabled)await recover(client,Math.min(30,maxExternalRequests));
-  const jobs=opts?.observeOnly ? await dueProtocols(sql,{...leagueIds,FIC:1168}) : [];
+  const jobs=opts?.observeOnly || mode==='enabled'
+    ? await dueProtocols(sql,{...leagueIds,FIC:1168},!opts?.observeOnly) : [];
+  if(mode==='enabled') {
+    try { await projectPaidSquads(sql,timeLeft); }
+    catch(error) { errors.push('squad52_projection:'+((error as {code?:string})?.code??'processing_failed')); }
+  }
   if (opts?.observeOnly) {
     const [budget]=await sql`select singleton from sstats_budget where singleton`;
     if (!budget) {
@@ -632,15 +665,7 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
             const current=await eligible(tx,boundary,mode,id);
             if (current.length!==1 || JSON.stringify(current[0])!==JSON.stringify(slot) || !isBonus2UnifiedAccrualEnabled())
               throw new Error('Slot changed');
-          },onEvaluation:tx=>achievements(tx,slot.profileId,slot.seasonId,boundary),onFirstAward:async tx=>{
-            if (!serverEnv().achievementsEnabled) return;
-            const scope={profileId:slot.profileId,seasonId:slot.seasonId};
-            await recordAchievementProgressInTransaction(tx,{...scope,metric:'lineup_bonuses_received',value:1});
-            const [missing]=await tx`select 1 from lineup_slots l where l.match_id=${slot.matchId}
-              and l.profile_id=${slot.profileId} and not exists(select from lineup_card_results r
-                where r.lineup_slot_id=l.id and r.awarded) limit 1`;
-            if (!missing) await recordAchievementProgressInTransaction(tx,{...scope,metric:'max_lineup_bonus_received',value:1});
-          }});
+          },onEvaluation:tx=>achievements(tx,slot.profileId,slot.seasonId,boundary),onFirstAward:tx=>firstCardAward(tx,slot)});
           if (result.warnings.length) errors.push('review:'+id+':'+result.warnings.join('|').slice(0,160));
           evaluationsStored++;
           continue;
@@ -760,15 +785,7 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
         const snapshot=await versionStats(tx,confirmationCheck!,stats);
         ev.snapshotId=snapshot.id;
         if (snapshot.created) snapshotsStored++;
-      },onEvaluation:tx=>achievements(tx,slot.profileId,slot.seasonId,boundary),onFirstAward:async tx=>{
-        if (!serverEnv().achievementsEnabled) return;
-        const scope={profileId:slot.profileId,seasonId:slot.seasonId};
-        await recordAchievementProgressInTransaction(tx,{...scope,metric:'lineup_bonuses_received',value:1});
-        const [missing]=await tx`select 1 from lineup_slots l where l.match_id=${slot.matchId}
-          and l.profile_id=${slot.profileId} and not exists(select from lineup_card_results r
-            where r.lineup_slot_id=l.id and r.awarded) limit 1`;
-        if (!missing) await recordAchievementProgressInTransaction(tx,{...scope,metric:'max_lineup_bonus_received',value:1});
-      }});
+      },onEvaluation:tx=>achievements(tx,slot.profileId,slot.seasonId,boundary),onFirstAward:tx=>firstCardAward(tx,slot)});
       if (result.warnings.length) errors.push('review:'+id+':'+result.warnings.join('|').slice(0,160));
       evaluationsStored++;
     } catch (e) {
@@ -778,7 +795,7 @@ export async function runFinishedCardBonuses(opts?: { observeOnly?: boolean; max
     }
   }
   let progress:Record<string,number>|undefined;
-  if(opts?.observeOnly) {
+  if(opts?.observeOnly || jobs.length>0) {
 
     // Сначала используем уже полученные ответы слотов. Повторного HTTP в этом запуске нет.
     jobs.sort((a,b)=>Number(requests.has(b.flash))-Number(requests.has(a.flash)));

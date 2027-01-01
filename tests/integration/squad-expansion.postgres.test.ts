@@ -3,10 +3,17 @@ import { writeFileSync } from 'node:fs';
 import postgres, { type Sql } from 'postgres';
 import { expect, test, vi } from 'vitest';
 import { getMyLineup, listLineupMatches, upsertLineupSlot } from '@/lib/repo/lineups';
-import { listSquad52Matches, readSquad52, saveSquad52, SQUAD_52_RULE } from '@/lib/repo/squad-expansion';
+import { listSquad52Matches, projectPaidSquads, readSquad52, saveSquad52, SQUAD_52_RULE } from '@/lib/repo/squad-expansion';
 import { blankDraft, type SquadDraft, type Role } from '@/lib/squad-expansion/engine';
 import { keepSquad52Absences } from '@/lib/squad-expansion/official-absences';
 import { gameDayWindow, mskParts, shiftGameDate } from '@/lib/time';
+import { activatePaidSquadDay } from '@/lib/squad-expansion/cutover';
+import { SQUAD_52_PAID_RULE } from '@/lib/squad-expansion/paid';
+import { applyBonus2Package, ISOLATED_DB_MARKER_KEY, ISOLATED_DB_MARKER_VALUE } from '@/lib/bonus2/apply/accrual-apply';
+import { evaluateSlot } from '@/lib/bonus2/apply/evaluate-slot';
+import { normalizeLineupPlayer } from '@/lib/bonus2/performance/normalize';
+import { CATCHUP_POINTS_RULES_VERSION } from '@/lib/bonus2/catchup/points';
+import { processProtocol } from '@/lib/bonus2/apply/protocols';
 
 const url = process.env.SQUAD_52_TEST_DB;
 const clubSet = '00000000-0000-0000-0000-00000000c002';
@@ -221,6 +228,103 @@ test.skipIf(!url)('PostgreSQL: a substitute requires two matching confirmed prot
     expect(evidence[0]?.confirmed).toEqual([{ player:'both',team:'home' }]);
     await sql.begin(tx=>keepSquad52Absences(tx,{...job,stage:2},first,'original'));
     expect(await sql`select confirmed from public.match_squad_absences_v2 where match_id=${scope.matchId}`).toEqual(evidence);
+  } finally { await sql.end(); }
+});
+
+test.skipIf(!url)('PostgreSQL: paid squad cutover, confirmed substitute and five ordinary awards with no cap', async () => {
+  const address = new URL(url!);
+  expect(address.hostname).toBe('127.0.0.1');
+  expect(address.pathname).toMatch(/^\/footballrace_regression_squad52/);
+  const sql = postgres(address.href,{max:6});
+  try {
+    const {scope,draft,legacy,matchday} = await fixture(sql);
+    const {seasonId,profileId}=scope;
+    const day=shiftGameDate(new Date().toISOString().slice(0,10),3);
+    const nextDay=randomUUID();
+    const {opensAt,closesAt}=gameDayWindow(day);
+    const kickoff=new Date(opensAt.getTime()+4*3600_000);
+    await sql`insert into public.matchdays(id,season_id,game_date,opens_at,closes_at)
+      values(${nextDay},${seasonId},${day},${opensAt},${closesAt})`;
+    await sql`update public.matchday_matches set matchday_id=${nextDay}
+      where match_id=${legacy} and matchday_id=${matchday}`;
+    await sql`update public.matches set kickoff_utc=${kickoff} where id=${legacy}`;
+    await upsertLineupSlot({...scope,matchId:legacy,slot:'GK',cardInstanceId:draft.main.GK!},sql);
+    await upsertLineupSlot({...scope,matchId:legacy,slot:'OF1',cardInstanceId:draft.main.DEF!},sql);
+    await expect(activatePaidSquadDay(sql,day,1,true)).resolves.toEqual({matches:1,rosters:1,cards:2});
+    expect(await sql`select id from public.lineup_slots where match_id=${legacy}`).toHaveLength(2);
+    await expect(activatePaidSquadDay(sql,day,1,false)).resolves.toEqual({matches:1,rosters:1,cards:2});
+    const context={...scope,matchId:legacy};
+    expect((await readSquad52(context,sql)).snapshot.draft.main.DEF).toBe(draft.main.DEF);
+    await expect(upsertLineupSlot({...context,slot:'OF2',cardInstanceId:draft.main.MID!},sql)).rejects.toMatchObject({code:'23514'});
+    expect(await saveSquad52(context,{draft,expectedRevision:1,requestId:randomUUID()},sql)).toMatchObject({ok:true});
+
+    const flash='game-'+legacy, home='home-'+legacy, away='away-'+legacy;
+    const playedAt=new Date(Date.now()-28*3600_000);
+    const game={ statusName:'Finished',id:'sa-'+legacy,flashId:flash,date:playedAt.toISOString(),homeResult:2,awayResult:1,
+      homeTeam:{id:'10',flashId:home},awayTeam:{id:'20',flashId:away},season:{league:{id:39}} };
+    const [roster]=await sql`select id,revision from public.match_squad_rosters_v2 where match_id=${legacy}`;
+    expect(roster).toBeDefined();
+    const entries=await sql`select slot,card_instance_id,role_group, card_facts->>'side' as side from public.match_squad_entries_v2
+      where roster_id=${roster!.id} and revision=${roster!.revision}`;
+    const played: ReturnType<typeof normalizeLineupPlayer>[]=[];
+    for(const entry of entries){
+      const team=entry.side==='home'?home:away;
+      const teamSa=entry.side==='home'?'10':'20';
+      await sql`update public.match_squad_entries_v2 set card_facts=card_facts||${sql.json({
+        provider:{player:entry.card_instance_id,teamSa,teamLs:team},
+      })} where roster_id=${roster!.id} and revision=${roster!.revision} and slot=${entry.slot}`;
+      if(entry.slot==='DEF') continue;
+      played.push(normalizeLineupPlayer({playerId:entry.card_instance_id,kind:0,statistics:{minutesPlayed:90,rating:9}},
+        {provider:'sstats_ls',providerMatchId:flash,teamId:team}));
+    }
+    await sql`update public.matches set status='FT',kickoff_utc=${playedAt},home_score=2,away_score=1 where id=${legacy}`;
+    await sql`insert into public.bonus2_match_links(match_id,provider,external_id,league_code,kickoff,home_name,away_name,game,evidence,verified_at)
+      select id,provider,external_id,league_code,kickoff_utc,home_name,away_name,${sql.json(game)},'isolated',${playedAt}
+      from public.matches where id=${legacy}`;
+    await sql`insert into public.bonus2_protocol_queue(match_id,stage) values(${legacy},1)`;
+    const fetchData=async()=>({status:'OK',data:{lineups:[home,away].map((team,index)=>({
+      side:index+1,gameId:flash,teamId:team,
+      players:entries.filter(e=>(e.side==='home'?home:away)===team).map(e=>({
+        playerId:e.card_instance_id,kind:e.slot==='DEF'?1:0,statistics:e.slot==='DEF'?null:{minutesPlayed:90,rating:9},
+      })),
+    }))}});
+    const extract=({player}:{player:string})=>played.find(row=>row.providerPlayerId===player);
+    const job={id:legacy,flash,home,away,stage:1,paid:true};
+    await processProtocol(sql,job,fetchData,extract);
+    expect(await projectPaidSquads(sql,()=>true)).toBe(0);
+    const [first]=await sql`select stage,next_at-first_at>=interval '18 hours' as spaced from public.bonus2_protocol_queue where match_id=${legacy}`;
+    expect(first).toMatchObject({stage:2,spaced:true});
+    // Controlled clock: simulate the next independent fetch 18 hours later.
+    await sql`update public.bonus2_protocol_queue set first_at=${new Date(playedAt.getTime()+6*3600_000)},next_at=now()
+      where match_id=${legacy}`;
+    await processProtocol(sql,{...job,stage:2},fetchData,extract);
+    expect(await projectPaidSquads(sql,()=>true)).toBe(5);
+    expect(await projectPaidSquads(sql,()=>true)).toBe(0);
+    const slots=await sql`select id,slot,card_instance_id from public.lineup_slots where match_id=${legacy}`;
+    expect(slots.find(r=>r.slot==='DEF')?.card_instance_id).toBe(draft.bench[0].cardId);
+    expect(slots.map(r=>r.card_instance_id)).not.toContain(draft.bench[1].cardId);
+    expect(slots.map(r=>r.card_instance_id)).not.toContain(draft.main.DEF);
+    await expect(sql`delete from public.lineup_slots where id=${slots[0]!.id}`).rejects.toMatchObject({code:'23514'});
+    await sql`insert into public.bonus2_engine_settings(key,value) values
+      (${ISOLATED_DB_MARKER_KEY},${sql.json({marker:ISOLATED_DB_MARKER_VALUE})}) on conflict(key) do nothing`;
+    const snapshotId=randomUUID();
+    await sql`insert into public.catchup_daily_snapshots
+      (id,season_id,profile_id,game_date,anchor_top3_avg_points,anchor_top3_avg_position,anchor_active_count,
+       player_points,player_position,points_gap_ratio,distance_gap_ratio,points_multiplier,distance_reward_tier,rules_version,engine_mode,source,payload)
+      values(${snapshotId},${seasonId},${profileId},${day},100,1,3,50,50,0.5,0.5,1.5,'none',
+      ${CATCHUP_POINTS_RULES_VERSION},'enabled','test','{}')`;
+    const packs=slots.map(slot=>{
+      const card=entries.find(e=>e.card_instance_id===slot.card_instance_id)!;
+      const stats=played.find(row=>row.providerPlayerId===slot.card_instance_id)!;
+      return evaluateSlot({seasonId,profileId,matchId:legacy,matchdayId:nextDay,lineupSlotId:slot.id,
+        cardInstanceId:slot.card_instance_id,cardRarity:'epic',positionGroup:card.role_group,gameDate:day,multiplier:1.5,snapshotId},stats);
+    });
+    for(const pack of packs) await Promise.all([1,2].map(()=>applyBonus2Package(sql,pack,{mode:'enabled',databaseUrl:address.href})));
+    const [score]=await sql`select count(*)::int as count, sum(points)::int as total
+      from public.score_events where season_id=${seasonId} and profile_id=${profileId}`;
+    expect(score).toEqual({count:10,total:600});
+    expect((await readSquad52(context,sql)).protocol?.filter(row=>row.status==='confirmed')).toHaveLength(5);
+    expect(await sql`select * from public.match_squad_mode_v2 where match_id=${legacy} and rule_version=${SQUAD_52_PAID_RULE}`).toHaveLength(1);
   } finally { await sql.end(); }
 });
 

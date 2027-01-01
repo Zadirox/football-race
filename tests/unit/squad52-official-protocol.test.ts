@@ -3,6 +3,7 @@ import { blankDraft } from '@/lib/squad-expansion/engine';
 import { officialAbsences } from '@/lib/squad-expansion/official-absences';
 import { describeSquadProtocol, type FrozenCard } from '@/lib/squad-expansion/protocol';
 import { normalizeLineupPlayer } from '@/lib/bonus2/performance/normalize';
+import { effectiveSquadCard, type Participation } from '@/lib/squad-expansion/paid';
 
 const job = {id:'match',flash:'stats-match',home:'team-a',away:'team-b',stage:1};
 const protocol = (player: object, extra: object = {}) => ({ status:'OK', data:{ ...extra,lineups:[
@@ -24,6 +25,21 @@ const played = (id: string, minutes: number, position='Defender') => normalizeLi
 const evidence = {flash:job.flash,home:job.home,away:job.away,home_sa:'sa-a',away_sa:'sa-b'};
 
 describe('подтверждение участия для состава 5+2', () => {
+  it('платный контур сохраняет выбранного основного и приоритет резерва', () => {
+    const status=new Map<string,Participation>([['2','played'],['3','played']]);
+    expect(effectiveSquadCard(lineup,'DEF',status)).toBeUndefined();
+    status.set('1','played');
+    expect(effectiveSquadCard(lineup,'DEF',status)).toBe('1');
+    status.set('1','not_played');
+    expect(effectiveSquadCard(lineup,'DEF',status)).toBe('2');
+    status.delete('2');
+    expect(effectiveSquadCard(lineup,'DEF',status)).toBeUndefined();
+    status.set('2','not_played');
+    expect(effectiveSquadCard(lineup,'DEF',status)).toBe('3');
+    status.set('3','not_played');
+    expect(effectiveSquadCard(lineup,'DEF',status)).toBeNull();
+  });
+
   it('требует запись об отсутствии, корректный матч и однозначную команду', () => {
     expect(officialAbsences(job,protocol({playerId:1,kind:1}))).toEqual([{player:'1',team:'team-a'}]);
     expect(officialAbsences(job,protocol({playerId:1,kind:1},{partial:true}))).toEqual([]);

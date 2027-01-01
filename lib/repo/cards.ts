@@ -1,7 +1,7 @@
 import type { TransactionSql } from 'postgres';
 import { db } from '@/lib/db';
 import {decorateConfirmedDreamTransferCard} from '@/lib/server/dream-transfer-secret/ready-auth';
-import { lockDreamTransferPackScope, readDreamTransferPackExclusions, filterDreamTransferPackTemplates, type GuardQuery } from '@/lib/repo/dream-transfer-pack-guard';
+import { lockDreamTransferPackScope, readDreamTransferPackExclusions, readDreamTransferIdentityGroups, filterDreamTransferPackTemplates, type GuardQuery } from '@/lib/repo/dream-transfer-pack-guard';
 import { serverEnv } from '@/lib/env';
 import { AppError, isAppError } from '@/lib/errors';
 import {
@@ -66,6 +66,7 @@ type PackMetaRow = {
   set_id: string;
   odds: unknown;
   set_kind: CardSetKind;
+  restricted_club_id: string | null;
 };
 
 type CardTemplateRow = {
@@ -515,14 +516,15 @@ function pickTemplatesForRarities(
   available: CardTemplateRow[],
   rarities: CardRarity[],
   random: () => number,
+  identities?: ReadonlyMap<string, string>,
 ): PickedTemplate[] {
-  const remaining = [...available];
+  let remaining = available;
   const picks: PickedTemplate[] = [];
   for (const rolledRarity of rarities) {
     const picked = pickCardTemplate(remaining, rolledRarity, random);
     if (!picked) break;
-    const idx = remaining.findIndex((t) => t.id === picked.id);
-    if (idx >= 0) remaining.splice(idx, 1);
+    const identity = identities?.get(picked.id) ?? picked.id;
+    remaining = remaining.filter((template) => (identities?.get(template.id) ?? template.id) !== identity);
     picks.push({ template: picked as CardTemplateRow, rolledRarity: picked.rarity });
   }
   return picks;
@@ -553,13 +555,16 @@ async function openPackGrantOnClient(opts: {
     }
 
     const [pack] = await client<PackMetaRow[]>`
-      select p.id, p.set_id, p.odds, cs.kind as set_kind
+      select p.id, p.set_id, p.odds, cs.kind as set_kind, p.restricted_club_id
         from packs p
         join card_sets cs on cs.id = p.set_id
        where p.id = ${grant.pack_id}
        limit 1
     `;
     if (!pack) throw new AppError('NOT_FOUND', 'Pack not found');
+    if (pack.restricted_club_id && pack.set_kind !== 'club') {
+      throw new AppError('CONFIG_MISSING', 'Некорректная настройка клубного пака');
+    }
 
     const unfilteredTemplates = await client<CardTemplateRow[]>`
       select c.id, c.set_id, c.player_name, c.nationality, c.club_name, c.club_id, c.role_group,
@@ -568,6 +573,7 @@ async function openPackGrantOnClient(opts: {
         from cards c
         left join national_teams nt on nt.id = c.national_team_id
        where c.set_id = ${pack.set_id}
+         and (${pack.restricted_club_id}::uuid is null or c.club_id = ${pack.restricted_club_id}::uuid)
          and not exists (
            select 1 from card_instances ci
             where ci.owner_id = ${opts.profileId}
@@ -577,7 +583,17 @@ async function openPackGrantOnClient(opts: {
     `;
 
     const transferExclusions = await readDreamTransferPackExclusions(client as unknown as GuardQuery, opts.profileId);
-    const templates = filterDreamTransferPackTemplates(unfilteredTemplates, transferExclusions);
+    let templates = filterDreamTransferPackTemplates(unfilteredTemplates, transferExclusions);
+    let identities: ReadonlyMap<string, string> | undefined;
+    if (pack.restricted_club_id && templates.length > 0) {
+      const groups = await readDreamTransferIdentityGroups(client as unknown as GuardQuery);
+      identities = groups;
+      const owned = await client<{ card_id: string }[]>`
+        select card_id from card_instances where owner_id = ${opts.profileId} and season_id = ${opts.seasonId}
+      `;
+      const ownedIdentities = new Set(owned.map(({ card_id }) => groups.get(card_id) ?? card_id));
+      templates = templates.filter(({ id }) => !ownedIdentities.has(groups.get(id) ?? id));
+    }
 
     const parsed = parseOdds(grant.odds_override ?? pack.odds);
     const defaultBonus = pack.set_kind === 'club' ? CLUB_BONUS_SECOND_CHANCE : 0;
@@ -593,9 +609,12 @@ async function openPackGrantOnClient(opts: {
     const rolledRarities = cardsCountOverride && cardsCountOverride > 0
       ? Array.from({ length: cardsCountOverride }, () => rollRarity(opts.random, effectiveOdds))
       : rollPackRarities(opts.random, effectiveOdds, bonusSecondChancePercent);
-    const picks = pickTemplatesForRarities(templates, rolledRarities, opts.random);
+    const picks = pickTemplatesForRarities(templates, rolledRarities, opts.random, identities);
 
     if (picks.length === 0) {
+      if (pack.restricted_club_id) {
+        throw new AppError('CONFLICT', 'В этом клубе не осталось новых карточек. Пак сохранён.');
+      }
       const [opening] = await client<{ id: string }[]>`
         insert into pack_openings (pack_id, profile_id, season_id, card_instance_id, rolled_rarity, idempotency_key, pack_grant_id)
         values (${grant.pack_id}, ${opts.profileId}, ${opts.seasonId}, null, ${rolledRarities[0] ?? 'common'}, ${grant.id}::uuid, ${grant.id})

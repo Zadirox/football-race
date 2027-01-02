@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
+      # Resolve the Next.js server-only marker for this Node.js job.
+      TSX_TSCONFIG_PATH: tsconfig.cron.json
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}

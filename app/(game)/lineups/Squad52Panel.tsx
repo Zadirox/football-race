@@ -2,7 +2,8 @@
 
 import { useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { CardTile } from '@/components/cards/CardTile';
+import { FutCard } from '@/components/cards/FutCard';
+import cardCss from '@/components/cards/fut-card.module.css';
 import { SquadExpansion, type SquadExpansionProps } from '@/components/squad-expansion/SquadExpansion';
 import { readSquad52Action, saveSquad52Action } from '@/lib/actions/squad-expansion';
 import type { OwnedCardView } from '@/lib/types';
@@ -18,7 +19,7 @@ export function Squad52Panel({ cards, ...props }: Props) {
   return <SquadExpansion {...props} cards={cards} save={saveSquad52Action} read={readSquad52Action}
     renderCard={card => {
       const owned = visuals.get(card.instanceId);
-      return owned && <CardTile card={owned} size="sm" palette="lux" interactive={false} />;
+      return owned && <FutCard card={owned} size="sm" palette="lux" interactive={false} winterTrim className={cardCss.lineupThumbnail} />;
     }}
     onOpenCollection={() => router.push('/collection')}
   />;

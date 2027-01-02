@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode, type MouseEvent } from 'react';
-import type { MainSlot, OutfieldSlot, SelectionSlot, SquadCard, SquadDraft, SquadMatch, SquadSnapshot, SquadSaveRequest, SquadSaveResult, SquadReadResult, SquadProtocolEntry } from './types';
-import { MAIN_SLOTS, OUTFIELD_SLOTS, SLOT_NAMES, acceptsRole, availableTargets, cloneDraft, draftFingerprint, duplicateCard, selectedCard, validateDraft, normalizePrimary, emptySquad } from './types';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { SelectionSlot, SquadCard, SquadDraft, SquadMatch, SquadSnapshot, SquadSaveRequest, SquadSaveResult, SquadReadResult, SquadProtocolEntry } from './types';
+import { MAIN_SLOTS, SLOT_NAMES, acceptsRole, availableTargets, cloneDraft, draftFingerprint, duplicateCard, selectedCard, validateDraft, normalizePrimary, emptySquad } from './types';
 import css from './squad-expansion.module.css';
 import { teamDisplay } from '@/lib/data/team-names';
 import { kickoffLabel } from '@/app/(game)/lineups/lineup-time';
+import { SquadQuickEditor } from './SquadQuickEditor';
 import { autoFillSquad } from './auto-fill';
 import league from '@/app/(game)/lineups/league-lineup.module.css';
 
@@ -24,9 +25,8 @@ export type SquadExpansionProps = {
 };
 
 type Operation = 'idle' | 'saving' | 'unknown' | 'conflict' | 'error' | 'reading';
-type Tab = 'formation' | 'bench' | 'protocol';
+type Tab = 'formation' | 'protocol';
 const ROLE_SHORT: Record<SelectionSlot,string>={GK:'ВР',DEF:'ЗАЩ',MID:'ПЗ',FWD:'НАП',FLEX:'УНИВ',B1:'1',B2:'2'};
-const RARITY: Record<SquadCard['rarity'],string>={common:'Обычная',rare:'Редкая',epic:'Эпическая',legend:'Легендарная'};
 const AVAILABILITY: Record<NonNullable<SquadCard['availability']>,string>={available:'Доступен',uncertain:'Под вопросом',unavailable:'Не ожидается',unknown:'Нет данных'};
 const STATUS: Record<SquadMatch['status'],string>={NS:'Ожидается',LIVE:'В игре',HT:'Перерыв',FT:'Завершён',PST:'Перенесён',CANC:'Отменён',ABD:'Прерван'};
 function freshRequestId():string {
@@ -42,7 +42,7 @@ function TeamBadge({ name, logo }: { name:string; logo?:string | null }) {
     : <span className="team-badge team-badge--fallback" aria-hidden="true">{name.slice(0,1)}</span>;
 }
 function Portrait({card,context,renderCard}:{card:SquadCard;context:'field'|'picker';renderCard?:SquadExpansionProps['renderCard']}){
-  if(renderCard)return <div className={css.originalCard}>{renderCard(card,context)}</div>;
+  if(renderCard)return renderCard(card,context);
   return <div className={`${css.playerArt} ${css[card.rarity]}`} aria-hidden="true">
     {card.photoUrl?<img src={card.photoUrl} loading="lazy" decoding="async" alt="" onError={e=>{e.currentTarget.hidden=true;}}/>:null}
     <span className={css.rating}>{Number.isFinite(card.rating)?card.rating:'—'}<small>{card.position||ROLE_SHORT[card.roleGroup]}</small></span>
@@ -65,13 +65,6 @@ function MatchSquad({match,cards,snapshot,save,read,protocol,renderCard,onOpenCo
   const [clock,setClock]=useState<number|null>(null);
   useEffect(()=>{setClock(Date.now());const t=setInterval(()=>setClock(Date.now()),1000);return()=>clearInterval(t);},[]);
   const [tab,setTab]=useState<Tab>(initialTab ?? 'formation');
-  const [editing,setEditing]=useState<SelectionSlot|null>(null);
-  const [query,setQuery]=useState('');
-  const [role,setRole]=useState<SquadCard['roleGroup']|'all'>('all');
-  const [side,setSide]=useState<'all'|'home'|'away'>('all');
-  const picker=useRef<HTMLDialogElement>(null);
-  const returnTo=useRef<HTMLElement|null>(null);
-  const fieldHead=useRef<HTMLHeadingElement>(null);
   const pendingRequest=useRef<SquadSaveRequest|null>(null);
   const activeRequest=useRef(false);
   const allCards=useMemo(()=>new Map(cards.map(c=>[c.instanceId,c])),[cards]);
@@ -86,15 +79,26 @@ function MatchSquad({match,cards,snapshot,save,read,protocol,renderCard,onOpenCo
   const mainCount=MAIN_SLOTS.filter(s=>!!draft.main[s]).length;
   const benchCount=draft.bench.filter(b=>!!b.cardId).length;
   const eligibleCount=cards.filter(c=>c.eligible&&!!c.canonicalPlayerId).length;
-  const selectedBenchIndex=editing==='B1'?0:editing==='B2'?1:null;
-  const choices=useMemo(()=>{
-    if(!editing)return [];
-    return cards.filter(c=>c.eligible&&c.canonicalPlayerId&& !duplicateCard(draft,editing,c,allCards))
-      .filter(c=>editing==='B1'||editing==='B2'?availableTargets(draft,c).length>0:acceptsRole(editing,c.roleGroup))
-      .filter(c=>(side==='all'||c.side===side)&&(role==='all'||c.roleGroup===role))
-      .filter(c=>`${c.playerName} ${c.clubName??c.nationalTeam??''} ${c.position??''}`.toLocaleLowerCase('ru').includes(query.trim().toLocaleLowerCase('ru')))
-      .sort((a,b)=>b.rating-a.rating||a.playerName.localeCompare(b.playerName,'ru'));
-  },[cards,draft,editing,allCards,side,role,query]);
+  const availableCards = useMemo(() => cards.filter(card => card.eligible && card.canonicalPlayerId)
+    .sort((a,b) => b.rating-a.rating || a.playerName.localeCompare(b.playerName,'ru')), [cards]);
+  const quickCards = useMemo(() => [...cards].sort((a,b) => b.rating-a.rating || a.playerName.localeCompare(b.playerName,'ru')).map(card => ({
+    id:card.instanceId, name:card.playerName, canonicalId:card.canonicalPlayerId,
+    club:card.clubName ?? card.nationalTeam ?? '', position:card.position ?? ROLE_SHORT[card.roleGroup],
+    role:card.roleGroup, rating:card.rating, rarity:card.rarity, side:card.side,
+    available:card.eligible && !!card.canonicalPlayerId,
+    availability:card.availability && AVAILABILITY[card.availability],
+  })), [cards]);
+  const eligible = (slot: SelectionSlot, card: SquadCard) =>
+    card.eligible && !!card.canonicalPlayerId && !duplicateCard(draft,slot,card,allCards)
+    && (slot === 'B1' || slot === 'B2' ? availableTargets(draft,card).length > 0 : acceptsRole(slot,card.roleGroup));
+  const eligibleIds = Object.fromEntries([...MAIN_SLOTS,'B1','B2'].map(key => {
+    const slot = key as SelectionSlot;
+    return [slot,availableCards.filter(card => eligible(slot,card)).map(card => card.instanceId)];
+  })) as Record<SelectionSlot,string[]>;
+  const reserveTargets = (slot: 'B1' | 'B2') => {
+    const card = allCards.get(selectedCard(draft,slot) ?? '');
+    return card ? availableTargets(draft,card) : [];
+  };
   useEffect(()=>{
     if(snapshot.revision<=baseRef.current.revision)return;
     const newer={...snapshot,draft:cloneDraft(snapshot.draft)};
@@ -104,12 +108,7 @@ function MatchSquad({match,cards,snapshot,save,read,protocol,renderCard,onOpenCo
       setNotice('Получены актуальные данные состава.');
     }else{setRemote(newer);setOperation('conflict');setNotice('Состав обновился в другом окне. Твой черновик сохранён.');}
   },[snapshot,operation]);
-  useEffect(()=>{if(locked||blocked){setEditing(null);setWithdrawing(false);}},[locked,blocked]);
-  useEffect(()=>{
-    const dialog=picker.current;if(!editing||!dialog)return;
-    if(!dialog.open)dialog.showModal();
-    return()=>{if(dialog.open)dialog.close();const trigger=returnTo.current;requestAnimationFrame(()=>{if(trigger?.isConnected&&!trigger.hasAttribute('disabled'))trigger.focus();else fieldHead.current?.focus();});};
-  },[editing]);
+  useEffect(()=>{if(locked||blocked)setWithdrawing(false);},[locked,blocked]);
   function localChange(fn:(next:SquadDraft)=>void){
     if(!canEdit||Date.now()>=deadline)return;
     setDraft(current=>{const next=cloneDraft(current);fn(next);normalizePrimary(next);return next;});
@@ -129,23 +128,29 @@ function MatchSquad({match,cards,snapshot,save,read,protocol,renderCard,onOpenCo
     setNotice('Черновик заполнен. Проверь состав и подтверди его.');
   }
 
-  function openPicker(slot:SelectionSlot,event?:MouseEvent<HTMLElement>){
-    if(!canEdit||Date.now()>=deadline)return;returnTo.current=event?.currentTarget??null;setQuery('');setSide('all');setRole('all');setEditing(slot);
+  function choose(slot:SelectionSlot,id:string) {
+    const card = allCards.get(id);
+    if (!card || !eligible(slot,card)) return;
+    localChange(d => {
+      if (slot !== 'B1' && slot !== 'B2') {
+        d.main[slot] = id;
+        return;
+      }
+      const index = slot === 'B1' ? 0 : 1;
+      const targets = availableTargets(d,card);
+      const current = d.bench[index].target;
+      d.bench[index] = { cardId:id, target:current && targets.includes(current) ? current : targets.length === 1 ? targets[0]! : null };
+    });
   }
-  function choose(card:SquadCard){
-    if(!editing||!choices.some(c=>c.instanceId===card.instanceId)||!canEdit||Date.now()>=deadline)return;
-    localChange(d=>{if(editing==='B1'||editing==='B2'){
-      const idx=editing==='B1'?0:1;const targets=availableTargets(d,card);const currentTarget=d.bench[idx].target;
-      d.bench[idx]={cardId:card.instanceId,target:currentTarget&&targets.includes(currentTarget)?currentTarget:targets.length===1?targets[0]!:null};
-    }else d.main[editing]=card.instanceId;});setEditing(null);
+  function clearSlot(slot:SelectionSlot) {
+    localChange(d => {
+      if (slot === 'B1' || slot === 'B2') d.bench[slot === 'B1' ? 0 : 1] = {cardId:null,target:null};
+      else {
+        d.main[slot] = null;
+        for (const entry of d.bench) if (entry.target === slot) entry.target = null;
+      }
+    });
   }
-  function clearSlot(){if(!editing||!canEdit||Date.now()>=deadline)return;localChange(d=>{
-    if(editing==='B1'||editing==='B2')d.bench[editing==='B1'?0:1]={cardId:null,target:null};else {
-      d.main[editing]=null;
-      for(const entry of d.bench) if(entry.target===editing) entry.target=null;
-    }
-  });setEditing(null);}
-  function primary(index:0|1,value:OutfieldSlot){if(!OUTFIELD_SLOTS.includes(value))return;localChange(d=>{if(d.primaryOutfield[1-index]!==value)d.primaryOutfield[index]=value;});}
   function acceptServer(next:SquadSnapshot,message:string){setBase({...next,draft:cloneDraft(next.draft)});setDraft(cloneDraft(next.draft));setRemote(null);setOperation('idle');pendingRequest.current=null;setWithdrawing(false);setNotice(message);}
   async function send(override?:SquadDraft){
     const desired=override??draft;
@@ -193,32 +198,12 @@ function MatchSquad({match,cards,snapshot,save,read,protocol,renderCard,onOpenCo
   }
   function useRemote(){if(remote)acceptServer(remote,'Загружен состав с сервера.');}
   function keepLocal(){if(!remote||remote.locked||locked||Date.now()>=deadline)return;setBase({...remote,draft:cloneDraft(remote.draft)});setRemote(null);setOperation('idle');pendingRequest.current=null;setNotice('Твой черновик сохранён. Подтверди его поверх новой версии.');}
-  function slotCard(slot:MainSlot) {
-    const id = draft.main[slot];
-    const card = id ? allCards.get(id) : undefined;
-    const full = slot === 'GK' || draft.primaryOutfield.includes(slot as OutfieldSlot);
-
-    return <div key={slot} className={css.winterSlot}>
-      <span className={league.positionName}>{SLOT_NAMES[slot]}</span>
-      <button type="button" className={`${css.position} ${card ? css.positionFilled : css.positionEmpty}`}
-        disabled={!canEdit} onClick={event => openPicker(slot,event)} aria-haspopup={canEdit ? 'dialog' : undefined}
-        aria-label={`${SLOT_NAMES[slot]}, ${card?.playerName ?? (id ? 'карточка недоступна' : 'выбрать футболиста')}`}>
-        {card ? <>
-          <Portrait card={card} context="field" renderCard={renderCard} />
-          {!renderCard && <span className={css.playerName}>{card.playerName}</span>}
-        </> : <>
-          <span className={css.add} aria-hidden="true">{id ? '!' : '+'}</span>
-          <span className={css.emptyLabel}>{id ? 'Недоступен' : canEdit ? 'Выбрать карту' : 'Слот пуст'}</span>
-        </>}
-      </button>
-      {!match.paid && <small className={css.slotCredit}>{full ? 'Полный зачёт' : 'Доп. вклад'}</small>}
-    </div>;
-  }
   const remaining=clock!==null&&Number.isFinite(deadline)?Math.max(0,deadline-clock):null;
   const deadlineShort = locked ? STATUS[match.status]
     : remaining !== null && remaining < 3600000
       ? `${Math.floor(remaining / 60000)} мин ${Math.floor((remaining % 60000) / 1000)} с до закрытия`
       : null;
+  const footer = <footer className={css.footer}><div className={css.feedback} aria-live="polite"><div className={css.statusline}>{busy?'Проверяем…':locked?(dirty?'Подача закрыта · черновик не сохранён':'Подача закрыта'):operation==='unknown'?'Ответ не подтверждён':operation==='conflict'?'Версия изменилась':dirty?'Есть несохранённые изменения':base.revision>0?(hasSavedLineup?'Подтверждённый состав':'Состав снят'):'Состав ещё не подтверждён'}</div>{notice&&<p role={operation==='error'?'alert':undefined}>{notice}</p>}{dirty&&!locked&&errors.length>0&&<ul className={css.errors}>{errors.map(e=><li key={e}>{e}</li>)}</ul>}{withdrawing&&<div className={css.withdrawNotice} role="alert"><strong>Снять подтверждённый состав?</strong><p>Все пять мест и оба запасных будут очищены. До дедлайна можно выставить новый состав.</p><div className={css.conflict}><button type="button" className={css.secondary} onClick={()=>setWithdrawing(false)}>Отмена</button><button type="button" className={css.withdraw} disabled={!canEdit} onClick={()=>send(emptySquad())}>Подтвердить снятие</button></div></div>}{operation==='conflict'&&remote&&<div className={css.conflict}><button type="button" className={css.secondary} onClick={useRemote}>Загрузить серверную версию</button>{!remote.locked&&!locked&&<button type="button" className={css.secondary} onClick={keepLocal}>Оставить мой черновик</button>}</div>}</div><div className={css.actions}>{operation==='unknown'||operation==='conflict'&&!remote||locked&&dirty?<button type="button" className={css.secondary} disabled={busy} onClick={refresh}>Проверить сервер</button>:null}{hasSavedLineup&&mainCount>0&&canEdit&&!withdrawing&&<button type="button" className={css.secondary} onClick={()=>setWithdrawing(true)}>Снять состав</button>}{dirty&&(canEdit||locked&&!blocked)&&<button type="button" className={css.secondary} onClick={()=>acceptServer(base,'Черновик сброшен к последнему подтверждённому составу.')}>{locked?'Показать сохранённый':'Сбросить'}</button>}<button type="button" className={css.confirm} disabled={!canEdit||withdrawing||!dirty||(mainCount>0&&!!errors.length)||(mainCount===0&&!hasSavedLineup)} onClick={()=>mainCount===0?setWithdrawing(true):send()}>{operation==='saving'?'Сохраняем…':locked?'Состав закрыт':mainCount===0&&hasSavedLineup?'Снять состав':`Подтвердить ${mainCount}/5`}</button></div></footer>;
   return <section className={css.root} aria-label="Состав на матч 5+2">
     <header className={league.match}>
       <span className={league.team}>{teamDisplay(match.homeName).name}<TeamBadge name={match.homeName} logo={match.homeLogo} /></span>
@@ -228,23 +213,31 @@ function MatchSquad({match,cards,snapshot,save,read,protocol,renderCard,onOpenCo
       </span>
       <span className={league.team}><TeamBadge name={match.awayName} logo={match.awayLogo} />{teamDisplay(match.awayName).name}</span>
     </header>
-    <div className={css.tabbar} role="group" aria-label="Раздел состава">{([['formation','Расстановка'],['bench','Запас'],['protocol','Протокол']] as [Tab,string][]).map(([id,label])=><button type="button" key={id} aria-pressed={tab===id} className={tab===id?css.tabActive:undefined} onClick={()=>setTab(id)}>{label}{id==='bench'&&<small>{benchCount}/2</small>}</button>)}</div>
-    <div className={css.content}>
-    {tab==='formation'&&<div className={css.layout}><div className={css.fieldBox}><div className={css.sectionHeading}><div><div className={css.eyebrow}>МАТЧЕВАЯ ЗАЯВКА</div><h2 tabIndex={-1} ref={fieldHead}>Основной состав</h2></div><div className={css.fieldActions}>
-      {!locked && <button type="button" className={css.secondary} onClick={autoFill}
-        disabled={!canEdit || !eligibleCount || (mainCount === 5 && benchCount === 2)}>Автоподбор</button>}
-      <span className={css.badge}><b>{mainCount}</b>/5</span>
-    </div></div>
-    <div className={`${league.stadium} ${css.pitch}`} aria-label="Позиции на поле">
-      <div className={css.pitchRow}>{slotCard('FWD')}{slotCard('FLEX')}</div>
-      <div className={css.pitchRow}>{slotCard('DEF')}{slotCard('MID')}</div>
-      <div className={css.pitchRow}>{slotCard('GK')}</div>
-    </div><div className={css.keyLegend}><span><i className={css.primaryDot}/> {match.paid?'Обычный бонус за каждое занятое место':'Полный зачёт'}</span>{!match.paid&&<span><i className={css.extraDot}/> Доп. вклад</span>}</div></div>
-    <aside className={css.sidebar}><section className={css.panel}><div className={css.sectionHeading}><h3>Готовность к матчу</h3><span className={css.count}>{eligibleCount}</span></div><div className={css.meta}>Доступных карточек</div><div className={css.progress} aria-label={`Выбрано ${mainCount} из 5`}><span style={{width:`${mainCount/5*100}%`}}/></div><p>{mainCount===0?'Начни с любой доступной позиции.':mainCount<5?'Не обязательно заполнять все позиции. Можно подтвердить неполный состав.':'Все позиции основы заняты.'}</p>{eligibleCount===0&&onOpenCollection&&<button type="button" className={css.secondary} onClick={onOpenCollection}>Открыть коллекцию</button>}</section><section className={css.panel}><h3>Расчётные роли</h3><p>{match.paid?'Все пять мест приносят обычные бонусы. Запасной получает бонус только вместо подтверждённо не сыгравшего основного.':'Вратарь и две выбранные полевые позиции — полный зачёт. Другие две — доп. вклад. Начисления для 5+2 пока выключены.'}</p>{!match.paid&&([0,1] as const).map(index=><label key={index} className={css.selectLabel}>Полный зачёт {index+1}<select disabled={!canEdit} value={draft.primaryOutfield[index]} onChange={e=>primary(index,e.target.value as OutfieldSlot)}>{OUTFIELD_SLOTS.map(s=><option key={s} value={s} disabled={draft.primaryOutfield[1-index]===s||(OUTFIELD_SLOTS.filter(x=>draft.main[x]).length>=2&&!draft.main[s])}>{SLOT_NAMES[s]}</option>)}</select></label>)}</section><section className={css.panel}><h3>Скамейка · {benchCount}/2</h3><p>Заранее выбери замену на случай подтверждённого неучастия основного футболиста.</p><button type="button" className={css.secondary} onClick={()=>setTab('bench')}>Настроить запасных →</button></section></aside></div>}
-    {tab==='bench'&&<div className={css.benchPage}><div className={css.sectionHeading}><div><div className={css.eyebrow}>ПЛАН Б</div><h2 tabIndex={-1} ref={fieldHead}>Запасные игроки</h2></div><span className={css.badge}><b>{benchCount}</b>/2</span></div><p className={css.intro}>Сначала проверяется первый запасной, затем второй. Каждый заменяет только заранее назначенную позицию, если основной игрок официально не вышел.</p><div className={css.benchGrid}>{draft.bench.map((b,index)=>{const slot:SelectionSlot=index===0?'B1':'B2';const c=b.cardId?allCards.get(b.cardId):undefined;const targets=c?availableTargets(draft,c):[];return <article key={slot} className={css.panel}><div className={css.eyebrow}>ПРИОРИТЕТ {index+1}</div><button type="button" className={css.benchButton} disabled={!canEdit} onClick={e=>openPicker(slot,e)} aria-label={`${SLOT_NAMES[slot]} ${c?.playerName??'выбрать'}`}>{c?<><Portrait card={c} context="field" renderCard={renderCard}/><strong>{c.playerName}</strong></>:<><span className={css.add}>+</span><span>{b.cardId?'Карточка недоступна':'Выбрать запасного'}</span></>}</button>{c&&<label className={css.selectLabel}>Кого заменить<select disabled={!canEdit} value={b.target??''} onChange={e=>localChange(d=>{const v=e.target.value as MainSlot;d.bench[index===0?0:1].target=targets.includes(v)?v:null;})}><option value="">Выбрать позицию</option>{b.target&&!targets.includes(b.target)&&<option value={b.target} disabled>{SLOT_NAMES[b.target]} · недоступно</option>}{targets.map(t=><option key={t} value={t}>{SLOT_NAMES[t]} · {allCards.get(draft.main[t]??'')?.playerName??'Игрок'}</option>)}</select></label>}</article>;})}</div><button className={css.secondary} type="button" onClick={()=>setTab('formation')}>← К расстановке</button></div>}
-    {tab==='protocol'&&<div className={css.protocolPage}><h2 tabIndex={-1} ref={fieldHead}>Протокол выступлений</h2>{!protocol?.length?<div className={css.panel}><strong>Данные уточняются</strong><p>После подтверждения статистики здесь появятся оценки выступлений и объяснения замен.</p></div>:<ul className={css.protocol}>{protocol.map((p,index)=><li key={`${p.slot}:${index}`}><div><span className={css.eyebrow}>{SLOT_NAMES[p.slot]}</span><strong>{p.playerName}</strong>{p.replacedPlayerName&&<small>Выход вместо: {p.replacedPlayerName}</small>}{p.detail&&<small>{p.detail}</small>}</div><div className={css.protocolAmount}>{p.status==='confirmed'&&p.points!=null&&Number.isFinite(p.points)?`${p.points>0?'+':''}${p.points}`:p.status==='evaluated'?'Выступление подтверждено':p.status==='no_points'?'0 за выступление':p.status==='no_minutes'?'Не вышел':p.status==='unused'?'Не использован':'Ожидает подтверждения'}</div></li>)}</ul>}</div>}
+    <div className={css.tabbar} role="group" aria-label="Раздел состава">
+      {(['formation','protocol'] as const).map(id => <button type="button" key={id}
+        aria-pressed={tab===id} className={tab===id?css.tabActive:undefined} onClick={()=>setTab(id)}>
+        {id==='formation'?'Расстановка':'Протокол'}
+      </button>)}
     </div>
-    <footer className={css.footer}><div className={css.feedback} aria-live="polite"><div className={css.statusline}><span className={dirty?css.extraDot:css.primaryDot}/>{busy?'Проверяем…':locked?(dirty?'Подача закрыта · черновик не сохранён':'Подача закрыта'):operation==='unknown'?'Ответ не подтверждён':operation==='conflict'?'Версия изменилась':dirty?'Есть несохранённые изменения':base.revision>0?(hasSavedLineup?'Подтверждённый состав':'Состав снят'):'Состав ещё не подтверждён'}</div>{notice&&<p role={operation==='error'?'alert':undefined}>{notice}</p>}{dirty&&!locked&&errors.length>0&&<ul className={css.errors}>{errors.map(e=><li key={e}>{e}</li>)}</ul>}{withdrawing&&<div className={css.withdrawNotice} role="alert"><strong>Снять подтверждённый состав?</strong><p>Все пять мест и оба запасных будут очищены. До дедлайна можно выставить новый состав.</p><div className={css.conflict}><button type="button" className={css.secondary} onClick={()=>setWithdrawing(false)}>Отмена</button><button type="button" className={css.withdraw} disabled={!canEdit} onClick={()=>send(emptySquad())}>Подтвердить снятие</button></div></div>}{operation==='conflict'&&remote&&<div className={css.conflict}><button type="button" className={css.secondary} onClick={useRemote}>Загрузить серверную версию</button>{!remote.locked&&!locked&&<button type="button" className={css.secondary} onClick={keepLocal}>Оставить мой черновик</button>}</div>}</div><div className={css.actions}>{operation==='unknown'||operation==='conflict'&&!remote||locked&&dirty?<button type="button" className={css.secondary} disabled={busy} onClick={refresh}>Проверить сервер</button>:null}{hasSavedLineup&&mainCount>0&&canEdit&&!withdrawing&&<button type="button" className={css.secondary} onClick={()=>setWithdrawing(true)}>Снять состав</button>}{dirty&&(canEdit||locked&&!blocked)&&<button type="button" className={css.secondary} onClick={()=>acceptServer(base,'Черновик сброшен к последнему подтверждённому составу.')}>{locked?'Показать сохранённый':'Сбросить'}</button>}<button type="button" className={css.confirm} disabled={!canEdit||withdrawing||!dirty||(mainCount>0&&!!errors.length)||(mainCount===0&&!hasSavedLineup)} onClick={()=>mainCount===0?setWithdrawing(true):send()}>{operation==='saving'?'Сохраняем…':locked?'Состав закрыт':mainCount===0&&hasSavedLineup?'Снять состав':`Подтвердить ${mainCount}/5`}</button></div></footer>
-    <dialog ref={picker} className={css.dialog} onCancel={e=>{e.preventDefault();setEditing(null);}} aria-label={editing?`Выбор: ${SLOT_NAMES[editing]}`:'Выбор футболиста'}><div className={css.dialogHeader}><div><div className={css.eyebrow}>ВЫБОР ФУТБОЛИСТА</div><h2>{editing?SLOT_NAMES[editing]:''}</h2></div><button type="button" className={css.close} aria-label="Закрыть выбор" onClick={()=>setEditing(null)}>×</button></div><div className={css.dialogControls}><label className={css.inputLabel}>Поиск карточки<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Имя или команда"/></label>{(editing==="FLEX"||editing==="B1"||editing==="B2")&&<label className={css.selectLabel}>Позиция<select value={role} onChange={e=>setRole(e.target.value as typeof role)}><option value="all">Все позиции</option>{(["GK","DEF","MID","FWD"] as const).map(s=><option key={s} value={s}>{SLOT_NAMES[s]}</option>)}</select></label>}<div className={css.sideFilter} role="group" aria-label="Команда">{(['all','home','away'] as const).map(s=><button key={s} type="button" aria-pressed={side===s} className={side===s?css.tabActive:undefined} onClick={()=>setSide(s)}>{s==='all'?'Все':s==='home'?match.homeName:match.awayName}</button>)}</div></div><div className={css.results}>{choices.length===0?<div className={css.panel}><strong>Подходящих карточек нет</strong><p>{selectedBenchIndex!==null?'Запасному нужна подходящая занятая позиция.':'Попробуй другую позицию или измени фильтры.'}</p></div>:choices.map(c=><button key={c.instanceId} type="button" className={css.choice} disabled={!canEdit} onClick={()=>choose(c)}><Portrait card={c} context="picker" renderCard={renderCard}/><div className={css.choiceText}><strong>{c.playerName}</strong><small>{c.clubName||c.nationalTeam||'Команда'} · {ROLE_SHORT[c.roleGroup]} · {RARITY[c.rarity]}</small>{c.availability&&<span className={c.availability==='uncertain'||c.availability==='unavailable'?css.warning:css.meta}>{AVAILABILITY[c.availability]}{c.availabilityNote?` · ${c.availabilityNote}`:''}</span>}</div><span className={css.selectIcon}>+</span></button>)}</div>{editing&&selectedCard(draft,editing)&&<button type="button" className={css.remove} disabled={!canEdit} onClick={clearSlot}>Освободить позицию</button>}</dialog>
+    <div className={css.content}>
+    <div hidden={tab!=='formation'}>
+      <SquadQuickEditor footer={footer} draft={draft} cards={quickCards} eligibleIds={eligibleIds}
+        reserveTargets={{ B1:reserveTargets('B1'), B2:reserveTargets('B2') }}
+        editable={canEdit} canAutoPick={eligibleCount>0 && (mainCount<5 || benchCount<2)}
+        onPick={choose} onRemove={clearSlot}
+        onTarget={(slot,target) => localChange(d => {
+          d.bench[slot==='B1'?0:1].target = target && reserveTargets(slot).includes(target) ? target : null;
+        })}
+        onAutoPick={autoFill} onOpenCollection={onOpenCollection}
+        homeName={teamDisplay(match.homeName).name} awayName={teamDisplay(match.awayName).name}
+        renderCard={(card,context) => {
+          const original = allCards.get(card.id);
+          return original && <Portrait card={original} context={context==='picker'?'picker':'field'} renderCard={renderCard} />;
+        }}
+      />
+    </div>
+    {tab==='protocol'&&<div className={css.protocolPage}><h2>Протокол выступлений</h2>{!protocol?.length?<div className={css.panel}><strong>Данные уточняются</strong><p>После подтверждения статистики здесь появятся оценки выступлений и объяснения замен.</p></div>:<ul className={css.protocol}>{protocol.map((p,index)=><li key={`${p.slot}:${index}`}><div><span className={css.eyebrow}>{SLOT_NAMES[p.slot]}</span><strong>{p.playerName}</strong>{p.replacedPlayerName&&<small>Выход вместо: {p.replacedPlayerName}</small>}{p.detail&&<small>{p.detail}</small>}</div><div className={css.protocolAmount}>{p.status==='confirmed'&&p.points!=null&&Number.isFinite(p.points)?`${p.points>0?'+':''}${p.points}`:p.status==='evaluated'?'Выступление подтверждено':p.status==='no_points'?'0 за выступление':p.status==='no_minutes'?'Не вышел':p.status==='unused'?'Не использован':'Ожидает подтверждения'}</div></li>)}</ul>}</div>}
+    </div>
+
   </section>;
 }

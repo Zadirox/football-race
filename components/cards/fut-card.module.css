@@ -922,3 +922,10 @@
 .christmasIcon .iconSignature>time{font-size:5.2cqw;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#dccaab}
 .christmasIcon.interactive:focus-visible{outline:2px solid #fff0b0;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.christmasIcon.flipped .back{transform:none}}
+
+/* Quick Pick renders the full card data beside this compact original portrait. */
+.lineupThumbnail .top,
+.lineupThumbnail .bottom,
+.lineupThumbnail .iconSeal { display: none; }
+.lineupThumbnail .portraitWrap { inset: 3px 1px 0; }
+.lineupThumbnail .portrait { object-fit: contain; }

@@ -100,7 +100,7 @@ export default async function LineupsPage({ searchParams }: { searchParams: Prom
       const pickerOptions = options.some(match => match.matchId === squadId) ? options : [
         { ...squad.match, squad:true }, ...options,
       ];
-      return <Panel title="Составы" subtitle="Состав можно менять до дедлайна матча." size="wide">
+      return <Panel title="Составы" size="wide">
         <LineupMatchPicker options={pickerOptions} activeId={squadId} />
         <Squad52Panel {...squad} initialTab={params.view === 'protocol' ? 'protocol' : 'formation'} cards={cards.map(card => ({
           ...card, display:{ ...card.display, christmasIcon:originals.get(card.instanceId)?.christmasIcon },
